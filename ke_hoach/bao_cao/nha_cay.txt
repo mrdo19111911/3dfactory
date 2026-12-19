@@ -1,0 +1,1 @@
+2026-12-17 00:52 xong phan cargo (kiem_1612d: exe target/release/xuong-app-1612e.exe; GD-2.3 release dat, DA-1.9 dat 3/3, cong tong nhanh xong, dong_bo xong; test xuong-app 329 qua/2 truot cu, xuong-ve 268/0)

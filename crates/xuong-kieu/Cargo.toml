@@ -1,0 +1,17 @@
+[package]
+name = "xuong-kieu"
+version.workspace = true
+edition.workspace = true
+description = "Kiểu dữ liệu lõi của xưởng: khung xương, da, lưới, chuyển động, động học, LBS"
+
+[dependencies]
+glam.workspace = true
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+xuong-vang = { workspace = true }
+
+[features]
+# Tuỳ chọn (KIEN_TRUC §6): Serialize/Deserialize cho kiểu tham số (TenVrm, Ben, LopXuong, Trs, ThanhTruot,
+# TuyChonDung, LoaiBe) để GD lưu dự án. Mặc định tắt: lõi chỉ cần glam.
+serde = ["dep:serde", "glam/serde"]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "GD-8.1",
+    "ten": "",
+    "mien": "gd",
+    "trang_thai": "truot",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 18.5445063,
+    "ghi_chu": "mã thoát 101",
+    "ma_thoat": 101,
+    "stderr_cuoi": "    Blocking waiting for file lock on build directory\n   Compiling xuong-app v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-app)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.60s\n     Running tests\\kich_ban.rs (target\\debug\\build\\xuong-app/47f054407b5cb858\\out\\kich_ban-47f054407b5cb858.exe)\nerror: test failed, to rerun pass `-p xuong-app --test kich_ban`",
+    "stdout_cuoi": "\nrunning 1 test\ntest gd_8_1_kich_ban_tong_tang_gia ... FAILED\n\nfailures:\n\n---- gd_8_1_kich_ban_tong_tang_gia stdout ----\ngd_8_1: ảnh mở lại vs dựng trực tiếp lệch 0.0000 %\ngd_8_1: lệch ảnh chuẩn 9.2414 %\n\nthread 'gd_8_1_kich_ban_tong_tang_gia' (34956) panicked at crates\\xuong-app\\tests\\kich_ban.rs:178:5:\nlệch ảnh chuẩn 9.24140625 % > 0,5 %\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    gd_8_1_kich_ban_tong_tang_gia\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.81s\n",
+    "tang": "nhanh"
+  }
+]

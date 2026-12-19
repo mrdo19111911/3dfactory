@@ -1,0 +1,17 @@
+LUOT TEST CHANG C (c1) - log: _log/goi_c/*.log
+BUOC GHEP 1: xuong-toc/src/goi.rs them truong `tham_so: Option<serde::de::IgnoredAny>` (+allow(dead_code)); IgnoredAny dung duoc, bien dich ok. Sao luu: giao_dien_sao_luu_2026-12-15/goi_c3/.
+BUOC GHEP 2: 8/8 tep goi dia trung byte voi ban cu goi_c2 => da chep ban nhung moi (sao luu goi_c3): anh_sang/{deu,mot_den,hai_den}, toc/{sinh_bui_cao,sinh_dai_song,sinh_dai_thang,sinh_mai_ngang,sinh_ngang_cam}. Bo qua: khong co. find goi -name goi.toml = 18; diff -r anh_sang: giong; diff -r toc: giong.
+BANG (qua / truot / ignored)
+xuong-goi 27/0/1 | xuong-tien-trinh 27/0/0 | xuong-loi 2/0/0 | xuong-toc 60/0/8 | xuong-bang 186/0/1
+xuong-cli 70/0/0 (kho.rs bien dich sach, khong loi)
+xuong-app toan bo (158 s) 409/2/81 : 2 truot deu CU (xem duoi)
+--ignored (goi_toc, goi_do, ghep_vai_that, ghep_toc_that, cua_so_ngoai_man_hinh; XUONG_XEM_NGOAI_MAN_HINH=1) 7/0/0
+GD-8.1 (kich_ban, kiem_gd_8_1, 7_1, 7_5 --nocapture) 17/0/0
+GD-8.1 lech anh chuan 0,0000 % (nguong 0,5 %); mo lai vs dung truc tiep 0,0000 %; phan chung 8,2008 %
+TRUOT MOI: KHONG CO
+TRUOT CU gap lai:
+- do_lot::khong_lot_ra_sau_ao (do_lot.rs:218) "lot bi bo qua nhieu" do_chien 1787, bo_cong_so 1312 (giong het lan A2).
+- tre::keo_thanh_200_khung_tang_gia_3ms (tre.rs:118) "tre p99 79.0 ms > 58.4 ms" (do gio, may ban). Chay lai rieng, khong cargo khac: QUA (5/5, 4.89 s).
+CANH BAO (cargo check app,bang,goi,tien-trinh,toc --tests): 1, co san: xuong-bang tests/kiem_gd_3_5.rs:63:13 unused mut. Khong canh bao moi.
+TEP > 300 dong trong cac tep chang C sua/tao (21 tep lay tu 7 bao cao): khong co.
+KET LUAN: SACH - khong trượt moi, khong canh bao moi.

@@ -1,0 +1,37 @@
+id = "NGUON-4.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && cargo check -p xuong-nguon",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "python <scratchpad>/kiem_n21/n4/k_n4.py D:/single-person-v4/xuong/vang/nguon   (thu_tu, dau_duoi viết lại bằng numpy, không import _tu_ncm_khung)",
+  "đọc khung_luat.rs, khung_luat_vang.rs; đối chiếu bo_xuong/_tu_ncm_khung.py",
+]
+ly_do = "Mọi lệnh EXIT 0. Test golden: thu_tu 3/3 khoá (dung, cha_sau_con, tron) bằng tuyệt đối; vong_2 và vong_3 trả đúng Err(CayVong) khi ra.thu_tu.<ca>.loi = True (ca khác thì panic). dau/duoi/tam Antonia hạ tay 0°/45°: 6/6 khoá, lệch 0 (ngưỡng 1e-9). Đầu vào từ vao.*, so ra.* qua so_so/so_nguyen (có kiểm độ dài). Numpy của người kiểm: thu_tu 5/5 ca đúng, dau/duoi/tam lệch 0.0 ở cả h0 và h45. Luật Rust khớp Python từng nhánh."
+loi = []
+ghi_chu = """
+Kết quả lệnh nguyên văn (15:18): `== ca vàng nguon/khung thu_tu: 3/3 khoá đạt ==`, `== ca vàng nguon/khung dau_duoi: 6/6 khoá đạt ==`, `test khung_luat::vang::{vang_thu_tu, vang_dau_duoi, thu_dau_duoi_suy_bien} ... ok`, `test result: ok. 32 passed; 0 failed; 1 ignored`. check/clippy EXIT=0.
+
+Đối chiếu Python: thu_tu 'cha[i] < i mọi i → giữ' rồi xếp theo tầng, giống. dau_duoi: tâm = khớp hoặc 0; đầu không khớp = trung bình tâm các con có khớp; đuôi = khớp hoặc đầu; that = |đuôi − đầu| > SAT; mac_dinh = 0,5·median hoặc 0,1; xương không 'thật' lấy nửa đoạn cha hoặc LEN·mac_dinh. Giống, kể cả trung vị số chẵn phần tử. Hằng SIN_GAP = sin 15° (0.25881904510252074), COS_SONG_SONG 0.7, SAT 1e-5 đúng.
+
+(e) Khác biệt tác giả nêu — `dau_duoi` coi chỉ số khớp ngoài phạm vi (hoặc mảng ngắn hơn cha) là 'không có khớp':
+- Python ở chỗ này ném IndexError, nên Rust đang CHE một lỗi dữ liệu. Xương đó sẽ ra đầu = 0 hoặc trung bình các con, đuôi tự suy, mà không ai biết. Golden Antonia không có chỉ số ngoài (người kiểm đếm: 0), nên kết quả không bị ảnh hưởng.
+- Đề nghị (không chặn): giữ chữ ký đã chốt, nhưng kiểm khop_dau/khop_duoi < J một lần ở nơi gọi (`dung::tu_newcharmorph`, hoặc khi `doc_ncm` dựng BoXuongNguon) và trả LoiNguon. Hoặc thêm `dau_duoi_kiem(...) -> Result<DauDuoi, LoiNguon>` cộng thêm. Tối thiểu nên có `debug_assert!`.
+- `cha[b] = Some(p)` với p ≥ số xương rơi về nhánh LEN·mac_dinh, cũng im lặng (Python sẽ lỗi hoặc đọc sai). Đề nghị tương tự.
+- `thu_tu_cha_truoc` dùng `LoiNguon::KhongHoTro` cho 'cha ngoài 0..n'. Đây là lỗi dữ liệu chứ không phải 'không hỗ trợ'; xem đề nghị chung ở NGUON-4.4.
+
+(d): chữ ký `TRUOC, LEN, SIN_GAP, COS_SONG_SONG, SAT, thu_tu_cha_truoc, dau_duoi` trùng nguon_interface.md. Cộng thêm `pub use truc::{truc_gap, chon_dau, LuatTruc}` (file con khung_luat_truc.rs): hợp lý. Đó là luật trục bóc ra để `khung_truc` dùng và để so các khoá gỡ lỗi luat/x_gap/dau_z. Không phá ai.
+
+(f): khung_luat.rs 99 dòng, khung_luat_truc.rs 84, khung_luat_vang.rs 90. Hàm dài nhất ≈ 30 dòng. Không unwrap/expect ngoài test (chỉ `unwrap_or`). Mọi chỉ mục đã chặn bằng `.get` hoặc điều kiện `p < b_so`. Tên không dấu, chú thích có dấu, không thêm crate.
+"""
+
+[so_do]
+cargo = { check = "EXIT 0", test = "32 passed; 0 failed; 1 ignored; EXIT 0", clippy = "EXIT 0" }
+khoa_dat = { thu_tu = "3/3", dau_duoi = "6/6" }
+ca_vong_tra_CayVong = 2
+lech_golden = { dau = 0.0, duoi = 0.0, tam = 0.0 }
+doc_lap = { thu_tu_ca_sai = 0, h0_dau_duoi_tam = 0.0, h45_dau_duoi_tam = 0.0, chi_so_khop_ngoai_antonia = 0 }
+dong = { khung_luat = 99, khung_luat_truc = 84, khung_luat_vang = 90 }

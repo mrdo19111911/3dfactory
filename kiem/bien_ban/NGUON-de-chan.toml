@@ -1,0 +1,38 @@
+id = "NGUON-de-chan"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "xuong/crates/xuong-nguon/src/de_chan.rs, de_chan_thu.rs, de_chan_vang.rs, dòng `pub mod de_chan;` trong lib.rs (yêu cầu DONG-8.1 bề ngang đế)"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "python -I (numpy, scratchpad kiem_de_chan/do.py) đọc vang/nguon/dung.npz, ca makima h0 k0",
+]
+ly_do = "Chỉ cộng thêm (lib.rs đúng 1 dòng khai báo; de_chan.rs chỉ impl cho kiểu MỚI). 93 passed, 4 ignored, không 'BỎ QUA'; clippy EXIT 0. Số đo độc lập bằng numpy khớp tác giả ≤ 0,5 mm ở gót/mũi/dài. Bề ngang chiếu sàn đúng với định nghĩa 'dải sát sàn 12 %'."
+ket_qua_lenh = """
+- test: xuong-nguon lib 93 passed, 0 failed, 4 ignored; không dòng BỎ QUA; golden cũ vẫn qua. clippy EXIT 0.
+- Bảng makima trái (mm), numpy riêng vs tác giả: dài 237,9 vs 237,9; gót ngang 52,9 vs 52,9; mũi ngang 81,6 (theo trục n) / 82,7 (xz 3D) vs 81,9; cao bàn chân 106,6 vs 106,6; độ cao 4 điểm so đỉnh thấp nhất 10,70 / 9,02 / 10,93 / 10,54 (khớp). Bên phải: 52,9 / 81,6 (đối xứng). Đổi cục bộ→thế giới bằng nghi golden trùng điểm đỉnh numpy chọn (x,z trùng 0,1 mm).
+- Độ nhạy theo dải sát sàn (gót/mũi mm): 5 % = 41,9/65,9; 12 % = 52,9/81,6; 20 % = 60,2/85,1. Gót nhạy mạnh (±17 mm quanh 12 %).
+- Vùng chạm thật (đỉnh cao ≤ ngưỡng so đỉnh thấp nhất): 0,5 mm → 8 đỉnh, rộng 17,6 mm; 2 mm → 36 mm; 5 mm → 68 mm; toàn bàn chân 89 mm. Mặc định (không có trong golden dung.npz) chỉ đối chiếu qua test Rust của tác giả (59,2/89,9), không dựng lại bằng numpy.
+"""
+doi_chieu_rieng = """
+- Luật: không hằng số/tên model riêng cho Antonia. TI_LE_DE = 0,12 có lý do ghi (gom gót tròn + mũi cong, tránh mắt cá) nhưng chỉ là chọn; số gót nhạy 42→60 mm giữa 5 %–20 %. TI_LE_MUI = 0,75 chỉ dùng khi thiếu xương toes, không có lý do ghi, chỉ được test trên lưới tổng hợp (không có ca thật).
+- Trong/ngoài: n hướng về x = 0 theo dấu x của đầu foot; test hộp tổng hợp kiểm cả hai bên + xoay (a, -a); Antonia kiểm |x| trong < ngoài và gương T/P 0,00 mm (mặc định), 1,15 mm (makima, do lưới không đối xứng tuyệt đối, numpy cho cùng 52,9/81,6 hai bên).
+- Đường lỗi: da hỏng (con_tro/xuong/trong_so/chỉ số ngoài) → Err, có 5 test; không unwrap/panic trên dữ liệu ngoài (da.hang sau kiem_da). Thiếu xương → None. File 200/149/83 dòng, hàm dài nhất ~25 dòng.
+- Test: khẳng định thật (giá trị biết trước ở hộp 6 cm/9 cm sai số 1e-3, độ cao đế < 1e-6, xoay 0,4/-0,7; thiếu toes; thiếu xương → None; 5 kiểu da hỏng → lỗi). Antonia dùng khoảng (mũi 25–55 % dài, gót > 8 %) + điểm phải trùng đỉnh lưới thật; không ghim số tuyệt đối (chấp nhận được, đã đối chiếu riêng ở trên).
+- Rủi ro cho DONG: số bề ngang chiếu xuống sàn ĐÚNG theo định nghĩa (hình chiếu đỉnh trong dải 12 % chiều cao bàn chân). 4 điểm cao 9–13 mm trên đỉnh thấp nhất, nên không dùng làm tiêu chí 'chạm ≤ 0,5 mm'. Bao lồi 4 điểm rộng hơn vùng tiếp xúc thật (0,5 mm: ~18 mm; 2 mm: ~36 mm vs 53/82 mm) tức đa giác đỡ rộng hơn thực; thiên về nới, không phải sai số đo.
+"""
+chan = []
+nen_sua = [
+  "nguon_tra_loi_dong.md chưa cảnh báo rõ: 4 điểm KHÔNG ở sàn (cao 9–13 mm), DONG phải chiếu bỏ y và lấy độ chạm từ chỗ khác (đỉnh thấp nhất / xương foot), không so độ cao 4 điểm với 0,5 mm. Chỉ nêu con số 10,8–13,2 mm và 'dùng 4 điểm', thiếu câu cảnh báo này.",
+  "Nên ghi rõ bao lồi 4 điểm là đường viền đế ở dải 12 %, rộng hơn vùng tiếp xúc thật (tiếp xúc 0,5 mm chỉ ~18 mm ngang); gót nhạy theo TI_LE_DE (42–60 mm giữa 5 %–20 %).",
+  "Câu 'gót/mũi chênh nhau dọc ~11 mm' là theo trục Y cục bộ của foot (trục xương, nghiêng), không phải độ cao thế giới (chênh cao thế giới giữa trong–ngoài chỉ ~2 mm ở gót, ~0,4 mm ở mũi); dễ hiểu nhầm.",
+  "Ghi lý do hoặc bỏ TI_LE_MUI = 0,75 (nhánh thiếu toes chỉ có test tổng hợp); thêm test foot trùng toe theo phương ngang → None (hiện chỉ có trong tài liệu).",
+]
+ghi_chu = "Không sửa code/golden. Nháp numpy: scratchpad kiem_de_chan/do.py. Không kiểm: ca mặc định bằng numpy (golden dung.npz chỉ có makima, nv_giap_tim_canh); dựng từ antonia_e.npz không làm vì thiếu thời gian vs đủ đối chiếu bằng makima."
+
+[quyet_dinh_2026_12_12]
+quyet_dinh = "Điều phối chốt GIỮ TI_LE_DE = 0,12 (không đổi hằng số)."
+ly_do = "Bề ngang gót 53–59 mm gần bề ngang gót tì của bàn chân thật (mô mềm bẹp xuống khi đứng); vùng cao <= 0,5 mm của lưới cứng chỉ rộng ~18 mm nên không dùng."
+bang_nhay_antonia_makima = "Bề ngang gót / mũi (mm): 5 % -> 41,9 / 65,9; 12 % -> 52,9 / 81,6; 20 % -> 60,2 / 85,1."

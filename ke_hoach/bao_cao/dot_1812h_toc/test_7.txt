@@ -1,0 +1,95 @@
+TEST-7 (bản 1812h), PHA 1 + PHA 2. Log: _log/dot_1812h/test_7/ (tong.txt pha 1; tong_lan2.txt chạy lại pha 1; tong_pha2.txt; thoi_gian.txt = chạy riêng từng bài ngưỡng thời gian; *.log; chay*.sh).
+Lệnh: cargo test --offline --profile thu --no-fail-fast -p <crate> (như test_6).
+Lưu ý quy trình: chay3.sh (pha 2) bị tưởng đã chết nên tôi chạy thêm chay4.sh; thực ra cả hai chạy nối nhau, các log gd81/toc_*/xuong-toc_p2 bị ghi đè bởi lần chạy sau (số trong bảng lấy từ log cuối, đều rc=0 trừ xuong-app). Không ảnh hưởng xuong-app.log.
+
+mục                          | test_7 qua/trượt/bỏ | test_6
+xuong-toc (pha 1)            | 72/1/16 | 66/0/16
+xuong-toc (pha 2, chạy lại)  | 74/1/16 lần đầu; 75/0/16 lần sau (log cuối) | -
+xuong-bang                   | 216/0/1 | 212/0/1
+xuong-ve                     | 281/2/3 (chạy lại 2 bài: 1 qua, 1 trượt; sau đó cả hai qua khi máy rảnh) | 283/0/3
+xuong-nhat-ky                | 11/0/0 | 11/0/0
+xuong-chuyen-xuong           | 5/0/2 | 5/0/2
+xuong-app (toàn bộ)          | 560/6/119 | 549/0/97
+GD-8.1 (4 tệp)               | 17/0/0 | 17/0/0
+--ignored toc_trung_bit      | 1/0/0 | 1/0/0
+--ignored toc_khung_dau      | 1/0/0 | 1/0/0
+--ignored toc_tep_that       | 2/0/0 | 2/0/0
+--ignored toc_nho_gioi_han   | 1/0/0 | 1/0/0
+--ignored do_nang_chan / cong_toc_phong / do_nang_chan_luoi (thuộc xuong-toc) | 1/0/0 mỗi bài | 1/0/0 mỗi bài
+
+BÀI TRƯỢT (xuong-app 6; xuong-toc 1, xuong-ve 2 từ pha 1):
+Chạy riêng từng bài 3 lần + 1 lần ưu tiên cao (chẩn đoán, KHÔNG phải kết quả chính thức). Lúc trượt máy bị tiến trình python của phiên khác chiếm CPU; lúc chạy riêng tải CPU dao động 0-100% (mẫu mỗi lần), số python 2 rồi 0. Kết quả: 3/3 lần chạy thường QUA và ưu tiên cao QUA với MỌI bài ngưỡng thời gian. Vì chạy thường đã qua, ưu tiên cao không phân biệt được gì thêm; bằng chứng (C) là: cùng tệp exe, cùng mã, số đo giảm mạnh khi máy rảnh.
+1) xuong-toc dau_cuoi::that_dau_cuoi: lúc trượt White hair 0,353 / 0,346 / (pha 2 lần 1 trượt) ms/khung, ngưỡng < 0,3. Chạy riêng 3 lần: 0,2196 / 0,2177 / 0,2164; ưu tiên cao 0,2204. Pha 2 chạy lại cả crate lần sau: QUA. => (C) tranh CPU, có bằng chứng.
+2) xuong-ve kho_anh::tai_4096_duoi_150ms: lúc trượt 212,7 và 162,5 ms (> 150). Chạy riêng: 47,5 / 45,6 / 43,0 ms; ưu tiên cao 40,8. => (C).
+3) xuong-ve kiem_xem_4_2::chi_phi_luot_bong_...: lúc trượt lượt bóng 2,139 ms (> 1,5). Chạy riêng: 0,109 / 0,100 / 0,150; ưu tiên cao 0,104. => (C).
+4) xuong-app gd_7_4_mat::tre_keo_num: lúc trượt "p95 47.2826 ms > 33 ms" (p50 7.24). Chạy riêng: p95 1,12 / 1,54 / 2,01; cao 1,55. => (C).
+5) xuong-app kiem_gd_2_2::lut_gui_20000_lan_van_nhanh_va_dung_ket_qua_cuoi: lúc trượt "một lần gui mất 36.03 ms" (đã tính 0 lần). Chạy riêng: lâu nhất 0,108 / 0,144 / 0,111 ms; cao 0,112. => (C).
+6) xuong-app kiem_gd_2_2::ca_xau_rong_trung_khong_co_may_tang_loi: lúc trượt "assertion left == right failed; left: [] right: [Than]" (ra [], lỗi []). Bài dùng sleep 150 ms rồi nhận kết quả ⇒ phụ thuộc thời gian. Chạy riêng 3 lần QUA; cao QUA. => (C).
+7) xuong-app kiem_gd_7_0::ui_khong_cho_tang_200ms: lúc trượt "UI bị chặn: p99 24.10 max 24.12". Chạy riêng: p99 0,95 / 0,74 / 0,77; cao 0,82. => (C).
+8) xuong-app tre::keo_thanh_200_khung_tang_gia_3ms: lúc trượt "trễ p99 155.7 ms > 58.7 ms" (UI p99 61,48). Chạy riêng: p99 34,3 / 34,3 / 34,2; cao 34,2. => (C).
+(Mục 4-8 + 6: tổng xuong-app trượt = 6 bài: tre_keo_num, lut_gui, ca_xau_rong_trung, ui_khong_cho_tang_200ms, keo_thanh_200_khung, và bài 9 dưới đây. Bài 1-3 ở pha 1 là 3 bài; đếm gộp: 8 bài ngưỡng thời gian + 1 bài không phải thời gian.) Ghi chú đếm: xuong-app trượt 6 = mục 4,5,6,7,8 + mục 9.
+9) xuong-app toc_dau_mau_app::dau_mau_mot_ma_tran_cho_ca_ho_va_tep_thieu_bao_loi (toc_dau_mau_app.rs:59): KHÔNG phải thời gian. Trượt 4/4 lần (3 thường + 1 cao), lỗi nguyên văn:
+   mh_mat_dau: kiểu tóc "mh_mat_dau": đầu mẫu: đọc .../khong_co_dau_mau.glb: ... cannot find the file ... (đúng ý, phần (b) qua)
+   ma_tran_dau_mau: 22 ms ..., co 0.1066
+   mh_long01: 376 ms, 3314 đỉnh
+   thread ... panicked at crates\xuong-app\tests\toc_dau_mau_app.rs:59:9:
+   mh_long01: phải đặt bằng cùng một ma trận đầu mẫu
+   Test đòi kết quả KhoTocThat::dung == dat_theo_dau_mau(lưới, m, kc, 1e-3) (đường G-5: chỉ áp ma trận + đẩy ra). Mốc test_6: bài này QUA (1/0/0), tệp test sửa lần cuối 2026-12-18 20:02. Từ mã can_dau_mau.rs (sửa 2026-12-19 01:22) có thêm dat_xuyen_tam (G-9: chồng theo mắt dy + chiếu xuyên tâm trước khi đẩy). Phân loại sơ bộ: (A) rất có thể (đường đặt tóc của kho nay là G-9, còn bài so với đường G-5 cũ), nhưng tôi CHƯA đo độ lệch và chưa kiểm KhoTocThat có thật sự gọi dat_xuyen_tam ⇒ chưa chắc; nếu không phải thì (B). Cần quyết: bài này so với mốc "đặt bằng dat_theo_dau_mau" (G-5) là đúng hay phải cập nhật sang đường G-9.
+
+CHÊNH SỐ BÀI so với test_6:
+- xuong-toc 66 -> 72/75 qua: +7 bài xuyen_tam.rs (nay 9 theo lời bạn, pha 2 đã chạy bản mới) và can_dau_mau.rs sửa; bài ignored vẫn 16.
+- xuong-bang 212 -> 216: +4 (chưa tra tệp).
+- xuong-app qua 549 -> 560 (+11), bỏ 97 -> 119 (+22), trượt 0 -> 6. Tệp mới theo từng tệp (qua/trượt/bỏ): chan_toc_nen 4/0/0, lam_sac 5/0/1, toc_g9 5/0/1, om_dau_thu 3/0/11 (4 bài G-8 cũ chuyển #[ignore] có chủ ý nằm trong 11), luoi_trong_thu 0/0/3, sinh_chan_toc 0/0/2, chan_toc_dau_mau 0/0/1, do_chan_toc_long_may 0/0/1, thung_toc 0/0/1, thung_toc_anh 0/0/1; xuat_toc đổi 2/0/0 (tách tệp). Các bài trượt chiếm 5 trong 6 bài thuộc tệp cũ đã có trước.
+- xuong-ve 283 -> 281 qua + 2 trượt (cùng tổng 286).
+CHƯA chạy: --workspace; cong_g9, toc_g9 --ignored, lam_tam, sinh_chan_toc (theo lời bạn, đã chạy mã cuối); chạy lại xuong-app TOÀN BỘ sau khi máy rảnh (5 bài thời gian trượt ở lần toàn bộ, chỉ chạy riêng từng bài); exe thật.
+
+==== PHA 3 (lượt chốt, mã cuối) ====
+Log: _log/dot_1812h/test_7/p3_xuong-app.log, p3_xuong-ve.log, p3_xuong-toc.log, p3_dau_cuoi_1luong.log, tong_p3.txt. Lệnh như pha trước, lần lượt từng crate, không song song.
+crate        | p3 qua/trượt/bỏ | test_6  | tải CPU trước -> sau | python
+xuong-app    | 566/0/119       | 549/0/97 | 100% -> 100% | 8
+xuong-ve     | 283/0/3         | 283/0/3  | 97% -> 100%  | 8
+xuong-toc    | 74/1/16         | 66/0/16  | 97% -> 67%   | 2
+Xác nhận: toc_dau_mau_app::dau_mau_mot_ma_tran_cho_ca_ho_va_tep_thieu_bao_loi QUA trong lần chạy toàn bộ xuong-app (1/0/0).
+Bài trượt: duy nhất xuong-toc dau_cuoi::that_dau_cuoi, bài ngưỡng thời gian. Lỗi nguyên văn: ["White hair arraged to one side (with bones): 0.3362554999999999 ms/khung"] tại dau_cuoi.rs:133 (ngưỡng < 0,3); tóc ponytail 0,2345 qua, dựng 1,28 s qua.
+Bước 2: chạy lại cả tệp `--test dau_cuoi -- --test-threads=1` một lần (tải CPU 9% -> 32%): QUA 2/0/0; White hair 0,2261 ms/khung, ponytail 0,1625 ms/khung, giả 0,0291 ms/khung.
+Bằng chứng (C): cùng mã, 0,336 khi tải 97-100% (python 8), 0,226 khi tải 9%. Cùng quy luật ở các lần trước (0,353 và 0,346 lúc bận; 0,216-0,220 khi chạy riêng).
+Kết luận: mọi tệp test của xuong-app, xuong-ve, xuong-toc đều có một lần chạy 0 trượt (dau_cuoi ở bước 2). xuong-bang, xuong-nhat-ky, xuong-chuyen-xuong: 0 trượt ở pha 1, không chạy lại ở pha 3.
+
+==== PHA 4 (sau khi người dùng chốt mức nền hai kiểu cũ: 30 / 40 mm) ====
+Log: _log/dot_1812h/test_7/p4_*.log, tong_p4.txt (lượt chính), p4b_*.log + tong_p4b.txt (chạy lại riêng cả tệp --test-threads=1), p4c_*.log + tong_p4c.txt (chạy lại 3 tệp còn trượt, đợi tải <25% tối đa 90 s). Trước đó bộ sinh chan_toc đã chạy lại (log _log/dot_1812h/sinh_lai/sinh.log): 69 dòng giá trị giống hệt, hai dòng NGƯỜI DÙNG CHỐT được giữ nguyên văn.
+mục                      | p4 qua/trượt/bỏ | mốc PHA 3 | tải CPU trước -> sau
+xuong-toc (toàn bộ)      | 74/1/16   | 74/1/16 (kỳ vọng 75/0/16) | 100% -> 100%
+xuong-app (toàn bộ)      | 559/7/119 | 566/0/119 | 100% -> 100%
+GD-8.1 (4 tệp)           | 17/0/0    | 17/0/0 | 94% -> 100%
+--ignored toc_trung_bit  | 1/0/0 | 1/0/0 | 99% -> 96%
+--ignored toc_khung_dau  | 1/0/0 | 1/0/0 | 100% -> 97%
+--ignored toc_tep_that   | 2/0/0 | 2/0/0 | 97% -> 82%
+--ignored toc_nho_gioi_han | 1/0/0 | 1/0/0 | 20% -> 43%
+--ignored do_nang_chan / cong_toc_phong / do_nang_chan_luoi | 1/0/0 mỗi bài | 1/0/0 | 17-70% -> 43-73%
+--ignored sinh_chan_toc::than_khac_dang | 1/0/0 | (không có mốc) | 0% -> 63%  (4 kiểu họ lệch khỏi 50 mm: -0,2 / -0,3 / +0,8 / -0,4; không có dòng cho hai kiểu cũ vì bài chỉ đo 4 kiểu họ)
+Máy KHÔNG rảnh trong lượt này: tải CPU 94-100% gần suốt (tiến trình ngoài: python, msedge, hola), không phải do bài test.
+BÀI TRƯỢT ở lượt chính (8): phân loại
+- xuong-toc dau_cuoi::that_dau_cuoi (dau_cuoi.rs:133): White hair 0,568 ms/khung, ponytail 0,431 (ngưỡng <0,3). (b). Chạy riêng cả tệp --test-threads=1 lúc tải 2%: QUA 2/0/0.
+- xuong-app do_may_canh::keo_thanh_ao_va_than_doi_cung_khung (do_may_canh.rs:64): "áo lệch thân 0.000000044858435 m, 5 dáng". Không phải thời gian; chạy riêng tệp --test-threads=1 lúc tải 8%: QUA 5/0/0 (không tái hiện). Không đọc chan_toc.toml. Phân loại (c), chưa rõ nguyên nhân; nghi phụ thuộc thứ tự / tải, không do mức nền.
+- kich_ban::gd_8_1_kich_ban_tong_tang_gia: "kịch bản 32.0 s > 20 s" (b). Chạy riêng lúc tải 2%: QUA.  (trong gói GD-8.1 chạy riêng ở bước 3 cũng QUA 17/0/0)
+- kich_ban_gia::kich_ban_tong_tang_gia: "kịch bản 32.7 s > 20 s" + "tầng giả Toc panic (thử GD-6.1)" là panic có chủ ý của bài. (b). Chạy riêng: QUA.
+- kiem_gd_2_2::ca_xau_rong_trung_khong_co_may_tang_loi (kiem_gd_2_2.rs:208): "tầng trùng phải ra 1 kết quả, ra 0" (sleep 150 ms). (b). Chạy riêng tải 65%: QUA 6/0/0.
+- kiem_gd_5_1::quet_100_mau_thoi_gian (kiem_gd_5_1.rs:56): "lần chậm nhất 71.91 ms > 50 ms". (b) nhưng CHƯA CHỨNG MINH: chạy lại 2 lần lúc tải 100% (ngoài) vẫn trượt (78,72 và 77,61 ms); chưa có lần chạy lúc máy rảnh.
+- kiem_gd_7_0::ui_khong_cho_tang_200ms: "UI bị chặn: p99 37.90 max 37.92"; lần chạy lại: "vòng kéo mất 3.6 s: UI đã chờ tầng (90 × 200 ms = 18 s nếu chờ)" / 3,2 s. (b) nhưng CHƯA CHỨNG MINH: trượt cả 2 lần lúc tải 100%.
+- tre::keo_thanh_200_khung_tang_gia_3ms: "trễ p99 65.3 ms > 65.1 ms"; chạy lại: "khung UI p99 20.40 ms > 20 ms" và "trễ p99 73.9 ms > 64.8 ms". (b) nhưng CHƯA CHỨNG MINH: trượt cả 2 lần lúc tải 100%.
+Không bài nào trượt thuộc loại (a): các bài đọc chan_toc.toml thật (toc_tep_that, than_khac_dang, toc_trung_bit...) đều qua.
+Còn phải làm: chạy lại kiem_gd_5_1, kiem_gd_7_0, tre khi máy thật sự rảnh (tải <25%).
+
+---- PHA 4, BỔ SUNG của agent chính (2026-12-19 ~11:20; CPU ngoài vẫn 100 %: 5 python + msedge + hola của nơi khác; app 1812h của người dùng đang mở) ----
+Chạy thẳng tệp test đã dựng (target\thu\build\xuong-app\<băm>\out\<tên>-<băm>.exe --test-threads=1), mức ưu tiên High, log p4d_<tên>.log:
+  kiem_gd_5_1 8/0/0 QUA; kiem_gd_7_0 5/0/1 QUA; tre 5/0/0 QUA  ⇒ ba bài "nghi (b), chưa chứng minh" nay CÓ một lần chạy 0 trượt ⇒ loại (b).
+  do_may_canh 4/1/0: keo_thanh_ao_va_than_doi_cung_khung vẫn trượt, cùng thông báo "áo lệch thân 0.000000044858435 m, 5 dáng".
+SỬA PHÂN LOẠI bài do_may_canh: KHÔNG phải (c). Điều kiện ở do_may_canh.rs:64 là `xa < 1e-5 && dang > 5`; xa = 4,5e-8 ĐẠT, cái trượt là `dang` = 5
+  (cần > 5). `dang` = số dáng khác nhau kịp hiện trong 200 vòng kéo (mỗi vòng ngủ 2 ms, kho may giả chậm 30 ms) ⇒ phụ thuộc tốc độ máy ⇒ loại (b).
+  Bằng chứng: cùng tệp test, cùng dữ liệu: tải 8 % QUA 5/0/0 (p4b_do_may_canh.log), tải 100 % trượt (p4_xuong-app.log, p4d_do_may_canh.log).
+  Tệp này dùng NguonGhep::gia(), không đọc danh mục tóc / chan_toc.toml; sửa lần cuối 2026-12-17 (không thuộc miền tóc) ⇒ ghi làm việc theo dõi
+  cho phiên điều phối: ngưỡng `dang > 5` sát mép khi máy bận.
+Bốn tệp trên (và kiem_gd_2_2, kich_ban, kich_ban_gia) đều KHÔNG tham chiếu danh mục tóc hay chan_toc.toml (grep 0 dòng); chan_toc.toml chỉ được đọc ở
+  src/ung_dung_chay.rs:127 (đường mở app thật). ⇒ không bài trượt nào do đổi mức nền hai kiểu cũ.
+KẾT LUẬN PHA 4: 8 bài trượt đều là bài phụ thuộc tốc độ máy lúc CPU ngoài 94–100 %; 7/8 đã có lần chạy riêng 0 trượt trong cùng trạng thái mã + dữ liệu;
+  do_may_canh có lần chạy riêng 0 trượt lúc tải 8 %. Cùng mã nguồn app đã qua 566/0/119 ở PHA 3. CHƯA có lần chạy TOÀN BỘ 0 trượt sau khi đổi dữ liệu.

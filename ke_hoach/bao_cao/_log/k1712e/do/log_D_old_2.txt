@@ -1,0 +1,27 @@
+[   1.44] xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Dx12)
+[   1.89] do_khung: mốc thân hiện
+[   1.90] do_khung: mốc don
+[   1.91] do_khung: mốc toc_soi
+[   1.95] do_khung: mốc vai
+[   1.98] do_khung: mốc toc_the
+[   2.03] do_khung: mốc mat
+[   2.39] do_khung: mốc da
+[   2.45] do_khung: mốc khung đầu
+[   2.55] kich_ban: OK dòng 1 (1.8 s): cho_xong 300
+[   4.46] do_khung: 61.2 khung/s, dài nhất 26 ms | egui 1.03 giao_dien 0.64 app 0.41 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.31 gpu_ghi 4.61 ve 1.17 cho_man 13.59 [Than 0.1ms/1] [Xuong 64.2ms/1] [Da 0.2ms/1] [Mat 0.1ms/11] [Toc 0.0ms/1] [Vai 253.3ms/1] [Dong 0.0ms/1] [GanDa 30.4ms/11] [Ve 0.0ms/11]
+[   6.46] do_khung: 59.9 khung/s, dài nhất 29 ms | egui 1.11 giao_dien 0.66 app 0.22 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.17 gpu_ghi 0.09 ve 1.18 cho_man 13.76 [Mat 0.1ms/5] [GanDa 12.7ms/5] [Ve 0.0ms/5]
+[   8.48] do_khung: 60.1 khung/s, dài nhất 34 ms | egui 0.99 giao_dien 0.58 app 0.23 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.19 gpu_ghi 0.09 ve 1.30 cho_man 13.76 [Mat 0.0ms/4] [GanDa 11.9ms/4] [Ve 0.0ms/4]
+[   8.56] kich_ban: cho 6 s = 301 khung (50.2 khung/s)
+[   8.56] kich_ban:   trước: clip None 0.00 s, phát=false, khung app 8 | sau: clip None 0.00 s, phát=false, khung app 368
+[   8.56] kich_ban: OK dòng 2 (7.8 s): cho 6
+[   8.63] kich_ban: OK dòng 3 (7.9 s): the Quần áo
+[   8.72] kich_ban: OK dòng 4 (8.0 s): bam Bộ công sở
+[   9.53] kich_ban: OK dòng 5 (8.8 s): cho_xong 600
+[  10.48] do_khung: 60.0 khung/s, dài nhất 21 ms | egui 0.71 giao_dien 0.38 app 0.38 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.37 gpu_ghi 0.12 ve 1.14 cho_man 14.04 [Vai 747.0ms/1] [Ve 0.0ms/1]
+[  12.50] do_khung: 60.0 khung/s, dài nhất 28 ms | egui 0.65 giao_dien 0.34 app 0.34 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.27 gpu_ghi 0.09 ve 1.20 cho_man 14.06 [Mat 0.1ms/9] [GanDa 20.9ms/9] [Ve 0.0ms/9]
+[  12.55] kich_ban: cho 3 s = 165 khung (55.0 khung/s)
+[  12.55] kich_ban:   trước: clip None 0.00 s, phát=false, khung app 427 | sau: clip None 0.00 s, phát=false, khung app 607
+[  12.55] kich_ban: OK dòng 6 (11.8 s): cho 3
+[  12.55] kich_ban: OK dòng 7 (11.8 s): thoat
+[  12.55] kich_ban: xong, 0 dòng lỗi
+[  12.55] kich_ban: cửa sổ thật: 608 khung trong 11.8 s (51.4 khung/s), 0 dòng lỗi — thoát

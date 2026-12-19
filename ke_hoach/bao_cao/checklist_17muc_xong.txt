@@ -1,0 +1,11 @@
+Ghi 17 mục checklist CharMorph (duyệt 2026-12-16), 2026-12-17. Tất cả trạng thái "chưa".
+Mục: KIEM-6.1 6.2; XUAT-9.1 9.2 9.3 9.4; VAI-4.1 4.2; DONG-9.1 9.2 9.3; DA-6.1; MAT-11.1 11.2; GD-10.1 10.2; NGUON-8.1.
+Cách ghi: CHECKLIST.md là file SINH RA từ ke_hoach/cong_cu/muc.txt (README cong_cu: đừng sửa tay), nên thêm 17 dòng vào muc.txt
+(mỗi dòng chèn cuối khối miền của nó) rồi chạy dot.py + viet.py. Phụ thuộc: XUAT-9.2<-9.1; XUAT-9.4,DONG-9.3<-GD-10.1; MAT-11.1<-KIEM-6.1; MAT-11.2<-DA-6.1.
+Ghi chú: VAI-4.1/4.2 "làm sau ao_xong.txt". Ghi chú "chờ người dùng trả lời câu hỏi phạm vi": KHÔNG mục nào, vì 4 câu hỏi
+phạm vi (nhiều nhân vật, texture da, công cụ soạn nhân vật, alt topology) thuộc Bậc 4, không nằm trong 17 mục.
+Không cần cổng/biên bản cho mục "chưa" (dong_bo chỉ đọc biên bản có sẵn). Không đụng kiem/cong/*.toml, biên bản, mã.
+Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/CHECKLIST.truoc_17muc.md; ke_hoach/cong_cu/muc.txt.truoc_17muc_2026-12-17.
+dong_bo.sh trước: rc=0; xong 324 | chờ kiểm 0 | đang 0 | chưa 0 | bỏ 18 | tổng 342.
+dong_bo.sh sau:   rc=0; xong 324 | chờ kiểm 0 | đang 0 | chưa 17 | bỏ 18 | tổng 359 (bảng miền: tổng 341 = 359 - 18 bỏ).
+Lưu ý: dong_bo.sh KHÔNG tự sinh lại CHECKLIST khi không có biên bản đổi; việc sinh lại do dot.py + viet.py. Đợt: 2 đợt (đợt 0: 12 mục, đợt 1: 5 mục); đường găng DA-6.1 -> MAT-11.2.

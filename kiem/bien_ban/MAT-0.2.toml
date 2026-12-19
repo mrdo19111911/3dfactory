@@ -1,0 +1,52 @@
+id = "MAT-0.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+
+[so_do]
+xuong_mat = "test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s"
+xuong_mat_hinh = "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+xuong_mat_xuong = "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+xuong_mat_vung = "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+xuong_mat_khop = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+xuong_mat_tach = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+xuong_mat_song = "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+xuong_mat_nep = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+doc_tests = "8 crate: test result: ok. 0 passed; 0 failed (không có doc-test)"
+tong_test = 70
+exit = "8/8 EXIT 0, chạy từng crate, không --workspace"
+canh_bao_code = 0                 # chỉ cảnh báo manifest gốc unused workspace dependency `xuong-nguon` (LOI-0.1)
+module_muc_2 = "đủ: hinh {trac_dia, khung_dinh, truot, phong, xoay, khep, chuyen_dang}; xuong {rigify, duong, lop, rai, trong_so, cat, cay}; vung {chung, may, mi, nhan_cau, mui, ma, moi, ham, luoi}; khop {khop_l3, sua, phoi_hop}; tach {tach, loc, xuong_phu}; song {nhin_theo, chop, liec, am_vi, viseme, dong_phat}; nep {vung_nep, trong_so_nep, nen_canh}; xuong-mat {bang_arkit, cong_thuc, ap, kha_nang, bien_do, doi_xung, tron, nuong, vrm_preset}; mỗi crate có kieu.rs + gia.rs"
+chu_ky_muc_3 = "nhin_theo(diem: Vec3, mat_l: &Trs, mat_r: &Trs) -> [f32; 8]; chop(t: f32, seed: u64, w: &mut TrongNut); viseme(am_vi: &[(AmVi, f32, f32)], fps: f32) -> Vec<TrongNut>; nep(w: &TrongNut, nen_canh: Option<&[f32]>) -> DoDamNep (= [f32; 8]) — đúng mục 3"
+vung_mat = "8 struct VungMay/Mi/NhanCau/Mui/Ma/Moi/Ham/Luoi cài đủ 5 hàm VungMat; chung::tam_vung_phu_du_52_num xanh; mỗi vùng có test chạy trên đầu giả"
+phu_thuoc = "hinh: kieu; xuong/vung/khop: kieu, mat, mat-hinh; tach/song/nep: kieu, mat (+ glam workspace ở cả 8) = đúng bảng KIEN_TRUC mục 1; không crate tầng 3 nào phụ thuộc nhau; không phụ thuộc miền khác; không crate ngoài lạ"
+lib_rs = "8/8 chỉ //! + pub mod"
+file_dai_nhat = "xuong-mat/src/gia.rs 192 dòng; crate con dài nhất xuong-mat-vung/src/chung.rs 119"
+ham_dai_nhat = "xuong-mat-vung chung::dung_mac_dinh 44 dòng (238 hàm đã đếm, tất cả < 100)"
+todo_unimplemented_panic = "0 todo!/unimplemented!/panic! trong 8 crate"
+kieu_loi_dinh_nghia_lai = "0: Ke bọc xuong_kieu::ke_dinh; khung_dinh::phap_tuyen bọc lbs::phap_tuyen; cat::cat_k bọc Da::cat_k (quyết định #13 KIEN_TRUC)"
+
+ly_do = """
+cargo test -p <crate> xanh cho cả 8 crate MAT (70 test, chạy từng crate). Đủ mọi module mục 2 ở 8 crate, mỗi crate có
+lib/kieu/gia, lib.rs chỉ khai báo; chữ ký công khai mục 3 (tron, nuong, nhin_theo, chop, viseme, nep, trait VungMat ×8 vùng)
+có và có thân giả chạy được, không todo!/unimplemented!/panic!. Phụ thuộc Cargo.toml đúng bảng tầng; kiểu lõi lấy từ
+xuong-kieu (qua xuong_mat::kieu), các hàm trùng lõi chỉ là lớp bọc. File < 200 dòng, hàm < 100 dòng. Mỗi crate con thử
+độc lập trên đầu giả/lưới giả của chính nó hoặc của xuong-mat::gia (cùng miền, tầng thấp hơn).
+"""
+
+ghi_chu = [
+  "Cả 8 Cargo.toml khai glam (workspace) — KIEN_TRUC mục 1 không ghi crate ngoài cho MAT; glam là nền của xuong-kieu, đã có trong Cargo.lock; trong code chỉ dùng ở test (xuong-mat-hinh/src/khung_dinh.rs:30). Không vi phạm 'crate lạ', nhưng có thể chuyển sang [dev-dependencies] hoặc bỏ.",
+  "Còn .expect/.unwrap ngoài test có thể panic với đầu vào rỗng: xuong-mat-xuong/src/rai.rs:18 (đường rỗng), xuong-mat-xuong/src/duong.rs:21 (đỉnh không láng giềng — thực tế không xảy ra khi kc hữu hạn). Trong gia: xuong-mat-khop/src/gia.rs:20, xuong-mat-vung/src/gia.rs:10. Không phải panic! trong thân giả; mục 4.2/4.3 nên trả rỗng/Result.",
+  "VungMat::theo() của vùng giả tham chiếu tên xương ('mi.L', 'nhan_cau.L') chưa có trong danh sách xương giả — chấp nhận ở khung, MAT-5.x phải khớp tên thật.",
+  "song::kieu::AmVi là bộ âm vị rút gọn GIẢ (chờ câu hỏi mở 4); Viseme 15 tên OVR.",
+  "Yêu cầu gửi miền khác cụ thể (có chữ ký): mat_gui_loi.md nêu NhomTrongSo, KhopRigify (chữ ký + bất biến), ghi 'Da CSR không giới hạn (cat_k)' đã có ở lõi; mat_gui_loi.md và mat_gui_nguon.md đều nêu 93 nhóm trọng số vùng đầu giữ riêng, KHÔNG gộp vào head.",
+  "Manifest gốc cảnh báo unused workspace dependency `xuong-nguon` (thuộc LOI-0.1).",
+]
+
+lenh = [
+  "cd D:\\single-person-v4\\xuong && for c in xuong-mat xuong-mat-hinh xuong-mat-xuong xuong-mat-vung xuong-mat-khop xuong-mat-tach xuong-mat-song xuong-mat-nep; do cargo test -p $c; done   # tuần tự, một lệnh cargo một lúc",
+  "python -I <scratch>\\kiem_mat01\\dem_ham.py  # đếm dòng hàm",
+  "wc -l crates/xuong-mat*/src/*.rs ; grep todo!|unimplemented!|panic!|expect|unwrap crates/xuong-mat*/src",
+  "đọc lib.rs, kieu.rs, Cargo.toml của 8 crate; grep chữ ký pub fn mọi module",
+  "scratch = C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\365154307367\\scratchpad (log: kiem_mat01\\test.log)",
+]

@@ -1,0 +1,2 @@
+Cay 1712d SACH: luc 14:03:41 ngay 2026-12-17 khong con tien trinh cargo/rustc nao cua toi (tasklist: 0 dong cargo/rustc).
+Cac cong da xong: build, test trong/ignored, cong nhanh+day-du, GD-2.3, DA-1.9, dong_bo, chay lai cac truot (tho, thu_vien, do_may_that, de_dung_toc_song, VAI-2.7, DA-1.9, GD-2.3). Ket luan KHONG_DAT (VAI-2.7). Bao cao: kiem_1712d_cong.txt. Cay ma duoc mo khoa.

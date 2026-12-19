@@ -1,0 +1,124 @@
+id = "DONG-1.1"
+ten = "Huong + xoay the gioi + tra xuong"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+lenh = [
+  "cargo test -p xuong-dong --test huong --test xoay_tg --test tra_xuong -- --nocapture   (trong D:\\single-person-v4\\xuong, khong --workspace, khong target rieng)",
+  "cargo test -p xuong-dong --test kiem_1_1 -- --nocapture   (test rieng cua agent kiem: crates/xuong-dong/tests/kiem_1_1.rs, 294 dong)",
+  "wc -l crates/xuong-dong/src/{huong,xoay_tg,tra_xuong}.rs crates/xuong-dong/tests/{huong,xoay_tg,tra_xuong}.rs",
+  "doc doi chieu: bo_xuong/_dong_xoay.py, vang_py/_sinh_dong_xoay.py + _sinh_dong_chung.py (cach sinh golden), vang/dong/KHOA.md (xoay.npz), xuong-kieu/src/{khung,chuyen_dong,dong_hoc}.rs",
+]
+
+[so_do]
+# --- test cua tac gia (15/15 xanh) ---
+test_tac_gia_qua = 15             # huong 6, tra_xuong 4, xoay_tg 5
+test_tac_gia_truot = 0
+tg_vang_don_vi_huong = 2.220446049250313e-16
+tg_vang_truc_gap = 2.220446049250313e-16   # 20 ca loi khop
+tg_vang_q_truc = 4.440892098500626e-16
+tg_dau_nghi_f32 = 5.245208734017126e-8
+tg_the_gioi_d_vs_fk_loi = 1.1696630815016817e-6
+tg_bat_bien_roll_f64 = 1.3322676295501878e-15
+tg_bat_bien_roll_qua_cd_f32 = 4.231294983836342e-8
+tg_vang_xoay_tg_thuan_f64 = 3.4416913763379853e-15
+tg_vang_xoay_tg_f32_vi_tri_m = 2.0906216918747944e-7
+# --- test rieng cua agent kiem (4/4 xanh): tu nap xoay.npz, tu dung khung tu vao.<k>.khung.*, FK f64 tu viet ---
+kiem_test_qua = 4
+kiem_test_truot = 0
+kiem_vang_f64_max = 3.4416913763379853e-15          # xoay_the_gioi, dat_delta (tuan tu cha truoc con tu cd_truoc), dat_tinh_tien_tg; 3 khung h0_ngon/h1_ngon/h0_thieu x 6 khung hinh; nguong < 1e-9
+kiem_vang_f32_vi_tri_m = 7.603555816082519e-7       # qua ChuyenDong f32 + FK loi xuong_kieu; nguong 2e-5
+kiem_vang_f32_huong_rad = 7.860980444616269e-7      # goc cot Y the gioi; nguong 1e-4
+kiem_q_cd_lech_don_vi = 5.960464477539063e-8
+kiem_the_gioi_d_vs_fk_loi = 7.748603818580335e-7    # nguong 1e-5
+kiem_chuoi4_tinh_chat_xoay = 1.3322676295501878e-15 # 10 chuoi 4 xuong roll ngau nhien, nghi khong thang hang
+kiem_chuoi4_tinh_tien = 1.734723475976807e-16
+kiem_bat_bien_roll_12_hat = 2.1649348980190553e-15  # khung h0_ngon, chuoi lenh rieng (xoay_the_gioi moi xuong + dat_delta 1/5 xuong + dat_tinh_tien_tg 3 xuong)
+kiem_truc_chuan_R0_lech = 4.195612046675734e-8      # |xoay_nghi (truc chuan) - R0 f32 tho|
+kiem_lech_golden_R0_chuan = 1.347695338660415e-7    # xoay_the_gioi qua R0 truc chuan, so FK golden f64
+kiem_lech_golden_R0_tho = 1.4077099996789855e-7     # neu dung R0 f32 tho
+kiem_q_lech_don_vi_neu_R0_tho = 7.054783424109701e-9
+# --- kich thuoc ---
+dong_src = { huong = 99, xoay_tg = 168, tra_xuong = 44 }   # deu < 200
+dong_tests = { huong = 111, xoay_tg = 299, tra_xuong = 104 } # xoay_tg.rs 299/300 SAT TRAN
+ham_dai_nhat_src = "< 30 dong (fk_thuan ~20)"
+he_truc = "TRUOC=(0,0,1), TRAI=(1,0,0), LEN=(0,1,0) - khop ra.TRUOC/TRAI/LEN va assert rieng"
+
+ly_do = "Test tac gia 15/15 xanh. Test doc lap cua agent kiem 4/4 xanh: tu nap xoay.npz, tu dung khung tu vao.<k>.khung.*, FK f64 tu viet (khong dung fk_thuan), so 3 ham xoay_the_gioi/dat_delta/dat_tinh_tien_tg voi ra.<k>.<ham>.the_gioi.* tren 3 khung: f64 thuan 3.4e-15 (< 1e-9); qua ChuyenDong f32 + FK loi: vi tri 7.6e-7 m (<= 2e-5), huong 7.9e-7 rad (<= 1e-4). Tinh chat tren chuoi 4 xuong tu dung (roll bat ky, nghi khong thang hang): huong = q*nghi, cha khong doi, con quay theo quanh dau xuong, hai lan cha->con dung thu tu (xoay_the_gioi: qp*qc; dat_delta cha->con: D_con tuyet doi, con->cha: D_cha*D_con), dat_tinh_tien_tg cha dung yen -> doi dung v, cha da xoay D -> doi D*v (dung nghia Python) - tat ca <= 1.4e-15. Bat bien roll 12 hat 2.2e-15. the_gioi_d vs FK loi 7.7e-7 (<= 1e-5). Thieu xuong -> LoiDong::ThieuXuong dung ten (ca bo hips bat buoc lan 4 ten bo cua h0_thieu; can() neu du ten theo thu tu). Quaternion dau ra chuan hoa (f64 ~1e-16, cd f32 6e-8). File src < 200 dong, ham ngan. Doc doi chieu tung ham voi _dong_xoay.py: dung quy uoc q nhan SAU xoay nghi, xoay_the_gioi = (R0^T v, w), delta_cha tich goc truoc, dat_delta = R0^T Dc^T D R0, dat_tinh_tien_tg = R_cha^T v; he truc glTF dung C cua vang_py/chung.py."
+
+luu_y = """
+1. tests/xoay_tg.rs cua tac gia dai 299 dong (tran 300): them bat ky test nao vao day se vuot - nen tach file.
+2. huong::xoay_nghi truc chuan hoa phan xoay cua nghi f32 o f64: lech so voi R0 f32 tho chi 4.2e-8; do lech golden khi di qua R0 chuan 1.35e-7 vs R0 tho 1.41e-7 (tot hon chut). Loi ich chinh: q cuc bo cua xoay_the_gioi giu don vi o f64 (R0 tho lam |q|-1 ~7e-9). KHONG lam lech FK loi/Python dang ke (<< 2e-5 m / 1e-4 rad). Luu y nho: the_gioi_d/KhungD::tu_khung dung nghi f32 THO (khong truc chuan) trong khi delta_cha/dat_delta dung R0 truc chuan - khong nhat quan ve nguyen tac nhung lech ~1e-7, chap nhan duoc.
+3. dat_tinh_tien_tg giu dieu kien tien quyet nhu Python: chi dung khi to tien dung yen; neu cha da xoay D thi dau xuong doi D*v chu khong phai v (agent kiem da do: dung D*v). Muc sau goi ham nay sau khi xoay cha can biet dieu nay.
+4. tra_xuong::can bo qua tham so dong_tac (LoiDong::ThieuXuong chi mang danh sach ten) - mat ten dong tac trong thong bao loi so voi Python. Khong anh huong tieu chuan.
+5. Ban Rust lam MOT khung f moi lan goi (Python ho tro f=None/lat cat) - dung thiet ke muc 3.
+6. Golden h0_thieu chi bo 4 ten khong bat buoc; agent kiem tu them ca bo hips (bat buoc) de kiem ThieuXuong.
+7. Canh bao workspace 'unused workspace dependency xuong-nguon' khong lien quan DONG.
+"""
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong --test huong --test xoay_tg --test tra_xuong -- --nocapture
+warning: unused workspace dependency `xuong-nguon`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running tests\\huong.rs
+running 6 tests
+test don_vi_huong_tinh_chat ... ok
+test truc_gap_va_q_truc_tinh_chat ... ok
+don_vi + huong: lệch golden max = 2.220446049250313e-16
+truc_gap: lệch golden max = 2.220446049250313e-16, 20 ca lỗi khớp
+test hang_huong_gltf ... ok
+test vang_don_vi_huong ... ok
+test vang_truc_gap ... ok
+q_truc: lệch golden max (từng thành phần) = 4.440892098500626e-16
+test vang_q_truc ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\\tra_xuong.rs
+running 4 tests
+test theo_ben_doi_dung ... ok
+test thieu_xuong_bao_dung_ten ... ok
+test du_xuong_tra_dung ... ok
+h0_ngon: chi_so khớp 53 tên; dau_nghi lệch max = 5.245208734017126e-8 (nghỉ ép f32)
+h1_ngon: chi_so khớp 53 tên; dau_nghi lệch max = 5.245208734017126e-8 (nghỉ ép f32)
+h0_thieu: chi_so khớp 19 tên; dau_nghi lệch max = 5.245208734017126e-8 (nghỉ ép f32)
+test vang_chi_so_dau_nghi ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\\xoay_tg.rs
+running 5 tests
+the_gioi_d vs FK lõi: lệch max = 1.1696630815016817e-6
+test fk_f64_trung_fk_loi ... ok
+test dat_delta_khu_hoi_va_tinh_tien ... ok
+xoay_the_gioi: hướng = q·nghỉ lệch f64 1.1102230246251565e-15, qua f32 4.562115363260233e-8
+test xoay_the_gioi_dua_huong_dung_va_keo_con ... ok
+bất biến roll 10 hạt: f64 lệch max = 1.3322676295501878e-15 m, qua cd f32 = 4.231294983836342e-8 m, so chéo 10 hạt
+test bat_bien_roll_10_hat ... ok
+golden xoay.npz: thuần f64 lệch max = 3.4416913763379853e-15; qua cd f32: vị trí 2.0906216918747944e-7 m, xoay 1.7289123099839543e-7
+test vang_xoay_tg_ba_khung ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+$ cargo test -p xuong-dong --test kiem_1_1 -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.21s
+     Running tests\\kiem_1_1.rs
+running 4 tests
+chuỗi 4 xương: tính chất xoay lệch max 1.3322676295501878e-15, tịnh tiến 1.734723475976807e-16
+test kiem_tinh_chat_chuoi4 ... ok
+h0_ngon xoay_the_gioi: f64 2.914335439641036e-15, f32 vị trí 4.217589490984608e-7 m, hướng 6.759939326175434e-7 rad
+trực chuẩn: |R0_chuan − R0_f32| max 4.195612046675734e-8; lệch golden với R0 chuẩn 1.347695338660415e-7, với R0 thô 1.4077099996789855e-7; |q|−1 nếu R0 thô 7.054783424109701e-9
+test kiem_truc_chuan_xoay_nghi ... ok
+h0_ngon dat_delta: f64 3.4416913763379853e-15, f32 vị trí 4.217589490984608e-7 m, hướng 7.860980444616269e-7 rad
+bất biến roll 12 hạt (khung h0_ngon, lệnh của agent kiểm): 2.1649348980190553e-15
+h0_thieu bỏ 4 tên, trong đó bắt buộc: []
+test kiem_bat_bien_roll_va_thieu_xuong ... ok
+h0_ngon dat_tinh_tien_tg: f64 1.5543122344752192e-15, f32 vị trí 2.631157388632843e-7 m, hướng 2.2940046069533655e-7 rad
+h0_ngon the_gioi_d vs FK lõi: 4.768371579810804e-7
+h1_ngon xoay_the_gioi: f64 2.220446049250313e-15, f32 vị trí 7.603555816082519e-7 m, hướng 7.858155294320314e-7 rad
+h1_ngon dat_delta: f64 2.55351295663786e-15, f32 vị trí 3.4239757273901716e-7 m, hướng 6.391886052348489e-7 rad
+h1_ngon dat_tinh_tien_tg: f64 1.4432899320127035e-15, f32 vị trí 2.9120164435347817e-7 m, hướng 3.057462651831399e-7 rad
+h1_ngon the_gioi_d vs FK lõi: 7.748603818580335e-7
+h0_thieu xoay_the_gioi: f64 1.7763568394002505e-15, f32 vị trí 4.877055914676021e-7 m, hướng 3.908537938774849e-7 rad
+h0_thieu dat_delta: f64 1.887379141862766e-15, f32 vị trí 3.752044487326245e-7 m, hướng 3.908537938774849e-7 rad
+h0_thieu dat_tinh_tien_tg: f64 1.2212453270876722e-15, f32 vị trí 3.691454059095989e-7 m, hướng 2.88559745714622e-7 rad
+h0_thieu the_gioi_d vs FK lõi: 4.172325134277344e-7
+TỔNG golden: f64 3.4416913763379853e-15, f32 vị trí 7.603555816082519e-7 m, hướng 7.860980444616269e-7 rad, |q|-1 cd max 5.960464477539063e-8
+test kiem_vang_ba_ham_ba_khung ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+"""

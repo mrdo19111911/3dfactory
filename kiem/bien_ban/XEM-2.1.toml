@@ -1,0 +1,192 @@
+id = "XEM-2.1"
+vong = 5
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 10 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot10/"
+chat_luong = "Không đổi kết luận. kiem_xem_2_1_v3 đỏ khi chạy song song là do THIẾT KẾ TEST, không phải lỗi ngoai_man.rs."
+ly_do = "kiem_xem_2_1_v3 chạy song song mặc định: đỏ 3/3 (ứng dụng 0 nhận Err), --test-threads=1: xanh 3/3. Nguyên nhân: ve_ngoai giữ MỘT bộ kho dùng chung cả tiến trình (static CHUNG, ngoai_man.rs:223), trần SO_KHO_VE_NGOAI_TOI_DA = 8 kho; test vuot_so_kho tạo 12 ứng dụng làm thu hồi kho của test xen_ke (5 ứng dụng) chạy cùng lúc. Hành vi này đúng như tài liệu (Err rõ ràng, không ảnh sai). Đã thêm khoá tuần tự (Mutex) trong kiem_xem_2_1_v3.rs: song song xanh 3/3. Cổng XEM-2.1 chạy ngoai_man + kiem_xem_2_1, KHÔNG chạy v2/v3 và không dùng --test-threads=1, nên cổng không thấy lỗi này."
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_xem_2_1_v3 (3 lần song song đỏ trước sửa, 3 lần xanh sau sửa)",
+  "cargo test -p xuong-ve --offline --test kiem_xem_2_1_v3 -- --test-threads=1 (3 lần xanh)",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "Chưa có test: so ảnh cửa sổ ẩn với ve_ngoai (tiêu chí 0,1 %); huỷ rồi tạo lại ứng dụng cùng địa chỉ (rò tối đa 8 kho).",
+]
+
+[so_do]
+kiem_xem_2_1_v3 = "3 passed (song song, sau sửa khoá)"
+
+[vong_4]
+id = "XEM-2.1"
+vong = 4
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = """
+agent kiểm độc lập đợt 6 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot6_ve_{a,b,c}.rs, xuong-app/tests/kiem_dot6_app.rs, xuong-bang/tests/kiem_dot6_bang.rs. Ảnh/log: kiem/anh_moi/kiem_dot6/.
+"""
+chat_luong = """
+Khá. ngoai_man.rs gọn, thông báo Err nêu rõ nguyên nhân; LFU giữ được kho ứng dụng dùng nhiều.
+"""
+ly_do = """
+Lưới bị tự dọn: dùng lại → Err 'đã bị TỰ DỌN' (không ảnh trống); sau Err bộ vẽ vẫn vẽ được ứng dụng khác; tu_don(false) vẫn vẽ lưới dự phòng (kiem_dot6_ve_b::luoi_bi_tu_don_dung_lai_ra_err_khong_ra_anh_trong). Đã sửa test cũ kiem_xem_2_1_v2::giu_luoi_ngoai_canh (bỏ #[ignore], chờ Err chứa 'DỌN') vì hành vi mới đúng kế hoạch (Err rõ ràng thay ảnh trống). 12 ứng dụng (> 8 kho): 0 ảnh sai; ứng dụng dùng nhiều (2 nóng + 14 nguội đi qua) 0 Err/28 lượt; kho ≤ 8. NHƯNG nếu 12 ứng dụng gọi vòng tròn mà KHÔNG tự tải lại thì sau vòng 1 cả 12 đều Err (84 Err/96 lời gọi) — 'không Err vĩnh viễn' chỉ đúng với ứng dụng biết tải lại khi nhận Err (mô hình đó: 0 ca hỏng, 67 lần tải lại/96). Xếp NHẸ (giới hạn tài liệu hoá, có cảnh báo), không trượt tiêu chí XEM-2.1.
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_dot6_ve_b -- --nocapture --test-threads=1",
+  "  test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.66s",
+  "cargo test -p xuong-ve --offline --test kiem_xem_2_1_v2 -- --include-ignored",
+  "  test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "cargo test -p xuong-ve --offline --test kiem_xem_2_1_v3",
+  "  test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.55s",
+]
+ghi_chu = "Vòng cũ giữ trong [vong_3] trở xuống. Cổng đợt 6: xem 28/32 đạt, gd 18/27 đạt."
+
+[vong_4.so_do]
+tu_don_dung_lai="Err rõ"
+muoi_hai_ung_dung_khong_tai_lai="84 Err/96, 0 sai"
+muoi_hai_ung_dung_tai_lai_khi_err="0 hỏng, 67 lần tải lại"
+ung_dung_nong_err="0/28"
+
+[[vong_4.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/ngoai_man.rs:150 (SO_KHO_VE_NGOAI_TOI_DA = 8)"
+mo_ta = """
+12 ứng dụng gọi vòng tròn không tải lại: mọi ứng dụng Err vĩnh viễn từ vòng 2 (84/96). Chỉ ứng dụng tải lại khi nhận Err hoặc dùng nhiều mới sống. Nên tăng trần hoặc cho cấu hình.
+"""
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_dot6_ve_b muoi_hai -- --nocapture"
+
+[vong_3]
+id = "XEM-2.1"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Chạy lại kiem_xem_2_1.rs, kiem_xem_2_1_v2.rs (kể cả --ignored), ngoai_man.rs; thêm crates/xuong-ve/tests/kiem_xem_2_1_v3.rs (3 test mới: A/B/A, vượt số kho, 2 luồng)."
+chat_luong = "Khá. Cách sửa vòng 2 (kho riêng theo ứng dụng, LRU tối đa 8, Err rõ khi kho bị bỏ, id không trùng giữa các kho) đúng hướng; ngoai_man.rs 225 dòng."
+ly_do = """
+ve_ngoai xen kẽ A/B/A: ĐÃ HẾT lỗi vòng 2 (kiem_xem_2_1_v2 --ignored: hai_ung_dung_song_lau_xen_ke → '[xen_ke] A lần 2 so với lần 1: 0 điểm lệch; B: 0'). Ca mới: 5 ứng dụng sống lâu xen kẽ 6 vòng × 4 thứ tự khác nhau (A,B,A,B,A / 0..4 / ngược / xáo): mọi ảnh == ảnh chuẩn riêng của ứng dụng đó, 0 ảnh sai, 0 Err; 2 luồng, mỗi luồng 1 ứng dụng xen kẽ 40 lần → 0 ảnh sai. Vượt số kho tối đa (12 ứng dụng > 8) gọi tuần tự vòng tròn: 0 ảnh sai im lặng, 48/48 lời gọi nhận Err rõ ràng ('kho … bị bỏ …').
+HẠN CHẾ CÒN LẠI giu_luoi_ngoai_canh (--ignored, vẫn đỏ): ứng dụng giữ 1 lưới NGOÀI cảnh rồi thay cả cảnh sang lưới mới → don_kho coi là ứng dụng mới và dọn lưới dự phòng; dùng lại → ảnh TRỐNG, KHÔNG lỗi/cảnh báo. Đánh giá: NHẸ. Chỉ ảnh hưởng ve_ngoai (không phải cửa sổ, không phải NgoaiMan::moi + tu_don(false)); ứng dụng hiện tại (xuong-app, ảnh nhỏ thư viện) luôn đưa mọi lưới đang dùng vào cảnh và gọi 'bo' tường minh; cách tránh có sẵn (NgoaiMan::moi + tu_don(false), đã ghi trong doc đầu tệp). Điểm chưa tốt: lỗi im lặng (ảnh trống) thay vì Err như trường hợp kho bị bỏ.
+"""
+lenh = [
+  "cargo test --offline -p xuong-ve --test kiem_xem_2_1_v2 --test kiem_xem_2_1 --test ngoai_man -- --include-ignored --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  kiem_xem_2_1: test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.65s",
+  "  kiem_xem_2_1_v2 (--include-ignored): test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.48s   (đỏ: giu_luoi_ngoai_canh — hạn chế đã biết; hai_ung_dung_song_lau_xen_ke nay ok)",
+  "cargo test --offline -p xuong-ve --test kiem_xem_2_1_v3 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  kiem_xem_2_1_v3: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.43s",
+]
+ghi_chu = """
+- Giữ nguyên vòng 2 trong [vong_2] và vòng 1 trong [vong_1].
+- Cổng xem.toml XEM-2.1 chạy `--test ngoai_man --test kiem_xem_2_1` (chưa gồm v2/v3).
+"""
+
+[vong_3.so_do]
+xen_ke_5_ung_dung_anh_sai = 0
+vuot_8_kho_12_ung_dung = "48 Err rõ, 0 sai im lặng"
+hai_luong_40_lan = "0 sai"
+giu_luoi_ngoai_canh = "còn (nhẹ)"
+
+[[vong_3.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/ngoai_man.rs:38 (don_kho)"
+mo_ta = "giu_luoi_ngoai_canh còn: thay cả cảnh khi ứng dụng giữ lưới ngoài cảnh → lưới dự phòng bị dọn, dùng lại ra ảnh TRỐNG không báo lỗi. Nên trả Err (như nhánh kho_moi) hoặc không dọn lưới do ứng dụng tự tải ngoài cảnh."
+tai_hien = "cargo test --offline -p xuong-ve --test kiem_xem_2_1_v2 giu_luoi_ngoai_canh -- --ignored --nocapture"
+
+[[vong_3.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/ngoai_man.rs:150 (SO_KHO_VE_NGOAI_TOI_DA = 8)"
+mo_ta = "≥ 9 ứng dụng sống lâu gọi vòng tròn → LRU thay thế liên tục (thrash): MỌI lời gọi nhận Err (48/48 ở 12 ứng dụng) dù từng ứng dụng đều hợp lệ; hợp lý nhưng không phục hồi được nếu ứng dụng không tải lại lưới. Nên tăng hạn hoặc cho cấu hình."
+tai_hien = "cargo test --offline -p xuong-ve --test kiem_xem_2_1_v3 vuot_so_kho -- --nocapture"
+
+[vong_2]
+id = "XEM-2.1"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-ve/tests/kiem_xem_2_1.rs (vòng 1, 234 dòng, KHÔNG sửa) + kiem_xem_2_1_v2.rs (vòng 2, ~295 dòng)."
+chat_luong = "Khá. ngoai_man.rs 140 dòng, hàm dài nhất 28 dòng; kho_luoi.rs 237 dòng, hàm dài nhất 31; lib.rs chỉ khai báo/pub use. Cách sửa mới gọn: guard Drop (CoDangVe) cho cờ gọi lồng, và don_kho dọn theo mốc id (không dựa địa chỉ). Đổi lại có hai hạn chế thiết kế mới (xem lỗi bên dưới)."
+ly_do = """
+Hai lỗi vòng 1 ĐÃ HẾT. (1) Rò kho lưới: kho_luoi_khong_ro_khi_ung_dung_tam_cung_dia_chi in 'sau 20 ứng dụng tạm: kho giữ 5 lưới (đúng = 5)'; thử thêm 30 ứng dụng tạm xen số lưới 1..4 → kho luôn đúng số lưới của ứng dụng cuối; 12 ứng dụng tạm có ẢNH vật liệu → kho 1 lưới + 1 ảnh (ảnh cũng được dọn, ảnh của vật liệu đang dùng không bị dọn nhầm); ứng dụng sống lâu thay cảnh 40 lần (tự bo hoặc không) kho ≤ 2 lưới mọi lần. (2) Cờ DANG_VE: panic_giua_chung in 'cùng luồng = Ok(()); luồng khác = Ok(())'; thử thêm 4 lần panic liên tiếp xen ảnh bình thường trên CÙNG luồng, ảnh sau panic trùng tham chiếu 0 điểm; panic SAU khi đã tải lưới (ứng dụng tải 1 lưới rồi hoảng) → lưới mồ côi được dọn ở ứng dụng tạm kế tiếp (kho 2 lưới sau 6 vòng, đúng); gọi lồng trả Err và cờ được trả (ve tiếp trên cùng luồng OK); lỗi cỡ (0xN) không để cờ treo.
+Hệ quả cách sửa mới: thay TOÀN BỘ lưới trong một khung (tự bo cũ hoặc không bo): kho còn đúng lưới mới, ảnh trùng tham chiếu (bộ vẽ mới + ứng dụng mới) 0 điểm, các khung sau ổn định. Ứng dụng giữ lưới ngoài cảnh khi cảnh vẫn dùng lưới cũ + thêm lưới mới: lưới dự phòng CÒN. Hai hạn chế (xem lỗi): lưới dự phòng ngoài cảnh bị dọn nếu ứng dụng thay cả cảnh; hai ứng dụng sống lâu xen kẽ qua ve_ngoai chung làm ứng dụng trước mất lưới (ảnh sai lặng lẽ). Cả hai đều có chú thích 'tự quản lý bằng NgoaiMan::moi' trong doc đầu ngoai_man.rs → tôi xếp 'nhẹ'/'vừa' và KHÔNG coi là trượt tiêu chí XEM-2.1; để người quyết định có cần sửa không. Hai test hạn chế đặt #[ignore] (chạy bằng --ignored) để không làm đỏ bộ test.
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_xem_2_1_v2 --test kiem_xem_2_1 --test kiem_xem_2_3 --test ngoai_man --no-fail-fast -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong; log kiem/anh_moi/kiem_dot4/log/xem21.txt, xem62_84.txt)",
+  "  tests\\kiem_xem_2_1.rs      test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.87s",
+  "  tests\\kiem_xem_2_1_v2.rs   test result: ok. 5 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 1.68s",
+  "  tests\\kiem_xem_2_3.rs      test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.98s",
+  "  tests\\ngoai_man.rs         test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.87s",
+  "  chạy hạn chế: cargo test -p xuong-ve --offline --test kiem_xem_2_1_v2 -- --ignored  → 2 failed (giu_luoi_ngoai_canh, hai_ung_dung_song_lau_xen_ke_qua_ve_ngoai_chung)",
+]
+ghi_chu = """
+- Giữ nguyên phần vòng 1 trong [vong_1] bên dưới (bản sao: kiem/anh_moi/kiem_dot4/XEM-2.1_vong1_sao_luu.toml).
+- Ngưỡng thời gian không áp dụng cho mục này.
+- Cổng xem.toml XEM-2.1 chạy `--test ngoai_man --test kiem_xem_2_1` nhưng chưa thêm kiem_xem_2_1_v2; mo_ta của cổng còn ghi 'biên bản TRƯỢT' (cũ).
+"""
+
+[vong_2.so_do]
+kho_sau_20_ung_dung_tam = 5
+kho_sau_30_ung_dung_tam_so_luoi_doi = "đúng số lưới của ứng dụng cuối"
+anh_va_luoi_sau_12_ung_dung_co_anh = "1 lưới, 1 ảnh"
+panic_cung_luong_ve_tiep = "Ok, ảnh trùng tham chiếu 0 điểm (4/4 lần)"
+thay_toan_bo_luoi_lech_diem = 0
+
+[[vong_2.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/ngoai_man.rs:38"
+mo_ta = "don_kho dọn mọi lưới/ảnh cũ mà cảnh không dùng khi khung tải lưới mới và cảnh không dùng lưới cũ nào. Ứng dụng giữ một lưới ngoài cảnh (ví dụ kiểu tóc dự phòng) rồi thay cả cảnh sang lưới mới sẽ bị mất lưới dự phòng; dùng lại cho ảnh TRỐNG (không lỗi, không cảnh báo)."
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_xem_2_1_v2 giu_luoi_ngoai_canh -- --ignored --nocapture → '[du_phong b] ... dùng lại → ảnh TRỐNG (lưới bị dọn)'"
+
+[[vong_2.loi]]
+muc = "vua"
+file = "crates/xuong-ve/src/ngoai_man.rs:123"
+mo_ta = "ve_ngoai dùng MỘT kho chung; hai ứng dụng sống lâu gọi xen kẽ (A, B, A): lần B tải lưới mới mà cảnh B không dùng lưới của A → don_kho giải phóng lưới của A; lần A thứ hai vẽ lưới đã mất → ảnh sai (200 điểm lệch ở ảnh 96x64) mà không có lỗi/cảnh báo. Doc đầu tệp có nói muốn xen kẽ thì tự tạo NgoaiMan::moi, nhưng doc của hàm ve_ngoai thì không; kết quả im lặng sai nên xếp 'vừa'. Cũng đúng ở bản vòng 1 (không phải thoái lui)."
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_xem_2_1_v2 hai_ung_dung_song_lau -- --ignored --nocapture → '[xen_ke] A lần 2 so với lần 1: 200 điểm lệch; B: 0'. Gợi ý: ghi chú rõ ở doc của ve_ngoai, hoặc trả Err/ghi cảnh báo khi cảnh dùng id không còn trong kho."
+
+[vong_1]
+id = "XEM-2.1"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-ve/tests/kiem_xem_2_1.rs (234 dòng). Có sửa kiem_xem_1_0.rs (test ve_ngoai không còn đòi Err)."
+chat_luong = "Khá. ngoai_man.rs 120 dòng, hàm dài nhất ~45 dòng, lib.rs chỉ khai báo, dùng chung một NgoaiMan + GPU (tối ưu: không dựng lại ống dẫn mỗi lần). Trượt vì 2 lỗi vừa về độ bền (rò kho lưới, panic làm hỏng luồng), không vì tiêu chí chức năng."
+ly_do = """
+Hai tiêu chí chức năng ĐẠT: (a) ve_ngoai 2 lần (và 20 lần, xen kẽ 5 cỡ khác, 6 luồng) trùng từng byte, lệch 0 điểm ở ngưỡng 0; (b) cùng cảnh vẽ trong cửa sổ ẨN (XUONG_XEM_AN_CUA_SO=1, ví dụ thu_canh) và ngoài màn hình (ví dụ thu_ngoai) cho tệp BMP GIỐNG HỆT TỪNG BYTE ở 3 cấu hình (640x400 10 khung, 321x203 1 khung, 1000x300 3 khung): lệch 0,0000 % (ngưỡng ≤ 0,1 %). Cỡ 0/u32::MAX/2^20, dt NaN/vô cực/âm, máy quay NaN, cảnh rỗng/hộp NaN: không panic, wgpu 0 lỗi; gọi lồng trả Err không treo.
+Trượt vì 2 lỗi vừa tôi tái hiện được: (1) KHO LƯỚI RÒ khi ứng dụng tạm cùng địa chỉ ngăn xếp (ngoai_man.rs:72-75 nhận biết 'ứng dụng khác' bằng địa chỉ): 20 lần ve_ngoai(&mut UngDungGia::moi()) làm kho giữ 100 lưới thay vì 5 — mỗi lệnh gọi rò thêm lưới GPU, không bao giờ giải phóng (ảnh hưởng thư viện mẫu GD-5.1 chụp 100 ảnh nhỏ). (2) PANIC trong khung() của ứng dụng để DANG_VE = true mãi (ngoai_man.rs:108-118, không đặt lại khi unwind): mọi ve_ngoai sau đó trên CÙNG luồng báo 'gọi lồng' vĩnh viễn (luồng khác vẫn vẽ được vì ổ khoá có xử lý nhiễm độc).
+Ngưỡng thời gian không áp dụng cho mục này. ve_ngoai 640x400 ~62,7 ms/lần ở bản debug (gồm dựng ứng dụng + tải lưới).
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log đầy đủ: kiem/anh_moi/kiem_dot2/log/ve.txt)",
+  "  tests\\kiem_xem_2_1.rs   test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.51s",
+  "  tests\\ngoai_man.rs      test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.07s",
+  "  tests\\kiem_xem_1_0.rs   test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s",
+  "cargo run -q -p xuong-ve --example thu_ngoai --offline -- kiem/anh_moi/kiem_dot2/ngoai.bmp 640 400 10   (và 321 203 1; 1000 300 3)",
+  "XUONG_XEM_AN_CUA_SO=1 XUONG_XEM_AN_BANG=1 XUONG_XEM_CO=640x400 XUONG_XEM_DT=1/60 XUONG_XEM_THOAT_SAU=10k XUONG_XEM_CHUP=kiem/anh_moi/kiem_dot2/cua_so.bmp cargo run -q -p xuong-ve --example thu_canh --offline",
+  "cmp ngoai.bmp cua_so.bmp  -> IDENTICAL (3/3 cấu hình); so_bmp ngưỡng 0: 'lệch 0.0000 % điểm, lệch kênh lớn nhất 0'",
+]
+ghi_chu = """
+- Hai test của tôi đang đỏ chính là hai lỗi vừa ở trên (kho_luoi_khong_ro_khi_ung_dung_tam_cung_dia_chi, panic_giua_chung_khong_lam_hong_luong_sau). Hết lỗi thì tự xanh.
+- Đã sửa kiem_xem_1_0.rs::kiem_chay_ve_ngoai_tra_err: chay từ luồng test vẫn Err; ve_ngoai nay đòi 'không panic, ảnh đúng cỡ 32x24' (có GPU) — qua.
+- Đã dùng GPU thật (RTX 4060 Ti, Vulkan), chỉ cửa sổ ẩn, không mở cửa sổ hiện hình.
+- Ảnh thử: xuong/kiem/anh_moi/kiem_dot2/ (ngoai.bmp, cua_so.bmp, n_*.bmp, c_*.bmp, xem_2_1_333x211.png).
+"""
+
+[vong_1.so_do]
+lech_2_lan_pct = 0.0
+lech_cua_so_an_vs_ngoai_man_pct = 0.0
+cau_hinh_cua_so_so_sanh = "640x400 x10 khung; 321x203 x1; 1000x300 x3 — cả 3 giống từng byte"
+lap_20_lan_lech = 0
+da_luong = "6 luồng x 3-4 ảnh: 3 luồng cùng cỡ trùng tham chiếu từng byte"
+ve_ngoai_640x400_ms_debug = 62.7
+kho_luoi_sau_20_ung_dung_tam = 100   # đúng phải là 5
+goi_long = "Err, không treo"
+
+[[vong_1.loi]]
+muc = "vua"
+file = "crates/xuong-ve/src/ngoai_man.rs:72"
+mo_ta = "Rò kho lưới: 'ứng dụng khác' nhận biết bằng ĐỊA CHỈ; ứng dụng tạm (UngDungGia::moi() mỗi lần gọi) thường trùng địa chỉ ngăn xếp nên kho không được làm mới, mỗi lần tải thêm lưới mới (5 lưới/lần) và không giải phóng. 20 lần → 100 lưới."
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_xem_2_1 kho_luoi_khong_ro -- --nocapture  → '[ro] sau 20 ứng dụng tạm: kho giữ 100 lưới (đúng = 5)'. Gợi ý: so bằng số thứ tự phát (bộ đếm cấp theo ứng dụng) hoặc cho UngDung báo 'đã tải' qua kho; hoặc ve_ngoai luôn làm mới kho khi ứng dụng tải lưới ở khung đầu."
+
+[[vong_1.loi]]
+muc = "vua"
+file = "crates/xuong-ve/src/ngoai_man.rs:108"
+mo_ta = "DANG_VE đặt true rồi gọi ve; nếu khung() của ứng dụng panic thì không đặt lại false (không có guard Drop) → mọi ve_ngoai tiếp theo trên cùng luồng trả Err 'gọi lồng' mãi."
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_xem_2_1 panic_giua_chung -- --nocapture  → '[panic] sau panic: cùng luồng = Err(\"ve_ngoai: gọi lồng ...\"); luồng khác = Ok(())'. Sửa: dùng struct guard đặt lại cờ trong Drop."

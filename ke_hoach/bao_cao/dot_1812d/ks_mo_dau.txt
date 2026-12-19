@@ -1,0 +1,33 @@
+KS-mở-đầu (chỉ chẩn đoán, chưa sửa mã). Exe: target/release/xuong-app-1812c.exe, cửa sổ ẩn, 1280x800.
+
+1. MÔ TẢ GỐC
+- Handoff C:/Users/Ryzen/.claude/handoffs/d-single-person-v4-xuong.md dòng 63 (nguyên văn): "Lỗi còn: ... camera "Vừa khung"; đầu trọc mặc định; đuôi ngựa xuyên người; ..." — chỉ là tên lỗi, KHÔNG có mô tả chi tiết ở đâu.
+- ke_hoach/bao_cao/kiem_1612d.txt:19: "Mac dinh: dau troc, do lot trang, khong tre. OK." (đầu trọc từng được ghi là kết quả đúng).
+- ke_hoach/bao_cao/xem_gd.md:72: mở antonia_e.npz "lên người nữ trưởng thành, đầu trọc, không áo".
+- kiem_1712b.txt:7: "Chiều cao 220 lúc ảnh chụp, máy chưa vừa khung nên cắt đầu (khung nhìn, không phải áo)".
+- kiem_1712c.txt:46 / kiem_1712d.txt:32: "camera tự 'Vừa khung' nên ảnh khác tỉ lệ giữa các mặt / lúc đi bộ (không phải lỗi mô hình)".
+- thanh_chieu_cao_2026-12-16.md:23-24: kéo thanh không được tự về Vừa khung; bấm Vừa khung vẫn phải vừa người ở cỡ mới.
+- Không có nhãn D23 trong TODOS.md/ke_hoach (luật nằm ở lời người dùng).
+
+2. TÁI HIỆN (ảnh trong kiem/anh_moi/giao_dien_2026-12-15/dot_1812d/mo_dau/; kịch bản _log/dot_1812d/mo_dau/kb_a|kb_b|kb_c.txt, chay.sh)
+- A (a_mac_dinh.png): mặc Bộ công sở, không chọn tóc => đầu trọc, XÁC NHẬN. Panel Tóc có nút "Không tóc" + 7 kiểu, không kiểu nào được chọn lúc mở.
+- B: b2_vua_truoc.png, b3_ben_vua.png, c1_di_bo_vua.png (có tóc đuôi ngựa; trước / bên / đi bộ). Cả 3 khung thấy ĐỦ đầu, tóc (đuôi ngựa nằm trong), chân, tâm ngang đúng. Sai duy nhất thấy được: QUÁ XA — người chỉ cao ~69 % vùng 3D (đầu ~y190, chân ~y630 trên vùng 85-725) ở tư thế chữ T; ở mặt bên người chỉ rộng ~110 px. Không cắt, không lệch tâm đáng kể. Không tái hiện được lỗi cắt đầu/chân ở clip Đi bộ (1.06 s). Chưa thử: Chạy/Ngồi/Quay người, cỡ cửa sổ khác, sau khi đổi Chiều cao (kiem_1712b ghi từng cắt đầu khi máy chưa Vừa khung — có thể là lỗi "tự vừa khung khi lưới đổi", xem dưới).
+
+3. CHẨN ĐOÁN MÃ
+A.
+- DuAn mặc định: crates/xuong-app/src/kieu.rs:~58-70 (toc: None); UngDungXuong dùng DuAn::default() ở ung_dung.rs:129. App thật dựng ở ung_dung_chay.rs:90-115 (dung_app_tai): sau bat_tu_luu và `--mo` không đặt tóc => không tóc.
+- Kiểu có sẵn: 2 tệp GLB đã chốt (xuong-toc/src/kieu.rs:122 NGUON_TOC_DA_CHOT; id "white_hair_arraged_to_one_side_with_bones", "voluminous_long_ponytail_with_bones") + 5 gói sinh (xuong-toc/goi_mac_dinh/toc/sinh_bui_cao, sinh_dai_song, sinh_dai_thang, sinh_mai_ngang, sinh_ngang_cam). Danh mục: ghep/toc_that.rs:65.
+- Test khẳng định mặc định không tóc: kiem_gd_8_1.rs:72 (sau hoàn tác về (None,None)), :122 (tệp hỏng => u2.du_an == DuAn::default()), lenh.rs:249, thu_vien.rs:146, hoan_tac_ao_toc_di_bo.rs:23. 46 tệp test dùng DuAn::default(); 16 tệp đụng du_an.toc.
+- GD-8.1: kiem_gd_8_1.rs:164 anh_chuan_..() dựng DuAn::default()+Chiều cao 0,5/Cân nặng 0,2 trên UngDungXuong::gia(0) và so với kiem/anh_chuan/gd/gd_8_1_kich_ban_gia.bmp (<=0,5 %). Đổi DuAn::default() CÓ THỂ đổi ảnh này nếu app giả dựng tóc; đổi chỗ khác thì không.
+- Tệp dự án cũ: trường toc là Option => tệp ghi "toc": null / thiếu vẫn mở không tóc (tôn trọng lựa chọn cũ); chỉ dự án MỚI (không --mo, không tự lưu khôi phục) có tóc.
+- Khởi động: tóc đuôi ngựa/GLB phải căn vào đầu (can_tinh) + dựng sợi => cộng thêm thời gian khởi động cảnh đầu (chưa đo; nên đo bằng cùng kịch bản có/không tóc, mốc cho_xong).
+
+B.
+- Nút "Vừa khung" -> Lenh::Xem(Goc(VuaKhung)) -> canh.rs:294 LenhCam::VuaKhung -> xuong-ve/src/may_quay.rs:103 vua_khung(hop). (App cũ xuong-xem/src/ve/may_quay.rs:101 giống hệt.)
+- Hộp bao: canh.rs:211-224 dung_lai(): min/max vi_tri của mọi lưới ở TANG_HIEN = [GanDa, Toc, Vai] (có da, tóc, đồ); hộp chỉ tính lại khi tầng đổi (không mỗi khung), nên theo tư thế/clip ở thời điểm dựng lại, và không gồm tóc đung đưa / đuôi ngựa văng xa.
+- Công thức: tam = tâm hộp; ban_kinh = nửa ĐƯỜNG CHÉO 3D hộp (không phải chiều cao); khoang_cach = ban_kinh / sin(min(nửa góc dọc, nửa góc ngang)) * 1.05; ti_le = rộng/cao vùng 3D (ung_dung_chon.rs:77), vùng đã trừ các dải giao diện (vung_3d). Vì dùng hình cầu bao nên lúc nào cũng thừa chỗ (T-pose: người chiếm ~69 % chiều cao) — đây là điểm yếu duy nhất rõ trong ảnh.
+
+4. ĐỀ XUẤT (ít mã nhất)
+A. Đặt mặc định ở app thật, KHÔNG sửa DuAn::default(): trong ung_dung_chay.rs dung_app_tai, nhánh `!d.gia` và không `--mo`: gán `u.du_an.toc = Some(<id>)` TRƯỚC lần gửi thợ đầu (không dùng Lenh::ChonToc để khỏi sinh bước hoàn tác). Chạm 1 tệp (~3 dòng). Test: (1) viết test dung_app_tai(DoiSo{gia:false,..}) có toc Some; (2) dung_app_tai với gia:true và mở tệp cũ toc null vẫn None; (3) kiem_gd_8_1 + 5 test liệt kê trên chạy không đổi. Phương án này KHÔNG đụng D23: ảnh chuẩn GD-8.1 và test từng bit mặc định giữ nguyên. Phương án sửa DuAn::default() (toc:Some) => đổi ~46 tệp test và có thể ảnh chuẩn GD-8.1 => CẦN người dùng duyệt ảnh chuẩn mới; không nên.
+ Người dùng quyết: kiểu tóc nào làm mặc định (đuôi ngựa dài cần GLB nguồn; kiểu sinh (vd sinh_dai_thang) nhẹ hơn, không phụ thuộc tệp ngoài); chấp nhận chậm khởi động bao nhiêu; thay mới mặc định "Không tóc" còn nút Không tóc để bỏ.
+B. Chưa có lỗi cụ thể để sửa theo luật "test tái hiện trước". Nếu chỉ muốn khung sát hơn: trong may_quay.rs:104-111 thay nửa đường chéo bằng khoảng cách tính theo hình chiếu thật của 8 góc hộp lên khung (test may_quay_thu.rs:46 vua_khung_thay_het_8_goc_hop sẵn kiểm "thấy hết 8 góc" => thêm khẳng định "lấp >= 80 % chiều cao"). 1 tệp, ~10 dòng; nhưng đổi mọi ảnh chuẩn dùng vua_khung (kiem_gd_8_1, chup_*.rs...) => đụng D23, cần duyệt. Cần người dùng cho biết: lỗi họ thấy là "quá xa", "cắt đầu khi đổi Chiều cao/clip", hay "xuyên đuôi ngựa"; kèm tư thế/clip.

@@ -1,0 +1,81 @@
+id = "DONG-4.4"
+ket_luan = "dat"  # vong 5: xem [vong_5] (vong 4 truot)
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-tac/src/quay_nguoi.rs (170 dong)", "crates/xuong-dong-tac/tests/quay_nguoi.rs"]
+file_kiem = "crates/xuong-dong-tac/tests/kiem_4_4.rs (~115 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot. Quay tai cho bang so_buoc buoc xoay, dau dan truoc DAU_DAN khung, chan tru khoa tai diem xoay; tham so kiem chat; thieu xuong tra ThieuXuong."
+lenh = ["cargo test -p xuong-dong-tac --test kiem_4_4 -- --nocapture --test-threads=1   (yaw = W*R0^T*TRUOC chieu ngang, mo theo khung; mốc 50 % goc cho dau dan)", "cargo test -p xuong-dong-tac --test quay_nguoi"]
+
+[so_do]
+test_kiem = "3/3 qua (kiem_4_4)"
+huong_hong_cuoi = "DAT: goc 90/180/-90/45/-135 x 4 cap (so_buoc, giay): hong cuoi lech goc 0.0000 deg (<= 1)"
+dau_dan_truoc = "DAT: dau dan hong 2-4 khung (4 o mac dinh, toi thieu 2 khi so_buoc >= 2 hoac |goc| >= 90) trong 2-6"
+chan_tru_truot_chim = "DAT: T-truot 0.0000 mm (<= 2), T-chim -0.0000 mm"
+gai_phan_xu = "PHAN XU DOC LAP: gai 6.08 (53 xuong) / 2.87 (23 xuong) KHONG phai do 30 khop ngon dung yen keo p95 nhu tac gia bao. Do: o khung co ngon 47/53 khop CO chuyen dong (ngon di theo ban tay/cang tay), gai tinh chi tren khop dong = 6.05 (p95 khop dong 3.553 so voi 3.533 tat ca) — gan nhu khong doi; khung khong ngon 17/23 khop dong: gai 2.42 (p95 8.888 vs 7.476). Chenh 6.08 vs 2.87 la do p95 cua tap xuong (ngon cua ban tay/cang tay chuyen dong cham ~ thap, keo p95 xuong 3.5 trong khi dinh o ong chan P khung 24 la 21.48 m/s^2). Dinh KHONG phai mot khung (kem 21.4 / 17.7 o hai khung ke): giat nhe bat nguon tu chan vung (buoc xoay) chu khong phai gai mot khung. Gia toc tuyet doi 21.5 m/s^2 << tran 250; gai la chi so ty le max/p95 nhay voi so luong xuong cham — dung tinh chat chung cua di bo (di bo Python cung 5.99)."
+file_dai_nhat = 170
+
+ly_do = "Dat: hong cuoi dung goc, dau dan 2-4 khung, trượt/chim 0. Phan gai: ket luan doc lap la gai khong phai do ngon dung yen (khop dong gai van 6.05) ma do ti le max/p95 cua mot dong tac chan vung ngan; tieu chuan 4.4 khong liet ke gai nen khong anh huong ket luan."
+
+loi_chan = []
+loi_khong_chan = [
+  "gai 6.08 (co ngon) / 2.87 (khong ngon) > 4 o khung co ngon (nguong chung muc 5): giai thich cua tac gia (ngon dung yen) KHONG dung; nguyen nhan la ti le max/p95 cua dong tac chan vung; nen xet nguong gai rieng cho dong tac co buoc.",
+]
+
+[vong_2]
+ngay = "2026-12-11"
+vong = 2
+nguoi_kiem = "agent kiem doc lap dot 5 (khong phai tac gia)"
+ket_luan = "dat"
+chat_luong = "Tot: doan quay tu keo dai du de gia toc hong <= 2400 deg/s^2 (do 2349) ma van giu hong cuoi dung goc, dau dan 3-4 khung, truot 0. Diem yeu: khi giay ngan hon thoi gian toi thieu clip DAI HON giay (toi +61 %) ma khong ghi vao meta (chi lo qua so_khung va moc het_quay)."
+file_kiem = "crates/xuong-dong-tac/tests/kiem_4_4.rs (090 -> ~155 dong: them giay_ngan_keo_dai_va_tieu_chuan_con_giu, fps_khac_va_bien)"
+lenh = "cargo test -p xuong-dong-tac --offline --test kiem_4_4 -- --nocapture --test-threads=1  => 5 passed"
+tieu_chuan_con_giu = "DAT tren 7 goc (180, -180, 135, 90, -90, 45, 10) x giay (0,6; 0,8; 1; 1,5; 4) x so_buoc (1; 3; 6) = 105 to hop: hong cuoi lech goc 0.0000 deg (<= 1); dau dan hong [3, 4] khung (2-6); truot chan tru 0.0000 mm (<= 2); chim -0.0000 mm; gia toc goc hong lon nhat 2349 deg/s^2 (<= 2400, do doc lap bang sai phan bac 2 cua yaw), dau 2345. fps 24/60/120 x (180/0,6; 90/1,5; -90/4): hong cuoi lech 0.0000, truot 0.000 mm"
+hanh_vi_clip_dai_hon_giay = "CO: 24/105 to hop (|goc| 180 va 135 voi giay 0,6-0,8) clip dai hon giay xin: goc 180 giay 0,6 -> 29 khung = 0,967 s (+61 %), moc bat_dau_quay 0,133 s het_quay 0,800 s (doan quay 0,667 s = t_min + dau dan). fps 120: giay 0,6 -> 0,73 s. KHONG ghi vao meta: khoa meta chi gom dau_dan_khung, dong_tac, goc, ha_hong, so_buoc (khong co giay thuc / co keo dai). Nguoi goi chi biet qua cd.so_khung/fps hoac moc[het_quay]. Ham khong tra loi, khong canh bao."
+loi_khong_chan = ["quay_nguoi.rs: khi keo dai khong ghi meta (vd giay_thuc / giay_xin) — de xuat them de GD/UI hien thi dung thoi luong."]
+
+[vong_3]
+vong = 3
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap dot 6 (khong phai tac gia)"
+ket_luan = "truot"
+chat_luong = "Meta giay_xin/giay_thuc DUNG; nhung sau khi nhin.rs doi (gian thoi gian khi gia toc dau > 2900) dau dan hong chi con 1 khung o quay nhanh -> tieu chuan 'dau dan 2-6 khung' TRUOT."
+file_kiem = "crates/xuong-dong-tac/tests/kiem_dau_dan.rs (MOI: liet ke to hop dau dan, kiem meta); kiem_4_4.rs va quay_nguoi.rs (tac gia) DO"
+lenh = "cargo test --release -p xuong-dong-tac --offline --test quay_nguoi --test kiem_4_4 => quay_nguoi::tieu_chuan, kiem_4_4::huong_hong_cuoi_dau_dan_truot_chim, kiem_4_4::giay_ngan_keo_dai_va_tieu_chuan_con_giu FAIL; cong --mien dong: DONG-4.4 TRUOT (ma thoat 101)"
+meta = "DAT: 6 to hop (180/0,6/30fps -> giay_thuc 0,9333 F=29; 135/0,8/24 -> 0,9167 F=23; 90/3/60 -> 3; -180/0,6/120 -> 0,725; 45/1,5/30; 180/4/30): giay_xin = giay xin, giay_thuc = (F-1)/fps chinh xac; clip dai hon giay xin <=> giay_thuc > giay_xin."
+dau_dan = "TRUOT: luoi 3 fps (24/30/60) x 7 goc x 5 giay x 3 so_buoc = 315 to hop: 36 to hop dau dan = 1 khung (ngoai 2-6): goc +-180 voi giay 0,6/0,8 (30 fps) va 0,6/0,8/1,0 (24 fps), goc 135 giay 0,6/0,8 (24 fps); moi so_buoc. Truoc nhin.rs vong 3 la [3,4]. Dau max van 2899 deg/s^2 -> bo gian thoi gian chay va lam mat phan dan truoc. Quay_nguoi test tac gia: thieu_tuy_chon 90 deg 1 buoc 0,8 s 24 fps dau dan 1 khung (sai 30 deg). Hong cuoi lech 0,0000 deg, truot 0,0000 mm, chim 0 van DAT."
+loi_chan = ["quay_nguoi + nhin.rs: GIA_TOC_QUAY 2400 khong du de dau (gom neck/head, kep gioi han) tranh nguong 2900 o quay 135-180 deg nhanh -> dau dan 1 khung. De xuat: t_min theo gia toc dau thuc do duoc (hoac ha GIA_TOC_QUAY), hoac nhin_theo khong gian thoi gian khi phan tang gia toc la do kep gioi han."]
+
+[vong_4]
+vong = 4
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap dot 7 (khong phai tac gia)"
+ket_luan = "truot"
+file_kiem = "crates/xuong-dong-tac/tests/kiem_vong4.rs (MOI: luoi day du + phan_tich_vuot_gioi_han + phan_tich_gai); kiem_dau_dan.rs, kiem_4_4.rs, quay_nguoi.rs giu nguyen"
+lenh = ["cargo test --release -p xuong-dong-tac --offline --test quay_nguoi --test kiem_4_4 --test kiem_dau_dan => 4 + 5 + 2 passed (315 to hop, 0 dau dan ngoai 2-6)", "cargo test --release -p xuong-dong-tac --offline --test kiem_vong4 -- --nocapture => luoi_day_du_vong4 FAIL (vuot gioi han khop 16007 o)", "cargo run --release -p xuong-dong-tac --offline --example do_dong => quay_nguoi 0.000 mm / -0.000 mm / a_max 21.48 / gai 1.65 / dx 0 / vuot 0,0.00 / PASS (chi mac dinh 90/3/1,5s)"]
+dau_dan = "DAT: luoi 1260 clip (4 khung gia du/khong_ngon/thieu_tuy_chon/du_roll_khac x fps 24/30/60 x 7 goc x 5 giay x 3 so_buoc): dau dan hong [3, 5] khung (2-6), 0 ngoai khoang. Hong cuoi lech 0.0000 deg; truot 0.0000 mm; chim -0.0000 mm; meta giay_xin/giay_thuc dung 1260/1260."
+gia_toc_goc = "DAT: hong max 2377, dau max 2374 deg/s^2 (sai phan bac 2 cua yaw) <= 2400."
+vuot_gioi_han_khop = "TRUOT: 480/1260 clip co khung vuot gioi han khop, 16007 o (khung x xuong), CHI o LeftUpperLeg/RightUpperLeg, toi da 76.19 deg. Chi xay ra khi goc >= 90 va so_buoc nho: (goc 180 buoc 1: 146 o o 30 fps/1,5 s; goc 180 buoc 3: 90; goc 135 buoc 1: 108; goc 135 buoc 3: 32; goc 90 buoc 1: 64); goc <= 90 voi so_buoc >= 3 va goc 45/10 khong vuot. Mac dinh (90 deg, 3 buoc) khong vuot nen do_dong bao 0. Tac gia chua do muc nay. Nguyen nhan co the: chan vung xoay cum phi_i cua mot buoc >= 90 deg quanh truc dung bang khop hang (xoan/xoay ngoai trong bang 1.4)."
+gai = "TRUOT neu ap nguong gai <= 4: do_gia_toc cho gai 91/1260 clip > 4 (max 60.86 o thieu_tuy_chon 24 fps goc 10 giay 1 buoc 6). Cac o > 4 deu so_buoc 3 hoac 6 voi goc 10/45/90/-90/135 (goc 10 buoc 6: 18, goc 45 buoc 6: 20, goc 90 buoc 6: 15, goc -90 buoc 6: 15, goc 135 buoc 6: 9, goc 10 buoc 3: 8, goc 45 buoc 3: 6). Mac dinh gai 1,65 (a_max 21,48 m/s^2). Day la ti le max/p95 nhay voi chan vung ngan nhu ghi tu vong 1 (chi so gai); nhung vuot ngưỡng 4."
+thoi_luong_keo_dai = "Khung du: toi te nhat 2,08x giay xin (fps 24, 180 deg, 0,6 s, 1 buoc -> 1,250 s; 30 fps: 1,000 s; 60 fps: 0,800 s). Khung thieu_tuy_chon (khong co co/ngon): toi te nhat 4,51x (24 fps 180/0,6 s -> 2,708 s; 30 fps 2,167 s; 60 fps 1,083 s) vi ngan sach xoan chi con dau 30 deg => k_dan lon. Meta giay_xin/giay_thuc dung 1260/1260 nen nguoi goi biet."
+loi_chan = ["quay_nguoi: LeftUpperLeg/RightUpperLeg vuot gioi han khop toi 76,19 deg o goc >= 90 voi so_buoc nho (480/1260 clip); de xuat: tang so buoc toi thieu theo goc (vd n >= ceil(|goc|/45)) hoac chia buoc de moi buoc xoay <= bien xoan hang, hoac kep chan qua kep_chuyen_dong roi do lai."]
+loi_khong_chan = [
+  "gai > 4 o 91/1260 clip (so_buoc 3/6, goc 10..135): chi so max/p95, mac dinh 1,65; can xet nguong rieng hoac lam muot buoc.",
+  "Keo dai thoi luong: khung du toi 2,08x giay xin, khung thieu co/ngon toi 4,51x (2,708 s cho xin 0,6 s o 24 fps); da ghi meta giay_thuc nhung khung thieu co bi keo rat dai.",
+]
+
+[vong_5]
+vong = 5
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap dot 8 (khong phai tac gia)"
+ket_luan = "dat"
+file_kiem = "crates/xuong-dong-tac/tests/kiem_vong4.rs (them kiem meta so_buoc_xin/so_buoc va test ngoai_luoi_vong5)"
+lenh = ["cargo test --release -p xuong-dong-tac --offline --test quay_nguoi --test kiem_4_4 --test kiem_dau_dan => 4 + 5 + 2 passed", "cargo test --release -p xuong-dong-tac --offline --test kiem_vong4 -- --nocapture => 4 passed"]
+luoi_1260 = "DAT: dau dan [3, 5] khung; hong cuoi lech 0.0000 deg; truot 0.0000 mm; chim -0.0000 mm; gia toc goc hong max 2377, dau 2374 (<= 2400); vuot gioi han khop 0 clip / 0 o (vong 4: 480 clip); gai max 1.727 (vong 4: 60.86; 0 clip > 4); meta giay_xin/giay_thuc dung 1260/1260; so_buoc_xin = so_buoc xin 1260/1260."
+ngoai_luoi = "DAT 4 khung x 6 ca (170/30fps/2 buoc/1,5s; -135/24/2/0,7; 60/120/2/1,2; 170/120/1/0,6; -135/120/2/3,3; 60/24/5/0,9): dau dan 3-4, lech 0.0000, truot 0, chim 0, vuot 0, gai <= 1.71, a hong <= 2382."
+so_buoc_meta = "so_buoc thuc co the NHO HON so_buoc_xin (vd xin 6 -> 2..5; xin 3 -> 2 o 24/30 fps) vi tac gia bot buoc khi cua so vung < 5 khung, khong bot duoi muc xoan dui. Dung theo thiet ke (ke_hoach_buoc) nhung doc-comment dau file ghi 'n >= max(so_buoc,2)' sai voi hanh vi."
+loi_chan = []
+loi_khong_chan = [
+  "Keo dai thoi luong: khung du toi te nhat 3,61x giay xin (24 fps, 180 deg, 0,6 s, 1 buoc -> 2,167 s); khung thieu tuy chon 4,51x (-> 2,708 s). Meta giay_thuc ghi dung; nguoi goi can doc.",
+  "so_buoc thuc co the < so_buoc_xin (bot buoc khi cua so vung < 5 khung); doc-comment dau quay_nguoi.rs dong 7 noi 'n >= max(so_buoc, 2)' lech voi hanh vi.",
+]

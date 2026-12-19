@@ -1,0 +1,56 @@
+MO_DUOC
+(exe kiem: target/release/xuong-app-1612e.exe, dung lai 00:21 tu canh.rs 00:11. Khong co loi nao lam ban nay TE HON 1612 o cho nguoi dung gap.)
+
+TEST (profile thu, log D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1612e/test_app.log, test_ve.log)
+| crate | qua | truot | bo |
+| xuong-app | 329 | 2 (cu: kich_ban::gd_8_1_kich_ban_tong_tang_gia, kiem_gd_8_1::anh_chuan...) | 42 |
+| xuong-ve | 268 | 0 | 3 |
+Luu y: cargo test khong co --no-fail-fast dung o bai truot dau; da chay lai voi --no-fail-fast.
+
+CONG
+| Cong | Ket qua |
+| GD-2.3 --release | DAT (3 bai qua, rc 0) log cong_gd23_release.log |
+| DA-1.9 rieng | DAT 3/3 (p50 2,33-2,39 ms, nguong 4 ms) cong_da19_*.log |
+| xuong-kiem --tang nhanh (cong_tong.py, 333 cong, ra_tong2) | truot da biet: DA-2.10, DA-4.2, DA-5.2, GD-8.1. Truot khac: GD-4.2 (chay chung: left 40 right 20 / 118 vs 59 = bi ghi trung tep, giong hai tien trinh chung thu muc) -> chay rieng 2 lan DAT (cong_gd42_*.log) = nhieu do chay chung, khong phai loi ma. GD-3.2: test QUA nhung tien trinh 21 s >= 10 s nen cong tong bao "LOI TANG" (phai la tang cham); chay rieng 2 lan deu qua, deu 21 s (test tao_than 20 s) -> loi xep tang cua toml (dang ghi 6,6 s), khong sua toml. LOI DUNG SAN: xuong-hinh-sua --test sinh (test khong ton tai; thuoc nhom DA-4.2 da biet). Lan chay dau bi timeout cua minh (590 s) cat giua chung, da chay lai tron voi --ra ra_tong2. VAI-2.6/3.5/3.6 la cong tang cham (khong chay o tang nhanh). |
+| dong_bo.sh | chay xong (324 xong, 18 bo / 342) |
+(Phan cargo xong 00:52, nha_cay.txt da ghi. Sau do khong chay cargo nua.)
+
+ANH (cua so an; D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1612e): da xem tung anh
+- Mac dinh: dau troc, do lot trang, khong tre. OK.
+- Cong so truoc/sau/di bo (truoc, ben, sau): ao ca ro + vay, giay day du mau, khong trang/thung. Mat sau: ao xam xanh nhat, dai trang, khong manh trang bat thuong moi.
+- Do chien dung truoc/sau: day du mau, lo rach la thiet ke; ngon chan van lo khoi giay (loi cu).
+- Mac roi coi (Coi het): chi con do lot, khong sot ao. Mac Cong so -> Do chien -> Cong so: dung bo, khong lan, khong sot.
+- Keo Chan dai khi mac Cong so: sau 0,1 s ao cu con y nguyen va ban chan tran lo duoi giay (da biet tu 1612c, thoang qua, status "Dang mac ao..."), xong thi khop. Chieu cao 150 va 220 khi mac Cong so: ao theo dung, khong thung. Hoan tac 2 buoc ve dung 196 cm + Chan dai 100%.
+- Toc xanh duong RGB, mat xanh la, da R thap (nau dam) / R cao (hong sang): doi mau dung. Mep toc co mang sang (cu).
+- Bam nhanh (s6, s7): mac->coi ngay; mac Cong so->doi Do chien ngay; mac->keo thanh 3 lan ngay; Coi/Mac/Coi/Do chien/Cong so lien tiep: khong ket, khong sap (ma thoat 0), cuoi cung dung bo duoc chon (Do chien, Do chien, Cong so). Chieu cao giu 196 cm.
+- (loi kich ban cua minh, khong phai loi app: "Coi het" khong co khi chua mac; "Chan dai 1,5" ngoai khoang [-1,1].)
+Khong thay: ao hien trang/thieu mau, khung thung, ao cu sot lai sau coi/doi bo.
+
+SO DO (3 luot xen ke cu 1612 / moi 1612e; log+tsv D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1612e/do/, tong_all.txt; luot 2-3 co cargo+rustc cua agent khac chay cung (loop.log) nen nhieu)
+| Ca | 1612 | 1612e | (giat_anh_xong 1612d) |
+| Khung dai nhat p95, mac Cong so khong toc (D) | 32 | 36 | 35 |
+| Khung dai nhat p95, Cong so + toc mac+keo (C) | 19 | 43 | 42 |
+| Khung dai nhat p95, Do chien (E) | 18 | 75 (chi do 1 luot dau: CPU ngoai 13%, luot 2-3 ~18; xem tong_all.txt) | 
+| RAM dinh Cong so khong toc | 498-499 | 514-515 | 514-516 |
+| RAM dinh Cong so + toc | 669-673 | 528-529 | 528-529 |
+| RAM dinh Do chien | 370-380 | 392-411 | 392-393 |
+| Di bo CPU ms/khung p50 | 3,13 | 4,09 | 3,97 |
+| Mo app thay than (s) | 0,93-1,17 | 1,19-1,57 (1 lan 3,48 luc cargo chay) | 1,18-1,21 |
+| fps | 60 | 60 (min 58,5-59,5) | |
+=> khop bang cu. Con giat 43-44 ms luc KEO thanh khi mac Cong so + toc (nghi lop Vai tranh CPU, chua chung minh; o xuong-vai). Do trung binh 60 fps van giu.
+
+XUAT (ra/): x_glb.glb 49,8 MB, x_vrm.vrm 47,7 MB (Cong so + toc); kiem-vrm x_vrm.vrm: 0 loi, 0 canh bao. 0 dong loi kich ban. Anh x_glb_1/2.png.
+
+4 ANH DANG XEM NHAT
+1. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1612e/45_congso_sau_lai.png (Cong so mat sau sau khi doi qua lai)
+2. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1612e/50_congso_chandai_0s1.png (khoanh khac chan tran lo duoi giay + "Dang mac ao...")
+3. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1612e/42_congso_sang_dochien_truoc.png (doi bo, khong sot ao cu)
+4. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1612e/53_congso_cao220.png (cao 220, ao theo dung)
+
+CHUA KIEM
+- Khong mo bang phan mem ngoai (Blender/three.js) GLB/VRM; chi kiem-vrm.
+- Lam lai (redo) khong kiem duoc (khong co nut/phim trong kich ban).
+- Hien do ao truoc khi du anh (khoang trong "ao cho du anh"): kich ban khong bat duoc khung giua chung, chi thay khung cuoi + khong ket.
+- Thanh keo chi toi 100%, khong thu >100% (da kiem o 1612c).
+- Khong chay lai GD-8.1/DA-*/VAI-* (da biet truot), khong chay tang day-du.
+- Do toc do bi nhieu do cargo cua agent khac o luot 2-3.

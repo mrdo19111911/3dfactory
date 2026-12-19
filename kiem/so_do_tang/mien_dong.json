@@ -1,0 +1,402 @@
+[
+  {
+    "id": "DONG-0.1",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "truot",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.6241018,
+    "ghi_chu": "mã thoát 1"
+  },
+  {
+    "id": "DONG-0.2",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 10.2003963,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-0.3",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 7.0361927,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-1.1",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.9053297,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-1.2",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 4.1693104,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-1.3",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.2206992,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-1.4",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.6837579,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-2.1",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.290968,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-2.2",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.2066748,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-2.3",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 2.0747702,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-2.4",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.7350949,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-2.5",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 3.0403814,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-2.6",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 5.0803753,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-3.1",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 18.9446021,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-3.2",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 2.8832666,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-3.3",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.8602804,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-3.4",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 2.403133,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-4.1",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 17.872423,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-4.2",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 14.5383211,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-4.3",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 15.755727,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-4.4",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 93.5425633,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-4.5",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 15.7918022,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-5.1",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 8.7849506,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-5.2",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 2.1972516,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-5.3",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 5.4114625,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-5.4",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.2991508,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-5.5",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 2.1796066,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-6.1",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 3.3875356,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-6.2",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.8754807,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-6.3",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.3086882,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-6.4",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.2905286999999999,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-6.5",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 3.0235525,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-7.1",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.2719581,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-7.2",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 531.3093384,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-7.3",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 2.3069437,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-7.4",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.5113066,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-7.5",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 4.5786596,
+    "ghi_chu": ""
+  },
+  {
+    "id": "DONG-8.1",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "truot",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.2099094,
+    "ghi_chu": "mã thoát 101"
+  },
+  {
+    "id": "DONG-8.2",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "truot",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.0291434,
+    "ghi_chu": "mã thoát 1"
+  },
+  {
+    "id": "DONG-99.1",
+    "ten": "",
+    "mien": "dong",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.5972809,
+    "ghi_chu": ""
+  }
+]

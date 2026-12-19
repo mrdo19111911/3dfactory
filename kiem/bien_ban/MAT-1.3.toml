@@ -1,0 +1,52 @@
+id = "MAT-1.3"
+ket_luan = "dat"
+ngay = "2026-12-10"
+
+[so_do]
+cargo_test_xuong_mat = "lib 27 passed; doi_xung_that 1; kha_nang_that 3; vang_mat 3; vrm_preset 5; doc 0 — tất cả 0 failed"
+kha_nang_that_nguyen_van = "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s"
+du_lieu_that_nap_duoc = true                # --nocapture in đủ 52 dòng, không rơi vào nhánh "BỎ QUA"
+rust_dem = "37 ngay / 8 can_xuong / 7 can_xuong_va_sua_hinh"
+python_a_nguon_mac_dinh = "37 / 8 / 7"      # kha_nang_chi_tiet(nv) TU_DONG; mat = 33 hình, 183 nhóm (93 nhóm mặt), 250 khớp
+python_b1_mat_None = "0 / 44 / 8"
+python_b2_thieu_thu_muc_goc = "0 / 44 / 8"  # nap_mat_goc(nv, thu_muc=<không tồn tại>) -> None
+num_lech_muc_rust_vs_python = 0             # so từng núm 52/52
+bang_PY_trong_test_trung_python = true
+bang_PY_RONG_trong_test_trung_python = true # trùng cả b1 và b2
+ly_do_rust_vs_python_cung_tap_con_vao = "52/52 trùng nguyên văn"   # Python chạy trên DuLieuMat lọc theo vao.* (25 hình, 25 nhóm, 7 khớp)
+ly_do_rust_vs_python_du_lieu_du = "39/52 trùng; 13 khác chỉ ở số nhóm 'vốn' (vd moi 4 vs 8, khoe mieng 8 vs 12, moi tren 0 vs 4)"
+bo_mot_phan_python = "bỏ hình: 13 ngay; bỏ nhóm: 24; bỏ khớp: 24"   # trùng assert của test Rust thieu_mot_phan_du_lieu_that
+cargo_check_crate_mat_khac = "vung, khop, xuong, tach, song, nep, hinh: Finished, 0 error"
+noi_goi_chu_ky_cu = 0                       # grep kha_nang( / DuLieuKiem trong crates/: chỉ kha_nang.rs và tests/kha_nang_that.rs
+so_dong_kha_nang_rs = 200
+so_dong_kha_nang_that_rs = 97
+ham_dai_nhat = "kha_nang ~24 dòng, kiem_hinh 35 dòng"
+todo_unimplemented_unsafe = 0
+
+ly_do = """
+Rust ra đúng 37/8/7 trên dữ liệu thật (vao.* của vang_mat.npz) và 0/44/8 khi dữ liệu L3/nhóm/khớp rỗng; khớp từng núm
+với Python bo_xuong.arkit tự chạy lại (nguồn mặc định, mat=None, và thiếu thư mục gốc qua nap_mat_goc(thu_muc=...)).
+Test Rust assert TỪNG núm (so_voi với bảng PY/PY_RONG, 52 ký tự, đã xác minh trùng Python) chứ không chỉ đếm, và assert
+dem == [0,44,8] khi rỗng. Logic đối chiếu _kiem/kha_nang_chi_tiet: NGUONG_HUONG = 0.3 (cos < 0.3 → lệch), kiểm bên
+tam_x·(±1) <= 0 chỉ với núm Left/Right (jaw/mouth Left/Right cũng là núm hai bên như Python), trọng số min(Σ,1) > 0.5,
+thiếu nhóm/khớp cắt 4 tên, lý do nguyên văn như Python (52/52 trên cùng tập con). Không còn nơi gọi chữ ký cũ.
+File/hàm trong trần, không todo!/unimplemented!/unsafe.
+"""
+
+ghi_chu = [
+  "PHẢI CHẠY LẠI khi nối dữ liệu NGUON-7.1 đủ 33 hình L3 / 93 nhóm mặt (183 nhóm) / 250 khớp: hiện test chỉ dùng vao.* của xuong/vang/mat/vang_mat.npz (25 hình, 25 nhóm, 7 khớp mà 37 núm dùng). Mức 52 núm không phụ thuộc phần thiếu, nhưng số nhóm 'vốn' trong lý do của 13 núm không-ngay sẽ khác (Python dữ liệu đủ: moi 8, khoe mieng 12, moi tren 4, ma 8).",
+  "Khác thiết kế (không đổi mức trên dữ liệu thật): Rust coi 'không có dữ liệu gốc' khi l3, nhóm, khớp đều rỗng (DuLieuKiem::rong) ≙ Python mat is None. Thiếu một phần thì đi vào kiểm từng công thức → 'thiếu hình L3 …'/'thiếu nhóm…' như Python khi mat có nhưng thiếu phần đó; số ngay khi bỏ từng phần (13/24/24) trùng Python.",
+  "Nhánh riêng Rust: chỉ số đỉnh hình L3 vượt lưới nền → không 'ngay' với lý do riêng (Python lọc hình đó khi nạp → 'thiếu hình L3'); cùng mức, khác lý do; không xảy ra trên dữ liệu thật.",
+  "kha_nang.rs đúng 200 dòng (mục tiêu < 200, trần 300): trong trần, ở sát mép.",
+  "Chữ ký kha_nang đổi so với khung (thêm DuLieuKiem, định nghĩa trong kha_nang.rs, không trong kieu.rs). mtime: kieu.rs 14:10, Cargo.toml xuong-mat 14:31 đều trước kha_nang.rs 14:41; không có git nên không chứng minh tuyệt đối là không sửa, nhưng không thấy dấu hiệu.",
+  "Python mat=None dùng xuong_mat_cua_goi(nv) làm 'vốn' (Antonia E: rỗng); Rust dùng tên nhóm của DuLieuKiem (rỗng) → cùng 'chưa có xương nào'.",
+]
+
+lenh = [
+  "cd xuong; cargo test -p xuong-mat",
+  "cd xuong; cargo test -p xuong-mat --test kha_nang_that -- --nocapture --test-threads=1   # lưu 52 dòng vào <scratch>/kiem_mat13/rust.txt",
+  "python <scratch>/kiem_mat13/py_kiem.py   # (a) TU_DONG, (b1) mat=None, (b2) nap_mat_goc(thu_muc=không tồn tại); so từng núm với rust.txt và bảng PY/PY_RONG; Python trên tập con vao.*; bỏ từng phần",
+  "cd xuong; cargo check -p xuong-mat-vung / -khop / -xuong / -tach / -song / -nep / -hinh",
+  "grep 'kha_nang(|DuLieuKiem' xuong/crates ; wc -l kha_nang.rs kha_nang_that.rs ; grep 'todo!|unimplemented!|unsafe'",
+  "env: OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4; scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad",
+]

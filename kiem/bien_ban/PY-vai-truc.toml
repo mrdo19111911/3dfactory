@@ -1,0 +1,55 @@
+id = "PY-vai-truc"
+ket_luan = "dat"   # GIỮ nhịp vai; SỬA trục bản lề ở ca khuỷu gập sẵn NGANG và sửa lời khai về gối
+ngay = "2026-12-10"
+lenh = [
+  "env: OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4",
+  "python -m pytest -q -p no:cacheprovider bo_xuong/tests   (từ D:\\single-person-v4)",
+  "scratchpad/kiem_vai2/do_vai.py      # vai: dạng 90..180, gập trước 90..180, duỗi sau, ngang ±; so với không chia; 2 bên",
+  "scratchpad/kiem_vai2/di_bo_ss.py    # đi bộ + thu_bien_do: bản gốc (vai2/goc) vs mới",
+  "scratchpad/kiem_vai2/do_truc.py     # khung giả tự dựng: 7 hướng × 8 gập sẵn × 3 bộ độ dài, xoay tuỳ ý, gương, quét, đổi dấu s",
+  "EP=<bien> pytest -p ep_luat ...     # scratchpad/kiem_vai2/plug/ep_luat.py: ép luật cũ / trục cũ bằng monkeypatch",
+  "scratchpad/kiem_vai2/ve.py + jolteon render --mode fast --res 900x900",
+]
+
+ly_do = "Mọi số tác giả khai cho dạng vai 90/120/150/170° khớp đúng với thước đo riêng (V, lật, giãn, mỏm–tai, lọt). Đi bộ trùng bit (5e-16). Trục bản lề luôn ⟂ cánh tay, đạt góc tuyệt đối 7..120° sai 0,000° ở 168 ca (có ca tác giả không thử), đồng biến khi xoay khung, đúng gương. Test bắt được luật cũ 0,4 và trục cũ. Lỗi tìm thấy không chạm nhân vật mặc định."
+ghi_chu = [
+  "Vừa (luật chung): khuỷu gập sẵn NGANG (kiểu góc mang tay) thì trục ≈ pháp tuyến mặt phẳng ngang, nên trong thu_bien_do (không xoắn) khuỷu gập SANG NGANG chứ không ra trước. Gập sẵn 20° ngang, gập tới 90°: cẳng tay hướng 99% ra ngoài, 12% ra trước. Bản cũ gập ra trước.",
+  "Vừa: s đổi dấu khi hướng gập sẵn đi qua phương ngang. Hai bộ xương gần như nhau (lệch 0,2°) cho cổ tay ở 90° cách nhau 199/492/500 mm (gập sẵn 5/20/40°): cẳng tay lật từ ra ngoài sang vào trong thân. Trong một hoạt ảnh không có nhảy, vì trục chỉ tính từ tư thế nghỉ. Ở đi bộ, q_xoan_ve bù được nên cổ tay không nhảy, nhưng cánh tay phải xoắn tới ±80°.",
+  "Lời khai SAI: 'gối chỉ hơi đổi (quaternion lệch 2,5e-3)'. Đo được: trong thu_bien_do, LowerLeg lệch tới 8,17°, xương lệch tới 57,8 mm; ống chân rời mặt phẳng dọc qua đùi tới 6,35° (bản cũ 1,63°). Gối gập sẵn 3,8° < 31° nên trục mới bị nghiêng.",
+  "Nhẹ (tác giả không thử): gập vai ra TRƯỚC 150/170/180°: V do_da 0,922/0,921/0,920 < 0,95; lật 12/17/16 (không chia 52/39/35); 180° giãn 179 > 2×87. Luật không làm hỏng, mọi số đều tốt hơn không chia trừ giãn. Ở gập 90° có 10 tam giác lật, cả khi không chia (phu trái khop6/7/11).",
+  "Nhẹ: dạng 175/180°: lật 6/11, giãn 159/170 > 2× (74/79). Tác giả đã khai 165/175.",
+  "Nhẹ: do_da bên PHẢI chỉ 0,923–0,954 ở dạng 90–180°, trong khi da đối xứng gương (p99 0,47 mm). Nguyên nhân là trọng số nguồn lệch (xem DA-phu-python). Test chỉ đo bên trái.",
+  "Nhận định hằng số: cặp 12,5°/31° suy từ ràng buộc hình học trên khung giả (góc nhỏ nhất tới được < 7°: cho 6,88°), không dò trên model. Đây là một điểm trên đường biên, ví dụ 15/25 cho 6,93°. PHAN_DON 0,15 / PHAN_LAN 0,17 / ngưỡng 45°, 120° dò trên da + phu của CHÍNH model này: 0,10 hỏng test ở 170°, 0,25 hỏng ở 120/150/170°. Cửa sổ đạt hẹp, nên test sẽ giòn khi phu đổi.",
+  "Thước 'lọt' của tác giả (18/10,9 mm) giống hệt lúc nghỉ và lúc duỗi tay ra sau, nên gần như chỉ đo chỗ lõm có sẵn ở gốc cổ.",
+  "Ảnh: vệt tối ở gốc cổ bên phải nhân vật là BÓNG (shadow map), không phải lưới. Lưới đối xứng gương nhưng vệt chỉ có một bên, mờ đi ở el 35° và az 20°, và có 0 tam giác lật.",
+]
+bao_cao = "xuong/ke_hoach/bao_cao/kiem_vai_truc.md"
+anh = "C:/Users/Ryzen/AppData/Local/Temp/claude/s/778102701058/scratchpad/kiem_vai2/{gio150_truoc,gio150_sau,gio170_truoc}{,_can}.png"
+
+[so_do]
+pytest = "164 passed in 36.70s"
+md5_phu_khop_luc_do = "887c485775c71266705f62e1f200eb44"   # không đổi trong suốt lúc đo
+md5_dong_khop = "a947f4a4616d60ac65bf9a2823ddfcfd"
+mom_tai_nghi_mm = 161.5
+dang_V_do_da = { g90 = 0.986, g100 = 0.986, g120 = 0.989, g135 = 0.991, g150 = 0.985, g160 = 0.979, g165 = 0.976, g170 = 0.972, g175 = 0.968, g180 = 0.962 }
+dang_lat = { g90 = 0, g120 = 0, g150 = 0, g170 = 0, g175 = 6, g180 = 11 }
+dang_gian_moi_khong = { g90 = "8/8", g120 = "16/16", g150 = "63/44", g165 = "124/58", g170 = "130/70", g180 = "170/79" }
+dang_mom_tai_giam_mm = { g90 = 4.9, g120 = 10.0, g150 = 12.9, g170 = 13.2, g180 = 12.8 }
+dang_lot_so_mm = { g90 = "18/9.5", g150 = "18/9.3", g170 = "20/9.0", khong_chia = "18/10.9" }
+gap_truoc_V = { g90 = 1.016, g120 = 0.971, g150 = 0.922, g170 = 0.921, g180 = 0.920 }
+gap_truoc_lat_moi_khong = { g90 = "10/10", g120 = "12/15", g150 = "12/52", g170 = "17/39", g180 = "16/35" }
+ngang_90_ra_sau_45 = "V 0.990, lat 0, gian 4/4"
+do_da_ben_phai_dang = "0.923-0.954"
+di_bo_lech_vi_tri_m = 5.4e-16
+thu_bien_do_goi_lech = "8.17 do / 57.8 mm; ong chan roi mat phang doc 6.35 do (cu 1.63)"
+truc_sai_goc_max_do = 0.0          # 7 hướng × gập sẵn 0/2/5/10/20/31/45/90 × 3 bộ độ dài × mục 7..120°
+truc_vuong_goc_u = 0.0
+truc_xoay_khung_lech_m = 8.9e-16
+truc_guong_lech_m = 0.0
+truc_doi_max_do_moi_0_1 = 0.476
+co_tay_nhay_khi_s_doi_dau_mm = { g5 = 198.6, g20 = 491.8, g40 = 500.0, co_xoan_di_bo = 0.0 }
+ep_luat_cu_0_4 = "5 failed (luat + giu huong + that 120/150/170)"
+ep_truc_cu = "5 failed"
+ep_khong_xoay_ra_sau = "2 failed"
+ep_PHAN_DON_0_10 = "2 failed"
+ep_PHAN_DON_0_25 = "3 failed"

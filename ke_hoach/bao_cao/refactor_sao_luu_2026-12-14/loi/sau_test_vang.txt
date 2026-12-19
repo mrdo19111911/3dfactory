@@ -1,0 +1,52 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.41s
+     Running unittests src\lib.rs (target\debug\build\xuong-vang/4d544dbe7fc8242f\out\xuong_vang-4d544dbe7fc8242f.exe)
+
+running 1 test
+test goc::thu::goc_du_an_uu_tien_sp4_goc_roi_manifest ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\thu_nap.rs (target\debug\build\xuong-vang/b8b87c0865d4878e\out\thu_nap-b8b87c0865d4878e.exe)
+
+running 7 tests
+test thieu_file_none_hoac_loi_khi_bat_buoc ... ok
+test sai_shape_bao_loi_ro ... ok
+test mat4_hang_sang_cot_dung ... ok
+test doc_dau_va_khoa ... ok
+test sai_dinh_dang_la_loi ... ok
+test mo_golden_that_neu_co ... ok
+test nap_tu_thu_muc_tam ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\thu_so.rs (target\debug\build\xuong-vang/6fae42539737c651\out\thu_so-6fae42539737c651.exe)
+
+running 6 tests
+test bat_dung_o_lech_lon_nhat ... ok
+test khac_do_dai_va_nan_thi_truot ... ok
+test mat4_bat_dung_hang_cot ... ok
+test nguyen_va_chuoi_bang_tuyet_doi ... ok
+test quat_q_bang_tru_q_va_do_goc ... ok
+test bang_du_cot_va_kiem ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\thu_tuong_doi.rs (target\debug\build\xuong-vang/93579f6ad0924b87\out\thu_tuong_doi-93579f6ad0924b87.exe)
+
+running 5 tests
+test dung_tuong_doi_va_chuoi ... ok
+test nan_va_khac_do_dai_thi_truot ... ok
+test nguong_o_ti_le_theo_gia_tri_vang ... ok
+test vang_bang_0_can_tuyet_doi ... ok
+test rms_f32_va_bao_cao ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xuong_vang
+
+running 2 tests
+test crates\xuong-vang\src\lib.rs - (line 6) - compile ... ok
+test crates\xuong-vang\src\gia.rs - gia (line 3) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+

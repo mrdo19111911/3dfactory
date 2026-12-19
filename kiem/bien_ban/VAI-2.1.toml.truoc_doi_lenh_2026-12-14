@@ -1,0 +1,58 @@
+# ===== VÒNG 2 (2026-12-11, người kiểm độc lập, không phải tác giả) — code nạp kho đổi: lọc bộ bị loại =====
+id = "VAI-2.1"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo build --release --offline --bin kho   (crate nháp scratchpad\\kiem_dot_4; gọi doc_ket_qua, doc_ket_qua_dem, KhoThuMuc::mo, liet_ke, nap trên D:\\single-person-v4\\quan_ao\\_ket_qua.json, chỉ đọc)",
+  "python -I: json.load + lọc ok=false, thành phần _bo_di, và quy tắc loại (school/student/hoc_sinh/vi_thanh_nien chứa trong tên/file/nguon; huyen ở đầu hoặc sau / \\ _ . - khoảng trắng) viết độc lập; diff từng dòng 'BO|tên|file|số mảnh|tri|danh sách mảnh'",
+]
+phamvi = "Chỉ phần JSON/lọc của nap_kho. Không đọc GLB. KHÔNG xử lý nội dung bộ bị loại: chỉ đếm 4 mục (tên + cờ loại)."
+ly_do = """ĐẠT. N thật dùng = 23 bộ (json 27, loại cứng 4 = các bộ huyen* x3 và japanese_school_uniform x1, ok=false 0, _bo_di 0). (1) doc_ket_qua, doc_ket_qua_dem, KhoThuMuc::mo đều ra 23 bộ, so_bo_loai = 4, hai hàm đọc cho kết quả bằng nhau. (2) Bộ phân tích Python độc lập ra đúng 23 dòng, diff với Rust = 0 dòng lệch (tên, file, số mảnh, tri, danh sách tên mảnh đúng thứ tự); tổng 110 mảnh, 890 517 tam giác khớp 100 % với tổng đếm trực tiếp từ json (cả hai bên). (3) Không bộ bị loại nào lọt: liet_ke 23 tên không chứa 4 tên bị loại; nap(tên bị loại) trả Err 'không có bộ' cho cả 4; bộ dựng tay chèn vào KhoThuMuc.muc (file 'school_x.glb'): liet_ke rỗng, nap trả Err 'thuộc diện loại cứng'. (4) Ca tổng hợp 5 mục: 'A/Huyen.glb', tên 'Japanese_School_Uniform_2', nguon 'c:\\p\\STUDENT.glb', tên 'vi_thanh_nien_a' → cả 4 bị loại, chỉ giữ 'ok'; 'chuyen' không bị loại nhầm (test tác giả)."""
+ghi_chu = """
+- Chữ tiêu chí còn ghi '27 bộ'; điều phối đang hỏi người dùng. Chấm trên N = 23 bộ còn lại theo yêu cầu; nếu con số chốt khác, chấm lại.
+- Không chặn: quy tắc loại dựa trên từ khoá trong tên/file/nguồn. Trong 23 bộ còn lại, tôi chỉ thấy chữ 'girl' ở nguồn của 3 bộ (sci-fi-girl x2, topless_sexy_girl_with_heels); không có từ về học sinh/trẻ em, nhưng tôi không thể kiểm tuổi nhân vật từ tên — người giữ danh sách loại cần duyệt tay.
+- Không chặn: file GLB mai_shiranui__bo_do_mai.glb vẫn thiếu trên đĩa (như vòng 1).
+- Không kiểm được: kiem_khop/nap với GLB thật (cần xuong-glb).
+- Luật code: nap_kho.rs 168 dòng, tu_khoa_manh.rs 65, hàm dài nhất < 40 dòng, không todo!, lib.rs chỉ mod.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: nap_kho.rs 168, tu_khoa_manh.rs 65, tests/nap_kho.rs 159; hàm dài nhất doc_ket_qua_dem ~30 dòng; không todo!/unimplemented!."
+
+[so_do]
+so_bo_json = 27
+so_bo_loai_cung = 4
+so_bo_sau_loc = 23
+dong_khop_python = 23
+dong_lech = 0
+tong_manh = 110
+tong_tam_giac = 890517
+bo_loai_lot_qua_liet_ke_nap = 0
+
+# ===== VÒNG 1 (giữ lại để tham chiếu) =====
+# id = "VAI-2.1"
+# ket_luan = "dat"
+# vong = 1
+# ngay = "2026-12-10"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "cargo test -p xuong-vai   (cwd D:\\single-person-v4\\xuong; do agent chính chạy: bam_truot 5 passed, chuyen_trong_so 5 passed, do_xuyen 6 passed, gia 5 passed, nap_kho 5 passed)",
+#   "cargo run --release --bin kho / kho2 (crate nháp scratchpad\\kiem_dot_ke\\e): in doc_ket_qua(quan_ao/_ket_qua.json) so với script Python tự viết (json.load + lọc ok=false và thành phần đường dẫn _bo_di) bằng diff từng dòng 'bo|file|số mảnh|tri|danh sách mảnh'",
+# ]
+# phamvi = "CHỈ phần JSON của VAI-2.1 (nap_kho::doc_ket_qua, KhoThuMuc). Phần đọc GLB / kiem_khop với GLB thật chờ xuong-glb (XUAT-8.1), KHÔNG kiểm ở đây."
+# ly_do = "27 bộ trong json, 0 mục bị lọc (không ok=false, không _bo_di trong file); đầu ra Rust và Python khớp 100 % trên cả 27 dòng (tên bộ, file, số mảnh, tri, tên từng mảnh, đúng thứ tự). Ca tổng hợp: ok=false bị bỏ, file có _bo_di/ hoặc x\\_bo_di\\ bị bỏ, _bo_di_khac/ KHÔNG bị bỏ nhầm, ok=true giữ; tên trùng, tri âm/thập phân/> u32, thiếu bo/file/manh, manh không chuỗi, ok không bool, thiếu mảng bo, JSON hỏng đều trả Err (không panic); bo rỗng → 0 bộ. quan_ao/ chỉ đọc."
+# ghi_chu = """
+# - Không chặn: json (18/11) vẫn ghi file mai_shiranui__bo_do_mai.glb cho bộ bo_do_mai nhưng file đó KHÔNG còn trên đĩa (chỉ còn bản cu/moi_bo trong _bo_di/); KhoThuMuc::file_thieu báo đúng 1 bộ này. Cần người giữ quan_ao cập nhật json hoặc trả file về.
+# - Không kiểm được: kiem_khop/nap với GLB thật (số mảnh, tổng tam giác sau khi đọc GLB) — cần xuong-glb.
+# - Luật code: nap_kho.rs 142 dòng, tests/nap_kho.rs 124, hàm dài nhất < 40 dòng, không todo!/HashMap, lib.rs chỉ mod.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: nap_kho.rs 142, tests/nap_kho.rs 124, lib.rs 17 (chỉ pub mod). Hàm dài nhất doc_ket_qua ~28 dòng. Không todo!/unimplemented!/HashMap (dùng BTreeSet)."
+#
+# [so_do]
+# so_bo_json = 27
+# so_bo_sau_loc = 27
+# dong_khop_python = 27
+# dong_lech = 0
+# file_glb_thieu_tren_dia = 1

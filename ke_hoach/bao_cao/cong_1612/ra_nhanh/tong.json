@@ -1,0 +1,24 @@
+{
+ "bat_dau": "2026-12-16T16:09:42",
+ "ket_thuc": "2026-12-16T16:24:42",
+ "giay_tuong": 900.32,
+ "tang": "nhanh",
+ "tran": 900,
+ "bi_dung_vi_tran": true,
+ "so_cong": 93,
+ "dung_san_giay": 437.37,
+ "dung_san_loi": [
+  "cargo test -p xuong-hinh-sua --release --no-run --test sinh: mã thoát 101;     va_cham_chan |     va_cham_cong",
+  "cargo check -p xuong-bang -p xuong-app --offline --all-targets: mã thoát 101; error: could not compile `xuong-app` (test \"kiem_gd_1_1\") due to 1 previous error | warning: build failed, waiting for other jobs to finish...",
+  "cargo test -p xuong-app --offline --no-run --lib --test khung --test kiem_gd_1_0 --test lenh --test kiem_gd_1_1 --test kiem_gd_1_1_v2 --test lich_su --test kiem_gd_1_2 --test kiem_gd_1_2_b --test tang --test kiem_gd_2_1 --test tho --test kiem_gd_2_2 --test nang_cap --test tu_luu --test kiem_gd_4_2 --test thu_vien --test kiem_gd_5_1 --test loi --test kiem_gd_6_1 --test kiem_gd_7_1 --test kiem_gd_7_2 --test kiem_gd_7_3 --test kiem_gd_7_4 --test kiem_gd_7_5 --test kich_ban --test kiem_gd_8_1: mã thoát 101; warning: build failed, waiting for other jobs to finish... | error: could not compile `xuong-app` (test \"lenh\") due to 1 previous error"
+ ],
+ "dung_san_khong_duoc": [
+  "LOI-3.5 (miền loi)",
+  "XUAT-2.11 (miền xuat)"
+ ],
+ "dung_san_bi_loai": [
+  "cargo test --offline -p xuong-vrm --no-run --lib --test humanoid --test meta --test bieu_cam --test lo_xo --test nhin --test tu_the_t --test bo_vrm --test tu_the_t_phu --test tu_the_t_nguoi",
+  "cargo test --offline --release -p xuong-vrm --no-run --test bo_vrm --test tu_the_t_nguoi",
+  "cargo test --offline -p xuong-vrm --test vrm_4_xuong_nguoi nguoi_that_vrm_chi_4_xuong --no-run"
+ ]
+}

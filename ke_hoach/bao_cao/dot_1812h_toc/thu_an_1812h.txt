@@ -1,0 +1,113 @@
+THỬ ẨN ứng viên 1812h = target/release/xuong-app.exe (24.545.280 B, dựng 01:47 19/12) — so với xuong-app-1812g.exe. Ngày 19/12.
+SHA-256 xuong-app.exe: ac2eed2763d002ddd84b744d92a717c38c64e2e5de6d6456f23a878a204fdf75
+Cửa sổ ẩn, ngoài màn hình; USERPROFILE/HOME riêng mỗi lượt (nha_<tên>); LOCALAPPDATA/APPDATA thật. Mọi lượt: Bộ công sở trước ảnh đầu; không Cởi hết; không Thay nhân vật.
+Kịch bản, log, ảnh, script: _log/dot_1812h/thu_an/ (chay.sh, gen.py, kb_*.txt, run_*.log, nha_*/.xuong/nhat_ky/, mem_b.csv, xuat/, bang_b.txt).
+Cỡ màn giả 1280x3600 (lượt B, C, G), 1280x1400 (E, F), 1280x800 (D). Máy lúc thử: CPU 100% do phiên khác ⇒ mọi số ms bên dưới bị phình.
+GHI CHÚ KỊCH BẢN: lưới 67 ô nay nằm trong vùng cuộn cao 290 điểm; lệnh `cuon` của kịch bản không cuộn tới (đặt chuột ở x=150, ngoài lưới) nên tôi bấm lên thanh cuộn (bam_tai 508 y) để đưa ô vào tầm rồi `bam <tên>`. Lần chạy đầu 14/16 kiểu không đội được vì lý do này; đã chạy lại, xác nhận bằng dòng "đặt tóc" của đủ 18 kiểu.
+
+KẾT LUẬN
+A. ĐẠT — mở mặc định 0 dòng lỗi kịch bản, nhật ký tự bật, tóc mặc định "Tóc trắng xoã lệch" có mặt; "danh mục tóc tệp …danh_muc.toml: 67 kiểu, ẩn 5 mã"; "mức nền chân tóc …chan_toc.toml: 69 kiểu, 0 lỗi".
+B. ĐẠT một phần — 18 kiểu đội được, 0 lỗi; Δy +15,32 mm mọi kiểu; bảng xuyên tâm dựng 1 lần rồi "dùng lại" 15 lần; 2 kiểu cũ "đường = cũ", không chiếu/làm sắc, mức nền 0; mức nền 16 kiểu danh mục khớp chan_toc.toml. Còn lỗi nhìn thấy ở long01, punkduck_long2, katherine/witchy_lil_bob (nhẹ), 50s_updo, curly01 (xem dưới).
+C. ĐẠT — bộ nhớ ổn định; "bỏ khỏi bộ nhớ kiểu tóc danh mục … còn giữ 3 kiểu" 13 lần.
+D. ĐẠT — bảng Tóc có hai mục "Kiểu tóc" và "Điều chỉnh"; thanh Chân tóc kéo được ở 1280x800 (không cần mẹo 3600).
+E. ĐẠT một phần — GLB và VRM xuất được, validator 0 lỗi; alpha ảnh tóc trùng 100% với nguồn, nhưng RGB KHÔNG trùng từng byte ở điểm alpha<128 (xem E).
+F. ĐẠT — mỗi dáng đổi hình đầu dựng bảng xuyên tâm mới (203–348 ms), Δy đổi theo.
+G. ĐẠT — xem C.
+H. ĐẠT — mọi lượt rc=0, thoát đúng hạn; sau cùng không còn tiến trình xuong-app nào do tôi mở (kiểm Get-Process: không còn xuong-app*).
+
+A. CHI TIẾT: ảnh a_mac_dinh.png (Tóc trắng xoã lệch, bảng Tóc có 2 mục, thanh Chân tóc 0 mm). Dòng "pha Toc white_hair…: dựng 396 ms… chân tóc nền 0 + thanh 0 = 0 mm".
+
+B. BẢNG NHẬT KÝ TỪNG KIỂU (bản mới; đủ dòng thô ở _log/dot_1812h/thu_an/bang_b.txt)
+ Mọi kiểu mh_*: "chồng theo mắt: Δy +15.32 mm (mắt mẫu 1.6193, nhân vật 1.6346)", co 0.1066, đường = đầu mẫu + xuyên tâm. Bảng xuyên tâm: lần đầu (long01) "dựng 282 ms, nút hợp lệ 5835/7320", 15 kiểu sau "dùng lại". Nền + thanh = mm; chiếu (đỉnh, trung vị/lớn nhất mm); đẩy (đỉnh, xa nhất mm); làm sắc alpha.
+ long01: nền 13 (toml 13.0); chiếu 1178, 3.61/14.75; đẩy 560 (36.3); làm sắc 2048², 6.0 ms
+ short04: nền 2.2 (2.2); 991, 4.97/14.95; đẩy 169 (4.7); 2048², 9.9 ms
+ ponytail01: nền 4.2 (4.2); 2877, 1.53/14.95; đẩy 45 (7.8); 2048², 8.2 ms
+ afro01: nền 14.4 (14.4); 2276, 4.55/14.98; đẩy 159 (10.5); 2048², 9.2 ms
+ culturalibre_hair_01: nền 13.4 (13.4); 2305, 3.45/14.99; đẩy 183 (66.8); 2048², 7.3 ms
+ cortu_straight_bangs: nền 14.4 (14.4); 818, 4.93/14.71; đẩy 150 (21.6); 512², 0.5 ms
+ elvs_katherine_hair: nền 20.7 (20.7); 4126, 4.39/14.99; đẩy 430 (13.8); 1024², 2.1 ms
+ culturalibre_hair_18: nền 3.9 (3.9); 4830, 2.46/14.99; đẩy 394 (21.8); 1024², 1.7 ms
+ elvs_witchy_lil_bob: nền 3.9; 1560, 4.08/14.99; đẩy 95 (12.2); 1024², 1.5 ms
+ punkduck_alpha7_long2: nền 3.9; 1881, 3.10/14.98; đẩy 323 (73.8); 1024², 15.4 ms
+ punkduck_alpha7_long: nền 3.9; 1113, 3.07/14.98; đẩy 233 (30.6); 2048², 10.8 ms
+ bob01: nền 3.9; 5951, 3.96/14.98; đẩy 303 (32.4); 2048², 9.9 ms
+ bob02: nền 3.9; 1688, 4.09/14.95; đẩy 83 (51.6); 2048², 6.9 ms
+ elvs_50s_updo: nền 3.9; 2762, 3.88/14.99; đẩy 176 (3.5); 1024², 2.2 ms
+ braid01: nền 3.9; 1555, 3.64/14.86; đẩy 201 (18.6); 2048², 7.5 ms
+ o4saken_curly01: nền 3.9; 55352, 2.35/15.00; đẩy 11815 (70.5), 1383 ms; pha Toc dựng 2145 ms (122.901 đỉnh); 2048², 7.6 ms
+ Kiểu cũ: đuôi ngựa dài "đường = cũ, co 1.2178, đẩy 173 (6.4 mm)", nền 0 + thanh 0 = 0; trắng xoã lệch "đường = cũ, co 0.9615, đẩy 215 (14.3 mm)", nền 0. Không có dòng chiếu / làm sắc.
+ Thời gian "pha Toc dựng" (máy 100% CPU): 270–925 ms (curly 2145 ms); ma trận 24–62 ms.
+
+C. TỜ TRƯỚC / SAU: ke_hoach/bao_cao/dot_1812h_toc/to_truoc_sau_{1,2,3}.png (mỗi ô 600x520 gốc, đầu rộng ≈240 điểm; cột 1812g Trước | mới Trước | 1812g Bên | mới Bên). Tờ 1 = 7 hàng, tờ 2 = 8 hàng, tờ 3 = 3 hàng (theo danh sách của yêu cầu; không làm 6 hàng/tờ). Chưa chụp góc Sau trong tờ (ảnh Sau của bản mới nằm ở _log/dot_1812h/thu_an/m_*_S.png, không xem).
+ NHẬN XÉT TỪ ẢNH (tôi tự nhìn; nền ảnh Bên có tay giơ lên che mặt nên chân tóc bên thái dương khó thấy)
+ - long01: chân tóc nay ở trên trán, rẽ ngôi, che trán ít hơn; VẪN còn mảng vàng-xanh nhạt trên đỉnh đầu (cả bản cũ lẫn mới, hơi gọn hơn). Không thủng. Viền ít lấm tấm hơn.
+ - short04: TỐT HƠN rõ — bản cũ thủng da ở đỉnh (nhiều mảng), bản mới liền, chân tóc sạch, không che mắt.
+ - ponytail01: TỐT HƠN — bản cũ 3 đốm da thủng trên đỉnh; bản mới liền, chân tóc cao, lộ trán, không che mắt.
+ - afro01: bản cũ phủ tới sát lông mày; mới nâng lên, lộ trán, không che mắt; viền lấm tấm gần như cũ (đặc trưng kiểu afro). Không thủng.
+ - culturalibre_hair_01: mới rẽ ngôi giữa, lộ trán, không che mắt (cũ phủ lệch che một nửa trán và mép lổm chổm); viền mới sạch hơn.
+ - cortu_straight_bangs: cũ mái che HẾT mắt; mới mái ở trên lông mày, mắt lộ hoàn toàn. Không thủng.
+ - katherine: cũ mái che hết mắt; mới mái lệch, đáy mái ngang lông mày, một bên mái che bớt lông mày phải của nhân vật; không che mắt. Còn vệt trong suốt mờ ở tóc mai/ngực (nhẹ), thấy ở cả hai bản.
+ - culturalibre_hair_18: cũ mái sát mi; mới mái trên lông mày, mắt lộ. Mảng nhỏ lạ (hoa văn "đốm sáng") ở tóc bên phải (góc Bên) có ở cả hai bản.
+ - witchy_lil_bob: mái cũ thấp tới mắt; mới nâng ngay trên lông mày. Mép tóc có chỗ mờ/răng cưa nhẹ ở thái dương góc Bên (cả hai bản).
+ - punkduck_long2: VẪN lỗi — lưới "khung dây" thưa nổi trên đỉnh và quanh tóc (cả cũ lẫn mới; bản mới nét hơn, đường lưới thấy rõ hơn ở đỉnh); mái dài che mắt trái và nửa mặt (cả hai). Không tốt hơn bản cũ về mặt này. Không thủng da.
+ - punkduck_long: mái ngang trán rõ hơn ở bản mới, ngay trên lông mày, mắt lộ (cũ: mái thấp sát mắt). Không thủng. Mép dưới mái bản mới hơi răng cưa.
+ - bob01: mái dài che mắt trái (cả hai, đúng kiểu); bản cũ có vài đốm sáng lạ gần mắt trái, bản mới sạch. Không thủng.
+ - bob02: mái che mắt trái (đúng kiểu); bản cũ có đốm "bướm" lạ ở đỉnh, bản mới sạch.
+ - 50s_updo: cũ có mái xéo che một phần trán; mới chân tóc cao, lộ trán, tóc mai hai bên mảnh. Góc Bên mới: mảng tóc răng cưa/lổm chổm sau tai (lớp mảnh lòi ra) — hơi xấu hơn góc Bên cũ.
+ - braid01: bản cũ thủng 2–3 mảng da lớn trên đỉnh; mới liền, sạch. Mái che mắt trái (đúng kiểu).
+ - o4saken_curly01: cả hai bản tóc lệch sang một bên phủ nửa mặt cũ; mới mái lên khỏi mắt, lộ mắt; vẫn mép lởm chởm, lọn lệch sang trái vai (có thể là bản gốc). Chưa thấy chìm vào đầu.
+ - 2 kiểu cũ: GIỐNG HỆT bản 1812g (đuôi ngựa dài vẫn có mái sát mắt, lộ đường hai bên thái dương trắng; trắng xoã lệch như cũ).
+ - Không thấy kiểu nào lệch khỏi đầu hay chìm vào đầu; không kiểu nào thủng da ở bản mới.
+
+D. CHI TIẾT (1280x800, nha_d): đội long01 "Chân tóc 0 → 0"; keo Chân tóc 20 → "chân tóc nền 13 + thanh 20 = 33 mm" (đúng); đổi short04 "Chân tóc 20 → 0 mm", "nền 2.2 + thanh 0 = 2.2 mm"; đổi lại long01 "Chân tóc 0 → 20 mm" (nhớ mức riêng), "nền 13 + thanh 20 = 33 mm"; Hoàn tác: toc long01 → short04, toc_nang_mm 20.0 → mặc định, "nền 2.2 + thanh 0"; Làm lại: short04 → long01, toc_nang_mm → 20.0, "nền 13 + thanh 20 = 33 mm". Ảnh d_2_thanh20.png cho thấy thanh "Chân tóc +20 mm" và nút "Đặt lại chân tóc" nằm dưới lưới, thấy ngay ở 1280x800.
+ Lưu ý: để chọn kiểu ở xa phải cuộn lưới (ScrollArea cao 290); lệnh kịch bản `cuon` không tới lưới (chuột đặt x=150) — chỉ là hạn chế của kịch bản.
+
+E. CHI TIẾT (mh_elvs_katherine_hair, Bộ công sở, 70.329 đỉnh, 54 xương): xuat/katherine.glb 47.923.616 B (447 ms), xuat/katherine.vrm 46.528.444 B (1846 ms). Python: 1 mesh "Antonia" 15 primitive, 55 node, 1 skin, 17 ảnh/17 texture; chất liệu "toc" có; VRM có VRMC_vrm. gltf_validator: GLB 0 lỗi, 4 cảnh báo (UNUSED_OBJECT x2, MESH_PRIMITIVE_GENERATED_TANGENT_SPACE x4 — thiếu tangent), 2 thông tin; VRM (kiểm bằng cách chép sang .glb): 0 lỗi, 4 cảnh báo, 3 thông tin (thêm UNSUPPORTED_EXTENSION do VRMC_vrm).
+ So ảnh tóc nhúng với ảnh trong glb_khop_v2/mh_elvs_katherine_hair.glb (cùng 1024x1024 RGBA): kênh ALPHA trùng 100% (0 điểm khác; 792.557 điểm alpha>0 như nhau, 256 mức như nhau) ⇒ bước làm sắc KHÔNG lọt vào tệp xuất. NHƯNG kênh RGB không trùng từng byte: 314.628 điểm RGB khác (256.019 ở điểm alpha=0, 58.609 ở điểm alpha 1–127; 0 điểm khác ở alpha>=128; chênh lớn nhất 151–164). Tệp xuất bởi 1812g cho đúng cùng ảnh (0 điểm khác giữa 1812g và 1812h) ⇒ khác biệt có từ trước, không do bản này (khả năng là bước xử lý màu ở viền trong suốt khi xuất; tôi chưa đọc mã để chứng minh). Nếu "trùng" phải hiểu là từng byte RGBA thì KHÔNG đạt.
+
+F. CHI TIẾT (katherine, Bộ công sở, 1280x1400; CPU máy 100% lúc thử): dáng gốc: Δy +15.32, bảng xuyên tâm dựng 348 ms (nút 5835/7320). Đầu to +0.8: Δy +16.66, dựng 203 ms (5861), co 0.1157. Đầu to −0.6: Δy +14.30, dựng 284 ms (5803), co 0.0997. Đầu to +0.3: Δy +15.81, dựng 330 ms (5839). Không có dòng "dùng lại" ở các dáng đổi. (Lượt thử trước cùng thông số: 312/336/390 ms.) Kéo Chiều cao 160 (lệnh DatCoNguoi) KHÔNG dựng lại bảng và không đổi Δy trong nhật ký (chỉ co người, không đổi đầu): coi là hợp lý, nhưng tôi không xem ảnh để kiểm tóc có theo chiều cao không.
+ Chú ý thanh hình thể có khoảng [-1, 1] (giá trị 40 báo lỗi kịch bản).
+
+G. BỘ NHỚ (lượt chạy lại riêng cho mem, mem_b.csv, đúng pid 26060, mẫu mỗi 2 s, 97 mẫu, 207 s do máy bận): t=4,3 s WS 171,0 MB / Private 190,1; t=8,5 s WS 219,1 / Priv 244,9; ĐỈNH WS 412,0 MB (t=159,6 s), đỉnh Private 838,7 MB (t=157,5 s); cuối (t=204,4 s) WS 313,3 / Priv 707,6. Dao động 345–412 MB WS suốt lượt, không tăng dần theo số kiểu. Đỉnh trùng với kiểu xoăn 122.901 đỉnh. 13 dòng "bỏ khỏi bộ nhớ kiểu tóc danh mục … còn giữ 3 kiểu danh mục" (16 kiểu mh_* − 3).
+ (Lượt B chính 165–228 s; lượt mem là chạy lại cùng kịch bản.)
+
+H. mọi lượt rc=0: a, b, g, d, e_glb, e_vrm, g_glb, f, mem (lượt f đầu rc=1 do tôi đặt giá trị thanh sai khoảng, đã chạy lại rc=0). Thoát đúng hạn (đặt thoát sau 60–900 s, thoát sớm theo lệnh thoat). Không đụng tiến trình của phiên khác.
+
+CHƯA KIỂM
+ - Góc Sau (đã chụp, chưa xem); 49 kiểu mh_* còn lại.
+ - Tiêu đề cửa sổ thật (cửa sổ ẩn).
+ - "Chân tóc" +20 mm chỉ đo bằng nhật ký (và ảnh d_2 với long01), chưa xem kỹ ảnh kiểu danh mục khác ở các mức thanh khác.
+ - Tóc có theo Chiều cao 160 không (F) chưa nhìn ảnh.
+ - Nguyên nhân RGB ảnh xuất khác nguồn ở E.
+ - Cách bấm kiểu xa trong lưới bằng chuột thật (ScrollArea) chưa kiểm bằng tay thật.
+
+========== PHẦN NỐI (dùng target/release/xuong-app-1812h.exe, SHA ac2eed27…, cùng byte với tệp thử trước) ==========
+
+I. HAI KIỂU TÓC CŨ Ở CÁC MỨC CHÂN TÓC (1280x3600, Bộ công sở; tờ: ke_hoach/bao_cao/dot_1812h_toc/to_hai_kieu_cu.png; ảnh gốc _log/dot_1812h/thu_an/o_*.png)
+ Nhật ký (cả hai kiểu): "đường = cũ"; trắng: co 0.9615, đẩy 215 đỉnh (xa nhất 14.3 mm) ở mọi mức; đuôi ngựa: co 1.2178, đẩy 173 đỉnh (xa nhất 6.4 mm) ở mọi mức. Không có dòng chồng theo mắt / bảng xuyên tâm / lật nào. Dòng pha Toc: "chân tóc nền 0 + thanh 0 = 0 mm", "0 + 20 = 20", "0 + 30 = 30", "0 + 40 = 40 mm" (trắng: 163–196 ms; đuôi ngựa: 249–333 ms cho phần nâng).
+ Tóc trắng xoã lệch (nhìn ảnh):
+  +0: mái phủ nửa trên lông mày, chân tóc ngang / che sát lông mày.
+  +20: chân tóc cao hơn lông mày rõ (ước khoảng 1 chiều cao lông mày–mắt, ~30 điểm trong ô 600), trán lộ.
+  +30: cao hơn lông mày rõ (~60 điểm), trán lộ rộng.
+  +40: cao nhất (~80 điểm), trán rất rộng; bắt đầu thấy dải da sáng mảnh hở ở mép trái chân tóc thái dương (tóc cắt thẳng, không có chân tóc mềm). Chưa thấy thủng đỉnh, tóc không nhấc khỏi đầu, không méo. Góc Bên: mép trước tóc lùi lên, tóc vẫn ôm đầu; ở +40 có vài sợi dựng nhẹ ở mép trước.
+ Tóc đuôi ngựa dài:
+  +0: mái sát tới mắt trên, có hai dải trắng nhạt (da/ lớp lót) ở hai thái dương (có từ bản trước).
+  +20: chân tóc nằm ngay trên lông mày (cao hơn lông mày ~25 điểm, chưa "rõ").
+  +30: cao hơn lông mày rõ (~55 điểm).
+  +40: cao rõ (~90 điểm), trán rộng. Hai dải trắng nhạt ở thái dương vẫn còn ở mọi mức (không biến mất khi nâng). Không thủng đỉnh, không nhấc khỏi đầu, không méo; góc Bên: phần tóc trước vén lên, đuôi vẫn bám.
+ Kết luận cho câu hỏi nâng mặc định: ở +20 trắng đã cao hơn lông mày rõ, đuôi ngựa mới "vừa trên lông mày"; +30 cho cả hai cao rõ; chưa thấy lỗi hình ở +40 ngoài vệt da mảnh ở thái dương kiểu trắng. (Mắt tôi nhìn, không đo.)
+
+K. GÓC SAU 18 KIỂU (tờ: to_sau_18.png, 6x3; kèm bản 1812g để so: _log/dot_1812h/thu_an/to_sau_18_1812g.png — tôi đã chụp 18 góc Sau trên 1812g nên SO ĐƯỢC)
+ Lỗi thấy được ở bản mới:
+ - mh_culturalibre_hair_18: HỞ MẢNG DA lớn ở đỉnh sau đầu (bản 1812g có hai mảng; bản mới còn một mảng, nhỏ hơn nhưng vẫn rõ). LỖI CÒN.
+ - mh_punkduck_alpha7_long2: lưới dây (khung dây) nổi trên đỉnh; bản 1812g cũng có, bản mới nét hơn (đường rõ hơn). Không đỡ hơn.
+ - mh_elvs_50s_updo: gáy tóc rách răng cưa, hở da thấy được (bản 1812g gáy liền). XẤU HƠN bản cũ.
+ - mh_long01: mảng vàng-xanh nhạt ở đỉnh (bản cũ không có rõ ở góc Sau; bản mới có, nhẹ). Hơi xấu hơn cũ.
+ - mh_elvs_witchy_lil_bob: vài đốm nhỏ ở sau đầu (bản 1812g có mảng thủng lớn hơn → bản mới TỐT HƠN, còn đốm nhẹ).
+ - mh_o4saken_curly01, bob01, bob02, braid01, katherine, cortu, culturalibre_01, afro01, 2 kiểu cũ: không thấy lỗi mới (braid01 có dải băng tối quanh đầu như bản cũ).
+ - TỐT HƠN bản cũ: short04 (bản cũ thủng kiểu lồng lưới ở sau đầu; mới liền), ponytail01 (bản cũ thủng ở đỉnh; mới liền), witchy_lil_bob.
+
+L. CHIỀU CAO (mh_long01, 1280x3600; tờ: to_chieu_cao.png, 3 ô đầu + cổ + vai; thanh cho phép 150–220 cm, mặc định 175)
+ Nhật ký: lúc đội "chồng theo mắt: Δy +15.32 mm (mắt mẫu 1.6193, nhân vật 1.6346)", "bảng xuyên tâm: dựng 525 ms (5835/7320)", "đặt tóc mh_long01: đường = đầu mẫu + xuyên tâm, co 0.1066, đẩy 560 đỉnh". Khi đổi 175→150 (DatCoNguoi 1.0 → 0.8587) và 150→220 (→ 1.2594): KHÔNG có dòng đặt tóc / chồng theo mắt / bảng xuyên tâm mới (tóc đi theo co người, không dựng lại). Lượt thử đầu (hỏng vì 140 ngoài khoảng) với 205 cm lại có dòng chồng theo mắt Δy +15.32 và dựng bảng 151 ms; nên không chắc lúc nào app dựng lại, nhưng kết quả hình không đổi.
+ Ảnh: cả ba mức tóc ngồi đúng trên đầu: chân tóc ngay trên lông mày, không tụt, không lơ lửng, không hở; hình đầu + tóc giống nhau (camera tự khung nên không đo được tỉ lệ tuyệt đối). Kết luận: Chiều cao KHÔNG làm tóc lệch (đạt, nhìn bằng mắt).
+ Chú thích: các giá trị chiều cao dùng 150 / 175 / 220.

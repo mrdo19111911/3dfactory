@@ -1,0 +1,36 @@
+id = "MAT-1.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+
+[so_do]
+so_ten_khop_tung_ky_tu = "52/52"          # dac_ta(n).ten / NutArkit::ten so với bo_xuong._arkit_bang.TEN (cả 52, đúng thứ tự)
+so_cap_doi_xung = 20                       # cap_doi_xung() trùng tập (t, arkit.DOI_XUNG[t]) của Python; 12 núm giữa doi_ben = chính nó
+doi_ben_sai = 0                            # cả 52 núm so với arkit.DOI_XUNG
+lech_huong_max = 2.86e-8                   # cả 52 núm, so arkit.DAC_TA[t]["huong"] đã đổi trục (x, z, −y); lệch chỉ do lưu Vec3 f32
+vung_kieu_mo_ta_ghi_chu_sai = 0            # so cả 52 với arkit.DAC_TA / arkit.MO_TA
+unsafe_nut_rs = 0
+so_dong = "nut.rs 126, bang_arkit.rs 198"
+xuong_kiem_co = "0 lỗi; 1 cảnh báo ở bien_do.rs (230 dòng) — không thuộc mục này"
+cargo_test_xuong_mat = "lib 26 passed; doi_xung_that 1; vang_mat 3; vrm_preset 5; doc 0 — 0 failed"
+
+ly_do = """
+Người kiểm tự viết crate nháp ngoài dự án (phụ thuộc path vào xuong-mat) in bảng dac_ta/doi_ben/cap_doi_xung của cả 52 núm
+ra JSON, rồi so bằng Python với bo_xuong.arkit (TEN, DOI_XUNG, DAC_TA, MO_TA) — không dùng bảng HUONG_PY_GLTF trong test của tác giả.
+52 tên trùng từng ký tự và đúng thứ tự; 20 cặp L/R đúng; hướng lệch max 2,86e-8 < 1e-6; vùng/kiểu/mô tả/ghi chú trùng hết.
+nut.rs không có unsafe (dùng bảng hằng TAT_CA thay transmute). File < 200 dòng, hàm ngắn, không todo!/unimplemented!.
+"""
+
+ghi_chu = [
+  "Hướng lưu Vec3 f32 nên lệch so với f64 Python ~3e-8 (sau làm tròn 3 chữ số như Python); đủ ngưỡng 1e-6.",
+  "bang_arkit.rs 198 dòng — sát trần mềm 200; thêm gì nữa nên tách file.",
+  "dac_ta dùng unwrap_or(&GIUA[0]) làm nhánh dự phòng (không bao giờ xảy ra với 52 núm hợp lệ, đã đo cả 52).",
+  "Không xác định được kieu.rs có bị đổi chữ ký công khai không (dự án không có git); kieu.rs sửa lúc 14:10, trước các file của mục; nut.rs xuất qua kieu.rs bằng pub use, khớp interface 04_mat.md mục 3 (#[repr(u8)], EyeBlinkLeft = 0 … TongueOut = 51).",
+]
+
+lenh = [
+  "cd xuong && cargo test -p xuong-mat",
+  "CARGO_TARGET_DIR=D:\\single-person-v4\\xuong\\target cargo run --release --manifest-path <scratch>/kiem_mat11/rs/Cargo.toml -- <scratch>/kiem_mat11   # in bang_rs.json",
+  "python <scratch>/kiem_mat11/kiem.py <scratch>/kiem_mat11   # env: OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4",
+  "xuong/target/debug/xuong-kiem.exe co crates/xuong-mat",
+  "scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad",
+]

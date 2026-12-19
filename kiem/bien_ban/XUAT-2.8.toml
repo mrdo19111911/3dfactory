@@ -1,0 +1,31 @@
+id = "XUAT-2.8"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+chat_luong = """File tác giả không đổi; test chạy 11 ca / 13 animation không bỏ ca, giá trị ≤ 1e-6 dư ≥ 7 lần. Nay golden người thật trùng Python hiện tại nên vế 'trùng Python' có hiệu lực thật."""
+lenh = [
+  "sha256sum xuong/vang/xuat/_cu_2026-12-10/* xuong/vang/xuat/nguoi_k8.glb nguoi_phu.glb; stat mtime 9 ca khác",
+  "OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC='D:\\single-person-v4' XUONG_VANG=<scratchpad>/kiem_dot3/vang_moi python xuong/vang_py/sinh_xuat.py   (mọi 11 ca, vào thư mục TẠM)",
+  "python tự viết: so từng mảng npz (dtype, shape, tobytes; bỏ _mo_ta) và byte GLB: bản TẠM vs xuong/vang/xuat",
+  "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh test --offline -p xuong-xuat --test hoat_anh -- --nocapture",
+]
+ly_do = """Điều kiện golden: (a) thư mục cũ xuat/_cu_2026-12-10/ đủ 5 file (KHOA.md, nguoi_k8.glb/.npz, nguoi_phu.glb/.npz); sha256 glb cũ nguoi_k8 4e3beb80edf4ab1ce61a2892921d14deed3099a51484dcde040cfa4c03247efe, nguoi_phu e1d43b6a4aac71fddc05db7323e091007565df94e2ec90e7b874189740ed4abf khớp tiền tố ghi trong KHOA.md mục 'Sinh lại 2026-12-11' (4e3beb80…, e1d43b6a…); sha256 glb mới nguoi_k8 0ea877f8978c0b81…ca315 và nguoi_phu 4867535c7b3cb5d1…daebc khớp ĐỦ 64 ký tự với KHOA.md, tiền tố npz mới 5a9f3ce9…/9ab4d476… khớp file thật. (b) 9 ca còn lại (gia + 8 ng_*) mtime 2026-12-10 14:16, chưa bị đụng. (c) Tự sinh lại CẢ 11 ca vào thư mục TẠM (XUONG_VANG=kiem_dot3/vang_moi, 7,5 s, 35,660 MB): mọi mảng npz trùng bit (dtype, shape, byte; bỏ _mo_ta) và GLB trùng byte cả 11 ca: TONG_KHAC 0; riêng nguoi_k8/nguoi_phu cũng trùng khi sinh riêng hai ca (0ea877f8…, 4867535c…).
+Test hoat_anh (XUONG_VANG_BAT_BUOC=1): 'test result: ok. 2 passed; 0 failed'; 'đã chạy 11/11 ca, 13 animation'. Số đo lớn nhất (ngưỡng kế hoạch ≤ 1e-6): xoay 6.364e-8 (ng_g3_b260_k8_s0_2cd_ha1), tịnh tiến 1.404e-7 (ng_g1_b300_k4_ha0), weights 5.941e-8 (ng_g3_b260_k8_s0_2cd_ha1). Hai ca người thật MỚI: nguoi_k8 xoay 4.318e-8, tịnh tiến 3.213e-8, hinh 0; nguoi_phu xoay 4.318e-8, tịnh tiến 6.703e-8, hinh 0 (vòng 1 trên golden cũ nguoi_k8 xoay 4.435e-8). Số kênh/trục thời gian/q_f·q_{f-1} ≥ 0: assert trong test, qua. Kết luận: đạt mọi vế. Quyết định 'trùng Python HIỆN TẠI': ĐÃ xác nhận (golden = đầu ra Python hiện tại, trùng bit 11/11 ca), không còn là 'chỉ trùng Python lúc sinh golden'."""
+loi_chan = []
+loi_khong_chan = [
+  "Nhánh 'animation rỗng -> giữ kênh xoay xương 0' chỉ được kiểm bằng dữ liệu giả (không có ca golden) - như vòng 1.",
+]
+ghi_chu = [
+  "Vòng 1 (dat): 11 ca, xoay 6.364e-8, tịnh tiến 1.404e-7, weights 5.941e-8; ghi chú 'chỉ trùng Python lúc sinh golden' nay được gỡ.",
+  "Vòng 1 sao lưu ở kiem_dot3/XUAT-2.8_vong1.toml.bak.",
+]
+
+[so_do]
+cargo_test = "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+lech_xoay_lon_nhat = "6.364e-8"
+lech_tinh_tien_lon_nhat = "1.404e-7"
+lech_hinh_lon_nhat = "5.941e-8"
+nguoi_k8 = "xoay 4.318e-8; tinh_tien 3.213e-8; hinh 0.000e0"
+nguoi_phu = "xoay 4.318e-8; tinh_tien 6.703e-8; hinh 0.000e0"
+golden_vs_python_hien_tai = "trùng bit 11/11 ca"

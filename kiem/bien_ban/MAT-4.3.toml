@@ -1,0 +1,116 @@
+id = "MAT-4.3"
+vong = 2
+ket_qua = "dat"
+ket_luan = "dat"
+ngay = "2026-12-10"
+tieu_chi = "tổng 150–200 xương; khoảng cách đều ±15 % trên mỗi đường; đổi dáng Eyes big +1 thì xương bờ mí vẫn trên da < 0,2 mm (04_mat.md dòng 124; dòng 36: 'rải xương đều theo đường')"
+
+ly_do = """
+ĐẠT (vòng 2). Cả ba tiêu chí đạt khi 'đều' đọc là cung thật dọc đường (cách đọc hợp nguyên văn 'đều theo đường'); đo bằng mã riêng kiem_mat43_v2/src/kt2.rs, dữ liệu thật Antonia, 5 dáng. Lỗi vòng 1 (viền môi lệch 156,6 % / 56,7 % theo cung thật) đã hết.
+- Tổng 177 xương (83 rigify + 94 mới), 177 tên khác nhau, cây hợp lệ (mọi cha đứng trước con; 78 xương mới không cha, 16 xương mới cha = jaw). Xương mới L = R ở MỌI hàng (47 / 47; vòng 1 moi.trong lệch 10 vs 8); rigify 35 / 35.
+- Đều theo CUNG THẬT ở dáng gốc, 16 đường (tự tính từ vị trí điểm của đường và vị trí đầu xương, không dùng hàm rải): lớn nhất 7,50 % (nep_mi_tren.L/R, vien_moi_trong 7,5 %; bị chặn có chủ ý bởi LECH_CUNG_TOI_DA = 7,5 %); vien_moi_ngoai 0,0 %; bo_mi 2,1–2,9 %; còn lại ≤ 0,6 %. Ngưỡng 15 %.
+- Đều theo DÂY 3D: 15 đường ≤ 11,33 % (nep_mi_tren.R 11,3 %, vien_moi_trong 4,4 %, nep_mi_tren.L 3,2 %; vòng 1 nep_mi_tren.R là 19,2 %); riêng vien_moi_ngoai 84,3 % (xem ghi_chu 1: hình học góc khoé ~11,8 độ, không phải lỗi rải theo cung).
+- Bờ mí trên da: ở Eyes big +1 xương bo_mi_* cách da 0,00013 mm (ngưỡng 0,2 mm); mọi xương mới ở 5 dáng ≤ 0,00014 mm (đầu/đuôi là tổ hợp trọng tâm 3 đỉnh nên gần như hiển nhiên). Trung điểm đầu–đuôi cách da 0,50–0,92 mm (xương là dây cung; không có tiêu chí).
+- Test: unit 31, duong_that 1, lop_that 1, rigify_that 1 passed, kể cả với XUONG_VANG_BAT_BUOC=1; xuong-mat-hinh 44 passed.
+"""
+
+ghi_chu = [
+  "(d) vien_moi_ngoai dây 3D 84,3 %: KHÔNG tính trượt. Nhận định: kế hoạch (dòng 36 'rải xương đều theo đường', dòng 124 'khoảng cách đều ±15 % trên mỗi đường') đo dọc đường, nên THƯỚC ĐO CHÍNH là cung thật (0,0 % ở vien_moi_ngoai). Dây 3D chỉ là cách đọc phụ; nó không thể ≤ 15 % ở đường này khi bước cung đều vì khoé miệng là góc nhọn ~11,8 độ (đo tại điểm ghim 93, ±4 mm): hai bước cung 8,32 mm vắt qua khoé cho dây R.07→R.08 = 3,18 mm (0,38) và L.15→L.00 = 1,17 mm (0,14); các bước còn lại 0,95–1,00. Thử rải bắt đầu đúng tại khoé (s0 = 0 thay vì nửa bước) chỉ hạ dây xuống 36,8 % vì khoé phải nằm ở cung 68,17 mm chứ không phải 66,58 mm (nửa vòng) nên vẫn chưa đủ. NẾU người dùng muốn thoả cả dây 3D: phải rải hai nửa môi (khoé → khoé) riêng và đặt xương cố định ở hai khoé; ngoài tầm tiêu chí hiện tại. Điểm CHỜ NGƯỜI DÙNG: chốt 'đều = cung thật' (đã dùng).",
+  "(a) Luật khe 0,5 mm KHÔNG loại nhầm vùng mặt hợp lệ. 295 đỉnh bị loại trên 25 927 đỉnh da; chia theo toạ độ (y của cằm 1528 mm): đầu 81 (miệng 80: 38 + 38 đỉnh gần hai khoé, x ≈ ±19,6 mm, cách khoé ≤ 7,4 mm, cộng 2 + 2 đỉnh ở x ≈ ±6,9 mm giữa môi; mắt 1: (22,4; 1632,6; 53,4) mm, cách mốc mi_duoi_giua_t 7,2 mm — có thể là kẽ mí nhưng KHÔNG xác minh được, đường bo_mi_duoi không bị ảnh hưởng, chua_ket_luan); mũi 0, vành tai 0, cánh mũi 0, khoé mắt 0, mí trên 0); tay (kẽ ngón, |x| ≈ 0,67–0,77 m) 84; chân (kẽ ngón chân, y < 0,15 chiều cao) 122; thân 8 (|x| < 0,25 m, dưới cằm, chưa xem là chỗ nào, ngoài miền mặt). Đoạn giữa khe môi (|x| < 13 mm) hầu như không bị loại (khe ở đó hở > 0,5 mm).",
+  "(b) viền môi trong vẫn là 'viền môi trong' hợp lý: 103 điểm, dài 64,1 mm, x từ −26,1 đến +26,1 mm, y 1561,9–1563,4 mm, đi qua khoé_t, stomion (y 1562,9), khoé_p; nằm giữa hai viền ngoài (môi trên y 1569,2, môi dưới y 1556,9) tức đúng vị trí đường khép môi. Khoảng cách tới viền ngoài dọc chiều dài: nhỏ nhất 0,00 mm (tại hai khoé, đúng vì cả hai đường đều ghim khoé), trung bình 1,55 mm, lớn nhất 5,76 mm (giữa môi, ~5 mm), 54/103 điểm < 1 mm — các điểm này nằm trong ~8 mm cuối mỗi bên khoé, nơi hai viền môi hội tụ (góc ~11,8 độ), nên hai đường vẫn tiến sát nhau ở khoé chứ KHÔNG trùng vệt dọc suốt chiều dài (49/103 điểm cách ≥ 1 mm; ngoài → trong max 8,1 mm). Vòng 1: đường tự chồng 5 mm và 37 điểm trùng; nay 0 trùng, 0 đảo > 150 độ.",
+  "(c) Cặp xương cách nhau 0,64 mm (moi.ngoai.R.09 và moi.trong.R.14): KHÔNG vi phạm tiêu chí nào của kế hoạch (kế hoạch chỉ có: tổng 150–200, đều ±15 %, bờ mí < 0,2 mm; không có tiêu chí khoảng cách tối thiểu giữa hai xương). Là hệ quả hình học ở (b): hai viền hội tụ ở khoé. Các cặp gần nhất khác: ngoai.L.15 – trong.L.01 0,92 mm; ngoai.L.00 – ngoai.L.15 1,17 mm; ngoai.R.08 – trong.R.16 1,18 mm; xương mới gần rigify nhất 0,78 mm (moi.ngoai.L.13 – lip.B.L.001); xương mới ngắn nhất (đầu–đuôi) 1,45 mm (> 1e-4 m mà test đòi). NÊN SỬA, KHÔNG CHẶN: ở 5.6/6.1 hai xương cách < 1 mm ở khoé dễ cho trọng số lẫn nhau; cân nhắc gộp/bỏ xương trùng ở khoé.",
+  "MAT-4.2 tương ứng: xem MAT-4.2 vòng 3 (vòng xuống đáy khe đã hết trừ góc nhọn tại khoé).",
+  "Số đo khác vòng 1: viền ngoài 190 → 183 điểm, dài 141,37 → 133,16 mm; viền trong 99 → 103 điểm, 69,17 → 64,14 mm. 14 đường không phải môi: dựng trên da đầy đủ (cách cũ, dung_duong) và dựng trên da hở (mới) GIỐNG TỪNG BIT (số điểm, dài, vị trí; Hausdorff 0,0000 mm), nên lời tác giả đúng.",
+  "Dáng khác ở độ đều (chỉ in, không có tiêu chí): cung thật lệch ở Eyes big +1 / −1 / round +1: bo_mi_tren 20,0 / 31,3 / 15,7 %; bo_mi_duoi 18,1–19,2 / 42,2–43,8 / 19,4–19,9 %; cung_may ≤ 11,1 %; nep_mi_tren ≤ 10,5 %; Lips full +1 như dáng gốc (vien_moi_ngoai 5,7 %, vien_moi_trong 8,9 %). Đối xứng vị trí đầu xương cặp L/R cùng tên: lệch gương max 1,88 mm (mi.nep_tren.L.02; vòng 1: 1,75 mm), cùng nguồn gốc nep_mi_tren lệch 2,7 mm ở MAT-4.2.",
+  "Đầu vào xấu (đã thử, không panic, trả nhanh ≤ 0,08 s): BeMat::chieu gợi ý 99_999_999 / u32::MAX -> trả tam giác gần nhất trên toàn lưới (không panic; vòng 1 từng panic); chieu_lan với p = NaN và gợi ý u32::MAX -> Ok tam giác 0; tam_quanh ngoài phạm vi -> rỗng. rai_duong: so = 0, CaHaiDau so = 1, so = 257, 100000, usize::MAX/2, usize::MAX -> Err ngay (0,00 s; trần 256 xương); so = 256 -> Ok 0,07 s. Khớp rỗng, trọng số NaN, trọng số Inf, đường dài 0, đường 0/1 điểm, lech NaN, khớp đỉnh ngoài phạm vi, trọng số ngắn hơn chỉ số, Vong trên đường hở, Trong trên đường kín -> Err. dung_lop: so_xuong = 65535 -> Err; so_xuong = 0, đường rỗng, rigify rỗng, đường 1 điểm -> Err. dinh_trong_khe: lưới rỗng, tam giác ngoài phạm vi, một đỉnh NaN -> không panic (NaN vẫn 295 đỉnh). dung_duong_mat: mốc ngoài phạm vi / không mốc -> Err. Còn Ok nhưng vô nghĩa (nên sửa, không chặn): BeMat::moi với một đỉnh NaN -> Ok; trọng số 1e30 (hữu hạn) -> Ok(4).",
+  "Sửa nhỏ ở xuong-mat-hinh (khep_lan): ĐÃ KIỂM. khep_lan không còn lỗi cứng VuotNguong; KetQuaKhep có thêm ty_le_doi_lan (f32) và doi_vuot_lan (bool = ty_le >= DOI_TOI_DA_THEO_LAN 0,9); ty_le = 0 khi ban_kinh_lan <= 0 hoặc vô hạn. LoiHinh::VuotNguong vẫn còn trong kieu.rs (không còn nơi nào sinh ra nó; nên xoá hoặc ghi chú). Chạy cargo test -p xuong-mat-hinh --offline: 44 passed, 0 failed, 2 ignored (2 test ignore đã có sẵn ở trac_dia_thu / trac_dia_thu_da). Ca thử: khe 10 mm -> Ok, khe_lon_nhat 0,100 mm, ty_le_doi_lan 1,014 (quay) / 0,990 (tịnh tiến), doi_vuot_lan = true; khe 8 mm -> ty_le 0,802 / 0,790, cờ false; khe 8,7 mm -> 0,876 / 0,860, false; khe 9,5 mm -> 0,961 / 0,940, true; khe 14 mm -> 1,462 / 1,390, true, mọi ca khe_lon_nhat ≈ 0,1 mm. Tham số NaN/Inf (khe, ty_le_tren, tam_xoay, ban_kinh_lan = NaN, đỉnh cặp NaN) vẫn Err(KhongHuuHan) và out giữ nguyên (test tham_so_khong_huu_han_bao_loi); ban_kinh_lan = +Inf vẫn Ok. Không crate khác dùng KetQuaKhep/VuotNguong (grep). khep_lan.rs 194 dòng (181 không rỗng), khep_lan_thu.rs 197 dòng.",
+  "Điểm CHỜ NGƯỜI DÙNG (không tính lỗi, giữ từ vòng 1): số xương mỗi đường (6/6/4/4/3/3/4 mỗi bên + 16 viền ngoài + 18 viền trong), đuôi xương theo tiếp tuyến nửa bước, 177 là TỔNG gồm 83 rigify (nếu hiểu 178 là lớp MỚI thì tổng ~261 > 200), chưa rải trán/mũi/cổ/tai, xương môi dưới khoé gắn jaw, cách đọc 'đều' (cung thật hay dây 3D, xem ghi_chu 1), có cần mốc ¼ môi không.",
+  "NÊN SỬA, KHÔNG CHẶN: (1) cặp xương < 1 mm ở khoé (ghi_chu 4); (2) BeMat::moi nhận đỉnh NaN, trọng số cực lớn không bị chặn; (3) LoiHinh::VuotNguong không còn dùng; (4) 1 đỉnh mắt bị loại bởi luật khe (nên mở xem có đúng là kẽ mí); (5) D_KHE = 0,5 mm là hằng cứng, không cấu hình được; (6) lop_that đo độc lập đúng (cung thật ≤ 15 % + dây 3D đường hở ≤ 15 %), nên thêm khẳng định độ đều xương trên viền môi ở dáng Lips full +1.",
+  "Luật code: file nguồn dài nhất be_mat.rs 199 dòng, duong_muot.rs 184, cay.rs 180, duong_sach.rs 171, rai.rs 154 (< 200); tests/duong_that.rs 194; khe.rs 129, rai_day.rs 106, lop.rs 87; không hàm nào > 60 dòng (đo thô bằng script, ngoài #[cfg(test)]); 0 unsafe/todo!/unimplemented!/panic!; mọi unwrap/expect chỉ trong *_thu.rs và tests/. be_mat.rs 199 sát trần 200 (không vi phạm).",
+  "Mã đo độc lập: C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat43_v2/src/kt2.rs (log kt2.log cùng thư mục). Nạp golden bằng tests/nap_mat + tests/chung của tác giả, KHÔNG dùng kc_da; khoảng cách điểm → tam giác, đa tuyến, BFS, kiểm khe tự viết.",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-xuong --offline --release",
+  "XUONG_VANG_BAT_BUOC=1 CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-xuong --offline --release",
+  "cd D:/single-person-v4/xuong && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-hinh --offline",
+  "cd D:/single-person-v4/xuong && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-hinh --offline khep_lan -- --nocapture",
+  "cd C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat43_v2 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin kt2 && D:/single-person-v4/xuong/target/release/kt2.exe",
+]
+
+[so_do]
+test_unit = "test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s"
+test_duong_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.09s"
+test_lop_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.15s"
+test_rigify_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+vang_bat_buoc = "XUONG_VANG_BAT_BUOC=1: 31 passed (0.46s); 1 passed (duong_that 3.44s); 1 passed (lop_that 3.02s); 1 passed (rigify_that 0.03s)"
+test_mat_hinh = "test result: ok. 44 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 9.50s"
+tong_xuong = "177 = 83 rigify + 94 mới (ngưỡng 150–200); 177 tên duy nhất; cây ok"
+doi_xung_so_xuong = "mới L 47 = R 47 mọi hàng (moi.trong 8/8 + moi.khoe 1/1); rigify 35/35"
+deu_cung_that_nghi_max = "7.50 % (nep_mi_tren.L/R, vien_moi_trong); bo_mi 2.1–2.9 %; vien_moi_ngoai 0.0 %; còn lại ≤ 0.6 %; ngưỡng 15 %"
+deu_day_3d_nghi_max = "vien_moi_ngoai 84.3 %; 15 đường còn lại ≤ 11.33 % (nep_mi_tren.R 11.3 %, vien_moi_trong 4.4 %, nep_mi_tren.L 3.2 %, còn lại 0.0 %)"
+deu_dang_khac_cung_that_max = "bo_mi_duoi 43.8 % (Eyes big −1), bo_mi_tren 31.3 %; không có tiêu chí"
+cach_da_bo_mi_eyes_big_p1 = "0.00013 mm (ngưỡng 0.2 mm); mọi xương mới 5 dáng ≤ 0.00014 mm"
+cach_da_trung_diem_dau_duoi = "0.50–0.92 mm (không có tiêu chí)"
+cap_xuong_gan_nhat = "0.638 mm moi.ngoai.R.09 – moi.trong.R.14; 0.918; 1.171; 1.181 mm; moi–rigify 0.781 mm"
+day_vien_moi_ngoai_buoc = "14/16 bước dây/cung 0.95–1.00; R.07→R.08 0.38 (3.18 mm); L.15→L.00 0.14 (1.17 mm); góc khoé 11.8 độ; thử s0 = 0: 36.8 %"
+khe_dinh_bi_loai = "295/25927: miệng 80, mắt 1, mũi/tai/cánh mũi/khoé mắt/mí trên 0, tay 84, chân 122, thân 8"
+vien_moi_trong_vs_ngoai = "trong→ngoài min 0.00, mean 1.55, max 5.76 mm; 54/103 điểm < 1 mm (cuối mỗi bên khoé); dài 64.1 vs 133.2 mm"
+dau_vao_xau = "BeMat::chieu ngoài phạm vi: không panic; rai_duong so 257…usize::MAX: Err 0.00 s; khớp rỗng/NaN/Inf/dài 0: Err; Ok vô nghĩa: BeMat::moi đỉnh NaN, trọng số 1e30"
+khep_lan_khe_10mm = "Ok; khe_lon_nhat 0.1000 mm; ty_le_doi_lan 1.014 (quay) / 0.990 (tịnh tiến); doi_vuot_lan true"
+luat_cung = "be_mat.rs 199 dòng (sát trần), duong_that.rs 194; hàm ≤ 60 dòng; 0 unsafe/todo!; unwrap/expect chỉ trong test"
+
+[vong_1]
+id = "MAT-4.3"
+vong = 1
+ket_qua = "khong_dat"
+ket_luan = "khong_dat"
+ngay = "2026-12-10"
+tieu_chi = "tổng 150–200 xương; khoảng cách đều ±15 % trên mỗi đường; đổi dáng Eyes big +1 thì xương bờ mí vẫn trên da < 0,2 mm (04_mat.md dòng 124; dòng 36: 'rải xương đều theo đường')"
+
+ly_do = """
+KHÔNG ĐẠT chỉ vì tiêu chí 'đều ±15 % trên mỗi đường' ở hai đường viền môi; hai tiêu chí còn lại ĐẠT. Kết luận này phụ thuộc cách hiểu 'đều' và đổi được nếu người dùng chấp nhận định nghĩa của tác giả (xem ghi_chu 1).
+Đạt (mã đo riêng kiem_mat43/src/kt.rs, dữ liệu thật Antonia, 5 dáng):
+- Tổng 177 xương (83 rigify + 94 mới), trong 150–200; tên không trùng (177 tên khác nhau); kiem_cay ok (mọi cha đứng trước con, không vòng); 79 xương mới không cha (KHONG_CHA = gắn dưới head), 15 xương mới cha = jaw.
+- Xương bờ mí (đầu và đuôi) cách da 0,00012 mm ở Eyes big +1 (ngưỡng 0,2 mm); mọi xương lớp mới ở 5 dáng ≤ 0,00014 mm. Lưu ý: gần như hiển nhiên vì đầu/đuôi là tổ hợp trọng tâm 3 đỉnh của tam giác da nên luôn nằm trên mặt tam giác ở mọi dáng; tiêu chí 'đổi dáng' không phân biệt được cách làm này với cách làm khác. Trung điểm đầu–đuôi cách da 0,49–0,90 mm (xương là dây cung, không nằm trên da; không có tiêu chí).
+Không đạt, độ đều ở dáng gốc (max |khoảng/trung bình − 1|, %): theo cung THẬT dọc đường (đa tuyến của MAT-4.2) | theo dây 3D giữa hai đầu xương liên tiếp | theo 'cung hiệu dụng' của tác giả:
+- vien_moi_ngoai: 156,6 | 85,7 | 0,0.  vien_moi_trong: 56,7 | 54,8 | 0,0.
+- 14 đường còn lại: cung thật 0,0 (không có vòng khe nên trùng cung hiệu dụng) ; dây 3D: bo_mi 2,0–2,7; nep_mi_tren.L 11,6, nep_mi_tren.R 19,2 (> 15 %, do đường cong); cung_may 0,5; ranh_mui_ma/go_ma/vien_ham ≤ 0,3.
+- Cột cuối (cung hiệu dụng) luôn 0,0 vì phép thử đo bằng CHÍNH hàm dùng để rải (cung_hieu_dung + s_cua trong rai.rs): hằng đúng, không thể sai; nó chỉ chứng minh rai_duong chạy nhất quán. Đo độc lập thì hai đường môi vượt xa 15 % theo cả hai cách đọc 'đều' (cung dọc đường thật; dây 3D).
+"""
+
+ghi_chu = [
+  "'CUNG HIỆU DỤNG' CÓ HỢP LỆ KHÔNG: một phần hợp lý, nhưng chưa phải cách hiểu của kế hoạch. Kế hoạch (dòng 36, 124) nói 'đều theo đường' => cung dọc đường của MAT-4.2 (đã được duyệt cùng các vòng qua khe). Tác giả thay bằng độ dài đã co các vòng khe thành dây nối tắt (vien_moi_ngoai: 141,4 mm thật -> 126,6 mm hiệu dụng; trong: 69,2 -> 66,7) rồi đo bằng cùng độ dài ấy. Lý do kỹ thuật có thật (vòng 4,8 mm xuống đỉnh khoé miệng, hai nhánh cách nhau ~1 mm, không nên đặt xương vào trong khe), nhưng đây là thay định nghĩa tiêu chí, không phải tuân theo nó. Hệ quả đo được: (a) vien_moi_ngoai: xương R.07 -> R.08 cách cung thật 22,7 mm (gấp ~2,9 lần bước 7,9 mm), dây 3D chỉ 3,72 mm (-53 %); (b) vien_moi_trong: L.02 -> L.03 cung thật 6,38 mm, dây 1,63 mm; L.01 -> L.02 dây 1,92 mm so với bước 3,92 mm (-51 % đến -58 %). Hai cách xử lý: (1) người dùng/kế hoạch ghi chính thức 'đều theo cung hiệu dụng (vòng khe co thành dây)' và thêm phép đo độc lập (không dùng chính hàm rải) rồi kiểm lại (nhiều khả năng ĐẠT); (2) rải theo cung thật (bỏ cung hiệu dụng) – khi đó vẫn phải có xương trong vòng khoé; hoặc thêm mốc ¼ môi để MAT-4.2 hết vòng.",
+  "Cách đọc 'đều': kế hoạch không nói rõ cung hay dây 3D. Đã đo cả hai. Theo cung thật: hai đường môi trượt (156,6 % và 56,7 %). Theo dây 3D: ngoài hai đường môi còn nep_mi_tren.R 19,2 % (> 15 %) do đường cong (cung bằng nhau tuyệt đối 10,52 mm nhưng dây 7,2–10,5 mm); nếu người dùng chọn dây 3D thì MAT-4.3 trượt cả nep_mi_tren.R. Ở khoé miệng nhọn dây ≪ cung là hình học nên đo theo dây 3D chắc chắn khắt khe quá ở môi; cung thật là cách đọc hợp 'theo đường' nhất.",
+  "Đổi dáng làm độ đều lệch (tác giả đã tự nhận): cung thật dọc đường trên dáng khác: bo_mi_tren 17,4–32,8 %, bo_mi_duoi 16,2–41,2 %, cung_may ≤ 11,4 %, nep_mi_tren ≤ 10,1 %; Eyes big +1 / −1 / round +1 / Lips full +1 (bo_mi_tren 18,5/32,8/17,5/0,0 %). Kế hoạch KHÔNG đòi đều ở dáng khác (chỉ đòi bám da), nên không tính lỗi; nhưng 6.1/6.2 sau này sẽ chịu ảnh hưởng.",
+  "Đối xứng (kế hoạch không có tiêu chí cho MAT-4.3, ghi nhận): số xương mới L = R ở mọi hàng TRỪ moi.trong: L 9 + khoé 1 = 10, R 7 + khoé 1 = 8 (đường vien_moi_trong rải 18 xương theo cung hiệu dụng; khoé trái có vòng khe 13–17 làm trung tâm cung lệch; stomion không nằm đúng giữa cung). Tổng xương mới x>0: 48, x<0: 46. Rigify L 35 = R 35. Vị trí đầu xương cặp L/R cùng tên lệch gương tối đa 1,75 mm (mi.nep_tren.L.02), cùng nguồn gốc với lệch đối xứng đường nep_mi_tren 2,7 mm đã ghi ở MAT-4.2. Rủi ro: bảng lái L/R ở 6.1 sẽ phải bù.",
+  "Đầu vào xấu (đã thử 33 ca, 1 PANIC lẫn Err/Ok có nghĩa): rai_duong so = 0, so = 1 với CaHaiDau, đường 0/1 điểm, đường kín với cách Trong, đường hở với cách Vong, khớp có chỉ số ngoài phạm vi -> Err, không panic. dung_lop thiếu đường, đường 0/1 điểm, rigify rỗng (thiếu jaw), bảng so_xuong = 0, tên đường không có -> Err. Không panic nhưng nên trả lỗi: khớp đỉnh rỗng / trọng số NaN / mọi điểm trùng nhau (độ dài 0) -> Ok(4) với đầu xương vô nghĩa; so_xuong = 65535 -> 131 235 xương (không có trần); rai_duong so cực lớn (usize::MAX/2) chạy mãi/hết RAM (không đo hết, dừng ở timeout). Nguy cơ thấp vì bảng_lop cố định. BeMat::chieu với gợi ý ngoài phạm vi vẫn panic (còn từ MAT-4.2).",
+  "Điểm CHỜ NGƯỜI DÙNG (không tính lỗi): số xương mỗi đường (6/6/4/4/3/3/4 mỗi bên + 16 viền môi ngoài + 18 viền môi trong), đuôi xương theo tiếp tuyến nửa bước phía trước (xương nằm dọc đường thay vì theo pháp tuyến; cuối đường hở thì lùi), 178 hiểu là gồm cả 83 rigify (lớp mới chỉ 94, tổng 177 chỉ trong ngưỡng 150–200 và gần đích 170 ± 20), chưa rải trán/mũi/cổ/tai (rigify đã có), xương môi dưới khoé gắn jaw. Rủi ro: nếu người dùng hiểu 178 là lớp MỚI (tổng ~261) thì vượt trần 200 của tiêu chí và cần viết lại bảng; trán/mũi/tai chưa có đường nên 5.4 mũi chỉ có xương rigify.",
+  "Luật code đạt: lop.rs 87, rai.rs 140, kieu.rs 116 dòng (< 200); hàm dài nhất (rai_duong, dung_lop) ~35 dòng; 0 unsafe/todo!/unimplemented!; mọi unwrap/expect nằm sau #[cfg(test)] (tests/ và *_thu.rs). Tiêu chí 'bờ mí trên da' trong lop_that.rs dùng ngưỡng 2e-4 m = 0,2 mm đúng như kế hoạch.",
+  "Test độ đều của tác giả (tests/lop_that.rs) khẳng định cung_max[0] <= 15 % với cung hiệu dụng (hằng 0 %), nên xanh dù hai đường môi trượt theo mọi phép đo độc lập; nên thêm khẳng định theo cung thật hoặc dây 3D (sau khi người dùng chốt định nghĩa).",
+  "Mã đo độc lập: C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat43/src/kt.rs (nạp golden bằng tests/nap_mat + tests/chung của tác giả, KHÔNG dùng kc_da; khoảng cách điểm→tam giác tự viết).",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-xuong --offline --release",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-xuong --offline --release",
+  "cd C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat43 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin kt && D:/single-person-v4/xuong/target/release/kt.exe",
+]
+
+[vong_1.so_do]
+test_unit = "test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s"
+test_duong_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.97s"
+test_lop_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.86s"
+test_rigify_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+vang_bat_buoc = "XUONG_VANG_BAT_BUOC=1: 27 passed; 1 passed (duong_that); 1 passed (lop_that); 1 passed (rigify_that)"
+tong_xuong = "177 = 83 rigify + 94 mới (ngưỡng 150–200); 177 tên duy nhất; kiem_cay ok"
+deu_cung_that_nghi_max = "156.6 % (vien_moi_ngoai), 56.7 % (vien_moi_trong); 14 đường còn lại 0.0 %; ngưỡng 15 %"
+deu_day_3d_nghi_max = "vien_moi_ngoai 85.7 %, vien_moi_trong 54.8 %, nep_mi_tren.R 19.2 %, nep_mi_tren.L 11.6 %, còn lại ≤ 2.7 %"
+deu_cung_hieu_dung = "0.0 % mọi đường mọi dáng (hằng, đo bằng chính hàm rải)"
+deu_dang_khac_cung_that_max = "bo_mi_duoi 41.2 % (Eyes big −1), bo_mi_tren 32.8 %; không có tiêu chí"
+cach_da_bo_mi_eyes_big_p1 = "0.00012 mm (ngưỡng 0.2 mm); mọi xương mới 5 dáng ≤ 0.00014 mm"
+cach_da_trung_diem_dau_duoi = "0.49–0.90 mm (xương là dây cung; không có tiêu chí)"
+cay = "79 xương mới KHONG_CHA, 15 cha = jaw; mọi cha đứng trước con"
+doi_xung = "xương mới L/R bằng nhau trừ moi.trong (10 vs 8 gồm khoé); rigify 35/35; lệch gương đầu xương max 1.75 mm"
+dau_vao_xau = "33 ca: 0 panic ở rai_duong/dung_lop; Ok vô nghĩa: khớp rỗng, trọng số NaN, đường dài 0; so_xuong 65535 -> 131235 xương; so rất lớn: chạy mãi"
+luat_cung = "lop.rs 87, rai.rs 140 dòng; 0 unsafe/todo!; unwrap/expect chỉ trong test"

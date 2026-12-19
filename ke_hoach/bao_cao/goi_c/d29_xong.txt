@@ -1,0 +1,23 @@
+D29 xong: lấy lại màu từ bản đã gửi.
+SỬA
+- ghep/nguon_glb.rs:17-30: nguon_tu_glb = kiểm tên chặn + doc_tep + nguon_tu_kq (mới, pub, phần còn lại, hành vi cũ giữ nguyên).
+- cong_cu/muon_mau.rs (mới, 151 dòng, gồm 6 test đơn vị): pub thieu_anh(kq)->Vec<usize>, pub muon(ra,vao)->(đã mượn, thiếu).
+- cong_cu/luot.rs: chay() gọi doc_ra() (mới): ten_bi_chan + doc_tep ra; nếu thieu_anh không rỗng thì doc_tep vao.glb (lỗi => bỏ qua) rồi muon; rồi nguon_tu_kq. Dòng báo đặt ĐẦU van_ban (DA_DOI_NHAN_VAT vẫn trên cùng vì cong_cu.rs ghép sau).
+- cong_cu.rs: thêm `pub mod muon_mau;` (pub, không phải mod riêng, để test tích hợp gọi được). Không đổi gì khác.
+- tests/cong_cu_mau.rs (mới, 36 dòng): 1 test #[ignore] trên 2 tệp mẫu thật.
+LUẬT CÀI ĐẶT
+- Chỉ xét vật liệu kết quả đang được nhóm lưới dùng (nhom_hieu_luc), anh_mau=None, lưới có UV. Có ảnh nền => giữ.
+- Bước 1 theo tên (==): thay nguyên vật liệu bên gửi, chép ảnh anh_mau/anh_phap/anh_kim_nham, mỗi ảnh một lần (bảng chỉ số).
+- Bước 2 theo vị trí: chỉ khi số nhóm bằng nhau; nhóm i của ra dùng vật liệu còn sót => lấy vật liệu của nhóm i bên gửi nếu chưa bị bước 1 mượn.
+- Đếm "đã mượn" chỉ khi vật liệu thực sự đổi khác. Không mượn được => để nguyên, không lỗi.
+- "Không có xương" = khung.so_xuong()==0 hoặc da None.
+- Lệch spec: primitive = NhomLuoi của NhanVat (mỗi nhóm = một primitive).
+TEST #[ignore] TỆP THẬT (hullyeah_don): mượn 14/15 (15 vật liệu dùng đều thiếu ảnh trước). Theo tên 14: da, mat, rang, loi, luoi, mong, long_mi, long_may, vai, MI_LowerBody/Skirt/Shoes/UpperBody/Gloves_NPC002. Theo vị trí: tóc (tên hỏng mã, có ảnh 16; vật liệu "toc…" đổi tên đúng). Không đổi: 1 vật liệu (mong hoặc vai: bên gửi cũng không ảnh, màu giống hệt => không tính). Cả 15 đều có ảnh hoặc màu khác trắng; 17 ảnh sau khi mượn. (Nhãn in "theo vị trí/không" cho tóc là theo vị trí.)
+TEST (nguyên văn)
+--lib: test result: ok. 28 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.81s
+cong_cu: test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.45s
+cong_cu_mau: test result: ok. 0 passed; 0 failed; 1 ignored (chạy tay: 1 passed)
+de_dung_mo: ok. 7 passed; glb_do_lot: ok. 1 passed; 2 ignored; glb_may_san: 0 passed; 5 ignored; glb_than_tep: 0 passed; 3 ignored; glb_toc_mau: ok. 1 passed; 4 ignored; glb_xuat_lai: ok. 1 passed; 4 ignored
+DÒNG: muon_mau.rs 151, luot.rs 198, nguon_glb.rs 55, cong_cu_mau.rs 36.
+CẦN MAIN: không. Chưa có test tự động cho dòng van_ban của doc_ra (cần plugin giả trả GLB không màu); nếu muốn, thêm vào tests/cong_cu.rs.
+Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_c5/

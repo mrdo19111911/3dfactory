@@ -1,0 +1,13 @@
+TEST-4 (bản 1812e). Lệnh: cargo test --offline --profile thu --no-fail-fast -p <crate>. Log thô: _log/dot_1812e/test_4/*.log, chay.sh, tong.txt.
+KẾT QUẢ: 0 TRƯỢT. Không gặp lỗi biên dịch ở khong_da.rs / dieu_tra_khong_da.rs (không phải thử lại, try=1 mọi mục).
+mục                              | qua/trượt/bỏ qua
+xuong-toc (toàn bộ)              | 64/0/11
+xuong-bang (toàn bộ)             | 210/0/1
+xuong-app (toàn bộ)              | 525/0/94
+GD-8.1 (kich_ban, kiem_gd_8_1, kiem_gd_7_1, kiem_gd_7_5, --nocapture) | 17/0/0
+--ignored toc_trung_bit (toc_song_moi_trung_bit_cu_di_bo) | 1/0/0 (32 s) -> trùng bit, mốc KHÔNG đổi
+--ignored toc_khung_dau (d_that_khoi_dong) | 1/0/0 (20 s)
+--ignored do_nang_chan (do_chan_toc_sau_khi_nang) | 1/0/0
+BÀI TRƯỢT: không có.
+CẢNH BÁO BIÊN DỊCH: 1, cũ — xuong-bang tests/kiem_gd_3_5.rs:63:13 (biến không cần mut). Cảnh báo MỚI: 0.
+TỆP .rs > 300 DÒNG (xuong-toc, xuong-bang, xuong-app): chỉ crates/xuong-app/tests/mat_mi.rs = 309 (như nền).

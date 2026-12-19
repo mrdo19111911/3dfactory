@@ -1,0 +1,25 @@
+id = "DONG-4.1"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-tac/src/dung_nghi.rs (194 dong)", "crates/xuong-dong-tac/tests/dung_nghi.rs"]
+file_kiem = "crates/xuong-dong-tac/tests/kiem_4_1.rs (~125 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot. Dung contrapposto: hong nghieng quanh TRUOC, vai nghieng nguoc, goi tru/nghi dat bang IK, xap xi trong tam trong src (khong phu thuoc xuong-dong-do) de can bang ngang; ham tinh toan trong_tam_xap_xi + tam_chan; tham so [nho, lon] kiem chat."
+lenh = ["cargo test -p xuong-dong-tac --test kiem_4_1 -- --nocapture --test-threads=1   (luoi 2 ben tru x 3 nghieng x 3 dung dua; trong tam = xuong_dong_do::trong_tam (7.4 da kiem); de = bao loi cac diem ti chan tru +- 3,5 cm)", "cargo test -p xuong-dong-tac --test dung_nghi"]
+
+[so_do]
+test_kiem = "2/2 qua (kiem_4_1)"
+trong_tam_trong_de = "DAT (de = bao loi cac diem ti chan tru noi rong +-3,5 cm theo x — gia dinh ban chan rong 7 cm, GIONG test tac gia): 3240/3240 khung (100 %) tren 18 to hop (ben tru x nghieng 3/5/8 x dung dua 0/0,01/0,03). NHAN XET: ket qua phu thuoc gia dinh be rong ban chan (khong co de that)"
+hong_vai = "DAT: hong nghieng |3.00 .. 8.00| deg (dung tham so); vai cung dau hong: 0 khung (vai nghieng NGUOC, o khung hong nghieng > 0,5 deg)"
+goi = "DAT: goi tru lon nhat 3.00 deg (<= 5); goi chan nghi [13.29, 19.56] deg (10-25)"
+t_truot_chim_lap = "DAT: T-truot 0.0000 mm (<= 0,5), T-chim -0.0000 (>= -0,5), T-lap 1.000 (<= 1,5)"
+doi_ben = "DAT: ben_tru 0 vs 1: ben trai vs phan chieu ben phai lech 0.00013 mm (<= 1)"
+ca_xau = "ben_tru 2, nghieng_hong 9/2, dung_dua 0,1, chu_ky 1/NaN -> Err; thieu Foot -> ThieuXuong; thieu Toes/UpperChest OK"
+file_dai_nhat = 194
+
+ly_do = "Dat moi tieu chuan do duoc: trong tam trong de 100 % (gia dinh de rong 7 cm), hong 3-8 deg vai nguoc dau, goi tru 3 deg, goi nghi 13-20 deg, trượt 0, chim 0, lap 1, doi ben 1e-4 mm."
+
+loi_chan = []
+loi_khong_chan = [
+  "Ket qua 'trong tam trong de' phu thuoc gia dinh be rong ban chan 7 cm (de la bao loi diem ti +- 3,5 cm theo x); neu de hep hon (vd 5 cm) can do lai.",
+]

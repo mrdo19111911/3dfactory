@@ -1,0 +1,43 @@
+id = "XUAT-4.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiem doc lap"
+lenh = [
+  "bash <scratchpad>/cargo_xh.sh test --offline -p xuong-kiem-vrm",
+  "bash <scratchpad>/cargo_xh.sh test --offline -p xuong-kiem-vrm --lib -- --include-ignored",
+  "CARGO_TARGET_DIR=D:/single-person-v4/xuong/target bash <scratchpad>/cargo_xh.sh run --offline --manifest-path <scratchpad>/kiem_vrm/pha/Cargo.toml   # 51 ca phá riêng + fuzz tất định",
+  "python -I <scratchpad>/kiem_vrm/dung_glb.py <scratchpad>/kiem_vrm/glb; xuong/target/debug/kiem-vrm.exe <glb> [--json]   # 8 GLB dựng bằng Python thuần",
+  "wc -l src/*.rs tests/*.rs; grep unwrap/expect/todo! src",
+]
+ly_do = "Đạt tiêu chuẩn 07: 7 mẫu dựng bằng JSON + byte tay (gia_json.rs, gia_bin.rs), không dùng xuong-glb. Đo lại: mẫu đúng 0 lỗi; mỗi mẫu hỏng ra ĐÚNG 1 lỗi đúng mã kỳ vọng (GLTF_TONG_TRONG_SO, GLTF_ACCESSOR_NGOAI_BUFFER, HUM_THIEU_XUONG, META_ENUM_SAI, BC_WEIGHT, LX_HIT_RADIUS_AM), phủ 5 nhóm; test mau_hong_dung_ma (đang #[ignore]) nay qua khi --include-ignored. Unit lib: test result: ok. 16 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s; --include-ignored: test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s. Bin kiem-vrm trên GLB do Python thuần dựng: mẫu đúng 0 lỗi mã thoát 0; header dài sai / BIN cụt → GLTF_DO_DAI, JSON không UTF-8 → GLTF_JSON, mã thoát 1; --json parse được. Fuzz tất định (debug, có kiểm tràn số): 3000 ca sửa JSON ngẫu nhiên (1–4 chỗ, giá trị âm/khổng lồ/sai kiểu) → 0 panic; 3000 ca lật byte/cắt cụt/chèn rác GLB → 0 panic; 269 ca BIN cụt mọi độ dài → 0 panic; 96 ca count/byteOffset/bufferView/byteStride khổng lồ hoặc âm → 0 panic. lib.rs/main.rs chỉ khai báo/gọi; không unwrap/todo! trên dữ liệu vào ở mã không phải test."
+ghi_chu = [
+  "Nên bỏ #[ignore] của gia::thu::mau_hong_dung_ma vì 4.2–4.5 đã có và test đã qua.",
+  "Panic ở API công khai doc_acc::doc_f64 (không đi qua kiem/kiem_byte nên bin không bị): accessor 2 của mẫu đúng đặt count = u64::MAX/8 rồi gọi doc_f64(&tl, 2) → panic 'attempt to multiply with overflow' tại doc_acc.rs:80 (lech + buoc*(dem-1) + co_pt). Accessor không bufferView với count khổng lồ thì vec![0.0; dem*n] sẽ abort OOM. qt_gltf đã chặn trước nên đường chạy thật an toàn; đề nghị dùng checked_mul/checked_add và giới hạn dem để hàm công khai tự an toàn.",
+  "Cargo.toml để gltf ở [dependencies] nhưng chỉ test dùng → cargo cảnh báo 'unused dependency gltf'; nên chuyển sang [dev-dependencies].",
+  "TAT_CA có 44 mã, chuỗi mã không trùng, tiền tố khớp nhóm (test ma_loi_khong_trung_dung_tien_to).",
+  "Mọi mã đang ở mức Loi; chưa có quy tắc nào hạ CanhBao (ma_loi.rs tự ghi chú cần đối chiếu must/should).",
+]
+
+[so_do]
+test_lib_qua = 16
+test_lib_bo_qua = 1
+test_lib_qua_khi_include_ignored = 17
+mau_dung_so_loi = 0
+mau_hong = 6
+mau_hong_dung_1_ma_1_loi = 6
+nhom_phu_boi_mau_hong = 5
+fuzz_ca = 6365
+fuzz_panic = 0
+glb_python_dung_so_loi = 0
+glb_python_vo_hong_bat_dung = 3
+ms_moi_lan_kiem_mau_dung_debug = 1.17
+dong_lib = 16
+dong_main = 6
+dong_kieu = 75
+dong_gia = 66
+dong_gia_json = 125
+dong_gia_bin = 67
+dong_tach_glb = 106
+dong_doc_acc = 135
+dong_chay = 85
+ham_dai_nhat = 51

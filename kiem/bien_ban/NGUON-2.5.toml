@@ -1,0 +1,61 @@
+id = "NGUON-2.5"
+vong = 2
+ket_luan = "dat"
+ket_luan_vong_1 = "truot"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "xuong/crates/xuong-nguon/src/gia.rs (168 dòng) + gia_thu.rs."
+lenh = [
+  "python <scratchpad>/k71v2/kiem_n2.py   (newcharmorph.gia.nhan_vat_gia() chạy thật, so từng mảng với golden vao.gia.nv.* của trong_so/luoi_nghi/tu_the.npz)",
+  "XUONG_VANG_BAT_BUOC=1 SP4_GOC=D:\\single-person-v4 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+]
+ly_do = "Trượt vì cổng của tiêu chí CHƯA chạy được, không phải vì gia.rs sai. Tiêu chí 'NcmNhanVat giả qua được MayHinh + dung': test gia_chay_may_hinh_va_dung in 'BỎ QUA MayHinh::dat_tham_so: chưa làm' và 'BỎ QUA dung::tu_newcharmorph: chưa làm' rồi vẫn báo ok — phần này chưa được chứng minh (phụ thuộc NGUON-3.2 / 4.5). Các phần khác đạt: đủ DON/DUONG/AM/TO_HOP/TAT, 2 kiểu, 1 meta, CSR khớp/da tổng 1, bản rigify 6 xương có đỉnh 6 xương (> 4), không đọc file ngoài. Về hằng chép từ golden: KHÔNG thành tự so — golden vao.gia.nv.* do Python sinh, và người kiểm chạy thật newcharmorph.gia.nhan_vat_gia(): nen, tam, d_trong_so, tr_dau, kho.chi_so/delta/con_tro của 8 morph trùng golden từng bit (cùng dtype); golden chỉ thêm morph 'Tat_thu' (3 ô) ở cuối. ncm_gia() == golden (assert_eq toàn struct) ở cả 3 file → hằng Rust = Python thật."
+loi = [
+  "Cổng 'qua được MayHinh + dung' chưa chạy: gia_chay_may_hinh_va_dung bỏ qua khi gặp LoiNguon::ChuaLam nên luôn xanh. Kiểm lại khi MayHinh::dat_tham_so (NGUON-3.2) và dung::tu_newcharmorph (NGUON-4.5) có thân; khi đó nên bỏ nhánh bỏ-qua (hoặc làm nó hỏng dưới XUONG_VANG_BAT_BUOC=1).",
+]
+de_nghi_khong_chan = [
+  "Hằng Y/CHI_SO/DELTA chép từ golden: hợp lệ cho tiêu chí 'không file ngoài', nhưng nếu ai đổi hạt/công thức trong newcharmorph/gia.py thì phải sinh lại golden rồi chép lại tay — nên ghi md5 golden nguồn của hằng trong docstring để biết khi nào cũ.",
+  "nen[1] = nen[0]·1.1 + 0.01 tính f32 — đã trùng bit golden; ghi nhận.",
+]
+ghi_chu = """
+- Golden vao.gia.nv.* có 9 morph (8 của nhan_vat_gia() + 'Tat_thu'), con_tro [0,3,7,12,18,21,25,30,36,39]; Python thật có 8 morph, 36 ô — 36 ô đầu trùng từng bit.
+- Lỗi build/clippy gặp trong lúc kiểm nằm ở file agent khác (thanh.rs:185), không tính.
+"""
+
+[so_do]
+ncm_gia_bang_golden = { trong_so = true, luoi_nghi = true, tu_the = true }
+python_nhan_vat_gia_bang_golden_bit = true
+so_loai_morph = 5
+so_kieu = 2
+so_meta = 1
+rigify_so_xuong = 6
+rigify_xuong_moi_dinh_max = 6
+may_hinh_dung_da_chay = false
+dong = { gia = 168, gia_thu = 103 }
+
+[ghi_nhan_2026_12_10]
+ket_luan_giu_nguyen = "truot"
+ghi_chu = "Chỉ ghi nhận, chưa kiểm lại kết luận. Test đã tách: gia::thu::gia_chay_may_hinh nay chạy thật (ok, in 'antonia kep=true/false: 1000 dat_thanh vs dat_tham_so lệch 1.998e-15 / 3.553e-15'); gia::thu::gia_chay_dung báo ok nhưng in 'BỎ QUA dung::tu_newcharmorph: … chưa làm' (chờ NGUON-4.5). Lệnh: XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture → 59 qua / 3 ignored."
+may_hinh_da_chay = true
+dung_da_chay = false
+
+[vong_2]
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 2"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "grep ChuaLam src/*.rs",
+]
+ket_qua_lenh = "81 passed; 0 failed; 4 ignored; EXIT 0. Không có dòng 'BỎ QUA' nào trong log. In: 'dung::tu_newcharmorph trên ncm_gia_rigify(): CHẠY THẬT', 'MayHinh::dat_tham_so trên ncm_gia(): CHẠY THẬT', 'gia: lệch máy hình DON 0.00e0, DUONG 0.00e0, AM 0.00e0', 'trong_so.npz / luoi_nghi.npz / tu_the.npz: ncm_gia() == vao.gia.nv.* (bằng tuyệt đối)'. clippy EXIT 0."
+ly_do = "Lỗi chặn của vòng 1 đã hết. gia_chay_may_hinh và gia_chay_dung đều chạy thật (in CHẠY THẬT). Không còn hàm nào trả LoiNguon::ChuaLam (grep chỉ thấy định nghĩa ở loi.rs và nhánh match trong gia_thu.rs), nên nhánh bỏ qua là mã chết. Bản thân hai test này chỉ khẳng định yếu (12 đỉnh, 6 xương, hữu hạn). Nhưng cổng 'NcmNhanVat giả qua được MayHinh + dung' được chứng minh bằng các test khác dùng đúng ncm_gia()/ncm_gia_rigify(), với khẳng định có nghĩa: may_vang (golden luoi_nghi gia day_du lệch 0, vì ncm_gia() trùng bit golden vao.gia.nv); may_thu::cong_chenh_gia (1000 lần, xen đổi kiểu/kẹp, lệch ≤ 2,2e-16); hinh_tu_thanh::gia_don_duong_am (DON/DUONG/AM lệch máy hình 0); dung_thu::bao_cao_va_truc (kẹp đúng lon_nhat, cắt K=4: mọi hàng da ≤ 4, cat_k4 > 0, 6 xương, đổi trục, ghi chú nguồn); tu_the_doi_thu::lbs_khop_dat_tu_the_nguon (LBS lõi khớp dat_tu_the nguồn ≤ 2e-5 khi gốc lệch tâm)."
+doi_chieu_rieng = "Kiểm lại log: dòng 'CHẠY THẬT' của cả hai cổng có mặt, không có 'BỎ QUA'. Đọc gia_thu.rs:80-112: nhánh ChuaLam vẫn còn nhưng không có nguồn sinh ra lỗi này. Phần golden của gia (ncm_gia() == vao.gia.nv.*) đã được người kiểm vòng 1 đối chiếu với newcharmorph.gia.nhan_vat_gia() Python chạy thật; vòng này không làm lại."
+chan = []
+nen_sua = [
+  "Bỏ bo_qua_neu_chua_lam và biến thể LoiNguon::ChuaLam nếu không còn dùng. Nếu giữ, thì khi XUONG_VANG_BAT_BUOC=1 phải làm test hỏng, đúng đề nghị vòng 1.",
+  "gia_chay_dung/gia_chay_may_hinh chỉ khẳng định kích thước. Nên thêm ít nhất một khẳng định giá trị, ví dụ lưới sau dat_tham_so(tham_so_gia()) khác lưới mặc định, và dung với ha_tay 45° làm dời đỉnh tay. Hiện các test khác đã che phần này.",
+  "Chưa có golden Python cho dung trên nhân vật giả: bo_xuong.tu_ncm không có bản rigify giả. Nếu muốn khoá chặt, sinh golden dung cho ncm_gia_rigify từ Python.",
+]
+dong = { gia = 173, gia_thu = 112 }

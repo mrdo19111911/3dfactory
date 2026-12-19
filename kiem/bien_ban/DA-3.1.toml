@@ -1,0 +1,38 @@
+id = "DA-3.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-do-da -- --nocapture  (chạy từ D:\\single-person-v4\\xuong)"
+
+[so_do]
+test_khung_rs = "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+test_kiem_da_3_1_rs = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.47s"
+tru_gia_64_lech_pi_r2h = "-0.1606 %"                 # gia::tru_kin(0.05, 0.3, 64), in ra từ khung.rs
+tru_rieng_64_lech_pi_r2h = "-0.1606 % (mọi r/h, gần gốc và xoay)"  # trụ tự dựng trục z, không dùng gia.rs
+tru_rieng_lech_da_giac_gan_goc_max = 9.7e-7          # 8/16/64/256 phân đoạn, 3 cặp r/h, có xoay bất kỳ
+tru_rieng_lech_da_giac_xa_100m_max = 6.8e-4          # r = 2 mm, n = 8 ở (100, −100, 100) m: do toạ độ đầu vào f32 (ulp ≈ 7,6e-6 m)
+tru_rieng_64_xa_100m_lech_pi = "-0.140 % … -0.160 %" # vẫn ≤ 0,5 %
+lech_pi_theo_n = "n=8: -9.97 %; n=16: -2.55 %; n=64: -0.161 %; n=256: -0.0100 % (đúng 1 − n·sin(2π/n)/2π)"
+hop_lech = 6.6e-8
+tu_dien_lech_tuyet_doi = "< 1e-7"
+cau_uv_64x32_lech = -4.01e-3                          # hội tụ từ dưới, đúng kỳ vọng lưới nội tiếp
+tru_kin_gia_kin = "mỗi cạnh có hướng đúng 1 lần + cạnh ngược 1 lần (n = 3, 8, 64); pháp tuyến hướng ra"
+bo_xuyen_dem_rieng = "2 cặp không chung đỉnh (= SO_CAP_XUYEN), 3 cặp kể cả chung đỉnh"
+bo_lat_dem_rieng = "3/8, đúng tam giác 1, 4, 6 (= SO_TAM_LAT, SO_TAM_BO_LAT)"
+doi_xung_lech_rieng = "1.000000 mm (gương tự tìm theo toạ độ, trùng bảng doi)"
+ong_gap_v1_v0 = 0.9750
+ong_gap_lat_R_don_vi = 40                             # tự đếm, gia.rs không khai hằng
+ong_gap_xuyen_nghi_gap = "0 / 56 cặp"                  # tự đếm, gia.rs không khai hằng
+file_dai_nhat = "src/gia.rs 172 dòng"
+ham_dai_nhat = "gia::ong_gap_90 31 dòng"
+
+ly_do = "Tiêu chuẩn đạt: trụ kín 64 phân đoạn lệch πr²h 0,161 % ≤ 0,5 % (cả trụ gia.rs và trụ tự dựng độc lập, kể cả xoay và dời 100 m); so với thể tích đa giác đều lệch ≤ 1e-6 gần gốc. Công thức đúng định lý phân kỳ Σ a·(b×c)/6 sau khi trừ tâm o (f64), bất biến tịnh tiến/xoay, đảo chiều đổi dấu; hộp, tứ diện, cầu UV cho đáp số đúng. Test khung.rs kiểm thật (in V, so πr²h, so đa giác ≤ 1e-5). lib.rs chỉ //! + pub mod đủ 18 module + gia; kieu.rs có ChiSo (11 trường), VungKhop, Nguong, CapCong, KetQuaTuThe, KetQuaCong, trait DoDa, re-export chay_cong. Không todo!/unimplemented!/panic! trong src; mọi thân giả gọi được không panic (test than_gia_khong_panic). Cargo.toml: xuong-kieu, glam, xuong-da, xuong-phu (+ dev xuong-vang, xuong-npz), không crate ngoài mới. File ≤ 172 dòng, hàm ≤ 31 dòng. Dữ liệu giả bo_xuyen/bo_lat/luoi_doi_xung_lech đếm lại bằng phép thử riêng khớp hằng số."
+loi = []
+ghi_chu = [
+  "(1) ong_gap_90 KHÔNG khai số lật/xuyên biết trước như KIEN_TRUC §3 ('ống gập 90° … số tam giác lật/xuyên biết trước') và không có khung/da/NhanVat: DA-3.6 ('ống giả lật sẵn đếm đúng') cần phần xoay trộn theo da, với R = I tự đếm được 40 lật, 56 cặp xuyên (nghỉ 0) — nên khai hằng hoặc dựng ống 2 xương có da trong DA-3.6/3.8.",
+  "(2) Chú thích the_tich_co_dau ghi o = 'trọng tâm các đỉnh được dùng', thực tế là trung bình theo góc tam giác (đỉnh đếm lặp theo bậc); Python dùng mean của đỉnh unique. Lưới kín/đã đóng nắp không đổi kết quả (chỉ khác sai số làm tròn) — DA-3.3 nên dùng cùng o với Python khi so golden ≤ 1e-4.",
+  "(3) Ở xa gốc 100 m, lưới nhỏ (r = 2 mm) lệch đa giác tới 6,8e-4 do toạ độ đầu vào f32 — bản chất f32, không phải lỗi; mọi trường hợp n = 64 vẫn ≤ 0,5 %.",
+  "(4) Lệch πr²h ở 64 phân đoạn hoàn toàn là sai số rời rạc của đa giác nội tiếp (0,1606 %), tiêu chuẩn kiểm được thực chất là 'tính đúng thể tích đa giác'; test đã so thêm với đa giác ≤ 1e-5 nên chặt.",
+  "(5) Interface: DoDa::do_da thêm ma_tran_da là hợp lý (lat.rs cần xoay trộn; Python lat_va_gian(nv, M, x, tam) cũng nhận M). VungKhop.xuong là usize (Python nhận cả tên) — cần hàm tra tên ở tu_the_chuan. Mặt nạ theo tam giác cho XEM: lat.rs có mat_na_lat; gian.rs chưa có mặt nạ giãn/bẹp và KetQuaGian thiếu dt_p1 của Python — thêm được trong gian.rs không cần sửa kieu.rs. Danh sách cặp xuyên có ở xuyen::cap_tu_xuyen. 17 + 6 tư thế ở tu_the_chuan. Nguong dạng Option từng chỉ số đủ cho cổng P và cổng N (nền × 1,05 / +1 viết thành ngưỡng tuyệt đối); nhưng ngưỡng toàn cục (lệch T/P ≤ 0,05 mm, |V/V0−1| thân ≤ 0,02, cắt k=4 w ≤ 3 %, lệch ≤ 1 mm) không có chỗ trong Nguong và KetQuaCong chưa có trường cắt k — DA-3.14/3.15 sẽ phải thêm trường vào kieu.rs hoặc để hằng trong cong.rs.",
+  "(6) 'use xuong_da as _;' trong cong.rs vô hại (chỉ để giữ phụ thuộc chưa dùng, rustc mặc định không cảnh báo); nên bỏ khi DA-3.15 dùng thật.",
+  "(7) Kiểm độc lập thêm file tests/kiem_da_3_1.rs (5 test, ~3,5 s debug do đếm xuyên O(n²) trên ống gập 2016 tam giác).",
+]

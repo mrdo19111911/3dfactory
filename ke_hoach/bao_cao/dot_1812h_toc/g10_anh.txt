@@ -1,0 +1,51 @@
+G10 - anh TRUOC khi sua toc (exe xuong-app-1812h, chay AN). Tao 2026-12-19.
+LENH CHAY LAI (lan "sau"): 
+  cd /d/single-person-v4/xuong && bash _log/dot_1812i/anh_g10/chay.sh <nhan=sau> <exe=target/release/xuong-app-XXXX.exe>   (3 nhom, ~30 s/nhom)
+  python -I _log/dot_1812i/anh_g10/cong_cu/cat.py <nhan>           # cat khung co dinh (520,1150,1280,2330) tren anh 1280x8000
+  python -I _log/dot_1812i/anh_g10/cong_cu/to.py <nhan> g10_<nhan>_1.png id1,id2,id3,id4 ... ; tai.py <nhan> g10_tai_<nhan>.png
+Anh da cat: _log/dot_1812i/anh_g10/truoc/<id>_<S|T>.png ; anh goc chua cat: truoc/goc/.
+Cua so 1280x8000 (CO=...) vi bang Toc chi hien ~4 kieu dau, kich ban khong cuon duoc => chia 3 nhom 4/4/3 kieu, moi nhom 1 danh muc thu (truoc/dm<n>/, kem chan_toc.toml chep nguyen).
+HAN CHE: app chi co goc "Ben" = may o phia TRAI nhan vat; KHONG co goc Phai va kich ban khong keo chuot => khong chup duoc Phai / tai phai.
+  Goc nhin gom Sau (S) va Trai (T). Dau cao ~575 px (chua toi 600).
+Do mac: du_an_thu.xuong.json do_mac=bo_cong_so (bo do hong-do/caro, da mac trong moi anh; da tu mo kiem anh dau). Khong bam "Thay nhan vat".
+Chan toc nen (doc nhat ky nha_truoc/.xuong/nhat_ky/buoc_*.log, thanh 0): = chan_toc.toml cho ca 11 kieu:
+  afro01 14.4; grinsegold_wig_bow_tie -7.3; cac kieu con lai 3.9.  (nhat ky ghi dong "pha Toc <id>: ... chan toc nen X + thanh 0 = X mm")
+PID: 3 ban an, bash-pid 979, 1004, 1012 (truoc/pid.txt) - deu da tu thoat (rc=0). KHONG dung vao 44376 (con chay).
+
+BANG THEO MAT NHIN (S = sau dau; Tai trai = goc T; tai phai: CHUA CHUP)
+- culturalibre_hair_18: S: mang da lo ro, da giac canh thang/lom chom, ~1/10 be rong dau, o nua tren sau dau (lech trai). T: mang da nho cung o dinh sau. Tai: bi toc che.
+- elvs_witchy_lil_bob: S: da lo NHO, nhieu soc dung/lam tam o dinh sau dau (giua). T: khong thay. Tai: toc che.
+- grinsegold_wig_bow_tie: S: KHONG thay mang da tren dau; nhung hai vanh tai tho ra hai ben (toc ho, binh thuong cho kieu nay). T: vanh tai ro, khong da lo; cac man toc la da giac cuc gay (lom chom).
+- punkduck_alpha7_long2: S: khong thay da; dinh toc la soi gay khuc. T: dom den nho gan day tai/co (lam tam, nho). Tai: toc che hoan toan.
+- o4saken_curly01: S/T: khong thay da sau dau; la mang toc xoan nhieu lop, khong ho. Tai: che hoan toan (khong thay vanh tai).
+- punkduck_alpha7_curly2: nhu tren: khong thay da; tai che hoan toan.
+- culturalibre_hair_14 ("Sieu nhan", toc DEN dac): S: khong da lo, mep toc cat dut gon. T: TAI XUYEN ROI RO: toc cat qua vanh tai, vanh tai tho ra ngoai mep toc, 3 lo den nho (lam tam) tren vanh tai; mang toc den chi la "cat" da giac. Muc: RO.
+- afro01: S/T: khong da lo; tai ra ngoai toc binh thuong (chan toc cao 14.4), ranh gioi toc sach. Muc: khong thay loi (dung doi chung).
+- elvs_short_side_do: S: khong da lo. T: tai thay duoc; mot MANH TOC nho cat qua vanh tai (vanh tai xuyen qua man toc, vai man toc nam trong long vanh tai). Muc: NHO-VUA (thay duoc o phong 2x, kho thay o anh to).
+- o4saken_chinesebob01: S: khong da lo, nhung toc khong deu - mang toc "xep gach" co o toi/sang (la chat lieu, khong phai da). T: tai che hoan toan, khong thay. Muc tai: khong thay.
+- culturalibre_hair_05 (nam ngan khoi): S: khong da lo (mep toc da giac). T: TAI XUYEN: toc cat qua vanh tai, vanh tai tho/loe ra, man toc phang phu mot phan long tai. Muc: RO.
+
+KET LUAN B (mat nhin, tai TRAI): thay duoc o hair_14 (ro), hair_05 (ro), short_side_do (nho-vua). curly01, curly2, chinesebob01 tai bi toc che het nen "xuyen" khong nhin thay (so do co the dung nhung bi toc che). Tai phai chua kiem.
+KET LUAN A: 3 kieu thung da: hair_18 (RO, da giac), witchy_lil_bob (NHO, soc dung); wig_bow_tie khong thay thung o goc Sau/Trai nay. 4 kieu "doi hinh" + afro: khong thay da lo o hai goc.
+CHUA KIEM: goc Phai / tai phai; goc tren dinh dau; "mang da" khuat sau co hoac duoi toc dai (curly/long2 che ca vai); thanh Chan toc != 0; anh chi 1 do sang (Anh sang: Deu).
+Ghi chu la: toc o4saken_curly01/punkduck mau toc doc theo texture goc; afro co texture do-den la (khong phai loi da).
+
+==== SAU (exe thu co buoc "nang manh to") ====
+Exe: chep target/thu/xuong-app.exe (26021888 byte, 14:13:23) -> _log/dot_1812i/anh_g10/exe_sau/xuong-app-thu-g10.exe (26021888 byte, ban chep 14:37:35, mtime tai ngay chep). Chay AN, 3 nhom + 1 lan thanh, tat ca rc=0, 0 loi kich ban. DXCache da duoc chay.sh tao san. PID bash: truoc/pid.txt kieu sau/pid.txt (nhom 1-3), sau_thanh/pid.txt=1240; tu thoat.
+Anh: sau/<id>_<S|T>.png ; to so sanh ke_hoach/bao_cao/dot_1812h_toc/g10_ss_{1,2,3}.png (hang: truoc S | sau S | truoc T | sau T) ; g10_tai_sau.png ; g10_thanh.png.
+THEO MAT (truoc -> sau):
+- hair_18: da lo ro (da giac) -> HET MAU DA nhung thay bang mang TOI da giac canh thang (lop toc ben trong lo ra, toi hon toc quanh) cung cho, van thay ro o ca S va T. Mang van "doi mau", chi bot chu y hon da.
+- witchy_lil_bob: da lo nho (soc dung) -> het da, thay bang mang nau toi hinh sao/khe ngang o dinh sau dau + 1 diem toi nho o goc T. Lo MOI ro hon luc truoc (toi, canh thang).
+- wig_bow_tie: khong thay thung -> van khong thung; xuat hien vai nut toi rat nho o dinh (S) va 1 nut toi nho o dinh (T). Nho.
+- long2, curly01, curly2, afro01, short_side_do, chinesebob01, hair_14, hair_05: nhin bang mat KHONG khac gi o hai goc (khong gom len, khong khe nut, khong manh nhô). hair_14 van 3 lo den tren vanh tai; hair_05 van tai xuyen. Chi chac o muc anh 0.4x + phong tai 2x; khong so tung diem anh.
+- Tai: khong doi (nhu ky vong).
+LOI MOI: chi 2 (hair_18, witchy): mang toi canh thang thay cho mang da; wig_bow_tie vai nut toi nho. Khong thay lop toc doi thu tu sang/toi la, khong gu cao, khong khe nut o cac kieu con lai.
+NHAT KY (nguyen van, cat cuoi dong; nha_sau/.xuong/nhat_ky/buoc_*.log):
+ "nâng mảnh to \"mh_culturalibre_hair_18\": xét 2964 tam giác, thiếu khe 261 (sâu nhất 6.08 mm), để nguyên 10 mảnh xuyên, nâng 289 đỉnh (cao nhất 6.79 mm), bị trần chặn 0, còn thiếu 0.00 mm, 104.7 ms"
+ "nâng mảnh to \"mh_elvs_witchy_lil_bob\": ... thiếu khe 119 (sâu nhất 11.00 mm), để nguyên 14 mảnh xuyên, nâng 229 đỉnh (cao nhất 8.00 mm), bị trần chặn 14, ... 62.8 ms"
+ "nâng mảnh to \"mh_o4saken_curly01\": xét 47405 tam giác, thiếu khe 2160 (sâu nhất 15.59 mm), để nguyên 326 mảnh xuyên, nâng 3108 đỉnh (cao nhất 8.00 mm), bị trần chặn 121, ... 1430.8 ms"
+ "nâng mảnh to sau chân tóc: xét 548 tam giác, thiếu khe 0 ... nâng 0 đỉnh ... 9.5 ms" (hair_18, dong ngay sau)
+ "dùng lại tóc đã đặt \"mh_culturalibre_hair_18\" (cùng thân, cùng kiểu): bỏ qua đặt lại, 0.46 ms" (khi keo thanh)
+Thoi gian (dong "pha Toc"): wig_bow_tie nhe: dung 212 ms (727 dinh), buoc chan toc 96 ms (nang 34 ms); hair_14 vua: dung 408 ms (37 k dinh), 150 ms (nang 252 ms); curly01 nang: dung 1606-1899 ms (123 k dinh), 511 ms, nang 1397-1431 ms. Khong ro nhat ky co cong 2 dong "nang" va "chan toc" hay khong -> khong cong lai; tong tu luc chon den co toc doc duoc ~2-3.5 s o curly01 (uoc tinh tu dong kich ban, khong chac).
+THANH CHAN TOC (hair_18, curly01): kich ban lam duoc ("keo Chân tóc 20" / "keo Chân tóc 0"). Nhat ky: nen 3.9 + thanh 20 = 23.9 mm (130 / 555 ms), roi 3.9 + thanh 0 (144 / 515 ms). Anh 0 lan 2 GIONG HET lan 1 (0 diem khac, nguong>8). Anh +20: hair_18 chi khac 2695 diem (vung vanh/gấu toc gan co), curly01 chi 14 diem; khong thung, khong vo. Dong "dùng lại tóc đã đặt ... 0.4 ms / 1.6-2.9 ms" xuat hien o cac lan keo (hair_18 2 lan, curly01 2 lan). Luu y: +20 mm gan nhu khong doi hinh nhin tu sau (mang toi cua hair_18 van con) -> chua ro thanh co nang mang toi hay khong; chua kiem goc khac.
+CHUA KIEM: goc Phai/tai phai; dinh dau tu tren; cac kieu ngoai 11 kieu (67); so tung diem anh truoc/sau cho 8 kieu "khong khac" (chi nhin mat).

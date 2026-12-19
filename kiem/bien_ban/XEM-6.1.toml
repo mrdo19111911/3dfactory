@@ -1,0 +1,65 @@
+id = "XEM-6.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+ly_do = """
+Kiểm độc lập bằng file riêng crates/xuong-ve/tests/kiem_xem_6_1.rs (197 dòng, xorshift64 hạt riêng, đáp án tự nhân tay
+MayQuay::nhin_chieu() sang f64 → NDC → px; không dùng chieu_px hay test của tác giả). Đạt cả 2 tiêu chuẩn pass của mục:
+điểm giữa vùng ra tia trùng hướng máy, lệch max 6,9e-7 (< 1e-5) trên 40 máy (góc/khoảng cách/đích/vùng lệch gốc khác nhau,
+10 máy có ti_le lệch rộng/cao); chọn đúng 100/100 đoạn ngẫu nhiên (đáp án vét cạn 600 mẫu + tinh chỉnh vàng, luật hoà theo
+doc chon.rs), 0 ca mơ hồ bị loại. Khứ hồi 2000 điểm max 5,3e-6 m; 4 góc vùng × 40 máy lệch max 5,2e-3 px (< 0,01).
+Đoạn sau lưng không bao giờ được chọn (0/200), đoạn cắt mặt phẳng máy chọn được phần trước 100/100 và bấm ảnh ảo đầu sau
+→ None 100/100. tia_tam_giac khớp cài đặt f64 độc lập 2000/2000 tia × 210 tam giác (10 suy biến). Ca hỏng không panic.
+chon.rs 162 dòng, hàm dài nhất 30 dòng, chỉ dùng glam (không wgpu/winit/egui), doc ghi rõ quy ước px/vung; 3 chữ ký giữ nguyên.
+Test của tác giả (tests/chon.rs) 6/6 qua. Không gặp lỗi build do agent khác.
+"""
+
+[so_do]
+cargo_check_loi = 0
+canh_bao_trong_crate = 0
+canh_bao_workspace_manifest = 1        # xuong-nguon không dùng, ngoài phạm vi
+k1_so_may = 40
+k1_lech_huong_giua_max = 6.94e-7       # ngưỡng 1e-5
+k2_so_diem_khu_hoi = 2000
+k2_kc_tia_diem_max_m = 5.32e-6         # ngưỡng 1e-3
+k2_goc_vung_lech_max_px = 5.22e-3      # ngưỡng 0,01 (4 góc × 40 máy)
+k3_chon_dung = "100/100"
+k3_dap_an_trung_doan_dich = 95         # 5 ca đoạn khác đè ≤ 1 px và gần mắt hơn → đáp án vét cạn khác đích, tác giả vẫn khớp
+k3_ca_mo_ho_bi_loai = 0                # tiêu chí loại: sát ngưỡng ±0,02 px, sát biên hoà 1 px ±0,02, hoà độ sâu < 1e-4 tương đối
+k3_bam_ngau_nhien_khop = "100/100"     # 92 ca None (bấm xa > ngưỡng)
+k3_sau_lung_chon_nham = "0/200"
+k3_cat_mat_phang_phan_truoc_chon_duoc = "100/100"
+k3_cat_mat_phang_bam_anh_ao_ra_none = "100/100"
+k4_so_tia = 2000
+k4_so_tam_giac = 210
+k4_tam_giac_suy_bien = 10
+k4_khop_han = 2000
+k4_mo_ho_sat_mep = 0
+k4_trung = 728
+k4_none = 1272
+k5_panic = 0
+chon_rs_so_dong = 162
+chon_rs_ham_dai_nhat = 30              # tia_tam_giac
+test_tac_gia_qua = 6
+test_doc_lap_qua = 5
+
+[lenh]
+check = "cargo check -p xuong-ve --offline"
+check_ket_qua = "Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.30s"
+test = "cargo test -p xuong-ve --offline --test kiem_xem_6_1 --test chon -- --nocapture"
+test_chon_ket_qua = "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.19s"
+test_kiem_ket_qua = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.34s"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/chon.rs"
+mo_ta = "Doc của doan_gan_nhat nói 'sát mắt hơn' nhưng thực tế so độ sâu w dọc trục nhìn (clip w), không phải khoảng cách Euclid tới mắt; nên ghi rõ trong doc công khai."
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/chon.rs"
+mo_ta = "doan_gan_nhat lấy vị trí chuột bằng cách chiếu lại một điểm trên tia (cách gốc khoang_cach), nên kết quả phụ thuộc gốc tia; doc đã ghi 'tia nên xuất phát từ mắt' — chấp nhận được, chỉ lưu ý khi ứng dụng truyền tia khác."
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/chon.rs"
+mo_ta = "doan_gan_nhat cấp phát một Vec mỗi lần gọi (do_); không ảnh hưởng đúng sai, có thể bỏ bằng hai lượt duyệt nếu cần nhanh."

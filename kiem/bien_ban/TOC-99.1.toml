@@ -1,0 +1,21 @@
+id = "TOC-99.1"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+lenh = [
+  "python (nháp): phân tích kiem/cong/toc.toml, vai.toml bằng tomllib; trích ID mục từ bảng ke_hoach/05_toc_vai.md (regex dòng '| TOC-x.y |' / '| VAI-x.y |'); đối chiếu id cổng ↔ ID mục; kiểm mọi '--test <tên>' có crates/<crate>/tests/<tên>.rs (hoặc thư mục)",
+  "đọc log lượt test: luot_test/r4_cong_toc.log và r4_cong_vai.log (xuong-kiem cong --mien toc / vai, release, cwd xuong/) — KHÔNG chạy lại (VAI-3.6 mất 595 s)",
+]
+ly_do = """ĐẠT. toc.toml 23 [[cong]], vai.toml 25 [[cong]]; kế hoạch có 23 mục TOC (không kể TOC-99.1) và 25 mục VAI → mỗi mục đúng 1 cổng, id khớp ID mục, không cổng thừa id, không mục thiếu cổng. Mọi lệnh là 'cmd /C cargo test -p <crate> [--release] --test <tên> ...' và mọi tệp test được gọi tồn tại (0 thiếu; đã kiểm từng tên trong 48 cổng). Chạy cổng (log lượt test): --mien toc: 23 ĐẠT / 0 TRƯỢT; --mien vai: 20 ĐẠT / 5 TRƯỢT (VAI-1.8, 2.3, 3.4, 3.5, 3.6; mã thoát 101 = test đỏ thật, 0 lỗi chạy), có in bảng ID/miền/ngưỡng/kết quả/giây. Tiêu chí TOC-99.1 là 'chạy hết, in bảng', không đòi xanh hết → đạt; 5 đỏ phản ánh đúng các mục đỏ. Lưu ý không chặn: (a) cổng VAI-2.2 và VAI-2.6 xanh ở bước 'cổng' nhưng chạy test tự đo của tác giả (bảng nhãn do tác giả; phần 'giả' của mặt nạ), trái kết quả đo độc lập của kiểm (VAI-2.2/2.6 xem biên bản riêng) → cổng xanh ≠ mục đạt; (b) cổng VAI-1.8 là --include-ignored nên dính toc_do_luoi_5k nhạy tải; (c) cổng TOC-3.8/2.7 có test ms nhạy tải máy; (d) cảnh báo cargo 'xuong-vang' dư thừa ở xuong-kiem (cảnh báo không chặn)."""
+chat_luong = "dat"
+chat_luong_so_lieu = "không đọc/sửa mã cổng; chỉ đối chiếu danh sách."
+
+[so_do]
+toc_cong = 23
+vai_cong = 25
+toc_dat = 23
+vai_dat = 20
+vai_truot = ["VAI-1.8", "VAI-2.3", "VAI-3.4", "VAI-3.5", "VAI-3.6"]
+muc_thieu_cong = 0
+tep_test_thieu = 0

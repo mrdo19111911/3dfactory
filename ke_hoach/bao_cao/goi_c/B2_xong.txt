@@ -1,0 +1,9 @@
+B2 xong - Bảng Công cụ
+Tệp: crates/xuong-bang/src/cong_cu.rs (119 dòng, sửa), src/cong_cu/ket_qua.rs (22, mới), tests/cong_cu.rs (164, mới). Sao lưu: giao_dien_sao_luu_2026-12-15/goi_c2/.
+AccessKit: nút chạy = "Chạy <dung>" (Role::Button; tắt thì is_disabled); nút huỷ = "Huỷ <dung>"; ô gõ = "<dung> <tên tham số>" (Role::TextInput, nhãn đặt bằng accesskit_node_builder). Chữ hiện: "Chạy", "Huỷ".
+ten() = "cong_cu".
+test result (--test cong_cu): ok. 6 passed; 0 failed
+test result (--lib): ok. 2 passed; 0 failed
+cargo check --tests: Finished (chỉ cảnh báo cũ của tham_so.rs / kiem_gd_3_5).
+Lệch §5: không. Thêm: khi đang chạy, ô gõ của mọi lệnh bị khoá (tránh đổi giữa lúc chạy); lỗi thì chỉ hiện lỗi + tiêu đề lệnh/giây, bỏ tệp và văn bản.
+CẦN MAIN: kich_ban_buoc.rs `Buoc::Go` chọn ô gõ ĐẦU TIÊN theo vai, không theo tên ⇒ với nhiều ô gõ trong bảng Công cụ sẽ gõ nhầm ô. Cần `go <ô> <chữ>` tìm theo tên (tim_nut(m, ten, vai TextInput)).

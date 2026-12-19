@@ -1,0 +1,145 @@
+id = "XEM-1.1"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 14 (không phải tác giả). Tính năng MÁY QUAY CẬN MẶT (MayQuay::can_mat, LenhCam::CanMat, XUONG_XEM_GOC=can_mat, nút Cận mặt). Mục chọn: XEM-1.1 vì cổng đã chạy tat_dinh + kiem_xem_chup_tat_dinh (biến chụp tất định XUONG_XEM_GOC). Test: crates/xuong-xem/tests/kiem_can_mat.rs (+ may_quay_can.rs của tác giả). Log/ảnh: kiem/anh_moi/kiem_dot14/"
+chat_luong = "Đạt, có giới hạn đã khai (giả định 13 % + tâm hộp)."
+ly_do = """
+may_quay_can (tác giả) 5 passed + kiem_can_mat 8 passed (debug, -p xuong-xem). Đầu (hộp 13 % trên cùng, nửa rộng 0,325 cao đầu, 8 góc) chiếu qua nhin_chieu: nằm trong khung (|x|,|y| <= 1, z trong 0..1) ở 16:9, 4:3, 1:1, 1,6 và dọc 9:16 (|x| max 0,932; |y| 0,807 mọi tỉ lệ), cao 0,5/1,7/2,5/100 m, lệch +-1000 m. Cao 1 mm ở gốc đạt; 1 mm lệch 1000 m: f32 hết độ phân giải, đầu chạm mép (|y| = 1,0) = GIỚI HẠN số học. Nửa rộng đầu 0,375 cao đầu (rộng 0,75) ở 9:16 bị cắt ngang (|x| 1,076): chỉ xảy ra với đầu rộng bất thường. near/far bao được đầu. Hộp suy biến (min/max đảo, NaN, Inf, âm; ti_le 0, âm, NaN, Inf) không panic, ma trận hữu hạn. Lệnh Trước/Bên/Sau/VừaKhung sau CanMat cho đúng bộ (tâm, hướng, nghiêng, khoảng cách, bán kính, tỉ lệ) như đường cũ; xoay, phóng, dời vẫn chạy; CanMat giữ ti_le. Exe debug cửa sổ ẩn: can_mat mã 0, hai lần (cả CAN_MAT viết hoa) trùng byte, khác góc trước; can_mat2 = cảnh báo nêu XUONG_XEM_GOC rồi bỏ biến, ảnh = ảnh không đặt GOC (như xau_la); 4 ảnh chuẩn cũ (xem_gia_truoc/ben, xem_nguoi_truoc/ben, 640x400) TRÙNG BYTE. Ảnh nhìn bằng mắt: nguoi_khung.glb (người khung, mô hình test có sẵn) cận mặt: mặt và đỉnh đầu vào khung, đầu chiếm ~72 % chiều cao ảnh, cằm sát đáy, vai cắt ngang; mắt nhắm (mannequin). Model giả (ống cong): KHÔNG có đầu, tâm hộp lệch khỏi phần trên cùng nên ảnh chỉ trời + sàn.
+"""
+lenh = [
+  "cargo test -p xuong-xem --offline --test may_quay_can --test kiem_can_mat -- --nocapture --test-threads=1 : 5 + 8 passed (kiem/anh_moi/kiem_dot14/cargo_kiem.log)",
+  "target/debug/xuong-kiem.exe cong --goc D:/single-person-v4/xuong --mien xem (xem tổng ở báo cáo đợt 14)"
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "GIỚI HẠN (nhẹ): tâm x = giữa hộp, đỉnh = max.y hộp: một tay dang/giơ lệch một bên hay vật cao hơn đầu (tay giơ, mũ, vũ khí) thì mặt rời tâm khung (1 tay dang sang +x làm hộp lệch 0,6 m: mặt ra ngoài khung, ndc x = -2,4) hoặc đầu rơi khỏi 13 % trên cùng. Chưa dùng xương đầu. Hộp (0, f32::MAX) ra ma trận không hữu hạn (vô nghĩa thực tế).",
+  "Chưa thử trên người thật hay model người lớn khác ngoài nguoi_khung.glb (luong/ra/nguoi_khung); mat_cuoi chưa chụp cận.",
+  "target/release/xuong-xem.exe KHÔNG đụng, sha256 d316f751... không đổi."
+]
+
+[so_do]
+dau_trong_khung_ti_le = "5/5 (16:9, 4:3, 1:1, 1.6, 9:16 dọc)"
+x_max_doc_9_16 = 0.932
+y_max = 0.807
+anh_chuan_cu_trung_byte = "4/4"
+
+[vong_2]
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 11 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot11/"
+chat_luong = "XUONG_XEM_CHUP=*.png ra PNG thật, .bmp/.ppm như cũ."
+ly_do = "kiem_dot11_png (mới, xuong-xem exe debug cửa sổ ẩn): PNG 320x200, bit 8, màu RGBA, CRC từng khối đúng, có IDAT/IEND; hai lần chạy trùng byte; điểm ảnh PNG = BMP cùng cảnh (0/256000 byte khác); .ppm bắt đầu P6; .jpg và không đuôi → CẢNH BÁO + .bmp cạnh, không ghi vào tệp đuôi lạ. kiem_xem_chup_tat_dinh 2 passed, chup_png_exe 1 passed, xuong-ve kiem_xem_1_4 4 passed (ảnh chuẩn cũ trùng byte). Cổng XEM-1.1 ĐẠT (60 s, có thể sát hạn)."
+lenh = [
+  "cargo test -p xuong-xem --offline --test kiem_dot11_png / kiem_xem_chup_tat_dinh / chup_png_exe",
+  "cargo test -p xuong-ve --offline --test kiem_xem_1_4"
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "target/release/xuong-xem.exe KHÔNG đụng (sha256 trước/sau trùng); vẫn là bản ngày 10/12."
+]
+
+[vong_2.so_do]
+png = "that, trung byte"
+
+[vong_1]
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia, khong sua code)"
+
+[vong_1.so_do]
+anh_chuan_giong_tung_byte = "4/4"            # lan A va lan B cua kiem deu cmp == anh_chuan
+hai_lan_cua_kiem_giong_nhau = "4/4"
+co_anh = "640x400 ca 4 anh; XUONG_XEM_CO=320x200 -> 320x200"
+khac_mau_troi_gia_truoc = "15.29%"
+khac_mau_troi_gia_ben = "12.98%"
+khac_mau_troi_nguoi_truoc = "15.71%"
+khac_mau_troi_nguoi_ben = "15.05%"
+dai_trai_0_200_vs_dai_phai = "gia_truoc 12.06/13.06, gia_ben 9.79/10.11, nguoi_truoc 8.83/8.93, nguoi_ben 9.14/9.61 (%) -> doi xung, khong co bang egui (xem PNG cung khong thay bang)"
+truoc_khac_ben = "gia 22.38%, nguoi 24.00% diem"
+giay_0_60_vs_0_25 = "khac 25.61% diem (GIAY co tac dung)"
+thoat_20k_vs_10k = "giong tung byte (cmp = 0), chup o khung 20"
+goc_sau_vs_truoc = "khac 25.21% diem"
+bien_sai = "DT=abc, CO=0x0, GOC=xyz: ca 3 ma thoat 0, moi ca 1 dong CANH BAO tren stderr, khong panic"
+so_lan_chay_chuong_trinh = 15
+test_cua_muc = "lib 17/17, tat_dinh 8/8, ung_dung 7/7, bang 6/6 xanh"
+test_do_ngoai_pham_vi = "bang_rong: loi5_bang_giu_rong_mac_dinh_khi_co_hoat_anh do (file cua agent khac, khong tinh)"
+dong_file = "tat_dinh 139, dong_ho 111, vong 141, cua_so 149, giao_dien 110, thiet_bi 107, mod 45, ung_dung 197, ung_dung_nap 96, tests/tat_dinh 115 (deu < 200); ham dai nhat Vong::khung ~55 dong"
+
+ly_do = '''
+Chup lai 4 anh dung lenh trong kiem/anh_chuan/xem/LENH.md (ban debug, cua so an) -> giong tung byte anh chuan, hai lan
+chup cua kiem cung giong nhau. Anh 640x400, co nhan vat (13-16% diem khac mau troi), khong co bang egui (dai trai va dai
+phai doi xung, xem PNG xac nhan). Tat dinh that: doi GIAY -> anh khac; 10k vs 20k cung GIAY -> giong tung byte; GOC=sau khac
+truoc; CO=320x200 ra 320x200. Gia tri sai chi canh bao, ma thoat 0. Test cua muc deu xanh. Doc code: khong dat bien nao thi
+dt theo dong ho that (khung dau 0), cua so hien (with_visible(true)), 1280x800 logic, doi co duoc, vsync bat, CHUP khong hen
+thoat chup o khung 60 roi chay tiep; phan phan tich bien la ham thuan (CauHinhChup::doc_tu nhan ham tra bien) co 8 test +
+3 test DongHo. Chi con loi nhe, khong chan.
+'''
+
+lenh = '''
+cargo build -p xuong-xem --offline
+  -> Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.56s
+
+(Git Bash, 4 lenh trong LENH.md, doi XUONG_XEM_CHUP sang kiem/anh_moi/kiem_xem_1_1/<ten>_A.bmp va _B.bmp)
+  -> moi lan exit=0; stderr: "xuong-xem: đã chụp khung 10 ra ..."
+cmp kiem/anh_chuan/xem/<ten>.bmp kiem/anh_moi/kiem_xem_1_1/<ten>_A.bmp  (va _B, va A vs B)
+  -> xem_gia_truoc, xem_gia_ben, xem_nguoi_truoc, xem_nguoi_ben: GIONG (cmp khong in gi, ma 0) ca 12 phep so
+
+GIAY=0.60 (nguoi, truoc): cmp vs xem_nguoi_truoc.bmp -> "differ: char 55, line 1"; giay060 vs 0.25 cmp=1
+GIAY=0.25 THOAT_SAU=20k (nguoi, truoc): -> "đã chụp khung 20"; 20k vs 10k cmp=0
+GOC=sau (nguoi): -> "differ: char 55, line 1"; sau vs truoc cmp=1
+CO=320x200: -> do_anh.py: "nguoi_co320_x.bmp: 320x200 ..."
+
+XUONG_XEM_AN_CUA_SO=1 XUONG_XEM_THOAT_SAU=3k XUONG_XEM_DT=abc target/debug/xuong-xem.exe
+  -> DT=abc exit=0
+     xuong-xem: CẢNH BÁO XUONG_XEM_DT: cần số giây dương, ví dụ 0.016666667 hoặc 1/60, nhận 'abc' — bỏ qua biến này
+XUONG_XEM_AN_CUA_SO=1 XUONG_XEM_THOAT_SAU=3k XUONG_XEM_CO=0x0 target/debug/xuong-xem.exe
+  -> CO=0x0 exit=0
+     xuong-xem: CẢNH BÁO XUONG_XEM_CO: cần WxH (16..8192), ví dụ 640x400, nhận '0x0' — bỏ qua biến này
+XUONG_XEM_AN_CUA_SO=1 XUONG_XEM_THOAT_SAU=3k XUONG_XEM_GOC=xyz target/debug/xuong-xem.exe
+  -> GOC=xyz exit=0
+     xuong-xem: CẢNH BÁO XUONG_XEM_GOC: cần truoc|ben|sau, nhận 'xyz' — bỏ qua biến này
+grep -il panic sai_*.log -> "khong panic"
+
+python kiem/anh_moi/kiem_xem_1_1/do_anh.py <4 anh chuan>
+  -> xem_gia_truoc.bmp: 640x400 troi=(223, 230, 234) khac_troi=15.29% trai0-200=12.06% giua=19.45% phai=13.06%
+  -> xem_gia_ben.bmp: 640x400 khac_troi=12.98% trai0-200=9.79% giua=19.76% phai=10.11%
+  -> xem_nguoi_truoc.bmp: 640x400 khac_troi=15.71% trai0-200=8.83% giua=30.65% phai=8.93%
+  -> xem_nguoi_ben.bmp: 640x400 khac_troi=15.05% trai0-200=9.14% giua=27.43% phai=9.61%
+  -> khac gia_truoc vs gia_ben: 22.38% diem; nguoi_truoc vs nguoi_ben: 24.00% diem
+
+cargo test -p xuong-xem --offline --no-fail-fast
+  src\lib.rs          test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  src\main.rs         test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  tests\bang.rs       test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+  tests\bang_rong.rs  test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+                      (loi5_bang_giu_rong_mac_dinh_khi_co_hoat_anh panicked at crates\xuong-xem\tests\bang_rong.rs:39:9 — file cua agent khac)
+  tests\da.rs         test result: ok. 9 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  tests\doc.rs        test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+  tests\doc_loi.rs    test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+  tests\doc_loi_2.rs  test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+  tests\kiem_doc_lap.rs   test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.09s
+  tests\kiem_doc_lap_2.rs test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.75s
+  tests\tat_dinh.rs   test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  tests\ung_dung.rs   test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+  doc-tests           test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  error: 1 target failed  (chi bang_rong)
+'''
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-xem/src/ve/vong.rs"
+mo_ta = "Neu khung cuoi (het_gio) roi dung luc cua so co co 0 (thu nho), Vong::khung tra Ok(false) som -> thoat ma KHONG chup va khong canh bao. Khong xay ra voi cua so an/co co dinh, nhung nen in canh bao 'chua chup'."
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-xem/src/ve/tat_dinh.rs"
+mo_ta = "KIEN_TRUC §5 #9 liet ke ca XUONG_XEM_QUAY trong bo chung; crate cu chua co (dong XEM-1.1 trong 06 khong yeu cau, XEM-7.2 lam o xuong-ve). Ghi lai de khoi hieu nham."
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-xem/src/ung_dung.rs"
+mo_ta = "197 dong, sat tran 200 dong cua luat file; them gi nua nen tach."

@@ -1,0 +1,51 @@
+SÀNG LỌC TÓC TỆP (G-2) — XONG, chạy đạt (18/12)
+KẾT LUẬN: bài `crates/xuong-toc/tests/thu_toc_tep.rs` (184 dòng, #[ignore], chỉ in) chạy được; hai tệp có sẵn ra đúng số đối chiếu
+`toc_bep_goc.txt`: đỉnh p50 15,7 / 13,6 mm, mép trán 99,8 / 84,3 mm. Không sửa tệp nào có sẵn, không thêm phụ thuộc.
+
+LỆNH (Git Bash, từ D:\single-person-v4\xuong):
+  cargo test --offline --profile thu -p xuong-toc --test thu_toc_tep -- --ignored --nocapture                      # tự kiểm 2 tệp có sẵn
+  TOC_THU_DS='D:\single-person-v4\xuong\ngoai\makehuman_toc\glb\mh_a.glb;D:\single-person-v4\xuong\ngoai\makehuman_toc\glb\mh_b.glb' \
+    cargo test --offline --profile thu -p xuong-toc --test thu_toc_tep -- --ignored --nocapture
+  (đường Windows tuyệt đối trong nháy đơn, cách nhau bằng `;`; id = tên tệp bỏ đuôi)
+
+BẢNG IN RA THẬT (không đặt TOC_THU_DS):
+id | đỉnh | tam giác | ms căn | tỉ lệ co | % ngoài da | min kc mm | đỉnh p50 mm | mép trán mm | phủ thái dương | thấp nhất mm | lật | kết quả
+white_hair_arraged_to_one_side_with_bones | 7649 | 9896 | 163.0 | 1.0 | 100.0 | 0.6 | 15.7 | 99.8 | có | -658.9 | 2 | DAT
+voluminous_long_ponytail_with_bones | 21273 | 23174 | 309.9 | 1.2 | 100.0 | 0.9 | 13.6 | 84.3 | có | -676.8 | 0 | DAT
+Thử tệp không tồn tại: in `nope | LOI: đọc GLB: …` rồi đi tiếp tệp sau.
+
+THỜI GIAN: chạy cả bài 0,68 s (biên dịch ~1,3 s sau khi đã có bản dựng); thân nạp 1 lần, KcHop dựng 1 lần cho mọi tệp.
+
+CÁCH ĐO: đỉnh p50, mép trán, phủ thái dương lấy nguyên cách của dieu_tra_toc_bep (tia nón 25°; ảnh chiếu trước, da trần cao nhất
+ở |x| = 16–20 mm; thái dương = tóc phủ da ở CẢ hai bên x = ±56 mm hàng 0,72). "Lật" = pháp tuyến sau căn+đẩy ngược pháp tuyến
+trước đẩy (cùng phép đồng dạng) — nên white có 2 lật do bước đẩy 1 mm; ngưỡng CHỌN của G-2 không có mục lật nên chỉ in.
+"Thấp nhất so đỉnh đầu" = y tóc thấp nhất − đỉnh hộp đầu (mm, âm).
+Cột cuối LOAI: <lý do> theo ngưỡng CHỌN G-2 (ngoài da ≥ 99,5 %, min ≥ −2 mm, p50 ≥ 5, trán 35–110, căn < 2 s, 0 đỉnh không hữu hạn).
+
+CHƯA KIỂM:
+- Tệp `.glb` mới của MakeHuman: `ngoai/makehuman_toc/glb/` và `_log/dot_1812f/toc_mang/thu_chuyen/` chưa tồn tại ⇒ "chưa thử trên tệp mới"
+  (chưa chắc GLB không xương / không ảnh đọc được qua bài này; bài chỉ cần `doc_tep` + `the_tu_nhom`, không đọc ảnh).
+- Nếu mép trán không đo được (không có ô da trần) thì NaN ⇒ bị LOAI (coi ngoài 35–110).
+- Không đọc ảnh màu/alpha, nên không bắt lỗi ảnh hỏng (app mới bắt).
+
+==== LƯỢT 2 (18/12): 70 tệp MakeHuman `mh_*.glb` qua `can_vao_than` (chỉ chạy, không sửa mã) ====
+KẾT LUẬN: đọc được cả 70 tệp (0 LOI, 13,9 s). 35 DAT / 35 LOAI. Phép căn ĐẶT ĐÚNG phần lớn: 59/70 có tỉ lệ co 0,1 (= dm→m, đúng như
+mong đợi, hai kiểu cũ là 1,0 và 1,2), 100 % đỉnh ngoài da ở mọi tệp (min kc ≥ −2 mm ở 65/70). Phần LOAI chủ yếu là do KIỂU TÓC;
+chỉ ~11 tệp có dấu hiệu căn sai cỡ/lệch tâm. Bảng đầy đủ 70 dòng: `toc_sang_loc_g2_bang70.txt` (cùng thư mục).
+LÝ DO LOAI (một tệp có thể nhiều lý do): đỉnh p50 < 5 mm: 19 tệp (tóc ngắn/búi/bím sát sọ, co 0,1 đúng: braid01 2,5; hair_02 1,9; ponytail01 3,9;
+ short01–04 0,9–4,4; maxwell 1,5; toigo_inverted_bob 1,8; elvs_braid_bun 1,3 …) ⇒ do kiểu tóc (lớp mỏng/dải thẻ, đỉnh không phồng), không do căn.
+ mép trán NaN (5: bob01, bob02, culturalibre_18, micky_afro, punkduck_long): không có ô da trần ở |x| 16–20 mm ⇒ tóc phủ kín trán xuống
+ tới hàng 0,45 (mái dài/afro) hoặc lưới không phủ (xem dưới); mép trán > 110 (50s_updo 123,8; katherine 125,3; junglebook 110,8) ⇒ mái rất cao/hở;
+ mép trán < 35: daisy 32,8; short04 32,8; grinsegold_bow_tie 34,8 ⇒ mái dài, do kiểu.
+ min kc < −2 mm: bob01 −2,1; bob02 −2,1; chinesebob −2,3; short03 −2,6; lara −4,2 ⇒ lệch nhẹ 0,1–2,6 mm quá ngưỡng, đáng ngờ là lưới có đoạn
+ chui vào da vai/cổ, không phải co sai (co 0,1).
+CĂN SAI / SỐ BẤT THƯỜNG (tỉ lệ co ≠ 0,1 và "thấp nhất so đỉnh đầu" < −1000 mm): elvs_island_princess (co 1,5; thấp nhất −9410), elvs_lara (1,1; −8316),
+ culturalibre_11 (0,9; −3098), reverse_french_braid_bun (0,8; −2046, p50 NaN), punkduck_curly (0,6; −2664, p50 NaN), o4saken_curly01 (0,5; −2156; 122.901 đỉnh,
+ căn 2493 ms > 2 s), elvs_short_side_do (0,6; −1307; 70.146 đỉnh, 1448 ms). Mô thức chung: có đỉnh/mảnh lạc rất xa (đuôi/đỉnh thừa) kéo hộp bao
+ và mặt cầu trong ⇒ co sai cỡ (0,5–1,5 thay vì 0,1) và tóc không còn trên đầu (mép trán 2,8 / p50 NaN hoặc ≥ 100 mm). Đây là LỖI CĂN do lưới có
+ mảnh ngoài lai, không phải do kiểu tóc. culturalibre_01 (co 0,2; p50 110,6; trán 2,8) và cortu_strawberry_cloud (0,2; p50 126,7; trán 11,3) cũng thuộc nhóm này
+ (tóc quá phồng/ép lên đỉnh, không có da trần ở trán).
+BẤT THƯỜNG KHÁC: culturalibre_12 có 184 tam giác lật, culturalibre_06 11, short_side_do 24, reverse_french 22 (lật sau đẩy 1 mm; cần xem lại nếu chọn).
+ DAT nhưng p50 > 100 (punkduck_long2 110,4; culturalibre_17 99,6; elvs_adrienne 89,8): nghi bị ép/dời, không tin là "phồng tự nhiên" — xem ảnh.
+ Phủ thái dương "không" ở 17 tệp (nhiều kiểu búi/tết), không thuộc ngưỡng CHỌN.
+CHƯA LÀM: không xem ảnh; chưa kiểm ảnh màu/alpha; DAT chỉ nghĩa là qua số, chưa phải "đẹp".

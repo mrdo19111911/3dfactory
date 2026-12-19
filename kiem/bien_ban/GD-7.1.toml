@@ -1,0 +1,88 @@
+id = "GD-7.1"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot8/"
+chat_luong = "Sửa gọn: khoá máy lấy lại khi nhiễm độc (than.rs:36-40, into_inner), máy được đặt lại thanh mỗi lần tính nên an toàn."
+ly_do = "Lỗi vòng 1 (khoá nhiễm độc làm Than/Xuong kẹt vĩnh viễn) đã sửa: kiem_gd_7_1.rs 7/7 qua (máy hỏng ErrDung/PanicDung/PanicLuoi/NanLuoi/LuoiNgan/NhanVatNgan đều phục hồi khi kéo về giá trị tốt). Phép thử mới kiem_gd_dot8_sua.rs::khoa_nhiem_doc_khong_ket_va_loi_hien_cho_nguoi_dung: 12 vòng (hỏng → khoẻ) × 2 loại panic (PanicDung ở Xuong, PanicLuoi ở Than): MỖI vòng hỏng có lỗi mới ghi ở nhật ký/bảng lỗi kèm tên tầng ('tầng Xuong bị sập (panic): máy thử…'), MỖI vòng khoẻ tính lại xong (cho_tinh_xong true), không còn tầng bẩn, nhân vật hữu hạn. Lỗi hiện cho người dùng: có."
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_7_1 --test kiem_gd_dot8_sua",
+]
+loi_chan = []
+loi_khong_chan = [
+  "Hook panic in thông điệp ra stderr mỗi lần máy panic (ồn khi chạy test; vô hại).",
+]
+ghi_chu = []
+
+[so_do]
+kiem_gd_7_1 = "7 passed"
+vong_nhiem_doc_phuc_hoi = "24/24"
+
+[vong_1]
+id = "GD-7.1"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 7 (không phải tác giả). Dữ liệu GIẢ (MayNguoiGia/MayNguoiCoDinh, KhoTocGia, KhoVaiGia, người giả VRM) — không nạp người thật. Test mới: crates/xuong-app/tests/kiem_gd_7_1.rs (7 test) + tests/kiem_gd7_chung/mod.rs (máy người 'xấu'). Tệp hỏng/ảnh: kiem/anh_moi/kiem_dot7/gd_7_1/.
+
+"""
+chat_luong = """
+Khá: lệnh → bẩn → tính lại → cảnh đúng; hoàn tác/huỷ thế hệ tốt. Điểm yếu: panic trong MayHinhNguoi làm Mutex máy chung bị nhiễm độc, khiến Than + Xuong kẹt vĩnh viễn.
+
+"""
+ly_do = """
+TRƯỢT vì LỖI MỨC VỪA: tầng Than/Xuong dùng chung MayChung = Arc<Mutex<Box<dyn MayHinhNguoi>>>; nếu luoi_nghi() hoặc dung_nhan_vat() PANIC (catch_unwind của chay_an_toan bắt được, báo lỗi) thì khoá Mutex bị nhiễm độc, mọi lần tính sau đó của Than và Xuong trả 'máy người bị khoá hỏng (panic lần trước)' (than.rs:khoa) — kéo thanh về giá trị tốt cũng KHÔNG tính lại được; phải khởi động lại app. Tái hiện: máy thử panic khi thanh x > 0,9 → đặt x = 0,95 (lỗi, đúng) rồi x = 0,3: kho[Xuong] không cập nhật, tầng còn bẩn. Máy trả Err (ErrDung) hoặc NaN hoặc nhân vật ngắn thì phục hồi bình thường.
+ĐẠT (tầng giả): thanh KHÔNG đổi xương ('phinh') → bẩn đúng {Than,Da,Mat,Toc,Vai,GanDa,Ve}, nhân vật tầng Xuong giữ nguyên Arc (không tính lại); thanh đổi xương ('dai_tay') → cả 9 tầng; lưới nghỉ và nhân vật của app khớp MayNguoiGia gọi trực tiếp ≤ 1e-6 (4 tổ hợp thanh), tên xương không trùng, đoạn xương = số xương; 5 lệnh rồi hoàn tác hết → DuAn == mặc định từng bit, lưới về lưới gốc ≤ 1e-6, làm lại hết ra lại bản cuối; 300 lệnh đổi thanh dồn dập (máy chậm 4 ms): dựng khung 101/300 lần, kết quả hiện ra là của lệnh cuối, kho[Xuong].the_he = thế hệ mới nhất; nhân vật 0 đỉnh không treo. TỆP --nguon HỎNG (không có, rỗng, rác 4 KB, zip cụt, zip rỗng, là thư mục, tên có dấu): 7/7 không sập, app chuyển nguồn giả, ghi 1 lỗi, vẫn đổi thanh và tính lại được. Máy hỏng khác: NanLuoi (đỉnh NaN) 1 lỗi ghi rồi phục hồi; LuoiNgan (luoi_nghi ngắn hơn) im lặng dùng nv.dinh; NhanVatNgan (nhân vật 10 đỉnh nhưng da/tam 300) panic ở lbs.rs:92 được bắt, ghi lỗi, phục hồi.
+CHƯA kiểm được / chờ: 'mở mẫu mặc định ≤ 3 s' với NGUON thật (đo trên máy người dùng) và app_mac_dinh.png ≤ 0,5 % (chưa có ảnh chuẩn) — chờ NGUON thật + người duyệt. Kết luận theo quy ước 00_quy_uoc: mục chưa đủ tiêu chí kế hoạch → không cho đạt toàn phần.
+ĐÁNH GIÁ giải pháp tạm 'khoá cài đặt tầng trong DuAn::than qua DatThanh' (@da.cach_gan, @vai.mo_phong): ĐÚNG ở các ca chính — đổi cách gắn/mô phỏng là 1 lệnh = 1 bước hoàn tác, tập bẩn đúng ({Da,Vai,GanDa,Ve} / {Vai,Ve}), Than/Xuong/Toc KHÔNG tính lại, NaN/∞ bị từ chối, lưu/mở khứ hồi giữ khoá (tệp ghi "than": {"@da.cach_gan": 2.0}), mở tệp vào app đang chạy thì tầng Da tính lại đúng cách (tang_doi), bảng thanh UI không lộ khoá @. RỦI RO còn lại (đo được): (a) áp mẫu `ApMau` có `than` THAY CẢ bảng → cuốn luôn khoá @ (đang CoR, áp mẫu than rỗng → cách gắn về LBS; hoàn tác trả lại CoR) — mẫu cũ không có khoá thì đặt lại về mặc định; (b) khoá chung bảng với thanh thật: thanh có tên bắt đầu '@' không biểu diễn được và bị than_doi_xuong bỏ qua (đổi nó không làm bẩn Xuong); (c) giá trị enum mã hoá số: 0,5 → DQS, 3 / −7 / 1e30 → LBS im lặng; (d) đặt khoá bằng tầng sai (DatThanh{Than,"@da.cach_gan"}) vẫn ghi đúng khoá nhưng bẩn theo Than (kết quả vẫn đúng vì Da đọc Than); (e) tầng giả gia.rs:77 cộng mọi giá trị `than` (kể cả khoá @) vào chiều cao — chỉ ảnh hưởng cảnh giả. Tổng: chấp nhận được là giải pháp TẠM; khi nâng DuAn (GD-4.2) nên có trường riêng/enum thật.
+
+"""
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_7_1 -- --test-threads=1 --nocapture",
+  "  test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.24s   (may_nguoi_hong_khong_sap_app_va_phuc_hoi)",
+  "target/debug/xuong-kiem.exe cong --muc GD-7.1 → TRƯỢT (mã thoát 101)",
+]
+loi_chan = [
+  "crates/xuong-app/src/ghep/than.rs (khoa(), MayChung = Arc<Mutex<…>>; tính trong guard): panic trong MayHinhNguoi làm nhiễm độc khoá → Than/Xuong kẹt tới khi khởi động lại. Sửa: dùng lock().unwrap_or_else(|e| e.into_inner()) (máy đặt lại thanh ở mỗi lần tính nên an toàn) hoặc tạo lại máy từ nguồn.",
+]
+loi_khong_chan = []
+ghi_chu = [
+  "Tác giả khai đúng phần đã có (bẩn đúng tập, hoàn tác, tệp hỏng không sập) — đo lại đều đúng.",
+]
+
+[vong_1.so_do]
+bat_dung_tap = """
+phinh {Than,Da,Mat,Toc,Vai,GanDa,Ve}; dai_tay: 9 tầng
+
+"""
+don_dap_300_lenh = """
+dựng 101/300
+
+"""
+tep_nguon_hong = """
+7/7 không sập
+
+"""
+panic_trong_may = """
+kẹt vĩnh viễn (TRƯỢT)
+
+"""
+
+[[vong_1.loi]]
+muc = """
+vua
+
+"""
+file = """
+crates/xuong-app/src/ghep/than.rs:30-32 (khoa) + :42-52,64-75 (tính trong guard)
+
+"""
+mo_ta = """
+Mutex máy người dùng chung bị nhiễm độc sau panic của MayHinhNguoi: mọi lần tính Than/Xuong sau đó trả 'máy người bị khoá hỏng' mãi mãi (app kẹt, kéo về giá trị tốt không phục hồi). Test PanicDung/PanicLuoi.
+
+"""
+tai_hien = """
+cargo test -p xuong-app --offline --test kiem_gd_7_1 may_nguoi_hong -- --nocapture
+
+"""

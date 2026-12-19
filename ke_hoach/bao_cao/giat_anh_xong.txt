@@ -1,0 +1,30 @@
+KHONG_DAT (một phần): khung giật khi mặc Công sở (không tóc) gần đạt; RAM đạt; còn giật 38–44 ms khi KÉO thanh lúc đang mặc Công sở + tóc.
+
+Nguyên nhân thật (đo bằng DO_ANH tạm, đã gỡ): Công sở có 9 ảnh vải 2K. Mỗi ảnh tính mipmap 11–21 ms + ghi lên card 2–4 ms (thỉnh thoảng 26–29 ms), cả 9 dồn vào MỘT khung => 200–260 ms. RAM: 9 ảnh x ~22 MB ghi cùng lúc trước một lần nộp => staging của card dồn lại (+~200 MB; thử tắt ghi thì đỉnh về 520). Giữ bản RGBA trong RAM chỉ là phần nhỏ.
+Cùng món + cùng Arc thì không tải lại khi kéo: ĐÚNG (log: kéo không có tai_anh; test len_canh_tach_manh_va_tai_anh_mot_lan qua).
+
+Sửa:
+- xuong-ve: kieu.rs (BoVe::tai_anh_san, mặc định gọi tai_anh), kho_anh.rs (KhoAnh::tai_san, tai gọi lại), kho_luoi_bove.rs (cài tai_anh_san).
+- xuong-app: ghep/mau_ao.rs: tu_bo kiểm ảnh dùng được (3 ảnh/lượt, bỏ điểm ảnh ngay), rồi luồng nền giải mã + mipmap từng cặp, gửi qua kênh không đệm; MauAo giữ kênh thay cho Vec<AnhRgba8> (không còn bản RGBA trong RAM). AnhVai::dat ghi lên card tối đa ~6 ms/khung (ít nhất 1 ảnh). tu_bo nhận &Arc<BoDo>.
+- canh.rs: cho_vai: kết quả Vai chờ ảnh, khung sau làm tiếp; áo chỉ hiện khi đủ ảnh. cap_nhat không còn ghi hết ảnh một khung.
+- xuat_ao.rs: KHÔNG đổi (dùng byte gốc của bộ; xuất GLB Công sở và Đồ chiến: cùng cỡ byte và cùng md5 mọi ảnh với bản 1612c).
+- Test sửa: xuong-app/tests/mau_ao.rs. Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/giat_anh/.
+
+Đo 3 lượt xen kẽ cũ(1612)/mới(1612d), log+tsv ở ...\scratchpad\giat\do\ (loop.log, tong.py):
+| Ca | 1612 | 1612c (trước) | 1612d (sau) |
+| Khung dài nhất p95, mặc Công sở không tóc (D) | 18 | 165–198 | 35 (3 lượt 35/…; lượt riêng 27–33) |
+| Khung dài nhất p95, Công sở + tóc, mặc+kéo (C) | 18 | 198–257 | 42 (cửa sổ cao nhất 38/44/42, nằm ở lúc KÉO) |
+| RAM đỉnh Công sở không tóc | 498–499 | 722–726 | 514–516 |
+| RAM đỉnh Công sở + tóc | 668–669 | 818 | 528–529 |
+| RAM đỉnh Đồ chiến | 368–379 | 391–396 | 392–393 |
+| Đi bộ CPU ms/khung p50 | 3,13 | 3,45→4,53 | 3,97 |
+| Mở app thấy thân (s) | 0,93–0,94 | 1,28–1,78 | 1,18–1,21 |
+Hình: Công sở trước/sau lệch 77 điểm ảnh (6 điểm > 8/255) trên 1.024.000, cùng vùng 28x10 px; hai lần chạy cùng exe 1612d cũng lệch 85 điểm => nhiễu, không phải do sửa. Đồ chiến: lệch 0. Ảnh ở ...\scratchpad\giat\do\anh\.
+Test: xuong-ve 268/0; xuong-app 329 qua, 2 trượt sẵn (kich_ban::gd_8_1_kich_ban_tong_tang_gia, kiem_gd_8_1::anh_chuan...); xuong-xuat 58/0.
+Exe: target/release/xuong-app-1612d.exe (bản cuối). Còn thêm xuong-app-1612d2.exe là bản thử giữa chừng của tôi (không xoá được theo luật).
+
+Chưa chắc:
+- Giật 38–44 ms lúc kéo khi mặc Công sở + tóc: đo trong cap_nhat chỉ <= 5,6 ms, nên không do ảnh. Nghi lớp Vai (0,7 s, dùng hết lõi) tranh CPU với luồng chính; nằm ở xuong-vai (không được chạm). Chưa chứng minh.
+- D p95 = 35 đúng ngưỡng, không dư.
+- Áo hiện chậm hơn ~0,5–1 s sau khi lớp Vai xong (ảnh giải mã lại ở luồng nền); chưa đo chính xác.
+- Đi bộ CPU 3,45→4,53 (1612c): phần tăng nằm ở lớp GanDa 1,04→1,45 ms/khung, canh_len +0,45, tao_dang +0,13; không thuộc tệp của tôi, không sửa.

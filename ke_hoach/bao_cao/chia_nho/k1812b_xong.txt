@@ -1,0 +1,49 @@
+K1812b - dựng bản giao + thử cửa sổ ẩn (2026-12-18)
+BẢN DỰNG: target/release/xuong-app-1812b.exe, 23.697.920 byte, 10:54:14 ngày 18/12. cargo build --offline --release -p xuong-app, 5m26s, OK (_log/k1812b/build.log). Khác 1812a (23.499.264 byte).
+Kịch bản/log: D:/single-person-v4/xuong/_log/k1812b/ (kb_a, kb_b, kb_b2, kb_c, chay.sh, so.py, run_*.log). Ảnh: D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/chia_nho/k1812b/
+Mọi kịch bản mở đầu: the Quần áo > bam Bộ công sở > the Tóc > bam Tóc đuôi ngựa dài (cho_xong 600 sau mỗi bước) > the Biểu cảm > bam Toàn thân (khung toàn thân, như lượt 1812a) > cho 3. Ảnh luôn là nhân vật đã mặc đồ; không cởi, không phóng ngực/hông. Ảnh soi chỉ mặt, tay, ống quần (+ tay áo/váy ngoài ở b7).
+(A) a_1812a.png vs a_1812b.png (1280x800): 7226 điểm khác, hộp bao x 593..1247, y 32..79 = chỉ dải nút trên cùng. Vùng 3D (y>=80): 0 điểm khác => TRÙNG. Dải: dai_1812a.png, dai_1812b.png (1280x90): 1812b có thêm ô "Chia nhỏ", các ô sát nhau hơn. ĐẠT.
+(B) b1_lech_truoc, b2_lech_sau, b3_popup, b4_goc5, b5_to_bong_chia, b6_tat_lai. Lệnh đúng như đề; thêm 1 lần "bam Chỉnh chia nhỏ" để đóng popup trước b5.
+ - Số tam giác: 15 độ, 2 lượt: 66.772 -> 343.009; 5 độ: 66.772 -> 696.448 (tăng như mong đợi). "keo Ngưỡng góc 5" chạy được (thanh đổi 15.0 -> 5.0), không cần bam_tai.
+ - b1 (trước chia): da nhiều đốm vàng/cam/đỏ lan khắp mặt, cổ, tay, váy, ống quần. b2 (sau chia, 15 độ): đa số chuyển xanh lá/xanh lơ, còn lốm đốm; chỗ đỏ chỉ còn ở viền tóc/váy/giày. b4 (5 độ): gần như toàn xanh lơ, còn ít nét vàng ở nếp váy, viền tóc, đầu gối giày. => vùng nóng ở má, vai, tay, ống quần dịu đi rõ.
+ - Lỗ thủng/khe hở/gai/tam giác bay/mảng đen/nhấp nháy: không thấy ở cỡ ảnh 1280x800 (cả b2, b4, b5). Viền người nhìn mượt hơn nhẹ (khó khẳng định ở cỡ này). Lưu ý: bật Chia nhỏ làm dải nút cao thêm (legend Lệch pháp tuyến + ô chia nhỏ), vùng 3D lùi ~4 điểm ảnh.
+ - b5 vs a_1812b (tô bóng thường, lưới đã chia): 13.673 điểm khác trong vùng 3D, nhưng chỉ 870 điểm lệch >16/255 và 213 điểm >40 (viền/chi tiết nhỏ do lưới khác và đổi 4px bố cục). Soi phóng 4x: soi_mat_a_vs_b5.png, soi_tay_a_vs_b5.png, soi_ong_a_vs_b5.png (trái = a_1812b, phải = b5): không đốm tối, không đường nối lộ, không khe; mặt/tay/ống quần giống nhau, bóng mịn tương đương.
+ - b6 (tắt lại) vs a_1812b: 0 điểm khác trong cả ảnh => TRÙNG hoàn toàn. ĐẠT.
+ - Thời gian khung: log chỉ in số khung/giây trong lệnh cho: tắt Chia nhỏ ~58-60 khung/s; bật + Lệch pháp tuyến ~52-54 khung/s (b2 54.2, b4 52.6, popup 52/43 khung/s lúc đang dựng lại lưới); sau tắt 60/61 khung/s.
+(B2) b7_doi_dang.png: bật Chia nhỏ, the Chuyển động > bam Đi bộ > cho 3 > bam Dừng > cho 2. Clip Đi bộ dừng ở 0.65/1.07 s. Soi soi_tay_b7.png (hai tay, khuỷu, cổ tay): không khe hở, không gai. Khung/s khi đang chạy chuyển động + chia nhỏ: 13.7-31.5 khung/s (21 khung/s lúc đầu; 41 khung trong 3s) — chậm hơn nhiều so với 60 khung/s lúc đứng yên; chưa có số so với khi tắt Chia nhỏ (không đo).
+(C) c1_don_xong.png: kịch bản kb_c (mặc đồ+tóc, the Công cụ, bam Chạy hullyeah.don, cho_xong 300, cho 3). Công cụ chạy xong trong 4,1 giây, không lỗi. Nhân vật CÓ MÀU (da, áo trắng-đỏ, váy, ủng đen, tóc bạc), không còn trắng. Bảng đọc được nguyên văn:
+ "hullyeah.don — 4.1 giây / D:\single-person-v4\xuong\xuong_ra\cong_cu\hullyeah_don_mesh.glb / Đã lấy lại màu cho 13/13 vật liệu từ nhân vật cũ (công cụ không trả ảnh màu). / Kết quả không có xương: nhân vật này không tạo dáng hay chạy chuyển động được. / OK [1655.80ms] asset=D:\single-person-v4\xuong\xuong_ra\cong_cu\_nhap\hullyeah_don\vao V=66922 F=117099 (-4563) WT=open B=19543..."
+ Ghi chú: thanh trên cùng vẫn hiện "Đang dựng dáng người..." (có spinner) lúc chụp, 3 s sau khi công cụ xong; nút Hoàn tác xám. Chưa rõ là dựng lại sau khi nhận kết quả hay trạng thái treo; không có lỗi trong log. Ảnh cho thấy nhân vật giống hệt a_1812b (T-pose, cùng đồ).
+Không làm được / chưa làm: không đo thời gian khung riêng bật/tắt Chia nhỏ khi chạy chuyển động; không soi khuỷu/vai/cổ tay ở độ phóng lớn hơn 4x.
+KẾT LUẬN: (A) ĐẠT, (B) ĐẠT (không thấy hở/gai; tắt lại trùng 0 điểm), (C) ĐẠT (hết trắng, có 2 dòng mong đợi).
+
+BỔ SUNG (2026-12-18, chỉ chạy exe ẩn; máy lúc đó bận vì agent khác chạy test)
+1. Khung/s khi chạy clip Đi bộ (kịch bản _log/k1812b/kb_f_*.txt: mặc đồ+tóc, [Chia nhỏ], the Chuyển động, bam Đi bộ, rồi 5 đoạn cho 3 giây liên tiếp; cùng cửa sổ 1280x800; chạy lần lượt):
+ ca                         tam giác        khung/s (5 đoạn)        trung vị  min-max
+ 1812b Chia nhỏ TẮT         66.772          50.0 49.7 49.7 50.0 49.7  49.7  49.7-50.0
+ 1812b BẬT 15 độ/2 lượt     343.009         42.7 42.7 42.7 42.3 42.7  42.7  42.3-42.7
+ 1812b BẬT 5 độ/2 lượt      696.448         35.7 36.0 36.3 36.3 36.3  36.3  35.7-36.3
+ 1812a (không có Chia nhỏ)  66.772          49.7 50.0 50.3 49.7 49.7  49.7  49.7-50.3
+ => 1812b tắt không chậm hơn 1812a. Bật 15 độ chậm ~15%, 5 độ chậm ~27%. (Số đo trước đó 13.7-31.5 khung/s trong b7 là các đoạn cho ngắn lẫn lúc dựng clip, không đại diện.) Tam giác lấy từ popup ở lượt trước (cùng lưới).
+2. "Đang dựng dáng người…" sau hullyeah.don: KHÔNG TREO. Kịch bản kb_c2 (như C, rồi cho 5 -> chup, cho 20 -> chup). c2_1812b.png (5 s) và c3_1812b.png (25 s): thanh trên cùng đã là "Sẵn sàng", không còn vòng xoay (ghép: c_thanh_tren.png, 4 dải: c2_1812b, c3_1812b, c2_1812a, c3_1812a, cả bốn "Sẵn sàng"). 1812a cũng "Sẵn sàng" ở 5 s và 25 s. Vậy ở c1 (3 s sau khi công cụ xong) chỉ là bước dựng lại còn chạy (chậm vài giây), hiện tượng không do 1812b gây ra. Không cần đọc mã tìm chỗ xoá trạng thái.
+
+1812c (2026-12-18)
+Bản dựng: target/release/xuong-app-1812c.exe, 23.696.896 byte, 11:08 (build 4m06s OK, không ghi đè bản khác). Ảnh: D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/chia_nho/k1812c/ ; kịch bản/log: _log/k1812c/.
+(a) a_1812c.png vs k1812b/a_1812a.png: 6963 điểm khác, hộp bao x 597..1255, y 32..81. Ở y>=80 có 10 điểm khác (chỉ ở y=80..81, x 656..662, là mép dưới dải nút, vì dải 1812c cao hơn 1-2 px); từ y>=85 là 0 điểm => nội dung 3D trùng. Ghép dọc: dai_so_sanh.png (a/b/c, phóng 2x nearest, nhãn nhỏ góc trái).
+(b) dai_1812c_lech.png, dai_1812c_lech_chia.png, dai_1812c_chia.png; popup b3_1812c.png mở được, dòng "66.772 -> 342.789 tam giác" (15 độ, 2 lượt; lượt trước 343.009 - lệch nhẹ 220 tam giác, chưa rõ nguyên nhân, có thể do kích thước khung vì layout đổi hay do dải ngưỡng; chưa kiểm). b6_1812c.png vs a_1812c.png: 0 điểm khác trên cả ảnh => trùng.
+(c) Nhận xét dải nút (so dai_so_sanh.png): 1812c vẫn chật hơn 1812a. Ô vuông của "Khung dây", "Hiện xương", "Lệch pháp tuyến", "Chia nhỏ" vẫn gần như dính vào chữ đứng TRƯỚC (cuối chữ "dây", "xương", "tuyến" chạm/sát ô kế tiếp, khoảng ~1-3 px); ô vuông sát chữ của chính nó chừng 1-2 px nhưng vẫn đọc được. So với 1812b: các nút Trước/Bên/Sau/Vừa khung có khoảng cách thoáng hơn chút, nhưng ô tích vẫn dính chữ trước; 1812a (ô tích cách chữ trước rõ ràng) gọn và dễ đọc hơn. Chưa đạt về khoảng cách giữa chữ trước và ô tích.
+
+SỐ TAM GIÁC LỆCH (1812c, 15 độ/2 lượt, trước = 66.772; ảnh cắt: kiem/.../k1812c/so/tong.png, tong_l.png; kịch bản _log/k1812c/kb_so_*.txt)
+ ca                                                   chờ trước Chia nhỏ   số sau
+ 1  Chớp mắt tự nhiên bật, KHÔNG Lệch pháp tuyến       1 / 2.3 / 3.7 s      342.959 / 342.959 / 342.959
+ 2  Tắt Chớp mắt (cho 2), KHÔNG Lệch pháp tuyến        1 / 2.3 / 3.7 s      342.959 / 342.959 / 342.959
+ 3  Bật Lệch pháp tuyến (cho 2) rồi Chia nhỏ, 1812c    lần 1 / lần 2        343.009 / 342.959
+ 4  Như ca 3 trên 1812b                                 1 lần                342.959
+ (lượt trước, cũng có Lệch pháp tuyến bật: 1812b 343.009, 1812c 342.789)
+Kết luận: hình lúc bật (chớp mắt) KHÔNG phải nguyên nhân: 6 lần không Lệch pháp tuyến, đổi thời gian chờ và bật/tắt chớp mắt, đều ra đúng 342.959. Số chỉ dao động (343.009, 342.959, 342.789) khi bật Lệch pháp tuyến trước Chia nhỏ, và dao động cả giữa hai lần chạy y hệt trên cùng exe (ca 3) => cùng hình, cùng bản mà số vẫn đổi: nghi không tất định (có thể do chia chạy/đếm lúc lưới Lệch pháp tuyến đang dựng hoặc thứ tự luồng), chưa đọc mã để xác định chỗ. Chia nhỏ thuần (không Lệch pháp tuyến) tất định ở mức 3 lần x 2 ca.
+
+ -- nối tiếp (1812c; ảnh: so/tong56.png, so/tong7.png)
+ Ca 5 (TẮT chớp mắt > cho 2 > Lệch pháp tuyến > cho 2 > chờ W > Chia nhỏ), chờ W = 1 / 1.7 / 2.3 / 3.1 / 3.7 s: 342.981 / 342.959 / 342.959 / 342.959 / 342.959.
+ Ca 6 (ĐỂ BẬT chớp mắt, cùng quy trình), cùng dãy chờ: 342.959 x5 (cả 5 lần).
+ Ca 7 (tắt chớp mắt, Chia nhỏ trước, đọc popup; rồi bật Lệch pháp tuyến + cho 3, đọc lại), 3 lần: trước khi bật Lệch 342.959 / 342.959 / 342.959; sau khi bật Lệch 342.959 / 342.959 / 342.959 (không đổi).
+ Kết luận: tắt chớp mắt KHÔNG làm số ổn định tuyệt đối: lần 1 của ca 5 vẫn ra 342.981, trong khi ca 6 (chớp mắt bật) ổn 5/5 => chớp mắt không phải nguyên nhân. 342.959 là giá trị gần như cố định; lệch thỉnh thoảng (342.981, 343.009, 342.789) chỉ xảy ra ở lần chạy có Lệch pháp tuyến bật trước Chia nhỏ (hiếm, ~1/5-1/2 lần), thứ tự Chia nhỏ rồi Lệch thì ổn (3/3). Nghi tranh chấp thời gian khi bật Lệch rồi Chia nhỏ gần nhau (không tất định), chưa đọc mã.

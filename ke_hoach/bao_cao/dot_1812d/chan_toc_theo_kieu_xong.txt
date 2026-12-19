@@ -1,0 +1,27 @@
+KẾT LUẬN: ĐẠT. Mỗi kiểu tóc nhớ mức Chân tóc riêng; hoàn tác 1 bước trả cả kiểu lẫn mức; có dòng nhật ký.
+(xuong-app: 547 qua, 1 trượt ở tệp của agent khác, 38 bỏ qua cần dữ liệu thật; xuong-bang: không bài trượt.)
+
+CHỖ ĐỔI KIỂU + HOÀN TÁC
+- Kiểu tóc đổi ở đúng 1 chỗ: lenh::ap nhánh Lenh::ChonToc (bảng Tóc, kịch bản, hoàn tác/làm lại đều đi qua ap) +
+  nhánh Lenh::ApMau (mẫu có kiểu tóc) — cả hai gọi toc_theo_kieu::doi_kieu.
+- toc_nang_mm = mức kiểu ĐANG đội (mã sau không đổi). DuAn::toc_nang_nho (BTreeMap<id,f32>) = mức các kiểu KHÁC (khác 0).
+- doi_kieu: cất mức hiện tại dưới kiểu cũ (0 thì gỡ), lấy mức nhớ của kiểu mới ra (không có = 0, và gỡ khỏi bảng).
+  Kiểu không tóc dùng khoá "". Phép đối xứng nên lệnh đảo của ap trả đúng từng bit.
+- Hoàn tác: lich_su chụp lệnh đảo ChonToc → 1 bước; test lenh.rs (khứ hồi ngẫu nhiên) vẫn qua không sửa.
+- Tệp: trường mới serde(default, skip_serializing_if rỗng) → tệp cũ đọc y như trước, chưa đổi kiểu thì ghi y byte cũ.
+- Nhật ký: ung_dung_lenh.rs ghi dòng buoc!("lenh", "đổi kiểu tóc cũ → mới, Chân tóc x → y mm") khi kiểu đổi.
+
+TỆP SỬA: crates/xuong-app/src/{kieu.rs (+trường), lenh.rs (2 nhánh), ung_dung_lenh.rs (+dòng nhật ký), lib.rs (+1 pub mod)}
+TẠO: src/toc_theo_kieu.rs (hàm + 4 unit test), tests/toc_nang_theo_kieu.rs (2 bài: đổi kiểu/hoàn tác/làm lại; ghi-đọc tệp)
+Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812g_chan_toc_theo_kieu/
+Không cần sửa kieu_ghep/ung_dung_toc_song/ung_dung_xem/xuong-bang (đọc toc_nang_mm vẫn đúng).
+
+TEST
+- 4 unit + 2 tích hợp mới: qua. lenh.rs: qua.
+- Trượt DUY NHẤT: tests/toc_tep_app.rs::danh_muc_tam_len_bang_va_dung_duoc_toc — "không có kiểu tóc mh_long01"
+  (tệp của agent khác, thiếu kiểu tóc; không do thay đổi này, không sửa).
+
+CHƯA LÀM / CHƯA KIỂM
+- Dòng nhật ký chỉ kiểm bằng biên dịch, chưa có test đọc tệp nhật ký.
+- Hoàn tác/làm lại bằng nút kiểm ở tầng LichSu, chưa chạy UngDungXuong có cửa sổ.
+- Ung_dung_chay.rs:102 (đặt kiểu lúc khởi động, không qua Lenh) không đụng (tệp của agent khác).

@@ -1,0 +1,52 @@
+KET LUAN: G-1 xong, pham vi moi "lay het": 70/70 kieu trong giai_nen/ (hair01 25, hair02 21, hair03 14, system_toc 10) da thanh GLB,
+0 loi, gltf-validator 0 loi (9 canh bao anh). Chay 2 lan trung tung byte (chi 5 GLB doi o lan 2: do toi sua cach ghi lai anh, xem muc 4).
+Chua cargo, khong tai, khong xoa/sua tep co san. Giay phep KHONG loc (theo nguoi dung); DANH_SACH.md ghi nguyen van de tra sau.
+
+TEP: ngoai/_cong_cu_toc/{obj_sang_glb.py(198), chuyen_loat.py(121), thu_anh.py(~40)}, thu/{o_vuong.obj, o_vuong.png, thu_chuyen.py}.
+  Ra: ngoai/makehuman_toc/glb/{70 tep mh_<ten thu muc>.glb, DANH_SACH.md} (191 MB), ngoai/makehuman_toc/anh_2048/ (11 anh).
+LENH (tu thu muc xuong, python -I):
+ thu/thu_chuyen.py -> 27/27 qua (so dinh/tam giac/toa do/min-max/UV lat v/phap tuyen/quat/byte anh trung/BLEND+doubleSided/nham 0.8/
+   generator/nguon_obj=ten tep/2 lan trung byte; tu choi OBJ rong, thieu vt, khong phai PNG, anh khong alpha, +--khong-alpha, tRNS, >150000 tam, chi so am).
+ chuyen_loat.py -> tu duyet moi thu muc con co .obj + .mhmat duoi giai_nen/<goi>/ (khong ghi cung danh sach); tu kiem moi GLB:
+   dinh/tam giac khop OBJ (dem doc lap), hop huu han, anh nhung co alpha<255 that (tru kieu OPAQUE), gltf_validator.exe.
+THAY DOI SO VOI BAN TRUOC (theo tin moi):
+ 1. Anh KHONG co alpha that (RGB hoac alpha toan 255) van chuyen voi --khong-alpha, vat lieu alphaMode="OPAQUE"; cot "alpha" trong DANH_SACH = DAC.
+    10 kieu DAC: culturalibre_hair_05/06/12/14/17/18, faydaen_hair_1, learning_anime_hair, elvs_short_side_do, elvs_wavy_bob.
+ 2. Trung ten giua goi -> them hau to goi; hien chua co ca nao trung (70 id khac nhau).
+ 3. Thu anh >2048: 11 anh ghi vao anh_2048/mh_<ten>.png (RGBa nhan truoc, LANCZOS, khong metadata, tat dinh). Anh goc khong sua.
+ 4. PHAT HIEN: 5 kieu hair02 (elvs_50s_updo, braid_bun, katherine_hair, keylth_hair, that_80s_babe_hair) co PNG khoi iCCP SAI CRC
+    -> PIL khong mo duoc, ap co the cung vay (Rust png thuong bat CRC). Cach xu ly: thu_anh.crc_ok() phat hien, ghi lai anh sach (bo ICC)
+    vao anh_2048/, nhung anh sach nay. Cac kieu khac nhung nguyen byte PNG goc.
+KET QUA CHI TIET: 63 DAT; 7 "CHU Y rong ngang >3 dm" (khong loi, chi la kieu rong/xoa vai): elvs_daisy_hair 3.10, elvs_hazel_hair 4.67,
+ culturalibre_hair_17 3.58, punkduck_alpha7_curly 3.23 / curly2 3.47 / long 3.23 / long2 3.97 -> G-2 phai sang loc; khoang 1.5-3 chi la tieu chi do toi dat.
+ Canh bao validator 9 kieu = IMAGE_FEATURES_UNSUPPORTED (PNG goc co ICC/khong gian mau; khong phai loi): bob01, bob02, faydaen_hair_1,
+ sonntag78_blond_with_headband, elvs_grump_hair, elvs_hazel_hair, elvs_inverted_curly_bob, elvs_lara_hair, elvs_micky_afro.
+ Lon nhat: o4saken_curly01 120022 tam giac, learning_anime_hair 91392 (< 150000, khong kieu nao bi bo). Kieu loi/bo: 0.
+ Giay phep thuc te trong .mhclo (nhan dong, dem theo DANH_SACH): nhieu kieu AGPL3 / CC_by / CC-BY / CC BY 4.0 chu khong chi CC0; chi dung ca nhan.
+CHUA KIEM: nhin hinh tren dau mau (chup an); can_vao_than / test Rust G-2; hop bao tinh theo toa do dm tren dau MakeHuman (y 2-9) - app tu can;
+ PNG interlaced chi doc dau tep khong giai ma; DANH_SACH.md ghi cac dong '#' cua .mhclo noi bang " / " (nguyen van tung dong, khong dong goi lai).
+
+=== LUOT 2 (chuan hoa anh, anh nho, danh sach may doc) ===
+KET LUAN: 70/70 kieu (hair01 25, hair02 21, hair03 14, system_toc 10) chuyen duoc, 0 kieu loi / bo. gltf-validator: 0 loi tren ca 70, 6 canh bao.
+Chay 2 lan (GLB + anh nho + DANH_SACH.md + danh_sach.tsv) trung tung byte. thu_chuyen.py van 27/27. Khong cargo, khong xoa, khong sua tep ngoai
+ ngoai/_cong_cu_toc/ va ngoai/makehuman_toc/{glb,anh_2048}/. (crates/xuong-app/anh_toc/sinh_dai_thang.png chi doc: 128x128.)
+TEP MOI: _cong_cu_toc/ghi_ds.py (ghi DANH_SACH.md + danh_sach.tsv); thu_anh.py viet lai; chuyen_loat.py (119 dong) goi hai tep tren.
+ Ra them: glb/mh_<ten>.png (70 anh nho 128x128 tu .thumb, RGBA); glb/danh_sach.tsv (tab: id, tep_glb, ten_goc, goi, tac_gia, giay_phep, tam_giac, alpha, anh_nho).
+(1) LUAT ANH: nhung nguyen byte chi khi PNG 8 bit, kieu mau 6 hoac 2 (2 co tRNS thi khong), khong xen ke, canh <= 2048, CRC moi khoi dung.
+ Con lai: PIL giai ma -> PNG RGBA 8 bit canh <= 2048 (alpha nhan truoc + LANCZOS khi thu, bo moi metadata/ICC) ghi anh_2048/mh_<ten>.png.
+ Ket qua: 56 kieu nguyen byte, 14 kieu da chuan hoa: 6 toigo (3600 px), 5 hair02 co iCCP sai CRC, bob01 (xen ke), bob02, sonntag78_blond_with_headband
+ (16 bit). anh_2048/ co 14 tep. 3 GLB doi so voi luot truoc (bob01, bob02, sonntag78) vi luat moi; con lai giu nguyen.
+(2) 8 PNG "PIL khong mo duoc" - NGUYEN NHAN THAT:
+ * 5 tep that su khong mo duoc: elvs_50s_updo, elvs_braid_bun, elvs_katherine_hair, elvs_keylth_hair, elvs_that_80s_babe_hair.
+   Loi nguyen van: UnidentifiedImageError("cannot identify image file ...") ben duoi la SyntaxError("broken PNG file (bad header checksum in b'iCCP')").
+   Tep vo cung la PNG 8 bit RGBA hop le; chi khoi iCCP (~388 byte) sai CRC (da quet moi khoi bang zlib.crc32: chi iCCP sai). Mo duoc voi
+   ImageFile.LOAD_TRUNCATED_IMAGES = True (bo qua CRC khoi phu). Khong lien quan MAX_TEXT_CHUNK / tep cut / doi duoi. braid_bun con la 2050 px -> thu 2048.
+ * 3 tep con lai: elvs_ashley_may_hair, elvs_daisy_hair, elvs_short_daisy_hair MO DUOC binh thuong bang PIL mac dinh (khong khoi sai CRC, 8 bit RGBA, 1024x1024):
+   khong tai hien duoc loi agent tai bao; co the agent do mo nham tep khac (vd normal map) - xem lai neu con nghi.
+(3) ANH NHO: 70/70 co .thumb, deu da doi ve 128x128 (cot "anh nho" = co). Kieu khong co .thumb: 0.
+(4) GLTF-VALIDATOR: 0 loi / 70. Canh bao IMAGE_FEATURES_UNSUPPORTED (PNG goc nguyen byte co ICC/khong gian mau, CRC dung nen giu): faydaen_hair_1,
+ elvs_grump_hair, elvs_hazel_hair, elvs_inverted_curly_bob, elvs_lara_hair, elvs_micky_afro. (Luot truoc 9, nay 6 vi 3 tep da chuan hoa.)
+(5) NANG: 3 kieu >= 90000 tam giac (o4saken_curly01 120022, learning_anime_hair 91392, elvs_short_side_do 98660; danh dau "(nang)" trong DANH_SACH.md); khong kieu nao > 150000.
+ Van con 7 kieu "CHU Y rong ngang > 3 dm" (hazel 4.67, culturalibre_hair_17 3.58, punkduck_alpha7_curly 3.23 / curly2 3.47 / long 3.23 / long2 3.97, elvs_daisy_hair 3.10).
+CHUA KIEM: nhin hinh; app that doc duoc 14 anh chuan hoa / 56 PNG nguyen byte hay khong (G-2 / Rust); cot tac_gia cua goi system_toc la 3 dong Copyright (nhieu tac gia),
+ giay_phep la dong dau co "CC0" (nguyen van, dong bi cat o cuoi cau).

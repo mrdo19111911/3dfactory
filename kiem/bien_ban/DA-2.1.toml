@@ -1,0 +1,35 @@
+id = "DA-2.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-phu -- --nocapture  (từ D:\\single-person-v4\\xuong); python xuong/vang_py/kiem_da_2_1/kiem_gia.py (từ D:\\single-person-v4, env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC); XUONG_VANG=<scratchpad> python xuong/vang_py/sinh_da_gia.py"
+
+ly_do = "Mọi tiêu chuẩn đạt: lib.rs chỉ //! + pub mod đủ 13 module bắt buộc (+ ghi_chu, gia_khop, gia_ong, gia_tay, gia_toan); kieu.rs có trait XuongPhu (loai/luat_mac_dinh/them/tinh), GhiPhu, LuatPhu, LoiPhu, them_tat_ca, nuong, dùng BoKhung/NhanVat/ChuyenDong của xuong-kieu, không định nghĩa lại kiểu lõi. Dữ liệu giả ống/vai/háng trùng golden từng bit ở f64 (≤ 1e-9), ≤ 6e-8 sau ép f32 (≤ 1e-6); golden trung thực (tự gọi bo_xuong độc lập: lệch 0) và tất định. Hệ glTF đúng: chân/ống dọc −y, hông chĩa +y, cánh tay +x. Không todo!/unimplemented!/panic! trong src; thân giả chạy không panic. Cargo.toml chỉ xuong-kieu + glam (+ dev xuong-vang, xuong-npz). File ≤ 132 dòng, hàm < 40 dòng."
+loi = []
+ghi_chu = [
+  "ong_thu: 100 % tam giác quay VÀO trong (vòng ngược chiều so với hướng ống) — kế thừa nguyên từ bo_xuong/_phu_ong.py nên golden trùng; vai/hang quay ra. Bộ đo DA-3 (thể tích có dấu, lật) cần biết điều này hoặc dùng |V|.",
+  "gia_tay: Python không có lưới tay nên golden chỉ có khung (roll MẶC ĐỊNH, không phải roll ngẫu nhiên của _dong_gia.khung_nguoi_gia); lưới + da tay tự dựng ở Rust, chỉ kiểm bằng bất biến (Σw, gương, 15 đốt). 6/360 tam giác ống bàn tay trái không hướng ra theo phép đo bán kính đơn giản — chưa soi, không chặn.",
+  "tests/gia.rs so thật với npz (nap_voi bat_buoc = true → thiếu file panic, không bỏ qua lặng lẽ), ngưỡng 1e-9 (f64) / 1e-6 (f32) cho đỉnh, tam, nghi, dai, cha, tên, ten_vrm, da (so như tập, bỏ ô 0).",
+  "Gia64::tu_py / thanh_nhan_vat dùng expect (panic nếu dữ liệu giả sai) — chấp nhận được với dữ liệu cố định.",
+  "Interface: GhiPhu đủ chỗ cho bản Python mới qua ten (3 vòng × 4 múi = 12 tên), he_so (phan), ban_kinh, bo_sung (rong, kieu, nguon, hinh, bang_k) — không buộc sửa kieu.rs. Nhưng bang_k (PHI_BANG × SO_PSI) và hinh (α, β, γ) sẽ phải mã hoá số thành chuỗi trong bo_sung, mất kiểu; k_ngoai/k_trong đã lỗi thời so với bảng K. Nên cân nhắc trước DA-2.5: thêm trường kiểu số (vd bang: BTreeMap<String, Vec<f32>> + hinh dạng) hoặc chốt quy ước mã hoá chung trong ghi_chu.rs.",
+  "Mui.w/r là f32 trong khi BoBa là f64 và Python tính f64 — có thể làm DA-2.2 khó đạt ≤ 1e-6 ở các bước cộng dồn; trọng số nhiều vòng (trong_so_vong N × (so_vong+2)) chưa có kiểu, để riêng tư trong ban_le.rs là được.",
+  "XuongPhu::tinh trả () — không báo được lỗi ghi hỏng (vd bang_k sai kích thước); cân nhắc Result.",
+  "Thêm bởi agent kiểm: crates/xuong-phu/tests/kiem_da_2_1.rs (3 test) và xuong/vang_py/kiem_da_2_1/kiem_gia.py; golden sinh lại vào scratchpad, KHÔNG ghi đè xuong/vang/da.",
+]
+
+[so_do]
+test_lib = "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+test_gia_rs = "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+test_kieu_rs = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+test_kiem_da_2_1_rs = "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s"
+so_test_qua = 15
+lech_f64_dinh_tam_khung_da = 0.0          # ong/vai/hang: trùng TỪNG BIT với golden (đỉnh, ma trận nghỉ, w64); tam, cha, tên trùng hẳn
+lech_f32_lon_nhat = 5.95e-8               # vai: đỉnh f32; nghỉ f32 ≤ 4.77e-8; trọng số CSR f32 = 0
+lech_khung_tay_f64 = 0.0                  # gia_tay 34 xương, roll mặc định
+python_doc_lap_vs_golden = 0.0            # gọi thẳng bo_xuong, tự đổi trục: mọi mảng lệch 0; khung tay: trục Y 5.6e-17, dài 3.5e-18
+sinh_lai_tat_dinh = "4/4 npz trùng hẳn (mọi khoá trừ _mo_ta)"
+sigma_w_tru_1_max = 0.0
+tay_guong_xuong_dinh_w = 0.0              # tay phải = tay trái lật x (glTF) cả xương, đỉnh (tập gần nhất), trọng số
+tam_giac_ra_ngoai = "ong_thu 0 % (QUAY VÀO, giống Python), vai 100 %, hang 100 %, ống bàn tay trái 98,3 %"
+ban_tay_dot_moi_tay = 15
+file_dai_nhat = "src/gia_tay.rs 132 dòng"
+ham_dai_nhat = "gia_tay::ban_tay_gia_f64 ~38 dòng"

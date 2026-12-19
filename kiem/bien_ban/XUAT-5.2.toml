@@ -1,0 +1,32 @@
+id = "XUAT-5.2"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-xuat-web/src/nuong_mat.rs (91 dòng)", "crates/xuong-xuat-web/tests/nuong_mat.rs (94 dòng)"]
+chat_luong = "Gọn (91 dòng, hàm dài nhất nuong ~23 dòng), lib.rs chỉ khai báo, dùng lbs_vao của lõi qua trait BieuCamXuong (không phụ thuộc bảng ARKit thật). Kiểm đầu vào đủ (không da, xương mặt ngoài khung, ngưỡng NaN/<0, tên trùng nút gạt có sẵn/trùng nhau, biểu cảm sửa xương ngoài xương mặt hoặc đổi số xương); không unwrap/panic trong mã chạy thật. Độ phức tạp O(số biểu cảm x LBS) và tái dùng bộ đệm (BoNhoLbs, Vec luoi) giữa các biểu cảm - tốt. Test assert thật (không return sớm, không chấp nhận cả Ok/Err)."
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-xuat-web -- --nocapture --test-threads=1   (toàn crate)",
+  "đọc nuong_mat.rs, tests/nuong_mat.rs, gia_bieu_cam.rs",
+  "crate nháp <scratchpad>/kiem_dot/kiem_web (bin cap): cargo build --release --offline --bin cap; cap.exe  (tự đo tổ hợp CẢ 3 cặp biểu cảm)",
+  "target/debug/xuong-kiem.exe co crates/xuong-xuat-web",
+]
+ly_do = "Tiêu chuẩn: nút gạt w=1 vs lưới đủ xương <=0,1 mm; tổ hợp 2 biểu cảm <=1 mm; bỏ |Delta|<1e-5 m. (1) w=1: test mot_bieu_cam_khop_luoi_xuong assert d<=1e-4 cho đủ 3 biểu cảm (so_ca==3), đo thật 1,19e-7 m (jawOpen có dòng DO bị ghép dòng trong log nhưng test qua) -> đạt. (2) Tổ hợp: test to_hop_hai_bieu_cam chỉ chạy 2 cặp (0,2),(1,2) (tác giả bỏ cặp jawOpen+mouthSmileLeft vì hai biểu cảm cùng đặt TRS tuyệt đối cho khoe_mieng_trai). Người kiểm tự đo đủ 3 cặp bằng crate nháp: (0,1) lệch 0.7225 mm, (0,2) 0.0001 mm, (1,2) 0.0001 mm -> cả 3 <=1 mm, đạt (cặp bị bỏ vẫn đạt nhưng sát hơn). (3) Ngưỡng: test nguong_bo_dinh_nho assert mọi delta giữ >= ngưỡng và mọi đỉnh bị bỏ < ngưỡng ở 0, 1e-5, 1e-3 -> đạt. (4) test loi_dau_vao assert DauVaoSai cho 5 ca xấu. cargo test -p xuong-xuat-web: nuong_mat 4 passed. Giới hạn khi đo: mọi số đo là trên dữ liệu giả của crate (3 biểu cảm, 6 xương mặt) đúng như checklist ghi 'test bằng gia'; bảng biểu cảm ARKit thật (MAT-7.4) và người thật có xương mặt chưa có nên chưa kiểm - xem ghi chú."
+loi_chan = []
+loi_khong_chan = [
+  "Tổ hợp hai biểu cảm CHUNG xương chỉ đúng gần đúng (0,72 mm trên gia) vì nút gạt cộng tuyến tính còn xương đặt TRS tuyệt đối; với bảng ARKit thật (jawOpen + mouthSmile, nhiều biểu cảm cùng điều khiển khoé miệng) sai số có thể vượt 1 mm - cần đo lại khi MAT-7.4 có bảng thật.",
+  "Test tổ hợp nên thêm cặp (0,1) vì tự đo cho thấy đạt (0,7225 mm); hiện tác giả tránh nó.",
+]
+ghi_chu = [
+  "Chưa kiểm: người thật có xương mặt + bảng ARKit 52 của MAT (không có trên máy trong lượt này).",
+  "nguoi_k8/nguoi_phu golden không dùng ở mục này; ảnh hưởng của KIEM-2.2 đỏ: không có.",
+]
+
+[so_do]
+cargo_test_nuong_mat = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+nuong_lech_m = "mouthSmileLeft 1.1920929e-7; browInnerUp 1.1920929e-7 (ngưỡng 1e-4)"
+to_hop_tu_do_mm = "(jaw+smile) 0.7225; (jaw+brow) 0.0001; (smile+brow) 0.0001 (ngưỡng 1)"
+to_hop_test_tac_gia_m = "mouthSmileLeft+browInnerUp 1.1920929e-7"
+nguong_1e-3 = "bo_max_m jawOpen 7.224083e-4; mouthSmileLeft 8.0034346e-4; browInnerUp 9.107854e-4 (< 1e-3)"
+xuong_kiem_co = "0 lỗi, 1 cảnh báo (tests/rut_khoa.rs 239 dòng > 200 - không thuộc mục này)"
+file_dai_nhat = "tests/nuong_mat.rs 94 dòng; src/nuong_mat.rs 91 dòng"
+ham_dai_nhat = "nuong_mat::nuong ~23 dòng"

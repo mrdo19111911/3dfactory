@@ -1,0 +1,23 @@
+KET LUAN: G-5b diem 1+2 xong. 70/70 kieu chuyen duoc voi vi tri dinh tu .mhclo (0 LOI), ra ngoai/makehuman_toc/glb_khop/. Chua cargo, khong dung Rust.
+SO TEP: OK 70, LOI 0 (log: toc_chuyen_mhclo_lan1.log, _lan2.log).
+TEP MOI: ngoai/_cong_cu_toc/mhclo.py (81 dong, ham thuan: doc_base, doc_mhclo, dung_vi_tri, vi_tri_dinh; lech so dinh / chi so ngoai base / dong sai -> LoiMhclo),
+  ngoai/_cong_cu_toc/chuyen_khop.py (77), thu/thu_mhclo.py (7 test du lieu gia: tinh tay trong so+lech*ti le, dong 1 chi so, khong scale, lech so dinh, chi so ngoai, dong 5 so).
+SUA: obj_sang_glb.chuyen(..., vi_tri=None) (thay toa do v; mat+uv giu cua obj; phap tuyen tinh lai vi dung_luoi tinh sau khi thay; lech so luong -> Loi);
+  chuyen_loat.py: --mhclo-goc <base.obj> chuyen sang chuyen_khop; sinh_danh_muc.py: --thu-muc-glb. Sao luu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812g_mhclo/.
+KIEM:
+ - thu_mhclo.py 7/7; thu_chuyen.py (co san) 27/27 qua.
+ - Khong tuy chon: chay lai obj_sang_glb.chuyen khong vi_tri cho long01, short04, bob01 -> TRUNG BYTE voi glb/mh_<ten>.glb (3/3).
+ - Chay 2 lan: 70/70 tep trung byte (cmp) giua hai lan.
+ - gltf-validator (chuyen_loat.validator, nhu luot truoc): loi=0 canh_bao=0 tren ca 70 (khong chay lai canh bao anh ICC cua glb/ vi anh nhung giong).
+ - So voi _log/dot_1812g/dau_mau/mhclo/mhclo_<ten>.glb: 70/70 co tep doi chung, cung so dinh, sai lech vi tri lon nhat = 0 (float32 trung bit).
+   LUU Y: doi chung dung CUNG cong thuc (dung_lai) nen day la bang chung "chuyen dung", khong phai kiem doc lap cong thuc; cong thuc da duoc kiem 70/70 o luot truoc.
+ - So dinh / tam giac moi tep == glb/ : 70/70, khong lech.
+ - Ban thu danh muc _log/dot_1812g/dau_mau/danh_muc_khop.toml: tomllib doc duoc, 67 khoi (loai 3 do ten_kieu dung!=1), moi duong tep/anh/dau_mau co that (0 thieu);
+   tep tro glb_khop/ (67/67), anh tro glb/. KHONG ghi de toc_tep/danh_muc.toml.
+ Anh: dung anh_2048/mh_<ten>.png neu da co, khong thi anh goc (khong goi lai thu_anh, khong ghi gi vao glb/ hay anh_2048/).
+LENH:
+ python -I ngoai/_cong_cu_toc/chuyen_loat.py --mhclo-goc ngoai/makehuman_toc/tai_ve/base/base.obj
+ python -I ngoai/_cong_cu_toc/sinh_danh_muc.py --thu-muc-glb ngoai/makehuman_toc/glb_khop --dau-mau xuong/ngoai/makehuman_toc/glb/dau_mau_makehuman.glb --ra _log/dot_1812g/dau_mau/danh_muc_khop.toml
+ python -I ngoai/_cong_cu_toc/thu/thu_mhclo.py ; python -I ngoai/_cong_cu_toc/thu/thu_chuyen.py
+CHUA LAM / CHUA KIEM: chua nhin hinh; chua do da dau / hop bao tren dau mau (viec Rust G-5b diem 3); chua ghi danh_muc.toml that; kieu co nhieu .mhclo
+ chi chon cai co obj_file trung ten obj (70 tep hien deu co dung 1); khong co kiem tra doc lap cong thuc ngoai doi chung nay.

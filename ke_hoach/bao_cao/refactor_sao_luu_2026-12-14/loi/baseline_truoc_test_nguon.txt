@@ -1,0 +1,118 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running unittests src\lib.rs (target\debug\build\xuong-nguon/d36ba876fa3126bc\out\xuong_nguon-d36ba876fa3126bc.exe)
+
+running 98 tests
+test da_csr::vang::thu_hang_rong ... ok
+test da_csr::vang::thu_hoa_on_dinh_va_loi ... ok
+test doc_mat::thu::khop_kiem_bang ... ok
+test de_chan::thu::foot_trung_toe_theo_phuong_ngang_la_none ... ok
+test doc_mat::thu::yaml_vat_lieu ... ok
+test de_chan::thu::thieu_ngon_chan_dung_ti_le ... ok
+test doc_mat::vang::goc_ten_va_loc ... ok
+test de_chan::thu::chi_so_hong_la_loi ... ok
+test de_chan::thu::hop_biet_truoc_ke_ca_xoay ... ok
+test de_chan::thu::thieu_xuong_la_none ... ok
+test doc_ncm::thu::do_nap_antonia_e ... ignored
+test doc_mat::thu::vat_lieu_kiem_nen ... ok
+test doi_truc::thu::c_truc_chuan_det_mot ... ok
+test doi_truc::thu::huong_co_ban ... ok
+test doc_bo_xuong::vang::bx_thieu_file_va_sai_so_xuong ... ok
+test doi_truc::thu::nghich_gan_doi_va_khu_hoi ... ok
+test doc_mat::thu::moc_uoc_bat_buoc ... ok
+test doi_truc::thu::trung_chung_py ... ok
+test doi_truc::thu::khu_hoi ... ok
+test dung::vang::do_dung_antonia ... ignored
+test doi_truc::thu::quat_trung_ma_tran ... ok
+test dung::thu::khong_xuong_la_loi ... ok
+test doc_mat::thu::goi_kiem_do_dai_va_names ... ok
+test dung::thu::dem_hang_rong ... ok
+test dung::thu::bao_cao_va_truc ... ok
+test gia::thu::gia_du_loai_va_hop_le ... ok
+test gia::thu::gia_chay_dung ... ok
+test gia::thu::gia_chay_may_hinh ... ok
+test dung::thu::thanh_la_va_ha_tay_thieu_xuong ... ok
+test gia::thu::tham_so_gia_hop_le ... ok
+test dung::thu::chi_so_ngoai_pham_vi_la_loi ... ok
+test doi_truc::thu::lbs_giao_hoan ... ok
+test hinh_tu_thanh::thu::gia_don_duong_am ... ok
+test khung_luat::vang::thu_truc_gap_ngoai_pham_vi ... ok
+test hinh_tu_thanh::thu::gia_loi_ro ... ok
+test khung_luat::vang::thu_dau_duoi_suy_bien ... ok
+test khung_truc::vang::thu_loi_va_truc_phu_trung ... ok
+test may::thu::dat_thanh_ngoai_khoang_debug_assert - should panic ... ok
+test may::thu::loi_giu_trang_thai_va_kieu ... ok
+test may::thu::tham_so_khu_hoi_va_bien_doi ... ok
+test may::vang::do_may_antonia ... ignored
+test doc_bo_xuong::vang::vang_bx_doc_bo_xuong ... ok
+test may::thu::thu_dat_ngoai_khoang_tra_loi ... ok
+test khung_luat::vang::vang_thu_tu ... ok
+test khung_truc::vang::vang_suy_bien ... ok
+test doi_truc::thu::vang::vang_bx_ky_vong ... ok
+test may_trait::thu::nhom_theo_luat_python ... ok
+test may_trait::thu::trait_trung_bit_goi_thang ... ok
+test may_trait::thu::thanh_truot_gia ... ok
+test may_trait::thu::thanh_doi_xuong_gia ... ok
+test khung_luat::vang::vang_dau_duoi ... ok
+test khung_truc::vang::vang_antonia ... ok
+test moc_than::thu::loi_ro_khi_thieu_xuong ... ok
+test doc_ncm::kiem::thu::so_vo_huong_hong ... ok
+test ten_vrm::vang::thu_ung_vien_khong_dung_lai ... ok
+test moc_than::lat_thu::loi_khi_muc_xuong_sai_thu_tu_hoac_rong ... ok
+test may::thu::cong_chenh_gia ... ok
+test doc_ncm::kiem::thu::kho_va_tam_hong ... ok
+test doc_ncm::kiem::thu::thanh_meta_hong ... ok
+test doc_ncm::thu::khu_hoi_gia_va_loi ... ok
+test tham_so::thu::dang_chu_indent_1 ... ok
+test doc_ncm::kiem::thu::xuong_hong ... ok
+test thanh::thu::bang_truc_du_lieu_hong_khong_panic ... ok
+test tham_so::thu::loi_va_mac_dinh ... ok
+test ten_vrm::vang::vang_anh_xa ... ok
+test gia::thu::gia_trung_golden_tung_bit ... ok
+test ten_vrm::vang::vang_bang ... ok
+test tham_so::thu::ghi_khong_ghi_de ... ok
+test thanh::thu::kep_va_meta_am ... ok
+test thanh::thu::bang_truc_gia ... ok
+test thanh::thu::trong_so_tay ... ok
+test tu_the_doi::thu::rong_la_nghi ... ok
+test thanh::thu::kieu2_va_ten_la ... ok
+test tu_the_doi::thu::lbs_khop_dat_tu_the_nguon ... ok
+test tu_the_ncm::vang::do_tu_the_antonia ... ignored
+test tu_the_doi::thu::ten_la_la_loi ... ok
+test tu_the_ncm::thu::fk_loi_va_goc_khong ... ok
+test tu_the_ncm::thu::fk_chuoi_quanh_khop ... ok
+test moc_than::lat_thu::tong_hop_khong_bat_khe_vong_canh ... ok
+test tu_the_ncm::thu::rodrigues_truc_chuan ... ok
+test tham_so::thu::vang_gia_tri_python ... ok
+test tham_so::thu::doc_9_file_va_khu_hoi ... ok
+test da_csr::vang::vang_da ... ok
+test thanh::vang::vang_trong_so ... ok
+test doc_mat::vang::vang_doc_mat ... ok
+test tu_the_ncm::vang::vang_tu_the ... ok
+test de_chan::vang::antonia_mac_dinh_doi_xung ... ok
+test de_chan::vang::antonia_makima ... ok
+test may::thu::cong_chenh_antonia ... ok
+test tu_the_doi::vang::vang_tu_the_doi ... ok
+test moc_than::thu::antonia_13_moc ... ok
+test doc_mat::vang::nv_tu_dung_trung_doc_ncm ... ok
+test doc_ncm::thu::dem_antonia ... ok
+test moc_than::thu::antonia_eo_hong_giai_phau ... ok
+test may_trait::thu::vang_trait_antonia ... ok
+test may::vang::vang_luoi_nghi ... ok
+test dung::vang::vang_dung ... ok
+test hinh_tu_thanh::thu::antonia_moi_thanh ... ok
+
+test result: ok. 94 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 5.31s
+
+     Running tests\do_thoi_gian.rs (target\debug\build\xuong-nguon/907e48bf4abf76d5\out\do_thoi_gian-907e48bf4abf76d5.exe)
+
+running 1 test
+test do_nguon_tong_hop ... ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xuong_nguon
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

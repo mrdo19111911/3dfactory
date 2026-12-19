@@ -1,0 +1,92 @@
+id = "GD-2.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+ly_do = """
+Đồ thị tầng + cờ bẩn (`crates/xuong-app/src/tang.rs`) đạt cả 3 tiêu chuẩn pass, đo bằng phép kiểm RIÊNG
+`crates/xuong-app/tests/kiem_gd_2_1.rs` (máy tầng giả tự viết bọc `TangGia` để đếm; mỗi tầng tính "dấu vân" =
+băm(tham số DuAn mà tầng đọc theo mô hình của người kiểm + dấu vân các tầng truoc), so với dấu vân tính lại từ đầu):
+đổi núm mặt → Than/Xuong/Da = 0, Mat = 1 (GanDa, Ve = 1); đổi tóc → chỉ Toc + Ve; đổi thanh thân → mọi tầng đúng 1 lần.
+Đồ thị không vòng, mọi truoc(t) đứng trước t trong TAT_CA; ban() luôn đúng thứ tự tô-pô. 2 000 vòng lệnh ngẫu nhiên
+(đủ 12 biến thể Lenh, DatThanh ở cả 9 tầng, ApMau ngẫu nhiên, ~1/8 vòng có 1–2 tầng lỗi giả): sau MỌI lượt chạy không lỗi,
+0 tầng cũ ở cả 9 tầng; đầu vào mỗi tầng đúng thứ tự truoc(t) và là bản mới nhất (the_he = dấu vân mới nhất) — 0 vi phạm.
+Lỗi: 9 tầng đơn + 36 cặp tầng lỗi: tầng phụ thuộc không chạy, tầng độc lập vẫn chạy, kết quả cũ giữ nguyên, cờ bẩn
+đúng bao đóng xuôi, lượt sau tính bù đúng 1 lần/tầng. Tầng thiếu máy: không panic. Kéo 60 lệnh dồn → mỗi tầng 1 lần.
+Code: tang.rs 183 dòng, hàm dài nhất `chay` ~33 dòng, doc đầu file có bảng cạnh + lý do, không phụ thuộc mới,
+truoc()/ban() thuần (dùng lại được cho GD-2.2). Chỉ có lỗi nhẹ, không chặn mục.
+"""
+
+[so_do]
+tieu_chuan_num_mat = "Than 0, Xuong 0, Da 0, Mat 1, Toc 0, Vai 0, Dong 0, GanDa 1, Ve 1"
+tieu_chuan_doi_toc = "chỉ Toc 1 + Ve 1"
+tieu_chuan_thanh_than = "mọi tầng 1"
+luot_dau = "9 tầng x 1 lần theo đúng TAT_CA; lượt hai không lệnh: 0"
+ngau_nhien_vong = 2000
+ngau_nhien_hat = "0x6D21A7E520261210 (splitmix64 riêng)"
+luot_ok = 1827
+luot_loi = 173
+tang_cu_sau_luot_ok = 0
+vao_cu_hoac_sai_thu_tu = 0
+tinh_that = 10465
+tinh_lai_tat_ca = 18000
+ti_le = 0.581
+toi_thieu_theo_dau_van = 8182
+to_hop_loi = "9 đơn + 36 cặp: 0 sai"
+thanh_khong_doi_xuong = "Than 1, Xuong 0, Da 1, Mat 1, Toc 1, Vai 1, Dong 0, GanDa 1, Ve 1"
+keo_60_lenh = "Than: mọi tầng 1; Mat: Mat/GanDa/Ve 1"
+dong_tang_rs = 183
+dong_test_kiem = 249
+bang_lenh = """
+lệnh                 | Than Xuong Da Mat Toc Vai Dong GanDa Ve
+DatThanh{Than}       | 1 1 1 1 1 1 1 1 1
+DatThanh{Mat}        | 0 0 0 1 0 0 0 1 1
+DatThanh{Xuong}      | 0 1 1 0 1 1 1 1 1   (ap không đổi DuAn)
+DatThanh{Da}         | 0 0 1 0 0 1 0 1 1   (ap không đổi DuAn)
+DatThanh{Dong}       | 0 0 0 0 0 0 1 1 1   (ap không đổi DuAn)
+DatThanh{GanDa}      | 0 0 0 0 0 0 0 1 1   (ap không đổi DuAn)
+DatThanh{Ve}         | 0 0 0 0 0 0 0 0 1   (ap không đổi DuAn)
+ChonToc              | 0 0 0 0 1 0 0 0 1
+MacDo mặc/cởi        | 0 0 0 0 0 1 0 0 1
+ChonClip             | 0 0 0 0 0 0 1 1 1
+DatGiay              | 0 0 0 0 0 0 1 1 1
+XoayXuong            | 0 0 0 0 0 0 1 1 1
+DatNutGat Some/None  | 0 0 0 1 0 0 0 1 1
+Xem/Phat/BatDauKeo/KetThucKeo | 0
+ApMau                | hợp bao đóng xuôi của {than→Than, mat→Mat, toc→Toc, do_mac→Vai, clip→Dong} theo phần Some của cu ∪ moi (64 tổ hợp, 0 sai)
+"""
+
+[lenh]
+check = "cargo check -p xuong-app --offline  →  Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.98s"
+test = "cargo test -p xuong-app --offline --test kiem_gd_2_1 --test tang -- --nocapture"
+ket_qua_kiem = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s"
+ket_qua_tang = "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s"
+dong_ngau_nhien = "2000 vòng: ok=1827 loi=173; tính thật=10465; tính lại tất cả=18000; tỉ lệ=0.581; tối thiểu (dấu vân đổi)=8182"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/tang.rs (tang_goc)"
+mo_ta = "DatThanh với tầng khác Than/Mat (Xuong, Da, Dong, GanDa, Ve): `lenh::ap` không đổi DuAn nhưng tang_goc vẫn làm bẩn tầng đó + bao đóng xuôi → tính lại vô ích (DatThanh{Xuong} tính lại 7 tầng). Nên bỏ qua (không bẩn) cho khớp `ap`."
+tai_hien = "kiem_gd_2_1.rs::tieu_chuan_luot_dau_va_bang_lenh, dòng DatThanh{Xuong} in [0,1,1,0,1,1,1,1,1]"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-bang/src/kieu.rs (LenhXem) vs crates/xuong-app/src/tang.rs"
+mo_ta = "Doc LenhXem ghi 'không làm tầng nào bẩn (trừ Ve)', còn tang.rs cho Xem → không bẩn tầng nào. Hai tài liệu lệch; cần chốt một bên (nếu HienXuong/KhungDay do khâu vẽ xử lý thì sửa doc LenhXem)."
+tai_hien = "dòng 'Xem' trong bảng lệnh: [0;9]"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/tang.rs (chay)"
+mo_ta = "Tầng không có máy: gỡ cờ, không ghi kho; tầng sau đọc `kho.get(p)` → nếu kho còn kết quả CŨ của p (máy bị bỏ sau đó) thì tầng sau nhận bản cũ, nếu không nhận KetQuaTang::default() — không có tín hiệu nào. Không panic (đã kiểm). Nên ghi rõ hoặc xoá kho[p] khi thiếu máy."
+tai_hien = "do_thi_khong_vong_va_loi_tung_tang, vòng 'tầng không có máy'"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/tang.rs (xong)"
+mo_ta = "Ghi chú cho GD-2.2: `xong(t)` xoá cờ không theo thế hệ. Nếu luồng nền gọi xong(t) sau khi một lệnh mới đã đánh dấu lại t trong lúc đang tính, cờ mới bị mất (tầng cũ). Trong `chay` đồng bộ hiện tại không xảy ra. GD-2.2 nên chụp tập bẩn + thế hệ trước khi tính, hoặc thêm thế hệ theo tầng."
+tai_hien = "đọc code; không tái hiện được ở GD-2.1 vì chay đồng bộ"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/tang.rs (danh_dau_thanh_than)"
+mo_ta = "danh_dau_thanh_than(false) để Xuong (và Dong) dùng khung cũ — đúng ý KIEN_TRUC #25, Toc/Vai/Da vẫn tính lại vì đọc cả Than (hợp lý: cần hình thân mới). Nhưng `danh_dau(&Lenh::DatThanh{Than})` luôn làm bẩn Xuong; nơi gọi phải tự chọn API, và việc đánh dấu Xuong sau khi THẢ thanh thuộc GD-2.2/2.3 — chưa có gì nhắc."
+tai_hien = "thanh_khong_doi_xuong_va_keo_don: [1,0,1,1,1,1,0,1,1]"

@@ -1,0 +1,23 @@
+ĐO CHÂN TÓC (Đo-chân-tóc) — test: crates/xuong-toc/tests/dieu_tra_chan_toc.rs (#[ignore], chạy 1 lần, 3 s). Không sửa mã nguồn nào.
+Antonia: đầu y 1511.8..1749.0 mm, cằm (tia) 1516.6, cao cằm→đỉnh 232.4. CHAN_TOC phía trước (0°) = tỉ lệ 0,80 → y 1702.5.
+Không có xương mắt trong khung → "mắt" là ƯỚC LƯỢNG cằm+0,54·cao = 1642.1 (chưa có mốc lông mày/mắt từ lưới; ảnh không chụp).
+Mép chân tóc = đỉnh CHÂN (kc ≤ 5 mm) thấp nhất mỗi dải x (6 dải trong ±30 mm, phương vị <50°), lấy trung bình. Dương = cao hơn CHAN_TOC.
+kiểu                    | mép vs CHAN_TOC | tỉ lệ cằm→mép (giải phẫu 0,80) | mép vs mắt ước | đỉnh trước thấp nhất (mái) vs mắt | đỉnh tóc vs đỉnh đầu
+white (mặc định)        | -22.8 (min -41) | 0,70 | +37.6 | +7.7 mm (mép mái hạ -52.8 vs CHAN_TOC; thấp nhất -2.8 so mắt) | +18.2
+ponytail                | -38.8 (min -41) | 0,63 | +21.6 | +21.6 | +14.9
+sinh_ngang_cam          |  -5.7           | 0,77 | +54.7 | +50.2 | +8.9
+sinh_mai_ngang          |  -9.5 (min -12) | 0,76 | +51.0 | mái dưới +12.4 mm vs mắt (thấp nhất +11.4); -48.0 vs CHAN_TOC | +3.5
+sinh_dai_thang          |  -5.8           | 0,77 | +54.7 | +54.7 | +3.1
+sinh_dai_song           |  -6.6           | 0,77 | +53.8 | +53.6 | +9.8
+sinh_bui_cao            |  -0.7           | 0,80 | +59.8 | +59.8 | +48.5 (búi)
+Chìm trong đầu: SAU căn + đẩy ≥1 mm, mọi kiểu 0 đỉnh kc<0 (nông nhất +0,6..+1,0 mm). Trước đẩy, chỉ căn thô: white 620 đỉnh trong da (sâu 57 mm), ponytail 1602 (sâu 45 mm).
+
+TRẢ LỜI
+1. Bảng trên. Kiểu sinh ôm CHAN_TOC (lệch -1..-10 mm do mũ dày ≥1 mm và nội suy). Kiểu gói ngoài thấp hơn rõ.
+2. white thấp hơn đường giải phẫu 22.8 mm tb (chỗ thấp nhất 41 mm; mép mái 52.8 mm), thấp hơn mọi kiểu sinh 17..22 mm. Ponytail còn thấp hơn (38.8 mm) nên không phải riêng white.
+   Mép white ở 0,70 chiều cao cằm→đỉnh thay vì 0,80 → trán còn ~30 % thay vì ~20 % của cằm→đỉnh... tức tóc bị kéo xuống che trán thấp bất thường so với giải phẫu của app.
+3. NGUYÊN NHÂN (nguon_toc.rs::can_vao_than): (a) căn thô = đồng dạng đều đưa MẶT CẦU TRONG của tóc (tâm,r) về cầu đầu r_d=¼(Δx+Δz) hộp đầu, đỉnh cầu = đỉnh hộp; (b) căn tinh ICP (can_dau) kéo mặt trong về da + phạt thâm nhập, cho phép xoay/dời/tỉ lệ; (c) đẩy ra ≥1 mm. KHÔNG có ràng buộc nào cho đường chân tóc: chỗ mép trán rơi ở đâu là do hình dạng gốc của tệp.
+   Số đo: căn tinh dời white (-280,+249,-74) mm, tỉ lệ tổng 0,961 (co lại); ponytail (+7,+138,-235) mm, tỉ lệ 1,218. Cầu trong chỉ khớp phần sọ; mái/mép trán của tệp (white có mái hạ xuống) nằm dưới CHAN_TOC của đầu này: sau khớp sọ (đỉnh tóc +18 mm, +15 mm trên đỉnh đầu) mép vẫn -23/-39 mm. Kiểu sinh dùng CHAN_TOC trực tiếp nên không lệch.
+4. ĐỀ XUẤT luật chung (không theo tên kiểu): sau căn tinh, nâng cục bộ phần trước: với đỉnh có phương vị <~90° và y dưới đỉnh đầu, dy = w·(y_chan(pv) − y_mép_tóc_theo_dải_x), w = 1 ở mép chân và giảm mượt về 0 khi y→đỉnh đầu (không dời đỉnh sọ, tóc không lún thêm). Hoặc thêm số hạng "đỉnh chân phía trước ≥ CHAN_TOC" vào ICP (can_dau). Ước lượng dịch mép: white +23 mm tb (mép mái đến +53), ponytail +39 mm; kiểu sinh 0 (đã đúng, nên đổi thì chỉ qua thanh trượt). Nâng 23–39 mm làm đoạn trán–đỉnh co từ 87→~64 mm (white): cần kiểm xuyên/độ co kéo lưới.
+   Sẽ đổi nếu áp (chỉ nêu tên): crates/xuong-toc/tests/{nguon_toc,can_dau,day_toc_that (xuyên đầu/cổ/vai + toc_co_xuong_trung_bit),dau_cuoi,day_ngoai_mep,va_cham_toc,xuat_lo_xo}.rs; crates/xuong-app/tests/{ghep_toc_that,chup_toc,goi_toc,mau_toc}.rs; ảnh chuẩn có tóc white/ponytail (kiem/anh_chuan, anh_toc/*.png); mốc tóc trong kiem/ nếu có. Kiểu sinh_* không đổi.
+Chưa làm: ảnh chụp (không đủ thời gian), mốc lông mày thật (khung không có xương mắt). Lưu ý: lần chạy cargo đầu tôi có thể chạm trần 2 cargo 1 lần do vòng chờ hết lượt.

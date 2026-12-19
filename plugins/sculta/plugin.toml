@@ -1,0 +1,37 @@
+ten = "sculta"
+mo_ta = "dựng hình khối bằng lệnh, đo và cắt gọt lưới có sẵn (chỉ hình học: không ảnh da, không xương)"
+chuong_trinh = "${env:XUONG_SRC|C:/Users/Ryzen/src}/sculta/target/release/sculta.exe"
+qua_gio_giay = 120
+
+[[lenh]]
+ten = "eval"
+mo_ta = "chạy mã Sculta, xuất mọi phần có tên ra một file GLB. Muốn sửa lưới có sẵn: cấp cổng `mesh` và viết load(\"{{vao.mesh}}\") trong mã"
+doi_so = ["eval", "--scene", ["--allow-import-dir", "${cha:vao.mesh}"], "${ts.chat}", "--out", "${ra.mesh}", "${tep:code}"]
+vao = [{ ten = "mesh", loai = "glb", tuy_chon = true }]
+ra = [{ ten = "mesh", loai = "glb" }]
+[lenh.tham_so]
+code = ""
+chat = "--strict"      # "--no-strict" cho lưới hở (vd da người)
+
+[[lenh]]
+ten = "anh"
+mo_ta = "chạy mã Sculta rồi chụp ảnh xem nhanh (không vật liệu)"
+doi_so = ["eval", "--scene", ["--allow-import-dir", "${cha:vao.mesh}"], "${ts.chat}", "--render", "${ra.anh}", "--view", "${ts.goc}", "--size", "${ts.co}", "${tep:code}"]
+vao = [{ ten = "mesh", loai = "glb", tuy_chon = true }]
+ra = [{ ten = "anh", loai = "png" }]
+[lenh.tham_so]
+code = ""
+chat = "--strict"
+goc = "quad"           # quad|front|back|right|left|top|iso
+co = "512"
+
+[[lenh]]
+ten = "do"
+mo_ta = "chạy mã Sculta và trả số đo dạng JSON (thể tích, hộp bao, kín hay hở; kết quả section()/clearance() trong mã)"
+doi_so = ["eval", "--scene", ["--allow-import-dir", "${cha:vao.mesh}"], "${ts.chat}", "--json", "${tep:code}"]
+vao = [{ ten = "mesh", loai = "glb", tuy_chon = true }]
+ra = [{ ten = "bao_cao", loai = "json" }]
+van_ban_ra = "bao_cao"
+[lenh.tham_so]
+code = ""
+chat = "--strict"

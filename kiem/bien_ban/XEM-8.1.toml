@@ -1,0 +1,131 @@
+id = "XEM-8.1"
+vong = 4
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 13 (không phải tác giả). Log/tệp: kiem/anh_moi/kiem_dot13/ (xem81.log, cong81.log, cong_xem.log); log đo: crates/xuong-ve/tests/dl/do_min5.txt (lượt của tôi, 15:27-15:31), do_min5_lan_do_1521.txt (lượt tác giả 15:21-15:26), do_min5_may_ban.txt (lúc máy bận).
+"""
+chat_luong = """
+Khá. Test giữ nguyên mọi phép thử cũ và ngưỡng 10 %; chỉ đổi cách lấy số theo quyết định của người dùng. Phần khung/giây lấy max là tác giả tự chọn (vô hại, xem ghi chú). Ngưỡng tuyệt đối/tương đối không đổi.
+"""
+ly_do = """
+CÁCH ĐO ĐỔI theo quyết định người dùng 2026-12-12 ('Có, lấy min 5 lượt'), ngưỡng 10 % KHÔNG đổi: cũ = mỗi 'lần chạy' là một lượt 10 s, so lượt-với-lượt; mới = mỗi 'lần chạy thật' là min của 5 lượt 10 s liên tiếp (ms gắn da / ghi GPU / vẽ lấy nhỏ nhất, khung/giây lấy lớn nhất), so 2 lần như cũ. Mỗi kiểu 10 lượt = 2 lần.
+Tiêu chí 1 (dòng log đủ 4 số): ĐẠT. Test dong_tom_tat_du_4_so_va_doc_lai, thong_ke_bien_va_da_luong_bao_gan_da (8 luồng x 1000 lần = 80 ms), sai_lech_tuong_doi_bien ok; mọi dòng 'xuong-ve: đo — …' trong log có khung/giây, gắn da, ghi GPU, vẽ.
+Tiêu chí 2 (2 lần chạy 10 s lệch ≤ 10 %): ĐẠT ở cả hai lượt đo máy rảnh/vừa. Số từng lần (khung/giây, gắn da ms, ghi GPU ms, vẽ ms) và lệch %:
+- Lượt tác giả 15:21 (2-6 tiến trình cargo/rustc; một lượt vsync nhảy 29): vsync lần1 [60.5, 0.018, 0.027, 0.446], lần2 [60.5, 0.018, 0.026, 0.436] -> lệch [0,0 / 0,0 / 3,7 / 2,2]; không vsync lần1 [284.4, 0.018, 0.024, 0.283], lần2 [282.4, 0.018, 0.025, 0.288] -> lệch [0,7 / 0,0 / 4,0 / 1,7]. Tôi tự tính lại bằng python từ log: trùng khớp từng số với dòng test in.
+- Lượt lặp của tôi 15:27-15:31 (0-4 tiến trình, hầu hết 2): vsync lần1 [60.5, 0.019, 0.030, 0.523], lần2 [60.5, 0.019, 0.028, 0.481] -> lệch [0,0 / 0,0 / 6,7 / 8,0]; không vsync lần1 [275.4, 0.018, 0.027, 0.324], lần2 [278.0, 0.017, 0.026, 0.299] -> lệch [0,9 / 5,6 / 3,7 / 7,7]. Test 4 passed; cổng XEM-8.1 ĐẠT (mã thoát 0, 0,49 s).
+NẾU KHÔNG LẤY MIN (lượt với lượt, cặp 1-2, 3-4, ... như cách cũ) trên chính log: lượt 15:21 lệch tối đa 15,8 % (vsync) và 9,6 % (không vsync); lượt của tôi 14,0 % (vsync) và 13,5 % (không vsync) -> cách cũ vẫn TRƯỢT, chỉ cách min đạt.
+LÚC MÁY BẬN (do_min5_may_ban.txt, 7-15 tiến trình): áp cách mới ra vsync lệch [0,0 / 3,4 / 10,6 / 10,2] % -> VẪN TRƯỢT (ghi GPU 10,6 %, vẽ 10,2 %); không vsync [0,5 / 0,0 / 4,0 / 1,6] đạt. Biên độ lệch của số vẽ vsync (0,3-0,6 ms) gần ngưỡng 10 % nên đạt/trượt phụ thuộc tải máy: máy rảnh đạt (2 lượt đo, lệch lớn nhất 8,0 %), máy bận trượt. Kết luận ĐẠT áp cho điều kiện máy rảnh/vừa; không nới ngưỡng.
+"""
+lenh = [
+  "cp crates/xuong-ve/tests/dl/do_min5.txt crates/xuong-ve/tests/dl/do_min5_lan_do_1521.txt",
+  "bash crates/xuong-ve/tests/dl/chay_do_min5.sh   (tasklist cargo|rustc lúc bắt đầu: 0; trong lúc đo 0-4, đa số 2)",
+  "cargo test -p xuong-ve --offline --test kiem_xem_8_1 -- --nocapture  -> test result: ok. 4 passed",
+  "target/debug/xuong-kiem.exe cong --goc D:/single-person-v4/xuong --muc XEM-8.1  -> ĐẠT",
+  "target/debug/xuong-kiem.exe cong --goc D:/single-person-v4/xuong --mien xem  -> 32 ĐẠT, 0 TRƯỢT",
+]
+ghi_chu = [
+  "Điểm soát test: (a) gop_min đúng: ms = min, khung/giây = max trên 5 lượt liên tiếp, chunks_exact(5). (b) test giữ 3 test thuần cũ và ngưỡng 10 % trên cả 4 số, cả vsync lẫn không vsync. (c) Làm dễ hơn NGOÀI quyết định: không có thay đổi ngưỡng; nhưng cần nêu: so 6 lần/3 cặp (vòng 2) nay còn 2 lần/1 cặp mỗi kiểu (hệ quả của 'min 5 lượt', script cố định 10 lượt); khung/giây lấy max thay vì min (khung/giây lệch ≤ 0,9 % ở mọi cách, không ảnh hưởng kết luận); chunks_exact bỏ lượt dư nếu log > 10 lượt (script cố định 10 nên không xảy ra); không bỏ dòng nào của log. (d) Lỗi nhỏ: chú thích đầu kiem_xem_8_1.rs ghi đường dẫn 'kiem/anh_moi/tests/dl/do_min5.txt' sai (đúng: crates/xuong-ve/tests/dl/do_min5.txt) — không ảnh hưởng chạy.",
+  "Lệch 15:21 có một lượt vsync tải 29 tiến trình: min loại được lượt xấu, đúng mục đích người dùng.",
+  "Đề nghị: bộ đo nên được chạy lại khi máy rảnh nếu đổi mã bo_do.rs/do_khung.rs.",
+]
+
+[so_do]
+lech_vsync_1521_pct = "0,0/0,0/3,7/2,2"
+lech_khong_vsync_1521_pct = "0,7/0,0/4,0/1,7"
+lech_vsync_lap_pct = "0,0/0,0/6,7/8,0"
+lech_khong_vsync_lap_pct = "0,9/5,6/3,7/7,7"
+khong_lay_min_toi_da_pct = "15,8 (1521) / 14,0 (lap)"
+may_ban_vsync_pct = "0,0/3,4/10,6/10,2 (truot)"
+tien_trinh_cargo_rustc_luc_do = "1521: 2-6 (1 lượt 29); lap: 0-4"
+cong_xem = "32/32"
+
+[vong_3]
+id = "XEM-8.1"
+vong = 3
+ket_luan = "truot"
+ngay = "2026-12-11"
+nguoi_kiem = """
+agent kiểm độc lập đợt 6 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot6_ve_{a,b,c}.rs, xuong-app/tests/kiem_dot6_app.rs, xuong-bang/tests/kiem_dot6_bang.rs. Ảnh/log: kiem/anh_moi/kiem_dot6/.
+"""
+chat_luong = """
+Khá; phần đo giữ nguyên.
+"""
+ly_do = """
+KHÔNG đo lại, không đổi ngưỡng (đúng yêu cầu). Kiểm dòng mới: dong_khong_vsync in thêm 'nhỏ nhất' và số cửa sổ; doc_dong đọc được dòng cũ (4 số), doc_dong_khong_vsync trả None với dòng cũ, bộ đọc cũ (starts_with 'xuong-ve: đo —') không lẫn dòng mới trong log gộp; DoOnDinh: nhỏ nhất ≤ trung vị, trung vị bỏ cửa sổ nhiễu (0,2 ms), NaN/∞/âm không panic (kiem_dot6_ve_c). Cổng xem: XEM-8.1 vẫn TRƯỢT (mã thoát 101) — đúng quy ước, chờ quyết A2.2.
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_dot6_ve_c dong_khong_vsync do_on_dinh",
+  "target/debug/xuong-kiem.exe cong --mien xem  → XEM-8.1 [TRƯỢT]: mã thoát 101",
+]
+ghi_chu = "Vòng cũ giữ trong [vong_2] trở xuống. Cổng đợt 6: xem 28/32 đạt, gd 18/27 đạt."
+
+[vong_3.so_do]
+dong_cu_van_doc_duoc=true
+cong_xem_8_1="truot"
+
+[vong_2]
+id = "XEM-8.1"
+vong = 2
+ket_luan = "truot"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Sửa tests/kiem_xem_8_1.rs cho đọc log MỚI kiem/anh_moi/kiem_dot5/log/do.txt (= 6 lần của lượt test 1 + các cặp tôi tự đo thêm bằng kiem_dot5/chay_do_them.sh); không sửa src/bo_do.rs."
+chat_luong = "Khá. bo_do.rs 283 dòng (gần ngưỡng 300), DoOnDinh (cửa sổ 20 khung, trung vị, bỏ 1 s đầu) là cách đo đúng hướng và tốn không đáng kể."
+ly_do = """
+Cách đo mới DoOnDinh làm 6 cặp của lượt test 1 (máy rảnh, 0–2 tiến trình cargo) đạt cả: vsync 8,0 / 6,6 / 8,1 % và không vsync 4,5 / 4,6 / 4,5 % ở số lớn nhất mỗi cặp. TỰ ĐO THÊM (release, cửa sổ ẩn, 10 s): không vsync cặp 4 (lần 7–8): lệch 4,2 / 0,0 / 0,0 / 3,4 % — ĐẠT; vsync cặp 4 (lần 7–8): fps 0,2 %, gắn da 5,6 %, ghi GPU 3,7 %, VẼ 11,7 % — VƯỢT 10 %; vsync cặp 5 (lần 9–10): ghi GPU 10,7 %, VẼ 35,1 % — VƯỢT. Tải máy lúc đó 6–11 tiến trình cargo/rustc của các miền khác. Vậy tiêu chí 'sai lệch giữa 2 lần chạy 10 s ≤ 10 %' KHÔNG tái lập khi máy có tải ở ms vẽ/ghi GPU lúc vsync (các số chỉ 0,03–0,4 ms nên rất nhạy với lịch hệ điều hành). Không nới ngưỡng: kết luận TRƯỢT cho tới khi đo lại khi máy rảnh hoặc tác giả làm số vsync ổn định hơn (ví dụ gắn ngưỡng tuyệt đối cho số < 0,5 ms, vì lệch tương đối của số nhỏ vô nghĩa — việc đổi tiêu chí cần người quyết).
+"""
+lenh = [
+  "bash kiem/anh_moi/kiem_dot5/chay_do_them.sh (+ 2 lần vsync nữa, cặp 5)   (cwd D:\\single-person-v4\\xuong; log kiem/anh_moi/kiem_dot5/log/do.txt)",
+  "cargo test --offline -p xuong-ve --test kiem_xem_8_1 -- --nocapture   (cwd D:\\single-person-v4\\xuong)",
+  "  test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s   (hai_lan_chay_that_lech_toi_da_10_phan_tram: 'tiêu chí ≤ 10 % không đạt ở 2 cặp: vsync cặp 4: [0.2, 5.6, 3.7, 11.7]; vsync cặp 5: [0.2, 0.0, 10.7, 35.1]')",
+]
+ghi_chu = """
+- Giữ nguyên biên bản vòng 1 trong [vong_1].
+- 3 test còn lại (dòng tóm tắt đủ 4 số, thống kê biên, sai_lech) ok.
+- Đo lại khi máy rảnh: chạy bash kiem/anh_moi/luot_test_1/chay_do.sh rồi sửa đường trong kiem_xem_8_1.rs (hoặc thay do.txt).
+"""
+
+[vong_2.so_do]
+cap_luot_test_1_vsync_toi_da_pct = "8,1"
+cap_4_vsync_ve_pct = 11.7
+cap_5_vsync_ve_pct = 35.1
+cap_4_khong_vsync_toi_da_pct = 4.2
+tai_may_tien_trinh_cargo = "6–11"
+
+[[vong_2.loi]]
+muc = "vua"
+file = "crates/xuong-ve/src/bo_do.rs (DoOnDinh) / tiêu chí 8.1"
+mo_ta = "ms vẽ và ms ghi GPU ở chế độ vsync dao động 10–35 % giữa hai lần chạy 10 s khi máy có tải (số chỉ 0,03–0,44 ms). Phép đo lệch tương đối trên số nhỏ như vậy không ổn định; cần tác giả/điều phối quyết: ngưỡng tuyệt đối cho số < 0,5 ms hoặc đo ở chế độ không vsync + tải cố định."
+tai_hien = "cat kiem/anh_moi/kiem_dot5/log/do.txt | grep 'lan 9\\|lan 10' -A1; cargo test --offline -p xuong-ve --test kiem_xem_8_1"
+
+[vong_1]
+id = "XEM-8.1"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-ve/tests/kiem_xem_8_1.rs (~115 dòng); script chạy số đo: kiem/anh_moi/kiem_dot4/chay_do.sh (+ tinh_do.py)."
+chat_luong = "Tốt về mã. bo_do.rs 158 dòng, hàm dài nhất 14; bộ đếm gắn da dùng atomic (đa luồng không khoá), không cấp phát mỗi khung; dòng tóm tắt đọc lại được (doc_dong); lib.rs chỉ khai báo. Trượt không vì mã sai mà vì tiêu chí '≤ 10 %' không đạt với các số ms nhỏ (nhiễu đo)."
+ly_do = """
+Đủ 4 số: ĐẠT — mọi dòng 'xuong-ve: đo — N khung / T s = F khung/giây · gắn da X ms (n lần) · ghi GPU Y ms · vẽ Z ms · ghi lưới B byte · card' có đủ khung/giây, ms gắn da, ms ghi GPU, ms vẽ; doc_dong đọc lại đúng, dòng trống/cắt cụt không panic; 8 luồng x 1000 lần báo gắn da cộng đúng 80 ms ± 1 %.
+Sai lệch giữa 2 lần chạy 10 s ≤ 10 %: KHÔNG ĐẠT. Chạy cửa sổ ẨN (XUONG_XEM_AN_CUA_SO=1, XUONG_XEM_THOAT_SAU=10, --release), RTX 4060 Ti, 6 lần mỗi kiểu = 3 cặp liên tiếp. Bảng (khung/giây, gắn da ms, ghi GPU ms, vẽ ms):
+ vsync: lần1 59.9/0.020/0.100/0.434; lần2 60.4/0.023/0.037/0.623; lần3 60.4/0.020/0.028/0.413; lần4 60.4/0.021/0.030/0.476; lần5 60.4/0.019/0.026/0.352; lần6 60.3/0.020/0.032/0.403.
+ không vsync: lần1 166.0/0.024/0.033/0.655; lần2 175.4/0.020/0.022/0.342; lần3 175.8/0.019/0.021/0.302; lần4 173.5/0.023/0.028/0.556; lần5 175.5/0.019/0.022/0.303; lần6 173.9/0.022/0.025/0.417.
+ Lệch % mỗi cặp (khung/giây, gắn da, ghi GPU, vẽ): vsync cặp1 0.8/13.0/63.0/30.3; cặp2 0.0/4.8/6.7/13.2; cặp3 0.2/5.0/18.8/12.7. không vsync cặp1 5.4/16.7/33.3/47.8; cặp2 1.3/17.4/25.0/45.7; cặp3 0.9/13.6/12.0/27.3.
+ → khung/giây luôn lệch ≤ 5,4 % (đạt); nhưng ba số ms (đều < 1 ms/khung, ghi GPU chỉ 0,02-0,1 ms) lệch 5-63 % giữa các lần chạy: 4/6 cặp có ms vẽ > 10 % (tác giả báo 9,7 % chỉ ở một cặp may mắn), 5/6 cặp có ms ghi GPU > 10 %, 4/6 cặp có ms gắn da > 10 %. Không tự nới ngưỡng.
+"""
+lenh = [
+  "bash kiem/anh_moi/kiem_dot4/chay_do.sh   (cwd D:\\single-person-v4\\xuong; gồm 12 lần: XUONG_XEM_AN_CUA_SO=1 XUONG_XEM_THOAT_SAU=10 [XUONG_XEM_KHONG_VSYNC=1] cargo test --release -p xuong-ve --offline --test do_khung -- --nocapture; log kiem/anh_moi/kiem_dot4/log/do.txt)",
+  "cargo test -p xuong-ve --offline --test kiem_xem_8_1 -- --nocapture   (log kiem/anh_moi/kiem_dot4/log/xem62c.txt)",
+  "  test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s   (hai_lan_chay_that_lech_toi_da_10_phan_tram: tiêu chí ≤ 10 % không đạt ở 5/6 cặp)",
+]
+ghi_chu = """
+- Cổng xem.toml XEM-8.1 trỏ `--test kiem_xem_8_1`: file này nay có (tôi viết) → cổng sẽ chạy và TRƯỢT ở test đọc kết quả đo thật (đúng sự thật). Test đó đọc log/do.txt đã lưu nên không đổi giữa các lần chạy; muốn chấm lại phải chạy lại chay_do.sh.
+- Nguyên nhân khả dĩ: các giá trị ms trung bình quá nhỏ nên nhiễu hệ điều hành/hạt cấp phát chiếm tỉ lệ; máy có nhiều tiến trình khác (các agent khác cùng build). Gợi ý nếu muốn đạt: đổi tiêu chí sang sai lệch tuyệt đối (ví dụ ≤ 0,1 ms) hoặc đo lâu hơn/lấy trung vị — đó là quyết định của người dùng, không phải của người kiểm.
+"""
+
+[vong_1.so_do]
+khung_giay_lech_max_pct = 5.4
+gan_da_lech_max_pct = 17.4
+ghi_gpu_lech_max_pct = 63.0
+ve_lech_max_pct = 47.8
+so_cap_vuot_10pct_o_ms_ve = "4/6"

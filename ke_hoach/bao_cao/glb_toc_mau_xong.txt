@@ -1,0 +1,79 @@
+DAT
+(17/12, agent T. Log: ke_hoach/bao_cao/_thu/glb_toc_mau_*.log. Ảnh: kiem/anh_moi/giao_dien_2026-12-15/dot6/glb_toc_mau/)
+
+KẾT LUẬN: hai lỗi được giao đã hết. Tóc không còn kéo rách áo (áo trùng thân GLB không tóc, lệch 0,000 mm). Mở lại GLB thì tóc, mắt, mi, mày,
+môi hiện đúng màu và ảnh của tệp.
+NHƯNG mặc MỚI Bộ công sở lên thân mở từ GLB vẫn CHƯA giống lúc xuất (cột giữa của ảnh ghep_*): cổ áo dồn thành cục ở một bên và hở bên kia,
+thấy dây áo lót, áo khoác buộc hông lệch, băng tay nhàu, không thấy găng tay. Lỗi này có từ trước, thân GLB không tóc cũng y như vậy (ảnh cũ
+dot6/glb_mac_do/f_congso_1truoc.png, báo cáo glb_mac_do_xong.txt ghi là "lành"). Xem mục 6. Mở lại tệp ĐÃ mặc sẵn (cột phải) thì giống lúc xuất.
+
+1. NGUYÊN NHÂN
+- Áo rách: tóc, mi, mày nằm chung lưới với thân nên bị coi là khối đặc, đẩy áo đi tới 230 mm. Xác nhận bằng số ở bảng mục 3.
+- Màu: thân GLB vẽ bằng MỘT lưới, MỘT màu da; vật liệu của tệp chỉ dùng lúc xuất.
+- Sao chép nhân vật tốn: ảnh của tệp nằm trong `ghi_chu` dạng chuỗi, và bộ đọc GLB nhân bản cả bộ đỉnh cho mỗi vật liệu.
+
+2. CÁCH LÀM
+- Lúc mở tệp, chia lưới theo TÊN vật liệu app ghi (da, mat, rang, loi, luoi, mong, long_mi, long_may, toc, vai...), thêm tên thường gặp (hair, lash, brow).
+  Không nhận ra gì thì hành xử như cũ. Không vá theo tên tệp hay chỉ số đỉnh.
+- Mặc đồ dùng thân không tóc, mi, mày. Nhân vật gốc không bị gỡ gì nên xuất lại không đổi.
+- Mỗi phần một lưới, tô bằng kiểu vật liệu sẵn có (Da, Mat, Toc, Vai). Không có shader mới. Da vẫn chỉnh được màu (có bài kiểm).
+- Ảnh của tệp để ở kho dùng chung, `ghi_chu` chỉ giữ một số; tệp đóng thì nhả. Các vật liệu dùng chung bộ đỉnh thì chỉ đọc một lần.
+- Tóc app tự sinh dùng thẳng pháp tuyến của tệp, không tô lại theo khối (xem bảng pháp tuyến).
+- Mốc RACH không đổi.
+
+TỆP (bản trước khi sửa: giao_dien_sao_luu_2026-12-15/glb_toc_mau/)
+- Mới: ghep/phan_glb.rs (181 dòng), ghep/phan_glb_ve.rs (88), xuong-app/tests/glb_toc_mau.rs (232), xuong-glb/tests/doc_chung_dinh.rs (21).
+- Sửa (thêm/bớt): ghep/vat_lieu_tep.rs +43/-64, do_lot_glb.rs +14/-9, da.rs +11/-5, toc_vai.rs +10/-4, mau_ao.rs +7/-2, nguon_glb.rs +4/-2, mod.rs +4/-2;
+  canh.rs +10/-3, kieu_ghep.rs +5, gia_ghep.rs +1; xuong-glb/src/doc/luoi.rs +22/-7. ngoai_hinh.rs không sửa.
+
+3. ÁO CÔNG SỞ TRÊN THÂN GLB CÓ TÓC: lệch tối đa so với thân GLB không tóc / do_rach (mốc 5)
+TRƯỚC (_thu/glb_toc_mau_truoc.log). "k" = do_rach không so được vì mảnh đổi số đỉnh; "đổi" = đổi số đỉnh nên không đo lệch được.
+| Tóc                 | quần         | váy/áo khoác   | giày          | áo            | găng           |
+| đuôi ngựa dài       | 230,0 mm / k | 186,7 mm / 9,20| 5,8 mm / 1,45 | đổi / k       | 220,9 mm / 12,88 | (app từ chối mặc)
+| sinh_dai_song (dài) | 28,1 mm / k  | 36,2 mm / 2,59 | 4,5 mm / 1,44 | đổi / k       | đổi / k        |
+| sinh_bui_cao        | 49,5 mm / k  | 63,5 mm / 2,58 | 160,1 mm / 1,76 | 122,1 mm / 3,48 | 34,4 mm / 2,33 |
+| sinh_ngang_cam      | 18,8 mm / k  | 26,3 mm / 2,32 | 3,2 mm / 1,45 | đổi / k       | 11,6 mm / 2,11 |
+| không tóc (mốc)     | 0 / k        | 0 / 2,54       | 0 / 1,46      | 0 / 2,82      | 0 / 2,07       |
+SAU (_thu/glb_toc_mau_sau.log): cả 4 kiểu tóc, mọi mảnh 0,000 mm, do_rach bằng đúng hàng "không tóc". Đuôi ngựa nay mặc được.
+Vì sao do_rach không bắt được: ở 3 kiểu tóc sinh nó chỉ ra tối đa 3,48 (dưới mốc 5), và bỏ qua mảnh đổi số đỉnh.
+
+4. SỐ KHÁC
+| Việc                                             | trước     | sau    |
+| Số đỉnh nhân vật (đuôi ngựa + Công sở, mở lại)   | 1.314.840 | 87.656 |
+| Chép cả nhân vật một lần                         | 31,88 ms  | 1,09 ms|
+| Riêng ghi_chu                                    | 16,33 ms, 58,7 MB | 0,00 ms, 0,0 MB |
+Màu từng phần, 4 kiểu tóc x 9 phần: số tam giác trùng hết, cùng loại vật liệu, lệch màu ≤ 0,0029 (tóc đuôi ngựa 0,0060), mắt và tóc có ảnh.
+Pháp tuyến tóc, lệch so với lúc xuất (p50 / p95): đuôi ngựa 0,5° / 3,7°. Tóc sinh trước khi chỉnh 36–43° / 56–150°, sau khi chỉnh 9–13° / 16–34°
+(_thu/glb_toc_mau_phan_khoi.log và glb_toc_mau_phan.log). Các phần khác 0,0°.
+Đồ chiến: không tóc, đuôi ngựa, dài sóng đều bị từ chối 1 lần bằng đúng câu "Bộ Đồ chiến không vừa thân này nên không mặc.". Không chụp.
+
+5. TEST (profile thu, chạy lại sau lần sửa cuối)
+- xuong-glb + xuong-xuat: 119 qua / 0 trượt / 4 bỏ qua.
+- xuong-app: 343 qua / 3 trượt / 65 bỏ qua; đúng 3 bài đã biết (gd_8_1_kich_ban_tong_tang_gia, anh_chuan_da_duyet_cham_dung_du_an_va_phan_chung, khong_lot_ra_sau_ao).
+- Ignored: glb_toc_mau 4/4, glb_do_lot 2/2, glb_xuat_lai 4/4, glb_mac_do 5/5 (thân = GLB không tóc tôi xuất lại).
+  Lần chạy đầu glb_mac_do trượt 4 bài vì tôi đưa đường dẫn tương đối; đổi sang đường dẫn đầy đủ thì qua, log cũ bị ghi đè.
+- Không chạy xuong-vrm.
+- Xuất từ Antonia: 4/4 tệp GLB/VRM trùng từng byte với mốc trước khi sửa (a38c04e27f1c, 970d957962f1, 7a963a4f3622, 52b4fe356213).
+- Mở -> xuất -> mở lại: 10 vật liệu / 98.292 tam giác và 15 / 108.384, gốc = lại = VRM. Mặc Công sở lên thân GLB có tóc rồi xuất: 116.761 tam giác
+  (trước 116.791, vì áo không còn bị tóc đẩy).
+- Động tác trên thân GLB: số như trước (đi bộ tối đa 8,19 mm, chạy 14,52 mm, ngồi 0,04 mm).
+- Ảnh Antonia so với xuong-app-1712b.exe (không tóc + Công sở, không Công sở, đuôi ngựa + Công sở; đứng và đi bộ; trước và bên): cả 12 nhóm đều có cặp ảnh
+  trùng từng điểm (9–81 trên 108 cặp). KHÔNG phải mọi cặp đều trùng: chỗ khác nằm ở vùng mắt (tối đa 82 điểm) và ở ảnh đi bộ có thêm chữ trạng thái
+  thanh trên (khoảng 1.000–1.200 điểm). Bản cũ so với chính nó cũng khác ở hai chỗ này, do chớp mắt và chữ chạy theo đồng hồ thật.
+
+ẢNH ĐÃ XEM: cả 12 ảnh ghep_{song,dn}_{1truoc,2ben,3sau,4can_mat,5dibo_truoc,6dibo_ben}.png; 3 cột = trước khi xuất / mở lại thân rồi mặc Công sở / mở lại tệp đã mặc sẵn.
+- Cột phải so cột trái: dáng, áo, găng, tóc, mắt, mày, môi giống nhau; vệt sáng trên tóc sinh còn khác nhẹ. Ảnh trái dn_1truoc chụp đúng lúc chớp mắt.
+- Cột giữa: tóc, mắt, mi, mày, môi đúng; áo lỗi như ghi ở đầu báo cáo.
+- Đi bộ: tóc dài và đuôi ngựa đi theo đầu ở cả ba cột.
+
+6. CHƯA LÀM / CHƯA CHẮC
+- Công sở mặc mới trên thân GLB (cổ áo dồn, hở, lệch, mất găng): CHƯA sửa, nằm ở đường mặc cũ trong xuong-vai (agent khác giữ). Antonia trong app không bị
+  vì dùng đồ may sẵn. do_rach ở đây chỉ 2,82 nên không bắt được. Manh mối, chưa kiểm: log ghi bước căn cứng dời cả bộ sang ngang 2,8 cm.
+  Đề xuất: thân GLB trùng số đỉnh và dáng với Antonia thì dùng luôn đồ may sẵn. Nên sửa trước khi nói với người dùng là "mở lại rồi mặc đồ được như cũ".
+- Không nên gửi người dùng cột giữa của ảnh ghep_*_4can_mat như ảnh đạt.
+- GLB lạ (không do app xuất): chỉ kiểm nhận tên bằng dữ liệu giả, chưa thử tệp thật. Ảnh JPEG trong tệp không giải mã được, phần đó hiện màu trơn.
+- Vài khung đầu sau khi mở, tóc và mắt chưa có ảnh (ảnh lên dần). Đang xuất ở luồng nền mà mở tệp khác thì ảnh tệp cũ có thể đã nhả; chưa dựng lại ca này.
+- exe thử target/thu/xuong-app-glb-toc.exe (07:56, 648da731cfd6) dựng lúc agent khác đang sửa ung_dung_*.rs, nên có lẫn mã dở của họ: không phát hành bản này.
+- Rác chờ phép xoá: target/tmp/glb_toc_mau/, các tệp Antonia_2/_3 trong target/tmp/glb_xuat_lai/cuoi/, exe thử, ra/*.glb trong thư mục ảnh.
+
+ĐÃ NHẢ TỆP: xuong-app/src/ghep/**, xuong-app/src/{canh,ngoai_hinh,gia_ghep,kieu_ghep}.rs, xuong-glb/**.

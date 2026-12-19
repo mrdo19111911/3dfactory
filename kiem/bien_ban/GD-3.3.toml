@@ -1,0 +1,23 @@
+id = "GD-3.3"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-bang/tests/kiem_gd_3_3.rs (7 test, ~190 dòng); dùng lại tests/chung/mod.rs của tác giả (không sửa)."
+chat_luong = "Tốt. tao_mat.rs 40 dòng, hàm ve ngắn, dùng chung NhomThanh/TheoDoiKeo/OLoc với bảng thân (không lặp mã), một ô lọc chung cho núm và thanh hình. Không lỗi mới (các điểm nhỏ của nhom_thanh đã ghi ở GD-3.2)."
+ly_do = """
+Vòng UI giả có CẬP NHẬT dữ liệu xem theo lệnh (như app). (1) 52 tên núm ARKit: tôi viết lại danh sách độc lập (34 tên Trái/Phải sinh theo mẫu + 18 tên đơn) và so khớp tập tên của gia::tao_mat() → trùng đủ 52, không trùng tên. Kéo TỪNG trong 52 núm (cửa sổ cao 4200 điểm cho thấy đủ hàng): mỗi lần đúng BatDauKeo, ≥ 1 DatThanh{tang: Mat, ten đúng, moi hữu hạn trong [0,1]}, KetThucKeo; 3 khung trống sau khi thả không phát thêm. (2) Lọc: gõ 'JaW' bằng bàn phím vào ô lọc thật → đúng 4 hàng {jawForward, jawLeft, jawOpen, jawRight}, 0 hàng thanh hình mặt; 13 chuỗi lọc khác (left, RIGHT, mouth, eye, pucker, z, e, hai dấu cách, 'Mắt', 'rộng', m, browInner, Up) đối chiếu với phép tính độc lập to_lowercase().contains → số hàng num/hinh trùng; xoá lọc → 52 + 12; 10 chuỗi quái (( \\ * [a- emoji NUL 10 000 ký tự İ ß ǅ) 0 lệnh, 0 panic; lọc 'jawOpen' còn 1 hàng và kéo đúng. (3) Lọc đổi giữa lúc đang kéo (hàng đang kéo biến mất), và dữ liệu thay rỗng giữa lúc kéo: dãy lệnh luôn cân (BatDau = KetThuc, không lồng, KetThuc cuối). (4) Nhấn ở núm 24 rồi rê sang hàng thanh hình mặt rồi nhả: vẫn MỘT lần kéo của núm 24. (5) Xem tĩnh (app không cập nhật): kéo, bấm không kéo, bấm-nhả cùng khung → luôn cân; cu = giá trị xem; giá trị trong [0,1]. (6) 'Về mặc định': 41 núm lệch → đúng 41 lệnh moi: None tang Mat (gộp 1 nhóm), sau khi áp nút khoá. (7) Dữ liệu xấu: 216 tổ hợp (min,max,hiện tại) trong {NaN, ±vô cực, 0, -1e38, 1e30}: 0 panic, mọi DatThanh phát ra hữu hạn và trong khoảng khi khoảng hợp lệ; rỗng, 5 núm trùng tên, 3000 núm vẽ được.
+"""
+lenh = [
+  "cargo test -p xuong-bang --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot3/log/final_xuong-bang.txt)",
+  "  tests\\kiem_gd_3_3.rs   test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.08s",
+  "  tests\\tao_mat.rs       test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s",
+]
+ghi_chu = """
+- Ngưỡng thời gian không có ở mục này (kéo núm ≤ 33 ms thuộc GD-7.4).
+"""
+
+[so_do]
+so_num_keo_dung = "52/52"
+chuoi_loc_doi_chieu = "13 + 10 quái: đúng"
+khoang_xau = "216 ca, 0 panic, 0 giá trị không hữu hạn"
+ve_mac_dinh_lech_41 = "41 lệnh moi None, tang Mat"

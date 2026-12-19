@@ -1,0 +1,19 @@
+[package]
+name = "xuong-toc"
+version.workspace = true
+edition.workspace = true
+description = "Lưới tóc → chuỗi xương tóc + da + collider + lò xo VRMC_springBone 1.0"
+
+[dependencies]
+xuong-kieu.workspace = true
+xuong-goi = { workspace = true }
+serde.workspace = true
+xuong-va-cham = { path = "../xuong-va-cham" }
+xuong-lo-xo = { path = "../xuong-lo-xo" }
+
+[dev-dependencies]
+# Chỉ test TOC-3.1 đọc 2 tệp tóc đã chốt (zHairezt, CC-BY-4.0); thư viện không phụ thuộc xuong-glb.
+xuong-glb = { path = "../xuong-glb" }
+# TOC-3.6/3.8: thân A thật (antonia_e) + bộ 6 tư thế thử DA-3.13. Không crate nào trong hai crate này phụ thuộc xuong-toc.
+xuong-nguon.workspace = true
+xuong-do-da = { path = "../xuong-do-da" }

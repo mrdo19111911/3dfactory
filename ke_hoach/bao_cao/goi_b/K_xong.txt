@@ -1,0 +1,26 @@
+B0-K: crate crates/xuong-anh-sang — XONG (18/12)
+CÂY TỆP (dòng): Cargo.toml · src/lib.rs 12 · src/den.rs 196 · src/goi.rs 104 · src/den_kieu.wgsl 16 · src/den_ham.wgsl 65 · src/den_toc.wgsl 16
+  · goi_mac_dinh/anh_sang/{deu,mot_den,hai_den}/goi.toml (cmp trùng bản app) · tests/goi.rs 98
+PHỤ THUỘC: glam (workspace), serde, toml, xuong-goi. Không xuong-kieu (Vec3 = glam::Vec3, xác nhận kieu.rs: pub use xuong_kieu::kieu::Vec3 → glam).
+CHỮ KÝ MỚI (nguyên văn):
+  pub fn dong_goi(den: &[Den], troi_dat: ([f32; 3], [f32; 3]), phoi_sang: f32, ra: &mut [f32; SO_THUC])
+  Cách xuong-ve gọi: dong_goi(den, troi_dat(nen), phoi_sang, ra)  — `troi_dat(&Nen)` và `kieu_moi(&Canh)` Ở LẠI xuong-ve (cần Nen/Canh; HE_SO_TROI vẫn pub trong crate này, xuong-ve dùng lại).
+  Các tên khác giữ nguyên: Den, SO_DEN_TOI_DA, O_MOI, SO_THUC, CO_ANH_SANG, HE_SO_TROI, SH9, GOC_XOAY_MOI_TRUONG, he_so_moi_truong, do_roi_moi_truong, den_gpu, ghi_moi_truong, den_bong; goi::{LOAI, MA_MAC_DINH, MAC_DINH, GoiDen, DenGoi, doc, thu_tu, AnhSangCanh(tu_goi, Default)}; WGSL_KIEU/HAM/TOC. lib.rs: `pub use den::*`.
+HÀM ĐÃ CHÉP ← NGUỒN GỐC (dòng gốc)
+  Den 104–115 + Default 185–189 ← xuong-ve/src/vat_lieu.rs
+  SO_DEN_TOI_DA…K_SH, he_so_moi_truong, do_roi_moi_truong ← xuong-ve/src/den.rs:18–72; den_gpu ← den.rs:86–105; dong_goi ← den.rs:107–133 (sửa tham số); ghi_moi_truong ← den.rs:135–145
+  den_bong ← xuong-ve/src/bong.rs:26–41
+  GoiDen, DenGoi, doc, thu_tu, LOAI, MA_MAC_DINH, MAC_DINH ← xuong-app/src/goi/anh_sang.rs:1–91 (include_str! đổi đường dẫn)
+  AnhSangCanh + tu_goi + Default ← xuong-app/src/anh_sang.rs
+  test dong_goi ← den.rs test (bỏ 2 dòng dùng Nen/TROI_CU: troi_dat(&Nen::default()) == TROI_CU; thay bằng số trời/đất tường minh); thêm test den_bong.
+WGSL (sed -n 'A,Bp', cmp trùng):
+  den_kieu.wgsl = chung.wgsl 18–33 · den_ham.wgsl = chung.wgsl 82–146 (đến hết khuech_tan; KHÔNG gồm tong_aces 148+) · den_toc.wgsl = toc.wgsl 38–53 (đủ hàm tới dấu } dòng 53; khảo sát ghi 52 là thiếu 1 dòng).
+  Lưu ý ghép: dòng 34 (trống) sau khối kiểu và 147 (trống) sau khối hàm ở LẠI chung.wgsl; toc.wgsl dòng 35–37 (DAY_LOP, LOT_SANG, DO_SANG) ở LẠI toc.wgsl (den_toc dùng chúng; 37 nằm TRƯỚC 38).
+KHÔNG CHÉP: troi_dat(&Nen), kieu_moi(&Canh) (cần kiểu xuong-ve); test dùng UngDungXuong (nửa sau ten_va_thu_tu: ds_anh_sang của app) → bỏ, app giữ lại test đó.
+XUONG-GOI: thêm `pub fn so_trong_khoang(khoa, x, tu, den) -> Result<f32,String>` (y hệt app goi/mod.rs:64) vào crates/xuong-goi/src/lib.rs sau kiem_ten. Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_b/crates/xuong-goi/src/lib.rs. App sau này `pub use xuong_goi::so_trong_khoang`.
+TEST: cargo test --offline -p xuong-anh-sang --profile thu:
+  test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+  test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+  cargo test -p xuong-goi: 12 passed (1 ignored), 9 passed, 9 passed — không lỗi.
+TỆP CŨ KHÔNG CÒN DÙNG (sau khi lượt sau đổi xong): xuong-app/goi_mac_dinh/anh_sang/**, xuong-app/tests/goi_anh_sang.rs (phần thuần CPU, có thể giữ), phần đã dời trong xuong-ve/src/den.rs, đoạn dời của chung.wgsl/toc.wgsl, so_trong_khoang riêng của app goi/mod.rs:64 (nếu đổi sang pub use).
+CẦN MAIN: lượt 2 — V: xuong-ve phụ thuộc crate mới, chèn WGSL_KIEU/HAM/TOC đúng vị trí cũ, nạp nóng thêm 3 tệp; P: app dùng crate mới.

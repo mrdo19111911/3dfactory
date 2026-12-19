@@ -1,0 +1,49 @@
+KIEM 1712e (a) - 2026-12-17. exe: target/release/xuong-app-1712e.exe, 22.010.368 B (1712d: 22.018.048 B, -7.680 B). SHA-256 457e3caf5dcacc1f7c6693ce6d6fea4e8672634623e39d332c5cecb2fd8d8cea
+Dựng: cargo build --offline --release -p xuong-app, 5 phút, OK. Không ghi đè bản nào khác, không dựng xuong-xem. Không sửa mã/test/ảnh chuẩn/toml.
+Log: ke_hoach/bao_cao/_log/k1712e/ (test_*.log, vai27.log, cong_nhanh.log, cong_xem.log, cong_xuat.log, dong_bo.log, lai_*.log, do/).
+MÁY LÚC KIỂM: CPU toàn máy 80-100 % gần như suốt lượt, KHÔNG có cargo/rustc/xuong-app của mình (OneDrive, explorer, msedge, Zalo, 3 python của agent/người dùng). Số tốc độ vì vậy rất nhiễu.
+
+KẾT LUẬN: ĐẠT CÓ GHI CHÚ. Không có trượt MỚI do mã. Trượt thêm đều là bài tốc độ (đo ms) trượt khi máy 100 % và qua/lệch khi chạy lại; mã crate đó không đổi.
+
+TEST (--release --no-fail-fast; qua / trượt / bỏ qua)
+| crate | qua | trượt | bỏ qua |
+| xuong-ve | 267 | 5 | 3 |
+| xuong-bang | 168 | 0 | 1 |
+| xuong-app | 353 | 4 | 78 |
+(1712d: ve 268/0, bang 167/0, app 346/3 sau chạy lại. Nay app 353 = +7 bài lech_phap_tuyen/lam_lai.)
+VAI-2.7 (day_ao --include-ignored): lần chạy chung p95 33,7 ms (máy 85-100 %), chạy lại 2,157 ms (máy 97 %), băm d521721c8bd05711 y hệt. Nguỡng 1 ms. = nhiễu máy bận (1712d đo lại cũng DAT 0,92-0,95 chỉ khi máy < 50 %), mã xuong-vai không đổi.
+
+TRƯỢT
+CŨ đã biết: xuong-ve kho_anh::tai_4096_duoi_150ms (165,2 ms; chạy lại riêng: QUA); xuong-app do_lot::khong_lot_ra_sau_ao (do_lot.rs:218), kich_ban::gd_8_1_kich_ban_tong_tang_gia, kiem_gd_8_1::anh_chuan_da_duyet... (xem dưới); cổng DA-2.10, DA-4.2, DA-5.2, GD-8.1.
+GD-8.1 (2 bài): lệch ảnh chuẩn 33,626 % (1712d: 9,2391 %) -> ĐỔI DO ÁNH SÁNG, vẫn trượt vì lý do cũ + nay thêm lệch ánh sáng. Chờ duyệt ảnh chuẩn.
+DỰ KIẾN do ánh sáng mới (không ghi đè ảnh chuẩn):
+ - den.rs canh_gia_3_den_v3_san_khong_chay_va_ghi_anh: xem_4_1_den_3.png lệch 42,258 % > 0,5 % (so_chuan/mod.rs:17)
+ - bong.rs bong_duoi_khoi_cau_toi_hon_40_phan_tram: xem_4_2_bong.png lệch 50,660 %
+ - nen.rs bong_tiep_xuc_va_anh_nen_tat_dinh: xem_4_3_tiep_xuc.png lệch 100,000 %
+ - kiem_xem_6_2.rs anh_tat_dinh_va_so_anh_chuan: lệch 9,797 % (kiem_xem_6_2.rs:260)
+ Các cổng xem tương ứng: XEM-4.1, XEM-4.3, XEM-6.2 trượt (xem: 21/24). Lưu ý: bài "dưới khối cầu tối hơn >= 40 %" chỉ trượt ở bước so ảnh chuẩn (mod.rs:17), không phải ở điều kiện tối hơn.
+MỚI do nhiễu (chạy lại cho thấy):
+ - xuong-app tre::keo_thanh_200_khung_tang_gia_3ms: "trễ p99 124,3 ms > 58,8 ms" (tre.rs:118); chạy lại riêng: QUA. Nhiễu máy bận (nghi KHÔNG do 3 thay đổi).
+ - GD-3.2 (cổng): 18,7 s, trượt lần chạy cổng; chạy lại test (tao_than + kiem_gd_3_2, build release không đúng lệnh cổng) QUA.
+ - Cổng chỉ trượt khi máy 100 %, chạy lại vẫn trượt vì ngưỡng ms, crate không đụng tới: DA-1.9 (xuong-da song_song: "500k 8 luồng p90 9,261 ms > 4 ms", song_song.rs:234), VAI-1.9 (xuong-pbd buoc.rs:207: 27,0 ms/khung vs ngưỡng 8 ms), VAI-3.2 (xuong-vai proxy_ca_kiem.rs:206 ca_nang_release: t0.elapsed() < 5,0 s), VAI-2.7 (trên). Xếp vào nhiễu tốc độ do máy 100 %, không liên quan ánh sáng/Làm lại/Lệch pháp tuyến (không đụng xuong-da, xuong-pbd, xuong-vai). Chưa chứng minh được trên máy rảnh.
+Không có trượt nào khác.
+
+CỔNG
+- xuong-kiem --tang nhanh == python kiem/cong_tong.py --tang nhanh (cùng lệnh, chạy MỘT lần, L/cong_nhanh.log): 748 s cổng / 901 s tường > trần 900 s (TRƯỢT TRẦN, nhiễu máy bận; 1712c cũng chạm trần). xem QUÁ GIỜ ở XEM-2.3, xuat CHƯA CHẠY -> chạy lại riêng: xem 21/24 (3 trượt ánh sáng XEM-4.1/4.3/6.2), xuat 80/80 (135 s).
+  9 cổng không đạt lượt chung: DA-1.9, DA-2.10, DA-4.2, DA-5.2, GD-3.2, GD-8.1, VAI-1.9, VAI-2.7, VAI-3.2 (phân loại ở trên). Tầng chậm 48 cổng không chạy (6 trượt biết: DA-2.9, VAI-1.8, VAI-2.6, VAI-3.5, VAI-3.6, XEM-7.3).
+  LỖI TẦNG: 19 cổng tầng nhanh chạy >= 10 s (DA-1.9, DA-3.14, DA-5.1, DONG-3.1, GD-1.0, GD-3.2, GD-3.3, GD-5.1, GD-9.1, KIEM-1.8, KIEM-2.2, KIEM-3.2, MAT-5.3, MAT-7.1, MAT-8.4, MAT-9.2, NGUON-6.1, NGUON-6.2, VAI-3.2): nhiễu máy bận, xếp tầng không đổi. Xuong-kiem.exe do 2026-12-14 vẫn dùng được.
+- python kiem/cong_tong.py: là cùng lệnh trên (không chạy hai lần).
+- dong_bo.sh (timeout 400): rc 0; CHECKLIST: 324 xong, 0 chờ kiểm, 0 đang, 24 chưa, 18 bỏ / 366 (L/dong_bo.log).
+
+TỐC ĐỘ (so 1712d, 2 lượt xen kẽ, app ẩn ngoài màn hình, tải máy 80-100 % trước mỗi lần, CPU ngoài app trung bình ~20 %; do/tong.py, do/loop.log)
+| ca | 1712d | 1712e |
+| F5 CPU ms/khung p50 | 12,17 | 11,60 |
+| F5 khung dài nhất mỗi lượt (ms) | 169 / 276 | 546 / 191 |
+| F5 khung/s thấp nhất | 43,7 | 28,8 |
+| D CPU p50 | 2,60 | 2,92 |
+| D dài nhất (ms) | 43 / 34 | 35 / 84 |
+| RAM ca D đỉnh MB | 400 / 403 | 407 / 395 |
+| RAM F5 đỉnh MB | 409 / 402 | 440 / 408 |
+Nhận xét: máy quá bận (1712d tự nó cũng 169-276 ms ở F5, so với 18-29 ms lúc máy rảnh), nên khung dài nhất KHÔNG dùng để kết luận. CPU p50 hai bản gần nhau (F5 -5 %, D +12 % nhưng p50 D chỉ 2,6-2,9 ms ở mức nhiễu); RAM ca D bằng nhau (395-407 so 400-403). Không thấy dấu hiệu tệ đi rõ ràng, nhưng chưa chứng minh được; nên đo lại khi máy rảnh (đặc biệt F5 khung dài nhất và F5 RAM 440 MB một lượt).
+
+CHƯA LÀM: không chụp/xem ảnh nhân vật (đúng việc giao); không chạy xuong-vrm; không chạy tầng day-du; GD-3.2 chạy lại bằng bản release thay vì debug như lệnh cổng.

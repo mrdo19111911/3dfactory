@@ -1,0 +1,145 @@
+# ===== VÒNG 4 (2026-12-12, người kiểm độc lập; tăng tốc cat_k, trùng bit với bản cũ) =====
+vong = 4
+id = "DA-1.7"
+ket_luan = "dat"
+ket_luan_chi_tiet = "ĐẠT: bản cat_k đã tăng tốc TRÙNG TỪNG BIT với bản tham chiếu cu (240 ca ngẫu nhiên hạt riêng của người kiểm + 4 test của tác giả + Antonia k=4,6,8), không đổi kết quả: golden Python (cat_k.rs, nen_cat) vẫn qua, số đo biên bản cũ tái lập đúng (k=4/5/6: 2,588/0,833/0,179 mm; w bỏ 28,06/14,03/3,94 %). Tất định khi song song (1 lõi = 2 lõi = đủ lõi, cùng băm). Không lỗi chặn. Lưu ý nhỏ: clippy có 2 cảnh báo (không phải lỗi) trong cat_k/mau.rs."
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 4 (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-da --no-fail-fast  (mọi 'test result: ok', 0 failed; cat_k_trung_bit 3 passed 1 ignored, 196 s bản debug vì Antonia)",
+  "cargo test --release -p xuong-da --test kiem_cat_k_bit -- --nocapture --test-threads=1  (4 passed: 240 ca trùng bit, 592 hàng thật sự bị cắt)",
+  "chạy exe kiem_cat_k_bit test bam_tat_dinh với ProcessorAffinity 1 và 3 lõi, và mặc định: BAM_TONG=754021cf7381652e cả ba",
+  "cargo test --release -p xuong-da --test kiem_da_1_7_v2 --test kiem_da_1_7_v3 -- --ignored --nocapture --test-threads=1",
+  "cargo test --release -p xuong-do-da --test nen_cat  (cat_k6_python_trung_rust ok)",
+  "cargo test --release -p xuong-da --test cat_k_trung_bit -- --ignored --nocapture do_cat_k  (x3)",
+  "cargo check -p xuong-do-da -p xuong-xuat; cargo clippy -p xuong-da",
+]
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: src/cat_k.rs 195, cat_k/mau.rs 217, cat_k/qp.rs 260 (đều ≤ 300); hàm dài nhất ~59 dòng (cat_k_voi_dinh), qp::minimax 49: không hàm > 100. tests/cat_k_trung_bit.rs 172, cu.rs 165, cu/mau.rs 185, cu/qp.rs 161; kiem_cat_k_bit.rs 134 (mới, người kiểm). Chữ ký công khai không đổi: cargo check xuong-do-da + xuong-xuat qua. Clippy xuong-da: 0 lỗi, 7 cảnh báo (2 ở cat_k/mau.rs: doc list không thụt dòng dòng 9, kiểu phức tạp dòng 90; 5 ở file khác: be_luong, cor, dqs không thuộc cat_k)."
+
+[vong_4_so_do]
+A_cu_la_ban_cu = "Bản tham chiếu cu* ĐÚNG là bản ngây thơ: cu/qp.rs dùng Vec<Vec<f64>>, Gauss Vec<Vec>, tổ hợp cấp phát mỗi tập, không bảng dựng sẵn; cu.rs chỉ thay chia_chay bằng vòng tuần tự (ghi ở đầu file). Bằng chứng độc lập (không có git): (1) golden Python sinh từ vang_py (bản Python độc lập) vẫn trùng bit với bản MỚI: cat_k.rs::trung_bit_antonia ok, xuong-do-da nen_cat::cat_k6_python_trung_rust ok; (2) số của biên bản vòng 2/3 tái lập đúng bằng bản mới (xem dưới); (3) vì bản mới trùng bit cả bản cu LẪN golden Python độc lập, cu không thể là bản bị 'tối ưu theo' lệch khỏi luật gốc."
+B_tai_lap_so_cu = "K17 (17 tư thế, kiem_da_1_7_v3 --ignored): k=4 LUẬT 2,588 mm (17 đỉnh > 1 mm, w_bo 0,2806), k=5 0,833 mm (w_bo 0,1403), k=6 0,179 mm (w_bo 0,0394; w_don 0,0450; w_mat 0); THƯỜNG 4,997/2,295/0,806 mm. cat_k()==chi_tiet.da: true. Khớp từng số với vòng 2 và 3. (b_ghi_da_cat panic vì thiếu biến KIEM_RA: đúng thiết kế test, không phải lỗi.)"
+C_test_tac_gia = "tests/cat_k_trung_bit.rs so to_bits cho MỌI trọng số, so Vec xuong, con_tro (CSR) và ba số thống kê (mat/don/bo_max) bằng to_bits: ĐÚNG là so bit thật. Ca: 5 cỡ khung (3…40 xương) x k=0…8 với w ngẫu nhiên/bằng nhau/có 0/hàng rỗng/xương ngoài khung; 5 cấu hình khác (minimax=false, so_mau 0/1/7/20, hạt, ban_kinh_do=0, có toạ độ đỉnh thật); Antonia k=4,6,8. Khoảng 70 ca khai là đúng cỡ. Điểm yếu nhỏ: so_mau nhỏ (12) ở ca giả, hàng ≤ 16 xương; Antonia bù (nhiều hàng dài, 174 xương)."
+D_test_nguoi_kiem = "tests/kiem_cat_k_bit.rs (134 dòng, xorshift64* khác splitmix của tác giả, hạt riêng): 240 ca = khung 1…24 xương, mỗi ca 4 đỉnh có 1…20 xương (kể cả xương ngoài khung), k = 1…8 xoay vòng, w: bằng nhau / một 1 + 1e-30 / có 0 / toàn ~1e-30 / ngẫu nhiên, so_mau 1…14, hạt ngẫu nhiên, minimax tắt mỗi 5 ca, ban_kinh_do=0 mỗi 7 ca; 592 hàng thật sự bị cắt, 0 NaN (so bit đều qua). Thêm lưới 300 đỉnh k=2,4,6 (bể luồng chia khối thật) mới-song-song vs cu-tuần-tự: trùng bit. Thêm: chạy lại và 4 luồng ngoài cùng lúc: băm bằng nhau. 4 passed."
+E_tat_dinh_luong = "cat_k không có tham số số luồng (be_luong lấy available_parallelism). Người kiểm chạy exe kiểm với ProcessorAffinity = 1 lõi, 2 lõi (mask 3) và mặc định: BAM_TONG = 754021cf7381652e cả ba; cộng với việc mới (song song) = cu (tuần tự) từng bit ở lưới 300 đỉnh → tất định theo số luồng."
+F_thu_pha = "Chép cu vào scratchpad, đổi CHINH_QUY 1e-6 -> 1,0000001e-6 (lệch tương đối 1e-7, cỡ f32 eps): test 240 ca BẮT NGAY ở ca đầu tiên có hàng bị cắt (ca2 k3: xuong khác). Đổi 1 ulp f64 (1,0000000000000002e-6): KHÔNG bắt được, vì kết quả cuối ép về f32 nên sai khác 1 ulp f64 bên trong thường bị làm tròn mất. Kết luận: test trùng bit bắt mọi khác biệt hiện ra ở f32 (đầu ra thật, to_bits); khác biệt f64 trung gian dưới ngưỡng làm tròn f32 thì không thấy được và cũng không đổi kết quả công khai. Giới hạn này là thuộc tính của đầu ra, không phải lỗ hổng test. File thử đã xoá, không đụng file tác giả."
+G_toc_do = "do_cat_k release, máy ĐANG BẬN (agent khác cùng chạy) nên số lệch: 77 đỉnh k=4: 46,1 / 46,7 / 31,6 ms; Antonia k=4: 135,6 / 153,1 / 91,0 ms. Tác giả khai 20,7 và 68,5 ms (lúc máy rảnh); bản cũ khai 289 và 813 ms. Người kiểm chưa đo lại bản cũ cùng lúc nên chưa xác nhận tỉ lệ 12–14 lần; chỉ ghi nhận: kể cả trong lúc bận, bản mới (31–46 ms; 91–153 ms) vẫn nhanh hơn số bản cũ khai (289; 813 ms) khoảng 5–9 lần, nhất quán với lời khai."
+H_cargo_test = "cargo test -p xuong-da --no-fail-fast: 0 failed ở mọi file (cat_k 4 passed 2 ignored; cat_k_trung_bit 3 passed 1 ignored; cor 5; cor_nhanh 2; cor_tam 5; da_cu 9; dqs 6; khung 6; kiem_da_1_1 4; kiem_da_1_dot2 11; kiem_da_1_dot4 7; lbs 4; song_song 4; v2/v3 ignored)."
+
+[vong_4_loi]
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "clippy xuong-da: 2 cảnh báo trong cat_k/mau.rs (dòng 9 doc list item without indentation; dòng 90 very complex type) — nên dọn, không chặn.",
+  "cat_k_trung_bit/antonia_trung_bit chạy 196 s ở bản debug; nên đánh dấu #[ignore] hoặc chạy release để cargo test -p xuong-da khỏi chậm.",
+  "Test trùng bit không thấy được khác biệt f64 trung gian bị làm tròn mất ở f32 (đúng với mục tiêu: kết quả công khai không đổi).",
+]
+
+# ===== VÒNG 3 (2026-12-10, người kiểm độc lập; k = 6 đã chốt) =====
+[vong_3]
+vong = 3
+id = "DA-1.7"
+ket_luan = "dat"
+ket_luan_chi_tiet = "ĐẠT ở k = 6 (K_MAC_DINH = 6): lệch LBS 0,179 mm trên 17 tư thế và lớn nhất 0,198 mm trên 23 tư thế NGOÀI bộ 17 (đích ≤ 1 mm); w bỏ 3,94 %, w mất 0; Python cắt k trùng Rust |Δw| = 0 (không chỉ ≤ 1e-6). Không có lỗi chặn."
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập vòng 3 (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-da --release --test kiem_da_1_7_v3 -- --ignored --nocapture --test-threads=1  (a_k6_do_lai ok; b_ghi_da_cat với KIEM_RA)",
+  "python (numpy, vang_py/_sinh_da_do_nen_luat.py) chạy trên phu_antonia.npz và phu_antonia_f32.npz rồi so file Rust ghi ra",
+  "cargo test -p xuong-da --no-fail-fast",
+]
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: src/cat_k.rs 181, src/cat_k/mau.rs 186, src/cat_k/qp.rs 162, tests/cat_k.rs 191, tests/kiem_da_1_7_v3.rs 149 (mới, người kiểm); src/lib.rs 13 dòng chỉ mod/pub use. Python: _sinh_da_do_nen_cat.py 206, _luat.py 103, _qp.py 141, _rs.py 48, _thuoc.py 166, sinh_da_do_nen.py 177. Không file nào > 300. Hàm dài nhất: Rust 49 dòng (cat_k_voi_dinh), Python 41 dòng (luat.cat_k); không hàm > 100. Trùng lặp: Python chép lại luật Rust có chủ đích (để làm golden độc lập); trong test người kiểm có vài hàm dựng tư thế trùng với kiem_da_1_7_v2 (test, không chặn)."
+
+[vong_3_so_do]
+A_17_tu_the_k6 = "LUẬT 0,179 mm (ngoi_xom) | THƯỜNG 0,806 mm; w bỏ 0,039415 (3,94 %), w dời 0,04497, w mất 0,000000 (tất định, Σw = 1, ≤ 6 xương: assert trong test v2 vẫn đạt)"
+A_cat_k_tra_gi = "cat_k() trả (Da, 0,039415) = đúng bo_max của cat_k_chi_tiet (w BỎ, không còn trả mat_max = 0); Da của hai hàm bằng nhau"
+A_ngoai_bo_17 = "23 tư thế ngoài bộ 17 = 5 của người kiểm vòng 2 + 3 tư thế `thu_cheo` của tác giả (ngoi_xom_1_chan, hang_90_1_chan, nhun_vai_25 — người kiểm dựng lại: 2 tư thế đầu = 17 tư thế chuẩn với chân R về nghỉ; tư thế nhún vai nằm trong 5 của v2) + 16 tư thế ngẫu nhiên tất định (5 xương chính, trục ngẫu nhiên, ±100°). Lớn nhất LUẬT 0,198 mm (ngoi_xom_1_chan); kế đó hang_90_1_chan 0,180; tay_ra_xoay_than 0,097; ngẫu nhiên tối đa 0,120. THƯỜNG lớn nhất 2,993 mm (ngau03). Mọi tư thế LUẬT ≤ 1 mm; luật tốt hơn thường ở hầu hết (ngoại lệ ngau06/ngau08: luật 0,037/0,033 vs thường 0,005 — cả hai ≪ 1 mm)."
+A_gioi_han = "Đây là phép ĐO trên tập hữu hạn, không phải chứng minh: 4 trong 16 tư thế ngẫu nhiên cho ~0 mm (xương được xoay ít ảnh hưởng da), nên tập ngẫu nhiên khá nhẹ; số lớn nhất đáng tin nhất là các tư thế một chân (≈ 0,20 mm)."
+B_python_khong_gian_lan = "Soát mã: _sinh_da_do_nen_luat/_cat/_qp chỉ import numpy, math, itertools và nhau; KHÔNG np.load/open/subprocess/cargo; đọc khung (cha, nghi, dai, lop) và da k=0 làm đầu vào; hàm cắt tự tính (mẫu tư thế băm splitmix64, KKT, lặp trọng số nhân). Đọc npz chỉ ở sinh_da_do_nen.py (nạp đầu vào k=0 phu_antonia_f32), không đọc da đã cắt."
+B_python_vs_rust = "Người kiểm tự chạy Python trên phu_antonia.npz và phu_antonia_f32.npz (7 s), rồi so với da cắt do Rust ghi ra file (cat_k_chi_tiet k=6): (1) phu_antonia (da f32 → f64 như Rust test): cùng cấu trúc hàng, |Δw| lớn nhất = 0,0 (36 hàng > 6 xương bị cắt, 66 039 phần tử); (2) phu_antonia_f32 vs Rust trên da f32 golden: cấu trúc trùng, |Δw| = 0,0; (3) Rust trên da phụ do them_chuoi dựng vs Python f32: cấu trúc trùng, |Δw| = 0,0. Python w bỏ 0,0394154045; Rust 0,039415. Trùng bit (không chỉ ≤ 1e-6 như tác giả khai)."
+I_cargo_test = "cargo test -p xuong-da --no-fail-fast: mọi dòng 'test result: ok', 0 failed (cat_k.rs 4 passed 2 ignored; cor 5; cor_nhanh 2; cor_tam 5; da_cu 9; dqs 6; khung 6; kiem_da_1_1 4; kiem_da_1_dot2 11; kiem_da_1_dot4 7; lbs 4; song_song 3; kiem_da_1_7_v2/v3 0 passed 2 ignored mỗi file)"
+
+[vong_3_loi]
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "Hằng TO_HOP_TOI_DA = 5000 vẫn im lặng cắt tập ứng viên (từ vòng 1).",
+  "Tư thế ngoài bộ 17 chỉ là mẫu hữu hạn (23); nếu đổi khung/da khác Antonia nên đo lại — luật cắt không có bảo đảm lý thuyết ≤ 1 mm.",
+]
+
+# ===== VÒNG 2 (2026-12-10, người kiểm độc lập; test: crates/xuong-da/tests/kiem_da_1_7_v2.rs) =====
+[vong_2]
+vong = 2
+id = "DA-1.7"
+ket_luan = "khong_dat"
+ket_luan_chi_tiet = "KHÔNG ĐẠT đích k=4 (≤ 1 mm): đo 2,588 mm. Lời khai của tác giả về số đo ĐÚNG; luật là luật chung; tất định. Chưa kết luận được lời khai 'k=4 bất khả'."
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập vòng 2 (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-da --release --test kiem_da_1_7_v2 -- --ignored --nocapture --test-threads=1  (2 passed, 2,05 s)",
+  "cargo test -p xuong-da --no-fail-fast  (mọi dòng ok, 0 failed)",
+]
+
+[vong_2_so_do]
+muc = "Antonia + xương phụ 174 xương, 17 tư thế chuẩn, lệch LBS lớn nhất so da không cắt (mm); số đo của người kiểm"
+k4_luat = "2,588 (ngoi_xom); 17 đỉnh > 1 mm; w_bo 28,06 %; w_mat 0"
+k5_luat = "0,833 (ngoi_xom); 0 đỉnh > 1 mm; w_bo 14,03 %; w_mat 0"
+k6_luat = "0,179 (ngoi_xom); 0 đỉnh > 1 mm; w_bo 3,94 %; w_mat 0"
+k4_k5_k6_thuong = "4,997 / 2,295 / 0,806 mm; #đỉnh>1mm 98 / 14 / 0; w cắt 19,48 / 8,80 / 1,60 %"
+doi_chieu_loi_khai = "TRÙNG: 2,588/0,833/0,179; 4,997/2,295/0,806; w bỏ 28,1/14,0/3,9 % (28,06/14,03/3,94); w mất 0 ở mọi k"
+tat_dinh = "chạy 2 lần k=4,5,6: da + thống kê trùng bit (assert_eq trong test)"
+tong_w = "mọi đỉnh Σw = 1 ± 1e-5, ≤ k xương, w ≥ 0 ở k=4,5,6"
+mat_max = "cat_k() trả mat_max = 0 ở k=4,5,6 (in ra) → tiêu chí 'w cắt ≤ 3 %' của cổng nếu đọc mat_max thì vô hiệu: ĐÚNG. Nhưng cổng (cong.rs) nay đọc w_bo (cong/cat.rs::w_bo_max): P bật phụ báo cat_k_w_max 0,2806 và cat_k_lech_mm 2,588 → không còn vô hiệu trong cổng; chỉ hàm cat_k còn trả số 0."
+luat_chung = "Soát src/cat_k.rs, cat_k/mau.rs, cat_k/qp.rs: không có tên xương, không có tên/toạ độ 17 tư thế, không đọc golden; chỉ cha/lớp/nghỉ/dài của khung; mẫu tư thế sinh ngẫu nhiên từ hạt cố định. Hằng số (60°, 0,15, 0,05, 256 mẫu) là tham số luật, không theo model. ĐẠT."
+
+[vong_2_tu_the_ngoai_bo_17]
+muc = "5 tư thế tự dựng (xoay thế giới quanh đầu xương, cha trước con; lệch LBS lớn nhất, mm, LUẬT | THƯỜNG)"
+k4 = "mot_chan_xom (đùi R -100°, cẳng R +110°, spine.001 15°) 1,147|1,740; nhun_vai_L_25 2,779|4,057; nhun_2_vai_hang_L 2,229|3,255; tay_ra_xoay_than 2,134|3,712; hang_ra_sau_gap_goi 1,526|2,315"
+k5 = "mot_chan_xom 1,013|1,740; nhun_vai_L_25 0,100|0,140; nhun_2_vai_hang_L 0,078|0,416; tay_ra_xoay_than 1,738|3,213; hang_ra_sau_gap_goi 1,347|2,315"
+k6 = "0,043|0,221; 0,004|0,044; 0,014|0,039; 0,097|0,508; 0,057|0,293"
+nhan_xet = "Ở k=4 mọi tư thế ngoài đều > 1 mm (1,15–2,78): ngoài bộ 17, k=4 cũng không đạt. Ở k=5 ba trong năm tư thế ngoài > 1 mm (tối đa 1,74 mm) — tốt hơn con số 0,833 trên bộ 17, tức k=5 đạt ≤ 1 mm trên bộ 17 nhưng KHÔNG đảm bảo trên tư thế khác (tư thế tôi dựng rất lớn: đùi 100°, vặn thân + tay giơ 80°). k=6 ≤ 0,10 mm mọi tư thế. Luật luôn tốt hơn cắt thường."
+loi_khai_bat_kha = "CHƯA KẾT LUẬN. Lời khai 'k=4 không thể ≤ 1 mm với tư thế tổng quát vì đáy chậu phụ thuộc 5 nguồn chuyển động độc lập' chưa được số đo nào chứng minh: tôi chỉ đo được luật hiện tại cho 1,1–2,8 mm trên tư thế ngoài; không chạy cận dưới tối ưu tự do trên tư thế ngoài. Vòng 1 đã cho thấy trên 17 tư thế có tập 4 xương cho ≤ 0,75 mm cho 18 đỉnh xấu (cận dưới khớp riêng 17 tư thế, không phải luật chung)."
+
+[vong_2_loi]
+loi_chan = [
+  "Đích k=4 (lệch ≤ 1 mm; 02_da.md dòng 150) KHÔNG ĐẠT: 2,588 mm ở ngồi xổm (17 đỉnh > 1 mm); w bỏ 28 % ≫ 3 % theo nghĩa gốc. Tác giả đã khai đúng.",
+]
+loi_nen_sua_khong_chan = [
+  "Quyết định k: k=5 đạt trên bộ 17 (0,833 mm, w bỏ 14 %) nhưng 1,0–1,7 mm ở 3/5 tư thế ngoài; k=6 an toàn (≤ 0,18 mm, w bỏ 3,9 % ≈ ngưỡng 3 %). Nếu cần 'đạt ≤ 1 mm' tổng quát nên chọn k=6 hoặc đổi tiêu chuẩn.",
+  "cat_k() còn trả mat_max (luôn 0); người gọi mới nên dùng cat_k_chi_tiet().bo_max — nên đổi chữ ký hoặc ghi rõ ở doc của hàm.",
+  "Hằng TO_HOP_TOI_DA = 5000 vẫn im lặng cắt tập ứng viên (từ vòng 1).",
+]
+
+# ===== VÒNG 1 (giữ nguyên bên dưới) =====
+[vong_1]
+id = "DA-1.7"
+ket_luan = "khong_dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = "cargo test -p xuong-da --no-fail-fast (từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-da --test kiem_da_1_dot4 -- --nocapture (cat_k = tests/kiem_dot4/mod.rs)"
+
+[ket_qua_nguyen_van]
+tac_gia_cat_k_rs = "test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.79s (cái bị ignore = antonia_phu_k4_tieu_chuan_1mm, tác giả tự khai chưa đạt)"
+kiem_debug = "test result: ok. 7 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 12.28s (kiem_da_1_dot4.rs: c1_cat_k_do_lai, c2_dinh_vuot_1mm_va_can_duoi)"
+
+[so_do]
+tong_w_va_so_xuong = "k = 4,5,6,8 trên Antonia + phụ 174 xương (36 030 đỉnh): mọi hàng Σw = 1 ± 1e-5 và ≤ k xương: đạt"
+lech_lbs_17_tu_the_k4 = "LUẬT (cat_k.rs): lớn nhất 2,618 mm (van_than_45); CÁCH CẮT THƯỜNG (Da::cat_k): 4,997 mm (ngoi_xom) — tác giả khai 2,62 / người kiểm đo lại 2,618 mm; thường 5,00 mm đúng. Đích ≤ 1 mm: KHÔNG ĐẠT (2,6×)"
+so_dinh_vuot_1mm_k4 = "LUẬT 18 đỉnh (0,05 %) / THƯỜNG 98 đỉnh. k=5: LUẬT 1,395 mm (2 đỉnh) / thường 2,295; k=6: LUẬT 0,279 mm (0 đỉnh) / thường 0,806; k=8: 0"
+w_cat = "mat_max (trọng số KHÔNG dồn được) = 0,0000 ở mọi k. Nhưng trọng số BỎ khỏi hàng (dồn sang xương khác) lớn nhất = 0,1948 (19,5 %) — đúng bằng w cắt của cách cắt thường (0,1948)"
+vi_tri_18_dinh = "7 đỉnh ở tư thế ngoi_xom (xương gốc/thigh_khop1, y 0,94–0,99, x ≈ 0: đáy chậu/xương cùng giữa), 7 ở van_than_45 (spine.001/.003, upper_arm_khop1, y 1,07–1,36, x ±0,14: ngực/sườn), 4 ở co_xoay_40 (shoulder.L/R, y 1,45, x ±0,09–0,12: gốc vai-cổ). Tệ nhất: đỉnh 18268 (spine.003, ngực phải) 2,618 mm ở van_than_45. Tất cả 5–6 xương/đỉnh"
+can_duoi_k4_tu_do = "c2: với 18 đỉnh đó, thử MỌI tập 4 xương trong hàng gốc và giải trọng số Σ=1 tự do (IRLS cực tiểu lệch tối đa trên 17 tư thế): lệch tốt nhất 0,000–0,754 mm (12/18 đỉnh = 0,000), lớn nhất 0,754 mm (đỉnh 19107) < 1 mm. Nghĩa là KHÔNG có giới hạn cứng 'k = 4 không thể dưới 1 mm' cho các đỉnh này — chỉ là luật dồn gần nhất chọn kém. (Cận dưới khớp riêng 17 tư thế, trọng số có thể âm — không phải luật chung, chỉ để bác nhận định 'bất khả'.)"
+tuan_thu = "cat_k.rs 197 dòng, hàm dài nhất ~38 dòng; không unsafe/todo!; hằng D_ANH_EM 0,5, PHAT_MAT 10, TO_HOP_TOI_DA 5000; chỉ đọc cha + lớp của khung, không tên xương/model"
+
+ly_do = "Tiêu chuẩn DA-1.7 (02_da.md dòng 150): lệch ≤ 1 mm — đo 2,618 mm: KHÔNG ĐẠT (tác giả đã tự khai). Ngoài ra 'w cắt ≤ 3 %' chỉ đạt nhờ ĐỊNH NGHĨA LẠI 'w cắt' = w mất (không dồn được) = 0; theo nghĩa nền cũ (trọng số bỏ khỏi hàng) là 19,5 % — bằng cắt thường, không phải ≤ 3 %. Luật dồn họ hàng thì đúng luật chung (không số riêng theo model) và tốt hơn cắt thường rõ (2,6 vs 5,0 mm; 18 vs 98 đỉnh > 1 mm)."
+loi_chan = [
+  "Lệch LBS lớn nhất 2,618 mm > 1 mm (k = 4); 18 đỉnh > 1 mm (ngồi xổm 7, vặn thân 7, xoay cổ 4).",
+  "'w cắt ≤ 3 %' chỉ đạt vì tác giả đổi nghĩa thành 'w mất' (=0); nghĩa gốc (nền cũ 10,4 % = phần trọng số bỏ) vẫn 19,5 % — cần ghi rõ định nghĩa trong 02_da.md hoặc đo lại đúng nghĩa; cat_k_w_max của cổng (nguong.rs) cũng đang đọc 'mất' nên luôn 0 → tiêu chí 3 % của cổng vô hiệu.",
+]
+loi_nen_sua_khong_chan = [
+  "Hướng sửa luật (không dùng tư thế mẫu): xét trọng số dồn theo khoảng cách chuyển động giữa các xương (độ lệch ma trận da trên bộ tư thế chung hoặc bất biến hình học), thay vì chỉ khoảng cách cây; hoặc k=5/6 (k=6: 0,279 mm).",
+  "Vòng chọn tập duyệt tổ hợp C(m,k) ≤ 5000, vượt thì chỉ xét tập k xương nặng nhất — im lặng; nên đếm/ghi số hàng bị vượt.",
+]
+ghi_chu = "Điểm (e): nhận định 'k=4 không dùng tư thế khó dưới 1 mm' KHÔNG có căn cứ trong hồ sơ ke_hoach/bao_cao/da.md (không tìm thấy chữ nào) và bị số đo bác (can_duoi_k4_tu_do). Điểm (f): xem DA-1.6/khung.rs: sửa chính đáng."

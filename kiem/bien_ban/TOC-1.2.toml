@@ -1,0 +1,37 @@
+id = "TOC-1.2"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-va-cham --test cau --test vien_nang --test the_gioi -- --nocapture   (cwd D:\\single-person-v4\\xuong)",
+  "cargo run -q   (crate nháp kiem_toc1 ở scratchpad; splitmix64 seed 0xC0FFEE_1234_ABCD; khoảng cách tới đoạn tính lại bằng f64; CHAN=1 in từng ca trượt — vòng 2 không còn ca nào)",
+]
+tom_tat_vong_1 = "Vòng 1 TRƯỢT: p == b → t = 1 nhưng q = a + ab·1 lệch b 1 ulp trong f32; huong_ra không bỏ thành phần dọc trục nên pháp tuyến thành ±X/±Y/±Z do nhiễu, 512/5000 ca p = b bị đẩy VÀO trong (sâu tới 0,30 m). Test của tác giả không lộ lỗi vì chỉ thử p = b với vien_nang_gia (a + ab == b chính xác)."
+ly_do = "Đã đọc lại src/vien_nang.rs (114 dòng): gan_nhat trả ĐÚNG BIT a/b khi t ≤ 0 / t ≥ 1 và kèm vùng (suy biến / giữa / đầu mút); huong_day: giữa đoạn chiếu vuông góc trục bằng Gram–Schmidt hai lượt (trên trục → vuông góc gần +Y), đầu mút bỏ phần chỉ vào đoạn, trùng đầu mút → trục ra ngoài. Test tác giả: 4 passed (thêm dau_mut_va_truc_lech_ulp: 6000 viên nang × p tại a/b/trên trục ± 0–4 ulp, đo f64). Tự đo 10⁵ điểm, 45 000 điểm đặc biệt (p = a, p = b [5000 ca], trên trục, trên đường thẳng trục ngoài đoạn, a/b/điểm trục ± 4 ulp, sát mặt phẳng ranh giới vùng đầu mút–giữa đoạn ở a và b ± ulp), 10% viên nang a = b, 1/7 trục song song ±Y: min(kc64(p') − r − r_hat) = −1,33e-7 ≥ −1e-6, không loại nào trượt; 46 816 điểm ngoài, 0 đổi bit; 0 NaN; kc_vien_nang khớp f64 lệch ≤ 9,8e-8; |n| lệch ≤ 1,4e-7; qua ranh giới vùng |Δkc| ≤ |Δp| (vượt 0) với bước 1e-4 và 1e-6 dọc trục."
+ghi_chu = """
+- Hồi quy TOC-1.1 / TOC-1.3: không có. Test cau 3 passed, the_gioi 7 passed; tự đo cầu không đổi (min −1,04e-7, 0 đổi bit), thế giới lệch điểm ≤ 1,74e-7 m, r tương đối ≤ 1,55e-7, nhóm/xương đúng, day_ra nhóm rỗng 0 đổi bit, trường kc cả bộ lệch ≤ 6,3e-7.
+- Rủi ro TOC-2.4 / VAI-1.6: biên an toàn ~1e-7 m (f32, tâm ≤ 2 m) — đủ cho ngưỡng 1e-5 và 1 mm. Pháp tuyến ở đầu mút có thể khác (p − q)/|p − q| thô khi hướng đó chỉ vào đoạn (bị chiếu); VAI dùng pháp tuyến cho ma sát nên lưu ý. Pháp tuyến không liên tục tại p nằm trên trục (quy ước +Y / vuông góc gần +Y) — tất yếu.
+- Lưu ý nhỏ: kc_vien_nang dùng +Y khi p trên trục giữa đoạn còn day_khoi_vien_nang dùng hướng vuông góc trục gần +Y — có ghi trong doc, không ảnh hưởng tiêu chuẩn.
+- Luật code: vien_nang.rs 114 dòng, tests/vien_nang.rs 143 dòng, hàm < 20 dòng, không todo!/unimplemented!.
+"""
+
+[so_do]
+test_tac_gia = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s"
+tac_gia_lech_min = -1.937151e-7
+tac_gia_ulp_dau_a = -1.6864335189437085e-7
+tac_gia_ulp_dau_b = -1.7969114327054392e-7
+tac_gia_ulp_tren_truc = -1.9838472026245668e-7
+tu_do_so_diem = 100000
+tu_do_so_ca_dac_biet = 45000
+tu_do_so_ca_p_bang_b = 5000
+tu_do_lech_min_f64 = -1.325290327203188e-7
+tu_do_so_ca_truot = 0
+tu_do_so_diem_ngoai = 46816
+tu_do_doi_bit = 0
+tu_do_nan = 0
+tu_do_lech_kc_max = 9.841167247781613e-8
+tu_do_lech_do_dai_phap_tuyen = 1.4058871622424363e-7
+tu_do_ranh_gioi_lipschitz_vuot = 0.0
+vong_1_so_ca_truot = 512
+vong_1_lech_min_f64 = -0.30183514370583

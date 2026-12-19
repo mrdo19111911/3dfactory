@@ -1,0 +1,30 @@
+id = "NGUON-1.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-npz -- --ignored --nocapture  (debug, 3 lần)",
+  "cargo test --release -p xuong-npz --test numpy_that -- --ignored --nocapture  (3 lần)",
+  "python: np.load(antonia_d.npz).files, dtype, size; zipfile + quét header cục bộ tìm extra zip64 (0x0001)",
+  "crate thử scratchpad\\kiem_npz (release, CARGO_TARGET_DIR=xuong\\target) + so.py: so từng khoá Rust với numpy cho antonia_d.npz, vang/loi/{gia_fk,toan,antonia_fk,da_cat}.npz",
+  "cargo clippy -p xuong-npz --all-targets -- -D warnings",
+]
+
+ly_do = "Đọc đúng zip stored, deflate và zip64 (file numpy thật đều có extra zip64 ở mọi mục). antonia_d.npz: numpy đếm 41 khoá, Rust 41 khoá cùng thứ tự; 41/41 khoá khớp shape, dtype, số phần tử, tổng (nguyên bằng tuyệt đối, thực lệch ≤ 1,4e-15 tương đối ≤ 1e-9), giá trị đầu/cuối. Nạp + đọc hết khoá: debug 176–212 ms, release 40–45 ms, cả hai ≤ 300 ms. Các golden vang/loi/*.npz cũng khớp numpy."
+loi = []
+ghi_chu = "(1) Số khoá ĐÚNG của antonia_d.npz là 41 (np.load(...).files, numpy 2.5.5), không phải 43: tiêu chí '43 khoá' trong CHECKLIST/01_loi_nguon.md là lỗi tài liệu, cần sửa thành 41 — không phải lỗi code. (2) Tiêu chuẩn nhắc file đối chiếu `vang/nguon/npz_tom_tat` nhưng file này không tồn tại; người kiểm đối chiếu trực tiếp với numpy thay thế. (3) Ở gia_fk 'vao.hinh.phinh.delta' tổng gần 0 (6,9e-18) nên so tương đối tổng vô nghĩa; Rust bằng đúng tổng tuần tự f64 tính lại bằng Python (khớp từng bit), numpy sum theo cặp cho 2,1e-17 — không phải lệch dữ liệu. (4) Npz::doc cấp trước bộ đệm theo kích thước khai trong zip (chặn ở 4 GiB) — file zip độc hại có thể làm cấp phát lớn; chấp nhận được cho dữ liệu nội bộ. (5) Thời gian debug đo trên máy đang có agent khác build song song."
+
+[so_do]
+so_khoa_antonia_d_numpy = 41
+so_khoa_antonia_d_rust = 41
+tong_phan_tu = 5668194
+dtype_antonia_d = "int32 9, float64 9, int64 8, bool 2, float32 2, int8 1, <U… 10 khoá"
+khoa_lech_antonia_d = 0
+lech_tuong_doi_tong_thuc_max_antonia_d = 1.4e-15
+nap_doc_het_khoa_debug_ms = [211.9, 204.6, 175.7]
+nap_doc_het_khoa_release_ms = [41.0, 45.1, 39.5]
+zip_antonia_d = "41/41 mục stored, 41/41 mục có extra zip64 ở header cục bộ"
+zip64_file_thu_numpy = "thu_stored.npz 18/18, thu_nen.npz (deflate) 18/18 mục zip64 — đều đọc đúng"
+golden_vang_loi = "gia_fk 28 khoá, toan 19, antonia_fk 24, da_cat 19: shape/dtype/tổng khớp numpy"
+khu_hoi_gia_rs = "npz_stored_khu_hoi, npz_deflate_khu_hoi qua (gia.rs ghi large_file = zip64 như np.savez)"

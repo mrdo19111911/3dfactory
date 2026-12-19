@@ -1,0 +1,11 @@
+T2 xong (bang). Đạt.
+Tệp sửa: src/{chia_nho.rs (viết lại: so_cham, dong_trang_thai, ve_tach + popup), goc_nhin.rs (trường nhap/tach_mo/phat, gọi ve_tach, hộp Ánh sáng trong dải khi hẹp),
+ goc_nhin_noi.rs (RONG_NOI_MIN=1000, CHO_ANH_SANG=360, ve_hop_anh_sang tách riêng, sửa chú thích [L1]), thanh_tren.rs (chừa CHO_ANH_SANG khi cửa sổ ≥ 1000)}.
+gia.rs không cần đổi (đã có tach mặc định). Sao lưu ở giao_dien_sao_luu_2026-12-15/sua_1812d_tach/.
+Popup: Popup::menu + IgnoreClicks; nháp mở = ap hoặc mặc định (theo lời giao, không phải "nháp lần trước" của hợp đồng); phát TachNhap khi mở/đổi/đóng, không lặp.
+Tên vi_tri: "Tách tam giác", "Cạnh dài hơn", "Lệch hơn", "Tách", "Bỏ tách", "Đóng tách". Bỏ thanh_tha. Thanh làm tròn 0,1.
+[V2]: cửa sổ < 1000 px hộp Ánh sáng + Chỉnh đèn nằm trong dải (không nổi); ≥ 1000 nổi như cũ, thanh trên chừa 360 px nên chữ trạng thái/lỗi dài bị cắt "…" thay vì bị che.
+Test: tests/tach.rs mới (7: mở, mở khi đã tách, kéo, Tách, Bỏ tách, ngoài/Đóng, dòng trạng thái); chia_nho.rs viết lại (3); dai_mot_dong.rs (+ nút Tách mở popup,
+ + khong_nut_nao_chong_nhau_khi_hep ở 1280/1100/1000/900/850/700/560); anh_sang.rs đổi tên nút.
+Kết quả: cargo check --tests không cảnh báo mới (còn 1 cảnh báo cũ unused mut ở kiem_gd_3_5.rs, không phải của tôi); cargo test -p xuong-bang: 0 trượt.
+Chưa chắc: ngưỡng 1000/360 là số ước lượng, test không chồng nút qua; nếu đổi chữ cỡ/nút thanh trên thì xem lại.

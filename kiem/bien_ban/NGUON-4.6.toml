@@ -1,0 +1,43 @@
+id = "NGUON-4.6"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "xuong/crates/xuong-nguon/src/tu_the_doi.rs (55 dòng), tu_the_doi_thu.rs (54), tu_the_doi_vang.rs (76); golden vang/nguon/tu_the_doi.npz"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "python <scratchpad>/kiem_dot/k_dot.py   (kiem_46: tự tính xoay/tịnh tiến + FK + LBS bằng numpy từ golden)",
+]
+ly_do = "Golden nguon/tu_the_doi: 26/26 khoá đạt. Xoay lệch lớn nhất 5,98e-8 rad (t3; ngưỡng 1e-4), tịnh tiến ≤ 2,2e-11 m, LBS lõi tại 4000 đỉnh mẫu vs dat_tu_the Python ≤ 5,43e-7 m (ngưỡng 2e-5). 5 tư thế góc lớn nhất 35°/39,8°/40°/38,6°/40° (≤ 40°), t0/t1/t4 có xương gốc 'goc' lệch tâm (tịnh tiến ≠ 0). Tên lạ → TenLa (test ten_la_la_loi). Phép FK+LBS độc lập của người kiểm tái tạo dat_tu_the Python ≤ 6,5e-8 m nên quy ước ChuyenDong (xoay cục bộ, tịnh tiến trong hệ cha) là đúng, không phải golden tự so."
+ket_qua_lenh = """
+- test: `== ca vàng nguon/tu_the_doi (tu_the_doi.rs): 26/26 khoá đạt ==`; ví dụ `ra.t3.xoay | 5.979e-8 | ≤1e-4 rad | ĐẠT`, `ra.t0.dinh_dat_tu_the | 5.434e-7 | ≤2e-5 | ĐẠT`, `ra.t1.tinh_tien | 2.183e-11`; `81 passed; 0 failed; 4 ignored`; EXIT=0; không 'BỎ QUA'.
+- test giả: `giả: lệch LBS lõi vs dat_tu_the nguồn` (lbs_khop_dat_tu_the_nguon) đạt ≤ 2e-5.
+- clippy EXIT=0.
+"""
+doi_chieu_rieng = """
+kiem_dot/k_dot.py::kiem_46 (numpy, KHÔNG dùng code Rust hay bo_xuong): từ golden ra.khung.nghi (glTF), vao.t*.goc_py, ra.tam_xoay,
+dinh nghỉ ra.makima.h0.dinh và da ra.da.k0 của dung.npz (đỉnh nghỉ mẫu trùng ra.dinh_nghi_mau: lệch 0):
+- v' = C·v (x,z,−y); q = rotvec(Rnᵀ·v'); xương có tâm: doi = (R(v')−I)(đầu−tâm), t = doi (gốc) / Rn_chaᵀ·doi.
+  Lệch golden xoay ≤ 1,9e-13, tịnh tiến ≤ 1,1e-16 → Rust (khớp golden 6e-8) khớp công thức này.
+- FK G_b = G_cha·T(t)·(nghi_cha⁻¹·nghi_b)·R(q), LBS Σ w·G_b·nghi_b⁻¹ trên 4000 đỉnh: so ra.t*.dinh_dat_tu_the (Python
+  newcharmorph.tu_the.dat_tu_the, đường tính khác hẳn) lệch 5,5e-8 … 6,5e-8 m; so ra.t*.dinh_lbs ≤ 1,6e-15. Đỉnh dời tới 0,72 m (t0) → phép thử có nghĩa.
+"""
+chan = []
+nen_sua = [
+  "tu_the_doi_vang so cả dinh_lbs lẫn dinh_dat_tu_the bằng CÙNG một mảng Rust; hai khoá chỉ khác nhau ở phía golden — ổn, nhưng tên khoá dễ hiểu nhầm là hai phép tính Rust.",
+  "Test giả lbs_khop_dat_tu_the_nguon giả định thứ tự xương sau dung trùng thứ tự nguồn (gia_rigify đã cha-trước-con); nếu đổi gia thì phép so theo chỉ số sẽ sai lặng lẽ — nên tra theo tên.",
+  "sang_chuyen_dong: ghi xoay/tịnh tiến bằng get_mut (bỏ qua im lặng nếu ô ngoài) — ChuyenDong::nghi bảo đảm đủ ô nên chỉ là phòng thủ; chấp nhận.",
+]
+ghi_chu = """
+- Không unwrap/panic ngoài test. Dòng ≤ 300, hàm sang_chuyen_dong 27 dòng. Tên không dấu.
+- Meta 'nguon' ghi dạng JSON chuỗi "\\"tu_the newcharmorph\\"" (Python ghi chuỗi thô) — nhất quán với ChuyenDong.meta Rust.
+"""
+
+[so_do]
+cargo = { test = "81 passed; 0 failed; 4 ignored; EXIT 0", clippy = "EXIT 0" }
+khoa_dat = "26/26"
+lech_golden_max = { xoay_rad = 5.979e-8, tinh_tien = 2.183e-11, dinh_lbs = 5.346e-7, dinh_dat_tu_the = 5.434e-7, dinh_nghi_mau = 5.96e-8 }
+goc_lon_nhat_do = [35.0, 39.78, 40.0, 38.56, 40.0]
+doc_lap = { xoay_vs_golden = 1.93e-13, tinh_tien_vs_golden = 1.11e-16, fk_lbs_toi_vs_dat_tu_the_max = 6.49e-8 }
+dong = { tu_the_doi = 55, thu = 54, vang = 76 }

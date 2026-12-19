@@ -1,0 +1,27 @@
+KIỂM GIẢ THUYẾT ĐẦU MẪU (chỉ đo, không sửa crates/*/src). Test: crates/xuong-app/tests/chan_toc_dau_mau.rs (#[ignore], ~25 s).
+Mốc python: ngoai/_cong_cu_toc/moc_dau_mau.py -> _log/dot_1812g/chan_toc/moc_dau_mau.json. Bảng từng kiểu/ứng viên: ke_hoach/bao_cao/dot_1812d/chan_toc_dau_mau_bang.txt.
+Ảnh: _log/dot_1812g/chan_toc/to_ung_vien.png (script ghep_to_ung_vien.py; ảnh rời u0/ u15/ u26/; zoom_tmp.png là ảnh nháp phóng to).
+KẾT LUẬN: giả thuyết ĐÚNG MỘT PHẦN. Mặt đầu mẫu đúng là nằm thấp hơn (mắt 15,3 mm, cằm 17,9 mm; đỉnh chỉ lệch 1,5) nên giải thích ~15 trong ~26 mm
+ thiếu của nhóm chân tóc rõ; phần còn ~10 mm và độ tản 33 mm giữa các kiểu thì KHÔNG phải do mặt (kiểu nào cũng tự có chân tóc riêng).
+- Ứng viên m1 = lech_mat = +15,3 mm: nhóm rõ (25 kiểu) mep trung vị 39,4 (đích 50, còn thiếu 10,6), min 16,5, max 57,6, p10 22,1, p90 54,1.
+- Ứng viên m2 = 50 − trung vị nhóm rõ (24,1) = +25,9 mm: trung vị 48,7, min 27,1, max 62,8, p10 32,7, p90 59,8 (độ tản p10..p90 = 27 mm, ở m0 là 35: một mức nền
+  chung chỉ thu được tản ~27 mm, KHÔNG về 50 cho từng kiểu). m3 không có: helper-hair của base.obj không có mép chân tóc (mép giữa trán ở y ngang cằm).
+- Hai ứng viên lệch nhau 10,6 mm (>8) nên đã chụp cả hai. m2 là mức dựa số tóc, m1 là mức dựa số mặt: chênh 10,6 = phần chân tóc tự nhiên của họ.
+SỐ ĐẦU MẪU SAU KHI ĐẶT (ma trận ma_tran_dau_mau như app: co 0,1066 đều, quay ~0,16°, dời y +0,843 m): mm so với mép trên lông mày NV
+ | mắt: mẫu −36,6 / NV −21,3 (lech_mat +15,3) | đỉnh: +91,7 / +93,2 (lech +1,5) | cằm −157,2 / −139,3 (lech +17,9)
+ | khoảng mắt→đỉnh: mẫu 128,3 / NV 114,4, tỉ số 1,121 (mặt mẫu dài hơn 12 % từ mắt tới đỉnh; mắt nằm ở 0,483 chiều cằm→đỉnh của mẫu).
+ (mắt = tâm cầu mắt; joint-l/r-eye trùng helper-l/r-eye tới 0,1 mm. Đầu mẫu không có nhóm lông mày: nhóm có = eye, hair, head, jaw, neck.)
+NHÓM CHÂN TÓC RÕ (|mep−sat|<=2 và mep>=0, họ đầu mẫu): 25 kiểu — long01 24,3; culturalibre_01 24,1; daisy 33,6; hazel 6,7; cult_17 4,5; curly2 7,8; curly 7,9;
+ strawberry_cloud 8,0; ponytail01 33,6; bun_brown 34,9; blunt_bob 25,1; curled_under_bob 41,3; inverted_bob 23,3; short_daisy 33,6; chinesebob 1,2; short04 35,7;
+ short01 39,1; cult_02 15,1; cult_05 10,7; braided_rows 14,8; micky_afro 12,9; afro01 23,4; anime 39,8; wig_bun 46,0; wig_bow_tie 43,5.
+NHÓM CÓ MÁI (họ, mep0<0, 35 kiểu; đích mái 0..+10): m0 trung vị −15,7; m1 −0,5 (max 14,3); m2 +10,2 (max 25,0, min −111 là tóc buông phủ mặt).
+2 KIỂU CŨ (không qua đầu mẫu): mep m0 white +5,3 / ponytail_zhairezt +8,6; m1 +20,7 / +23,9; m2 +31,3 / +34,5 (vẫn thiếu 18–45 mm: không có lý do chung).
+MÉO (nang_va_day thẳng, không kẹp): m0 0 lật; m1 tổng 92 tam giác lật; m2 tổng 102. 5 kiểu tệ nhất m2: culturalibre_hair_14 (49 lật, giãn cạnh 2,70), bob01 (15 lật, 9,53),
+ o4saken_curly01 (14, 5,58), braided_rows (6, 1,45), short_side_do (5, 1,36). Ở m1 culturalibre_hair_14 56 lật giãn 29,8 và bob01 10 lật giãn 15,8 (cạnh giãn mạnh = đỉnh bị đẩy khỏi da kéo dài tam giác).
+ Còn lại <=2 kiểu ở mức vài tam giác; mái bằng không lật.
+ẢNH (8 kiểu, 0 / +15,3 / +25,9): mái bằng (katherine, straight_bangs, blunt_bob_with_bangs): mái vẫn là mái, dời nguyên khối lên, không bóp méo; ở 0 mái trùm mắt, ở +15 lộ mắt
+ chỉ một phần, ở +26 mái nằm ngang đến trên lông mày, lộ rõ mắt; dưới mái có dải da lộ nhẹ (bóng tối) nhưng không thủng. ponytail01: ở 0 chân tóc quá thấp, lộ đốm da rỗ
+ do tóc mỏng; +15 chân tóc đẹp, tự nhiên; +26 trán cao hơn, hơi lộ "chữ M" thái dương. short01/short03/long01/culturalibre_01: +15 trông tự nhiên; +26 trán hơi cao nhưng vẫn
+ trong tầm chấp nhận; ở thái dương thấy gập nhẹ và vệt da lộ cạnh tai ở short01 +26. Ảnh nhỏ nên chưa kiểm được khe tóc–da cỡ mm.
+CHƯA ĐO: mức nền giữa 15 và 26 (vd. 20) và tác dụng lên khe thái dương bằng số; xác nhận định lượng mái lộ da dưới mái; kiểu có xương / đung đưa; cách đo "mắt" của nhân vật
+ (trọng tâm đỉnh cầu mắt) khác helper-eye mẫu chút ít; mép trên lông mày lấy p99 sợi (±2 mm); 5 kiểu tệ nhất chỉ xét hình học, chưa chụp.

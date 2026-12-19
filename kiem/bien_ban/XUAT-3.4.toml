@@ -1,0 +1,34 @@
+id = "XUAT-3.4"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = [
+  "crates/xuong-vrm/src/bieu_cam.rs (86 dòng)",
+  "crates/xuong-vrm/tests/bieu_cam.rs (99 dòng)",
+]
+chat_luong = "Cả crate xuong-vrm: file dài nhất src/gia.rs 194 dòng, lib.rs chỉ //! + pub mod, hàm dài nhất < 100 dòng (xuong-kiem co: 0 lỗi, 0 cảnh báo); gia.rs (dữ liệu giả) tách khỏi kieu.rs (interface); không unwrap/panic trong mã chạy thật (chỉ .expect trong gia.rs với dữ liệu cố định), mọi đầu vào sai trả LoiXuat; thuật toán tuyến tính theo số xương/đỉnh, không cấp phát đáng ngờ."
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-vrm -- --nocapture --test-threads=1   (7 file test: 7+4+6+4+4+4+4+5 pass)",
+  "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh test --offline -p xuong-kiem-vrm -- --nocapture --test-threads=1   (17+3+9+12+14+13+9 pass)",
+  "target/debug/xuong-kiem.exe co crates/xuong-vrm ; target/debug/xuong-kiem.exe co crates/xuong-kiem-vrm",
+  "TỰ ĐO (a): crate nháp C:/Users/Ryzen/AppData/Local/Temp/claude/s/607002077361/scratchpad/kiem_dot/vrm_dc (path-dep xuong-vrm + xuong-kiem-vrm + xuong-xuat + xuong-glb + xuong-vang + xuong-dong-nhap; CARGO_TARGET_DIR trong thư mục nháp; cargo run --offline [--release] --bin vrm_dc ; ... -- bien ; target/release/kiemvrm.exe <file.vrm> --json)",
+]
+ly_do = "Tiêu chuẩn: 18 preset VRM có ≥1 bind; 52 ARKit trong custom; kiem-vrm nhóm biểu cảm 0 lỗi. ĐẠT cả ba vế. Test day_du_18_preset_va_52_arkit assert (preset_co_bind, arkit_trong_custom, sai_chi_so) = (18, 52, 0) và p.len()=18, c.len()=52; ca lỗi đầu vào (9 ca: preset sai tên, custom trùng tên preset, tên trùng, nút gạt không có, weight ngoài [0,1], bind trùng…). Tự đo ghép: NhanVat giả có 70 nút gạt (18 preset + 52 ARKit đúng tên ARKit) → BoXuatVrm::xuat → kiem-vrm: 0 lỗi, 0 cảnh báo (nhóm BC_*: BC_TEN_LA, BC_BIND_NODE, BC_BIND_TARGET, BC_WEIGHT, BC_GHI_DE, BC_VAT_LIEU đều 0). Người thật (nguoi_k8 không có nút gạt thật trong golden; người kiểm gắn 18 nút gạt tổng hợp đúng tên preset): 0 lỗi biểu cảm. Chưa kiểm: bảng biểu cảm thật từ MAT-7.4 do app truyền vào (ngoài phạm vi, tiêu chuẩn nói test bằng gia)."
+
+loi_chan = [
+]
+loi_khong_chan = [
+]
+ghi_chu = [
+  "Chỉ bind theo tên nút gạt (không bind material/texture transform): đủ cho VRM 1.0 morphTargetBinds.",
+  "Bộ ghi xuong-vrm và bộ kiểm xuong-kiem-vrm trước đây CHƯA từng chạy với nhau (hai crate không phụ thuộc nhau). Lần này người kiểm ghép bằng crate nháp: BoXuatVrm::xuat (gia nhan_vat_t/nhan_vat_a/thiếu mắt + người thật nguoi_k8, nguoi_phu dựng từ golden vang/xuat qua code chép từ xuong-xuat/tests/xuat_b_chung; tên xương Blender gán TenVrm bằng xuong_dong_nhap::ten_xuong::anh_xa_ten + goc→hips) rồi xuong_kiem_vrm::chay::kiem_byte.",
+]
+
+[so_do]
+cargo_test_xuong_vrm_bieu_cam = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+DO = "arkit_trong_custom=52; bind_sai_chi_so=0"
+kiem_vrm_18_preset_52_arkit = "0 lỗi / 0 cảnh báo"
+kiem_vrm_bieu_cam_nguoi_that = "0 lỗi BC_*"
+ghep_gia_t_a_thieu_mat = "3 file .vrm giả (26428 / 28348 / 27844 byte): kiem-vrm 0 lỗi, 0 cảnh báo cả 3; mã thoát 0"
+ghep_nguoi_that_nguoi_k8 = "2790084 byte; kiem-vrm 4 lỗi, 100% mã HUM_KHONG_TU_THE_T (leftUpperArm 16.2°, leftLowerArm 17.7°, rightUpperArm 16.2°, rightLowerArm 17.7°; ngưỡng 5°); các nhóm glTF/meta/biểu cảm/lò xo: 0 lỗi"
+ghep_nguoi_that_nguoi_phu = "2916560 byte; kiem-vrm 4 lỗi, 100% HUM_KHONG_TU_THE_T (cùng 4 chỗ)"

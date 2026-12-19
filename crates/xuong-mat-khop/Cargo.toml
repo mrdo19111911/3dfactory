@@ -1,0 +1,24 @@
+[package]
+name = "xuong-mat-khop"
+version.workspace = true
+edition.workspace = true
+description = "Miền MẶT: khớp bảng lái theo L3, hình sửa, phối hợp"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-mat = { path = "../xuong-mat" }
+xuong-mat-hinh = { path = "../xuong-mat-hinh" }
+# Gương đỉnh (`doi_xung::guong_dinh`) để ép nghiệm gương cặp L/R; test dữ liệu thật dựng xương + trọng số MAT-4.x.
+xuong-mat-xuong = { path = "../xuong-mat-xuong" }
+# `dung_mat_game` (2026-12-15): 8 vùng mặt + gỡ cặp môi cài (dời từ test MAT-7.2), kiểu `DuLieuMat` của NGUON.
+xuong-mat-vung = { path = "../xuong-mat-vung" }
+xuong-nguon.workspace = true
+# `gan_mat_game` (2026-12-15): thêm xương mặt vào khung bằng `trong_so::noi_xuong` (xuong-phu chỉ dựa xuong-kieu + glam).
+xuong-phu = { path = "../xuong-phu" }
+
+[dev-dependencies]
+# Test dữ liệu thật (MAT-6.1): đọc golden qua xuong-vang (crate nội bộ).
+xuong-vang.workspace = true
+# Example `mat_cuoi_glb` (GLB người nguoi_k8 mặt cười cho KIEM-3.1): tách/ghép GLB qua API công khai `xuong_glb::kieu`.
+xuong-glb = { path = "../xuong-glb" }

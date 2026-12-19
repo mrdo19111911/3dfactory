@@ -1,0 +1,15 @@
+[package]
+name = "xuong-hinh-sua"
+version.workspace = true
+edition.workspace = true
+description = "Hinh sua theo tu the (pose-space corrective): kich = goc lac khop, noi suy RBF Gauss, sinh hinh dich, nuong trong so"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-da = { path = "../xuong-da" }
+xuong-phu = { path = "../xuong-phu" }
+xuong-do-da = { path = "../xuong-do-da" }
+
+[dev-dependencies]
+xuong-vang.workspace = true

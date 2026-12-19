@@ -1,0 +1,27 @@
+TEST-A (log: _log/testA/*.log). TRUOT MOI: 0
+BANG
+xuong-goi      qua 30 / truot 0 / bo qua 1 (so voi moc c2: 30/0/1, khong doi)
+xuong-anh-sang qua 5 / truot 0 / bo qua 0 (crate moi)
+xuong-chia     qua 14 / truot 0 / bo qua 1 (test do gio t11_do_gio_120k, chay rieng: qua) (crate moi)
+xuong-bang     qua 193 / truot 0 / bo qua 1 (moc c2: 187/0/1, +6)
+xuong-ve       qua 278 / truot 0 / bo qua 3
+  moc_b0: wgsl_ghep_trung_moc QUA (tests/moc_b0.rs chi co 1 test); test moc thu hai dt_cong_don_dung_tung_bit_moc_giay QUA.
+  Cac test hay chap chon/da biet (ung_dung_dung_nhieu_khong_bi_thu_hoi, kho_anh::tai_4096_duoi_150ms, vl_toc) deu QUA lan nay.
+(Tong "test result" la cong cac dong ok ... 0 failed cua tung crate; khong co dong FAILED nao.)
+
+BANG TRUOT: khong co.
+
+CANH BAO (cargo check --tests): xuong-ve 0, xuong-chia 0, xuong-anh-sang 0, xuong-bang 1 (da biet, khong moi):
+  warning: variable does not need to be mutable --> crates\xuong-bang\tests\kiem_gd_3_5.rs:63:13  (let mut xem = ...)
+
+TEP > 300 DONG: khong co (xuong-chia, xuong-anh-sang, xuong-ve/src, xuong-bang/src, xuong-app/src).
+
+SO DO xuong-chia (t11_do_gio_120k, vao 120050 tam giac / 61254 dinh):
+goc 15, 1 luot: lap_bang 19.9 ms, dat_dinh 0.16 ms, tam ->126633, dinh ->64562
+goc 15, 2 luot: lap_bang 33.8 ms, dat_dinh 0.16 ms, tam ->126729
+goc 15, 3 luot: lap_bang 45.3 ms, dat_dinh 0.16 ms, tam ->126729
+goc 5,  1 luot: lap_bang 38.2 ms, dat_dinh 3.65 ms, tam ->296542, dinh ->150138
+goc 5,  2 luot: lap_bang 92.3 ms, dat_dinh 6.55 ms, tam ->451848, dinh ->227936
+goc 5,  3 luot: lap_bang 137.3 ms, dat_dinh 6.59 ms, tam ->455102, dinh ->229565
+(canh 3+ = 0, huong lap = 0 o moi dong)
+Luu y: da lo chay song song 2 lenh cargo (anh-sang va chia) mot lan; khong anh huong ket qua.

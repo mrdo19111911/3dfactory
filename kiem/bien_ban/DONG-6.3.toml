@@ -1,0 +1,95 @@
+id = "DONG-6.3"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-dong-nhap --test ten_xuong",
+  "cargo test -p xuong-dong-nhap --test khung",
+  "cargo test -p xuong-dong-nhap --test kiem_6_3 -- --nocapture --test-threads=1   (test cua agent kiem, tu viet)",
+  "PowerShell: LastWriteTime + so dong moi file trong crates/xuong-dong-nhap (tru target)",
+  "doc src/ten_xuong.rs doi chieu KIEN_TRUC muc 3 va 03_chuyen_dong.md muc 3 (chu ky anh_xa_ten)",
+]
+
+[so_do]
+test_tac_gia_ten_xuong = "8/8 qua"
+test_khung = "2/2 qua"
+test_kiem_6_3 = "5/5 qua"
+bo_mau_chuan = { mixamo_tien_to = 65, mixamo_khong_tien_to_kem_mat = 67, cmu_cgspeed = 31, rigify_def = 111, vroid = 68 }   # so ten moi bo
+xuong_bat_buoc_sai = 0            # 15/15 x 5 bo, va x 2 bien the (dao nguoc; phai truoc trai + HOA/thuong xen ke) = 15 lan chay
+ten_la_lot_vao_map = 0            # moi ten danh dau L (HeadTop_End, Toe_End, HandX4, HipJoint, Neck1, DEF-*.001 xoan, pelvis, breast, palm, mat Rigify, J_Sec_*, Root...) deu nam trong danh sach khong nhan ra
+lech_tuy_chon = 0                 # vai, Chest/UpperChest/Neck, ngon 3 dot, ngon chan, mat VRoid/Mixamo, Jaw Rigify: dung het
+hai_tenvrm_cung_chi_so = 0
+danh_sach_la_dung_phan_bu_thu_tu_goc = true
+doan_xoan_rigify_chiem_cho = 0    # ke ca khi DEF-upper_arm.L.001 dung TRUOC DEF-upper_arm.L
+rong_unicode_panic = 0            # [], "", "腰", "Ñandú", "левая_рука", "J_Bip_L_Händ", "éfemur", "🦴", "l", "Left", "R_", "DEF-", "mixamorig:"
+dong_src_ten_xuong = 181          # < 200
+dong_tests_ten_xuong = 183
+ham_dai_nhat = 43                 # tach(); bang() 28, anh_xa_ten 18
+file_ngoai_muc_bi_sua = "khong thay: Cargo.toml, lib.rs, kieu.rs giu moc 14:17:52 (khung 0.2). gia.rs sua 14:30:54 (sau ten_xuong.rs 14:28:29) - thuoc muc khac, khong quy cho 6.3"
+
+ly_do = "Ca 4 bo ten mau chuan (Mixamo co va khong tien to, CMU cgspeed/MotionBuilder, Rigify DEF- du doan xoan/ngon/mat, VRoid J_Bip_ kem J_Sec_ toc/nguc/vay va J_Adj_ mat) do agent kiem tu viet: 15/15 xuong VRM bat buoc anh xa dung chi so, ca khi dao thu tu, phai truoc trai, HOA/thuong lan lon. Ten la deu vao danh sach khong nhan ra, dung thu tu goc. Trai/phai khong lan. Khong hai TenVrm cung chi so. Doan xoan Rigify khong chiem cho xuong chinh. Ten giong mot phan (LeftHand/LeftHandIndex1, Spine/Spine1, LeftArm/LeftForeArm, LeftToeBase/LeftToe_End) dung. Rong/Unicode khong panic. File 181 dong, ham dai nhat 43 dong. Test tac gia 8/8, khung 2/2."
+
+luu_y = """
+Diem yeu ngoai tieu chuan pass (do bang test tham_khao_bo_phu trong tests/kiem_6_3.rs, chi in, khong assert):
+1. RIGIFY KEM XUONG DIEU KHIEN (nghiem trong nhat cho DONG-6.4/6.5): neu BVH xuat ca rig Rigify (co xuong control
+   `hips`, `chest`, `neck`, `head`, `shoulder.L`), luat uu tien "trung y het ten VRM chuan thang truoc" lam control
+   thang DEF-: Hips -> `hips`, Head -> `head`, Chest -> `chest`, Neck -> `neck`, LeftShoulder -> `shoulder.L`.
+   Goi y: khi danh sach co ten DEF-, chi nhan ten DEF- (hoac bo ten khong tien to khi co ho DEF-).
+2. CMU ASF tho: `root` (hong trong ASF) khong nhan ra -> thieu Hips. Tac gia dung `hip` cho bo ASF. Cac ten ASF
+   khac dung (lfemur, ltibia, lfoot, ltoes, lowerback/upperback/thorax/lowerneck, lclavicle, lhumerus, lradius,
+   lwrist). Nen them `root` -> Hips CO NGU CANH (khi co lowerback/lhipjoint), vi Rigify cung co `root` khong phai hong.
+3. CMU ban DAZ-friendly (hip, abdomen, chest, lCollar, lShldr, lForeArm, lHand, lThigh, lShin, lFoot): chi nhan
+   hip/chest/neck/head/lFoot; thieu 11 xuong bat buoc. Khong thuoc 4 bo mau (03_chuyen_dong ghi CMU/MotionBuilder).
+4. Tien to `mixamorig1_` (dau gach duoi kem so) khong nhan ra gi; `mixamorig:`, `mixamorig1:`, `mixamorig_` thi dung.
+5. Diem yeu tac gia tu khai: Rigify cot song khac 7 dot (ban do co dinh .001-.006); Rigify khong tien to DEF-
+   (`upper_arm.L`, `spine.006` - goc `spine006` co trong bang nen nhan duoc ca khi khong DEF-, rieng `spine` khong
+   DEF- -> Spine thay vi Hips); CMU viet tat `LThumb`/`LHipJoint` (khong nhan ra - hop ly, khong bat buoc);
+   mat Rigify (ORG-eye khong nhan; DEF-eye.L neu co se -> LeftEye). Khong cai nao lam sai xuong bat buoc cua 4 bo mau.
+6. tests/kiem_6_3.rs cua agent kiem dai 306 dong (file test, vuot tran 300 6 dong) - khong thuoc file cua muc.
+"""
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-nhap --test ten_xuong
+warning: unused workspace dependency `xuong-nguon`
+warning: workspace (manifest) generated 1 warning
+    Blocking waiting for file lock on build directory
+   Compiling xuong-dong-nhap v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-dong-nhap)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.00s
+     Running tests\\ten_xuong.rs (target\\debug\\build\\xuong-dong-nhap/5519039f4e9e3027\\out\\ten_xuong-5519039f4e9e3027.exe)
+running 8 tests
+test chuan_hoa_moi_dang_ben ... ok
+test uu_tien_chinh_xac_roi_som_nhat ... ok
+test bo_cmu_asf ... ok
+test bo_cmu_motionbuilder ... ok
+test bo_vroid ... ok
+test bo_rigify ... ok
+test bo_mixamo ... ok
+test ten_vrm_chuan_khu_hoi_du_55 ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo test -p xuong-dong-nhap --test khung
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.66s
+     Running tests\\khung.rs (target\\debug\\build\\xuong-dong-nhap/b02f621ddec9b560\\out\\khung-b02f621ddec9b560.exe)
+running 2 tests
+test bvh_khu_hoi_chay ... ok
+test ten_gan_sau_nhap_chay ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo test -p xuong-dong-nhap --test kiem_6_3 -- --nocapture --test-threads=1
+running 5 tests
+test bon_bo_mau_chuan ... [Mixamo mixamorig:] 65 tên; lỗi bắt buộc 0, lỗi khác 0, lệch tuỳ chọn 0: []
+[Mixamo không tiền tố + mắt] 67 tên; lỗi bắt buộc 0, lỗi khác 0, lệch tuỳ chọn 0: []
+[CMU cgspeed/MotionBuilder] 31 tên; lỗi bắt buộc 0, lỗi khác 0, lệch tuỳ chọn 0: []
+[Rigify DEF-] 111 tên; lỗi bắt buộc 0, lỗi khác 0, lệch tuỳ chọn 0: []
+[VRoid] 68 tên; lỗi bắt buộc 0, lỗi khác 0, lệch tuỳ chọn 0: []
+ok
+test dao_thu_tu_va_hoa_thuong ... (8 dong: Mixamo/CMU/Rigify/VRoid x {đảo ngược, phải trước + HOA/thường}: lỗi bắt buộc 0, lỗi khác 0, lệch tuỳ chọn 0)
+ok
+test rong_unicode_va_tra_le ... ok
+test ten_giong_mot_phan ... ok
+test tham_khao_bo_phu ... [THAM KHẢO CMU ASF thô (root)] bắt buộc sai ["Hips: mong `root`, được None", "thiếu xương bắt buộc Hips"]; khác []; tuỳ chọn []
+[THAM KHẢO CMU DAZ-friendly] bắt buộc sai [Spine, Left/Right UpperArm, LowerArm, Hand, UpperLeg, LowerLeg: 11 xương]; tuỳ chọn [LeftShoulder, RightShoulder]
+[THAM KHẢO Rigify kèm xương điều khiển] bắt buộc sai ["Hips: mong `DEF-spine`, được Some(\\"hips\\")", "Head: mong `DEF-spine.006`, được Some(\\"head\\")"]; tuỳ chọn ["Chest: mong `DEF-spine.002`, được Some(\\"chest\\")", "Neck: mong `DEF-spine.004`, được Some(\\"neck\\")", "LeftShoulder: mong `DEF-shoulder.L`, được Some(\\"shoulder.L\\")"]
+[THAM KHẢO Mixamo tiền tố mixamorig1_] bắt buộc sai [15/15 xương bắt buộc: None]
+ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+"""

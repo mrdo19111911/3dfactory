@@ -1,0 +1,58 @@
+REVIEW B0 + D29 (chỉ đọc; không chạy cargo/exe)
+Tóm tắt: NẶNG 0 · VỪA 2 · NHẸ 5.
+
+========== PHẦN 1: B0 (dời mã ánh sáng) ==========
+KẾT LUẬN: hành vi KHÔNG lệch so với bản gốc. Đã tự kiểm:
+- Dựng lại chung.wgsl / toc.wgsl bằng cách thay dòng `//#chen den_*\n` bằng den_kieu/den_ham/den_toc.wgsl rồi so với bản sao lưu: TRÙNG TỪNG BYTE cả hai (python so bytes). Không có ký tự CR trong 5 tệp wgsl liên quan.
+- den.rs của xuong-anh-sang so với xuong-ve/src/den.rs cũ (dòng 18–160): chỉ khác (a) dong_goi nhận `troi_dat` thay `&Nen` (b) den_bong chép từ bong.rs. Thân hàm, hằng, SH9, K_SH, thứ tự phép tính: y hệt. Den + Default: y hệt vat_lieu.rs cũ. goi.rs: y hệt goi/anh_sang.rs cũ (chỉ đổi đường include_str và dòng expect).
+- Re-export: xuong_ve::den còn đủ SO_DEN_TOI_DA, O_MOI, SO_THUC, CO_ANH_SANG, HE_SO_TROI, SH9, GOC_XOAY_MOI_TRUONG, he_so_moi_truong, do_roi_moi_truong, den_gpu, ghi_moi_truong, den_bong, + kieu_moi, troi_dat, dong_goi(&Nen) ở lại. kieu::Den, bong::den_bong, app anh_sang::AnhSangCanh, goi::anh_sang::* vẫn có. Không thấy tên nào mã/test cũ dùng mà thiếu.
+- Chỉ MỘT kiểu Den / GoiDen / AnhSangCanh (grep struct toàn workspace). glam cùng bản workspace nên Vec3 trùng kiểu. Không còn bản chép của so_trong_khoang (xuong-goi giữ một bản; app `pub use`).
+- 47 chỗ `..Den::default()` ở tests: đã so từng dòng diff (--strip-trailing-cr) — chỉ thêm `, ..Den::default()`, mọi giá trị giữ nguyên. Tệp vat_lieu.rs bản cũ là CRLF, bản mới LF (chỉ khác xuống dòng, không đổi nội dung ngoài khối Den).
+- Test: unit test dong_goi chia lại sang xuong-anh-sang (đủ ca, thêm test den_bong); phần `troi_dat(Nen::default())==TROI_CU` ở lại xuong-ve (den.rs test mới). Không thấy test nào bị bỏ mà không có bản tương đương.
+- Chiều phụ thuộc: xuong-anh-sang chỉ phụ thuộc glam, serde, toml, xuong-goi (xuong-goi chỉ serde+toml). Không xuong-ve/app/bang/wgpu/egui. Đúng.
+- Gói nhúng: include_str! của đèn trỏ crates/xuong-anh-sang/goi_mac_dinh (cmp 3 tệp trùng bản app). Không còn include_str! nào trỏ xuong-app/goi_mac_dinh/anh_sang. Test so gói nhúng ở xuong-app/src/goi/mod.rs vẫn có nghĩa (so thư mục xuong-anh-sang/goi_mac_dinh với MAC_DINH; loại anh_sang được bỏ khỏi so thư mục cũ).
+
+Cơ chế chèn shader (shader_nong.rs:35 chen_den; thay chuỗi `//#chen X\n` trên văn bản đã ghép):
+Các ca nạp nóng — kết quả:
+ a) chung.wgsl CŨ (đủ mã đèn, không dấu) : không có dấu → không chèn; den_* bị bỏ qua; shader chạy như xưa. Không khai trùng struct. OK.
+ b) chung.wgsl MỚI + thiếu den_*.wgsl : `lay` rơi về bản nhúng → ghép đúng. OK.
+ c) toc.wgsl cũ (hàm den_toc nằm sẵn) + chung nhúng/mới: không có dấu den_toc, không trùng. OK. toc.wgsl mới + chung cũ: den_toc dùng TiaDen đã có trong chung cũ → OK.
+ d) den_ham.wgsl hỏng cú pháp: bat_loi bắt trong error scope → Err("den_ham.wgsl: …"), ống cũ giữ nguyên (tep_nghi chỉ tệp khác bản nhúng; danh sách tệp của ve_vl_nong.rs:36 và nen.rs:130 đã gồm den_kieu/den_ham/den_toc). OK.
+ e) dấu xuất hiện 2 lần: cả hai bị thay → khai trùng struct → lỗi validation, báo "chung.wgsl: …"; không sập, giữ shader cũ. OK.
+ f) dấu nằm trong chú thích / có khoảng trắng cuối / CRLF: xem phát hiện N1.
+Thông báo lỗi vẫn chỉ đúng tệp (tep_nghi), kể cả tệp đèn mới. Số dòng trong thông điệp wgpu tính trên văn bản đã ghép (như trước B0, không đổi).
+
+---- N1 (NHẸ, CHẮC về cơ chế, hiếm gặp) shader_nong.rs:36
+Kịch bản: thư mục XUONG_SHADER_DIR có chung.wgsl/toc.wgsl MỚI nhưng lưu CRLF (sửa bằng trình soạn Windows; kho đã có tệp CRLF, ví dụ vat_lieu.rs cũ). `//#chen den_kieu\r\n` không khớp `\n` → dòng dấu thành chú thích, struct AnhSang không khai → lỗi "chung.wgsl: …" mỗi lần dựng; ngay cả bản NHÚNG hỏng nếu ai lưu chung.wgsl CRLF (khi đó moc_b0 đỏ). Cũng: dấu viết liền sau chữ khác trên cùng dòng (`// x //#chen den_ham\n`) bị thay giữa dòng → phần struct/hàm thành mã thật, trùng khai.
+Sửa nhỏ nhất: so khớp cả `//#chen X\r\n` (thay thêm một lượt), hoặc chuẩn hoá `s.replace("\r\n","\n")` trước khi chèn trong chen_den.
+
+---- N2 (NHẸ, CHẮC) xuong-app/goi_mac_dinh/anh_sang/** còn nguyên bản chép cũ, không ai đọc nữa (test chủ động bỏ qua). Sửa tay ở đó âm thầm vô tác dụng. Sửa nhỏ nhất: xoá thư mục (cần người dùng đồng ý) hoặc thêm test cmp hai bản.
+N3 (NHẸ) chú thích "9 tệp" ở xuong-app/src/goi/shader.rs (dòng 2, 12) đã lỗi thời (SHADER_NONG = 12).
+
+========== PHẦN 2: D29 (mượn lại vật liệu) ==========
+Đã soi, không thấy:
+- Dữ liệu từ công cụ ngoài: chỉ số duy nhất đọc từ tệp để đánh chỉ số là `g.vat_lieu` (u32) và chỉ số ảnh. thieu_anh dùng `.get(i)`; `ra.vat_lieu[i]` (muon_mau.rs:58,75–76) chỉ với i ∈ thieu (đã kiểm cận); `vao.vat_lieu.get(j)`; chep_anh dùng `.get(i)?` (ảnh lỗi chỉ số → bỏ chỉ số, không panic); `ra.len() as u32 - 1` sau push ≥ 1 nên không tràn. Không unwrap, không vòng lặp không chặn (O(thiếu × số vật liệu)).
+- Chỉ số ảnh: mang_sang đổi chỉ số qua bảng `bang` (mỗi ảnh vao chép một lần, dùng chung giữa các vật liệu) — đúng; anh_phap/anh_kim_nham cũng được dời. Ảnh trong ra không bị chép trùng. `cu` (vao.glb đọc lại) bị thả ngay sau khối if (không giữ bộ nhớ).
+- Vật liệu ĐÃ có anh_mau: không bao giờ vào danh sách thiếu → giữ nguyên (test co_anh_rieng_thi_giu).
+- K13–K16: cong_cu.rs chỉ thêm `pub mod muon_mau;`; luot.rs chỉ đổi chỗ đọc glb ra (doc_ra) — cờ huỷ, ra_glb chỉ khi loại glb, so sánh du_an/nguon_doi không đổi. Lỗi mượn màu (đọc vao.glb lỗi) bị nuốt `if let Ok` → vẫn nhận lưới. Hành vi K13–K16 không đổi.
+
+---- D1 (VỪA, CHẮC) muon_mau.rs:67–79 (bước 2 theo vị trí) — nhiều phần lưới dùng CHUNG một vật liệu thiếu ảnh
+Kịch bản: công cụ chỉ ghi hình học (đúng ca D29 nhắm tới): mọi primitive không vật liệu → xuong-glb/doc/mod.rs:58–61 gán TẤT CẢ vào MỘT vật liệu "mac_dinh". (Hoặc công cụ dùng một vật liệu "Material" cho cả thân.) Tên không khớp bên gửi → vào bước 2; số phần lưới bằng nhau (công cụ giữ nguyên primitive) → phần 0 mượn vật liệu của phần 0 bên gửi (ví dụ da), rồi `sot.retain(k != i)` loại i khỏi sot ⇒ phần 1,2,… (áo, tóc, mắt) cùng chỉ số i nên bỏ qua. Kết quả: TOÀN BỘ nhân vật mang vật liệu của phần đầu (cả người một màu da / ảnh da), và dòng báo vẫn nói "Đã lấy lại màu cho 1/1". Ảnh sai nhưng nhìn như thành công.
+Sửa nhỏ nhất: ở bước 2, chỉ mượn khi vật liệu i của ra chỉ được đúng MỘT phần dùng (đếm số nhóm trỏ tới i), hoặc nếu các phần cùng i mà vật liệu bên gửi khác nhau thì bỏ qua (không mượn). Thêm test: ra 2 phần cùng vật liệu "mac_dinh", vao 2 phần vật liệu khác nhau → (0, 1) và ra không đổi.
+
+---- D2 (VỪA, CHẮC về mã) luot.rs:150–158 + cong_cu.rs:155–157 — dòng báo sai khi không tự thay nhân vật (K13)
+Kịch bản: bấm Chạy, đổi nhân vật trong lúc chờ (hoặc doi_nguon chạy) → lưới về, nguon_doi/du_an khác → app KHÔNG thay nhân vật, ghi "DA_DOI_NHAN_VAT … Mở tệp kết quả bằng Mở tệp." và đứng ngay dưới là "Đã lấy lại màu cho n/m vật liệu từ nhân vật cũ". Việc mượn chỉ làm trong bộ nhớ của luồng nền; tệp kết quả trên đĩa không đổi, nên người dùng làm theo hướng dẫn (Mở tệp) sẽ thấy nhân vật TRẮNG, trái với dòng vừa đọc. Tương tự khi bấm Huỷ sau khi plugin thoát (nguon bị bỏ, dòng mượn vẫn còn trong van_ban).
+Sửa nhỏ nhất: trong nhan_ket_qua_cong_cu, khi không gọi doi_nguon (nhánh DA_DOI_NHAN_VAT hoặc kq.huy) thì bỏ dòng "Đã lấy lại màu" khỏi van_ban (ví dụ trả dòng báo trong một trường riêng KqLuot.dong_bao và chỉ ghép khi doi_nguon thật sự chạy), hoặc đổi chữ cho đúng ("chỉ áp khi tự thay").
+
+---- D3 (NHẸ, NGHI — chọn thiết kế) muon_mau.rs:25–32, 55–61 — thay nguyên vật liệu, ghi đè cả màu công cụ chủ ý đổi
+Kịch bản: công cụ đổi màu tóc/áo chỉ bằng mau_goc (không ảnh) → vật liệu không có anh_mau ⇒ "thiếu" ⇒ bị thay HẲN bằng vật liệu cùng tên bên gửi: mất màu mới, mất cả anh_phap riêng / kim_loai / nham / alpha của ra (ảnh cũ của ra thành ảnh mồ côi trong ra.anh, chỉ tốn bộ nhớ). Dòng báo vẫn nói "lấy lại màu". Chỉ nên mượn khi vật liệu ra còn ở trạng thái mặc định (mau_goc == [1;4] và không ảnh nào), vì đó mới là "công cụ không trả màu".
+Sửa nhỏ nhất: thêm điều kiện trong thieu_anh: `v.anh_mau.is_none() && v.anh_phap.is_none() && v.mau_goc == [1.0;4]`.
+
+---- D4 (NHẸ, CHẮC) muon_mau.rs:54 — khớp tên bằng `position` đầu tiên
+Tên rỗng (GLB không đặt tên → ten "" ở xuong-glb/doc/vat_lieu.rs:17) hoặc trùng ("Material"): mọi vật liệu ra cùng tên cùng nhận vật liệu ĐẦU TIÊN cùng tên bên gửi (sai màu). Sửa nhỏ nhất: bỏ qua bước 1 cho tên rỗng; nếu tên trùng ở bên gửi (hoặc ở ra) thì không khớp theo tên.
+
+---- D5 (NHẸ) kiểm thử
+- Không có test tự động cho doc_ra / dòng van_ban (báo cáo người viết cũng nêu). Test chạy thật `muon_mau_tep_that_hullyeah_don` là #[ignore] và khẳng định yếu (`anh.len() <= vao.anh.len()`, "không còn trắng" nên vật liệu bị đè bằng màu khác vẫn qua). 6 unit test thật sự kiểm kết quả cụ thể (chỉ số ảnh, số đếm, giữ nguyên) nhưng không có ca D1 (chung vật liệu), D4 (tên trùng/rỗng), chỉ số ảnh lệch (vao.anh ngắn), uv=None.
+- vao.glb nằm trong thư mục làm việc plugin, plugin có thể ghi đè/xoá → "nhân vật đã gửi" không đảm bảo; hiện lỗi đọc bị nuốt đúng, không sập. Chỉ ghi chú.
+
+Dòng báo cho người dùng: "Đã lấy lại màu cho n/m" — n đếm đúng số vật liệu thật sự đổi (so sánh m != cũ), m = số vật liệu thiếu; đúng khi không rơi vào D1/D2. Không báo gì khi mượn lỗi/không mượn được (đúng).

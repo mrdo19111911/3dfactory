@@ -1,0 +1,102 @@
+REVIEW-D (đợt 1812d) — bốn phần sửa: A Sửa-X4, B Sửa-X12, C Sửa-lót, D Sửa-nhỏ. Chỉ đọc, không chạy cargo.
+Tổng: NẶNG 0 · VỪA 3 · NHẸ 15. Mục ghi "chưa chắc" kèm cách kiểm.
+
+== LUẬT CHUNG ==
+- Mọi tệp trong phạm vi ≤ 300 dòng (tests/chia_nho_lap_lai.rs đúng 300: sát trần; tests/chia_xuat.rs đã được Sửa-sót-A
+  tách thành chia_xuat.rs 184 + chia_xuat_vua4.rs 84 + chia_xuat_chung/mod.rs 101). Không thấy hàm > 100 dòng,
+  không thêm crate ngoài, kết quả tất định (luồng gom theo chỉ số; BTreeMap cho dấu dáng).
+
+== A. SỬA-X4 (hoãn lập bảng chia nhỏ) ==
+Mục lượt 1: VỪA-1 (hoãn theo thế hệ GanDa) ĐÃ · VỪA-2 (kẹt khi Nhìn theo, bỏ Mat) ĐÃ · VỪA-3 (test yếu) ĐÃ
+(test a cổng GanDa, h chớp mắt thật, c Mat bẩn mỗi khung) · NHẸ-4 (việc thừa mỗi khung) ĐÃ.
+
+[VỪA-A1] (chưa chắc mức độ) Mặt game về muộn đổi hình nghỉ mà dấu nghỉ không đổi.
+  Tệp: ghep/mat_nguon.rs (đầu tệp, thay nv.dinh bằng lưới đã gỡ cặp môi), ung_dung_vo.rs:78-80 (co_mat_moi →
+  danh_dau_tang(Than)), ung_dung_vo.rs:114-124 (dau_hieu_nghi không chứa gì về mặt game).
+  Kịch bản: mở dự án đã Tách → bảng lập trên lưới chưa gỡ môi; ~10 s sau luồng nền xong → Than tính lại, vùng môi
+  đổi, nhưng dấu nghỉ y nguyên → bảng không lập lại → tam giác đã tách ở môi lệch hình. Kết quả phụ thuộc đồng hồ
+  (Hoàn tác trong < 10 s ra bảng khác sau 10 s) → không tất định theo thao tác.
+  Gợi ý: trộn một bộ đếm "số lần co_mat_moi" vào dấu nghỉ (hoặc coi Than tính lại do mặt mới là "đổi").
+  Cách kiểm: mở dự án Antonia có Tách, so số tam giác / bảng lúc 1 s và lúc 15 s.
+
+[NHẸ-A2] Kẹt hoãn khi GanDa lỗi sau lúc đã chốt `cho`: chia_nho_canh.rs:67-79 chỉ chốt lại khi có sự kiện; GanDa
+  lỗi (d.cho = 0) không phải sự kiện → hien < cho đến khi GanDa tính thành công. Hình hiện là hình cũ nên bảng cũ
+  vẫn khớp; chỉ hại nếu lỗi kéo dài rồi có sự kiện khác. Gợi ý: luôn áp `self.cho = self.cho.min(d.cho)`.
+[NHẸ-A3] Lỗi tầng trước (Than lỗi → bi_loi gồm GanDa) → cho = 0, hoan = false → bảng lập trên hình CŨ nhưng đóng
+  dấu nghỉ MỚI; lỗi tự hết với cùng dấu thì giữ bảng sai (có từ trước, ung_dung_vo.rs:114-124).
+[NHẸ-A4] Bảng lập trên lưới GanDa đã tạo dáng (clip / Nhìn theo eyeLook*), không hoãn theo clip (hợp đồng X-7
+  cho phép); bật Tách lúc đang phát → bảng phụ thuộc khung lúc lập, lệch với xuất (xuất chia trên hình nghỉ).
+[NHẸ-A5] Test thiếu ca: GanDa lỗi; mở dự án đang Tách; mặt game về muộn. Test h phụ thuộc thời điểm chớp
+  (đã che bằng `dang_chop || !hoan`, chấp nhận được).
+
+== B. SỬA-X12 (chia khi xuất, nhiều luồng) ==
+Mục lượt 1: VỪA-4 (test morph tự quy chiếu) ĐÃ — chia_xuat_vua4.rs dựng tham chiếu độc lập (nhóm, lap_bang,
+thứ tự đỉnh mới), so đỉnh mới ≤ 1e-6, có nút chạm 3 nguồn · NHẸ-1 (join hết luồng) ĐÃ · NHẸ-2 (số luồng) ĐÃ MỘT
+PHẦN: min(số lõi, số nguồn), không giới hạn 4.
+[NHẸ-B1] ghep/chia_xuat.rs:93-125 không giới hạn luồng → xuất nền tranh lõi với UI + tóc (D44 giữ tóc chung luồng
+  chính). Gợi ý: .min(4) hoặc số lõi − 1.
+[NHẸ-B2] chia_xuat_rap.rs:102-143 `map_or(4, ..)` còn chia_xuat.rs `map_or(1, ..)`: không nhất quán (rất nhẹ).
+[NHẸ-B3] tests: tên VRM (`xuat_glb_vrm_doc_lai`) chỉ kiểm `contains`, chưa kiểm THỨ TỰ như review lượt 1 yêu cầu;
+  `vua4_k_du_dung_bang_k_goc` chỉ có ca K đủ dùng = K max (mọi đỉnh 2 xương), chưa thử K đủ dùng < K max; không có
+  test luồng hỏng → Err (khó tiêm panic; chấp nhận, ghi lại). Tham chiếu dùng cùng chiến lược lát lo..hi với mã thật
+  (không hoàn toàn độc lập, nhưng phần nội suy và thứ tự là độc lập).
+
+== C. SỬA-LÓT (luật mảnh D37) ==
+Mục lượt 1: N1 (luật tam giác bị đảo) ĐÃ — do_lot_manh.rs `giu = !an && all(!che)`, test so với `luat_cu` viết
+độc lập + `assert_ne!` với `luat_dao` · V1 (tests/do_lot.rs (b) / expect) ĐÃ — mốc mới + let-else · L9 (bước HAN thừa)
+ĐÃ bỏ. Trục trước +z: đối chiếu thêm long_mu.rs:4, xuong-kieu/khop_tn_toi_thu.rs:10, san_mat.rs:1, moc_than_thu.rs:58
+đều +z → đúng (bài d37_dieu_tra dùng −z là sai).
+
+[VỪA-C1] Chốt an toàn chỉ bảo vệ mặt trước (+z), hở sườn / đáy / sau không được tính.
+  Tệp: ghep/do_lot_manh.rs:35-44 (dac_tam: pháp tuyến −y, ±x → Suon), 135-165 (an = che > 0,5 && hở trước ≤ 0,10).
+  Kịch bản 1 (đo của Sửa-lót): Công sở mảnh quần còn hở sườn 23 + 68 cm², lưng 133 cm² nhưng vẫn ẨN cả mảnh → lộ da
+  hông / sườn. Luật dự án: ẩn áo trong không bao giờ được lộ da trần mặt trước ngực / HÔNG.
+  Kịch bản 2: váy: đáy quần lót (pháp tuyến −y) tia đi xuống không gặp váy → hở nhưng xếp "sườn"; mặt trước bị váy
+  che → ẩn cả mảnh → nhìn từ dưới / ngồi / squat lộ da.
+  Kịch bản 3: Công sở mảnh 0 hở trước 0,084 sát ngưỡng 0,10 → kéo thanh Hông / Cân nặng có thể lật GIỮ ↔ ẨN cả mảnh.
+  Gợi ý: tính hở cả hướng sườn + dưới (−y) vào phần được bảo vệ (vd tổng hở không phải lưng ≤ X cm²), hoặc giữ
+  tam giác hở theo luật tam giác thay vì ẩn hết. Đây là quyết định thiết kế → nên gom vào câu hỏi người dùng (đã có ở
+  bước 4 handoff; ngưỡng 10 % do agent tự đặt).
+[NHẸ-C2] do_lot_manh.rs: tỉ lệ che tính theo ĐỈNH còn hở tính theo diện tích-theo-tỉ-lệ-đỉnh → hai thước khác nhau
+  (lưới không đều thì lệch). Gợi ý: cùng dùng diện tích.
+[NHẸ-C3] tests/do_lot.rs:203-205: mốc Công sở = 0 nên "±10 %" thành đúng bằng 0, và `let Some(..) else continue` bỏ
+  luôn kiểm (a) cho Công sở (không còn gì để kiểm — đúng nghĩa, nhưng test không còn phát hiện lót lòi ra sau áo ở bộ
+  này). Mốc ghi "dáng gốc" mà áp cả hong_rong_100 → dễ vỡ khi dáng khác lệch > 10 %. Kiểm cũ "vùng hở lưng Công sở
+  còn lót" bị bỏ (đổi có chủ đích theo D37, nên ghi rõ trong báo cáo cho người dùng).
+[NHẸ-C4] tests/do_lot_manh.rs: các ca giả đủ mạnh (luật đảo, ngưỡng 0,5 đúng biên, dây chạm 4 mm vs xa); thiếu ca
+  mảnh không có mặt trước (ti_le_ho_truoc = 0 → luôn ẩn khi che > 0,5) và ca pháp tuyến −y (đáy).
+
+== D. SỬA-NHỎ (tự vừa khung D38, tóc mặc định D36, máy quay) ==
+Mục lượt 1: V3 (BoTuChinh khi LƯU) ĐÃ — nay theo bộ đếm so_lan_mo (may_tu_vua.rs:42-47), test h/i/l/m · V4 (nhường
+chưa xoá cho) ĐÃ — may_tu_vua.rs:48-51, test k · V5 (tóc mặc định khi mở glb/nguồn) ĐÃ — ung_dung_chay.rs:146-150,
+test f · L4 (danh_muc) ĐÃ theo báo cáo (không thấy dùng) · L7 (xoay(0,0) bật cờ) ĐÃ — may_quay.rs:87,94,102 + test
+`thao_tac_khong_doi_gi_khong_bat_co` · L8 CHƯA (ngoài tệp, đã ghi).
+
+[VỪA-D1] (chưa chắc) Đang phát clip mà đổi dáng → TuVua bắn mỗi khung, máy rung theo động tác tới khi dừng clip.
+  Tệp: may_tu_vua.rs:56-61; tang.rs:53-54 (GanDa phụ thuộc Dong); canh.rs:213-226 (hop lấy từ lưới ĐANG HIỆN, có tạo
+  dáng + tóc đung đưa).
+  Kịch bản: phát clip đi bộ, kéo thanh Cân nặng một lần (chưa tự xoay máy). Dong bẩn mỗi khung → GanDa luôn trong
+  `do_thi.ban()` (ung_dung_trang_thai.rs:59 phải loại riêng Dong|GanDa khi phát — dấu hiệu nó luôn bận) → `xong` không
+  bao giờ true → `cho` giữ true; hộp bao đổi theo bước chân mỗi khung → `hop != tu_vua.hop` → LenhCam::TuVua mỗi khung
+  → máy co giãn / trượt liên tục. Test d chỉ phát clip KHÔNG đổi dáng nên không bắt được.
+  Gợi ý: `xong` không xét GanDa khi đang phát (giống ung_dung_trang_thai.rs:59), hoặc chỉ TuVua khi Than đổi thế hệ
+  (dáng mới về), hoặc giới hạn: sau khi Than xong thì TuVua đúng một lần.
+  Cách kiểm: test mới: ChonClip + Phat(true), xong(), DatThanh "phinh", chạy 120 khung, đếm TuVua (mong ≤ 2–3).
+[NHẸ-D2] Nhường lệnh (may_tu_vua.rs:48-51): bấm Cận mặt / đổi thẻ (tự CanMat/CanDau/VuaKhung, ung_dung_vo.rs:25-31)
+  trong lúc dáng đang tính → lệnh áp lên hộp CŨ, `cho` bị xoá → khi dáng mới về (vd Chiều cao 1,4) đầu có thể ra khỏi
+  khung Cận mặt. Gợi ý: nhớ lệnh góc nhìn cuối, khi dáng về thì áp lại lệnh đó trên hộp mới thay vì TuVua.
+[NHẸ-D3] ung_dung_chay.rs:146-150: tóc mặc định vẫn đặt khi thiếu antonia_e.npz (app_mac_dinh rơi về nguồn giả) →
+  tóc thật trên thân giả. Gợi ý: thêm điều kiện tệp NGUON_MAC_DINH tồn tại.
+[NHẸ-D4] tests/toc_mo_dau.rs:29-50: test a, b `return` (qua) khi máy thiếu tệp tóc → không thể trượt trên máy đó;
+  nên đánh `#[ignore]` có lý do hoặc in rõ + đếm như các test dữ liệu thật khác.
+[NHẸ-D5] may_quay.rs:102: phong(nac ≠ 0) ở biên kẹp (khoảng cách không đổi) vẫn bật cờ; may_quay.rs:165-176
+  `tu_dong` khi hộp đổi > 1,5 lần (đổi nhân vật) gọi lenh(Truoc) → hạ cờ + đặt lại hướng: đúng ý, nhưng test
+  tu_vua_khung luôn truyền thế hệ 0 nên không thử nhánh này (rất nhẹ).
+
+== ĐÃ KIỂM, KHÔNG LỖI ==
+A: đổi áo khi GanDa sạch (doi_tam đổi id → lập cùng khung); áo chờ ảnh (cho_vai) → hoãn khung sau; Bỏ tách rồi Tách
+lại; kéo rồi Hoàn tác (dấu về mem.nghi → không lập lại); mở dự án khung đầu (Tho mới, xoá kho/cho_ve/bi_loi).
+B: ds rỗng → Ok rỗng; luồng panic → Err, luồng khác vẫn rút hết việc, không kẹt; thứ tự kết quả theo chỉ số.
+C: luật mảnh khớp `giu = !an && all(!che)`; thống kê tam_luat_cu đúng; tắt áo ngoài trả đủ tam giác.
+D: dau_dang trên BTreeMap + bit f32 (tất định); lenh_cam_cho bị take mỗi khung nên không có lệnh tồn đọng giả làm
+"người dùng"; TuVua giữ hướng nhìn; BoTuChinh không đổi máy.

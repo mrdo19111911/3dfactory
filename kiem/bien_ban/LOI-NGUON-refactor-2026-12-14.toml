@@ -1,0 +1,29 @@
+id = "LOI-NGUON-refactor-2026-12-14"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "Refactor miền Lõi–nguồn: xuong-vang/src/{goc.rs,lib.rs}; xuong-nguon/src/{thanh_vang,doc_mat_vang,doc_ncm_thu,tham_so_thu}.rs; xuong-nguon/tests/do_thoi_gian.rs"
+lenh = [
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-vang",
+  "cargo test -p xuong-npz",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon",
+  "cargo build -p xuong-nguon",
+  "cargo clippy -p xuong-vang -p xuong-nguon --all-targets -- -D warnings",
+  "cargo run -p xuong-kiem -- cong --mien loi; cong --mien nguon; bien-ban",
+]
+ket_luan_chi_tiet = """
+ĐẠT. Diff từng file với bản gốc trong sao lưu (bỏ CR): chỉ bỏ bản sao goc_du_an / thêm use xuong_vang::goc_du_an / bỏ import Path-PathBuf thừa; thanh_vang.rs giữ wrapper pub(crate) 3 dòng. Không assert/ngưỡng/tên test/#[path]/#[ignore]/#[cfg] nào đổi. Cargo.toml của xuong-vang và xuong-nguon y hệt sao lưu; xuong-nguon đã có xuong-vang trong [dev-dependencies]. Chỉ 7 file đổi mtime > 18:00 trong 5 crate miền (đúng 5 + goc.rs + lib.rs).
+Test: xuong-vang 1+7+6+5+2 passed (gồm goc::thu::goc_du_an_uu_tien_sp4_goc_roi_manifest); xuong-npz đạt; xuong-nguon 94 passed / 0 failed / 4 ignored (+1 ignored doc/integration), danh sách tên test trùng hệt baseline_truoc_test_nguon.txt; không có BỎ QUA. build -p xuong-nguon qua; clippy -D warnings sạch.
+Cổng: loi 22/22 ĐẠT (LOI-3.3 đạt lần này, 3,83 s); nguon 22/22 ĐẠT (NGUON-6.1 đạt); bien-ban 345 đọc được, 0 file hỏng.
+goc.rs: hành vi đúng bản gốc thanh_vang.rs (SP4_GOC bằng var_os, không kiểm rỗng; nếu không có thì CARGO_MANIFEST_DIR/../../..). Test duy nhất đụng biến môi trường trong lib xuong-vang, khôi phục SP4_GOC cũ khi xong. Đường dự phòng = xuong/crates/xuong-vang/../../.. = D:\\single-person-v4 (suy từ cấu trúc, test so đúng với đường đó; không in ra giá trị thực).
+Báo cáo tác giả: phần việc bỏ lại / 5 todo! (chỉ là chú thích, đúng vị trí) / 0 unwrap ở xuong-nguon/src ngoài file test (grep: mọi file có unwrap đều là *_vang.rs/*_thu.rs gắn bằng #[cfg(test)] #[path]) đúng.
+Sai sót nhỏ trong báo cáo (không ảnh hưởng kết luận): (1) bảng số dòng 'sau' là trạng thái trước khi bỏ wrapper ở 4 file; thực tế bây giờ doc_mat_vang 152 (báo 157), doc_ncm_thu 150 (báo 154), tham_so_thu 115 (báo 119), do_thoi_gian 158 (báo 162); thanh_vang 89, goc 37, lib 34 khớp; doc_ncm_thu/tham_so_thu/do_thoi_gian không còn wrapper như báo cáo mô tả. (2) doc_mat_vang.rs và doc_ncm_thu.rs đổi CRLF -> LF (diff toàn file nếu không bỏ CR); báo cáo không nhắc. (3) Thư mục D:\\single-person-v4\\ke_hoach\\bao_cao\\refactor_sao_luu_2026-12-14\\loi\\sau_buoc1\\ (4 file) nằm NGOÀI xuong/ (đặt nhầm chỗ). (4) Số baseline 'loi 21' không kiểm được lại.
+Không kiểm được: baseline LOI-3.3 trượt do tải máy (chưa xác minh nguyên nhân); hành vi trên máy khác.
+"""
+
+[so_do]
+test_nguon = "94 passed; 0 failed; 4 ignored"
+test_vang_lib = "1 passed"
+cong_loi = "22/22"
+cong_nguon = "22/22"

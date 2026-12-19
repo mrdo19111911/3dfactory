@@ -1,0 +1,8 @@
+[package]
+name = "xuong-loi"
+version.workspace = true
+edition.workspace = true
+description = "Lõi của xưởng: kiểu dữ liệu, trait Plugin, kho plugin, plugin giả để thử"
+
+[dependencies]
+serde.workspace = true

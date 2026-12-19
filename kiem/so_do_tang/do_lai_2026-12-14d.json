@@ -1,0 +1,238 @@
+[
+{
+"mien": "mat",
+"muc": "MAT-6.3",
+"lan": 1,
+"gio_do": "2026-12-14T08:28:59",
+"tran_giay": 3600,
+"giay_tuong": 614.4,
+"rc": 0,
+"cong": [
+{
+"ten": "",
+"giay": 614.3339087,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 12,
+"cpu_sau": 7,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "da",
+"muc": "DA-2.10",
+"lan": 1,
+"gio_do": "2026-12-14T08:39:17",
+"tran_giay": 900,
+"giay_tuong": 3.1,
+"rc": 1,
+"cong": [
+{
+"ten": "",
+"giay": 3.007074,
+"trang_thai": "truot",
+"ma_thoat": 0
+}
+],
+"dau_ra_cuoi": "  {\n    \"id\": \"DA-2.10\",\n    \"ten\": \"\",\n    \"mien\": \"da\",\n    \"trang_thai\": \"truot\",\n    \"do_duoc\": 11.0,\n    \"nguong\": \"nam_tay_o_p_thieu ≤ 0\",\n    \"giay\": 3.007074,\n    \"ghi_chu\": \"\",\n    \"ma_thoat\": 0,\n    \"stderr_cuoi\": \"    Finished `release` profile [optimized] target(s) in 0.19s\\n     Running tests\\\\cong_da_99.rs (target\\\\release\\\\build\\\\xuong-do-da/38c0addd89071031\\\\out\\\\cong_da_99-38c0addd89071031.exe)\",\n    \"stdout_cuoi\": \"\\nrunning 1 test\\nnắm tay P: tắt ngón 2/30, bật ngón 19/30 (206 → 446 xương)\\nDO nam_tay_o_p_thieu=11\\ntest do_nam_tay_p_bat_ngon ... ok\\n\\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.67s\\n\",\n    \"tang\": \"cham\"\n  }\n]\n || ",
+"tep_dau_ra": "kiem\\so_do_tang\\do_lai_2026-12-14d_dau_ra\\DA-2.10_lan1.txt",
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 4,
+"cpu_sau": 10,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "vai",
+"muc": "VAI-2.7",
+"lan": 1,
+"gio_do": "2026-12-14T08:39:25",
+"tran_giay": 900,
+"giay_tuong": 3.0,
+"rc": 0,
+"cong": [
+{
+"ten": "",
+"giay": 2.9451141,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 7,
+"cpu_sau": 9,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "vai",
+"muc": "VAI-3.2",
+"lan": 1,
+"gio_do": "2026-12-14T08:39:32",
+"tran_giay": 1500,
+"giay_tuong": 7.6,
+"rc": 0,
+"cong": [
+{
+"ten": "",
+"giay": 7.5385786,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 5,
+"cpu_sau": 11,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "da",
+"muc": "DA-2.10",
+"lan": 2,
+"gio_do": "2026-12-14T08:39:49",
+"tran_giay": 900,
+"giay_tuong": 2.9,
+"rc": 1,
+"cong": [
+{
+"ten": "",
+"giay": 2.8380693,
+"trang_thai": "truot",
+"ma_thoat": 0
+}
+],
+"dau_ra_cuoi": " {\n    \"id\": \"DA-2.10\",\n    \"ten\": \"\",\n    \"mien\": \"da\",\n    \"trang_thai\": \"truot\",\n    \"do_duoc\": 11.0,\n    \"nguong\": \"nam_tay_o_p_thieu ≤ 0\",\n    \"giay\": 2.8380693,\n    \"ghi_chu\": \"\",\n    \"ma_thoat\": 0,\n    \"stderr_cuoi\": \"    Finished `release` profile [optimized] target(s) in 0.14s\\n     Running tests\\\\cong_da_99.rs (target\\\\release\\\\build\\\\xuong-do-da/38c0addd89071031\\\\out\\\\cong_da_99-38c0addd89071031.exe)\",\n    \"stdout_cuoi\": \"\\nrunning 1 test\\nnắm tay P: tắt ngón 2/30, bật ngón 19/30 (206 → 446 xương)\\nDO nam_tay_o_p_thieu=11\\ntest do_nam_tay_p_bat_ngon ... ok\\n\\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.64s\\n\",\n    \"tang\": \"cham\"\n  }\n]\n || ",
+"tep_dau_ra": "kiem\\so_do_tang\\do_lai_2026-12-14d_dau_ra\\DA-2.10_lan2.txt",
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 13,
+"cpu_sau": 3,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "vai",
+"muc": "VAI-2.7",
+"lan": 2,
+"gio_do": "2026-12-14T08:39:57",
+"tran_giay": 900,
+"giay_tuong": 3.0,
+"rc": 0,
+"cong": [
+{
+"ten": "",
+"giay": 2.9447788,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 5,
+"cpu_sau": 8,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "vai",
+"muc": "VAI-3.2",
+"lan": 2,
+"gio_do": "2026-12-14T08:40:03",
+"tran_giay": 1500,
+"giay_tuong": 7.5,
+"rc": 0,
+"cong": [
+{
+"ten": "",
+"giay": 7.4982598,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 10,
+"cpu_sau": 8,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "da",
+"muc": "DA-2.10",
+"lan": 3,
+"gio_do": "2026-12-14T08:40:15",
+"tran_giay": 900,
+"giay_tuong": 2.9,
+"rc": 1,
+"cong": [
+{
+"ten": "",
+"giay": 2.8622118,
+"trang_thai": "truot",
+"ma_thoat": 0
+}
+],
+"dau_ra_cuoi": " {\n    \"id\": \"DA-2.10\",\n    \"ten\": \"\",\n    \"mien\": \"da\",\n    \"trang_thai\": \"truot\",\n    \"do_duoc\": 11.0,\n    \"nguong\": \"nam_tay_o_p_thieu ≤ 0\",\n    \"giay\": 2.8622118,\n    \"ghi_chu\": \"\",\n    \"ma_thoat\": 0,\n    \"stderr_cuoi\": \"    Finished `release` profile [optimized] target(s) in 0.13s\\n     Running tests\\\\cong_da_99.rs (target\\\\release\\\\build\\\\xuong-do-da/38c0addd89071031\\\\out\\\\cong_da_99-38c0addd89071031.exe)\",\n    \"stdout_cuoi\": \"\\nrunning 1 test\\nnắm tay P: tắt ngón 2/30, bật ngón 19/30 (206 → 446 xương)\\nDO nam_tay_o_p_thieu=11\\ntest do_nam_tay_p_bat_ngon ... ok\\n\\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.66s\\n\",\n    \"tang\": \"cham\"\n  }\n]\n || ",
+"tep_dau_ra": "kiem\\so_do_tang\\do_lai_2026-12-14d_dau_ra\\DA-2.10_lan3.txt",
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 6,
+"cpu_sau": 9,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "vai",
+"muc": "VAI-2.7",
+"lan": 3,
+"gio_do": "2026-12-14T08:40:22",
+"tran_giay": 900,
+"giay_tuong": 3.0,
+"rc": 0,
+"cong": [
+{
+"ten": "",
+"giay": 2.9232274,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 5,
+"cpu_sau": 8,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "vai",
+"muc": "VAI-3.2",
+"lan": 3,
+"gio_do": "2026-12-14T08:40:29",
+"tran_giay": 1500,
+"giay_tuong": 7.5,
+"rc": 0,
+"cong": [
+{
+"ten": "",
+"giay": 7.4978905000000005,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 8,
+"cpu_sau": 6,
+"tien_trinh_sau": 0,
+"sach": true
+}
+]

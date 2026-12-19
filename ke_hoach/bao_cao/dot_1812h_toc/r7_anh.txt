@@ -1,0 +1,30 @@
+R7 - anh CU (xuong-app-1812h) | MOI (target/thu/xuong-app.exe 26135552 byte, sha 55d1a4cf). Chay AN (du co XUONG_XEM_AN_CUA_SO, NGOAI_MAN_HINH, USERPROFILE nhap), moi lan mot app, rc=0 het, mac Bo cong so. 2026-12-19.
+Cong cu: _log/dot_1812i/anh_g10/chay.sh (nhan r7moi / r7cu, 4 nhom), r7d/ (kich ban D), cong_cu/r7.py (ghep to). Anh tho: _log/dot_1812i/anh_r7/{r7moi,r7cu,r7d}. Nhat ky MOI: _log/dot_1812i/anh_r7/r7moi_nk.txt.
+To: ke_hoach/bao_cao/dot_1812h_toc/r7_A_1.png r7_A_2.png r7_B_tai.png r7_C_vien.png (cot: CU Sau | MOI Sau | CU Ben | MOI Ben).
+KHONG CHUP DUOC: goc TREN (app chi co Truoc/Ben/Sau, kich ban khong keo chuot); goc TRUOC cho nhom B (chua chup, chi Sau + Ben); tai phai; rehmanpolanski_hair_bun_brown (chi chup 1 kieu bui: grinsegold_wig_bun_blonde_braids); khong phong gan gay rieng (chi cat vung gay trong anh Sau/Ben).
+A. MANG TOI / THUNG (Sau + Ben)
+- hair_18: CU lo da mau kem ro (3-4 mang, ca Ben co 1). MOI: HET lo lo da, nhung con MANG TOI da giac lon (~1/8 be rong dau) o giua-tren sau dau, hat loang lo (lop trong lo ra). Ben: het mang kem, chi con vet nho. => khong con thung, CON mang toi.
+- witchy_lil_bob: CU lo da kem nhieu soc dung o dinh sau. MOI: het lo da, chi con vai soc toi mong, rat nhat. Tot hon ro. Chan gay: van vai cham toi o chan tuc (ca cu va moi).
+- grinsegold_wig_bow_tie: hai ban giong nhau (toc ho vot, khong thung).
+- cortu_short_messy / cortu_strawberry_cloud: khong thay khac biet giua cu va moi, khong lo, khong mang toi. strawberry co mang sang to hinh bau duc o sau dau ca hai ban (la texture, khong doi).
+- cortu_shaggy_green: ca hai con MOT DIEM LO DA nho (kem) o goc Ben, vi tri giong het => KHONG sua duoc. Tren Sau: vai manh rach o mep chan toc, giong nhau.
+- o4saken_curly01: khong khac biet nhin duoc o Sau/Ben; khong lo, khong mang toi.
+B. TAI (Ben trai, phong 1.6x)
+- short_side_do: CU toc xuyen vanh tai, manh toc nam trong long tai. MOI: tai SACH, khong con manh nao. Tot.
+- hair_14: CU 3 lo den tren vanh tai + toc cat qua vanh tai. MOI: tai sach, vanh tai ro. Tot (toc lui ra sau tai).
+- grump_hair: CU manh da/toc nho tren vanh tai va mot cuc kem sat vanh. MOI: tai sach. Tot.
+- hair_17 / long2 / curly01: toc che het tai o ca hai ban; giong nhau.
+- hair_13 (duoi ngua cao): XAU HON. CU: tai lo ra, toc xanh dut gon tren tai. MOI: toc phu ra truoc, CHE gan het tai (chi con mot luoi vanh mong), mep toc nho len/lom chom o duoi tai. Lo tai tai ra het cho toc ma khop tai day toc ve phia truoc. (Anh phu: _log/dot_1812i/anh_g10/h13T.png)
+C. VIEN GAY / MEP (Sau + Ben)
+- bun_blonde_braids: CU mep tren gay co mot RANH lom cat xien + vai soi nho; MOI mep deu hon, het lom, vien gay sach. Tot.
+- witchy_lil_bob: mep duoi rang cua nhu nhau, da lo vai cham toi o gay ca hai; khong thay o co / rang cuoi lon hon.
+- long2: giong nhau o Sau; o Ben CU co vai manh den (lo) nho phia tren / duoi, MOI it hon (con it manh toi). Khong thay vet moi.
+- long01: giong nhau.
+- Khong thay o co / rang cua moi, khong manh nhon moi o vien gay.
+LOI MOI: chi 1 - hair_13 che tai. Khong thay: manh nhon, nut, toc phong, toc keo meo quanh tai o cac kieu con lai.
+D. Keo "Chan toc" hair_18 (nhat ky: nen 3.9 + 20): 0 -> +20 -> 0: Sau 0 vs 0: 0 diem khac (nguong >8, va 0 diem khac tuyet doi); Ben 0 vs 0: 0. => TRUNG TUYET DOI. +20 vs 0: Sau 2930 diem, Ben 19104 diem khac (toc nang len, khong vo hinh; da xem khong).
+E. NHAT KY MOI: khong dong loi / canh bao nao (chi "69 kieu, 0 loi"). Mau:
+ - hair_18: khop tai dời 941 dinh (max 21.37mm); xuyen tam 4830 dinh; nang manh to: xet 2960 tam giac, thieu khe 232 (sau nhat 6.08mm), chia 232 tam giac (+3987 dinh), nang 2864 dinh (cao nhat 5.89mm), tran chan 0, lop tren chan 831 vi tri; sau chan toc: thieu khe 0.
+ - witchy: khop tai 274 dinh; nang: thieu khe 103 (sau 11.00), chia 98, nang 2698 dinh (8.00mm), tran chan 384, de nguyen 5 manh xuyen.
+ - hair_13: khop tai doi 5589 dinh (max 21.43mm) - lon, la nguyen nhan nghi ngo che tai; nang chi 101 dinh.
+ - curly01 nang ~2.2 s (dat toc), long2 co "de nguyen 163 manh xuyen", sau chan toc 80 manh xuyen con lai.

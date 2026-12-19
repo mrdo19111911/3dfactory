@@ -1,0 +1,34 @@
+id = "LOI-3.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-vang  (chạy từ D:\\single-person-v4\\xuong)",
+  "cargo clippy -p xuong-vang --all-targets -- -D warnings",
+  "cargo tree -p xuong-vang -e normal",
+  "crate thử scratchpad\\kiem_npz: Vang::mo(vang/loi/gia_fk.npz) → mat4('ra.the_gioi'), vec3('ra.dinh'), quat('ra.nghi_cuc_bo.r'), mat4('vao.khung.nghi'), chuoi('vao.khung.ten'); so với numpy",
+]
+
+ly_do = "15 test (+2 doctest) qua, clippy sạch. Đọc mã đối chiếu: thiếu file → Ok(None) + dòng BỎ QUA; bat_buoc → Err(ThieuFile); so_quat dùng góc 4·atan2(|a−s·b|,|a+s·b|) với s = dấu(a·b) nên q ≡ −q; NaN ở bất kỳ ô nào (so_so, vec3, mat4, quat) → lech_max = ∞, trượt; khác độ dài → KetQua trượt kèm ghi chú, không panic; sai shape → LoiVang::SaiHinh nêu khoá/shape; bảng in đủ 7 cột (khoá, lệch max, ô lệch max, rms, ngưỡng, đạt, ghi chú); kiem() panic kèm bảng khi trượt. Phụ thuộc thường chỉ xuong-npz + glam. Golden thật gia_fk.npz: mat4 chuyển vị hàng→cột đúng (lệch 2,2e-16, nếu không chuyển vị sẽ lệch 2,0), vec3/quat khớp numpy trong làm tròn f32. lib.rs chỉ //! + pub mod + pub use; file ≤ 141 dòng, hàm ≤ 33 dòng; tên không dấu, chú thích có dấu."
+loi = []
+ghi_chu = "(1) 01_loi_nguon.md dòng LOI-3.1 ghi 'ngưỡng tuyệt đối + tương đối', nhưng Nguong chỉ có tuyet_doi + rms, chưa có ngưỡng tương đối. CHECKLIST (thắng) chỉ yêu cầu '6 test + NaN trượt; bảng kết quả in ra' nên không tính trượt; khuyến nghị thêm Nguong::tuong_doi (vd |Δ| ≤ max(tuyệt đối, r·|vàng|)) vì NGUON-1.2/golden cần so 'thực ≤ 1e-9 tương đối'. (2) 'API chỉ dùng glam/số nguyên thuỷ': các hàm so_* đúng như vậy; riêng Vang::mang trả &MangNd và LoiVang::Npz bọc LoiNpz (kiểu của xuong-npz) — chấp nhận được, chỉ ghi lại. (3) Test nap_tu_thu_muc_tam ghi/xoá thư mục tạm riêng trong temp_dir của hệ thống (chỉ thư mục do chính test tạo). (4) Theo KHOA.md số vô hướng lưu shape (1,); mot_so/mot_chuoi nhận cả 0 chiều lẫn 1 phần tử."
+
+[so_do]
+test_thu_nap = "7 passed; 0 failed"
+test_thu_so = "6 passed; 0 failed"
+doc_test = "2 passed"
+tong_test_qua = 15
+clippy = "0 cảnh báo mã"
+phu_thuoc_truc_tiep = ["xuong-npz", "glam 0.34.3"]
+gia_fk_mat4_so_ma_tran = 64
+gia_fk_mat4_lech_max_chuyen_vi_dung = 2.2e-16
+gia_fk_mat4_lech_neu_khong_chuyen_vi = 2.0
+gia_fk_tinh_tien = "glam w_axis.xyz == numpy M[:3,3] (vd ma trận 63: (0.55, 1.2, 0))"
+gia_fk_vec3_so = 4800
+gia_fk_vec3_lech_max = 1.6e-8
+gia_fk_quat_lech_max = 1.1e-8
+gia_fk_quat_thu_tu = "(x, y, z, w) khớp numpy"
+gia_fk_ten_xuong = "[goc, canh_tay, cang_tay, ban_tay] khớp"
+file_dai_nhat = "src/so.rs 141 dòng"
+ham_dai_nhat = "BaoCao::bang 33 dòng"

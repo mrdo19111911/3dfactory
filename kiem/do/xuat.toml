@@ -1,0 +1,26 @@
+# Bài đo hiệu năng XUAT (KIEM-3.2). Chạy: `xuong-kiem do kiem/do/xuat.toml` (cwd = xuong/). Định dạng: crates/xuong-kiem/src/do_hn.rs.
+# Số đo = `DO ms=` do kiem/do/lay_do.py in ra (test --release; số do chính test đo trong tiến trình, không tính khởi động cargo).
+# `moc` (giây) = trung vị THẬT, bản release, 5 lượt riêng, 2026-12-11, trên NGƯỜI THẬT nguoi_k8 (glb/vrm/web đều người thật; xem moc.json);
+# bài trượt khi trung vị > 1,2 × moc. Điều kiện đo: máy Windows 10 đang có miền khác chạy cargo (nhiễu), sau 1 lượt khởi động.
+# Tiêu chuẩn cứng của kế hoạch (2.11 ≤300 ms, 3.8 ≤400 ms, 5.5 ≤1,5 s) là cổng riêng trong kiem/cong/xuat.toml.
+
+[[bai]]
+ten = "glb_ghi_nguoi_k8"
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-xuat", "bo_glb", "thoi_gian_ghi_nguoi_that", "ghi_ms_nguoi_k8"]
+khoi_dong = 1
+so_lan = 5
+moc = 0.0139
+
+[[bai]]
+ten = "vrm_ghi_nguoi_k8"
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-vrm", "tu_the_t_nguoi", "nguoi_that_ghi_vrm_doc_lai", "nguoi_k8_vrm_ghi_ms"]
+khoi_dong = 1
+so_lan = 5
+moc = 0.0166
+
+[[bai]]
+ten = "web_xuat_nguoi_k8"
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-xuat-web", "rut_nguoi_that", "nguoi_k8_lech_luoi", "xuat_web_that_ms"]
+khoi_dong = 1
+so_lan = 5
+moc = 0.0191

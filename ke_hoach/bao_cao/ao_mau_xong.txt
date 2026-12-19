@@ -1,0 +1,98 @@
+AO_MAU — áo hiện đúng màu + ảnh vải có sẵn trong tệp áo
+KẾT LUẬN: DAT (trừ mục 4 còn 2 dòng ở xuong-bang/src/quan_ao.rs, ngoài phần tôi được sửa; đoạn vá ở cuối tệp)
+Giờ: 2026-12-16 19:40 (phiên phan-ao; phiên bị khởi động lại 2 lần giữa chừng, mã và log không mất)
+
+1. ĐÃ LÀM
+- Màu áo lấy từ tệp: mỗi mảnh áo nhận màu gốc + ảnh màu (+ ảnh pháp tuyến nếu tệp có ảnh thật) của chính vật liệu của nó.
+  Trước đây mọi áo dùng VlVai::default() (xám trắng) vì lưới gộp mất vật liệu.
+- Lưới áo trong KetQuaTang vẫn là MỘT lưới gộp mỗi món (áo đung đưa, xuất, theo clip không đổi). Chỉ lúc đưa lên bộ vẽ
+  (canh.rs) mới cắt thành từng mảnh, mỗi mảnh một VlVai.
+- Ảnh giải mã một lần mỗi món (song song, ~0,03 s Đồ chiến / ~0,06 s Công sở), tải GPU một lần; đổi dáng hay clip chạy
+  thì chỉ ghi đỉnh, không tải lại ảnh hay lưới (test kiểm bằng bộ vẽ giả đếm so_tai_anh / so_tai_luoi / so_ghi_dinh).
+  Cởi áo → bỏ ảnh khỏi GPU và khỏi RAM.
+- Luật chung lọc ảnh pháp tuyến giả: chỉ nhận khi hướng trung bình gần (0,0,1). Đồ chiến có 2 vật liệu trỏ "ảnh pháp
+  tuyến" về chính ảnh màu và 1 vật liệu trỏ về ảnh không phải pháp tuyến → cả 3 bị bỏ (chỉ dùng màu). Công sở: 4 ảnh thật, nhận.
+- Ảnh > 2048 px thu nhỏ còn 2048 (hằng CANH_ANH trong mau_ao.rs). Ảnh không giải được (vd JPEG) → in cảnh báo, dùng màu gốc.
+- Đồ lót: vẫn là lưới ĐẦU của tầng Vai khi đang mặc, màu ở DuLieuTang::do_lot (test kiểm).
+- Món không còn: nhãn trong dữ liệu bảng = "<tên Việt> (không còn, bấm để bỏ)", ví dụ "Váy xanh có mũ (không còn, bấm để bỏ)"
+  (test mo_du_an_cu_co_vay_da_bo kiểm đúng chuỗi). NHƯNG nút trong thẻ Quần áo không đọc m.ten → xem mục 6.
+
+2. TỆP ĐÃ SỬA (sao lưu bản trước: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/ao_mau/)
+- MỚI crates/xuong-app/src/ghep/mau_ao.rs (146 dòng): PhanAo, MauAo::tu_bo, AnhVai, tach_tang.
+- crates/xuong-app/src/ghep/mod.rs: 2 dòng (`pub mod mau_ao;`, `TangVai { kho: n.vai, mau: Default::default() }`).
+  SƠ SUẤT: quên sao lưu mod.rs trước khi sửa; chỉ có bản SAU (ghep_mod.rs.sau_khi_sua). Bỏ 2 dòng trên là về bản cũ.
+- crates/xuong-app/src/kieu_ghep.rs: DuLieuTang thêm `mau_ao: Vec<Option<Arc<MauAo>>>` (cùng chỉ số `luoi`).
+- crates/xuong-app/src/ghep/toc_vai.rs: TangVai thêm bộ nhớ `mau` theo id món; đẩy mau_ao; đồ lót chèn None; món cởi → bỏ.
+- crates/xuong-app/src/canh.rs (249 dòng): mau_lot/ap_lot → vl_vai/anh_vai/ap_vai; tầng Vai đi qua tach_tang trước dua_len.
+  Giữ nguyên chữ ký vat_lieu_cua (xuat_gop dùng).
+- crates/xuong-app/src/ung_dung_xem.rs: 1 dòng (nhãn món không còn).
+- Test: MỚI crates/xuong-app/tests/mau_ao.rs (4 bài: 2 thường, 2 #[ignore] cần quan_ao thật);
+  tests/ghep_vai_that.rs thêm 3 dòng kiểm nhãn món không còn.
+- KHÔNG đụng: xuat_gop.rs, xuat.rs, ung_dung_ghep.rs, do_lot*.rs, mat_mi/ngoai_hinh/xuat_mat, kiem/cong/vai.toml, ba_bo, xuong-ve.
+- Không xoá tệp nào.
+
+3. TEST (--profile thu, chạy thẳng, cả bài #[ignore])
+- Lượt 1 (18:21, log _thu/ao_mau/test_ao_het.log): mau_ao, ghep_vai_that, co_nguoi, chan_doan_ao, chan_doan_chan_xa,
+  de_dung_ao_song, de_dung_theo, de_dung_xuat, hoan_tac_ao_toc_di_bo, gd_7_5_toc_vai, kich_ban_gia, kiem_gd_7_0,
+  kiem_gd_7_5, kiem_gd_dot8_sua, tac_gia_cai_dat, vo_thoat, do_lot, quang_nguc_long_mu: 55 đạt / 0 trượt.
+- Lượt 2 sau 2 sửa cuối (18:43, test_ao_lan2.log): mau_ao, ghep_vai_that, gd_7_5_toc_vai, do_lot, kiem_gd_7_0: 18 đạt / 0 trượt.
+- Chưa chạy trọn crate (phiên điều phối chạy sau khi ghép).
+
+4. TỐC ĐỘ (bản --release, cửa sổ thật ngoài màn hình, chỉ nhận lượt máy rảnh; bản mốc = xuong-app-ao-chan.exe)
+  log + bảng: kiem/anh_moi/giao_dien_2026-12-15/dot6/ao_mau/dt/ (log_r*.txt, do_ranh*.log, tom_tat.py)
+                         mốc (ao-chan)          bản mới (ao-mau)
+  Kéo thanh, Công sở      0,68 s (3 lượt)        0,67 s (trung vị 5 lượt: 0,72 0,98* 0,65 0,67 0,67)
+  Kéo thanh, Đồ chiến     0,55 s (2 lượt)        0,55 s (3 lượt: 0,55 0,55 0,55; lượt r42 bằng exe dựng lại 18:47)
+  Mặc Công sở             2,62 s                 2,62 s
+  Mặc Đồ chiến            4,50 s                 4,42 s (4,42 4,64 4,38)
+  RAM đỉnh Công sở        316 MB                 436 MB  (+120 MB = 9 ảnh 2048² giữ trên RAM khi đang mặc)
+  RAM đỉnh Đồ chiến       222 MB                 240 MB
+  * lượt 0,98 s chạy lúc máy đang biên dịch (trung bình 1,6 tiến trình cargo/rustc).
+  Trần cho phép +5 %: 0,72 s / 0,58 s → ĐẠT.
+  Đo riêng phần cắt mảnh mỗi khung (test do_len_canh_moi_khung, bộ vẽ giả): Công sở 0,25 ms có màu / 0,35 ms không màu;
+  Đồ chiến 0,16 / 0,18 ms → không làm chậm clip.
+  Muốn bớt RAM: CANH_ANH = 1024 (mau_ao.rs) giảm ~4 lần RAM + GPU cho ảnh, đổi lại vải mờ hơn khi phóng to. Chưa đổi.
+
+5. ẢNH (cửa sổ ẩn, 1920x1200, exe bản thu cùng mã): kiem/anh_moi/giao_dien_2026-12-15/dot6/ao_mau/
+- luoi_chien.png, luoi_congso.png (trước/bên/sau, đứng); luoi_ngoi_chien.png, luoi_ngoi_congso.png (clip "ngoi").
+- Điều nhìn thấy:
+  Công sở: áo trắng có sọc đỏ và logo chữ F đỏ cam; váy đen; áo ca rô đỏ đen buộc ngang eo; bốt đen dây buộc trắng.
+  Đồ chiến: áo ngực và đai túi màu xanh rêu, vớ màu da có lỗ rách, găng dài đen một bên tay, giày xanh rêu.
+  Đồ lót trắng (mặc sẵn) lộ dưới Đồ chiến và dây áo lót trắng lộ ở lưng cả hai bộ.
+  Tư thế ngồi: áo vẫn theo người, đủ mảnh. Công sở: áo ca rô buộc eo có mảng đen loang lổ (lớp váy đen và lớp ca rô chồng
+  lấn, lớp trong lộ ra ngoài); nhìn từ trước thấy mép váy hở giữa hai đùi. Đồ chiến: phía sau mông vùng đai túi tối và
+  loang khi ngồi. Không sửa (đề bài: chỉ chụp, không sửa cổng).
+- Phát hiện khi chụp: mở dự án có áo thì lệnh kịch bản `cho_xong` trả về TRƯỚC khi áo tính xong (~3 s, áo hiện sau
+  ~5–7 s). Bản mốc ao-chan cũng vậy (ảnh so: dot6/ao_mau/do_tim/luoi_tim.png) → không do việc này. Kịch bản ngồi đã thêm `cho 12`.
+
+6. MỤC 4 CÒN LẠI: thẻ Quần áo (xuong-bang/src/quan_ao.rs, KHÔNG thuộc phần tôi được sửa) hiện chữ theo ten_viet::ten(&m.id)
+  và tô nổi theo m.dang_mac, nên nút món không còn vẫn hiện "Váy xanh có mũ" như đang mặc. dang_mac phải giữ true để bấm là
+  cởi (đặt false thì bấm thành lệnh mặc). Đã hỏi phiên điều phối lúc ~18:16, chưa có trả lời → chưa đụng. Đoạn vá đề xuất
+  (thay 2 dòng đầu trong vòng `for (k, m) in mon.iter().enumerate()`):
+      let la = m.lop == "(lạ)";
+      let chu = RichText::new(if la { m.ten.clone() } else { crate::ten_viet::ten(&m.id).to_string() }).size(18.0);
+      let r = ui.add(Button::new(chu).selected(m.dang_mac && !la).min_size(vec2(rong, 44.0)));
+  Bảng cũ chon_do.rs đã hiện đúng câu mới (dùng m.ten) nhưng ô tick vẫn đánh dấu.
+
+7. XUẤT GLB/VRM THEO MÀU VẢI (cho phần xuat_gop sau này) — đọc từ KetQuaTang của tầng Vai:
+- luoi[i]: lưới gộp của món thứ i. Nếu du_lieu.do_lot = Some(màu) thì i = 0 là đồ lót (vải trơn màu đó, không ảnh).
+- du_lieu.mau_ao[i]: Option<Arc<MauAo>> (None = đồ lót / kho không cấp). Chỉ dùng khi MauAo khớp lưới:
+  phan.last().dinh.end == luoi[i].vi_tri.len() && phan.last().tam.end == luoi[i].tam.len()
+  (canh_luoi::loc_luoi_hong có thể bỏ lưới hỏng làm lệch chỉ số).
+- MauAo.phan[k] = mảnh k: dinh (đoạn đỉnh trong luoi[i]), tam (đoạn tam giác; chỉ số trong đó là chỉ số TOÀN lưới,
+  trừ dinh.start để ra chỉ số trong mảnh), mau_goc (RGB tuyến tính, nhân với ảnh màu), anh_mau / anh_phap (chỉ số vào
+  MauAo.anh; ảnh pháp tuyến giả đã bị bỏ = None).
+- MauAo.anh[j]: AnhRgba8 đã giải mã (srgb = true ảnh màu, false ảnh pháp tuyến), cạnh ≤ 2048.
+- Muốn ghi ảnh GỐC (PNG nguyên byte, không giải mã lại): du_lieu.ao_bo.0[i] = Arc<BoDo> với vat_lieu, anh (byte gốc),
+  manh[k].vat_lieu; mảnh k của BoDo trùng phan[k]. Khi đó bỏ normalTexture của mảnh có phan[k].anh_phap == None.
+  MoTaVatLieu không giữ texCoord (Đồ chiến có vật liệu dùng UV thứ hai cho ảnh pháp tuyến giả, đã bị bỏ).
+- canh::vat_lieu_cua(Vai) vẫn trả VlVai::default() (chưa đổi, xuat_gop đang dùng).
+
+8. CHƯA KIỂM / GIỚI HẠN
+- Xuất GLB/VRM chưa mang màu áo (chờ giao xuat_gop).
+- Shader vải không cắt alpha, không kim loại/độ nhám; bong_mo giữ mặc định 0,5 (viền vải đen hơi sáng lên). Chưa chỉnh.
+- Chưa đo bộ nhớ GPU (ước ~150–200 MB ảnh cho Công sở khi đang mặc).
+- Chỉ thử 2 bộ có trong app; cả hai chỉ có ảnh PNG.
+- Test trọn crate xuong-app chưa chạy (để phiên điều phối chạy một lượt sau ghép).
+- Exe: target/release/xuong-app-ao-mau.exe (release, dựng lại sau sửa cuối). Ảnh chụp bằng bản thu _thu/ao_mau/app_thu1.exe
+  (thiếu đúng 1 dòng bỏ ảnh món đã cởi, không ảnh hưởng ảnh).

@@ -1,0 +1,25 @@
+SUA LOT (D37 sua lai) - DAT. check sach; do_lot 4/4 qua (khong_lot_ra_sau_ao qua ca (a) va (b)); do_lot_manh 6 + 1 #[ignore] qua.
+
+TEP SUA: src/ghep/do_lot_manh.rs (165 dong), src/ghep/do_lot.rs (+3 dong: Goc.dac, goi manh::loc moi), tests/do_lot.rs (299), tests/do_lot_manh.rs (202), tests/dieu_tra_lot.rs (sua truc). Sao luu: giao_dien_sao_luu_2026-12-15/sua_1812d_lot/.
+
+1 [N1] Luat tam giac tra ve "giu khi KHONG dinh nao che" (giu = !manh.an && all(!che)). Test: luat_cu viet doc lap (dem dinh che == 0), co luat_dao de chung to ca thu (tam giac che 1-2 dinh) phan biet duoc hai cach (assert_ne).
+2 [V1] tests/do_lot.rs: .expect tra ve nhu ban truoc dot? KHONG TRA VE DUOC mot cho: Cong so nay an het -> mac() = None -> .expect se panic. Giu let-else nhung gon (1 dong, `continue`) va (b) khoi phuc ngay trong bai: moc do lai 2026-12-18 = do_chien 1787 (ca goc va hong_rong_100), bo_cong_so 0; sai so +-10% (ca can tren lan can duoi). Phan (a) khong doi cach cham. Docstring sua.
+3 Buoc han dinh 0,1 mm: dung la thua (buoc gop 5 mm bao ham) -> da bo (HAN, bang bam). so_tp gio = so thanh phan lien thong thuan (tren du lieu that van 66 thanh phan -> 2 manh; truoc do in "2 thanh phan sau han" la so khac, khong anh huong ket qua).
+4 MAU THUAN CONG SO: nguyen nhan = BAI DIEU TRA tu doan truc truoc la -z. Truc cua app la +z (long_mu.rs: mat huong +z; khop_tn_toi_thu: TRUOC = +Z glTF). "Nguc truoc" trong dieu tra that ra la LUNG; ao Cong so chi o z >= +0.051 (mat truoc) va ho lung. Ma that (toc_vai.rs:150 truyen &kq.luoi = MOI mon do_mac dang mac; vai_gop::gop gop moi manh cua bo) KHONG thieu luoi. Khong sua ma, sua bai dieu tra (truc co dinh theo manh::TRUOC). Cac so "truoc/sau" trong d37_dieu_tra.txt (cau 2) bi dao; dung bang duoi day. Tien dang tin: Do chien that su khong co ao che nguc truoc (anh cu: chi bra) -> mat truoc ho 42% -> GIU.
+5 Chot an toan: hang LOT_TRUOC_HO_TOI_DA = 0.10, NGUONG_CHE van 0.5, TRUOC = +z, COS_HUONG 0.5 (mat truoc: phap tuyen thanbam . +z > 0.5, dang nghi, tinh 1 lan trong dang_goc). Manh bi an khi che dinh > 0.5 VA ti le dien tich hang truoc con ho <= 0.10 (ho = dien tich tam giac nhan theo ti le dinh khong che); nguoc lai di theo luat tam giac. Khong luat theo ten bo.
+6 Test moi (tu sinh): che 0,59 + ho truoc ~35% -> GIU (= luat_cu); che 0,59 + ho truoc ~2% -> AN (0 tam giac); che 0,39 -> GIU; che dung 0,5 -> GIU; day cham than (thanh 15 cm) di theo than; khong che = nguyen.
+
+BANG DO (manh_that_hai_bo, dang goc; cm^2 = dien tich ho)
+bo        manh dinh  che_dinh che_dt  ho_truoc ho_sau ho_suon mat_truoc ti_le_ho_truoc  luat_tam_giac_giu  quyet_dinh
+do_chien  0    3272  0.461    0.570   220      132    37      522        0.421            1787               GIU (che<=0.5)
+do_chien  1    2602  1.000    1.000   0        0      0       457        0.000            0                  AN
+bo_cong_so 0   3272  0.660    0.779   44       133    23      522        0.084            1158               AN
+bo_cong_so 1   2602  0.930    0.931   3        0      68      457        0.007            154                AN
+Tong: do_chien luat tam giac 1787 -> luat manh 1787 (dung moc cu 1787); bo_cong_so 1312 -> 0 (khong con lot).
+
+CHU Y / CHUA CHAC
+- Cong so manh 0: ho truoc 0.084, sat ngưỡng 0.10 (an). Ho SUON (23 + 68 cm^2) va ho SAU (133 cm^2, lung ao ho) sau khi an: lung/ham o do hien thi da tran - chot an toan chi bao ve mat truoc theo yeu cau; neu muon bao ve ca suon/hong, can quyet dinh them. Khong chup anh nen chua nhin duoc.
+- do_chien manh 0 che 0.461 (<0.5) nen khong thay doi so voi luat cu; nguong khong ha.
+- Hai bo thuc thi khac trong quan_ao/ chua do.
+- tests/dieu_tra_lot.rs: giu lai (#[ignore], da sua truc), co the xoa sau; khong xoa.
+- Cac test khac cua xuong-app (chia_nho_xuat, tach_du_an) hien loi bien dich do agent khac dang sua; khong phai cua toi.

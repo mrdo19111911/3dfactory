@@ -1,0 +1,23 @@
+id = "XUAT-2.13"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả) — subchat XUAT"
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-xuat  → tests/doi_ten.rs 5 passed (du_55_dich_doi_mot_khac_nhau, khu_hoi_hai_chieu, mau_ten_chuan, ten_la_tra_none, bo_khoang_trang_hai_dau)",
+  "cargo test (crate nháp thu_rieng) k213_doi_chieu_bang_unity_doc_lap → ok: với cả 55 TenVrm, ten_unity(t) == tên tôi suy độc lập từ chuỗi VRM 1.0 (TenVrm::ten) theo luật Unity HumanTrait.BoneName; 55 tên đích đều thuộc danh sách 55 tên HumanTrait.BoneName tôi viết riêng và phủ đủ 55 (song ánh); tu_unity(ten_unity(t)) == Some(t) cho 55; tu_unity(u) rồi ten_unity == u cho 55 tên Unity; 'LeftThumbProximal' (tên enum HumanBodyBones) → None",
+]
+
+ly_do = "Cả 55 xương VRM 1.0 có đích Unity Humanoid, đôi một khác nhau, khứ hồi hai chiều là đồng nhất. Bảng khớp HumanTrait.BoneName: thân/chi viết liền (Hips, UpperChest, LeftUpperArm, LeftToes, Jaw…), ngón có khoảng trắng ('Left Index Proximal'…). Ngón cái lệch bậc đúng như UniVRM: thumbMetacarpal→Thumb Proximal, thumbProximal→Thumb Intermediate, thumbDistal→Thumb Distal."
+ghi_chu = [
+  "Đích là chuỗi hiển thị HumanTrait.BoneName (có khoảng trắng ở ngón), KHÔNG phải tên enum HumanBodyBones (LeftThumbProximal). Nếu nơi dùng cần tên enum thì phải bỏ khoảng trắng — nên ghi rõ trong HUONG_DAN_XUAT khi làm BangTen::Unity.",
+  "Đối chiếu dựa trên hiểu biết của tôi về Unity/UniVRM (không có Unity thật trên máy, không tải mạng); tác giả cũng ghi chú cần kiểm lại với Unity thật.",
+  "tu_unity phân biệt hoa thường và chỉ bỏ khoảng trắng hai đầu ('Left  Thumb Proximal' với hai dấu cách → None) — chặt, đúng ý đồ.",
+  "ten_unity tra theo chi_so() rồi dò tuyến tính nếu lệch thứ tự; BANG đúng thứ tự TenVrm::TAT_CA nên luôn đi nhánh nhanh.",
+]
+
+[so_do]
+so_ten_vrm = 55
+so_dich_unity_khac_nhau = 55
+khu_hoi_vrm_unity_vrm_dung = 55
+khu_hoi_unity_vrm_unity_dung = 55
+lech_so_voi_bang_doc_lap = 0

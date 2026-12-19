@@ -1,0 +1,96 @@
+id = "XEM-1.4"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), không sửa code"
+thu_muc_bang_chung = "D:/single-person-v4/xuong/kiem/anh_moi/kiem_xem_1_4/"
+
+[so_do]
+cargo_check_loi = 0
+cargo_check_canh_bao_crate = 0
+anh_gia_truoc_lech_phan_tram = 0.0
+anh_gia_ben_lech_phan_tram = 0.0
+anh_nguoi_truoc_lech_phan_tram = 0.0
+anh_nguoi_ben_lech_phan_tram = 0.0
+lech_kenh_lon_nhat = 0
+trung_tung_byte_ca_4_anh = true
+so_lan_so_cu = 18          # gia_truoc 1, gia_ben 1, nguoi_truoc 6, nguoi_ben 10 (4 lần chạy song song)
+so_panic_bat_duoc = 0
+thu_ve_hai_lan_trung_byte = true
+thu_ve_diem_khac_nen_phan_tram = 23.85
+thu_ve_so_vat_nhin_thay = 5   # ống xanh, cầu da, dải tóc nâu, tấm vải, mắt trắng + sàn + trục (xem thu_ve_ve_1.png)
+test_moi_kiem_xem_1_4 = "4 passed"
+ve_canh_gpu_chay_that = true   # không in BỎ QUA, card RTX 4060 Ti (Vulkan)
+so_lan_chay_chuong_trinh = 27  # 18 so_cu + 9 thu_ve (2 lần đầu nhầm binary xuong-xem, xem loi)
+file_src_lon_nhat = "kho_luoi.rs 198 dòng"
+ham_dai_nhat_duoi = 60
+
+ly_do = """
+Tiêu chuẩn pass đạt: examples/thu_ve chạy (cửa sổ ẩn, 5 vật + sàn, 2 lần trùng từng byte); 4 ảnh chuẩn XEM-1.1
+chụp lại qua so_cu (xuong-ve) lệch 0,0000 % điểm và trùng từng byte (so bằng script Python riêng + cmp).
+Test riêng tests/kiem_xem_1_4.rs (GPU thật, không cửa sổ) qua: vật ẩn == cảnh không có vật (từng byte); hai màu
+đúng nửa trái/phải (đỏ 832/0, lục 0/728); ẩn vật đầu không lệch màu vật sau; bo(id) rồi vẽ tiếp không panic, vật
+biến mất; ghi_dinh đoạn con [4,8) đổi ảnh, nửa trên/nửa trái giữ nguyên, byte khung = 4×24; ghi_dinh sai (id lạ,
+tràn, dau=u32::MAX, lệch độ dài) không panic, 0 byte; san=false → 0 điểm màu sàn (có sàn 1737); khung_day đổi ảnh;
+đoạn nằm sau vật vẫn hiện đè; 200 khung tải/bỏ: mọi id cũ đã ra khỏi KhoLuoi, lưới rỗng/chỉ số hỏng không panic.
+Luật kiến trúc: src/ không có NhanVat/gltf/xuong_xem; xuong-xem chỉ ở dev-dependencies, chỉ dùng trong
+examples/so_cu.rs; canh_ve/kho_luoi/duong/ong_dan/chup/thiet_bi/mau_vat không import winit (canh_ve chỉ nhắc trong
+chú thích); lib.rs chỉ khai báo; mọi src/*.rs < 200 dòng; không hàm nào > 60 dòng.
+Biến môi trường đủ bộ, giá trị sai → cảnh báo, không panic. Không bắt được panic chập chờn sau 18 lần so_cu
+(kể cả 4 lần song song) — chỉ còn nghi vấn, ghi ở loi.
+"""
+
+lenh = [
+  { lenh = "cargo check -p xuong-ve --offline --tests --examples", ket_qua = "Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.88s (0 lỗi, 0 cảnh báo của crate)" },
+  { lenh = "cargo test -p xuong-ve --offline (lib)", ket_qua = "test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s" },
+  { lenh = "cargo test ... tests/chon.rs", ket_qua = "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.20s" },
+  { lenh = "cargo test ... tests/kiem_xem_1_0.rs", ket_qua = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s" },
+  { lenh = "cargo test ... tests/kiem_xem_1_4.rs", ket_qua = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.61s" },
+  { lenh = "cargo test ... tests/kiem_xem_3_2.rs", ket_qua = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s" },
+  { lenh = "cargo test ... tests/kiem_xem_6_1.rs", ket_qua = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.69s" },
+  { lenh = "cargo test ... tests/tat_dinh.rs", ket_qua = "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s" },
+  { lenh = "cargo test ... tests/tiep_tuyen.rs", ket_qua = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s" },
+  { lenh = "cargo test ... tests/tiep_tuyen_blender.rs", ket_qua = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s" },
+  { lenh = "cargo test ... tests/ve_canh_gpu.rs", ket_qua = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.07s" },
+  { lenh = "cargo test ... doc-tests", ket_qua = "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s" },
+  { lenh = "bash kiem/anh_moi/kiem_xem_1_4/chay_so_cu.sh <anh> <lan> (biến như LENH.md) + python so_anh.py <chuan> <moi>", ket_qua = "4 ảnh: lech 0.0000 % (0 diem, nguong 2/255) lech_kenh_max 0 trung_tung_byte True; 18/18 lần MA_THOAT=0" },
+  { lenh = "thu_ve (xuong-ve) ×2, DT=1/60 CO=640x400 AN_BANG THOAT_SAU=10k + cmp", ket_qua = "TRUNG_BYTE; 'xuong-ve: ... 10 khung ... ghi lưới 170616 byte'" },
+  { lenh = "cargo test -p xuong-ve --offline --test kiem_xem_1_0 -- --test-threads=1", ket_qua = "test result: ok. 4 passed; ... finished in 0.01s (không mở cửa sổ, không treo)" },
+]
+
+[[loi]]
+muc = "vua"
+file = "crates/xuong-ve/examples/thu_ve.rs (trùng tên với crates/xuong-xem/examples/thu_ve.rs)"
+mo_ta = """Hai crate cùng có example `thu_ve` → cargo ghi đè cùng một file target/debug/examples/thu_ve.exe; build của
+phiên khác đổi file này bất cứ lúc nào. Người kiểm đã chép nhầm bản xuong-xem (in 'xuong-xem: dùng ...', không có
+'ghi lưới'). Ai chạy target/debug/examples/thu_ve.exe để kiểm XEM-1.4 có thể kiểm nhầm chương trình.
+Tái hiện: cargo build -p xuong-ve --examples; cargo build -p xuong-xem --examples; chạy target/debug/examples/thu_ve.exe
+→ in 'xuong-xem:'. Sửa: đổi tên example (ví dụ thu_ve_canh)."""
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/cua_so.rs, vong.rs, man_hinh.rs"
+mo_ta = """Panic chập chờn tác giả báo KHÔNG tái hiện được (18 lần so_cu, 4 lần chạy song song, 0 panic). Đường vẽ/chụp
+không có unwrap/expect/chỉ số nguy hiểm. Nghi vấn còn lại: (1) wgpu mặc định PANIC khi có lỗi validation không bắt
+(không cài on_uncaptured_error) — ví dụ configure mặt vẽ lúc cửa sổ ẩn vừa tạo chưa có cỡ thật / scissor ngoài ảnh;
+(2) so_cu đọc nguoi_khung.glb trong lúc luồng khác đang ghi lại file này (glb đổi lúc 14:26, sau ảnh chuẩn 14:16) →
+đọc file cụt; (3) Vong (cửa sổ + mặt vẽ) bị huỷ SAU khi EventLoop đã huỷ trong `chay`. Đề nghị: cài
+`may.on_uncaptured_error` in lỗi thay vì panic, và đặt RUST_BACKTRACE=1 + giữ stderr mỗi lần chạy."""
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/tat_dinh.rs, dong_ho.rs"
+mo_ta = """Chép gần như nguyên văn từ crates/xuong-xem/src/ve/{tat_dinh,dong_ho}.rs (diff chỉ khác chú thích, tiền tố
+'xuong-ve:'/'xuong-xem:' và đường use) → trùng mã ở 2 crate. Biến XUONG_XEM_QUAY trong KIEN_TRUC §5 #9 chưa có
+(không thuộc tiêu chuẩn XEM-1.4)."""
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/kho_luoi.rs, canh_ve.rs"
+mo_ta = """kho_luoi.rs 198 dòng, sát trần 200 — XEM-8.4 sẽ sửa file này. KhoLuoi không có hàm đếm số lưới đang giữ
+(test chỉ kiểm được qua lay(id) == None). chay() kiểm luồng chính bằng tên luồng == "main" — dễ vỡ (luồng tự đặt
+tên "main" sẽ lọt). Không thấy lỗi thực tế."""
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/chup.rs (doc_bmp)"
+mo_ta = "doc_bmp tính (rong * cao * 3) bằng u32 trước khi kiểm cỡ — BMP giả mạo cỡ lớn có thể tràn số (panic ở debug). Chỉ dùng cho công cụ so ảnh."

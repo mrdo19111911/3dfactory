@@ -1,0 +1,22 @@
+{
+ "bat_dau": "2026-12-14T09:56:15",
+ "ket_thuc": "2026-12-14T10:04:36",
+ "giay_tuong": 500.88,
+ "tang": "nhanh",
+ "tran": 900,
+ "bi_dung_vi_tran": false,
+ "so_cong": 289,
+ "dung_san_giay": 60.81,
+ "dung_san_loi": [
+  "cargo test -p xuong-hinh-sua --release --no-run --test sinh: mã thoát 101;     va_cham_chan |     va_cham_cong"
+ ],
+ "dung_san_khong_duoc": [
+  "LOI-3.5 (miền loi)",
+  "XUAT-2.11 (miền xuat)"
+ ],
+ "dung_san_bi_loai": [
+  "cargo test --offline -p xuong-vrm --no-run --lib --test humanoid --test meta --test bieu_cam --test lo_xo --test nhin --test tu_the_t --test bo_vrm --test tu_the_t_phu --test tu_the_t_nguoi",
+  "cargo test --offline --release -p xuong-vrm --no-run --test bo_vrm --test tu_the_t_nguoi",
+  "cargo test --offline -p xuong-vrm --test vrm_4_xuong_nguoi nguoi_that_vrm_chi_4_xuong --no-run"
+ ]
+}

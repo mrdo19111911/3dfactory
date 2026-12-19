@@ -1,0 +1,18 @@
+id = "DA-3.11"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-do-da --no-fail-fast  (chạy từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot2 -- --nocapture"
+
+[so_do]
+test_kiem_doc_lap = "test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.35s (kiem_da_3_dot2.rs)"
+tep_kiem = "tests/kiem_dot2/mom_doi_xung.rs"
+vang_tat = "30 nhóm x (lồi, lõm) = 60 số: lệch tuyệt đối lớn nhất 0.000 mm (<= 0,05 mm; NaN khớp NaN); tâm mới lấy từ the_gioi biến thể BẬT như Python"
+giai_tich = "co giãn x1,1 quanh tâm: lồi 6.99872 mm, lõm 0.00294 mm = công thức (1e-9); x0,9 và x1 đúng; dời cả lưới+tâm: 0; r0 đúng 0,07 bị loại (ngặt); không đỉnh nào: NaN"
+file = "mom.rs 61 dòng, hàm dài nhất 6 dòng"
+
+ly_do = "Đạt với dư tuyệt đối. Luật: file < 300 dòng, hàm < 100 dòng, không unsafe, không todo!/unimplemented! trong phần mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "Đáp án dùng tâm khớp mới của biến thể BẬT cho cả hai biến thể (quy ước Python); khi xương phụ đổi thì phải sinh lại đáp án.",
+]

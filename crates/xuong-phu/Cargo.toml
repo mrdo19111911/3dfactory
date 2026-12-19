@@ -1,0 +1,13 @@
+[package]
+name = "xuong-phu"
+version.workspace = true
+edition.workspace = true
+description = "Xương phụ tự chạy theo xương chính: xoắn, sửa bản lề, khớp cầu, đốt ngón; dữ liệu giả ống/vai/háng/bàn tay"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+
+[dev-dependencies]
+xuong-vang.workspace = true
+xuong-npz.workspace = true

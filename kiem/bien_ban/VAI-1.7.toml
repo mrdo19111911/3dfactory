@@ -1,0 +1,26 @@
+id = "VAI-1.7"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (fork D, không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-pbd --test so_do   (5 passed)",
+  "cargo run -q --release -- 17   (crate nháp scratchpad/kiem_dot_ke/d, seed 77)",
+]
+ly_do = "Dải 5 hạt tự dựng, mọi giá trị dyadic (f32 biểu diễn chính xác): động năng 6,4296875 và thế năng 7,65625 (trọng lực + 2 ràng buộc đàn hồi mem = 0,25) KHỚP đáp án tính tay ĐÚNG TUYỆT ĐỐI (lệch 0,0 < 1e-9); gian_max 0,5, gian_tb 0,1875 đúng; nén tính 0; nang_luong = tổng đúng. 2 000 ca ngẫu nhiên (30 hạt, 40 cạnh mem ngẫu nhiên, trọng lực ngẫu nhiên): động/thế năng so f64 độc lập lệch tương đối 0,0 (cùng thứ tự cộng); gian_max/gian_tb (f32) lệch tương đối ≤ 5,9e-8 = 1 ulp f32. Dải dung() 21×21 kéo x1,25: gian_max 0,2500011 khớp f64 (0,25000112). NaN: x NaN, v ∞, w NaN, x −∞ → nan = true; dữ liệu sạch và Vai rỗng → false, gian_tb 0."
+ghi_chu = """
+- Không có lỗi chặn.
+- gian_max/gian_tb là f32 nên chỉ chính xác tới ~6e-8 tương đối; tiêu chí < 1e-9 đúng tuyệt đối chỉ với giá trị biểu diễn f32 chính xác (ca dải dyadic: lệch 0); năng lượng f64 luôn đúng tuyệt đối. Nếu cần < 1e-9 cho giãn bất kỳ, đổi trường sang f64 (kiểu SoDoVai thuộc kieu.rs).
+- wc -l src: dung.rs 185, uon.rs 140, so_do.rs 63, va_cham_vai.rs 75, kieu.rs 137, lib.rs 13 (chỉ pub mod). Không file > 300; hàm dài nhất giai_uon ~37 dòng, do_vai ~40. Không todo!/unimplemented!; không HashMap/HashSet (chỉ nhắc trong chú thích); sắp xếp xác định, lặp lại từng bit. Không che NaN (suy biến trả false/0, không ghi x).
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l src: dung.rs 185, uon.rs 140, so_do.rs 63, va_cham_vai.rs 75, kieu.rs 137, lib.rs 13 (chỉ pub mod). Không file > 300; hàm dài nhất giai_uon ~37 dòng, do_vai ~40. Không todo!/unimplemented!; không HashMap/HashSet (chỉ nhắc trong chú thích); sắp xếp xác định, lặp lại từng bit. Không che NaN (suy biến trả false/0, không ghi x)."
+
+[so_do]
+dong_nang_lech = 0.0
+the_nang_lech = 0.0
+gian_max_dyadic = 0.5
+gian_tb_dyadic = 0.1875
+ngau_nhien_so_ca = 2000
+ngau_nhien_gian_lech_rel_max = 5.88e-8
+nan_phat_hien = "4/4"

@@ -1,0 +1,25 @@
+id = "GHEP-0.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "python <scratchpad>/g02.py   (os.walk nguồn C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\778102701058\\scratchpad\\{soi,kiem} và đích D:\\single-person-v4\\bo_xuong\\_thu\\soi_py; băm sha256 + md5 từng file; đối chiếu bảng LUU_Y.md)",
+  "Grep np.load/.npy/.npz/open( trong bo_xuong/_thu/soi_py",
+]
+ly_do = "Đủ 16/16 file .py của soi/ và kiem/ (đã quét cả thư mục con khuyu/, sau/: không có .py). sha256 và md5 nguồn trùng đích cho cả 16 file. Đích không có file nào khác ngoài .py và LUU_Y.md. Bảng md5 trong LUU_Y.md đúng 16/16 dòng."
+loi = []
+ghi_chu = """
+- CHECKLIST đòi 'sha256 trùng bản nháp' nhưng LUU_Y.md chỉ ghi md5. Người kiểm đã tự đo sha256 và thấy trùng. Nên bổ sung cột sha256 vào LUU_Y.md cho khớp chữ của tiêu chí; việc này không bắt buộc để đạt.
+- Các script trong kiem/ đọc dữ liệu trung gian ở KIEM = scratchpad (luoi_*.npz, di_bo_tai_cho.npy) và soi/ ghi so_do.json. Theo yêu cầu, các file này không được chép. Chúng tái tạo được bằng do_khop.py và do_di.py; tuy vậy soi/so_do.json, soi/sau/so_do.json, soi/khuyu/so_do.json là số đo gốc mà DA-0.3 cần để tái tạo SOI_DA. Nên chép riêng (ngoài mục này) trước khi scratchpad bị dọn.
+- KIEN_TRUC §4.8 cấm ghi vào bo_xuong/, nhưng CHECKLIST chỉ định riêng GHEP-0.2 ghi vào bo_xuong/_thu/soi_py/. Agent chính nên xác nhận đây là ngoại lệ có chủ ý.
+"""
+
+[so_do]
+so_py_nguon = 16
+so_py_dich = 16
+py_thieu = 0
+file_la_o_dich = 0
+lech_sha256 = 0
+lech_md5 = 0
+LUU_Y_so_dong_bang = 16
+LUU_Y_md5_sai = 0

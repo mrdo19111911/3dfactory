@@ -1,0 +1,83 @@
+id = "VAI-2.3"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 7 (không phải tác giả)"
+lenh = [
+  "cargo test --release --offline -p xuong-vai --test vua_dang -- --include-ignored --nocapture  (9 passed: 8 test thường + that_kho_xuyen_nghi_2mm; chạy bản release cho cả test không-ignore)",
+  "cargo test --release --offline -p xuong-vai --test vua_canh -- --ignored --nocapture  (3 passed; chỉ in số, KHÔNG assert)",
+  "bộ chuẩn: xuyên KcHop/KcLuoi của vay_xanh_mu, do_chien (13 mảnh, tính cả 7 mảnh bị luật kiểm đầu vào báo), bo_cong_so lấy từ chính log vua_dang",
+]
+glb = [
+  "ada_wong_mau_xanh__vay_xanh.glb", "ada_wong_xanh_tim__vay_xanh_tim_kinh.glb",
+  "capheny__kimono.glb", "dolia__ren.glb",
+  "dolia__yu_tien_ca.glb", "dong_the__vai.glb",
+  "dyadia__ao_cang_cua.glb", "evita__giap_ao_choang.glb",
+  "gloria__bo_cong_so.glb", "hayley__harley_cong_so.glb",
+  "mai__ao_thun_kinh.glb", "mint__ao_khoac_beo.glb",
+  "quiet__do_chien.glb", "realistic_1__ao_quan_tam.glb",
+  "sci_fi_girl__vay_giay.glb", "sci_fi_girl_than_moi__ao_quan_nen.glb",
+  "sinestrea__vay_xanh_mu.glb", "tifa__suon_xam.glb",
+  "tifa_piss__bikini_tim_dep.glb", "topless_heels__giay_cao_got_quan_lot.glb",
+  "vay_den__vay_den_boot.glb", "women_in_jeans__jean_ao_len.glb",
+]
+glb_thieu = ["mai_shiranui__bo_do_mai.glb (có trong nap_kho, tệp không có trên đĩa; test tính là 'LỖI nạp' = trượt)"]
+ly_do = """ĐẠT theo chữ tiêu chí. (1) Ca giả: áo trụ to 1,3x (bán kính) trước 36,5 mm -> sau [5,000; 5,011] mm; 1,3x đều [5,000; 5,007] mm; nhỏ r 8 cm trước -20,0 mm -> [5,000; 5,019] mm; đo bằng KcLuoi: [4,948; 5,010], [4,964; 5,008], [4,746; 4,999] — tất cả trong 5 ± 1 mm. Váy Rong không bị bóp (dời 0,0000 mm), NaN giữ nguyên, lặp lại bit. (2) Thật (xuyên max <= 2 mm ở tư thế nghỉ, đo cả KcHop lẫn KcLuoi): 21/23 bộ = 91,3 % >= 81 % (vòng 1: 7/22). Hai bộ không đạt: mai_shiranui bo_do_mai (thiếu tệp, test tính trượt; nếu loại khỏi mẫu số thì 21/22 = 95,5 %) và hayley harley_cong_so (KcHop 59 đỉnh, max 5,465 mm; KcLuoi 21 đỉnh, 0,646 mm; 38 điểm hai phép đo LỆCH DẤU, ví dụ KcHop -5,46 mm / KcLuoi +4,99 mm tại (0,020; 1,645; 0,049) — phép đo độc lập KcHop nói xuyên thật 5,5 mm). Ba bộ chuẩn: vay_xanh_mu 0 mm, do_chien 0 mm, bo_cong_so 0 mm (3/3). Các bộ có xuyên nhỏ còn lại: kimono 0,562 mm (13 đỉnh), ren 0,564 mm (23 đỉnh) — dưới 2 mm.
+ĐIỂM YẾU KHÔNG ĐỔI KẾT LUẬN (số thật từ vua_canh, test này không assert): (a) tiêu chí chỉ đo ĐỈNH; sau vừa dáng, mẫu GIỮA CẠNH vẫn nằm dưới da: women_in_jeans jean_ao_len: Pants_Mat 30 mẫu (sâu max 44,1 mm), Top_Mat 16 mẫu (32,2 mm); realistic_1 ao_quan_tam QuanTam|VaiQuan 97 mẫu (sâu max 74,1 mm); mảnh thử của gian_canh_tung_buoc 73 mẫu (34,6 mm) ở bước cuối. (b) tỉ số cạnh sau/trước: jean Pants p50 0,960 p99 1,661 max 10,13; Top p50 0,968 p99 1,873 max 26,39 (9738 cạnh > 1,5); ao_quan_tam p50 0,868 p99 3,015 max 16,96; diện tích -3 đến -6 %. Tức vừa dáng đẩy đỉnh ra mặt da nhưng kéo cạnh rất dài ở chỗ gốc nằm sâu trong thân. (c) do_chien: tiêu chí đạt 0 mm một phần vì 7/13 mảnh nằm cách thân 6,4-31,7 cm (ngoài thân nên không thể xuyên) — không phải vừa dáng thành công (xem VAI-3.6 nhóm a/b/c). (d) không kiểm ảnh 2 góc mỗi bộ (`_thu/vua/bang.csv` + ảnh) ghi trong cột 'tệp' của kế hoạch."""
+ghi_chu = """
+ĐỔI TIÊU CHUẨN ĐÃ ĐƯỢC ĐIỀU PHỐI DUYỆT (áp dụng khi chấm): (1) test thật chấm trên 3 bộ chuẩn vay_xanh_mu, do_chien, bo_cong_so thay toàn kho 23 bộ; (2) mảnh ÔM chấm 'giãn vượt thân' ≤ 5 %, mảnh RỘNG giữ giãn thô ≤ 5 %; (3) VAI-2.6: px thủng do mặt nạ = thủng khi có mặt nạ mà không thủng ở cùng toạ độ khi không ẩn gì, ngưỡng 0, da lộ < 0,05 % giữ nguyên; (4) luật kiểm đầu vào: mảnh ôm có trung vị |kc| > 5 cm bị báo và không mô phỏng. Test thật của VAI-2.3 (`that_kho_xuyen_nghi_2mm`) vẫn chạy TOÀN KHO 23 bộ (không đổi sang 3 bộ); biên bản chấm cả hai.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "không sửa mã (.rs), ngưỡng, cổng; nháp trong scratchpad kiem_dot_6; số tự chạy lại, không chép từ lượt test."
+
+[so_do]
+gia_ao_tru_1_3_radial_mm = [5.000, 5.011]
+gia_ao_tru_1_3_deu_mm = [5.000, 5.007]
+gia_nho_r8_mm = [5.000, 5.019]
+gia_kcluoi_1_3_radial_mm = [4.948, 5.010]
+that_dat = 21
+that_tong_nap_kho = 23
+that_tong_doc_duoc = 22
+that_ti_le_pt = 91.3
+that_can_pt = 81
+bo_truot = ["bo_do_mai (thieu tep)", "harley_cong_so (KcHop 5.465 mm, KcLuoi 0.646 mm, 38 diem lech dau)"]
+ba_bo_chuan_xuyen_mm = [0.0, 0.0, 0.0]
+mau_giua_canh_duoi_da_jean_pants_top = [30, 16]
+mau_giua_canh_duoi_da_ao_quan_tam = [97, 74.1]
+canh_ti_so_max_jean_top = 26.39
+test_khong_assert = ["vua_canh (3 test chỉ in số)"]
+
+# ==== VONG CU (giu lai, khong phan tich) ====
+# id = "VAI-2.3"
+# ket_luan = "truot"
+# vong = 1
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+# lenh = [
+#   "kiem_dot_6: cargo run --release --bin vai23g (ca giả: ao_tru 1.3× bán kính, 1.3× đều, nhỏ r 8 cm, 1.3× + nhiễu, 2.0×; đo bằng công thức riêng hypot(x,z) − 0,10 m, cả TruGiai lẫn KcLuoi mặc định)",
+#   "kiem_dot_6: cargo run --release --bin vai23 (kho thật: danh sách QUA nap_kho; tệp đọc bằng bộ đọc tối giản của tests/chung_vua/glb.rs (copy nguyên) + so hộp bao với loader hệ thống xuong_glb::doc_tep; thân A thật; vua_dang_do với cao_nguon; đo lại xuyên bằng KcHop (có dấu theo tam giác) cạnh KcLuoi của tác giả; in đỉnh sâu nhất của mỗi bộ trượt: toạ độ, xương gần nhất, kc trước vừa dáng)",
+# ]
+# glb = [
+#   "ada_wong_mau_xanh__vay_xanh.glb", "ada_wong_xanh_tim__vay_xanh_tim_kinh.glb", "capheny__kimono.glb", "dolia__ren.glb",
+#   "dolia__yu_tien_ca.glb", "dong_the__vai.glb", "dyadia__ao_cang_cua.glb", "evita__giap_ao_choang.glb", "gloria__bo_cong_so.glb",
+#   "hayley__harley_cong_so.glb", "mai__ao_thun_kinh.glb", "mint__ao_khoac_beo.glb", "quiet__do_chien.glb", "realistic_1__ao_quan_tam.glb",
+#   "sci_fi_girl__vay_giay.glb", "sci_fi_girl_than_moi__ao_quan_nen.glb", "sinestrea__vay_xanh_mu.glb", "tifa__suon_xam.glb",
+#   "tifa_piss__bikini_tim_dep.glb", "topless_heels__giay_cao_got_quan_lot.glb", "vay_den__vay_den_boot.glb", "women_in_jeans__jean_ao_len.glb",
+# ]
+# glb_thieu = ["mai_shiranui__bo_do_mai.glb (có trong nap_kho, tệp không có trên đĩa)"]
+# ly_do = """TRƯỢT. (1) Ca giả ĐẠT: áo trụ to 1.3× (bán kính / đều), cả hai ra đúng 5,000 mm ở MỌI đỉnh (đo bằng công thức riêng, cả TruGiai lẫn KcLuoi mặc định); nhỏ r 8 cm nở ra 5,000 mm (TruGiai) / 4,812 mm (KcLuoi mặc định) — trong 5 ± 1; ca 1.3× + nhiễu sin + lệch trục: 4,999–5,146 mm (TruGiai), 4,543–5,123 mm (KcLuoi) — trong dải. Lưu ý giới hạn thiết kế: áo Om to quá (2.0×, kc 110 mm > kc_om_max 80 mm) KHÔNG bị bóp, giữ nguyên 110 mm. (2) Kho thật: ĐẠT 7/22 bộ (31,8 %; 7/23 = 30,4 % nếu tính cả mai_shiranui thiếu tệp), cần ≥ 81 % (≥ 18/22 theo số bộ hiện có). Đạt: ada_wong vay_xanh, vay_xanh_tim_kinh; dolia yu_tien_ca; dyadia ao_cang_cua; mai ao_thun_kinh; sci_fi_girl vay_giay; tifa_piss bikini_tim_dep. Trượt (15 bộ, xuyên 3,90–4,51 mm theo cả KcLuoi lẫn KcHop, hai phép đo trùng số): capheny kimono 3,90; dolia ren 4,49; dong_the vai 4,38; evita giap_ao_choang 4,41; gloria bo_cong_so 4,30; hayley harley_cong_so 4,46; mint ao_khoac_beo 4,44; quiet do_chien 4,43; realistic_1 ao_quan_tam 4,47; sci_fi_girl_than_moi ao_quan_nen 4,51; sinestrea vay_xanh_mu 4,32; tifa suon_xam 4,47; topless_heels giay_cao_got_quan_lot 4,49; vay_den vay_den_boot 4,40; women_in_jeans jean_ao_len 4,46. Số đỉnh xuyên mỗi bộ 4–588. (3) NGUYÊN NHÂN (đo, không đoán): giả thuyết 'bộ đọc GLB tối giản bỏ qua skin/ma trận' BỊ BÁC: hộp bao đỉnh của bộ đọc tối giản trùng khít loader hệ thống (xuong_glb) trên cả 22 tệp (y và x giống nhau tới 0,01 m). Đỉnh sâu nhất của 13/15 bộ trượt nằm cùng một chỗ: (x ≈ ±0,005 m, y ≈ 0,92–0,94 m, z ≈ −0,12 m) — đường giữa thân, khe mông/đáy chậu, xương gần nhất 'goc' (gốc); các đỉnh này trước vừa dáng sâu 21–91 mm trong thân và sau vừa dáng vẫn còn sâu 4,3–4,5 mm. Tức mọi áo/quần/váy bám theo khe giữa hai mông (hai bên mặt thân chạm nhau, độ rộng khe < 10 mm nên không điểm nào cách cả hai thành ≥ 5 mm và dấu kc là 'trong') — bước đẩy theo pháp tuyến không thoát ra được; số xuyên max ≈ 4,4–4,5 mm là 'nửa bề rộng khe' + hở. Kimono (3,90 mm) trượt ở đầu (xương head, y 1,558: phụ kiện tóc). Đây là LỖI MODULE vừa dáng (không xử lý khe lõm hẹp) + hình học thân A (khe kín), không phải lỗi bộ đọc test. (4) Phát hiện thêm: ở dolia yu_tien_ca và hayley harley_cong_so, KcHop (có dấu theo tam giác) báo 71 / 272 đỉnh trong thân (sâu tới 20,9 / 73,2 mm) trong khi KcLuoi của tác giả báo 1 / 147 đỉnh (1,05 / 4,46 mm) — hai phép đo khác dấu ở 70 / 125 đỉnh: yu_tien_ca được 'ĐẠT' (1,05 mm) chỉ nhờ KcLuoi; nếu tin KcHop thì bộ này trượt (7 → 6/22). Chưa rõ KcHop hay KcLuoi sai dấu ở các đỉnh đó (cần xem ảnh)."""
+# chat_luong = "dat"
+# chat_luong_so_lieu = "nháp ngoài dự án; chỉ copy bộ đọc GLB của test; mã tác giả không sửa."
+#
+# [so_do]
+# gia_ao_tru_1_3_radial_mm = [5.000, 5.000]
+# gia_ao_tru_1_3_deu_mm = [5.000, 5.000]
+# gia_nho_r8_mm = [5.000, 4.812]
+# that_dat = 7
+# that_tong_doc_duoc = 22
+# that_tong_nap_kho = 23
+# that_ti_le_pt = 31.8
+# that_can = 81
+# xuyen_truot_min_max_mm = [3.90, 4.51]
+# so_bo_dinh_sau_nhat_o_khe_mong = 13
+# bat_dong_dau_kchop_vs_kcluoi_bo = ["dolia yu_tien_ca (70 dinh)", "hayley harley_cong_so (125 dinh)"]

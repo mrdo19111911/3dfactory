@@ -1,0 +1,60 @@
+id = "GD-3.6"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 9 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot9/"
+chat_luong = "Bảng Cài đặt & xuất mới nằm trong bố cục chung đúng và không tràn ở cửa sổ hẹp."
+ly_do = "Test mới crates/xuong-bang/tests/kiem_gd_cai_dat_nut.rs (6 test, 0,33 s): bấm giữa/mép/góc ô đúng lệnh (DQS, CoR, Mô phỏng vải, Xuất GLB…, Xuất VRM…); bấm cách ô 6 điểm hoặc nhấn trong/nhả ngoài không phát lệnh; bấm LBS khi đang LBS 0 lệnh; bấm liên tiếp khi xem chưa đổi phát đúng lệnh mỗi lần (ô vải không tự lật); 300 khung im lặng 0 lệnh, ô không nhảy; cửa sổ rộng 120/160/220/300/480/1280: mọi ô hữu hạn, trong [0, rộng], không chồng nhau; ở 220 mọi nút vẫn bấm được. Bàn phím Tab/Enter/Space: không phát lệnh lạ (harness không kích hoạt được nút bằng phím; ghi nhận ở kiem/anh_moi/kiem_dot9/gd_cai_dat_ban_phim.txt). Ở mức app (kiem_gd_xuat_nut.rs): bảng vẽ ở 360 và 480 điểm cho cả 3 thẻ — cả 6 nút nằm trong cửa sổ. Cổng GD-3.6 ĐẠT 29,05 s."
+lenh = [
+  "cargo test -p xuong-bang --offline --test kiem_gd_cai_dat_nut",
+  "target/debug/xuong-kiem.exe cong --muc GD-3.6",
+]
+loi_chan = [
+]
+loi_khong_chan = [
+  "Cổng gd.toml chưa gồm --test kiem_gd_cai_dat_nut (xuong-bang) và --test kiem_gd_xuat_nut (xuong-app): nên thêm vào GD-3.6/GD-7.6.",
+]
+ghi_chu = [
+]
+
+[so_do]
+kiem_gd_cai_dat_nut = "6 passed"
+rong_nho_nhat_thu = "120 điểm"
+
+[vong_1]
+id = "GD-3.6"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-bang/tests/kiem_gd_3_6.rs (9 test, ~330 dòng)."
+chat_luong = "Tốt. bo_cuc.rs 149, bao_loi.rs 130 dòng; Space chỉ do bảng dòng thời gian xử lý nên đúng 1 Phat; báo lỗi gộp O(n) (100 000 nhóm gộp 156 ms ở debug). Điểm trừ nhỏ: bấm thanh rồi đổi thẻ bằng mã thì nhóm kéo treo tới khi quay lại thẻ; ở cửa sổ 1024×768 dải kéo tối đa chỉ còn 44,5 % cho vùng 3D (ngoài tiêu chí 1280×800)."
+ly_do = """
+(1) Mọi bảng (12 bảng + bố cục 3 thẻ) vẽ 1 khung với 3 loại dữ liệu (giả, rỗng, XẤU: chuỗi 4000 ký tự, NaN/vô cực, cây xương cha tự trỏ/vòng/ngoài phạm vi/usize::MAX, quaternion NaN, tên rỗng/trùng, lan = u32::MAX…) x 5 cỡ cửa sổ (1×1, 64×64, 320×240, 1280×800, 3840×2160), bọc và không bọc dải trái: 0 panic. (2) Vùng 3D ở 1280×800, mọi thẻ x 3 loại dữ liệu: mặc định 69,6 %; KÉO CẠNH DẢI TRÁI TỚI TỐI ĐA (520) = 54,0 %; kéo tối thiểu (220) = 75,3 %; dữ liệu xấu tự nở dải tới 520 ngay → 54,0 %; thấp nhất 54,0 % ≥ 50 %. (Phép thử có hiệu lực: kiểm bề rộng dải thật sự đổi 300 → 520.) Ghi thêm: 1920×1080 68,0 %; 1366×768 56,0 %; 1280×720 53,4 %; 1024×768 44,5 %. (3) Space: mỗi thẻ → đúng [Phat(!dang_phat)] (1 lệnh); sau khi bấm thẻ 'Xương' rồi Space vẫn 1 Phat; sau khi bấm nút Phát bằng chuột rồi Space vẫn 1 Phat; gõ dấu cách vào ô lọc → 0 Phat (ô nhận chữ); không clip → 0 Phat. (4) Báo lỗi: 20 000 dòng trùng + lan u32::MAX → 1 nhóm, lan bão hoà; cùng chữ khác tầng tách nhóm; lan 0 tính 1; thứ tự mới → cũ; 100 000 nhóm khác nhau gộp 156 ms, vẽ 165 ms/khung (debug); TOI_DA-1, TOI_DA, TOI_DA+1 nhóm, chữ 300 000 ký tự, xuống dòng/NUL/emoji: không panic; nút Xoá → đúng 1 Xem(XoaLoi), rỗng thì khoá. (5) Fuzz 6 300 khung sự kiện ngẫu nhiên (chuột, phím gồm Space/Tab/Enter, chữ, Zoom, đổi thẻ) x 3 loại dữ liệu x 3 thẻ: 0 panic, DatThanh hữu hạn với dữ liệu sạch, không có KetThucKeo mồ côi.
+"""
+lenh = [
+  "cargo test -p xuong-bang --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot3/log/final_xuong-bang.txt)",
+  "  tests\\kiem_gd_3_6.rs   test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.00s",
+  "  tests\\bo_cuc.rs        test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s   (test của tác giả)",
+]
+ghi_chu = """
+- Khung bố cục thẻ Tạo (dữ liệu giả) ở debug: p50 9,5 ms (không phải tiêu chí; chưa đo release).
+"""
+
+[vong_1.so_do]
+vung_3d_mac_dinh_pct = 69.6
+vung_3d_keo_toi_da_520_pct = 54.0
+vung_3d_keo_toi_thieu_pct = 75.3
+vung_3d_1024x768_keo_toi_da_pct = 44.5
+fuzz_khung = 6300
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-bang/src/bo_cuc.rs:100 (noi_dung_the) + thanh_keo.rs:TheoDoiKeo"
+mo_ta = "Đang kéo thanh ở thẻ Tạo mà thẻ bị đổi bằng mã (không xảy ra bằng chuột vì chuột đang giữ): bảng tạo thân không còn được vẽ nên cuoi_khung không chạy, KetThucKeo chỉ phát khi quay lại thẻ cũ → lịch sử hoàn tác treo nhóm suốt lúc ở thẻ khác. Nhẹ vì hiện chưa có đường đổi thẻ khi đang giữ chuột."
+tai_hien = "cargo test -p xuong-bang --offline --test kiem_gd_3_6 keo_thanh_roi_doi_the -- --nocapture → '1 BatDauKeo, 0 KetThucKeo trong lúc ở thẻ Xương'"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-bang/src/bo_cuc.rs:19-20"
+mo_ta = "Dải trái tối đa 520 điểm làm vùng 3D chỉ 44,5 % ở cửa sổ 1024×768 (đạt 50 % chỉ khi cửa sổ ≥ ~1280×720). Ngoài tiêu chí hiện tại; cân nhắc giới hạn bề rộng dải theo cửa sổ (≤ 40 %)."
+tai_hien = "cargo test -p xuong-bang --offline --test kiem_gd_3_6 vung_3d_khi_cua_so_khac -- --nocapture"

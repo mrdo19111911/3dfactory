@@ -1,0 +1,90 @@
+CHÂN TÓC — xong (C-1…C-6, C-4 / C-6b theo bản SỬA 18/12: dịch phần trước, không tịnh tiến cứng). Sao lưu: giao_dien_sao_luu_2026-12-15/sua_1812e_chan_toc/
+TỆP (dòng): MỚI xuong-toc/src/nang_chan.rs 113 (hàm thuần nang_chan_toc + DauNang + 3 test đơn vị); xuong-toc/tests/do_nang_chan.rs 57 (#[ignore], đo);
+  xuong-bang/tests/chan_toc.rs 108; xuong-app/tests/chan_toc.rs 259. SỬA: xuong-toc/src/lib.rs 42 (+pub mod nang_chan); bang: kieu.rs 216 (TOC_NANG_KHOANG,
+  Lenh::DatNangToc), kieu_xem.rs 259 (XemChonToc.nang_mm), gia.rs 264, thanh_keo.rs 211 (DangSo.dau + MM_DAU "+12 mm"), chon_toc.rs 231 (ve_nang:
+  thanh "Chân tóc" + nút "Đặt lại chân tóc"), chia_nho/nhom_thanh/tham_so (thêm dau:false); app: kieu.rs 151 (DuAn.toc_nang_mm, bỏ ghi khi 0), lenh.rs 156,
+  tang_goc.rs 35, ung_dung_lenh.rs 201 (tang_doi), ung_dung_xem.rs 91, kieu_ghep.rs 207 (DuLieuTang.toc_nang_mm), ghep/toc_vai.rs 183 (nang_toc),
+  ung_dung_toc_song.rs 222 (dich_chan + test đơn vị); tests/lenh.rs 264 + kiem_gd_1_1.rs 259 (thêm nhánh DatNangToc vào match / bộ sinh).
+ĐIỂM CHÈN: TangToc::tinh ngay SAU KhoToc::dung + da_luoi (căn, chân, đẩy, cụm đã tính ở vị trí gốc) → nang_toc áp nang_chan_toc lên kq.luoi; hình xem,
+  bộ đẩy theo khung và xuất GLB/VRM cùng dùng kq.luoi nên thấy cùng vị trí. toc_tho CỐ Ý không dịch: tim_chan/dung_toc tìm chân theo kc tới da, dịch
+  trước sẽ đổi tập chân. Tóc đung đưa dựng xương trên toc_tho rồi dich_chan (cùng hàm: lưới + cột W nghi của xương tóc; hướng xương, da, chuỗi, collider
+  giữ). m==0 bỏ hẳn cả hai chỗ → trùng bit (toc_trung_bit --ignored qua). Cần DauNang::tu_nhan_vat (hộp đầu + KcHop cả thân, chỉ khi m≠0).
+TEST: xuong-bang tất cả ok (chan_toc 3/3: tìm thanh Slider, kéo biên ra đúng 40 / −20 nguyên mm, 1 BatDauKeo…1 KetThucKeo, mờ khi không tóc, đặt lại → 0).
+  xuong-toc --no-fail-fast: 64 qua / 0 trượt / 11 bỏ qua (gồm that_6_tu_the_tieu_chi_app qua); nang_chan 3/3 (0 trùng bit; trước dưới chân lên đúng m,
+  đỉnh / gáy / φ≥120° = 0; đơn điệu ở −20 và +40). xuong-app: --lib 39/0; chan_toc 7/7 (a 0 + đặt lại 0 trùng bit, tệp mặc định không có khoá;
+  b mọi đỉnh = p + û·do_dich, 34 đỉnh lên đủ 20 mm, 207 yên, toc_tho/da không đổi; c hoàn tác/làm lại + từ chối 40,5/−20,5/NaN/∞; d lưu–mở 20, tệp cũ 0;
+  e tập đỉnh tóc trong GLB xuất = lưới đang xem, khác bản 0; C-5 kéo 12 giá trị với tầng Toc chậm 150 ms: 0 khung trọc, 1 bước hoàn tác; kịch bản
+  "the Tóc / keo Chân tóc 20" 0 lỗi → 20). lenh 4/4, kiem_gd_1_1 4/4, toc_mo_dau 5/5, toc_khung_dau 3/3, tach_du_an 8/8, xuat_toc 2/2, tu_luu 6/6,
+  de_dung_toc_song 1/1, toc_trung_bit --ignored 1/1 (30 s).
+SỐ ĐO (Antonia thật, nap_toc như dieu_tra; mép = tb đỉnh chân thấp nhất 6 dải x; "trong thân" = kc<0 cả thân):
+  white  m=0: mép −22,8 mm so CHAN_TOC, 0 đỉnh trong | m=+23: mép −1,9 mm, 8 đỉnh trong (sâu nhất 0,76 mm) | +40: +9,0 mm, 17 (1,64 mm) | −20: −42,8, 292 (12,0 mm)
+  ponytail m=0: −38,8, 0 | +23: −15,8, 0 | +39: −0,5, 2 (0,50 mm) | +40: +0,3, 2 | −20: −58,8, 261 (7,7 mm). Đỉnh tóc không đổi (+18,2 / +14,9 mm) ở mọi m.
+LỆCH HỢP ĐỒNG / CẦN BIẾT:
+  - φ và độ cao đo theo trục y của lưới (đúng quy ước MocDau/sinh_dau), dịch theo û = cột Y nghi của Head (Antonia lệch 0,3°) — không quay hệ đầu.
+  - MocDau là `pub use` lại từ sinh_dau (module riêng tư), dùng MocDau::y_chan (bảng CHAN_TOC) — không chép bảng; sinh_dau.rs không sửa.
+  - m dương làm mái kéo sát da: white +23 có 8 đỉnh nông < 1 mm trong da, không đẩy lại ở tư thế nghỉ; m âm (−20) đè vào trán 292 đỉnh tới 12 mm
+    (bộ đẩy theo khung đẩy ra khi xem/động, nhưng tệp xuất nghỉ còn xuyên). Đề xuất: đẩy lại day_va_do ≥1 mm sau khi dịch (đổi kết quả khi m≠0 thôi).
+  - Xương tóc chỉ dời đầu (cột W), không xoay theo trường dịch → chuỗi lò xo phía trước hơi lệch hướng khi m lớn.
+  - Tệp kieu.rs/gia.rs/kieu_xem.rs (bang) > 200 dòng (≤ 300 luật dự án), kiểu/dữ liệu giả nên giữ.
+  - KhoTocGia (chỏm trên đỉnh) không có đỉnh dưới chân tóc nên test app dùng "mũ" thử KhoMu trong tests/chan_toc.rs.
+NGHI VẤN: cảm nhận mm trên màn hình nhân co_nguoi (lưới chưa scale); chưa thử ẩn trên exe (không dựng release theo luật).
+
+== LƯỢT 2 (18/12) ==
+1. Đẩy khỏi da: hàm mới `xuong_toc::nang_chan::nang_va_day(dinh, dau, kc, m)` = `nang_chan_toc` rồi `do_can::day_va_do(.., KHE = 1 mm)`; m == 0 return sớm (trùng bit, mốc không đổi). `DauNang::tu_nhan_vat` nay trả (DauNang, KcHop) để dùng lại trường kc.
+   Gọi ở `ghep/toc_vai.rs::nang_toc` (hình xem + bộ đẩy lúc cử động + tệp xuất dùng chung `kq.luoi`) VÀ ở `ung_dung_toc_song.rs::dich_chan` (tóc đung đưa) — tệp này ngoài danh sách lượt 2 nhưng là chỗ tôi đã thêm ở lượt 1, không agent nào khác giữ; buộc phải sửa vì đổi chữ ký + để tóc đung đưa cùng lưới (xương chỉ dịch, không đẩy).
+   Đo Antonia (do_nang_chan.rs, có assert 0 đỉnh trong thân khi m ≠ 0), số trong thân chỉ dịch → dịch+đẩy:
+     white    +23: 8 → 0 | +39: 17 → 0 | +40: 17 → 0 | −20: 292 → 0   (khe nhỏ nhất sau đẩy 0,97 mm)
+     ponytail +23: 0 → 0 | +39: 2 → 0  | +40: 2 → 0  | −20: 261 → 0   (khe nhỏ nhất 0,99 mm)
+   Mép chân tóc/đỉnh tóc gần như không đổi so lượt 1 (white −20: −42,6 thay vì −42,8). App test b: so từng bit với `nang_va_day`; mũ thử (lún sẵn 234 đỉnh vì đặt từ xương Head) còn 12 sau đẩy → assert "< 1/10".
+2. co_nguoi: KHÔNG sửa. Cần ≥ 3 chỗ: (a) toc_vai chia mm cho co_nguoi; (b) `tang_goc.rs` — `DatCoNguoi` hiện không làm bẩn tầng nào nên đổi Chiều cao sẽ không tính lại tóc (độ dịch cũ bị giữ); (c) `ung_dung_toc_song.rs` d/1000 cũng phải chia. Hiện độ dịch thấy trên màn hình / tệp xuất = mm × co_nguoi (vì hình vẽ phóng lúc vẽ, xuất qua `phong_deu`); khe 1 mm cũng thành co_nguoi mm.
+3. Xương tóc chỉ dời vị trí: giữ nguyên.
+Test: -p xuong-toc toàn bộ ok (0 trượt); do_nang_chan --ignored 1/1; bang chan_toc 3/3; app chan_toc 7/7; toc_trung_bit --ignored 1/1 (30 s); lib toc_song 1/1; de_dung_toc_song 1/1.
+Tệp: xuong-toc/src/nang_chan.rs (128 dòng), xuong-app/src/ghep/toc_vai.rs, xuong-app/src/ung_dung_toc_song.rs, tests xuong-app/tests/chan_toc.rs, xuong-toc/tests/do_nang_chan.rs.
+
+== LƯỢT 3 (18/12): rách / nhàu ở −20 mm ==
+NGUYÊN NHÂN GỐC (đo bằng tests/do_nang_chan_luoi.rs trên Antonia, mã lượt 2):
+  Giả thuyết "tam giác gập" SAI một nửa: 0 tam giác lật ở mọi mức (−20/−10/+20/+40, cả hai kiểu).
+  Đúng phần gốc: dịch thẳng làm đỉnh lún vào trán, rồi đẩy TỪNG ĐỈNH về cùng khe 1 mm ⇒ CÁC LỚP TÓC BỊ ÉP VÀO MỘT VỎ.
+  Các lớp vốn cách da 2–20 mm trùng nhau ⇒ z-fighting, nhìn như nhàu / thủng; ở mép vùng đẩy có thêm bậc lệch.
+  Số đo (lượt 2):
+    - white −20: đẩy 401 đỉnh, trong đó 247 thuộc lớp ngoài > 2 mm; số đỉnh nằm trong vỏ ≤ 1,1 mm: 164 (m = 0) → 416;
+      lệch so hàng xóm: đỉnh bị đẩy p50 2,19 mm, đỉnh không bị đẩy 0,37 mm; cạnh p99 1,33.
+    - white −10: vỏ 164 → 284.
+    - ponytail −20: 294/399 đỉnh lớp ngoài bị ép; vỏ 103 → 427.
+    - ponytail −10: vỏ 103 → 222.
+    - +20 / +40: chỉ 22–58 đỉnh bị đẩy, vỏ 33–70 (ít hơn lúc m = 0) ⇒ không bị ép.
+CÁCH SỬA (chỉ trong xuong-toc/src/nang_chan.rs, chữ ký công khai giữ nguyên):
+  Thêm `truot_chan_toc`: sau khi dịch, đỉnh nào xuống gần da hơn độ cao ban đầu h0 = kc(p) thì đẩy theo pháp tuyến da về lại h0.
+    - ≤ 3 lượt; tổng độ đẩy ≤ |độ dịch| × w;
+    - w = 1 khi h0 ≤ 10 mm, giảm dần về 0 khi h0 ≥ 20 mm (tóc xa da, ví dụ tóc buông xuống vai, đổi điểm da gần nhất thì giữ h0 vô nghĩa; thử 20/30 mm thì lật 2 tam giác ở ngang vai).
+  `nang_va_day`:
+    - m < 0: trượt rồi chạy `day_khoi_da` (lưới an toàn; cùng phép đẩy với `day_va_do`, bỏ phần đo vô ích);
+    - m > 0: giữ cách lượt 2 (trượt ở chiều lên làm lật 1–9 tam giác quanh tai);
+    - m = 0: bỏ qua hẳn.
+  Đã thử và bỏ:
+    - (a) chiếu độ dịch lên mặt tiếp tuyến của da tại p: lật 2–6 tam giác ở +20/+40 (tóc ngang ngực);
+    - (b) đẩy theo pháp tuyến ban đầu n0: lật 9 tam giác ở +40.
+SỐ ĐO SAU (lật | cạnh p1/p50/p99/max | vỏ ≤1,1 mm (m = 0 → sau) | trong thân | khe min | ms):
+  white  −20: 0 | 0,874/1,008/1,402/1,57 | 164→139 | 0 | 0,99 | 51 (lượt 2: 68)
+  white  −10: 0 | 0,925/1,004/1,188/1,40 | 164→144 | 0 | 0,99 | 50 (66)
+  white  +20: 0 | 0,796/0,996/1,102/1,26 | 164→62  | 0 | 0,97 | 22 (70)   cùng hình học lượt 2
+  white  +40: 0 | 0,661/0,990/1,212/1,50 | 164→70  | 0 | 0,97 | 23 (71)   cùng hình học lượt 2
+  ponyt. −20: 1 | 0,868/1,018/1,428/1,72 | 103→94  | 0 | 1,00 | 82 (150)
+  ponyt. −10: 0 | 0,931/1,007/1,201/1,33 | 103→99  | 0 | 1,00 | 81 (150)
+  ponyt. +20: 0 | 0,750/0,995/1,133/1,18 | 103→35  | 0 | 0,99 | 50 (147)
+  ponyt. +40: 0 | 0,596/0,987/1,204/1,35 | 103→33  | 0 | 0,99 | 48 (145)
+  Độ dày lớp ở −20 được giữ: kc p50 9,60 → 10,11 mm (lượt 2 còn 7,19). Lệch hàng xóm của đỉnh bị đẩy, p50: 2,19 → 1,37 mm.
+  Mép chân tóc white −20: −42,3 mm (lượt 2: −42,6).
+  Thời gian bước tính: nhanh hơn lượt 2 ở mọi mức, vì bỏ 2 lượt đo trong `day_va_do`. Số trên đo bằng profile thu; chưa đo lại 0,4–0,5 s của cả app.
+CỔNG (tests/do_nang_chan_luoi.rs::cong_luoi_chan_toc, #[ignore] vì cần dữ liệu thật; chạy ở −20/−10/+20/+40 × 2 kiểu):
+  - lật = 0;
+  - cạnh p1 ≥ 0,55, p99 ≤ 1,5, max ≤ 1,8 (+40 đẹp đang là 0,60 / 1,21 / 1,50);
+  - 0 đỉnh trong thân; khe ≥ 0,96 mm;
+  - số đỉnh trong vỏ không vượt mức lúc m = 0.
+CÒN NỢ:
+  - ponytail −20 còn 1 tam giác lật: một tam giác mảnh cạnh đầu (x −87 mm, y 1647, sau tâm đầu).
+    Lớp trong cách da 1,1–4,3 mm trượt ra 0,6–2,2 mm, lớp ngoài cách da 13 mm hạ 8,6 mm; tam giác xoay 97°, diện tích 35 → 12 mm².
+    Cổng đang cho phép đúng 1 ở ca này (ghi trong test). Muốn hết hẳn phải trượt cả "cột" lớp tóc theo cùng một độ dời, cần biết lớp nào chồng lên lớp nào: việc lớn hơn, để lượt sau.
+  - Chưa chạy test xuong-app (theo lệnh; app không cần đổi mã) và chưa xem ảnh thật.
+Test: -p xuong-toc toàn bộ 0 trượt; do_nang_chan --ignored 1/1; do_nang_chan_luoi --ignored 1/1.
+Tệp sửa: xuong-toc/src/nang_chan.rs (170 dòng); tệp mới: xuong-toc/tests/do_nang_chan_luoi.rs. Sao lưu: …/sua_1812f_chan_toc_am/.

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "VAI-2.7",
+    "ten": "",
+    "mien": "vai",
+    "trang_thai": "truot",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 67.9788775,
+    "ghi_chu": "mã thoát 101",
+    "ma_thoat": 101,
+    "stderr_cuoi": "    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on build directory\n   Compiling xuong-vai v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-vai)\n    Finished `release` profile [optimized] target(s) in 1m 03s\n     Running tests\\day_ao.rs (target\\release\\build\\xuong-vai/36300c0dfc99e1ab\\out\\day_ao-36300c0dfc99e1ab.exe)\nerror: test failed, to rerun pass `-p xuong-vai --test day_ao`",
+    "stdout_cuoi": "\nrunning 6 tests\ntest tong_quat_khop_giai_tich_va_giu_bit_dinh_xa ... ok\ntest dinh_khong_huu_han_duoc_dem ... ok\ntest sau_tu_the_khong_xuyen ... ok\ntest ngau_nhien_nhieu_hat_giong_lap_lai_bit ... ok\ntest toc_do_20k_release ... FAILED\ntest cui_gap_sau_khong_xuyen ... ok\n\nfailures:\n\n---- toc_do_20k_release stdout ----\nlần 0: 246 khung, trung vị 0.820 ms, p95 1.083 ms, max 3.468 ms, băm d521721c8bd05711\nlần 1: 246 khung, trung vị 2.387 ms, p95 14.724 ms, max 32.309 ms, băm d521721c8bd05711\nlần 2: 246 khung, trung vị 0.751 ms, p95 0.953 ms, max 3.386 ms, băm d521721c8bd05711\nlần 3: 246 khung, trung vị 0.781 ms, p95 1.484 ms, max 3.226 ms, băm d521721c8bd05711\nlần 4: 246 khung, trung vị 2.386 ms, p95 23.457 ms, max 54.128 ms, băm d521721c8bd05711\n\nthread 'toc_do_20k_release' (17764) panicked at crates\\xuong-vai\\tests\\day_ao.rs:294:5:\np95 (trung vị 5 lần) 1.484 ms ≥ 1 ms\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    toc_do_20k_release\n\ntest result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.48s\n",
+    "tang": "nhanh"
+  }
+]

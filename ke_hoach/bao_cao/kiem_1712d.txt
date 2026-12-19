@@ -1,0 +1,39 @@
+MO_DUOC
+(exe: target/release/xuong-app-1712d.exe, 22.018.048 B, SHA-256 29270f78...ababef8, KHỚP nha_exe_1712d.txt. Không sửa mã, không cargo; chỉ chạy exe ẩn.)
+Thư mục: kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712d/ (ảnh *.png, mont/, log/, ra/, do/, _thu/, kịch bản *.kb.txt, cmp_all.txt = so điểm ảnh 1712c↔1712d của ~490 ảnh cùng tên, stat.py = đếm vật liệu/tam giác của tệp xuất).
+Chạy: ~125 kịch bản cũ + 12 kịch bản mới (A13c/A13d Đồ chiến, DDt_tua, DDt_chay2/DDt3/DDt4, Q2_vrm, Z_*, E5-E10). Không có panic; dòng LOI của app = 0, các dòng LOI còn lại chỉ do kịch bản (không có nút "Phát"/"Dừng"/LIET_KE...), y như 1712c.
+
+1. VRM (mont/V1_gang.png, Q_glb_vs_vrm.png, Q2_vrm.png): ĐẠT. Mở VRM Antonia chưa mặc rồi mặc Công sở, rồi Đồ chiến: găng dính cổ tay khi đứng (3 mặt), đi bộ, ngồi (Q2_vrm_*), cả hai bộ. 1712c: bàn tay + găng tách rời cổ tay trôi ra ngoài. Ghi nhận: VRM mở ra nay đứng cùng dáng với GLB (tay xuôi chếch xuống, không còn chữ T ngang như 1712c); đúng ý đổi. Chú ý: bấm "Bộ công sở" trên VRM đã mặc sẵn Công sở là BỎ bộ (bật/tắt), ra thân chỉ đồ lót — ca V2 của tôi chụp trúng, đã chuyển vào _thu/ (V2_cs_*).
+2. Chồng hai bộ (mont/E1.png; số: E5/E6/E7/E8): ĐẠT, hết lỗi. Mở GLB mặc sẵn Công sở rồi bấm Đồ chiến: chỉ còn Đồ chiến (ảnh E1_1_ch_*); GLB Đồ chiến rồi bấm Công sở: chỉ còn Công sở (E2_1_cs_*). Số tệp xuất: e5.glb 129.701 tam giác, 22 vật liệu = đúng x_ch.glb xuất thẳng; e6.glb 145.784 tg, 15 vl = đúng x_cs.glb; VRM e7 (cs→chiến) 129.701 tg; e8 (chiến→cs) 145.784 tg. Cởi hết (chỉ số, không ảnh): e9.glb (mở bản Công sở, Cởi hết) 135.692 tg, 10 vl = thân trần xuất thẳng z_coi.glb (135.692 tg, 10 vl); cỡ tệp e9 hơn z_coi 1,9 % (9.503.352 vs 9.324.048 B), chưa rõ vì sao (nhỏ).
+3. Xuất lại: ĐẠT phần lớn. Chỉ 1 vật liệu `vai` (1712c: 2 `vai`, 11/16 vật liệu; nay 10/15). r0g.glb (mở x_dai.glb xuất lại, chưa mặc) 9.358.968 B vs gốc 9.358.748 B (+220 B; 1712c: 9.782.080, to hơn 4,5 %). Mặc Công sở xuất lại r1g.glb 49.484.272 B vs xuất thẳng z_cs.glb 49.505.960 B (-0,04 %); VRM r1v 47.449.740 vs z_cs.vrm 47.466.528 (-0,04 %). Xuất lại không đổi gì: e10g/e10v hơn gốc 208/68 B. kiem-vrm: 0 lỗi 0 cảnh báo ở 11 VRM (x_dai, z_cs, z_ch, r0v, r1v, x_cs, e7, e10v, x_cao, x_notoc, x_ngua). Lưu ý: r1g có 145.478 tg so với z_cs 145.784 (ít 306 tg; 1712c cũng 145.478), không phải lỗi nhìn thấy, chưa rõ (có thể bỏ mặt bị che).
+4. Tóc dài (mont/DDs.png; DDt.png; DDt4.png): ĐẠT. Chuỗi Công sở→Đồ chiến→Công sở rồi đi bộ + Áo đung đưa (DDsc1, DDsc2, DDsb*): hàng trên 1712c thấy lọn tóc xanh chìa ngang trước trán ở ben0/ben1 (DDsc1) và ben0 (DDsc2); 1712d 0/10 khung cùng vị trí có lọn. Dừng→tua→đổi clip lúc dừng→Phát (DDt_tua): không méo, không lọn chìa, áo + tóc bình thường. Chạy ở Tốc độ 2 (DDt4: kịch bản keo Tốc độ 2 rồi bấm Phát): 6 khung, tóc đổi dạng liên tục, đung đưa, không cứng đơ, tương tự 1712c. (Ghi chú kịch bản: nếu không bấm Phát sau keo thì clip đứng im ở cả hai bản: ca DDt3, không phải lỗi 1712d.)
+5. Áo đung đưa khi đứng yên (mont/A13.png): ĐẠT, tốt hơn 1712c. Ngồi thấp rồi dừng, Công sở: vạt áo/khoác rủ xuống quanh hông và đùi, dải đen chìa ngang trước đùi của 1712c không còn. Đồ chiến (A13c, A13d, mới): túi/dây đeo bám người, không chĩa ngang; về đầu (đứng) bình thường. Áo ĐUNG ĐƯA TẮT so 1712c: ảnh đứng/đi bộ n_*, o_*, P_*: 0 điểm khác ở 87/~100 ảnh tĩnh; còn lại ≤ 20 điểm khác (>8/255), toàn bộ nằm ở hộp x 881-918, y 173-210 (vùng mặt: mắt chớp/miệng; phóng 8 lần ở mont/head2.png) chứ KHÔNG phải đỉnh đầu hay tóc; P_cao_app_ch_1truoc 107 điểm, cũng ở mắt (chớp). Ảnh đi bộ có áo bật 600-1500 điểm ở vùng áo (nhịp bước). Không nhìn thấy khác biệt nào ngoài chớp mắt.
+6. Các ca khác: không tệ đi. A1 (đi/chạy/ngồi, 2 bộ), A12, A14 (8 khung chuyển động tác, 6 tổ hợp), a9_stress, a10/a11, b3/b5/b6, D2 (đổi tóc/màu), P_* (app + GLB, 4 kiểu tóc), x_*, c*, d*, e_* (36), cd100/h100/ehv, cao_*, mau_*, n_*/o_*: 0 dòng LOI của app, 0 panic; ảnh tĩnh trùng 1712c (0 điểm) hoặc ≤ vài chục điểm ở mặt; ảnh có áo đung đưa khác nhau hàng chục nghìn điểm do mô phỏng vải/nhịp bước, xem bằng mắt (mont/Aall.png: đi bộ, chạy, ngồi, 2 bộ, a9 cuối, b6, D2, P_ngua: đủ đồ, không rách, không xuyên). Kiểm bằng mắt tập con (đủ ảnh ghép liệt kê), chưa xem từng ảnh của ~120 kịch bản.
+7. Tốc độ (do/tong_all.txt, do/log_*, do/mau_*.tsv; 3 lượt xen kẽ; cargo.exe/rustc.exe = 0 TRƯỚC VÀ SAU mỗi lần chạy, chạy lại nếu cargo hiện; các lần bẩn nằm do/_cargo_ban/). Tải máy lúc đo: CPU ngoài app trung bình 5-16 % (cao hơn lượt 1712c: 1,2-6 %), python.exe 1-17 (agent khác), Blender MCP chạy nền; vì thế có khung dài ngẫu nhiên.
+| Ca | 1712c | 1712d |
+| F5 Công sở+Áo đung đưa đi bộ: CPU ms/khung p50 (p95) | 9,27 (10,90) | 9,08 (14,48) |
+| F5 khung dài nhất mỗi lượt (ms) | 23 / 22 / 19 | 19 / 29 / 180 |
+| F5 khung/s thấp nhất | 60 | 50,5 (lượt 3) |
+| W đi bộ tóc, áo tắt CPU p50 | 4,70 | 4,68 |
+| C Công sở+tóc CPU p50 (p95); dài nhất/lượt | 2,64 (3,20); 22/20/29 | 2,57 (9,25); 29/26/45 |
+| D Công sở không tóc mặc xong (s) | 0,6/0,4/0,4 | 0,5/0,5/0,4 |
+| E Đồ chiến mặc xong (s) | 0,2/0,3/0,2 | 0,3/0,3/0,2 |
+| E dài nhất | 18/18/22 | 20/19/18 |
+| G mở GLB có tóc + mặc Công sở: mặc xong (s) / CPU p50 / RAM đỉnh | 0,2-0,3 (có lượt 1,1) / 1,86 / 355-398 | 0,3-0,4 / 2,14 / 384-416 |
+| G dài nhất | 22/23/189 | 22/24/46 |
+| Mở app tới thấy thân (s) | 1,29-2,39 | 1,27-2,24 |
+| RAM đỉnh MB: C / D / E / W / F5 | 464 / 408 / 372 / 353 / 406 | 466 / 511 / 372 / 354 / 412 (D: 407, 511, 480) |
+Nhận xét: lượt này nhiễu hơn 1712c (máy bận). CPU p50 mọi ca bằng nhau (±3 %). Khung dài nhất khi bấm động tác: F5 1712d 19/29 ms ở hai lượt (≤ 35 ĐẠT) và 180 ms ở lượt 3 nhưng khung đó nằm ở giây 28 (cuối lượt, lúc CPU ngoài app 15-20 %), không phải lúc bấm (bấm giây 14); cùng nhiễu cũng làm G của 1712c vọt 189 ms. Tức không thấy 1712d tệ đi, nhưng cũng chưa chứng minh được "không bao giờ quá 35 ms" vì có spike ngẫu nhiên; nên đo lại khi máy rảnh. D RAM 511 MB ở một lượt (407/480 hai lượt kia) cao hơn 1712c (394-408): nhiễu hoặc lệch nhẹ, cần đo lại. Tóm: tốc độ không tệ đi.
+
+LỖI CÒN LẠI / LƯU Ý
+1. Bấm "Bộ công sở" trên tệp đã mặc sẵn đúng bộ đó = bỏ bộ (bật/tắt), thân còn đồ lót (đổi cố ý? nên xác nhận). Không có cảnh báo.
+2. Khung dài ngẫu nhiên (45-190 ms) lúc máy bận; chưa tái lập được lỗi gốc của app.
+3. Tệp xuất: GLB mặc sẵn, mở lại rồi Cởi hết rồi xuất, to hơn thân xuất thẳng 1,9 %; r1g ít 306 tam giác hơn z_cs (chưa rõ).
+4. Camera "Vừa khung" lúc đi bộ làm ảnh khác tỉ lệ (không phải lỗi mô hình).
+5. Không có nút "Làm lại" (có từ trước).
+6. Mở VRM chưa mặc (Antonia) rồi bấm Cởi / ảnh chụp mở VRM: mở ra thân trần; không chụp (luật).
+Ảnh trái luật đã chuyển vào _thu/ (không xoá): V2_cs_1truoc/2ben/3sau (VRM Công sở bị bỏ -> đồ lót), V1c_mo_1truoc (VRM trần), b1_dibo_coi*, b2_*coi*, b4_hoantac_mac/nhanh/lamlai, b6_dd_coi (Cởi hết), c1_lot_* (đồ lót), V1_vrm_mont_co_V2_it_do.png (ảnh ghép có cột V2). Ảnh "Cởi hết" chỉ kiểm bằng số.
+CHƯA LÀM: không so tốc độ khi máy rảnh hoàn toàn; không thử Cởi hết trên VRM; không mở bằng Blender/three.js; không xem từng ảnh ~490 ảnh bằng mắt.
+
+ẢNH GHÉP ĐÁNG XEM (hàng trên 1712c, hàng dưới 1712d, trừ ghi chú):
+ mont/Q_glb_vs_vrm.png (găng VRM), mont/V1_gang.png, mont/Q2_vrm.png (VRM ngồi + đi bộ, 2 bộ), mont/E1.png (hết chồng bộ), mont/DDs.png (hết lọn tóc), mont/A13.png (áo rủ khi ngồi, cả Đồ chiến), mont/Aall.png

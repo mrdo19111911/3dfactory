@@ -1,0 +1,39 @@
+id = "GD-2.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-app/tests/kiem_gd_2_2.rs (241 dòng)."
+chat_luong = "Tốt. tho.rs 185 dòng, hàm dài nhất ~45 dòng, chỉ std::thread + mpsc, không khoá chung; việc UI chỉ là gui (clone DuAn + gửi) và nhan (try_recv). tang.rs 227 dòng (> 200 nhưng < 300). Điểm trừ: panic trong tầng chưa bắt (loi.rs còn thân giả, thuộc GD-6.1) nên tầng panic giết luồng nền."
+ly_do = """
+Tôi viết vòng UI 60 Hz riêng (ngủ tới hạn, mỗi khung: sửa DuAn, gui, nhan; đo cả thời gian việc UI lẫn khoảng cách giữa 2 khung). Kết quả: (1) tầng giả 200 ms, kéo 60 lệnh/s x 3 s: việc UI p50 0,045 / p99 0,258 / max 4,1 ms (≤ 20 ms); chín tầng x 200 ms lan hết chuỗi, 120 lệnh: p99 0,309 / max 1,5 ms; nền spin CPU 200 ms: p99 0,052 ms; 20 000 lần gui liên tiếp: lâu nhất 0,100 ms. Khoảng cách giữa 2 khung p99 20,1-33,7 ms là do ngủ của bộ hẹn giờ Windows, không phải việc UI (việc UI < 5 ms). (2) Chỉ kết quả thế hệ cuối được hiện: mọi kết quả hiện ra có the_he tăng nghiêm ngặt theo từng tầng, nội dung lưới đúng là của dự án thế hệ ấy (so chiều cao ống với DuAn đã lưu theo thế hệ), sau kết quả cuối chờ thêm 0,5-0,6 s không có kết quả cũ nào lọt ra; 180 lệnh chỉ tính 16 lần (không huỷ = 180); 9 tầng x 120 lệnh chỉ tính 19 lần tổng (không huỷ = 1080). Từ lúc thả tới đủ 9 tầng thế hệ cuối: 1,82 s (lý thuyết ≤ 2,0 s). (3) Ca xấu: drop Tho giữa lúc tính 300 ms mất 0,04 ms và luồng nền tự thoát; không có máy tầng / tập tầng rỗng / tầng trùng ([Than, Than] ra 1 kết quả) không sập; tầng Xuong trả Err → Than ra bình thường, 1 lỗi lấy được bằng lay_loi, Da (đọc Xuong) KHÔNG tính, sửa xong thì tính lại; 50 lần gui tuần tự có chờ không mất kết quả nào.
+"""
+lenh = [
+  "cargo test -p xuong-app --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot2/log/app.txt)",
+  "  tests\\kiem_gd_2_2.rs    test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.31s",
+  "  tests\\tho.rs            test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.61s",
+  "  tests\\tang.rs           test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+]
+ghi_chu = """
+- Số đo là bản debug; mọi ngưỡng đạt với lề rất rộng nên không cần bản tối ưu.
+- Khi đang kéo liên tục với tầng chậm hơn nhịp kéo (200 ms so với 16,7 ms), UI KHÔNG thấy kết quả trung gian nào (180 lệnh → hiện đúng 1 kết quả, lúc dừng kéo): đúng yêu cầu 'chỉ thế hệ cuối được hiện' nhưng hình không cập nhật trong lúc kéo. Cần chốt với GD-2.3 (trễ kéo ≤ 33 ms với tầng nhanh thì không ảnh hưởng).
+- Tầng panic hiện giết luồng nền (chay_an_toan còn là thân giả) — thuộc GD-6.1, không tính vào mục này.
+"""
+
+[so_do]
+ui_viec_ms_p99_1_tang = 0.258
+ui_viec_ms_max_1_tang = 4.116
+ui_viec_ms_p99_9_tang = 0.309
+ui_viec_ms_p99_nen_spin = 0.052
+gui_20000_lan_lau_nhat_ms = 0.100
+lenh_keo = 180
+lan_tinh_1_tang = 16
+lan_tinh_9_tang_tong = 19
+ket_qua_hien_trong_luc_keo = 1
+tre_thanh_cuoi_9_tang_s = 1.82
+drop_tho_ms = 0.04
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/tho.rs:146"
+mo_ta = "Đói kết quả khi kéo liên tục: tầng tính xong nhưng thấy tầng bẩn lại (ban.contains) thì bỏ kết quả. Nếu mỗi tầng chậm hơn nhịp kéo thì suốt lúc kéo hình không bao giờ cập nhật (180 lệnh/3 s → 0 kết quả trung gian). Đúng chữ tiêu chí; ghi để GD-2.3/7.x cân nhắc hiện kết quả cũ-hơn-nhưng-mới-hơn-đang-hiện."
+tai_hien = "cargo test -p xuong-app --offline --test kiem_gd_2_2 mot_tang_200ms -- --nocapture → '180 lệnh → 16 lần tính; hiện 1 kết quả'"

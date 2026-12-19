@@ -1,0 +1,19 @@
+SỬA CHỚP XONG (1812d)
+Diff: ung_dung_mat_song.rs: thêm pub fn can_gui(moi, da_gui) = lệch > NGUONG || (moi==0 && da_gui!=0); buoc_mat_song gọi nó; cập nhật chú thích NGUONG.
+Test mới: crates/xuong-app/tests/mat_song_ve_0.rs (3 test).
+Mã cũ (chỉ vế ngưỡng): test 1 trượt 312/400 pha (200 pha x {bước đều, bước lệch ±20 %}, ~2000 lần chớp); test 2 trượt.
+Mã mới: các lệnh sau đều qua (0 cảnh báo mới):
+## --test mat_song_ve_0
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+## --test de_dung_mat_song
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+## --lib
+test result: ok. 35 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.81s
+## --test chia_nho
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+## --test lech_phap_tuyen
+test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+## --test kiem_gd_8_1
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
+## check
+    Finished `thu` profile [optimized] target(s) in 6.57s

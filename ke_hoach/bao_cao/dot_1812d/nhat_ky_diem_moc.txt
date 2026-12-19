@@ -1,0 +1,84 @@
+Bảng điểm móc nhật ký (pha 1, khảo sát CHỈ ĐỌC, 18/12). Dòng = số dòng trong tệp lúc khảo sát (src = crates/xuong-app/src).
+Cột: tệp:dòng → nhóm → nội dung sẽ ghi. "gọn" = dùng xuong_nhat_ky::buoc_gon (luồng + khoá bỏ chữ số) cho việc phát liên tục.
+
+== mo_app ==
+main.rs:7 (sau cai_hook_panic)             → mo_app  gọi xuong_nhat_ky::mo(XUONG_NHAT_KY_THU_MUC | <thư mục xuong.log>/nhat_ky); rồi 1 dòng:
+                                             exe, pid, đối số, mọi biến XUONG_*, thư mục làm việc, đường log, đường xuong.log (dựng chuỗi ở nhat_ky_app.rs)
+ung_dung_chay.rs:143 dung_app_tai          → mo_app  chế độ (--gia / --nguon / glb / mặc định), gốc dữ liệu, có tóc mở đầu, thư viện mẫu
+ung_dung_chay.rs:110 dung_app (XUONG_GOI, XUONG_SHADER_DIR, XUONG_PLUGINS) → mo_app  thư mục gói đã chọn, shader, số plugin/lệnh công cụ
+
+== nguon ==
+ung_dung_ghep.rs:15 moi_ghep(n)             → nguon  lý do "khởi động", n.mo_ta (NGUON: = máy THAM SỐ / GLB: = máy CỐ ĐỊNH / giả),
+                                             số thanh = n.may_nguoi.thanh().len(), số tam giác = tam().len(), số đỉnh (luoi_nghi, chỉ khi dang_bat),
+                                             có phan_mat / phan_tep, số kiểu tóc / món đồ / clip; nguồn cũ "(không)"
+ung_dung_ghep.rs:42 moi_tu_nguon (Err)      → nguon  nạp lỗi → rơi về nguồn giả + lỗi nguyên văn
+ung_dung_chay.rs:72 app_mac_dinh (thiếu npz)→ nguon  không thấy Antonia → nguồn giả
+ung_dung_mo.rs:75 doi_nguon(n)              → nguon  như trên + NGUỒN CŨ = self.xem.thong_tin.tep (đọc TRƯỚC khi thay) + lý do
+                                             (lý do do nơi gọi đặt: "Mở…" ở ung_dung_mo.rs:124, "kết quả công cụ <dung>" ở cong_cu.rs:155)
+ung_dung_lenh.rs:139 nhan_ket_qua (t==Xuong)→ nguon  khi nhận Xuong lần đầu sau đổi nguồn: số xương (khung.so_xuong), có bảng gắn da (nv.da), số nút gạt
+                                             (xương / da chỉ biết sau tầng Xuong; dung_nhan_vat ở luồng UI quá nặng)
+
+== lenh ==
+ung_dung_lenh.rs:43-60 xu_ly               → lenh  mỗi Lenh sửa dự án: Debug(lệnh) ≤300 ký tự + "đổi"/"không đổi" (du_an != truoc);
+                                             gọn luồng "lenh" (khoá bỏ số) → kéo thanh: dòng đầu + "… ×N, lần cuối: <giá trị cuối>";
+                                             Lenh::BatDauKeo / KetThucKeo → dòng riêng (bắt đầu kéo / nhả, số bước hoàn tác)
+ung_dung_lenh.rs:96 hoan_tac / :107 lam_lai → lenh  "Hoàn tác" / "Làm lại": có bước không, số bước lùi/tới còn lại, tầng đổi (tang_doi)
+ung_dung_lenh.rs:198 phim_tat               → (đi qua hoan_tac / lam_lai / luu_nhanh, không ghi riêng)
+
+== xem ==
+ung_dung_lenh.rs:63 xu_ly_xem               → xem   mọi LenhXem: Debug ≤300 ký tự, gọn luồng "xem" (TachNhap, TocDo khi kéo → đầu + cuối)
+ung_dung_lenh.rs:49 Lenh::Phat              → xem   phát / dừng
+
+== tang ==
+ung_dung_gui.rs:25-54 gui_tho               → tang  gửi: thế hệ g, tầng bẩn `ban`, LÝ DO (gom từ các nơi đánh dấu bẩn, xem dưới) +
+                                             "<tầng> gửi lại vì đang lỗi" (bi_loi ∩ RIENG); gọn luồng "gui" khoá = (tầng + lý do) → không ra dòng mỗi khung
+   Nơi đặt lý do (1 dòng ly_do(...) cạnh danh_dau_*): ung_dung_lenh.rs:52 (tên lệnh), :101/:112 (hoàn tác/làm lại), :84/:90 (tóc/áo đung đưa),
+   ung_dung_phat.rs:61 (phát clip), ung_dung_mat_song.rs:92 (mắt sống: chớp/nhìn), ung_dung_vo.rs:80 (mặt 52 núm xong),
+   ung_dung_mo.rs:100 (đổi nguồn), ung_dung_tep.rs:70 (mở dự án), goi/toc.rs:101, goi/bo_do.rs:109 (gói đổi), ung_dung_thu_vien.rs:50 (áp mẫu),
+   ung_dung_chay.rs:102 (tóc mở đầu), ung_dung_ghep.rs:27 (dự án kèm nguồn)
+tho.rs:220 tinh_do (luồng nền, + tham số g)  → tang  nhận: tầng, thế hệ, ms, số lưới / đỉnh / tam giác (hoặc lỗi nguyên văn);
+                                             gọn luồng "nhan:<tầng>" → phát clip / lỗi lặp chỉ ra 1 dòng + 1 dòng đếm
+tho.rs:247 chay_rieng (Toc, Vai luồng riêng) → tang  như trên (cùng tinh_do)
+ung_dung_lenh.rs:169 lay_loi                 → loi   (qua NhatKy::ghi, xem nhóm loi)
+Pha con (ghep/*):
+ghep/toc_vai.rs:80 TangToc::tinh            → tang  "dựng tóc <id>": ms kho.dung, số đỉnh; "chân tóc <mm> mm": ms nang_toc
+ghep/toc_that.rs:107 KhoTocThat::dung        → tang  đọc tệp tóc (lần đầu) / sinh kiểu gói, căn vào thân (can_vao_than) hoặc đẩy (day_va_do): ms
+ghep/toc_vai.rs:112 TangVai::tinh            → tang  mặc từng món: id, ms, số đỉnh; món không mặc được
+chia_nho_canh.rs:127/177 lap                 → tang  Tách: lập bảng chia lưới (tam giác trước → sau, ms) — chỉ khi lập lại, không mỗi khung
+(Ngoài lượt: bên trong xuong-toc, xuong-chia… theo hợp đồng.)
+
+== cong_cu ==
+cong_cu.rs:84 chay_cong_cu                  → cong_cu bắt đầu: dung (plugin.lệnh), tham số; lỗi kiểm tham số
+cong_cu/luot.rs:92 bat_dau                   → cong_cu yêu cầu: tệp vào / ra, thư mục làm việc, dòng lệnh plugin (plugin.chay_huy)
+cong_cu/luot.rs:185-191 chuan_bi             → tep    XOÁ tệp ra cũ <đường, kích thước> TRƯỚC remove_file; xuất cổng vào glb: đường, byte, ms
+cong_cu.rs:116 huy_cong_cu                   → cong_cu bấm Huỷ
+cong_cu.rs:142 nhan_ket_qua_cong_cu          → cong_cu kết thúc: thành công / lỗi / huỷ, giây (kq.giay), tệp ra + kích thước, 20 dòng cuối van_ban,
+                                             có thay nhân vật không (doi_nguon hay "nhân vật đã đổi trong lúc chờ")
+
+== tep ==
+ung_dung_tep.rs:32 luu                      → tep  lưu dự án: đường, byte, ms, kết quả
+ung_dung_tep.rs:61 mo                        → tep  mở dự án: đường, byte, kết quả, tầng đổi
+ung_dung_tep.rs:20 buoc_tu_luu / ung_dung_thoat.rs:30 luu_ngay → tep  tự lưu: đường, byte
+tu_luu.rs:106-111 don_cu                     → tep  XOÁ tệp tự lưu cũ: từng đường
+ung_dung_mo.rs:37 bam_mo / :46 mo_tep_bat_ky / :105 nhan_mo_nen → tep  hỏi tệp, bắt đầu nạp (đường, byte), nạp xong (ms) / lỗi
+ung_dung_xuat.rs:78 xuat_dang                → tep  xuất đồng bộ: đường, byte, ms
+ung_dung_xuat_nen.rs:55 bam_xuat / :77 / :92 / :129 nhan_xuat_nen → tep  bắt đầu (dạng, thư mục / đường đích, ghi đè?), kết thúc (thông báo có byte, ms)
+ghep/xuat.rs:160-190 (ghi .tam rồi rename)   → tep  ghi đè tệp có sẵn (khi đích đã tồn tại) — ghi ở ung_dung_xuat_nen.rs:92 trước khi chạy
+tep.rs:140-155 (lưu nguyên tử)               → (đã ghi ở luu)
+thu_vien_anh.rs:31 / kich_ban.rs:150         → tep  ghi ảnh PNG: đường, kết quả
+
+== loi ==
+loi.rs:87 NhatKy::ghi                       → loi  bản sao nguyên văn mọi lỗi vào bảng lỗi (gọn luồng "loi" khoá = nội dung → 817 lỗi giống = 1 dòng + 1 dòng đếm);
+                                             xuong.log KHÔNG đổi
+loi.rs:53 ghi_log_panic                     → loi  bản sao dòng PANIC
+
+== dong_app ==
+ung_dung_thoat.rs:22 thoat                  → dong_app lý do (thoát / drop), công cụ còn chạy?, xuất chưa xong?, tự lưu cuối; rồi xuong_nhat_ky::xa_lap()
+
+== N-4 ==
+crates/xuong-bang/src/kieu_xem.rs:10 XemThongTin (+ trường nhat_ky: String), thong_tin.rs:21 (thêm ui.label "Nhật ký: …"),
+ung_dung_xem.rs:74 (đổ xuong_nhat_ky::duong()).
+
+Ghi chú rủi ro:
+- buoc_phat / buoc_mat_song / toc sống chạy MỖI KHUNG: chỉ đặt lý do (đẩy chuỗi tĩnh vào bộ gom, khi dang_bat), dòng gửi/nhận đi qua "gọn".
+- Mọi chuỗi Debug lớn chỉ dựng khi dang_bat() (format_args lười; cắt 300 ký tự bằng kiểu Display bọc).

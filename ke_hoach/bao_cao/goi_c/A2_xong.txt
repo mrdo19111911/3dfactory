@@ -1,0 +1,46 @@
+A2 (§7 Chạy công cụ) — XONG 2026-12-18
+
+(1) TỆP
+- crates/xuong-app/src/cong_cu.rs 159 (sửa khung; sao lưu ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_c2/crates/xuong-app/src/cong_cu.rs)
+- crates/xuong-app/src/cong_cu/nap.rs 55 (mới): nạp plugin + lọc D27
+- crates/xuong-app/src/cong_cu/luot.rs 135 (mới): một lượt chạy nền
+- crates/xuong-app/tests/cong_cu.rs 214 (mới, 7 test)
+- ung_dung_chay.rs KHÔNG sửa (CongCu::mo đã được gọi đúng chỗ ở dòng 108).
+
+(2) CÁCH CongCu GIỮ TRẠNG THÁI
+CongCu { lenh: Vec<MucLenh{ plugin: Arc<PluginTienTrinh>, lenh: MoTaLenh, cong_vao, xem: CongCuXem }> (xếp theo dung),
+thu_muc_ra, loi_nap: Option<(thư mục, lời báo gộp)>, xem: XemCongCu (bản gốc), luot: Option<Luot{ dung, huy: Arc<AtomicBool>, nhan: Receiver<KqLuot> }> }.
+- mo(bien) = mo_tai(tim_plugins(None, bien lossy, thư mục exe, cwd), goc_du_an()/xuong/xuong_ra/cong_cu). mo_tai(thư mục plugin, thư mục ra) là hàm dựng công khai cho test. Default = không plugin.
+- Nạp: tự duyệt <thư mục>/*/plugin.toml (KHÔNG dùng nap_thu_muc vì nó hỏng cả lô khi 1 plugin hỏng), nap_plugin từng tệp; lỗi gộp thành MỘT dòng, ghi ở lần nhan_cong_cu đầu. read_dir lỗi/không có ⇒ rỗng, không lỗi.
+- xem.cong_cu đồng bộ từ bản gốc (so sánh !=, chỉ chép khi khác) ở cuối chay/nhan — cần vì doi_nguon/mở tệp dựng lại self.xem (xoá cong_cu).
+- Drop của CongCu bật cờ huỷ lượt đang chạy, không chờ luồng.
+- Thêm `pub fn CongCu::dang_chay()` và `pub fn UngDungXuong::cho_cong_cu_xong(han) -> bool` (chỉ cho test, mẫu cho_xuat_nen_xong).
+
+(3) THƯ MỤC RA THẬT: <SP4_GOC hoặc D:\single-person-v4>\xuong\xuong_ra\cong_cu\ (ghep::goc_du_an(), cùng hàm dung_app dùng để tìm xuong/goi).
+Tệp vào _nhap\<plugin>_<lenh>\vao.glb; tệp ra <plugin>_<lenh>_<cong>.<loai>; thu_muc_lam_viec = _nhap\<plugin>_<lenh>.
+
+(4) XUẤT GLB: xuat_tep_voi(vao.glb, nv, &[], CachXuat{ dang: Some("glb"), ..default }) — đúng CachXuat của nút Xuất GLB (hộp "Lưu"), nhân vật lấy từ du_lieu_xuat_kem() (đã phóng cỡ người, có tóc/áo). KHÔNG kèm chuyển động (cd = &[]): nút xuất có kèm clip đang chọn nhưng không buộc; công cụ chỉ cần lưới.
+
+(5) LoiApp dùng: LoiApp::Tep { duong, noi_dung } — lỗi nạp (duong = thư mục plugin), lỗi chạy/đọc lưới/luồng (duong = "công cụ <plugin.lenh>"). Không thêm biến thể.
+Lỗi trước khi chạy (không tìm thấy lệnh, thiếu/sai tham số, chưa có nhân vật) chỉ vào ket_qua.loi, không ghi nhật ký. Huỷ ⇒ loi "đã huỷ", không nhật ký, không doi_nguon.
+
+(6) LỆNH THẬT SẼ HIỆN (đọc 7 plugin.toml, không chạy), xếp theo dung:
+bonedry.eval (ra_luoi, code bắt buộc), bonedry.soi (code bắt buộc), hullyeah.anh, hullyeah.don (ra_luoi), hullyeah.soi,
+jolteon.render, sculta.anh (code bắt buộc), sculta.do (code bắt buộc), sculta.eval (ra_luoi, code bắt buộc).
+Không hiện: bonedry.chay_tep (thêm cổng vào bắt buộc `ma`), ffmpeg.ghep (không glb), humancreator.{sinh,thanh,sinh_xuong}, khung.nguoi (không cổng vào).
+
+(7) TEST (nguyên văn)
+--test cong_cu: test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
+--lib:          test result: ok. 22 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.81s
+Không cảnh báo. Test dùng plugin giả `python -c` trong thư mục tạm (tự dọn), nguồn giả UngDungXuong::moi(None); phần doi_nguon test được thật
+(GLB xuất từ nhân vật giả → plugin chép → nguon_tu_glb → the_he tăng, so_buoc_lui == 0, thong_tin.tep chứa thu_sao_luoi.glb).
+
+(8) CHƯA TEST: chưa thử với exe plugin thật và cửa sổ thật (để lượt thử cửa sổ ẩn); Drop huỷ khi thoát app chưa có test riêng (chỉ đọc mã).
+
+(9) LỆCH §7
+- Trước khi chạy, tệp ra cũ cùng tên bị XOÁ (do công cụ sinh lần trước) thay vì để plugin ghi đè: để plugin thoát mã 0 mà không ghi tệp thì không bị tính là thành công nhờ bản cũ.
+- Ô tham số rỗng/chỉ dấu cách = dùng mặc định; tên tham số lạ ⇒ ket_qua.loi.
+- Lúc bắt đầu lượt mới, ket_qua cũ bị xoá (None) cho tới khi có kết quả mới.
+- tim_plugins nhận bien qua to_string_lossy (đường không phải Unicode bị đổi ký tự).
+
+(10) CẦN MAIN: không.

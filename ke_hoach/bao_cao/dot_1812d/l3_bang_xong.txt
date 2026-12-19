@@ -1,0 +1,7 @@
+L3 bảng xong. cargo test --offline --profile thu -p xuong-bang cả crate: 207 qua / 0 trượt. Sao lưu: giao_dien_sao_luu_2026-12-15/sua_1812d_l3/.
+Tệp sửa: src/chia_nho.rs, tests/{tach,chia_nho}.rs.
+1. Hai thanh: KHÔNG tái hiện được "không có tên". hang_thanh_g đã gắn WidgetInfo::slider(tên) + min/max (như mọi thanh khác); test mới ba_ten_truy_cap_dung_vai_tro đọc cây AccessKit
+   (cùng cách doc_cay) thấy "Cạnh dài hơn", "Lệch hơn" Role::Slider, có khoảng. Nút Đóng: thêm widget_info Button tên "Đóng tách" (trước chỉ có nhãn "Đóng"; "Đóng" vẫn khớp kiểu chứa chữ).
+   Chưa rõ vì sao lần thử ẩn không thấy thanh; kịch bản keo lọc Role::Slider và man.contains(tâm ô). Nếu còn lỗi, gửi dòng báo lỗi "không thấy … đang có: [...]" của `keo` (kich_ban_buoc.rs:34-39) — nghi: thử khi popup chưa mở/ bấm "Tách tam giác" chưa xong 2 khung. Không sửa xuong-app.
+2. Đuôi trần: "(có lưới chạm trần 1,5 triệu)"; test cập nhật.
+3. Test keo_toi_bien_nhap_bang_bien: kéo quá hai đầu → nháp đúng 1,0 / 50,0 mm và 2,0 / 45,0° (bằng biên, assert_eq). Lần thử ẩn 1,3 / 2,3 là do bấm theo toạ độ không kéo hết rãnh, không phải lỗi.

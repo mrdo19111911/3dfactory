@@ -1,0 +1,14 @@
+id = "LOI-1.5"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = ["cd D:\\single-person-v4\\xuong && cargo test -p xuong-kieu"]
+ly_do = "kiem() bắt đủ 5 loại lỗi theo tiêu chí, mỗi loại có test khẳng định đúng biến thể LoiKieu; thêm kiểm nhóm lưới (§6) và NaN."
+loi = []
+ghi_chu = "Không có."
+
+[so_do]
+cargo_test = "unittests: test result: ok. 65 passed; 0 failed; 1 ignored | vang_da 1 passed | vang_fk 3 passed, 1 ignored | vang_toan 1 passed | doc-tests 0"
+clippy = "EXIT 0, không cảnh báo của crate (chỉ cảnh báo manifest gốc: unused workspace dependency xuong-nguon)"
+test = "luoi::thu: bat_tam_tro_ngoai, bat_da_khac_so_dinh, bat_da_tro_xuong_khong_co, bat_hinh_khong_tang_va_ngoai, bat_uv_phap_sai_do_dai (đủ 5 loại) + bat_nhom_chong_hoac_vuot, bat_nan, mau_hop_le, nhom_mac_dinh_phu_het — 9/9 ok"

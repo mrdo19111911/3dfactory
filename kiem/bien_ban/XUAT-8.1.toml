@@ -1,0 +1,61 @@
+id = "XUAT-8.1"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = [
+  "crates/xuong-glb/src/doc/{mod 92, chi_so 134 (mới), kiem 143, xuong 194, luoi 155, da 80, hinh 53, hoat 165, hoat_kenh 80, ten 64} (dòng)",
+  "crates/xuong-glb/tests/{doc, doc_hong, doc_vang, chung_doc/*}.rs",
+]
+chat_luong = "Mọi file doc/ ≤ 194 dòng (xuong-kiem co: 0 lỗi, 1 cảnh báo cũ kieu.rs 202 dòng), hàm < 100 dòng, lib chỉ khai báo. chi_so.rs kiểm chỉ số trên JSON THÔ trước khi giao cho gltf (node/path/attributes/targets/samplers/views/sparse/skins/scenes/textures), rồi validate của gltf chạy SAU, chỉ bỏ đúng một lỗi (accessor không bufferView, không sparse); đối chiếu mọi chỗ gọi accessor/index của gltf trong luoi/da/hinh/hoat/hoat_kenh/manh/xuong/vat_lieu/anh: không còn unwrap trên đầu vào chưa kiểm. Ngân sách cả file (2^26) dùng chung doc và doc_bo cho đỉnh/chỉ số và cho số phần tử accessor hoạt ảnh; trần ô hoạt ảnh tính cả file. Còn hai điểm cấp phát/độ phức tạp chưa chặn (xem loi_khong_chan): số bộ JOINTS_k/WEIGHTS_k và số morph target nhân bộ nhớ/thời gian từ file ~1-2 KB; cây nút dạng chuỗi dài bậc hai."
+lenh = [
+  'S=...\scratchpad\kiem_dot2\fuzz_glb2 (chép NGUYÊN crate fuzz vòng trước kiem_dot\fuzz_glb, thêm bin moi/hoat2/chuoi; CARGO_TARGET_DIR riêng, cargo build --release --offline; profile release có debug-assertions+overflow-checks)',
+  'fuzz_glb.exe D:/single-person-v4/xuong/vang/xuat 25000 {1,2,31,47} (mỗi lần 4 hạt × 25000 = 100000 biến thể × {doc,doc_bo})',
+  'fuzz_glb.exe <vang/xuat> 1500 0 ; fuzz_glb.exe <vang/xuat> 3000 7 white_hair...bones.glb voluminous_long_ponytail...bones.glb ng_g1_b300_k4.glb ng_g3_b260_k8_s0_2cd.glb',
+  'toc.exe kiem_dot/fuzz_glb/panic_ng_g1_k4_s4.glb_878k2.glb panic_gia.glb_17835k3.glb panic_gia.glb_12969k3.glb (hai file tái hiện panic vòng 1)',
+  'moi.exe (ca tự dựng: accessor không view không thưa; POSITION thưa 2^24 dùng chung P primitive/M nút; K bộ da; K morph) ; hoat.exe ; hoat2.exe (trần ô cả file) ; chuoi.exe',
+  'toc.exe vang/xuat/nguoi_k8.glb nguoi_phu.glb ; so_cu2 (so xuong_xem::doc::doc_glb CŨ với xuong_glb::doc_tep) trên hai người thật',
+  'target/debug/xuong-kiem.exe co crates/xuong-glb ; target/debug/xuong-kiem.exe cong --muc XUAT-8.1 ; cong --muc XUAT-8.2',
+]
+ly_do = """ĐẠT (vòng 2). Tóm tắt vòng 1 (truot): 2 chỗ PANIC (Target::property ở kiem.rs, Target::node ở hoat_kenh.rs), accessor không view không thưa bị Err (hồi quy tiêu chuẩn #3), thiếu ngân sách tổng đỉnh ở doc, trần khung×kênh tính theo từng hoạt ảnh.
+Tự đo vòng 2 (crate fuzz CŨ chép nguyên, build lại với mã mới):
+(1) FUZZ: seed 1, 2, 31, 47 mỗi seed 100000 biến thể; seed 0 6000; seed 7 24000 (8 hạt gồm 2 file tóc + 2 GLB vàng) → TỔNG 424000 biến thể × {doc, doc_bo} = 848000 lượt, PANIC = 0 ở cả 6 lần chạy (vòng 1: 206+180+15+6). Seed 31 và 47 là seed MỚI. Err ≈ 86 %, Ok ≈ 14 %; thời gian lớn nhất 17,6 ms; cấp phát đơn lớn nhất 1,567 MB; đỉnh bộ nhớ 10,582 MB.
+(2) Hai file tái hiện panic cũ (path 'tSanslation'; node=255 và node=u64::MAX) → doc và doc_bo đều Err có thông điệp rõ (…target.path = 'tSanslation' không hợp lệ; …target.node = 255, mảng đích chỉ có 5 phần tử), 0 panic.
+(3) Accessor không bufferView, không sparse (POSITION count 3 + indices count 6 không view, GLB tự dựng): doc Ok dinh=3 toan_0=true tam=2; doc_bo Ok dinh=3 toan_0=true tam=2 → đọc ra toàn 0 đúng chuẩn glTF.
+(4) Accessor thưa count 2^24 dùng chung (file ~1 KB): P=1 doc 570,5 MB/425 ms; P=2 939,6 MB/1018 ms (Ok); P=4 Err 'vượt ngân sách … (2^26)' 939,6 MB/1000 ms; P=40 Err 939,7 MB/903 ms; một mesh dùng bởi M=40 nút: Err 939,6 MB/843 ms. Bộ nhớ chặn ở < 1 GB (vòng 1: P=40 → ~17 GB). doc_bo chặn ở 604 MB/≤ 677 ms.
+(5) Hoạt ảnh: 3 hoạt ảnh × 100000 khung × 200 kênh → Err (1476 ms; chặn bởi ngân sách phần tử accessor 2^26 trước khi tới trần ô). Ca thử riêng trần ô cả file: 3 hoạt ảnh × 100000 × 70 kênh (2,1e7 ô) → Err 'hoat_anh_2: 100000 khung × 70 kênh làm tổng cả tệp vượt trần 20000000 ô' (1005 ms); 2×100000×100 (2,0e7 ô) Ok 1300 ms; 2×100000×101 Err 855 ms → trần cả file đúng. Mốc [0,60,120] Ok khung=[3]; [0,1e6] Ok 2 khung; [0,1,1e6] Err 0,1 ms.
+(6) Người thật: nguoi_k8 đỉnh 36030, tam 71980, xương 54; nguoi_phu đỉnh 36030, tam 71980, xương 174; so với xuong_xem::doc CŨ: đỉnh/tam/xương bằng nhau, hàng da khác = 0, lệch đỉnh max = 0, tam giống, max|Σw−1| cũ 1,350e-7 mới 4,470e-8, max|Σw_cũ−Σw_mới| = 1,434e-7 (k8) / 1,546e-7 (phu) < 1e-6; 1 hoạt ảnh 16 khung cả hai; doc 2 lần băm giống nhau.
+(5b) Bỏ validate của gltf: from_slice_without_validation chỉ dùng để mở; kiem_gltf chạy Validate của gltf-json đầy đủ ngay sau đó và chỉ loại lỗi Missing có đường dẫn khớp 'accessors[i].bufferView' (không khớp 'sparse.indices.bufferView'); các chỗ gltf-json KHÔNG validate (animations target.node/path, attributes, targets, sampler.input/output, ibm, sparse bufferView) do chi_so.rs kiểm trên JSON thô trước. Không tìm được đường panic mới (fuzz 848000 lượt, 6 ca tự dựng).
+Cổng: XUAT-8.1 5/5 ĐẠT (doc 0,62 s, hong 0,49, vang 1,38, fuzz 6,45, hong_json 8,77); XUAT-8.2 3/3 ĐẠT. Cổng vang dùng đáp án nguoi_k8/nguoi_phu (KIEM-2.2 đỏ) nhưng số đo người thật ở (6) tự đo bằng bộ đọc cũ nên không phụ thuộc."""
+loi_chan = []
+loi_khong_chan = [
+  "Số bộ JOINTS_k/WEIGHTS_k không bị ngân sách tính: luoi.rs/da.rs them_da và manh.rs đọc mọi k, mỗi bộ cấp n×24 byte dù accessor thưa dùng chung. Đo (file 1772 byte, skin, n=2^23): K=1 453 MB/519 ms; K=4 1057 MB/928 ms; K=16 3473 MB/3146 ms (doc_bo 3456 MB/3291 ms) — tuyến tính theo K, K=64 sẽ ~14 GB. Nên gọi tieu(&mut con_lai, n) cho mỗi bộ (da.rs) hoặc giới hạn k.",
+  "Số morph target dùng chung accessor thưa không bị tính vào thời gian: hinh.rs them_delta duyệt take(n) cho mỗi target. Đo (file 2496 byte, n=2^24): K=1 579 ms; K=20 2109 ms; K=100 8956 ms (doc; doc_bo không đọc morph nên 344 ms). Bộ nhớ không đổi (570 MB). Nên tính K×n vào ngân sách.",
+  "xuong.rs:41-52 (cay_nut) leo từ mỗi nút lên gốc: O(số nút × độ sâu). Đo cây chuỗi: 5000 nút (99 KB) 71 ms; 20000 nút (409 KB) 991 ms; 60000 nút (1,25 MB) 9130 ms (doc) / 8783 ms (doc_bo). Nên tính thế giới theo thứ tự cha trước con (O(n)).",
+  "Nhiều ảnh cùng trỏ một bufferView lớn được sao riêng từng ảnh (anh.rs byte.to_vec()); chưa đo, chỉ nhân bộ nhớ theo số ảnh (cần dữ liệu ảnh thật đủ lớn nên khó khai thác từ file nhỏ).",
+  "src/kieu.rs 202 dòng (>200, cảnh báo cũ).",
+  "doc_vat_lieu in cứng 'uv_dung=3/3' (đã ghi ở vòng 1; UV vẫn được assert ở test khác).",
+]
+ghi_chu = [
+  "Crate fuzz nháp: C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\607002077361\\scratchpad\\kiem_dot2\\fuzz_glb2 (src/main.rs = bản vòng 1; src/bin/{moi,hoat2,chuoi}.rs mới; r1,r2,r31,r47,r0,r7 chứa out.txt). so_cu2 cùng thư mục cha.",
+  "Fuzz chỉ chạy ở profile release có debug-assertions và overflow-checks bật (như vòng 1), nên tràn số học trong gltf cũng bị bắt.",
+]
+
+[so_do]
+fuzz_tong_bien_the = "424000 biến thể × {doc, doc_bo} = 848000 lượt (seed 1: 100000, seed 2: 100000, seed 31: 100000, seed 47: 100000, seed 0: 6000, seed 7: 24000)"
+fuzz_panic = "0 (vòng 1: 206 + 180 + 15 + 6)"
+fuzz_ok_err = "seed 1: OK=26695 ERR=173305; seed 2: OK=27069 ERR=172931; seed 31: OK=27327 ERR=172673; seed 47: OK=27295 ERR=172705; seed 0: OK=1699 ERR=10301; seed 7: OK=7408 ERR=40592"
+fuzz_thoi_gian_lon_nhat_ms = "17.6 (tóc ponytail, seed 7); các seed còn lại ≤ 2.9"
+fuzz_cap_phat_don_lon_nhat_mb = "1.567 ; đỉnh bộ nhớ 10.582"
+tai_hien_panic_cu = "2/2 file (+1 file node=u64::MAX) → Err: 'target.path = tSanslation không hợp lệ' / 'target.node = 255, mảng đích chỉ có 5 phần tử'"
+acc_khong_view_khong_thua = "doc Ok dinh=3 toan_0=true tam=2 ; doc_bo Ok dinh=3 toan_0=true tam=2"
+thua_2_24_dung_chung = "P=1 570.5 MB/425 ms Ok; P=2 939.6 MB/1018 ms Ok; P=4 Err 939.6 MB/1000 ms; P=40 Err 939.7 MB/903 ms; M=40 nút Err 939.6 MB/843 ms; file 984–2156 byte"
+hoat_3x100000x200 = "Err 1476.2 ms"
+hoat_tran_o_ca_file = "3×100000×70 Err 1004.6 ms; 2×100000×100 Ok 1299.9 ms; 2×100000×101 Err 854.9 ms"
+nguoi_k8 = "dinh 36030=36030, tam 71980=71980, xuong 54=54, hàng da khác 0, lệch đỉnh 0, max|Σw_cũ−Σw_mới| 1.434e-7"
+nguoi_phu = "dinh 36030=36030, tam 71980=71980, xuong 174=174, hàng da khác 0, lệch đỉnh 0, max|Σw_cũ−Σw_mới| 1.546e-7"
+cong_xuat_8_1 = "Tổng 5 cổng: 5 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+xuong_kiem_co = "0 lỗi, 1 cảnh báo (kieu.rs 202 dòng)"
+joints_K16_n2_23 = "3473.0 MB / 3145.9 ms (file 1772 byte)"
+morph_K100_n2_24 = "doc 8956.4 ms (file 2496 byte)"
+chuoi_60000_nut = "doc 9130 ms (file 1.25 MB)"

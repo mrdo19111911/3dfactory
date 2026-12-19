@@ -1,0 +1,15 @@
+[
+  {
+    "id": "DA-4.2",
+    "ten": "",
+    "mien": "da",
+    "trang_thai": "truot",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.1939775,
+    "ghi_chu": "mã thoát 101",
+    "ma_thoat": 101,
+    "stderr_cuoi": "error: no test target named `sinh` in `xuong-hinh-sua` package\nhelp: available test targets:\n    antonia\n    da_5_2_cd\n    da_5_2_v3\n    da_5_2_v4\n    da_5_2_v5\n    da_5_2_v6\n    ke\n    ke_cd\n    ke_cong\n    kich_rbf\n    kiem_da_4_ngoai_mau\n    kiem_tat_bit\n    kiem_va_cham\n    kiem_vong_cuoi\n    nep_chan\n    nep_cong\n    nep_giua\n    nep_v_than\n    ngoai_mau_cong\n    sinh_gia\n    va_cham_chan\n    va_cham_cong",
+    "tang": "nhanh"
+  }
+]

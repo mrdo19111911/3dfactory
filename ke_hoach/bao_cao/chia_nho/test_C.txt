@@ -1,0 +1,24 @@
+TEST-C (log: _log/chia_nho_C/*.log, chay.sh). TRUOT MOI: 0
+BANG crate -> qua/truot/bo qua (moc)
+xuong-chia  16/0/1  (moc 14/0/1; +2 qua)  ; --ignored: 1/0/0
+xuong-bang  193/0/1 (moc 193/0/1)
+xuong-ve    279/0/3 (moc 278/0/3; +1 qua) ; moc_b0: wgsl_ghep_trung_moc QUA + dt_cong_don_dung_tung_bit_moc_giay QUA
+xuong-app   434/1/82 (moc 425/1/82; +9 qua) ; tre::keo_thanh_200_khung_tang_gia_3ms QUA lan 1
+GD-8.1 (kich_ban,kiem_gd_8_1,7_1,7_5): 17/0/0 ; lech anh chuan 0,0000 % ; mo lai vs dung truc tiep 0,0000 % ; DuAn doc lap vs chuan 0,0000 % ; phan chung 8,2008 % (giong moc)
+--ignored app (5 tep, XUONG_XEM_NGOAI_MAN_HINH=1): 7/0/0 ; cong_cu_mau --ignored: 1/0/0
+xuong-cli   70/0/0
+Chap chon/da biet (ung_dung_dung_nhieu_khong_bi_thu_hoi, tai_4096_duoi_150ms, vl_toc): deu QUA.
+TRUOT
+- do_lot::khong_lot_ra_sau_ao (tests/do_lot.rs:218) CU. Chay lai rieng: truot lai (on dinh). Thong bao: ["do_chien goc: lót bị bỏ quá nhiều 1787 (trước khi lùi 2083)", "bo_cong_so goc: ... 1312 (trước khi lùi 1492)", "do_chien hong_rong_100: ... 1787 (2083)", "bo_cong_so hong_rong_100: ... 1312 (1492)"] -- trung so c2/lan truoc.
+TRUOT MOI: 0
+CANH BAO (cargo check --tests): chia 0, ve 0, app 0, bang 1 (da biet):
+  warning: variable does not need to be mutable --> crates\xuong-bang\tests\kiem_gd_3_5.rs:63:13
+TEP > 300 DONG: khong co.
+SO DO xuong-chia (t11_do_gio_120k, 120050 tam giac / 61254 dinh; ms):
+goc 15, 1 luot: lap_bang 20.6, dat_dinh 0.10, tam->126633, dinh->64562, canh mep 1013
+goc 15, 2 luot: lap_bang 33.6, dat_dinh 0.13, tam->126729, dinh->64612
+goc 15, 3 luot: lap_bang 55.8, dat_dinh 0.13, tam->126729
+goc 5,  1 luot: lap_bang 36.4, dat_dinh 1.49, tam->296542, dinh->150138
+goc 5,  2 luot: lap_bang 89.6, dat_dinh 2.81, tam->451848
+goc 5,  3 luot: lap_bang 136.5, dat_dinh 2.97, tam->455102
+(canh 3+ = 0, huong lap = 0 o moi dong; dat_dinh nhanh hon lan A: 3,65->1,49 / 6,6->2,97 ms)

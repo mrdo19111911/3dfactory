@@ -1,0 +1,59 @@
+id = "DONG-6.2"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = [
+  "crates/xuong-dong-nhap/src/bvh_sang_cd.rs (184 dong)",
+  "crates/xuong-dong-nhap/src/bvh_ghi.rs (124 dong)",
+  "crates/xuong-dong-nhap/tests/bvh_sang_cd.rs (166), tests/bvh_ghi.rs (134)",
+  "vang/dong/bvh_{nguoi_zxy,nguoi_yxz,nho_xyz,zlen_zyx}.npz + .bvh + KHOA_BVH.md; vang_py/sinh_dong_bvh.py (66), _sinh_dong_bvh_tep.py (120)",
+]
+file_kiem = "crates/xuong-dong-nhap/tests/kiem_6_2.rs (265 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot. Doc dau bvh_sang_cd.rs ghi ro quy uoc (G_j = G_cha*T*R, doi q_j = R0^T R R0, tt_j = R0_cha^T (t - o)), dung ket qua khop Blender 7e-4 mm; ghi va doc la hai phep nghich dao dung (khu hoi 3e-7 rad). Diem yeu: hai .expect() trong bvh_sang_cd.rs:107,111 co the panic voi Bvh dung tay khong hop le (khong qua doc_bvh); test golden cua tac gia dung `continue` khi thieu npz (am tham bo qua)."
+lenh = [
+  "doc cac file; KHONG chay lai Blender (golden da co); tu viet FK BVH doc lap (ma tran 3x3 theo thu tu kenh, khong dung quaternion hay duong cua crate)",
+  "cargo test -p xuong-dong-nhap --test kiem_6_2 -- --nocapture --test-threads=1",
+  "cargo test -p xuong-dong-nhap   (tat ca 12 file test: 0 failed; bvh_doc 15 + 1 ignored, bvh_ghi 4, bvh_sang_cd 6, kiem_6_1 6, kiem_6_1b 4 + 1 ignored, kiem_6_2 5, kiem_6_3 3, kiem_6_3b 2, ...)",
+  "diff ten ham + dong: kiem_6_1.bak (11 #[test]) = kiem_6_1.rs (6) + kiem_6_1b.rs (5); kiem_6_3.bak (5) = kiem_6_3.rs (3) + kiem_6_3b.rs (2)",
+]
+
+[so_do]
+test_tac_gia = "bvh_sang_cd 6/6, bvh_ghi 4/4"
+test_kiem = "5/5 qua (kiem_6_2)"
+golden_blender_FK_tu_viet_mm = "0.00069 / 0.00065 / 0.00021 / 0.00063 (nguoi_zxy, nguoi_yxz, nho_xyz, zlen_zyx); tieu chuan <= 0,1 mm"
+golden_blender_Rust_mm = "0.00071 / 0.00061 / 0.00023 / 0.00067"
+bvh_ngau_nhien = "40 file x 2 truc (giu nguyen / z len) x 6 khung x 9 khop, moi khop thu tu Euler ngau nhien trong 6 hoan vi, kenh vi tri o goc (truoc hoac sau kenh xoay) va 1 khop con: Rust vs FK tu viet lech lon nhat 7.3e-8 m"
+khu_hoi_khung_gia_23_xuong = "9 khung, goc ngau nhien den 177 deg + khung gimbal (Rx 90) + tinh tien 3 xuong, don vi 1 va 0,01: nghi 0 m; vi tri 1.3e-7 m; xoay the gioi 3.0e-7 rad (tieu chuan 1e-6)"
+khu_hoi_golden = "4 ca: xoay the gioi <= 6.5e-8 rad, vi tri <= 3.5e-8 m"
+ca_xau = "rong / 0 khung / du lieu ngan / so_khung 1000 khong du lieu / offset 0 / ten trung / du lieu NaN / goc 1e300 / don vi 0,-1,NaN / giay-moi-khung 0,-1,NaN,inf: khong panic; ghi_bvh: fps 0/NaN, cd it xuong, cd 0 khung, khung rong, don vi 0/NaN/-2: khong panic"
+ca_panic = "4 ca (xem loi_khong_chan): Bvh offset NaN, offset inf, don_vi_m = inf, cha tro ve sau; KHONG ca nao qua duong van ban (doc_bvh tu choi nan/inf/1e999)"
+tach_kiem_6_1b_6_3b = "KHONG mat ca: ten ham + noi dung dong giong (chi them helper dong_loi lap lai o 6_1b va dong match); 11 = 6+5 va 5 = 3+2 #[test]; cac ca chay xanh (4 + 1 ignored dung nhu ban goc)"
+file_dai_nhat = 184
+
+ly_do = "Dat 2 tieu chuan: (1) so voi Blender nhap cung file <= 0,1 mm (thuc te 7e-4 mm), kiem bang CA FK tu viet (ma tran) lan duong Rust; them 40 BVH ngau nhien phu du 6 thu tu Euler, vi tri goc sau/truoc kenh xoay, truc z len, don vi cm (7e-8 m); (2) khu hoi ghi->doc: xoay the gioi 3e-7 rad, vi tri 1.3e-7 m tren khung gia co roll khac roll BVH, ca gimbal-lock (c = 0) va tinh tien; golden 6e-8. Khong so quaternion cuc bo khi roll khac (khung doc lai dung roll TRUOC co dinh) ma so do lech xoay the gioi W*R0^T khong phu thuoc roll. Chi tieu 'ca xau khong panic': qua duong van ban an toan; chi Bvh cau truc sai (khong do doc_bvh sinh) moi panic."
+
+loi_chan = []
+loi_khong_chan = [
+  "bvh_sang_cd.rs:107 `.expect(\"duoi luon khac dau\")`: Bvh co OFFSET NaN/inf (dung tay, khong qua doc_bvh) hoac don_vi_m = inf -> nghi_tu_dau_duoi_d tra Err(DoDaiKhong) -> PANIC. Test: kiem_6_2.rs::ca_xau_ghi_nhan_panic. De xuat: loc non-finite o dau bvh_sang_cd hoac tra Result.",
+  "bvh_sang_cd.rs:111 `.expect(\"khung BVH hop le\")`: Bvh co `cha` tro ve nut sau (cha >= chi so) -> panic (doc_bvh khong bao gio sinh ra). De xuat: doc 'tien dieu kien: cha truoc con' trong ham, hoac Result.",
+  "tests/bvh_sang_cd.rs:141 `else { continue }` trong so_golden_blender: neu npz Blender bi mat thi test XANH am tham (khong so gi). kiem_6_2.rs panic neu thieu golden. De xuat: doi thanh expect.",
+  "bvh_sang_cd.rs doc dau file: BVH khop co kenh vi tri THAY OFFSET (khong cong). Dung voi cach Blender nhap (golden nho_xyz khop 2e-4 mm) nhung khac mot so bo doc BVH khac (cong vao OFFSET); khong co kenh vi tri o 1-2 truc thi giu thanh phan OFFSET (khong kiem tra bang golden). Ghi chu cho DONG-6.x sau.",
+  "bvh_doc.rs: 1 test #[ignore] (thuoc DONG-6.1, khong tinh).",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-nhap --test kiem_6_2 -- --nocapture --test-threads=1
+nguoi_zxy: F=20 B=22: FK tu viet vs Blender 0.00069 mm; Rust vs Blender 0.00071 mm
+nguoi_yxz: F=25 B=22: 0.00065 / 0.00061 mm; nho_xyz: F=12 B=4: 0.00021 / 0.00023 mm; zlen_zyx: F=15 B=22: 0.00063 / 0.00067 mm
+40 BVH ngau nhien x 2 truc x 6 khung x 9 khop: Rust vs FK tu viet lech lon nhat 7.265e-8 m
+khu hoi (don vi 1 va 0.01): nghi 0 m; vi tri 1.32e-7 m; xoay the gioi 2.99e-7 rad
+khu hoi nguoi_zxy/yxz/nho_xyz/zlen_zyx: xoay <= 6.47e-8 rad, vi tri <= 3.53e-8 m
+TONG ca panic: 4 (offset NaN, offset inf, don vi inf, cha tro ve sau)
+test result: ok. 5 passed; 0 failed
+"""
+
+[sua_sau_kiem]
+ngay = "2026-12-11"
+da_het = "bvh_sang_cd.rs: bo .expect(); Bvh dung tay xau (offset NaN/inf, don_vi_m = inf, cha tro ve sau) duoc lam sach, KHONG con panic (kiem_6_2.rs khoa: tong ca panic = 0 thay vi 4); tests/bvh_sang_cd.rs thieu npz Blender nay PANIC thay vi am tham `continue` (da doc code)."
+con_lai = "ghi chu semantic kenh vi tri THAY OFFSET (khong thay doi); khong co loi chan."
+kiem_lai = "5/5 kiem_6_2 xanh nguyen nguong (Blender 7e-4 mm, 40 BVH ngau nhien 7.3e-8 m, khu hoi 3e-7 rad / 1.3e-7 m)."

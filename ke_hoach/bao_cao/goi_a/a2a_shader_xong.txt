@@ -1,0 +1,51 @@
+A2a — xuong-ve: dựng lại shader từ nguồn đưa vào (nạp nóng .wgsl) — XONG
+
+TỆP
+- Mới: crates/xuong-ve/src/shader_nong.rs (SHADER_NONG, NguonShader, nguon_nhung, tep_vl, bat_loi), crates/xuong-ve/src/ve_vl_nong.rs
+  (BoVatLieu::san_xong/dung_lai/thay_ong, OngVlMoi), crates/xuong-ve/src/canh_ve_bove.rs (impl BoVe for BoVeGpu),
+  crates/xuong-ve/tests/dung_lai_shader.rs.
+- Sửa (đã sao lưu ở ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_a/): kieu.rs (thêm phương thức trait có thân mặc định
+  + pub use), bang_vl.rs (thêm ghep_wgsl_nguon; ghep_wgsl giữ nguyên chữ ký), nen.rs (thêm ghep_wgsl_nguon, BoNen::dung_lai,
+  BoNen::thay_ong; BoNen giữ bố cục ống + kiểu ảnh), ve_vl.rs (Ong giữ bo_cuc; tách dung_ong_ma; nguồn lần đầu không đổi),
+  canh_ve.rs (chú thích + mod con), vong.rs và ngoai_man.rs (khung(dt, &mut self.bv) thay cho &mut self.bv.kho), lib.rs.
+
+API CÔNG KHAI MỚI (chỉ thêm)
+- xuong_ve::shader_nong::SHADER_NONG: [&str; 9]   (cũng có ở xuong_ve::kieu::*)
+- xuong_ve::shader_nong::NguonShader = BTreeMap<String, String>   (cũng ở kieu)
+- xuong_ve::shader_nong::nguon_nhung(ten: &str) -> Option<&'static str>   (cũng ở kieu)
+- xuong_ve::shader_nong::tep_vl(m: &MoTaVl) -> &'static str
+- xuong_ve::kieu::BoVe::dung_lai_shader(&mut self, _nguon: &NguonShader) -> Result<bool, String>  (mặc định Ok(true))
+- impl BoVe for xuong_ve::canh_ve::BoVeGpu (lưới/ảnh chuyển cho kho; dung_lai_shader làm thật)
+- xuong_ve::bang_vl::ghep_wgsl_nguon(m: &MoTaVl, nguon: &NguonShader) -> String
+- xuong_ve::nen::ghep_wgsl_nguon(nguon: &NguonShader) -> String
+- xuong_ve::nen::BoNen::{dung_lai(&self, &wgpu::Device, &NguonShader) -> Result<(RenderPipeline, RenderPipeline), String>, thay_ong}
+- xuong_ve::ve_vl::BoVatLieu::{san_xong, dung_lai -> Result<OngVlMoi, String>, thay_ong}; xuong_ve::ve_vl::OngVlMoi
+
+CÁCH LÀM
+- Lần dựng đầu y như cũ (nguồn nhúng, luồng nền); ghep_wgsl() = ghep_wgsl_nguon(rỗng) ra chuỗi y hệt.
+- dung_lai_shader chạy trọn ở luồng gọi: dựng đủ 6 ống vật liệu + 2 ống nền/sàn, mỗi ống trong 3 error scope
+  (OutOfMemory, Validation, Internal); lỗi đầu tiên → Err, KHÔNG thay ống nào. Xong hết mới thay (tất cả hoặc không).
+- Dùng lại bố cục ống + bố cục nhóm 1 cũ; ống thay đúng chỉ số cũ nên danh sách vẽ và bộ nhớ đệm nhóm 1 vẫn đúng,
+  không cần làm mới gì thêm. Vật liệu chưa từng dựng (vẽ ngoài màn hình không dung_san) thì dựng bố cục mới, thêm cuối.
+- Dòng lỗi: "<tệp nghi>.wgsl: <thông điệp wgpu gộp một dòng, tối đa 400 ký tự>". Tệp nghi = tệp trong ống lỗi có
+  nguồn khác bản nhúng. Số dòng trong thông điệp (ví dụ wgsl:351:10) tính trên mã ĐÃ GHÉP chung + bong + tệp, không phải
+  dòng trong tệp.
+
+TEST: cargo test --offline -p xuong-ve --profile thu → 277 qua, 0 trượt, 3 bỏ qua (#[ignore] có từ trước), gồm 4 test mới
+(nguon_y_het_anh_khong_doi, nguon_hong_giu_ong_cu [cú pháp da, thiếu entry point don, cú pháp chung, thiếu entry point
+nền], nguon_doi_anh_doi, chua_dung_xong_tra_false) + 1 test đơn vị trong shader_nong. so_loi_gpu() = 0 ở mọi test mới.
+Thời gian dung_lai_shader đủ 9 tệp: 14,9 ms (ngưỡng 2000 ms).
+
+XUONG-APP CẦN BIẾT
+- bv trong UngDung::khung giờ là BoVeGpu thật (cửa sổ và ve_ngoai) → gọi bv.dung_lai_shader(&nguon) ngay trong khung,
+  ở luồng chính. Ống mới dùng từ lần vẽ ngay sau khung đó.
+- Ok(false) chỉ khi ống dựng sẵn ở luồng nền (lúc mở cửa sổ) chưa xong: giữ nguồn, gọi lại khung sau.
+- Mỗi lần gọi dựng lại đủ cả bộ, nên đưa nguồn ĐỦ các tệp đang đổi (tệp vắng = bản nhúng, tức là bỏ bản đã nạp trước).
+- Bộ vẽ giả / KhoLuoi dùng thân mặc định Ok(true) (không làm gì).
+- Lưu ý ve_ngoai dùng CHUNG một bộ vẽ cho cả tiến trình: gọi dung_lai_shader qua ve_ngoai đổi ống cho mọi ứng dụng gọi
+  ve_ngoai sau đó.
+
+CHƯA LÀM / CHƯA KIỂM
+- Chưa thử trong cửa sổ thật (không mở cửa sổ theo quy tắc); đường cửa sổ chỉ khác chỗ vong.rs đưa &mut self.bv.
+- Test Ok(false) dựa vào việc 6 ống chưa kịp dựng xong vài micro giây sau dung_san: thực tế chắc chắn, về lý thuyết có thể chập chờn.
+- Chưa đổi số dòng trong lỗi về dòng của từng tệp.

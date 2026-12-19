@@ -1,0 +1,43 @@
+id = "NGUON-4.4"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && cargo check -p xuong-nguon",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "python <scratchpad>/kiem_n21/n4/k_n4.py D:/single-person-v4/xuong/vang/nguon   (cắt K viết lại bằng sorted ổn định của Python, không import tu_ncm)",
+  "đọc da_csr.rs, da_csr_vang.rs; đối chiếu bo_xuong/tu_ncm.py::da_tu_csr; xuong-kieu Da::kiem",
+]
+ly_do = "Mọi lệnh EXIT 0. Test golden 30/30 khoá (antonia, hoa × K 0/4/8 × chi_so/trong_so/cat_k4/cat_k8/cat): chi_so lệch 0, trong_so lệch 0, cat lệch ≤ 1,11e-16 (ngưỡng 1e-9). Đầu vào từ vao.<ca>.* (kể cả doi_chi_so của hoa). CSR Rust được trải lại thành bảng (N, rộng golden), có assert số ô ≤ rộng, và so_nguyen kiểm độ dài. Có gọi thêm Da::kiem. Numpy của người kiểm: 6/6 tổ hợp chỉ số 0 sai, trọng số lệch 0, cat lệch 0."
+loi = []
+ghi_chu = """
+Kết quả lệnh nguyên văn (15:18): `== ca vàng nguon/da da_tu_csr: 30/30 khoá đạt ==`, `test da_csr::vang::{vang_da, thu_hoa_on_dinh_va_loi} ... ok`, `test result: ok. 32 passed; 0 failed; 1 ignored`. Lệch lớn nhất: `ra.hoa.k*.cat_k4 1.110e-16`, `ra.antonia.k8.cat_k4 6.939e-18`.
+
+Đối chiếu Python:
+- Đệm (0, 0) tới rộng = max(dem_max, K) rồi sắp ổn định theo −w (Rust sort_by ổn định = argsort stable).
+- w /= Σw; cat[k] = max Σ w[k:] (k < rộng, không thì 0); K = 0 → K = max(1, dem_max), cat = 0.
+- Giữ K ô, chuẩn hoá lại, ép f32 sau. Ô w = 0 Python đặt chỉ số 0; Rust bỏ khỏi CSR (giữ khi w > 0), đúng quy ước KHOA_KHUNG/_sinh_loi_fk._csr. Golden không có trọng số ≤ 0: w nhỏ nhất antonia 5,08e-4, hoa 2,58e-3.
+- Số đo: antonia rộng K0 = 6, cat_k4 = 0,02581; hoa rộng K0 = 10, cat_k4 = 0,6.
+
+(e) Khác biệt tác giả nêu:
+- Đỉnh Σw = 0 (hoặc không hữu hạn): Python ra NaN, Rust trả hàng rỗng (đỉnh đứng yên). Da::kiem cho phép hàng rỗng. Golden không có hàng rỗng (đếm 0), nên không đo được khác biệt. Đề nghị: hàng rỗng che dữ liệu da hỏng giống chuyện dau_duoi. Nên đếm số đỉnh như vậy vào CatDa hoặc BaoCaoDung (ví dụ `dinh_khong_da: usize`) để `dung` báo ra, thay vì im lặng. Không chặn.
+- NaN trong trọng số: so sánh rơi về Equal, sau đó tong không hữu hạn → hàng rỗng. Cùng đề nghị trên.
+- Dùng `LoiNguon::KhongHoTro` cho con_tro[0] ≠ 0, con_tro giảm, xương ngoài doi_chi_so, vượt u32 (và ở 4.2/4.3: cha ngoài phạm vi, cha sau con, xương dài 0); `SaiCo` cho độ dài sai. SaiCo dùng đúng nghĩa. KhongHoTro thì sai nghĩa: đây là dữ liệu hỏng chứ không phải trường hợp chưa hỗ trợ, và người gọi khó phân biệt với 'TO_HOP không hỗ trợ' ở hinh_tu_thanh. Đề nghị chủ NGUON-2.1 thêm biến thể cộng thêm, ví dụ `DuLieuSai { vat, mo_ta }` hoặc `ChiSoNgoai { vat, chi_so, gioi_han }` như LoiKieu, rồi các mục 4.x đổi sang. Không chặn.
+
+(d): chữ ký `da_tu_csr(con_tro, xuong, trong_so, k, doi_chi_so) -> Result<(Da, CatDa)>` trùng nguon_interface.md.
+
+(f): da_csr.rs 104 dòng; hàm dài nhất da_tu_csr ≈ 50 dòng. Không unwrap/expect ngoài test (chỉ `unwrap_or`). Slice `hang[..k_giu]` an toàn vì k_giu ≤ rộng. Tên không dấu, chú thích có dấu, không thêm crate.
+"""
+
+[so_do]
+cargo = { check = "EXIT 0", test = "32 passed; 0 failed; 1 ignored; EXIT 0", clippy = "EXIT 0" }
+khoa_dat = "30/30"
+lech_golden = { chi_so = 0, trong_so = 0.0, cat_max = 1.11e-16 }
+doc_lap = { to_hop = 6, chi_so_sai = 0, trong_so_lech = 0.0, cat_lech = 0.0 }
+rong_k0 = { antonia = 6, hoa = 10 }
+cat_k4 = { antonia = 0.025814085080338122, hoa = 0.6 }
+golden_hang_rong = 0
+golden_w_min = { antonia = 5.08e-4, hoa = 2.58e-3 }
+dong = { da_csr = 104, da_csr_vang = 74 }

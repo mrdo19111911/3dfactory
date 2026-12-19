@@ -1,0 +1,235 @@
+THIẾT KẾ "VẼ MÉP HAI LƯỢT" (H2) CHO TÓC: hiện trạng, mô phỏng, đề xuất (2026-12-19)
+Lượt này chỉ đọc mã + mô phỏng bằng Python. Không sửa crates/, không chạy cargo, không chạy app.
+
+KẾT LUẬN
+Khuyên dùng biến thể b. Lượt 1 vẽ phần đặc: alpha gốc >= 0,5, không A2C, có ghi độ sâu.
+Lượt 2 vẽ phần mép: alpha trộn f = a/0,5, nên liên tục tại ngưỡng (f(0,5) = 1). Lượt này thử độ sâu, không ghi, không sắp.
+Bỏ G-6 cho tóc danh mục (đưa ảnh gốc lên GPU). Mipmap giữ nguyên.
+Trên 5 kiểu gáy (mô phỏng s3):
+- ô cờ còn 0–4 % (g: 14–29 %, h: 0–13 %);
+- năng lượng ô cờ chu kỳ 2 điểm ảnh còn 0,4–4,1 (g: 6,7–8,3; h: 5,8–9,1);
+- da lộ trên dải của g còn 19–31 % (g: 52–59 %, h: 28–44 %);
+- dải mép p50 là 3–10 mm, ở giữa h và g.
+Thân tóc: bị hụt 0,01–0,15 % độ phủ (h: 0–0,12 %).
+Hai mục tiêu KHÔNG đạt:
+(1) Nét đỉnh punkduck: b đậm 0,58, g 0,42, h 0,76. Tức đỡ hơn h rõ rệt nhưng vẫn đậm hơn g.
+(2) Mảng alpha hằng của long01 vẫn là một mảng đặc liền (100 % phủ). Không biến thể nào chữa được.
+
+1. HIỆN TRẠNG ĐƯỜNG VẼ TÓC
+- Ống: toc_the::MO_TA (crates/xuong-ve/src/toc_the.rs:18).
+  Cấu hình: lop 1, tron None, ghi_sau true, alpha_phu true (A2C), shader toc.wgsl điểm vào "fs", hai mặt (cull None).
+  Dựng ở ve_vl.rs:54-79 (dung_ong_ma): depth Less + bias (2, 2,0); MSAA SO_MAU = 4 (thiet_bi.rs:23); blend None.
+- Thứ tự vẽ (canh_ve_ve.rs:9-19):
+  - xoá nền;
+  - nền / sàn (bo_nen);
+  - vl.ve, các vật sắp ổn định theo lop (ve_vl.rs:183): lớp 0 = thân / da / áo đục, rồi lớp 1 = tóc;
+  - ve_phu.
+  Toàn bộ trong một lượt vẽ MSAA, gộp (resolve) xuống ảnh đích.
+- Mipmap: tính trên CPU ở kho_anh.rs (cac_muc_nho, lọc hộp 2×2 trên byte, không nhân trước alpha), tải đủ các mức (tai_san).
+- G-6: crates/xuong-app/src/lam_sac.rs (29 dòng), gọi ở canh.rs:209 dat_anh_toc → chon(&a.anh, a.lam_sac).
+  Chạy TRƯỚC khi lên GPU, tức trước mipmap.
+  Cờ lam_sac = true chỉ đặt cho kiểu danh mục (ghep/toc_that.rs:210). Hai kiểu cũ là false.
+- toc.wgsl (106 dòng): a0 = anh.a.
+  - sac = clamp((a0 − 0,5)/fwidth(a0) + 0,5): cắt tại 0,5 với mép rộng khoảng 1 điểm ảnh khi phóng to.
+  - rho = số texel trên một điểm ảnh; a = mix(sac, a0, clamp(rho − 1)): khi thu nhỏ dùng thẳng alpha mip.
+  - Rồi trả ra_man_a(s, a); A2C chia mẫu theo a.
+  - Màu: sac_do = anh.rgb / tb (tb lấy ở mức mip 32), có Kajiya-Kay.
+- Số dòng các tệp sẽ phải đụng (trần 300 dòng / tệp):
+  toc.wgsl 106 · toc_the.rs 54 · bang_vl.rs 111 · ve_vl.rs 225 · vat_lieu.rs (xuong-ve) 179 · canh.rs (app) 300 (đúng trần) · lam_sac.rs 29.
+- Ánh sáng mặc định "Đều, không bóng": H2 không đụng (đèn, trời, Kajiya-Kay dùng chung hàm tô).
+
+2. PHÉP KIỂM BỊ ẢNH HƯỞNG (đã đọc từng tệp theo tên, không grep cả crates/)
+Ảnh chuẩn: chỉ một ảnh có tóc thẻ là kiem/anh_chuan/xem/xem_5_2_toc.png.
+- Bài vl_toc.rs::toc_the_tat_dinh_va_ghi_anh dùng so_chuan, lệch phải <= 0,5 %.
+- Ảnh này vẽ bằng VlToc mặc định + ảnh alpha do code sinh (anh_alpha()), KHÔNG qua G-6, không phải tóc tệp.
+Các ảnh chuẩn khác không có tóc:
+- kiem/anh_chuan/kiem/*.png: DUYET.toml ghi "người thân trần không tóc/áo".
+- xem_5_1_toc_soi là tóc sợi, ống khác.
+- Ảnh gd là cảnh giả.
+=> Trước đây G-6 qua các bài ảnh chuẩn vì không ảnh chuẩn nào có tóc tệp. G-6 chỉ áp cho kiểu danh mục.
+=> H2 KHÔNG đụng ảnh chuẩn nào, với điều kiện chỉ bật cho tóc danh mục, và đường "fs" mặc định giữ nguyên từng phép tính.
+Bài sẽ thấy thay đổi:
+a) crates/xuong-app/tests/lam_sac.rs::anh_xuat_khong_doi_khi_bat_lam_sac (dòng 100-123).
+   Bài khẳng định ảnh lên máy vẽ là bản ĐÃ làm sắc (assert_ne với ảnh gốc, assert_eq với lam_sac(...)), và lên đúng một lần.
+   Mọi biến thể dùng alpha gốc (a, b, c) đều phải đổi hai khẳng định này: b đưa ảnh gốc lên; c đưa lên hai ảnh.
+   Đây là đổi hợp đồng G-6 → H2, không phải nới ngưỡng. Nửa "tệp xuất không đổi" của bài vẫn giữ.
+   Phải sửa hợp đồng G-6 trước, rồi viết lại nửa "lên máy vẽ" của bài theo hợp đồng mới. CẦN agent cha / người dùng chốt.
+b) Các bài giữ nguyên, không bị ảnh hưởng:
+   - lam_sac.rs: bang_tra_dung, rgb_giu_va_anh_vao_khong_doi, co_tat_tra_anh_goc, thoi_gian_2048. Hàm thuần, vẫn qua nếu giữ module.
+   - lam_sac.rs::lam_tam (ignored, GPU). Bài gọi chon(...) trực tiếp nên vẫn đo G-6; số "lấm tấm" của H2 thì cần bài mới.
+   - toc_g9.rs:82 và 100 (cờ lam_sac của AnhToc): giữ, nếu dùng lại cờ này làm "kiểu danh mục ⇒ hai lượt".
+   - vl_toc.rs, gồm 3 bài: xoay 360° kề <= 3 %, đảo thứ tự lệch > 8/255 < 0,1 %, thiếu ảnh. Vẫn qua vì đường mặc định không đổi.
+   - kiem_xem_5_2.rs (cắt alpha ~50 %, alpha 255 = thẻ đặc, alpha 0 biến mất): như trên.
+   - kiem_dot7_anh.rs::bon_anh_voi_vat_lieu_that: chỉ in số, không assert ảnh tóc.
+   - mau_toc.rs: kiểm VlToc.mau / soi / anh_alpha. Thêm trường hai_luot thì không đổi khẳng định.
+   - toc_trung_bit.rs (trùng bit đỉnh tóc): không liên quan đến vẽ.
+   - chup_toc.rs, thung_toc_anh.rs, luoi_trong_thu.rs: chỉ chụp ảnh / điều tra (ignored).
+   - Mọi chỗ tạo VlToc bằng struct literal trong xuong-ve, xuong-app (src + tests) đều có "..". Chỉ Default trong vat_lieu.rs:146 phải thêm trường.
+c) Nguyên tắc "không phụ thuộc thứ tự vẽ" (doc toc_the.rs) bị nới CHO TÓC HAI LƯỢT.
+   Độ phủ vẫn độc lập thứ tự (1 − Π(1 − f)); chỉ màu lớp mép chồng lớp mép là phụ thuộc thứ tự.
+   Mô phỏng, đảo thứ tự tam giác, trong dải + thân:
+   - lệch trung bình <= 0,24/255, p99 <= 7,7/255;
+   - riêng b: điểm ảnh lệch > 8/255 chiếm 0–0,27 %, lệch lớn nhất 52/255 (bob02).
+   Bài mới cho đường H2 nên đặt ngưỡng theo ĐÚNG số này. Bài cũ của đường mặc định giữ nguyên.
+
+3. THIẾT KẾ (interface trước)
+Chọn ống:
+- xuong-ve/src/vat_lieu.rs: VlToc thêm `pub hai_luot: bool` (mặc định false). Default thêm `hai_luot: false`.
+- bang_vl.rs:
+  - MoTaVl thêm `pub luot_2: Option<&'static MoTaVl>`. DON và các MO_TA khác dùng None (đặt trong DON; các const có ..DON).
+  - toc_the::MO_TA viết rõ None.
+  - mo_ta(): thêm nhánh `VatLieu::Toc(t) if t.hai_luot => &toc_the::MO_TA_DAC`, đặt trước nhánh toc_the.
+  - TAT_CA tăng lên 8 mục.
+- toc_the.rs thêm hai hằng:
+  MO_TA_DAC = { ten: "toc_dac", fs: "fs_dac", lop: 1, tron: None, ghi_sau: true, alpha_phu: false, luot_2: Some(&MO_TA_MEP), nhom_1: NHOM_2_ANH }
+  MO_TA_MEP = { ten: "toc_mep", fs: "fs_mep", lop: 2, tron: Some(TRON_MEP), ghi_sau: false, alpha_phu: false, luot_2: None, nhom_1: NHOM_2_ANH }
+  TRON_MEP: màu = SrcAlpha / OneMinusSrcAlpha; alpha = One / OneMinusSrcAlpha.
+  pub const NGUONG_MEP: f32 = 0.5 (Rust; WGSL lặp lại hằng cùng giá trị, có test so chuỗi).
+- ve_vl.rs:
+  - cap_nhat: sau khi đẩy Muc của vật, nếu m.luot_2 có giá trị thì đẩy thêm Muc { lop: 2, cùng the_hien, ong = chỉ số ống lượt 2 }.
+  - Chỉ số nhom1 phải đổi sang the_hien (hiện ở cap_nhat là i = vị trí trong ds; ve đọc theo the_hien). Thêm Muc phụ mà không đổi thì lệch.
+  - Ống lượt 2 dựng bằng CÙNG bo_cuc (PipelineLayout) của ống lượt 1, để nhóm gắn 1 dùng chung chắc chắn tương thích.
+  - Sắp theo lop như cũ: lớp 0 đục → lớp 1 tóc đặc (+ tóc sợi, tóc thẻ cũ) → lớp 2 mép tóc.
+  - Tăng khoảng 15 dòng, thành ~240.
+- toc.wgsl (thành ~140 dòng):
+  - Tách phần tô thành `fn to_toc(v, truoc, px, py, ux, uy, anh, tb) -> vec3`.
+  - `fs` gọi lại hàm đó với a như cũ: cùng phép tính, ảnh chuẩn không được đổi. Cần đo lại xem_5_2 <= 0,5 % và bài trùng byte.
+  - Hai điểm vào mới, dùng a0 = alpha mẫu (mip, như cũ), f = min(a0 / NGUONG_MEP, 1):
+    fs_dac: if (a0 < NGUONG_MEP) { discard; }  return ra_man_a(to_toc(...), 1.0);
+    fs_mep: if (a0 >= NGUONG_MEP || a0 <= 1/255) { discard; }  return ra_man_a(to_toc(...), a0 / NGUONG_MEP);
+  - Đạo hàm và textureSample để ở đầu hàm như hiện nay (luồng điều khiển đồng nhất).
+- App:
+  - canh.rs:114 vl_toc: thêm `hai_luot: anh.is_some_and(|(_, a)| a.lam_sac)` trên cùng dòng, không thêm dòng (canh.rs đang đúng 300).
+  - canh.rs:209 thay bằng `bv.tai_anh(&crate::lam_sac::anh_len_gpu(a))`, cùng số dòng.
+  - lam_sac.rs thêm `pub fn anh_len_gpu(a: &AnhToc) -> Cow<'_, AnhRgba8>`.
+    Kiểu danh mục ⇒ trả ảnh gốc + nhật ký. Không phải danh mục ⇒ ảnh gốc, không nhật ký.
+    Giữ bang_tra / lam_sac / chon cho bài cũ và để quay lại G-6 nếu cần.
+- Nhật ký mới (bắt buộc):
+  - "toc": `vẽ mép hai lượt: ảnh gốc {w}×{h} lên GPU (không làm sắc), ngưỡng đặc 0,50, mép trộn a/0,50` (một lần mỗi lần tải ảnh).
+  - Thêm do_khung::moc("toc_dac") và moc("toc_mep") khi dựng ống: có sẵn trong dung_ong.
+- Mipmap: giữ lọc hộp trên byte hiện có, KHÔNG làm sắc trước mip.
+  Khi thu nhỏ, alpha mip < 0,5 rơi sang lượt 2 với f = a/0,5 nên mật độ sợi không mất; không cần mip bảo toàn độ phủ.
+- G-6: bỏ cho tóc danh mục (b). Giữ mã và bài thuần. Biến thể c thì giữ G-6 cho lượt 1.
+- Test không cần GPU:
+  (1) bang_vl: mo_ta(hai_luot = true) có ten "toc_dac", luot_2 có ten "toc_mep", tron Some, ghi_sau false, alpha_phu false;
+      mo_ta(mặc định) vẫn là "toc_the", luot_2 None.
+  (2) ghep_wgsl(&MO_TA_DAC) chứa "fn fs_dac(" và "fn fs_mep("; hằng NGUONG_MEP trong WGSL bằng hằng Rust (so chuỗi).
+  (3) Hàm Rust thuần `alpha_mep(a)`, mô tả đúng shader: liên tục tại 0,5, đơn điệu, f(0) = 0.
+  (4) App: vl_toc với AnhToc{lam_sac: true} cho hai_luot true, với false cho false;
+      anh_len_gpu trả Borrowed ảnh gốc và ghi đúng một dòng nhật ký.
+  (5) Thay nửa GPU của lam_sac.rs::anh_xuat_khong_doi_khi_bat_lam_sac bằng: ảnh lên máy vẽ = ảnh gốc, đúng một lần, tệp xuất không đổi.
+      Chỉ làm sau khi hợp đồng đã sửa.
+- Test có GPU (mới, theo mẫu vl_toc.rs):
+  - hai_luot vẽ hai lần trùng byte;
+  - xoay 360° kề <= 3 %;
+  - đảo thứ tự: độ phủ trùng, màu lệch > 8/255 <= 0,5 % điểm (theo số mô phỏng mục 2c);
+  - alpha 255 = thẻ đặc; alpha 0 biến mất.
+
+Chi phí GPU từng biến thể:
+- a, b: lưới tóc vẽ 2 lần (2 lệnh vẽ), không thêm bộ đệm, không thêm ảnh.
+  Lượt 2 có trộn; mảnh đặc của lượt 2 bị loại bằng discard / thử độ sâu, và thử độ sâu sớm vẫn được vì lượt 2 không ghi độ sâu.
+- c: như trên, cộng thêm một ảnh nữa (ảnh gốc ở anh_1, ô đang bỏ trống). Ảnh 2048² có mip tốn thêm khoảng 22 MB GPU, đụng giới hạn bộ nhớ ảnh tóc.
+- d: như b.
+
+4. MÔ PHỎNG (hình học s3, nhìn từ sau, 0,6 mm/điểm ảnh, một tia mỗi điểm ảnh, 4 mẫu)
+Định nghĩa mới:
+- da_lo_g = trung bình (1 − độ phủ) trên điểm ảnh có da, trong DẢI CỦA ẢNH g (dải cố định để so được giữa các cách vẽ), %.
+- o_co = cực trị chặt trên ảnh độ phủ lượng tử 4 mức (như cũ).
+- co2 = |p00 − p01 − p10 + p11|/4 trên ô 2×2, trung bình trong dải, %. Đo thẳng họa tiết A2C trên ảnh liên tục.
+- than_lo = phần thân đặc có độ phủ < 1 (rất khắt khe với ảnh liên tục); than_hut = trung bình (1 − độ phủ) trong thân, %.
+- Đỉnh: 40 điểm ảnh (24 mm) từ điểm tóc đầu tiên của mỗi cột |x| <= 5 cm.
+  Tính % đặc (phủ >= 0,6), % nửa trong (0,15–0,6), và đậm3 = 1 − L/L_nền trung bình 3 mm đầu.
+
+kiểu   cách | răng thô/mờ | dải p50/p90 mm | ô cờ % | co2 | da_lo_g % | thân lỗ/hụt % | thân ô cờ %
+updo     g  | 6,70/3,13 | 11,1/17,4 | 20,2 | 7,05 | 59,1 | 11,52/2,88 | 10,31
+updo     h  | 5,64/3,34 |  4,5/10,2 |  3,7 | 9,05 | 27,6 |  0,18/0,05 |  0,10
+updo     a  | 5,47/3,22 | 10,2/15,0 |  2,4 | 3,60 | 41,6 |  0,03/0,02 |  0,03
+updo     b  | 5,25/2,89 |  7,8/13,8 |  4,0 | 4,08 | 19,4 |  2,08/0,15 |  0,04
+updo     b35| 5,24/2,66 |  4,8/9,6  |  5,1 | 5,30 |  9,2 |  0,75/0,07 |  0,04
+updo     d  | 6,69/3,37 | 12,6/17,2 |  2,3 | 2,68 | 40,2 | 96,98/3,31 |  0,15
+updo     c  | 5,54/3,30 |  6,0/11,4 |  4,4 | 6,07 | 21,0 |  0,30/0,05 |  0,09
+maxwell  g  | 4,99/1,09 | 12,0/13,2 | 29,3 | 6,71 | 57,2 |  1,02/0,25 |  1,00
+maxwell  h  | 1,36/1,10 |  1,8/2,4  |  0,0 | 5,79 | 44,4 |  0/0       |  0
+maxwell  a  | 1,14/1,10 |  6,6/7,2  |  0,0 | 0,46 | 44,5 |  0/0       |  0
+maxwell  b  | 1,17/1,08 |  7,2/7,8  |  0,0 | 0,37 | 30,6 |  0,65/0,04 |  0
+maxwell  b35| 1,21/1,10 |  6,6/7,2  |  0,0 | 0,42 | 21,4 |  0,58/0,03 |  0
+maxwell  d  | 1,14/1,09 | 11,4/12,0 |  0,0 | 0,23 | 56,5 |  8,37/0,26 |  0
+maxwell  c  | 1,27/1,13 |  4,8/5,4  |  0,0 | 1,43 | 36,3 |  0,03/0    |  0
+inv_bob  g  | 10,02/2,44| 16,8/19,2 | 26,6 | 6,80 | 54,0 |  0,89/0,22 |  0,87
+inv_bob  h  | 5,88/2,49 |  6,3/8,4  |  9,4 | 6,79 | 36,6 |  0,19/0,05 |  0,12
+inv_bob  a  | 4,04/2,52 | 10,8/13,2 |  0,9 | 2,54 | 40,2 |  0,01/0    |  0,01
+inv_bob  b  | 4,34/2,15 | 10,2/12,6 |  1,0 | 2,63 | 24,5 |  1,18/0,09 |  0,04
+inv_bob  b35| 3,85/2,06 |  6,9/10,2 |  1,2 | 3,30 | 14,7 |  1,18/0,10 |  0,07
+inv_bob  d  | 4,04/2,21 | 16,2/19,2 |  0,6 | 1,24 | 53,8 |  8,74/0,24 |  0
+inv_bob  c  | 5,79/2,27 |  8,4/10,8 |  4,9 | 4,31 | 28,6 |  0,37/0,06 |  0,11
+littler  g  | 9,45/2,27 | 16,8/19,2 | 21,5 | 6,82 | 51,8 |  1,21/0,30 |  1,17
+littler  h  | 6,84/2,42 |  9,0/11,4 | 13,2 | 6,21 | 36,9 |  0,47/0,12 |  0,35
+littler  a  | 3,99/2,23 |  9,6/11,8 |  0,8 | 1,65 | 38,4 |  0,01/0,01 |  0,01
+littler  b  | 4,72/2,55 | 10,2/12,0 |  0,5 | 1,77 | 25,1 |  0,77/0,09 |  0,01
+littler  b35| 4,85/2,13 |  7,8/10,8 |  0,2 | 2,10 | 17,3 |  0,70/0,10 |  0,02
+littler  d  | 3,99/2,05 | 16,2/19,0 |  0,6 | 0,97 | 50,5 |  8,59/0,32 |  0,02
+littler  c  | 6,54/2,59 |  9,6/12,0 |  6,8 | 4,50 | 28,7 |  1,07/0,13 |  0,01
+bob02    g  | 1,83/1,43 |  2,4/3,6  | 14,3 | 8,26 | 52,1 |  0,15/0,04 |  0,14
+bob02    h  | 1,81/1,48 |  1,8/2,4  |  2,1 | 9,07 | 35,5 |  0/0       |  0
+bob02    a  | 1,78/1,43 |  3,0/3,6  |  0,3 | 4,03 | 35,3 |  0/0       |  0
+bob02    b  | 1,69/1,43 |  3,0/4,2  |  1,0 | 3,12 | 19,9 |  0,14/0,01 |  0,03
+bob02    b35| 1,78/1,44 |  3,0/3,6  |  0,8 | 3,29 | 11,8 |  0,11/0,01 |  0,01
+bob02    d  | 1,80/1,51 |  3,0/4,2  |  1,0 | 2,63 | 34,3 |  1,86/0,04 |  0,01
+bob02    c  | 1,74/1,49 |  2,4/3,0  |  0,8 | 5,08 | 25,9 |  0,03/0,01 |  0,01
+Đỉnh punkduck (đặc % / nửa trong % / đậm3):
+  g 67,7/27,8/0,42 · h 89,8/4,0/0,76 · a 86,6/13,2/0,56 · b 94,9/5,0/0,58 · b35 95,3/4,7/0,59 · d 91,2/8,6/0,51 · c 91,0/8,9/0,63.
+long01: 102.480 điểm ảnh có giao trước nhất chạm texel alpha 0,86–0,89. Độ phủ = 1 ở 98,8 % (g) và 100 % (h, a, b, b35, c).
+  Độ lệch sáng trong mảng là 0,063 ở mọi cách, tức mảng vẫn phẳng, liền.
+Thứ tự trộn (tệp thu_tu.tsv): lệch trung bình <= 0,24/255 mọi kiểu / biến thể, p99 <= 7,7/255.
+  Điểm ảnh lệch > 8/255: b <= 0,27 %, d <= 0,9 %. Không cần sắp theo độ sâu.
+Nhìn ảnh (tự xem):
+- g có chấm ô cờ dày ở mép;
+- h có mép cụt răng cưa;
+- a thấy rõ một đường bậc (vùng đặc tối liền chuyển sang vùng mép nhạt hẳn);
+- b mép mềm, mờ dần, không chấm;
+- b35 giống h hơn (mép ngắn, đặc);
+- d mép mềm nhất nhưng thân tóc bị trong một phần (thân lỗ 8–97 %), loại;
+- c vẫn còn chấm A2C của h.
+
+5. ĐỀ XUẤT
+- Chọn b. Lý do bằng số, so với g (1812g):
+  - ô cờ 0–4 % (g 14–29 %);
+  - co2 giảm 2–18 lần;
+  - da lộ giảm khoảng 2 lần (19–31 % so với 52–59 %);
+  - dải mép p50 bằng 0,4–0,7 lần g, rộng hơn h ở 4/5 kiểu.
+  Thân: hụt <= 0,15 %; than_lo 0,1–2,1 % là các điểm phủ 0,9–0,99, không phải lỗ thủng.
+  a đạt thân tốt hơn nhưng có đường bậc thấy bằng mắt và da lộ 35–44 %.
+  c đắt hơn (thêm ảnh) và vẫn còn ô cờ 0,8–6,8 %.
+- b KHÔNG chữa được:
+  (1) mảng alpha hằng của long01, vì đó là nội dung ảnh;
+  (2) nét đỉnh punkduck: đậm3 0,58, so với g 0,42 và h 0,76. Nếu bắt buộc "không đậm hơn g" thì cần giải pháp riêng cho đỉnh (hình học / ảnh tác giả), không phải cách vẽ mép;
+  (3) răng cưa thô do hình học: chỉ giảm, từ 6,7 xuống 5,3 ở updo.
+- Lỗi phụ dự kiến trên GPU thật, mô phỏng không thấy:
+  - Trộn làm trong không gian sRGB đã mã hoá (ra_man_a ghi sRGB vào đích Unorm), nên mép hơi tối hơn trộn tuyến tính.
+  - Lượt 2 tô một lần mỗi điểm ảnh rồi ghi vào các mẫu qua thử độ sâu: mép tam giác vẫn được MSAA, nhưng mép trong ảnh là trộn chứ không có mẫu con.
+  - Thứ tự trộn cố định theo bộ đệm chỉ số: xoay không nhấp nháy vì thứ tự đổi, nhưng chỗ hai mép chồng nhau có thể sai màu tới ~50/255 ở vài điểm.
+  - Có depth bias (2, 2,0) và mặt sau: lớp mép của thẻ sau cùng độ sâu với thẻ trước bị loại hoặc giữ tuỳ bias. Chưa kiểm.
+  - Bóng: lượt bóng không cắt alpha, không đổi (ánh sáng mặc định không có đèn bóng).
+  - Mô phỏng lấy texel gần nhất, không lọc song tuyến, nên các sọc dọc trong ảnh mô phỏng là giả.
+- Thứ tự cài:
+  1. Sửa hợp đồng G-6 → H2 (b). Chốt việc viết lại nửa GPU của lam_sac.rs::anh_xuat_khong_doi_khi_bat_lam_sac.
+  2. xuong-ve: vat_lieu (trường), toc_the (2 hằng), bang_vl (luot_2 + nhánh), ve_vl (Muc phụ + nhom1 theo the_hien + cùng bố cục), toc.wgsl (tách hàm + 2 điểm vào). Kèm test thuần (1)–(3).
+  3. Chạy vl_toc, kiem_xem_5_2, so ảnh chuẩn xem_5_2: phải không đổi. Thêm bài GPU mới cho H2.
+  4. xuong-app: lam_sac::anh_len_gpu + 2 dòng canh.rs + nhật ký, test (4) và (5).
+  5. Chụp ẩn updo / littleright / punkduck bằng chup_toc, so với mô phỏng.
+
+ĐIỀU CHƯA KIỂM / GIẢ ĐỊNH
+- Chưa biên dịch, chưa chạy GPU. Mọi số ở đây là mô phỏng.
+- Mô phỏng dùng một tia mỗi điểm ảnh (4 mẫu chung hình học), màu = RGB ảnh (không đèn), thứ tự "ve" = thứ tự tam giác của dữ liệu goc_lo (giả định trùng bộ đệm chỉ số của app).
+- Định nghĩa đỉnh khác lần đo cũ, nên chỉ so trong bảng này.
+- Ống lượt 2 dùng chung PipelineLayout: chọn để chắc tương thích nhóm gắn; chưa dựng thử.
+- Lồng include_str! không dùng; thiết kế để mọi điểm vào trong toc.wgsl.
+- Tách hàm to_toc ở fs: phải đo lại để chắc ảnh xem_5_2 không đổi (trình biên dịch có thể sắp phép tính khác).
+
+TỆP
+- Script (mới): ngoai/_cong_cu_toc/vien2/mo_phong2.py, do2.py, chay.py
+- Số liệu: _log/dot_1812i/vien2/vien2.tsv, thu_tu.tsv, mang_long01.tsv, chay.log
+- Tờ ảnh:
+  - _log/dot_1812i/vien2/to_mh_elvs_50s_updo.png, to_mh_littleright_bobcut_hair.png (đầu + cổ, 7 ô)
+  - to_gay_<id>_1.png / _2.png (gáy phóng 3x)
+  - to_dinh_mh_punkduck_alpha7_long2.png

@@ -1,0 +1,24 @@
+CN-gd xong (2026-12-18). cargo test --offline -p xuong-bang --profile thu: 41 tệp test, 193 qua, 0 trượt. Cảnh báo cũ giữ nguyên: tests/kiem_gd_3_5.rs:63.
+Dòng nguyên văn của tệp mới: "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s" (tests/chia_nho.rs)
+
+TỆP (số dòng): src/kieu.rs 186 (+3 biến thể), src/kieu_xem.rs 257, src/goc_nhin.rs 126, src/gia.rs 264 (+chia_nho: None),
+src/lib.rs 50 (+ `pub mod chia_nho;`), src/chia_nho.rs 37 (MỚI: popup + so_cham), tests/chia_nho.rs 140 (MỚI), tests/anh_sang.rs (thêm nhãn "Chia nhỏ" vào danh sách kiểm).
+Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/chia_nho/
+
+CHỮ KÝ CÔNG KHAI (đúng như GIAO_DIEN.md 2a):
+ xuong_bang::kieu::LenhXem::{ChiaNho(bool), ChiaNhoGoc(f32), ChiaNhoLuot(u8)}
+ xuong_bang::kieu_xem::ChiaNhoXem { pub goc_do: f32, pub so_luot: u8, pub so_tam: (usize, usize) }  (Clone, Copy, Debug, PartialEq)
+ xuong_bang::kieu::XemGocNhin.chia_nho: Option<ChiaNhoXem>  (Default = None; kieu_xem.rs là module riêng, không re-export ở lib.rs, như XemGocNhin)
+ pub const xuong_bang::kieu_xem::CHIA_NHO_GOC: (f32,f32,f32) = (2.0, 45.0, 15.0)
+ pub const xuong_bang::kieu_xem::CHIA_NHO_LUOT: (u8,u8,u8) = (1, 4, 2)
+ Thêm: xuong_bang::chia_nho::{so_cham(usize)->String, ve_chia_nho(..)} (app không cần dùng).
+ Chú ý khi `match LenhXem` trong app: 3 nhánh mới; XemGocNhin literal đủ trường cần thêm `chia_nho`.
+
+NHÃN GIAO DIỆN: ô "Chia nhỏ" (ngay sau "Lệch pháp tuyến"); khi bật: nút "Chỉnh chia nhỏ" -> popup: thanh "Ngưỡng góc" (độ), thanh "Số lượt" (nấc nguyên), dòng "70.000 → 1.234.567 tam giác" (chấm ngăn nghìn).
+Lệnh xem phát thẳng, không bọc BatDauKeo/KetThucKeo, không vào hoàn tác. ChiaNhoLuot chỉ phát khi nấc đổi.
+
+TEST: làm được cả 5 mục: tắt (có ô, không có nút), bấm ô -> ChiaNho(true)/(false), bật có nút + popup hai thanh (Role::Slider qua AccessKit) + dòng số tam giác, kéo -> ChiaNhoGoc/ChiaNhoLuot trong khoảng và chạm đầu mút, rộng 1280/480/240 không tràn; thêm test so_cham. Bỏ: không.
+
+LƯU Ý: thêm ô làm dải Góc nhìn ở rộng 760 px xuống dòng, trượt tests/bo_cuc.rs vung_3d_con_it_nhat_nua_cua_so (48,3 % < 50 %). Đã chữa bằng item_spacing.x = 2.0 cho dải (goc_nhin.rs), khoảng cách giữa các ô hẹp hơn 6 px so với trước.
+
+CẦN MAIN: xuong-app chưa dịch được cho tới khi agent CN-app thêm 3 nhánh LenhXem và trường chia_nho; không sửa gì ở xuong-app.

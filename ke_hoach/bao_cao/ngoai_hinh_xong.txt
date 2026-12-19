@@ -1,0 +1,7 @@
+DAT 2026-12-16 16:00:51 — cargo check --offline -p xuong-app qua (chua chay test).
+Cho agent TOC noi tiep:
+- Kieu: xuong_bang::ngoai_hinh::NgoaiHinh { ..., mau_toc: Option<[f32;3]> (None = mau cua kieu toc), muc: MucMau { ..., toc } }. DuAn.ngoai_hinh da ghi/doc tep (truong thieu = mac dinh 0,5).
+- Ham chung: xuong_app::ngoai_hinh::mau_theo_muc(cu, chuan, muc) va hien_dan(muc) (0..0,5 -> 0..1). Muc 0 cua toc = VlToc::default().mau (mau ban 1612).
+- Cho chon vat lieu: xuong-app/src/canh.rs, vat_lieu_cua(t, i, &NgoaiHinh) -> Option<VatLieu>, nhanh TangId::Toc (dang de mac dinh, BAN sua nhanh nay). Doi mau khong tinh lai tang: Lenh::DatNgoaiHinh + DuLieuCanh::dat_ngoai_hinh da lo.
+- Bang: xuong-bang/src/ngoai_hinh_bang.rs da co dong "Mau toc" (o mau + thanh). Bang chon kieu toc la cua ban.
+- Toi CON GIU (dang sua phan xuat): xuong-app/src/ghep/{xuat_gop,xuat,xuat_moi,xuat_mat}.rs, xuat_cli.rs, ung_dung_ghep.rs, ngoai_hinh.rs, ghep/mat_mi*.rs, xuong-bang/src/ngoai_hinh_bang.rs. Mau toc khi xuat se lay tu vat_lieu_cua(TangId::Toc, i, n) nen ban chi can sua o canh.rs.

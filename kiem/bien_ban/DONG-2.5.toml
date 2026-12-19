@@ -1,0 +1,63 @@
+id = "DONG-2.5"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-ik/src/nhin.rs (116 dong)", "crates/xuong-dong-ik/tests/nhin.rs"]
+file_kiem = "crates/xuong-dong-ik/tests/kiem_2_5.rs (~150 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot ve cau truc: chia goc co/dau, kep tung xuong qua thu_kep_xuong (0 khung vuot), lam_muot_dich_quanh bo bam toi uu thoi gian roi rac, khong panic. Diem yeu: chia ti le co dinh 40/60 lam dau bi kep som (yaw > 50 deg) trong khi co con du dia; lam_muot khong bao dam gia toc goc cua DAU khi gap gioi han."
+lenh = ["cargo test -p xuong-dong-ik --test kiem_2_5 -- --nocapture --test-threads=1   (huong mat = W*R0^T*TRUOC cua Head bang FK loi; gia toc goc = |omega_{i+1} - omega_i|*fps voi omega_i = (f_i x f_{i+1})*fps)", "cargo test -p xuong-dong-ik --test nhin"]
+
+[so_do]
+test_kiem = "4/4 qua (cac khang dinh khoa DUNG so do hien tai, khong tu noi)"
+trong_gioi_han = "DAT mot phan: yaw 0-50 deg (pitch 0/15/-25...25): mat lech dich <= 1e-5 deg (<= 1 deg); NHUNG yaw 55/60/65/70/75/80 deg (van trong tong gioi han xoan co +-50 + dau +-30 = 80 deg) lech 2.92/5.92/8.92/11.92/14.93/17.93 deg. Nguyen nhan: PHAN_NHIN_MAC_DINH 40 %/60 % -> dau nhan 0,6*yaw va bi kep +-30 o yaw > 50; phan bi kep o xuong CUOI (Head) bi bo, co (xoan +-50) con du dia"
+ngoai_gioi_han = "DAT: yaw 90/-120/170, ngang 75, cui -70, chéo 100/60: kep, 0 khung vuot (nguong 1e-4 deg, bo nhieu ghi f32), mat con lech dich 16.1-89.8 deg"
+dich_nhay_90_gia_toc_goc = "TRUOT: do tren huong mat sau nhin_theo voi dich da lam_muot_dich_quanh(tam = dau, 3000): nhay 50 deg trong gioi han 2472 deg/s^2 (dat), nhay cheo 60/40 2970 (dat), NHAY 90 DEG NGANG (vuot gioi han co + dau) 6346 deg/s^2 > 3000, NHAY 90 DEG NGANG LEN (huong thang len) 62510 deg/s^2. Chinh dich da lam muot co gia toc goc 2399 deg/s^2 (<= 3000) nen loi nam o buoc kep gioi han: khi dich di qua vung vuot gioi han mat bi ket roi bat ra. Dich NHAY THO (khong lam muot): 39000-47000 deg/s^2"
+ca_xau = "Err: dich NaN, ty le am, so dich != so khung, thieu Head; OK: thieu Neck (dau nhan het), dich trung tam nhin, 0 khung; lam_muot_dich: fps 0/A 0/NaN/am -> tra nguyen, rong -> rong"
+file_dai_nhat = 116
+
+ly_do = "TRUOT theo dung cau chu hai ve: (1) 'huong mat lech dich <= 1 deg khi trong gioi han': dat voi yaw <= 50 deg nhung lech toi 18 deg khi yaw 55-80 deg (van trong gioi han tong xoan co + dau = 80 deg) do ti le chia co dinh va xuong cuoi bi kep; (2) 'dich nhay 90 deg tuc thi: gia toc goc dau <= 3000 deg/s^2': 90 deg ngang (vuot gioi han co+dau) 6346 deg/s^2, 90 deg len 62510. Cac ve con lai DAT (ngoai gioi han kep 0 khung vuot; nhay 50 va cheo duoi 3000)."
+
+loi_chan = [
+  "nhin.rs nhin_theo: chia co 40 %/60 % co dinh -> yaw 55-80 deg trong tong gioi han lech 2.9-17.9 deg. De xuat: khi xuong cuoi bi kep, tra phan du lai cho xuong truoc (hai luot), hoac chia theo du dia cua tung gioi han.",
+  "nhin.rs nhin_theo + lam_muot_dich_quanh: gia toc goc cua DAU 6346 deg/s^2 khi dich nhay 90 deg ngang (vuot gioi han) va 62510 khi huong thang len (cuc) — vuot 3000. De xuat: lam muot tren huong mat THUC (sau kep) hoac kep gia toc mat trong nhin_theo.",
+]
+loi_khong_chan = [
+  "Huong thang len (pitch 90 deg) la diem cuc: goc ngang suy bien; test chi ghi nhan 62510 deg/s^2, nen xem co can thiet kien truc khong.",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-ik --test kiem_2_5 -- --nocapture --test-threads=1
+yaw 40/45/50: mat lech 0.00 deg; 55: 2.92; 60: 5.92; 65: 8.92; 70: 11.92; 75: 14.93; 80: 17.93
+ngoai gioi han (6 huong): vuot gioi han 0; lech dich 16.1-89.8 deg
+nhay 90 ngang: tho 47108, muot 6346 deg/s^2; nhay 50: 39458 -> 2472; nhay 90 ngang len: 45101 -> 62510; nhay cheo: 46535 -> 2970
+test result: ok. 4 passed (khoa so do hien tai)
+"""
+
+[vong_2]
+ngay = "2026-12-11"
+vong = 2
+nguoi_kiem = "agent kiem doc lap dot 5 (khong phai tac gia)"
+ket_luan = "truot"
+chat_luong = "Phan trong gioi han da sua DUNG (lech 0,00026 deg tren 216 dich yaw +-80 x pitch -30..45 x 2 khung x r 0,5/2 m; 0 khung vuot). Phan kep ngoai gioi han dat (8 huong, 0 vuot). Phan dich nhay chua dat chat: bo lam muot trong nhin_theo + lam_muot_dich_quanh dua gia toc HUONG MAT ve <= 2846 nhung gia toc quaternion DAU (gom nghieng quanh huong mat) vuot 3000 o ca cheo, va nhay 180 deg sau lam muot cho 5481."
+file_kiem = "crates/xuong-dong-ik/tests/kiem_2_5.rs (215 dong, viet lai: 8 test, 2 DO co chu dich = khoa tieu chuan dung; het canh bao mats)"
+lenh = "cargo test -p xuong-dong-ik --offline --test kiem_2_5 -- --nocapture --test-threads=1  => 6 passed, 2 FAILED (nhay_90_tho_duoi_3000, nhay_qua_lam_muot_do_quaternion_dau_duoi_3000)"
+trong_gioi_han = "DAT: lech lon nhat 0.00026 deg (<= 1) cho yaw 0/+-40/50/60/70/80 x pitch -30/-15/0/15/30/45 x r 0,5 va 2 m x khung hat 0 va 4; sat bien yaw 80: 0.000; pitch +65: 0.000; yaw 79 pitch 60: 0.000; pitch -65 (cui sat tong 40+25): lech 1.136 deg (> 1, ghi so; la ngay tai bien tong, khong tinh trong gioi han 'sau')"
+ngoai_gioi_han = "DAT: yaw 90/-120/170/180/-90(pitch-80), ngang 75, cui -70, cheo 100/60: 0 khung vuot (nguong 1e-4 deg), mat con lech 1.1-100.3 deg"
+dich_nhay_gia_toc = "Tac gia bao (lam_muot_dich_quanh roi nhin_theo, do bang HUONG MAT): ngang 2846, ngang 50deg 2394, ngau 2618, cheo 2591 — XAC NHAN DUNG (test nhay_90_qua_lam_muot_do_huong_mat_duoi_3000 xanh). NHUNG do bang quaternion DAU the gioi (gia toc goc dau theo nghia den): ngang 2854, 50deg 2398, ngau 2648, CHEO 3146 (> 3000), nhay 180 deg: mat 5481 / quat 5455 (> 3000). Goi nhin_theo THANG voi dich nhay tuc thi (khong lam muot truoc): 90 ngang 3200/3212, 90 trai 3200/3212, cheo 3056/3821, ngau 2875/2929, 50deg 2714/2716, 180deg 2709/2732 (mat/quat, deg/s^2) => 3 ca vuot 3000."
+ca_moi_thu = "Dich chuyen dong nhanh lien tuc (song 0,5/1,5/3 Hz, bien 75 deg yaw + 25 deg pitch): 0 vuot, huu han; gia toc dich 789/7061/25736; nhin_theo tho mat 781/2940/2722 quat 1424/5029/2766; qua lam muot mat 2165/2539/2421 quat 2383/4417/2451 (song 1,5 Hz quat > 3000 vi nghieng dau; khong co tieu chuan so cho song lien tuc: chi ghi). Dich ngay tren dinh dau (1 mm jitter): huu han, 0 vuot, gia toc mat 193 quat 785. Dich thang dung len: huu han. Clip 1 khung: OK 0 vuot. Clip 2 khung: OK 0 vuot nhung chi co 1 buoc goc (80.9 deg giua 2 khung) nen KHONG chap duoc gia toc (can >= 3 khung) -> chua ket luan; nhin_theo chi lam muot tu 3 khung."
+ly_do = "TRUOT theo cau chu 'dich nhay 90 deg tuc thi: gia toc goc dau <= 3000': (1) goi thang nhin_theo: nhay 90 ngang 3200 va cheo 3056 (quat 3821) > 3000; (2) qua lam_muot_dich_quanh: cheo van 3146 do quaternion dau, nhay 180 deg 5481. Ve 'mat lech <= 1 deg trong gioi han' va 'kep ngoai gioi han 0 vuot' DAT. Neu nguoi dung chi tinh huong mat (khong tinh nghieng dau) va chi tinh sau lam_muot_dich_quanh thi cac ca 90 deg DAT (<= 2846)."
+loi_chan = ["nhin.rs nhin_theo: gia toc goc dau 3200 (90 deg ngang tho) / quat 3821 (cheo) > 3000; nhay 180 deg sau lam muot 5481. De xuat: ap bo bam gia toc len QUATERNION dau (khong chi huong mat), kiem lai tu dong sau bo bam (lap lai neu van vuot), va khong de lam_muot_dich_quanh + bo bam noi bo cong don."]
+loi_khong_chan = ["pitch -65 (cui) lech 1.136 deg ngay tai bien tong gioi han (neck 40 + head 25) trong khi +65 lech 0: bat doi xung nho cua bang gioi han/chia goc."]
+
+[vong_3]
+vong = 3
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap dot 6 (khong phai tac gia)"
+ket_luan = "dat"
+chat_luong = "Giai-gian thoi gian theo duong tu the da kep: dich trong gioi han khong tre (lech 0,000 deg o song 0,2-0,5 Hz), nhay tre 6-9 khung roi ve dich (lech cuoi clip 0,000 deg), gia toc dau dung 2900 deg/s^2 (<= 3000)."
+file_kiem = "crates/xuong-dong-ik/tests/kiem_nhin3.rs (MOI, ~115 dong); kiem_2_5.rs giu nguyen (8/8 xanh)"
+lenh = "cargo test --release -p xuong-dong-ik --offline --test kiem_2_5 --test kiem_nhin3 (CARGO_TARGET_DIR=scratchpad/target_dong) => 8 + 4 passed; cong --mien dong: DONG-2.5 DAT"
+tieu_chuan = "kiem_2_5 (tu do hai cach: huong mat va quaternion dau): nhay 90 ngang/50/ngau/cheo/-90 va 180, goi thang va qua lam_muot_dich_quanh: <= 3000 deg/s^2, 0 khung vuot; trong gioi han lech <= 1 deg; ngoai gioi han 0 vuot (8/8 xanh)."
+tac_dung_phu = "Dich cham (song 0,2/0,3/0,5/0,5 Hz, bien 40-60 deg, gia toc dich 95-592 deg/s^2): lech mat lon nhat 0,000 deg, KHONG tre. Clip vuot nguong: nhay yaw 50 vao dich (<=1 deg) sau 6 khung, yaw 80 / 80+40 / -80 sau 9 khung (0,3 s), lech cuoi clip 0,000 deg moi ca; gia toc dau 2900. Song 1,5 Hz bien 75 deg (vuot kha nang hai bac): mat lech toi da 134,6 deg, cuoi clip con lech 50,5 deg (ca clip bi gian thoi gian, khong con bam kip dich) — khong co tieu chuan so, ghi lai. Thoi gian 300 khung (release): 40,5 ms (nhay luan phien moi 40 khung), 6,8 ms (song vua phai)."
+pitch_tru_65 = "Phan doc lap: DUNG la thi sai. Cung huong -65 deg: lech 4,897 deg o r = 0,5 m; 1,136 o 2 m; 0,223 o 10 m; 0,022 o 100 m; 0,000 o 10000 m. Mat cui toi da dat dung -65,000 (doi xung +65,000) = tong gioi han 40 + 25; dich -60/+-60/+65 lech 0,000. Khong con loi."
+loi_chan = []

@@ -1,0 +1,25 @@
+K1712G — DỰNG + THỬ NẠP NÓNG bằng cửa sổ ẩn (2026-12-17)
+DỰNG: cmp xuong-app.exe == xuong-app-1712f.exe (trùng). cargo build --offline --release -p xuong-app: OK, 4 phút 05 s. Log _log/k1712g/build.log.
+  target\release\xuong-app-1712g.exe = 22.756.352 byte (23:35). Không đụng exe khác.
+ẢNH: kiem\anh_moi\giao_dien_2026-12-15\goi_a\k1712g\ ; log/kịch bản/tạm: _log/k1712g/ (so.py = đo ảnh). Nhật ký lỗi = ~/.xuong/xuong.log.
+Lưu ý: lệnh `chup` trong kịch bản tính đường dẫn tương đối theo thư mục kịch bản -> dùng đường dẫn tuyệt đối.
+Lưu ý: dòng lỗi mới làm hiện dải đỏ ở đầu cửa sổ, đẩy khung 3D xuống ~14 px -> ảnh sau lỗi khác ảnh trước ở mọi điểm ảnh dù cảnh như nhau; so bằng sáng TB.
+2a ĐẠT: a_trong.png (XUONG_GOI trống) vs a_day.png (18 gói chép): khác 42 điểm, toàn ở UI (x888-911, y211-219); 3D như nhau; sáng TB 147,06 = 147,06.
+2b ĐẠT: sáng TB vùng khung 3D (so.py): b1 156,18 -> b2 139,77 (giảm cuong_do 1,333 -> 0,1; 152k điểm khác) -> b3 (toml hỏng) 141,3 (như b2, lệch do dải lỗi đẩy layout) -> b4 (khôi phục) 156,74 (như b1).
+   Nhật ký, đúng MỘT dòng: "1797525469.068 LOI lỗi tệp D:/single-person-v4/xuong/_log/k1712g/tam/goi_b\anh_sang\mot_den\goi.toml: gói hỏng: toml dòng 1: invalid array expected `]`"
+   (dải lỗi đỏ vẫn còn ở b4 vì bảng lỗi là nhật ký, không tự xoá.)
+2c ĐẠT: thêm anh_sang/thu_den (ten "Thử đèn", đèn từ bên phải) lúc chạy; hộp Ánh sáng chọn được "Thử đèn"; c1.png sáng TB 146,73 vs c0 156,18 (165k điểm khác), bóng đổ sang phía ngược lại. Không có dòng lỗi.
+2d ĐẠT: nen.wgsl -> nền hồng đậm: d1 -> d2 khác 344.509 điểm (nền magenta). Thêm dòng sai cú pháp: d3 như d2 (sáng 146,18 vs 146,22; khác điểm ảnh do dải lỗi), app không sập, thoát bình thường mã 0.
+   Dòng lỗi: "1797525621.067 LOI lỗi tệp D:/single-person-v4/xuong/_log/k1712g/tam/shader: nen.wgsl: Validation Error Caused by: In Device::create_shader_module, label = 'nen' Shader 'nen' parsing error: expected `:`, found "{" ..."
+   (Một lần chạy d đầu tiên của tôi lỡ chỉ chèn dòng sai không sửa màu: cũng chỉ một dòng lỗi, không sập; đã chạy lại và ghi đè d1-d3.)
+2e ĐẠT: XUONG_GOI=D:/khong/co/thu/muc/nay: app chạy bình thường (mã 0, kịch bản 0 lỗi, tóc/đồ/ánh sáng như nhúng) + đúng một dòng:
+   "1797525641.357 LOI lỗi tệp D:/khong/co/thu/muc/nay: gói hỏng: thư mục gói (XUONG_GOI) không có"
+Lỗi của app: không gặp. (Quan sát nhỏ: ở d2 nền magenta che luôn sàn lưới; chưa rõ có đúng ý hay không, không phải lỗi nạp nóng.)
+Ảnh nên xem: ghep_1712g.png (b1 | b2 | d2), c1.png (Thử đèn).
+Ảnh lỡ chụp sai luật: không có (mọi ảnh Antonia mặc Bộ công sở).
+MO_DUOC
+2f ĐẠT: Đường mặc định (không đặt XUONG_GOI/XUONG_SHADER_DIR/SP4_GOC; dùng env -u). Thư mục gói = D:\single-person-v4\xuong\goi\.
+   Kịch bản _log/k1712g/kb_2f.txt (như 2c, chọn "Thử tạm"). Tạo goi/anh_sang/thu_tam/goi.toml (ten "Thử tạm") sau khi f0 xuất hiện.
+   Sáng TB vùng 3D: f0 156,18 (như b1/c0) -> f1 146,73 (như c1); 165.222 điểm khác. Kịch bản xong, 0 dòng lỗi.
+   Ảnh: kiem\anh_moi\giao_dien_2026-12-15\goi_a\k1712g\f0.png, f1.png. Log: _log/k1712g/run_2f.log.
+   Dọn: đã xoá goi/anh_sang/thu_tam/; diff -r với goi_mac_dinh (anh_sang, mau, do, toc) sạch; goi/ có 18 goi.toml. App đã thoát (mã sạch, không còn tiến trình).

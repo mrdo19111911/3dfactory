@@ -1,0 +1,274 @@
+id = "MAT-7.2"
+vong = 8
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat (san_mat.rs chỉ đổi 2 dòng so sao lưu; xuong-mat-khop nuong*.rs không đổi trong phần của người kiểm 1; 0 cảnh báo ở lượt chung)"
+ngay = "2026-12-12"
+nguoi_kiem = "dot19a (người kiểm 1; bản chép ~13:00; lượt test chung nhóm B test_dot19/khop.log)"
+ghi_chu = '''
+ĐẠT vòng 8 (đợt 19; vòng 7 ĐẠT ở [vong_7]). nuong_that (nuong_mat_phim + kiem_hinh) xanh: DO nuong_san_nut_dat = 52/52 ("sàn + hướng + kiểm: 52/52 đạt; trượt: []"); 52 Hinh tên ARKit đúng; xương thật giữ ["nhan_cau.L", "nhan_cau.R", "ham", "ham.luoi.goc"] (jaw*/eyeLook* theo lời), bảng lái 15 dòng; nướng trung vị 13,5 ms / max 13,8 ms (≤ 300), dựng BoTron 10,1 ms; game_vs_phim_w1 ≤ 0,00012 mm (≤ 0,05) ở mọi núm kể cả jawForward/Left/Right; hình game đổi so phim 0,000000 mm.
+(5) BA TRẦN MỚI ĐÚNG SỐ NGƯỜI DÙNG DUYỆT (0,81; 0,47; 0,47): diff xuong-mat/src/san_mat.rs với sao lưu tg_san19/goc (trước đổi) = đúng 2 dòng: jawForward (0,2, false) → (0,81, false); nhánh jawLeft/Right (dùng chung một dòng) (0,2, false) → (0,47, false) — KHÔNG trần nào khác bị đổi (kể cả jawOpen, mouthClose, mouth*, eye*, brow*...). So với bản chép đợt 18: chỉ san_mat.rs khác trong xuong-mat; cả 6 crate mat còn lại giống bit (trừ phần khop của kiểm 2). Số đo thật dưới trần: jawForward |dời y|/dời z 0,800 (≤ 0,810; dư 0,010), jawLeft 0,460, jawRight 0,458 (≤ 0,470; dư 0,010): dư ~1 %: vừa khít (hàm hạ tách khớp 4,8 mm chia 6,0 mm dời z).
+Biên độ (bien_do_*): jawForward 7,684 mm; jawLeft/Right 12,601 mm; jawOpen đạt sàn; mouthClose 29,304 mm trên nền jawOpen = 1 (tồn ý 7.2 "mouthClose nướng thành delta trên nền jawOpen = 1").
+mouthClose game/phim: kiểm hình "xuyên thêm phim/game 0/0, lật 2/2, giãn max 3,733/3,733" ⇒ bản game KHÔNG TỆ HƠN phim (xuyên 0, lật bằng nhau, giãn bằng nhau); khe còn − khe nghỉ 0,035 mm (≤ 0,521); khe_close_phim_truot 0 điểm. Dòng "THỬ" (không chấm): ở jaw 0,75/1 (game Close = jaw đường chéo) phim–game lệch 0,374/1,155 mm, game xuyên thêm 31 và lật 6 so phim 0/2 — chỉ ghi số, thuộc ý "mức game theo hàm" chưa chấm (3 điểm khe game lệch ngưỡng ghi sẵn).
+Thay đổi hàm ảnh hưởng nướng: bảng lái hàm 4 → 10 dòng (3 xương), hình sửa lưỡi 11 hình gộp vào chuỗi nướng — vẫn trong ≤ 300 ms và số hình sửa không là trần cứng (60 của 7.1 chỉ báo).
+'''
+tieu_chi = "04_mat.md MAT-7.2: 52 Hinh tên ARKit; nướng ≤ 300 ms; nút gạt vs rig phim w = 1 ≤ 0,05 mm (trừ jaw*/eyeLook*); sàn theo vùng + đúng hướng + kiểm hình học (game không tệ hơn phim); trần |dời y|/dời jawForward ≤ 0,81, jawLeft/Right ≤ 0,47 (cũ 0,2)."
+ly_do = "ĐẠT: 52/52; 3 trần mới đúng 0,81/0,47/0,47 và là thay đổi DUY NHẤT trong san_mat.rs; đo thật 0,800/0,460/0,458; mouthClose game không tệ hơn phim (0/0, 2/2, 3,733/3,733); nướng 13,5 ms."
+diem_chan = [
+]
+diem_nen_sua = [
+  '''
+Dư 0,010 ở cả ba trần (~1 %): đổi tham số hạ tách (4,8 mm) hay dời z sẽ vượt; nên suy trần từ độ hạ/dời thay vì hằng.
+''',
+]
+diem_cho_nguoi_dung = [
+]
+lenh = "Bản chép 2026-12-12 ~13:00 (scratchpad/kiem_dot19a/ws); đọc lượt test chung nhóm B (scratchpad/test_dot19/khop.log, xuong-mat-khop --release --no-fail-fast, EXIT 0, 1049 s; nuong_that 2 test xanh 24,0 s) + diff san_mat.rs với sao lưu tg_san19/goc + diff xuong-mat/xuong-mat-* với bản chép đợt 18 (kiem_dot18/ws). XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1. Không chạy lại nuong_that riêng (khop.log đầy đủ)."
+bao_cao_chi_tiet = "scratchpad/test_dot19/khop.log; scratchpad/tg_san19/goc/san_mat.rs; scratchpad/kiem_dot19a/khop_fix.log"
+
+[vong_7]
+id = "MAT-7.2"
+vong = 7
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (nuong.rs 209, nuong_thu.rs 132, tron_bo.rs 247 dòng (<= 300); hàm dài nhất nuong::dung_xuong 55; 0 unsafe/todo!/unwrap/expect ở mã sản xuất; hằng MUC_CLOSE_CHEO có trong nuong.rs nhưng KHÔNG dùng mặc định)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot18 (ban chep 2026-12-12 10:23; scratchpad/kiem_dot18/ws)"
+ghi_chu = '''
+ĐỔI ĐỊNH NGHĨA mouthClose sang quy ước ARKit (2026-12-12, điều phối quyết): C_hd = s(clamp(C/ĵ,0,1)), s(x) = 2x − x², ĵ = √(j0² + (1−j0²)·jaw²), j0 = 0,05 (BoTron, bật mặc định). 
+ĐẠT vòng 7 (đợt 18; vòng 6 ĐẠT ở [vong_6]); chạy lại vì Close phim đổi nghĩa. nuong_that (tác giả) + kiem18_nuong.rs (mã riêng) trên bản chép: nuong_that 2 passed; SÀN + HƯỚNG + KIỂM: 52/52 núm đạt, trượt []; nướng 13,7-14,7 trung vị / 15,0-15,5 max ms (<= 300), rig tổng hợp 13,7 ms; 52 Hinh tên ARKit đúng thứ tự (true); xương thật nhan_cau.L/R + ham; game vs phim w = 1 (không tính jaw*/eyeLook*): hinh_game_doi_mm 0,000000 (mouthClose 0,000000); Press 1,271 mm (sàn 1,042), Dimple 3,396 (sàn 3,126), Roll 68,66/71,06 % (>= 60).
+MOUTHCLOSE theo nghĩa mới: game jawOpen 1 + Close 1: khe còn 12,799 mm (nghỉ 12,834; |lệch| 0,035 <= 0,521 = 0,01W), khe giảm 42,967 >= 42,411; lệch game–phim cùng dáng 0,00012 mm. Hình học mouthClose game: xuyên thêm 0, lật 2 (như phim), giãn 3,733x. jaw 0,25/0,5/0,75 + Close 1 (CHỈ IN): PHIM khe 12,865/12,870/12,847 (lệch nghỉ +0,031/+0,036/+0,013) - rig phim nay khép ở mọi jaw đúng như lời tác giả; GAME 21,339/11,346/5,586 (lệch +8,505/-1,488/-7,248) vì hình game tuyến tính chỉ đúng ở jaw = 1 (tồn có kế hoạch).
+ĐƯỜNG CHÉO Close = jaw (CHỈ IN, tồn): PHIM |khe - nghỉ| 0,192 (jaw 0,05) / 0,062 (0,1) / 0,034 (0,25) / 0,036 (0,5) / 0,013 (0,75) / 0,035 (1): hết lệch (đợt 17: 8-10,8 mm); GAME 0,143 / 0,282 / 0,637 / 0,894 / 0,637 / 0,035 mm - vẫn lệch 0,637 / 0,894 / 0,637 (> 0,521) ở jaw 0,25/0,5/0,75 (lệch game–phim 1,55 / 1,73 / 1,22 mm). Lời tác giả đúng (0,64/0,89/0,64). Thử khớp lại 4 mức (hằng MUC_CLOSE_CHEO, không dùng mặc định): lệch jaw 1: 1,155 mm và kiểm hình học trượt 'xuyên thêm 31, lật 6' -> không dùng. jaw 0 + Close 1 (tham khảo): phim khe 12,834 (không dời), game 31,745 mm (dời max 29,30): runtime phải ép jawOpen = 1 cùng Close.
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-7.2: 52 Hinh tên ARKit; nướng <= 300 ms; nút gạt vs rig phim ở w = 1: max <= 0,05 mm (trừ jaw*/eyeLook*); sàn biên độ theo vùng + đúng hướng + kiểm hình học (game không tệ hơn phim); mouthClose và tongueOut nướng thành delta trên nền jawOpen = 1; Roll chấm bằng BoDo.
+'''
+ly_do = '''
+ĐẠT 52/52: mouthClose khe còn 0,035 (<= 0,521), Dimple 3,396, Press 1,271, Roll 68,7/71,1 %, game vs phim w = 1 0,000 mm, nướng 13,7-15,5 ms. Đường chéo game 0,64/0,89/0,64 mm TỒN (chỉ in).
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Game mouthClose đường chéo Close = jaw lệch 0,637/0,894/0,637 mm (> 0,521) và jaw 0 + Close 1 mở miệng 31,7 mm: định dạng 52 hình tuyến tính không biểu diễn được ARKit mouthClose; cần hình sửa tổ hợp MatGame hoặc runtime ép jaw.''',
+]
+diem_cho_nguoi_dung = [
+  '''Thêm hình sửa tổ hợp (jawOpen x mouthClose) cho MatGame để sửa lệch đường chéo 0,64/0,89/0,64 mm? (khớp lại 4 mức làm jaw 0,5 còn 0,567 mm và xuyên 31 cặp ở (1;1))''',
+]
+lenh = '''Bản chép 2026-12-12 10:23 (scratchpad/kiem_dot18/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot18/b (kb.exe + cmd_c.rs), xuong-mat-vung/tests/kiem18_close.rs + kiem18_rang.rs, xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot18/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; lượt test chung scratchpad/test_dot18.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot18/e_nuong.log; test_dot18/do_mat.log, xuong-mat-khop.log"
+
+[vong_6]
+id = "MAT-7.2"
+vong = 6
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (xuong-mat/src: nuong 152, nuong_game 181, bien_do 180, bien_do_combo 71, tron_bo 227, san_* <= 201 dòng (<= 300); hàm dài nhất 55 dòng (nuong::dung_xuong); 0 unwrap/expect ở mã sản xuất (chỉ trong *_thu.rs test); 0 cảnh báo biên dịch)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot17 (ban chep 2026-12-12 06:16; scratchpad/kiem_dot17/ws)"
+ghi_chu = '''
+ĐẠT vòng 6 (đợt 17; vòng 5 ĐẠT ở [vong_5]). Tự chạy nuong_that (tác giả) + kiem16_nuong.rs (mã riêng, không đổi so đợt 16) trên bản chép. nuong_that: SÀN + HƯỚNG + KIỂM HÌNH HỌC 52/52; 52 Hinh tên ARKit đúng thứ tự; game vs phim w = 1: 0/40 núm (không kể jaw*/eyeLook*) vượt 0,05 mm; nướng trung vị 9,4 / max 12,6 ms (lượt test chung 14,8 / 15,1 ms; dựng BoTron 9,1 ms; <= 300), 2 test qua. ĐO RIÊNG (kiem16_nuong.rs): (a) mouthClose hai chiều: khe nghỉ 12,834 mm; jawOpen 1 + Close 1: phim 12,799, game 12,799 (-0,035 so nghỉ; <= 0,521 = 0,01 W, W = 52,11 mm); khe giảm 42,967 >= sàn 42,411; lệch game-phim 0,00012 mm. (b) mouthDimple L/R 3,396 mm >= sàn 3,126 (phim = game, lệch 0,00002). (c) Roll diện tích môi đỏ giảm 68,66 % / 71,06 % (>= 60; BoDo); (d) Press cao giảm 1,271 mm >= 1,042; còn cao 5,210 mm. (e) kiểm hình học game = phim cùng núm: xuyên thêm > 0,1 mm 0/0, lật và giãn bằng nhau (eyeBlink 2,981x, mouthRollUpper 2,375x, mouthClose 3,733x ...: lỗi của chính bản phim, thuộc vùng tương ứng, xem TỒN). 
+MỚI ở đợt 17 — bảng khe mouthClose theo mức hàm (tác giả in, KHÔNG chấm): đường chéo Close = jaw: jaw 0,25: game khe 13,471 (lệch nghỉ +0,637 mm), 0,5: 13,728 (+0,894), 0,75: 13,471 (+0,637), 1: 12,799 (-0,035) — ngưỡng 0,521 mm: 3 điểm lệch 0,64 / 0,89 / 0,64 mm. Quét jaw 0,25/0,5/0,75 + Close 1: phim khe 12,865 / 12,870 / 12,847 (khép ở mọi jaw: định nghĩa phim Close = 1 khép hẳn), game 21,339 / 11,346 / 5,586 mm (game nướng delta trên nền jawOpen = 1). Quyết định điều phối 2026-12-12: mouthClose theo ARKit (Close <= jaw, khép hẳn khi Close = jaw); rig phim hiện định nghĩa khác (Close = 1 khép ở mọi jaw) -> SẼ đổi ở lượt sau; game trên đường chéo lệch 0,64/0,89/0,64/0,03 mm là TỒN đã có kế hoạch. Chấm 7.2 theo lời HIỆN TẠI của 04_mat.md ("mouthClose nướng thành delta trên nền jawOpen = 1"): ĐẠT; khi đổi định nghĩa phải chấm lại 7.2, 5.6 (Close x jaw), 6.3 và 8.3.
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-7.2: 52 Hinh tên ARKit; nướng <= 300 ms; nút gạt vs rig phim ở w = 1: max <= 0,05 mm (trừ jaw*/eyeLook*); sàn biên độ theo vùng + đúng hướng + kiểm hình học (game không tệ hơn phim); mouthClose và tongueOut nướng thành delta trên nền jawOpen = 1; Roll chấm bằng BoDo.
+'''
+ly_do = '''
+ĐẠT 52/52: mouthClose khe còn 0,035 mm (<= 0,521), Dimple 3,396 (>= 3,126), Press 1,271 (>= 1,042), Roll 68,7/71,1 %, game vs phim w = 1 0/40 > 0,05, nướng 9-15 ms. Đường chéo Close = jaw lệch 0,64/0,89/0,64 mm là TỒN có kế hoạch (đổi định nghĩa Close).
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Đường chéo mouthClose = jaw (bản game): 0,64/0,89/0,64 mm lệch khỏi khe nghỉ (ngưỡng 0,521): sẽ đổi định nghĩa Close theo ARKit; chấm lại 7.2 sau lượt đó.''',
+  '''Giãn núm đơn eyeBlink 2,98x, mouthUpperUp/LowerDown 2,44x, Roll 2,07-2,38x (phim = game): không lời nào đặt trần; ghi ở TỒN.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 06:16 (scratchpad/kiem_dot17/ws = xuong/crates hiện tại + mã đo riêng); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot17/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng đợt 17: kiem_dot17/b (kb.exe: hh.rs hình học riêng — khoảng cách điểm–tam giác Ericson, dấu chẵn lẻ 3 tia, cắt đoạn–tam giác Möller, khe cột 1 mm; lệnh xuyen/khe/dada/tong/nhin/xau; env NGAU/NN/SEED/NHO/NGHIA/SC); xuong-mat-khop/tests/kiem17_phoi.rs (bộ đếm cặp cạnh–tam giác riêng kiem16_do.inc; lưới MOC ∪ {1/16,1/8,3/16,5/16,5/8,15/16} + 48 điểm ngẫu nhiên mỗi combo + giãn núm đơn 52 núm × 8 mức + trộn xấu nhất), kiem17_thap.rs (điểm w < 0,125), kiem16_nuong.rs (7.2), xuong-mat-song/tests/kiem16_viseme.rs, xuong-mat-vung/tests/kiem12_a/b, kiem13_ma, kiem15_c/go, kiem16_f. Log scratchpad/kiem_dot17/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot17/t_nuong.log, test_dot17/KET_QUA.md"
+
+[vong_5]
+id = "MAT-7.2"
+vong = 5
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (xuong-mat/src/bien_do.rs 181 dòng, xuong-mat-vung/src/ma.rs 172 dòng; hàm ≤ 52 dòng; 0 unwrap/expect ngoài test; 0 cảnh báo biên dịch ở crate mat theo lượt test chung)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot16 (ban chep 2026-12-12 00:27; scratchpad/kiem_dot16/ws)"
+ghi_chu = '''
+ĐẠT vòng 5 (đợt 16). Tự chạy nuong_that (tác giả; 39 s) + 3 test riêng. nuong_that: SÀN + HƯỚNG + KIỂM 52/52 đạt; game vs phim w = 1: 0/40 núm (không kể jaw*/eyeLook*) vượt 0,05 mm; 52 Hinh tên ARKit đúng thứ tự; xương thật nhan_cau.L/R + ham; nướng 5 lần trung vị 9,1 / max 9,9 ms (≤ 300), dựng + nướng 14,9 ms. ĐO RIÊNG (kiem16_nuong.rs; mốc tên chuẩn NGUON, W = rộng miệng nghỉ 52,11 mm): (a) mouthClose HAI CHIỀU: khe môi giữa nghỉ 12,834 mm; jawOpen 1 + Close 1: phim 12,799 (−0,035 so nghỉ), game 12,799 (−0,035); |khe còn − khe nghỉ| 0,035 ≤ 0,521 (đạt cả hai chiều: không còn hở, không chồng môi); khe giảm 42,967 ≥ sàn 42,411; lệch game–phim 0,00012 mm (đợt 15 là 2,336 mm; nguyên nhân gốc: hình `phoi.jawOpen_mouthClose` không còn trong 7 hình phối hợp của mặt phim). (b) mouthDimple L/R: lân cận 0,1W quanh khoé, dời lớn nhất theo (s,0,−1)/√2 = 3,396 mm ≥ sàn 3,126 (dư 8,6 %) phim = game (lệch 0,00002 mm); khoé dời 4,091 mm, cos 0,69 ≥ 0,5, |dy|/|d| 0,22 ≤ 0,5; (tác giả: cos 0,82 theo hướng chủ đạo cả lân cận, 3,396). Ở w = 0,5: 1,698 (tuyến tính). (c) Roll diện tích môi đỏ (`do_moi::BoDo` của 5.6): Lower 68,66 %, Upper 71,06 % (≥ 60) phim = game 0,00000 mm; (kiem12 k12_nut15, phép môi-đỏ-nhìn-thấy-lúc-nghỉ: 70,2 / 64,1 %). (d) Press L/R: chiều cao y mốc trên − dưới giảm 1,271 mm ≥ 1,042 (dư 22 %), còn cao 5,210 mm > 0, lệch 0,00002 mm. (e) KIỂM HÌNH HỌC bằng bộ đếm riêng (cặp cắt tam giác da + độ sâu quãng đẩy + lật + giãn; w = 1, núm ngữ cảnh trên nền jawOpen 1): game ≤ phim ở 52/52 núm (xuyên thêm > 0,1 mm chỉ eyeBlinkRight 1/1 sâu 0,141 mm, lật eyeBlink 24/24, jaw 2/2, Roll 177/177 và 52/52 — đều của chính phim, thuộc 5.2/5.6). (f) game vs phim w = 1 (+ nền) 0 núm > 0,05 mm; w = 0,5 chỉ báo: 13 núm lệch tới 11,6 mm (nút gạt tuyến tính vs phim phi tuyến; lời chỉ đòi w = 1). GHI CHÚ KHÔNG CHẶN: mouthClose game nướng trên nền jawOpen = 1 (quyết định A4): ở jawOpen < 1 game lệch phim (jaw 0,25: khe +8,5 mm; 0,5: −1,5; 0,75: −7,2; jaw 0 + Close 1: khe 31,7 mm so nghỉ 12,8) → runtime phải đặt jawOpen = 1 cùng Close hoặc chặn (thuộc app/10.x). Mặt phim còn 7 hình sửa phối hợp. Tác giả báo 52/52, mouthClose 0,035, Dimple 3,396: KHỚP.
+'''
+tieu_chi = '''
+04_mat.md MAT-7.2: 52 hình, ≤ 300 ms, game vs phim ≤ 0,05 mm (w = 1, trừ jaw*/eyeLook*), sàn biên độ theo vùng + hướng + kiểm hình học (game không tệ hơn phim).
+'''
+ly_do = '''
+ĐẠT 52/52: mouthClose 0,035 mm (≤ 0,521), mouthDimple L/R 3,396 mm (≥ 3,126), kiểm hình học 52/52, ≤ 300 ms (9–11 ms). Xem ghi_chu.
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''mouthClose game chỉ đúng ở jawOpen = 1 (thiết kế A4): ghi yêu cầu runtime (ép jawOpen = 1 hoặc nhân) cho miền app/MAT-10.''',
+  '''mouthFunnel khe mở 6,411 ≥ 6,10 mm (dư 5 %) và browDown mày–mí 0,508 ≥ 0,500 còn mỏng.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 00:27 (scratchpad/kiem_dot16/ws = ws đợt 15 + crate xuong-mat* hiện tại); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture (K15_TUYET=1 = xuyên tuyệt đối). Mã đo riêng đợt 16: xuong-mat-khop/tests/kiem16_phoi.rs (+ kiem16_do.inc: bộ đếm cặp cắt cạnh–tam giác + độ sâu cặp tam giác + giãn + lật tự viết; quét 64 điểm w/combo gồm lưới MOC² và ngoài lưới 0,125…0,875), kiem16_nuong.rs (7.2), xuong-mat-song/tests/kiem16_viseme.rs (8.3, khe riêng Ctx::khe), xuong-mat-vung/tests/kiem16_f.rs (Funnel × Pucker/Roll); tái dùng kiem12_a/b, kiem13_ma, kiem15_c/go. Log scratchpad/kiem_dot16/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot16/n_nuong.log, k16_khop2.log, a_tac_gia_khop.log"
+
+[vong_4]
+id = "MAT-7.2"
+vong = 4
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = '''Chưa kiểm độc lập toàn bộ 52 núm vòng này; xác nhận lại 3 núm trượt bằng chạy nuong_that (kiểm độc lập các số của chúng)'''
+ngay = "2026-12-11"
+nguoi_kiem = "dot15 (ban chep 2026-12-11 23:05; scratchpad/kiem_dot15/ws)"
+ghi_chu = '''
+TRƯỢT vòng 4 (đợt 15). Tự chạy nuong_that (50 s): 49/52 núm đạt, trượt đúng 3 núm: mouthClose (SÀN KIỂM: |khe còn − khe nghỉ| 2,336 > 0,521 mm; lật 2/2 như phim, giãn 1,860 = phim, xuyên thêm 0/0) và mouthDimpleLeft/Right (SÀN: khoé lùi–ra 2,899 < 3,13 mm; dời khoé 3,500 mm, cos 0,82; xuyên 0, lật 0, giãn 1,36). Nguyên nhân mouthDimple: biên độ lúm hạ 5,2 → 3,5 mm để 5.5 đo pháp tuyến thô đạt ≥ 3 mm; thành phần dời "lùi–ra" = 0,82 × 3,5 = 2,899 dưới sàn 3,13. Nguyên nhân mouthClose: rig phim đo độc lập bằng tôi: khoảng cách 3D giữa hai đỉnh môi giữa nghỉ 12,834 mm, jawOpen 1 + Close 1: 12,799 mm (lệch 0,035 mm), nên phim khép đúng; sai lệch 2,336 mm chỉ ở bản NƯỚNG game trên nền jawOpen (xương thật) — chưa tìm thấy nguyên nhân gốc. Số khác lượt test: nướng ≤ 300 ms đạt (trung vị 10,3 ms, dựng + nướng 17,5 ms), jaw*/eyeLook* đạt, Roll 68,7 / 71,1 %. Số đợt 13: 51/52 → nay 49/52 (xấu đi vì lúm mới).
+'''
+tieu_chi = '''
+04_mat.md MAT-7.2: 52 hình, ≤ 300 ms, game vs phim ≤ 0,05 mm, sàn biên độ theo vùng + hướng + kiểm hình học.
+'''
+ly_do = '''
+TRƯỢT: 49/52 (mouthClose, mouthDimpleLeft, mouthDimpleRight). Xem ghi_chu.
+'''
+diem_chan = [
+  '''mouthClose bản nướng: khe còn lệch 2,336 mm (phim 0,035 mm).''',
+  '''mouthDimpleL/R: 2,899 < 3,13 mm (biên độ lúm 3,5 mm).''',
+]
+diem_nen_sua = [
+  '''Nướng lại mouthClose trên nền jawOpen đúng (kiểm khe giữa 3D còn lại = nghỉ ± 0,52 mm); tăng biên độ lúm ≥ 3,82 mm dời khoé (ảnh hưởng 5.5: pháp tuyến thô nên cũng tăng) hoặc đề nghị hạ sàn lúm.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-11 23:05 (scratchpad/kiem_dot15/ws trên nền ws đợt 14 + crate xuong-mat* hiện tại); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng: xuong-mat-vung/tests/kiem15_go.rs (gỡ cài), kiem15_c.rs (C1, giãn, khe), kiem12_a.rs/kiem12_b.rs (bộ đếm cặp cap_cat riêng, K15_TUYET=1 = tuyệt đối), kiem13_ma.rs (má); log scratchpad/kiem_dot15/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot15/n_nuong.log"
+
+[vong_3]
+id = "MAT-7.2"
+vong = 3
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "Chưa kiểm độc lập vòng này; số tác giả/lượt test chung."
+ngay = "2026-12-11"
+nguoi_kiem = "dot13 (cập nhật giấy tờ từ lượt test chung; KHÔNG đo lại)"
+ghi_chu = "TRƯỢT. Số tác giả/lượt test chung, chưa kiểm độc lập vòng này: nuong_that 51/52 núm đạt; trượt mouthClose (KIỂM) hai chiều |khe còn - khe nghỉ| 3,64 mm > 0,52 mm (tồn tầng hàm–môi); kiểm hình học game <= phim 52/52; W chung 33,86 mm; mày–mí 0,508 (>= 0,5) đạt; cheekPuff 6,58 mm, khe môi đổi 0."
+tieu_chi = "04_mat.md dòng MAT-7.2 (nướng <= 300 ms, game vs phim <= 0,05 mm, sàn biên độ theo vùng + hướng + kiểm hình học)."
+ly_do = "TRƯỢT theo số tác giả (lượt test chung đợt 13, scratchpad/test_dot13/xuong-mat-khop.log): mouthClose kiểm hai chiều 3,64 > 0,52 mm; phụ thuộc quyết định gỡ cặp môi cài sẵn (chờ người dùng). Chưa kiểm độc lập vòng này."
+diem_chan = [
+  "mouthClose (KIỂM) hai chiều 3,64 mm > 0,52 mm (tồn tầng hàm–môi).",
+]
+diem_nen_sua = [
+]
+diem_cho_nguoi_dung = [
+  "Quyết gỡ cặp môi cài sẵn (xem mat.md, khối CHỜ NGƯỜI DÙNG QUYẾT).",
+]
+lenh = "Không chạy; lấy từ scratchpad/test_dot13/KET_QUA.md."
+bao_cao_chi_tiet = "scratchpad/test_dot13/KET_QUA.md"
+
+[vong_2]
+id = "MAT-7.2"
+vong = 2
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "dot12 (ban chep 2026-12-11 16:59; scratchpad/kiem_dot12/ws)"
+ghi_chu = """
+TRƯỢT vòng 2 (đợt 12) kèm hai chỗ chưa kết luận. (1) Lời đòi "kiểm hình học (xuyên, mặt lật, giãn)": tác giả thay bằng phép kiểm riêng từng núm; người kiểm đếm thật ở w=1 trên 52 núm: 16 núm có cạnh giãn > 2x (jawOpen 19,5x, jawLeft/Right 5,8x, mouthClose 3,6x, eyeBlink 3,3x, jawForward 2,95x ...), 8 núm có cặp xuyên thêm > 0,1 mm (jawLeft 148, jawRight 141, jawForward 46, Frown 23/19, Smile 10/11, eyeBlinkRight 1), 10 núm có mặt lật so lưới nghỉ (RollLower 186, jawOpen 58, jawLeft 47, jawRight 46, jawForward 41, RollUpper 37, eyeBlink 24+24, tongueOut 21, Funnel 3); lỗi vốn có ở rig phim (game = phim ở w=1), nhưng lời đòi kiểm chứ không đòi "không tệ hơn phim". (2) RollUpper không tái lập: z-buffer riêng ra Upper 52-53 % (< 60 %); 45-69 % tuỳ định nghĩa môi đỏ. Còn lại 51/52 núm đạt sàn theo mã riêng (số trùng tác giả 3 chữ số).
+
+"""
+tieu_chi = """
+MAT-7.2 đúng lời hiện tại (04_mat.md dòng 138; sàn bao_cao/mat_san_7_2.md): 52 Hinh tên ARKit; nướng <= 300 ms; game vs phim w=1 max <= 0,05 mm (trừ jaw*/eyeLook*); biên độ sàn theo vùng (tỉ lệ kích thước mặt) + đúng hướng cos >= 0,5 + kiểm hình học (xuyên, mặt lật, giãn); cheekPuff theo pháp tuyến; khe mắt theo chiều cao; Roll chấm bằng diện tích môi đỏ như 5.6; mày giữ tỉ lệ 0,13 x rộng khe mắt; mouthClose/tongueOut nướng trên nền jawOpen = 1.
+
+"""
+ly_do = """
+KẾT LUẬN VÒNG 2: TRƯỢT (kèm chưa kết luận 2 chỗ). Báo cáo đầy đủ: scratchpad/kiem_dot12/rep_c.md; mã xuong-mat-khop/tests/kiem12_*.
+
+ĐẠT: nuong_that 1 passed, xuong-mat --lib 36 passed; 52 tên ARKit đúng thứ tự; nướng trung vị 13 ms (p95 ~15; dựng cả BoTron và hình sửa 20-25 ms; tác giả ~9; máy bận) << 300; game vs phim w=1 0,00028 mm, 0/38 núm > 0,05 (khớp theo cấu tạo của bước nướng); tất định (hash 7e2df8523883e9db hai tiến trình); chay_game: NaN/+-inf -> Err (out không bị ghi), -0,5/1,5/+-1e30 kẹp đúng, độ dài sai Err, không panic. Mã: file <= 300, hàm dài nhất 55, lib.rs chỉ mod + pub use, không unsafe/todo!/unwrap/expect ngoài test.
+
+BẢNG THAY ĐỔI THƯỚC ĐO (hợp lý hay "đổi thước cho đạt"):
+1. Press 3D -> chiều cao (0,8925 -> 1,0638 >= sàn 1,0424): HỢP LÝ. 5.6 đo "dẹt" bằng chiều cao theo trục miệng; ba cách đo độc lập và BoDo 5.6 đều ra 1,0638; sàn = 0,02 x rộng miệng (1 mm/50 mm của MAT-1.5). Dư mỏng 2,1 %.
+2. Roll -> diện tích (67,90/65,38 vs moi_that cũ 60,42/66,86): chấp nhận theo quyết định người dùng nhưng CHƯA tái lập độc lập: nhạy định nghĩa môi đỏ (Upper 45-69 %); z-buffer riêng ra Upper 52-53 %. Núm trượt phép mốc lại chính là núm được chuyển thước: không loại trừ mùi đổi thước. Giải thích của tác giả (game trộn 9 nguồn) SAI: bộ đo chạy trên 6 tổ hợp nguồn và trên vùng môi một mình đều ra 67,90/65,38; moi_that trong bản chép nay cũng ra 67,895/65,376; vậy 60,42/66,86 trong báo cáo 5.6 là số cũ (Upper tăng 7,5 điểm mà không ai ghi).
+3. Khe mắt -> chiều cao: HỢP LÝ (z-buffer riêng: khe nhìn thấy 0,10 mm ở blink=1; chiều cao y 0,146 / -0,053; 3D 1,33/2,42 không phải khe thật).
+4. cheekPuff pháp tuyến cục bộ: HỢP LÝ (pháp tuyến từ chiều quấn hướng ra ngoài, cos 0,88; dời tại mốc 5,224 mm, 100 % theo pháp tuyến; max lân cận 7,00; sàn 5,21).
+5. Mày theo tỉ lệ: hợp lý về nguyên tắc nhưng sát mép và dùng HAI định nghĩa W: W vùng mày 33,99 mm (chuỗi mí) vs W sàn 37,16 (hai khoé mắt), lệch 9,3 %. Đổi W vùng thành W sàn thì kiểm mày-mí rơi 0,462 < 0,5 (trượt). Hệ số đạt cả biên độ lẫn kiểm nằm trong [0,894; 1,016]; tác giả đặt đúng 1,000. browDown 5,41, tỉ số 0,508 dư 1,6 %.
+Sàn KHÔNG phải "số hiện tại trừ bớt": đa số núm dư 11-164 %; núm dư < 5 %: Press 2,1 % (hợp lý, trên), eyeLook x8 1,3-1,6 % (dải +-0,5 độ quanh góc MAT-5.3, hợp lý), jawForward/Left/Right 0 % (dựng đúng số MAT-5.7, hợp lý), browDown phần kiểm 1,6 %.
+
+CHỈ BÁO: w < 1 game lệch phim 1,9-2,4 mm một núm, combo 20 tới 18,9 mm, tongueOut w=0,25 lệch 17,3 mm (lời chỉ đòi w=1). kiem_game không kiểm bảng lái g.bang: một dòng TRS NaN không báo Err, out ra NaN; dòng trỏ xương ngoài phạm vi bị bỏ lặng. mouthClose kiểm một chiều (<= 0,521): -4,17 mm không bị bắt. Press chưa chấm khe 0,3 mm của 5.6 (bên phải 0,292).
+
+"""
+diem_chan = [
+  "Kiểm hình học (xuyên, mặt lật, giãn) chưa được cài như lời; đo thật cho thấy 16 núm giãn > 2x, 8 núm xuyên, 10 núm lật (do rig phim, không do nướng).",
+  "RollUpper không tái lập độc lập (52-53 % < 60 % bằng z-buffer riêng); số 5.6 trong báo cáo đã cũ.",
+]
+diem_nen_sua = [
+  "Thêm phép đếm xuyên/lật/giãn thật cho 52 núm, hoặc sửa lời thành \"không tệ hơn phim\".",
+  "Thống nhất W mày giữa vùng và sàn; chốt định nghĩa môi đỏ cho Roll kèm kiểm độ nhạy; cập nhật số Roll 5.6.",
+  "kiem_game kiểm bảng lái g.bang (NaN, chỉ số xương); mouthClose kiểm hai chiều.",
+]
+diem_cho_nguoi_dung = [
+  "\"Kiểm hình học\" của 7.2: tuyệt đối trên 52 núm hay \"không tệ hơn phim\"? (nếu sau thì phần này đạt nhờ cấu tạo; lời nên ghi rõ)",
+  "Roll: lấy BoDo của 5.6 làm thước chính thức (chấp nhận độ nhạy 45-69 %) hay cố định một định nghĩa môi đỏ?",
+]
+lenh = """
+Bản chép 2026-12-11 16:59 (scratchpad/kiem_dot12/ws); CARGO_TARGET_DIR=scratchpad/kiem_dot12/tgt_{a,b,c}; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten>. Mã đo riêng: xuong-mat-vung/tests/kiem12_*.rs (5.6, 5.7, 5.5), xuong-mat-xuong/tests/kiem12_b1.rs (4.1, 7.3), xuong-mat-khop/tests/kiem12_* và xuong-mat-nep/tests/kiem12_* (7.2, 9.2).
+
+"""
+bao_cao_chi_tiet = "scratchpad/kiem_dot12/rep_c.md"
+
+[vong_1]
+id = "MAT-7.2"
+vong = 1
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-11"
+ghi_chu = "TRƯỢT đúng lời: ý 'biên độ 37 núm cũ ≥ bản Python' chỉ đạt 21/37 theo max|Δ| (cách của tác giả) và 11/37 nếu đòi đủ 7 thước đo (max, p95, trung bình, lên, xuống, |dx|, |dz|); 16 núm thấp hơn Python (eyeBlink 8,98 vs 10,60; eyeSquint 2,64/3,32; eyeWide 2,72/4,23; mouthPucker 7,39/16,17; LowerDown 5,02/5,58; UpperUp 5,02/6,70; browDown 5,00/5,65; browInnerUp 6,00/10,70; cheekSquint 3,00/5,89) — tôi TÁI LẬP đúng số tác giả ở w=1 và w=0,5. Các ý khác ĐẠT theo cách dùng tạm (52 tên ARKit đúng thứ tự; nướng trung vị 9,7 ms, p95 11,8 ms, kể cả dựng BoTron 17,1 ms ≪ 300; tất định bit-giống), nhưng ý 'nút gạt vs rig phim ở w=1 ≤ 0,05 mm' có hai chỗ phụ thuộc: (1) nó đúng theo CẤU TẠO (nút gạt = phim(w=1) − nền − LBS, nên w=1 khớp hiển nhiên; ở w=0,5 lệch tới 2,44 mm); (2) mouthClose/tongueOut chỉ khớp khi đặt nền jawOpen=1; đo MỘT MÌNH ở w=1 thì lệch phim 25,7 mm và 59,99 mm (trượt 2/40 nếu đọc đúng chữ). Đo trên BẢN CHÉP chép lúc 02:31 ngày 2026-12-11 (xuong-mat/src và nuong_that.rs của bản chép trùng bản repo lúc kiểm, mtime muộn nhất nuong_thu.rs 02:12)."
+tieu_chi = "04_mat.md dòng MAT-7.2, đúng lời: '52 Hinh tên ARKit; nướng ≤ 300 ms; nút gạt vs rig phim ở w=1: max ≤ 0,05 mm (trừ jaw*/eyeLook* giữ xương thật); 37 núm cũ biên độ ≥ bản Python'. Biên độ đo bảy thước (max|Δ|, p95 và trung bình trên hợp tập đỉnh dời, max lên, max xuống, max|dx|, max|dz|; hệ glTF, mm, Python đổi (x,z,-y)). Bộ phát lại game và phim do tôi tự cài (f64, kiem11_chung/mod.rs), không dùng chay_game, BoTron::chay, lai_theo_bang, cong_lbs; lệch thước của tôi vs BoTron.chay ở 52 núm w=1: 0,00028 mm."
+ly_do = """
+KẾT LUẬN: TRƯỢT (đồng ý với tác giả: CHƯA ĐẠT). Mã đo riêng: scratchpad/kiem_dot11/ws/crates/xuong-mat-khop/tests/kiem11_72.rs, kiem11_72b.rs, kiem11_chung/mod.rs (chỉ API công khai). Log: k72a.log, k72b.log, k72t.log, k72l.log.
+
+(a) CÓ VÒNG TRÒN, CHỈ Ở w=1. Trong nuong.rs hình của núm thường = phim(e_k) − nền (bỏ |Δ| ≤ 1e-7 m), của jaw*/eyeLook* = phim(e_k) − nền − LBS xương thật. Vì vậy 'game vs phim ở w=1' bằng 0 theo cấu tạo: tôi đo 0,00028 mm (38 núm không-xương không-ngữ-cảnh, cả 'chỉ nút gạt' bỏ LBS), tức ≈ làm tròn f32, không phải bằng chứng chất lượng. Số 0,00012 mm của tác giả tái lập (tôi 0,00017 trên nền jawOpen=1). Đo thêm w trung gian, một núm một lần, so với phim tự cài: w=0,75 max 1,92 mm (mouthRollLower), 8/38 núm > 0,05 mm; w=0,5 max 2,44 mm (RollLower 2,44; RollUpper 1,07; eyeBlink 0,67), 12/38 > 0,05; w=0,25 max 1,60 mm, 8/38. LỜI TIÊU CHUẨN CHỈ ĐÒI w=1 nên mục này ĐẠT theo cách dùng tạm; nhưng ở w<1 game không giống phim (nút gạt tuyến tính, phim phi tuyến: xoay mí/môi, hình sửa kích hoạt kẹp).
+Chỗ phụ thuộc ngữ cảnh: mouthClose và tongueOut được nướng trên nền jawOpen=1 (quy ước ARKit, nuong_game.rs NUT_NGU_CANH). Đo ĐÚNG CHỮ (chỉ w[k]=1, hàm đóng) game vs phim: mouthClose 25,68 mm, tongueOut 59,99 mm (phim một mình gần như không dời lưỡi; MAT-5.8 đòi lưỡi ra ≤ 2 mm khi jawOpen=0, mà nút gạt game tongueOut một mình dời tới 60 mm). Trên nền jawOpen=1: 0,00018 và 0,00012 mm. Đọc đúng chữ thì 2/40 trượt ngưỡng 0,05 mm.
+Tổ hợp (ngoài lời, tham khảo): game bỏ hết hình sửa phối hợp 6.3 vì chỉ nướng đơn núm: combo 20 của kế hoạch lệch phim tới 18,9 mm (há+cười phải 18,91; há+cười trái 18,66; há+chu môi 18,35; há+chu tròn 17,88; nhắm+nhìn xuống 3,6), 8 tổ hợp ngẫu nhiên 52 núm tới 31,5 mm, 3 núm tới 15,0 mm (tác giả: 37,5 mm).
+
+(b) XƯƠNG THẬT: CÓ THẬT, nhưng chỉ jaw* thuần xương. Tôi tự dò mặt nạ xương từ VungMat::lai trên 298 xương phim: luật chọn cho đúng 3 xương {ham, nhan_cau.L, nhan_cau.R} trùng danh sách game; 32 xương bị jaw*/eyeLook* lái chung với núm khác bị loại (đúng luật). jaw* (jawOpen/Left/Right/Forward): nút gạt RỖNG (0 đỉnh), game đủ vs phim 0,00000 mm → bằng xương thật 100 %. eyeLook* (8 núm): nút gạt KHÔNG rỗng, còn dư 317–485 đỉnh (mí theo nhìn, bị eyeBlink lái chung): eyeLookDown 485 đỉnh max 5,21 mm, Up 485 đỉnh 3,92 mm, In 317 đỉnh 0,92 mm, Out 329 đỉnh 0,84 mm; thiếu nút gạt dư thì game lệch phim 5,9–8,2 mm. Game đủ vs phim ở w=1 vẫn 0,00012 mm. Lời tiêu chuẩn miễn trừ jaw*/eyeLook* nên không trượt; 'giữ xương thật' ở eyeLook* = xương nhãn cầu + nút gạt mí (không phải xương thuần). Da game: 7 314 mục, Σ trọng số/đỉnh ≤ 1,0000 (đúng: phần còn lại thuộc head).
+
+(c) BIÊN ĐỘ PYTHON: lấy từ xuong/vang/mat/vang_mat.npz (golden do xuong/vang_py/sinh_mat.py sinh từ bo_xuong.arkit, 37 núm, giá trị {0,5; 1}, dáng gốc, 36 030 đỉnh = Rust; lưới nghỉ Python vs Rust lệch 0,00000 mm). bien_do.rs KHÔNG chứa biên độ Python (chỉ ngưỡng kế hoạch: eyeWide mí ≥ 2, eyeSquint ≥ 1,5, brow ≥ 4, UpperUp/LowerDown ≥ 4, Pucker ≥ 6, cheekSquint ≥ 1,5…). Phép so của tác giả CÔNG BẰNG về đơn vị/đỉnh/w=1: cùng mét→mm, cùng 36 030 đỉnh, cùng dáng gốc, max|Δ| trên mọi đỉnh. Tôi tự tính lại 37 núm: game ≥ Python (dung sai 1e-3 mm) theo thước: max|Δ| 21/37, p95 21/37, trung bình 16/37, max lên 22/37, max xuống 24/37, max|dx| 19/37, max|dz| 25/37; ĐỦ CẢ BẢY: 11/37. Danh sách 16 núm thấp theo max|Δ| trùng tác giả (xem ghi_chu), cả ở w=0,5 (eyeBlink 4,49<5,30; Pucker 3,69<8,08...). Không thước nào cứu được: kết luận không phụ thuộc cách đo. Nguyên nhân gốc KHÔNG nằm ở nướng mà ở mặt phim MAT-7.1/5.x (nút gạt = phim): phim được thiết kế theo ngưỡng bien_do (vd Pucker 7,39 ≥ 6; brow 5,00 ≥ 4; cheekSquint 3,00 ≥ 1,5; eyeWide 2,72 ≥ 2; eyeSquint 2,64 ≥ 1,5, thước thay bằng max|Δ|), không theo Python; cả 16 núm vượt ngưỡng bien_do theo thước thay thế max|Δ| (eyeBlink 'khe ≤ 0,3 mm' chưa đo được bằng thước chung). Ngược lại jawOpen 47,94 vs 39,81 (+20 %), jawLeft/Right 11,65 vs 10,54, tongueOut 59,99 (một mình Python 20,0; game đo trên nền jawOpen=1, chưa công bằng với Python một mình: tôi đo game trừ nền cũng 59,99). 21 núm còn lại ≥ Python (11 núm trùng 1,000: eyeLook*, jawForward, Smile, Frown). Nếu đo tongueOut/mouthClose một mình, game vẫn ≥ Python.
+
+(d) ĐẦU VÀO XẤU (đầu giả dau_gia, 2 153 đỉnh; chay_game có Result, nuong có Result): KHÔNG panic ở mọi ca. Lỗi đúng: nen ngắn hơn out (KichThuoc), out dài hơn, nen/out rỗng, hinh.len()=51, da chỉ số xương hỏng (kiem_da); BoTron lệch số đỉnh báo Err ngay ở BoTron::moi. Không báo lỗi (chỉ lan truyền): w NaN/±inf/1e30 → Ok(()) với toạ độ NaN/inf (chay_game không kiểm w); w ngoài [0,1] không kẹp: w=2 jawOpen dời 53,86 mm (gấp đôi), w=−1 dời 27,24 mm ngược chiều (ngoại suy tuyến tính, hữu hạn). Bỏ lặng: nút gạt có chi_so ngoài lưới (bỏ qua), delta ngắn hơn chi_so (cắt), bảng lái trỏ xương 77 ngoài danh sách (bỏ), nướng với lưới có NaN ở đỉnh 5: Ok, đỉnh NaN bị bỏ khỏi mọi nút gạt (d.length() > ngưỡng sai khi NaN). nướng 0 vùng, nen rỗng hay 3 đỉnh: Ok (52 nút gạt rỗng, 0 xương), không panic.
+
+(e) TẤT ĐỊNH: nuong hai lần trên cùng BoTron → bit-giống (hinh chi_so+delta, da, bảng lái, xương: bits() bằng, g == g2); hai BoTron dựng mới → bit-giống.
+
+(f) THỜI GIAN (release, 36 030 đỉnh, 9 vùng nguồn + 20 hình sửa phối hợp): nướng trên BoTron có sẵn, 31 lần: min 9,0, trung vị 9,7, p95 11,8, max 12,2 ms (lần đầu 9,5); dựng BoTron + phối hợp + nướng, 9 lần: trung vị 17,1, max 23,6 ms. Ngưỡng 300 ms: đạt dư 12–17 lần. Tác giả: 9,6 / 16,2 ms: tái lập.
+
+(g) CHẠY LẠI TEST TÁC GIẢ: lib xuong-mat nuong+tron_bo 7/7 passed; nuong_that: 52 tên đúng, trung vị 9,0 ms, game vs phim w=1 0/40 vượt, '37 núm cũ: 21/37 biên độ ≥ Python', rồi ĐỎ có chủ ý ở assert thieu.is_empty() (nuong_that.rs:150), danh sách 16 núm trùng log tác giả. Test đỏ là kết quả đúng, không phải lỗi hạ tầng.
+
+(h) CHẤT LƯỢNG CODE = ĐẠT: nuong.rs 152, nuong_game.rs 108, nuong_thu.rs 90, tron_bo.rs 227, tron_bo_thu.rs 137, lib.rs 24, tests/nuong_that.rs 154 (đều ≤ 300); hàm dài nhất: dung_xuong ~57, nuong ~55 dòng (< 100); lib.rs chỉ mod + pub use; 0 unsafe / todo! / unwrap / expect / panic! ngoài khối test ở nuong.rs, nuong_game.rs, tron_bo.rs, lib.rs; không hằng/chỉ số đỉnh riêng nhân vật (NUT_XUONG_THAT theo tên ARKit, ngưỡng la_don_vi/NGUONG_THUA chung). Ghi chú nhỏ: chay_game cấp phát Vec tư thế mỗi lần gọi (không phải đường nóng theo luật 'game' nhưng nên có đường không cấp phát); NaN không bị chặn (xem d).
+
+"""
+diem_chan = [
+  "Ý 'biên độ 37 núm cũ ≥ bản Python' trượt: 21/37 theo max|Δ| (16 núm thấp: eyeBlink L/R 8,98<10,60; eyeSquint 2,64<3,32; eyeWide 2,72<4,23; mouthPucker 7,39<16,17; LowerDown L/R 5,02<5,58; UpperUp L/R 5,02<6,70; browDown L/R 5,00<5,65; browInnerUp 6,00<10,70; cheekSquint L/R 3,00<5,89), 11/37 nếu đòi đủ 7 thước; ở cả w=1 và w=0,5; nuong_that.rs:150 đỏ.",
+  "Đọc đúng chữ 'nút gạt vs rig phim ở w=1' thì mouthClose (25,68 mm) và tongueOut (59,99 mm) trượt ngưỡng 0,05 mm khi đo một mình; chỉ khớp với nền jawOpen=1 (quy ước ARKit do tác giả chọn, chưa ai xác nhận).",
+]
+diem_nen_sua = [
+  "Sửa gốc ở mặt phim (MAT-7.1/5.x) cho 16 núm thấp hơn Python, HOẶC (đề nghị) đổi tiêu chí thành 'biên độ ≥ ngưỡng bien_do.rs' (cả 16 núm đạt theo thước max|Δ|) và ghi Python chỉ để tham khảo; quyết định thuộc người dùng.",
+  "Làm mịn game ở w<1: ở w=0,5 lệch phim tới 2,44 mm (mouthRollLower), 0,67 (eyeBlink), 0,6 (Smile); tongueOut trên nền jawOpen=1 lệch 17,3 mm ở w=0,25 / 11,6 ở 0,5. Thêm nút gạt giữa (corrective ở w=0,5) nếu game cần dùng w liên tục.",
+  "Game không có hình sửa phối hợp 6.3: combo 20 lệch phim tới 18,9 mm (há + cười/chu). Nếu cần nướng cả phối hợp: thêm nút gạt tổ hợp hoặc ghi rõ giới hạn.",
+  "chay_game: kiểm w hữu hạn (NaN/inf hiện Ok(()) ra toạ độ NaN) và kẹp w ∈ [0,1] (hoặc ghi rõ ngoại suy); trich() bỏ lặng đỉnh NaN: nên báo Err.",
+  "Làm rõ tongueOut/mouthClose nền jawOpen=1: nút gạt tongueOut một mình dời lưỡi 60 mm khi hàm đóng, trái MAT-5.8 'lưỡi ra khi jawOpen=0 ≤ 2 mm'; cân nhắc gắn kích hoạt theo jawOpen.",
+  "Báo cáo 'game vs phim w=1: 0/40' dùng mẫu số 40 gồm 2 núm ngữ cảnh đo trên nền; in rõ điều này.",
+]
+diem_cho_nguoi_dung = [
+  "'37 núm cũ biên độ ≥ bản Python': giữ nguyên lời (phải sửa 16 núm ở mặt phim) hay đổi thành 'biên độ ≥ ngưỡng bien_do.rs' (16 núm đều qua theo thước thay thế max|Δ|)? Đây là chỗ duy nhất quyết định đạt/trượt.",
+  "'Nút gạt vs rig phim ở w=1' tính MỘT MÌNH (mouthClose/tongueOut trượt 25,7/60 mm) hay trên nền jawOpen=1 (cách dùng tạm của tác giả)? Và có cần khớp ở w<1 (hiện tới 2,44 mm) hay chỉ w=1 như lời tiêu chuẩn?",
+  "Có đòi game giữ phối hợp 6.3 không (combo 20 lệch tới 18,9 mm; lời MAT-7.2 không đòi)?",
+]
+lenh = [
+  "cd scratchpad/kiem_dot11/ws && CARGO_TARGET_DIR=../tgt XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-khop --offline --release --test kiem11_72 -- --nocapture --test-threads=1",
+  "(như trên) --test kiem11_72b -- --nocapture --test-threads=1  (biên độ 37 núm bảy thước + đầu vào xấu)",
+  "(như trên) --test nuong_that -- --nocapture --test-threads=1  (test tác giả, đỏ ở assert biên độ)",
+  "cargo test -p xuong-mat --offline --release --lib -- nuong tron_bo  (7 passed)",
+  "log: scratchpad/kiem_dot11/k72a.log, k72b.log, k72t.log, k72l.log",
+]
+
+[vong_1.so_do]
+nut_gat_vs_phim_w1 = "38 núm thường: max 0,00028 mm (0/38 > 0,05); mouthClose/tongueOut trên nền jawOpen=1: 0,00018/0,00012 mm, MỘT MÌNH: 25,68/59,99 mm; w=0,5: max 2,44 mm (12/38 > 0,05)"
+bien_do_37_nut_cu = "max|d| 21/37 >= Python (tác giả 21/37); 7 thước: 11/37; 16 núm thấp, ví dụ mouthPucker 7,39 vs 16,17"
+thoi_gian_nuong = "trung vị 9,7 ms, p95 11,8, max 12,2 (31 lần); kể cả dựng BoTron 17,1 ms trung vị (9 lần); ngưỡng 300"
+xuong_that = "3 xương {ham, nhan_cau.L/R}; jaw* nút gạt rỗng (0 đỉnh); eyeLook* dư 317-485 đỉnh (max 0,84-5,21 mm)"
+tat_dinh = "bit-giống 2 lần cùng BoTron và 2 BoTron mới"

@@ -1,0 +1,117 @@
+id = "DONG-2.1"
+ten = "IK hai doan"
+ket_luan = "dat"
+ngay = "2026-12-10"
+file_muc = ["crates/xuong-dong-ik/src/hai_doan.rs", "crates/xuong-dong-ik/tests/hai_doan.rs"]
+file_kiem = "crates/xuong-dong-ik/tests/kiem_2_1.rs"
+lenh = [
+  "cargo test -p xuong-dong-ik --test hai_doan -- --nocapture",
+  "cargo test -p xuong-dong-ik --test khung",
+  "cargo test -p xuong-dong-ik --release --test hai_doan -- --ignored do_ --nocapture   (chay 1 lan)",
+  "cargo test -p xuong-dong-ik --test kiem_2_1 -- --nocapture --test-threads=1   (test rieng cua ben kiem)",
+  "wc -l hai_doan.rs (src, tests); ls --time-style=full-iso src/ tests/ cua xuong-dong-ik",
+  "doc ik_hai_doan + don_vi + hang TRUOC/TRAI/LEN trong bo_xuong/_dong_xoay.py; C trong vang_py/chung.py",
+]
+
+[so_do]
+test_muc_hai_doan = "2 qua, 0 truot, 1 ignored (golden_1000_ca, tinh_chat_hinh_hoc)"
+test_khung = "2 qua, 0 truot"
+toc_do_release_1e5_lan_ms = 6.043       # nguong < 20
+golden_so_ca = 1000
+golden_lech_max_toan_bo = 6.256e-13      # nguong < 1e-9; theo ma cua ben kiem, so ca 5 khoa
+golden_lech_theo_loai = { gan = 2.22e-16, gap_khong = 8.88e-16, gap_song_song = 3.38e-15, sat_gan = 3.24e-14, sat_xa = 6.26e-13, trong_tam = 4.01e-15, trung_goc = 2.22e-16, xa = 2.22e-16 }
+golden_gltf_bang_C_nhan_py = true         # ra.d1, ra.d2, vao.dich = C . ban py, lech < 1e-12
+ngau_nhien_10k = { trong_tam = 4955, xa = 2497, gan = 2548, loi = 0 }
+suy_bien_17_ca_huu_han = true             # dich trung goc, dai1=0, dai2=0, huong_gap=0, song song (|e.x|<0.9 va >=0.9), toa do 1e6, 1e-9
+lien_tuc_qua_bien = "40 huong x 2 bien (cao, thap) x 401 buoc 1e-7: khong buoc nao doi > 1e-3"
+dong_src_hai_doan = 62
+dong_tests_hai_doan = 144
+ham_dai_nhat_dong = 22                   # ik_hai_doan
+
+ly_do = "Du moi tieu chuan: 1000 ca golden lech max 6.3e-13 (< 1e-9) o ca 5 khoa d1/d2/giua/mut/cach_dich, do bang test rieng; 10^4 ca ngau nhien ngoai golden: |d1|=|d2|=1 (1e-12), trong tam dau mut trung dich <= 1e-6 m, ngoai tam dau mut nam tren tia goc->dich va thieu = khoang that +- 1e-9, khuyu ve phia huong_gap; dau vao suy bien deu huu han; lien tuc qua bien tam; 10^5 lan 6.0 ms release (< 20). File 62/144 dong, ham < 100 dong. Doi chieu tung nhanh voi Python: dung."
+
+doi_chieu_python = """
+- v = dich - goc; kc = norm(v) truoc khi kep; e = don_vi(v, -LEN): Rust don_vi_hoac(v, NEG_Y), nguong n > 1e-9 nhu Python. -LEN Python (0,0,-1) -> C -> (0,-1,0) = NEG_Y: DUNG.
+- np.clip(kc, |a-b| + du(a+b), (a+b)(1-du)) = min(max(.)): Rust kc.max(thap).min(cao): DUNG ca khi thap > cao (numpy tra hi).
+- p = hg - (hg.e)e; khac = TRAI neu |e.x| < 0.9 nguoc lai LEN: TRAI (1,0,0) -> (1,0,0) = X, LEN (0,0,1) -> (0,1,0) = Y; truc x giu nguyen qua C nen dieu kien |e.x| trung Python: DUNG.
+- p = don_vi(p, don_vi(khac - (khac.e)e)) — trong khong du phong (chia max(n,1e-300)): Rust chia_do_dai: DUNG.
+- a, h = sqrt(max(a1^2 - a^2, 0)), giua = e a + p h, tra don_vi(giua), don_vi(e kc - giua) khong du phong: DUNG.
+- Them: thieu = |goc + a1 d1 + a2 d2 - dich| (khop cach dich cua golden: |mut - dich|).
+"""
+
+luu_y = """
+1. Tieu chuan 'duoi thang' khong the hieu la d.e > 1 - 1e-5 cho moi ty le doan: vi kep ve (a+b)(1-DU) nen con gap goc nho, 1 - cos(theta1) ~ DU*b/a. Vd a=0.073, b=0.857 cho 1.17e-5 (Python y het, golden trung). Test cua muc chi dung 1e-5 vi golden khong co ca chenh lech lon; test kiem da doi nguong thanh 1 - 1.05*DU*b/a (d1), 1 - 1.05*DU*a/b (d2). Dau mut van nam tren tia (<= 1e-9) — dat tieu chuan.
+2. Khi mot doan = 0 (min(a,b) < ~DU(a+b)) thi thap > cao, kc kep ve cao nhung dau mut thuc o goc + (a+b)e, nen thieu that = |kc - (a+b)| chu khong phai |kc - kep| nhu docstring hai_doan.rs viet. Gia tri tra ve (‖mut - dich‖) van DUNG khoang cach that; chi docstring chua neu ngoai le nay. Python y het.
+3. dai1 = dai2 = 0: kc = 0 -> a = 0/0 -> NaN. Python cung NaN (chia 0/0); ngoai tieu chuan ('dai1 hoac dai2 = 0' — mot doan — da huu han). Neu muc sau co the truyen ca hai = 0 thi can chan o noi goi.
+4. Do toc do cua muc dung goc co dinh + huong_gap = Z (it nhanh suy bien); van du xa nguong (6 ms / 20 ms).
+5. src/gia.rs va tests/gia.rs cua xuong-dong-ik doi luc 14:29:44 (sau hai_doan.rs 14:28:52): noi dung la du lieu gia DONG-0.3 (ca_hai_doan_ngoai_tam, sat_goc, dich_co_chan_*), khong phai file cua 2.1 — xem nhu muc khac sua; kieu.rs (pub use ik_hai_doan, DU) khong doi tu 14:12:52 (khung 0.2).
+6. Canh bao workspace 'unused workspace dependency xuong-nguon' khong lien quan.
+"""
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-ik --test hai_doan -- --nocapture
+warning: unused workspace dependency `xuong-nguon`
+warning: workspace (manifest) generated 1 warning
+   Compiling xuong-dong v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-dong)
+   Compiling xuong-dong-ik v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-dong-ik)
+   Compiling xuong-dong-do v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-dong-do)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.69s
+     Running tests\\hai_doan.rs (target\\debug\\build\\xuong-dong-ik/89c607ad45042fbb\\out\\hai_doan-89c607ad45042fbb.exe)
+running 3 tests
+test do_toc_do_ik ... ignored
+loại gan             101 ca  lệch max 2.220e-16
+loại gap_khong        45 ca  lệch max 8.882e-16
+loại gap_song_song    53 ca  lệch max 3.376e-15
+loại sat_gan          83 ca  lệch max 3.242e-14
+loại sat_xa           83 ca  lệch max 6.256e-13
+loại trong_tam       506 ca  lệch max 4.005e-15
+loại trung_goc        27 ca  lệch max 2.220e-16
+loại xa              102 ca  lệch max 2.220e-16
+test golden_1000_ca ... ok
+trong tầm 673, xa 154, kiểm phía gập 875
+test tinh_chat_hinh_hoc ... ok
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+$ cargo test -p xuong-dong-ik --test khung
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.65s
+     Running tests\\khung.rs (target\\debug\\build\\xuong-dong-ik/43e528c6f9860b72\\out\\khung-43e528c6f9860b72.exe)
+running 2 tests
+test tay_nhin_bam_san_chay ... ok
+test ik_va_chan_chay ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo test -p xuong-dong-ik --release --test hai_doan -- --ignored do_ --nocapture
+   Compiling xuong-dong-do v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-dong-do)
+    Finished `release` profile [optimized] target(s) in 20.71s
+     Running tests\\hai_doan.rs (target\\release\\build\\xuong-dong-ik/eacec0f3b4a45a4b\\out\\hai_doan-eacec0f3b4a45a4b.exe)
+running 1 test
+10^5 lần ik_hai_doan: 6.043 ms
+test do_toc_do_ik ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+$ cargo test -p xuong-dong-ik --test kiem_2_1 -- --nocapture --test-threads=1   (lan cuoi, sau khi chinh 2 ky vong — xem luu_y 1, 2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.53s
+     Running tests\\kiem_2_1.rs (target\\debug\\build\\xuong-dong-ik/7ceee77f5a71f1b7\\out\\kiem_2_1-7ceee77f5a71f1b7.exe)
+running 4 tests
+test kiem_10k_ca_ngau_nhien ... ngẫu nhiên: trong 4955 xa 2497 gần 2548 trùng 0
+ok
+test kiem_golden_1000_ca_tung_khoa ... loại            n    d1        d2        giua      mut       cach_dich
+gan             101 2.22e-16 2.22e-16 2.22e-16 2.22e-16 2.22e-16
+gap_khong        45 5.55e-16 8.88e-16 2.22e-16 2.22e-16 1.73e-16
+gap_song_song    53 8.88e-16 3.38e-15 4.44e-16 2.22e-16 2.22e-16
+sat_gan          83 3.24e-14 1.96e-14 9.48e-15 2.22e-16 1.67e-16
+sat_xa           83 2.23e-13 6.26e-13 1.03e-13 3.33e-16 1.34e-16
+trong_tam       506 4.01e-15 3.89e-15 1.44e-15 1.11e-15 1.41e-15
+trung_goc        27 0.00e0 2.22e-16 0.00e0 5.55e-17 5.55e-17
+xa              102 2.22e-16 2.22e-16 1.11e-16 2.22e-16 2.22e-16
+lệch lớn nhất toàn bộ: 6.256e-13
+ok
+test kiem_lien_tuc_qua_bien_tam ... ok
+test kiem_suy_bien_khong_nan ... dai1 = dai2 = 0 → d1 = [NaN, NaN, NaN] (Python cũng chia 0/0)
+ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+(Lan dau kiem_2_1: 2 truot do ky vong cua ben kiem vuot tieu chuan, KHONG phai loi muc:
+ - kiem_10k_ca_ngau_nhien: 'ngoài tầm không duỗi thẳng' a=0.0735 b=0.857 (nguong 1e-5 qua chat, luu_y 1)
+ - kiem_suy_bien_khong_nan: 'thiếu sai 0.09999999999999998 vs 0.10000039999999999' a=0 b=0.4 (cong thuc kep khong ap dung khi mot doan = 0, luu_y 2))
+"""

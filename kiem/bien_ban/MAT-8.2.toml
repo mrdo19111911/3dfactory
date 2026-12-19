@@ -1,0 +1,62 @@
+id = "MAT-8.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+
+[so_do]
+cargo_test_xuong_mat_song = "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s"
+seed_kiem = "3, 11, 2024, 99999, 0x123456789abc, 0 (khác seed tác giả 1,5,7,9,42,43,777,0xDEADBEEF)"
+lan_chop_10_phut = 150                       # mỗi seed, cả 60 fps lẫn bước 1 ms
+kc_trung_binh_s_1ms = [3.9919, 4.0088, 3.9956, 4.0168, 4.0048, 3.9846]
+kc_trung_binh_s_60fps = [3.9918, 4.0088, 3.9956, 4.0168, 4.0047, 3.9846]
+kc_min_s_1ms = [0.604, 0.987, 0.576, 0.488, 0.336, 0.317]
+kc_max_s_1ms = [7.018, 7.731, 7.197, 7.504, 7.487, 7.805]
+kc_duoi_0_3s = 0
+chop_chong_nhau = 0
+khe_het_chop_den_chop_sau_min_s = 0.168      # seed 0; theo thiết kế có thể xuống ~0 s (chớp đôi), không vi phạm
+dong_ms_that = 60.0                          # đo dạng chớp bước 0,01 ms: >0 → đỉnh v=1
+mo_ms_that = 90.0                            # đỉnh → về 0
+dong_1ms_mau = "60–61 mẫu"
+mo_1ms_mau = "89–90 mẫu"
+dong_khung_60fps = "3,6 khung lý thuyết; đếm mẫu >0 ra 4–5 khung"
+mo_khung_60fps = "5,4 khung lý thuyết; đếm mẫu ra 4–5 khung"
+dong_10_90_phan_tram_ms = 36.5               # smoothstep: phần nhìn thấy nhắm nhanh hơn 60 ms
+dinh_min_60fps = 0.9658
+dinh_min_1ms = 0.9999
+trung_bit_goi_lai = true                     # 600 000 mẫu 1 ms
+trung_bit_xao_tron_thu_tu = true
+trung_bit_lay_nguoc = true
+gia_tri_trong_0_1 = true
+num_khac_bi_dung = 0                         # 36 000 khung chop_co_liec, chỉ ghi chỉ số 0 (L) và 7 (R), L == R
+liec_21_do = 1.0
+liec_tru_21_do = 1.0
+liec_19_do = 0.0
+liec_20_do = 0.0                             # ngưỡng nghiêm ngặt > 20°
+t_am_rat_lon_inf = "0, không nổ (-1e-3, -5, -1e9, 1e6, 1e9, 3,4e38, ±inf)"
+t_nan = "chop/chop_co_liec ghi 0; do_nham(NaN) công khai trả NaN"
+so_dong_chop_rs = 177
+ham_dai_nhat = "dong_60ms_mo_90ms_sai_1_khung (test) ~16 dòng; hàm công khai ≤ 12 dòng"
+
+ly_do = """
+Tự đo bằng crate nháp ngoài dự án (path tới xuong-mat-song/xuong-mat-nep/xuong-mat, CARGO_TARGET_DIR dùng chung), 6 seed khác tác giả,
+10 phút ở 60 fps và bước 1 ms: khoảng cách trung bình 3,985–4,017 s (trong 4 ± 0,5), khớp giá trị giải tích từ bat_dau_chop.
+Đóng 60,0 ms và mở 90,0 ms đo thật (bước 0,01 ms) — đạt cả theo nghĩa hẹp |ms − 60| ≤ 16,7, |ms − 90| ≤ 16,7, không nhờ cách đếm.
+Trùng bit khi gọi lại, khi lấy mẫu xáo trộn và ngược chiều (hàm thuần theo (t, seed)). Liếc 21°/−21° gây chớp kín, 19° và 20° không.
+Chỉ ghi eyeBlinkLeft/Right, ∈ [0,1]. t âm/rất lớn/inf không nổ. Không chồng chớp, không khoảng < 0,3 s trong mẫu đo.
+Luật: chop.rs 177 dòng, hàm ngắn, không todo!/unimplemented!/panic!/unsafe (unwrap duy nhất ở test), lib.rs chỉ pub mod,
+số ngẫu nhiên tự viết (xorshift64*), Cargo.toml không thêm crate ngoài. Chỉ chop.rs có mốc 14:34; các file khác của crate 14:22 (không bị đụng thêm).
+"""
+
+ghi_chu = [
+  "do_nham(t = NaN) trả NaN (chop.rs:51–52 → dang_chop:36 rơi vào nhánh else). chop/chop_co_liec vẫn ghi 0 vì f32::max bỏ NaN, nên không lọt ra TrongNut; nhưng ai gọi trực tiếp do_nham/dang_chop sẽ nhận NaN. Nên kẹp/đổi NaN → 0.",
+  "t là f32: với t ~1e6 s bước f32 là 0,0625 s, lần chớp 150 ms bị lấy mẫu thô (có thể trượt mất). Ở 1e5 s vẫn đúng (150 lần, 4–5 khung). Phiên dài nên truyền t theo phiên hoặc f64.",
+  "Phân bố khoảng cách: bắt đầu đều trong ô 4 s (dạng tam giác, 0,15–7,85 s). Đạt tiêu chuẩn trung bình nhưng không giống phân bố chớp người thật (gamma/log-normal); có thể chớp đôi sát nhau (khe tối thiểu thiết kế ~0 s). Không thuộc tiêu chuẩn pass.",
+  "Dạng smoothstep: 10→90 % đóng chỉ 36,5 ms; 60/90 ms là thời gian toàn phần.",
+  "Trùng lặp nhỏ: kieu.rs đã có bam01 (splitmix64) 'dùng chung cho chớp/liếc' nhưng chop.rs viết xorshift01 riêng.",
+  "Liếc: người gọi phải tự đưa danh sách (thời điểm, biên độ); chưa nối với nhin_theo/liec (liec chỉ 0,5–2°).",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-song",
+  "cd <scratch>/kiem_mat82 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release && D:/single-person-v4/xuong/target/release/kiem_mat82.exe",
+  "scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad ; crate nháp có [workspace] rỗng, không thêm gì vào xuong/crates",
+]

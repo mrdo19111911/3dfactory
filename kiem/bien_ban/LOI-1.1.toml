@@ -1,0 +1,22 @@
+id = "LOI-1.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = ["cd D:\\single-person-v4\\xuong && cargo check -p xuong-kieu", "cd D:\\single-person-v4\\xuong && cargo check -p xuong-kieu --features serde", "cd D:\\single-person-v4\\xuong && cargo test -p xuong-kieu", "cd D:\\single-person-v4\\xuong && cargo clippy -p xuong-kieu --all-targets -- -D warnings", "cd D:\\single-person-v4\\xuong && cargo doc -p xuong-kieu --no-deps", "grep todo!|unimplemented! crates/xuong-kieu", "python -B <scratchpad>\\dem_ham.py (đếm dòng/hàm)"]
+ly_do = "Interface đủ theo 01 §3 và đủ 15 dòng bổ sung KIEN_TRUC §6; check (cả --features serde) qua; ba trait object-safe có test Box<dyn>; Trs::DON_VI.ma_tran() = I; không còn todo!/unimplemented!; luật module đạt."
+loi = []
+ghi_chu = "Lệch tên nhỏ: §6/01 ghi vrm(TenVrm), mã có vrm(&str) + vrm_xuong(TenVrm) + vrm_cua(i) — đề nghị ghi rõ trong 01 §3. tests/vang_fk.rs 216 dòng (> mục tiêu 200, dưới trần 300). Manifest gốc cảnh báo unused workspace dependency xuong-nguon (LOI-0.1). cargo doc 21 cảnh báo link nội bộ do dấu [] trong doc comment (LOI-3.5)."
+
+[so_do]
+cargo_test = "unittests: test result: ok. 65 passed; 0 failed; 1 ignored | vang_da 1 passed | vang_fk 3 passed, 1 ignored | vang_toan 1 passed | doc-tests 0"
+clippy = "EXIT 0, không cảnh báo của crate (chỉ cảnh báo manifest gốc: unused workspace dependency xuong-nguon)"
+cargo_check = "cargo check -p xuong-kieu: Finished, EXIT 0"
+cargo_check_serde = "cargo check -p xuong-kieu --features serde: Finished, EXIT 0"
+todo_unimplemented = "grep todo!/unimplemented! trong crates/xuong-kieu: 0 kết quả"
+trs_don_vi = "trs::thu::don_vi_la_ma_tran_don_vi ok (assert_eq!(Trs::DON_VI.ma_tran(), Mat4::IDENTITY))"
+object_safe = "Box<dyn MayHinhNguoi> (may_nguoi::thu), Box<dyn GanDa> (gan_da::thu), Box<dyn BieuCamXuong> (bieu_cam::thu) biên dịch + chạy ok"
+bang_KIEN_TRUC_6 = "1 TenVrm+ten/tu_ten/bat_buoc/ben/doi_ben/cha_chuan, BoKhung.ten_vrm: Vec<(TenVrm,usize)>: CÓ ten_vrm.rs, khung.rs (tra theo TenVrm tên là vrm_xuong; vrm(&str) giữ theo 01 §3) | 2 KhopDinh{chi_so,trong_so,lech}+vi_tri: CÓ khop_dinh.rs | 3 NhomLuoi{tam:Range<u32>,vat_lieu,loai}, LoaiBe 8 giá trị, NhanVat.nhom: CÓ vat_lieu.rs, luoi.rs | 4 MoTaVatLieu, AnhRgba8, Anh{Ma{byte,mime},Tho}: CÓ vat_lieu.rs | 5 KhopLoXo, ChuoiLoXo, Cau, VienNang, HinhVaCham, BoVaCham: CÓ lo_xo.rs | 6 trait GanDa{chuan_bi,gan}: CÓ gan_da.rs | 7 trait BieuCamXuong{so,ten,xuong_mat,tu_the}: CÓ bieu_cam.rs | 8 MayHinhNguoi::thanh_doi_xuong: CÓ may_nguoi.rs | 9 ChuyenDong.meta BTreeMap<String,String>: CÓ chuyen_dong.rs | 10 toan::slerp_ngan: CÓ toan.rs | 11 khop_tn::{truc_ban_le_tu_nhien, goc_gap}: CÓ khop_tn.rs | 12 ke::ke_dinh: CÓ ke.rs | 13 bam::bam_f32: CÓ bam.rs | 14 nguong::TONG_TRONG_SO=1e-5 + Da::kiem dùng: CÓ nguong.rs, da.rs:77 | 15 derive Clone/Debug/PartialEq mọi kiểu công khai: CÓ (đã soát từng struct/enum); feature serde tuỳ chọn: CÓ (TenVrm, Ben, LopXuong, Trs, ThanhTruot, TuyChonDung, LoaiBe)"
+interface_01_muc_3 = "đủ: Trs, LopXuong, Xuong, BoKhung (moi/rong/so_xuong/vi_tri/vrm/dau/duoi/nghich_gan_cua/con), Da, Hinh, NhanVat, ChuyenDong, KenhXuong, HoatAnh, TuThe, ThanhTruot, TuyChonDung, MayHinhNguoi, toan/dong_hoc/lbs/doi_hoat/gia đủ chữ ký"
+luat_module = "lib.rs 25 dòng: chỉ //! + pub mod; kieu.rs chỉ pub use (+ mod gia chỉ pub use); mọi src/*.rs ≤ 199 dòng; tests/vang_fk.rs 216 dòng (> 200, ≤ 300); hàm dài nhất 39 dòng (Da::kiem)"
+cargo_doc = "21 cảnh báo rustdoc::broken_intra_doc_links (thuộc LOI-3.5, chỉ ghi nhận)"

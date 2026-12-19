@@ -1,0 +1,10 @@
+T3a xong (2026-12-18)
+Tệp sửa: src/kieu.rs (DuAn::tach serde thật), src/tach_tep.rs (MỚI, serde remote + Option, không hop_le() -> None), src/lib.rs (+1 dòng mod),
+ src/lenh.rs (DatTach), src/ung_dung_xuat.rs (cach_xuat_chia đọc du_an.tach; chu_chia dùng so_cham [L2]),
+ src/ung_dung_xuat_nen.rs (xuat_nen_vao thành pub để test), src/ghep/xuat_moi.rs (CRLF -> LF [L3]).
+ tang_goc.rs, tach.rs, ung_dung_lenh.rs, ghep/xuat.rs: chỉ kiểm, không đổi. lich_su: lệnh vô hiệu (dự án không đổi) không tạo bước; một lần bấm = một bước.
+Test: tests/tach_du_an.rs (MỚI, 8 test a-f), chia_nho.rs (6), chia_nho_xuat.rs (7): đều qua. cargo check lib sạch.
+[V6]: xuất kiểm tăng đúng = thống kê, đọc lại GLB/VRM; test xuat_nen_bat_dau và xuat_nen_vao (None byte như cũ, Some A->B, đọc lại tệp).
+Lệch: nhan_vat_a giả (57 tam giác rời, không cạnh chung) KHÔNG tách được -> test tách dùng lưới ống (NguonGhep::gia) gắn khung VRM của nhan_vat_a; mốc băm None giữ trên nhan_vat_a.
+Chưa làm / lưu ý: tests/lenh.rs (không phải của tôi) lỗi biên dịch: match Lenh thiếu nhánh DatTach (dòng 155). CLI xuong-cli không sửa; nếu xuất từ tệp dự án thì chưa theo `tach`.
+(f) mới kiểm: sau đổi dáng + yên 40 khung vẫn tách, không lỗi bộ vẽ (không so số đo chi tiết; chia_nho_lap_lai của agent khác lo).

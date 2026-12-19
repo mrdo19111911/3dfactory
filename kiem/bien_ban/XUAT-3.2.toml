@@ -1,0 +1,34 @@
+id = "XUAT-3.2"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = [
+  "crates/xuong-vrm/src/humanoid.rs (98 dòng)",
+  "crates/xuong-vrm/tests/humanoid.rs (117 dòng)",
+]
+chat_luong = "Cả crate xuong-vrm: file dài nhất src/gia.rs 194 dòng, lib.rs chỉ //! + pub mod, hàm dài nhất < 100 dòng (xuong-kiem co: 0 lỗi, 0 cảnh báo); gia.rs (dữ liệu giả) tách khỏi kieu.rs (interface); không unwrap/panic trong mã chạy thật (chỉ .expect trong gia.rs với dữ liệu cố định), mọi đầu vào sai trả LoiXuat; thuật toán tuyến tính theo số xương/đỉnh, không cấp phát đáng ngờ."
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-vrm -- --nocapture --test-threads=1   (7 file test: 7+4+6+4+4+4+4+5 pass)",
+  "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh test --offline -p xuong-kiem-vrm -- --nocapture --test-threads=1   (17+3+9+12+14+13+9 pass)",
+  "target/debug/xuong-kiem.exe co crates/xuong-vrm ; target/debug/xuong-kiem.exe co crates/xuong-kiem-vrm",
+  "TỰ ĐO (a): crate nháp C:/Users/Ryzen/AppData/Local/Temp/claude/s/607002077361/scratchpad/kiem_dot/vrm_dc (path-dep xuong-vrm + xuong-kiem-vrm + xuong-xuat + xuong-glb + xuong-vang + xuong-dong-nhap; CARGO_TARGET_DIR trong thư mục nháp; cargo run --offline [--release] --bin vrm_dc ; ... -- bien ; target/release/kiemvrm.exe <file.vrm> --json)",
+]
+ly_do = "Tiêu chuẩn: dict trùng golden Python; thiếu bắt buộc → Err nêu đủ tên. ĐẠT cả hai vế, có assert thật: test trung_dap_an_python so assert_eq toàn dict humanoid với vang/xuat/vrm_humanoid.json cho đúng 2 ca (nguoi_k8 humanBones_lech=0, rust 52 / py 52; khung_gia_55), kèm kiểm node = chỉ số xương và bo_qua = tên VRM lạ; assert_eq!(so_ca, 2) chống bỏ qua im lặng; thiếu file đáp án thì panic (không skip). thieu_bat_buoc_neu_du_ten: Err(ThieuXuongVrm) đúng tập tên thiếu của Python và đúng thứ tự BAT_BUOC, khung rỗng thiếu đủ 15. Có thêm ca lỗi trùng TenVrm / trùng xương / ngoài khung và cảnh báo phân cấp. Tự đo ghép: file .vrm thật do BoXuatVrm ghi (3 giả + 2 người thật) qua kiem-vrm: nhóm humanoid không có lỗi cấu trúc (HUM_THIEU_XUONG, HUM_TRUNG_NODE, HUM_SAI_PHAN_CAP, HUM_NODE_KHONG_CO, HUM_SAI_HUONG đều 0); chỉ HUM_KHONG_TU_THE_T (tư thế, thuộc XUAT-3.7/3.8, không thuộc 3.2). Ghi chú: người thật dùng ánh xạ tên của người kiểm (hips = 'goc'; 52 TenVrm gán được; forearm_xoan.L/R và các xương _xoan/_sua/_khop không gán) — ánh xạ chính thức thuộc miền khác."
+
+loi_chan = [
+]
+loi_khong_chan = [
+]
+ghi_chu = [
+  "Khoá humanoid ghi chỉ {node}; đặc tả VRM 1.0 cũng chỉ cần node: đúng.",
+  "Golden humanoid chỉ có 2 ca (nguoi_k8, khung_gia_55); KIEM-2.2 đáp án nguoi_k8/nguoi_phu không còn tái lập theo luot_test nhưng test này dùng JSON riêng vrm_humanoid.json (đủ file, qua).",
+  "Bộ ghi xuong-vrm và bộ kiểm xuong-kiem-vrm trước đây CHƯA từng chạy với nhau (hai crate không phụ thuộc nhau). Lần này người kiểm ghép bằng crate nháp: BoXuatVrm::xuat (gia nhan_vat_t/nhan_vat_a/thiếu mắt + người thật nguoi_k8, nguoi_phu dựng từ golden vang/xuat qua code chép từ xuong-xuat/tests/xuat_b_chung; tên xương Blender gán TenVrm bằng xuong_dong_nhap::ten_xuong::anh_xa_ten + goc→hips) rồi xuong_kiem_vrm::chay::kiem_byte.",
+]
+
+[so_do]
+cargo_test_xuong_vrm_humanoid = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+DO = "nguoi_k8.humanBones_lech=0 (rust 52 / py 52); khung_gia_55.canh_bao_phan_cap=54 (khung giả không có cha chuẩn); nguoi_k8.canh_bao_phan_cap=0"
+humanoid_cau_truc_loi_tren_file_vrm_ghep = "0 (3 giả + 2 người thật)"
+ghep_gia_t_a_thieu_mat = "3 file .vrm giả (26428 / 28348 / 27844 byte): kiem-vrm 0 lỗi, 0 cảnh báo cả 3; mã thoát 0"
+ghep_nguoi_that_nguoi_k8 = "2790084 byte; kiem-vrm 4 lỗi, 100% mã HUM_KHONG_TU_THE_T (leftUpperArm 16.2°, leftLowerArm 17.7°, rightUpperArm 16.2°, rightLowerArm 17.7°; ngưỡng 5°); các nhóm glTF/meta/biểu cảm/lò xo: 0 lỗi"
+ghep_nguoi_that_nguoi_phu = "2916560 byte; kiem-vrm 4 lỗi, 100% HUM_KHONG_TU_THE_T (cùng 4 chỗ)"

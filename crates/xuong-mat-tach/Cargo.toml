@@ -1,0 +1,13 @@
+[package]
+name = "xuong-mat-tach"
+version.workspace = true
+edition.workspace = true
+description = "Miền MẶT: tách mắt/răng/lưỡi/lợi + xương riêng"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-mat = { path = "../xuong-mat" }
+
+[dev-dependencies]
+xuong-vang.workspace = true

@@ -1,0 +1,10 @@
+L3 gizmo — xong, đạt.
+Nguyên nhân: không phải `nho`. Sửa-sót-A (L8) cho bản sao máy của gizmo chạy `MayQuay::tu_dong` mỗi lệnh. Máy của sự kiện chuột trong bài chấm
+(may_vua) chưa có `da_thay` (None) → tu_dong coi là "lần đầu có lưới" → lenh(Truoc) làm mất hướng 0,7 → rồi VuaKhung ra bán kính 82,9 px thay vì 80.
+Máy thật của bộ vẽ đã có da_thay nên không bị; bản sao đoán sai từ máy sự kiện. (Tắt tạm tu_dong_ban_sao → bài qua: xác nhận.)
+Sửa: bỏ tu_dong_ban_sao (ung_dung_chon.rs). may_tu_vua.rs: mỗi khung tự theo dõi (thế hệ lưới, bán kính hộp) đúng luật tu_dong,
+đặt cờ `doi_nhan_vat` khi máy thật sẽ đặt lại (đổi thế hệ + hộp đổi > 1,5 lần); theo_lenh_cam chỉ áp lenh(Truoc) lên bản sao khi cờ này bật rồi mới đến lệnh.
+Giữ được mục đích L8 mà không phụ thuộc da_thay của máy sự kiện.
+Kiểm (qua hết): kiem_dot6_app 5, tu_vua_khung 14, toc_mo_dau 5, gizmo_may_hien_tai 3, chon_xuong 4, vo_phat_gizmo 4, kiem_gd_1_1 14, kiem_gd_7_2 5.
+Chưa có test đơn vị riêng (cờ cần máy thật đổi nhân vật; bài kiem_dot6_app là test tái hiện, trượt trước/qua sau).
+Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812d_l3/.

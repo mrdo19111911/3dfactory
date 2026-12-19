@@ -1,0 +1,13 @@
+SUA DAI GOC NHIN (1812c) - crates/xuong-bang/src/goc_nhin.rs
+Do (bo_cuc, the Tao, dai trai 520, dai tren x 520..1280 = 760 px; noi dung dung toi ~1264):
+ Truoc 47.6 | Ben 37.6 | Sau 36.9 | Vua khung 78.1 | Khung day 79.4 | Hien xuong 84.5 | Lech phap tuyen 112.9 | Chia nho 69.1 | Anh sang 117.4  (tong 663.4)
+ Hien nay: moi khoang 2 px, ket thuc 1260.7 => du ~3 px. 8 px moi khoang can them 36 px (label+3 nut 2px: thieu ~33 px) => khong vua.
+Thu: P1 (bo dong 56) -> 2 dong, 3D 48.3 % TRUOT. P2/P3: tinh ra chi vua ~1,5 px/khoang (can >=6) -> khong dat.
+ P4 chay that: truoc o tich/hop chon 6 px; icon_spacing 0 va 1 DAT; 2 va 3 TRUOT; khoang truoc 7 va 8 (icon 1) TRUOT.
+Chon P4: khoang truoc Khung day/Hien xuong/Lech phap tuyen/Chia nho/Anh sang = 6 px (gap mac dinh 8 -> 6); label->Truoc 6 px;
+ Truoc-Ben-Sau-Vua khung sat nhau 2 px; icon_spacing = 1 px (o vuong -> chu cua chinh no; truoc/sau = 6:1). Vung 3D 50.1 %.
+Diff: bo "item_spacing.x = 2.0" ca dai; them item_spacing.x = 6.0 + icon_spacing = 1.0 dau dai; trong vong nut:
+ ui.spacing_mut().item_spacing.x = if chu == "Vừa khung" { 6.0 } else { 2.0 };  (khoang sau nut cuoi = khoang truoc o tich dau tien)
+Sao luu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812c/. Test tam da bo; khong sua test nao.
+cargo test --offline -p xuong-bang --profile thu: tong 193 passed, 0 failed, 1 ignored (193/0/1).
+Chua chup anh that (khong chay exe) - nen nhin lai bang anh.

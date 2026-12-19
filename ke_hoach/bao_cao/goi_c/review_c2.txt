@@ -1,0 +1,110 @@
+REVIEW C2 "bảng Công cụ" — người review độc lập, chỉ đọc mã (không chạy cargo / exe). 2026-12-18
+Tổng: 1 NẶNG, 3 VỪA, 9 NHẸ.
+
+==================== NẶNG ====================
+
+1. [NẶNG] Tên cổng ra và `loai` trong plugin.toml không được kiểm ký tự ⇒ app XOÁ / ghi tệp ra ngoài xuong_ra/cong_cu/.
+   - crates/xuong-tien-trinh/src/mo_ta.rs:147-152: tên plugin và tên lệnh qua `ten_hop_le` (a-z 0-9 _), nhưng cổng
+     vào / ra chỉ bị kiểm "không rỗng, không trùng"; `Cong.loai` không kiểm gì (the.rs cũng không giới hạn tên trong `${ra.X}`).
+   - crates/xuong-app/src/cong_cu/luot.rs:277 ghép `thu_muc_ra.join(format!("{nhan}_{}.{}", c.ten, c.loai))`.
+     Với `ra = [{ ten = "x\\..\\..\\..\\..\\..\\Users\\Ryzen\\Documents\\bao_cao", loai = "docx" }]` (hoặc `loai = "glb/../../.."`)
+     đường ra là `xuong_ra\cong_cu\thu_lenh_x\..\..\..\..\..\Users\...\bao_cao.docx`; Windows chuẩn hoá `..` theo chữ (không cần
+     thư mục `thu_lenh_x` tồn tại).
+   - luot.rs:338-345 (`chuan_bi`): `remove_file(p)` nếu `p.is_file()` — chạy NGAY khi người dùng bấm "Chạy", trước cả khi plugin
+     chạy ⇒ xoá tệp bất kỳ của người dùng. Thêm: luot.rs:340 và chay.rs:168-172 `create_dir_all` ngoài thư mục; chay.rs:224-226
+     (`van_ban_ra`) `fs::write` stdout đè lên tệp đó.
+   - Ghi chú: plugin là exe tin cậy nên plugin ác ý vốn đã làm được mọi thứ; nhưng ở đây chính APP xoá, chỉ do một tệp toml
+     (gõ nhầm / chép từ nơi khác) và trước khi chạy gì cả. Theo thang của đề (xoá ngoài thư mục cho phép) ⇒ NẶNG.
+   - Sửa ngắn nhất: trong `doc_lenh` (mo_ta.rs:149) đòi `ten_hop_le(&c.ten)` cho mọi cổng vào/ra và `ten_hop_le(&c.loai)`
+     (7 plugin.toml thật đều qua: mesh, bao_cao, anh, ma, video / glb json png bd mp4). Tuỳ chọn phòng thêm ở luot.rs: bỏ qua
+     `p` nếu `!p.starts_with(thu_muc_ra)`.
+
+==================== VỪA ====================
+
+2. [VỪA] Bấm "Huỷ" sau khi tiến trình con đã thoát nhưng trước khi app nhận kết quả ⇒ vẫn THAY nhân vật (mất lịch sử hoàn tác).
+   - luot.rs:314-329: cờ huỷ chỉ được xét trong `chay_huy` (vòng try_wait). Sau khi plugin thoát mã 0, luồng nền còn đọc GLB ra
+     bằng `nguon_tu_glb` (đọc + nhận đồ + tách lót: có thể vài trăm ms tới vài giây với nhân vật nặng); trong lúc đó nút vẫn là
+     "Đang chạy… Huỷ". Bấm Huỷ lúc này: `huy_cong_cu` (cong_cu.rs:97-101) chỉ bật cờ; `nhan_cong_cu`/`nhan_ket_qua_cong_cu`
+     (cong_cu.rs:108-135) không xem cờ ⇒ `doi_nguon` vẫn chạy. Cùng lỗi nếu Huỷ rơi vào giữa `gui.send` và khung kế tiếp, hoặc
+     tiến trình thoát đúng nhịp 15 ms (try_wait thấy "đã thoát" trước khi xét cờ — tien_trinh.rs:37-42).
+   - Sửa: trong `nhan_cong_cu`, sau khi lấy `kq`, nếu `l.huy.load(Relaxed)` thì coi như huỷ: `kq.nguon = None`, `kq.huy = true`
+     (tệp ra vẫn để trên đĩa). Thêm một dòng `if huy.load() { return KqLuot{huy:true,..} }` trước `nguon_tu_glb` cho đỡ tốn.
+
+3. [VỪA] Kết quả về muộn vẫn thay nhân vật dù người dùng đã đổi nguồn / sửa tiếp trong lúc chờ (lệch §7 không nêu, mất dữ liệu).
+   - cong_cu.rs:132-134: `doi_nguon(n)` vô điều kiện. Lệnh chạy trên bản chụp nhân vật lúc bấm (`du_lieu_xuat_kem`, cong_cu.rs:91);
+     các thẻ khác KHÔNG bị khoá khi công cụ chạy (chỉ nút Chạy/ô gõ bị khoá — bảng cong_cu.rs:62,86). Hẹn giờ tới `qua_gio_giay`
+     (mặc định 120 s). Tình huống: bấm hullyeah.don → trong 1 phút người dùng (a) mở tệp GLB / dự án khác (mo_nen → doi_nguon), hoặc
+     (b) chỉnh thanh trượt, mặc đồ…; kết quả về ⇒ thay bằng lưới của nhân vật CŨ, xoá lịch sử hoàn tác, và `tu_luu.dat_da_luu`
+     (ung_dung_mo.rs:95-97) đánh dấu "đã lưu" nên các sửa chưa lưu mất hẳn. Cảnh báo trên bảng chỉ nói mất lịch sử hoàn tác,
+     không nói mất các sửa làm SAU khi bấm Chạy.
+   - Sửa ngắn nhất: ghi "dấu" lúc bắt đầu (vd `self.do_thi.the_he()` + số lần doi_nguon, hoặc `lich_su` độ dài/đỉnh) vào `Luot`;
+     khi nhận, nếu dấu đã đổi thì KHÔNG doi_nguon, chỉ đổ `ket_qua` với `loi = "nhân vật đã đổi trong lúc chạy; kết quả ở <tệp>"`
+     (vẫn liệt kê tệp). Hoặc đơn giản hơn: khoá thay nhân vật khi `mo_nen.nap/hop` đang chạy + thêm câu cảnh báo vào bảng.
+
+4. [VỪA] Thoát app khi công cụ đang chạy ⇒ rò tiến trình con (chạy tiếp tới khi tự xong, không còn hẹn giờ).
+   - cong_cu.rs:54-61: `Drop` chỉ bật cờ rồi trả về. Thứ tự drop: `UngDungXuong::drop` (ung_dung_thoat.rs:40-44, chờ xuất nền,
+     KHÔNG chờ công cụ) chạy trước, rồi mới drop trường `cong_cu`; ngay sau đó `main` trả về và tiến trình app kết thúc, giết luồng
+     `xuong-cong-cu` đang ngủ nhịp 15 ms (tien_trinh.rs:47) trước khi nó kịp gọi `giet`/`taskkill`. Windows không giết tiến trình
+     con theo cha ⇒ plugin (vd sculta/hullyeah/python) chạy tiếp; vòng hẹn giờ cũng chết theo luồng nên không ai giết nó nữa.
+     (Chưa chắc 100% eframe drop app trước khi thoát; nhưng dù có drop, mã hiện tại không chờ nên kết luận không đổi.)
+   - Sửa: trong `Drop` của CongCu sau khi bật cờ: `let _ = l.nhan.recv_timeout(Duration::from_secs(3));` (luồng nền giết cây con
+     trong ≤ 15 ms + taskkill). Hoặc gọi `huy_cong_cu` + `cho_cong_cu_xong(3 s)` trong `UngDungXuong::thoat`. Thêm test: tạo app với
+     lệnh `time.sleep(60)` ghi nhịp như tests/huy.rs của xuong-tien-trinh, chạy, `drop(u)`, kiểm tệp nhịp ngừng lớn.
+
+==================== NHẸ ====================
+
+5. [NHẸ] Hai plugin trùng `ten` (hai thư mục khác nhau cùng `ten = "x"`) không bị bắt: cong_cu/nap.rs:185-198 không kiểm trùng
+   `dung` (xuong-cli thì `KhoPlugin::dang_ky` báo lỗi). Hậu quả: `bat_dau_cong_cu` (cong_cu.rs:89) luôn chạy bản đầu; bảng có hai
+   `push_id(&c.dung)` trùng (cảnh báo ID của egui) và tên AccessKit trùng. Sửa: trong `nap`, lệnh có `dung` đã có ⇒ bỏ + thêm lời báo.
+
+6. [NHẸ] Ghép tên `<plugin>_<lenh>` có thể đụng nhau: plugin `a_b` lệnh `c` và plugin `a` lệnh `b_c` cùng ra `_nhap/a_b_c/` và
+   `a_b_c_<cong>.<loai>` (luot.rs:272-277) ⇒ lượt này xoá tệp ra của lệnh kia. 7 plugin thật không đụng. Sửa: dùng thư mục con
+   `<plugin>/<lenh>` hoặc nối bằng ký tự không hợp lệ trong tên (vd `.`, vốn đã có trong `dung`).
+
+7. [NHẸ] Giá trị tham số không bị cắt khoảng trắng: luot.rs:260-262 kiểm `trim().is_empty()` nhưng gán `v.clone()` nguyên văn ⇒
+   gõ " 30" truyền " 30" cho plugin. Nếu muốn giữ khoảng trắng có chủ đích (mã như `weld() | fix_normals()`) thì để vậy; nếu không,
+   gán `v.trim().to_string()`.
+
+8. [NHẸ] Khi lệnh ra lưới chạy xong nhưng đọc GLB ra lỗi (luot.rs:327), `ket_qua.loi` có chữ nên bảng (ket_qua.rs:128-131) ẩn
+   luôn danh sách tệp ⇒ người dùng không thấy tệp GLB đã ghi ở đâu (chỉ có trong lời lỗi nếu nguon_tu_glb nêu đường dẫn). Lỗi
+   trước khi chạy hiện "0.0 giây". Sửa: vẽ `tep` cả khi có `loi`.
+
+9. [NHẸ] Mỗi khung: cong_cu.rs:109 `l.dung.clone()` (cấp phát) khi đang chạy, ngay cả khi kênh rỗng — dời clone vào sau khi
+   nhận được kết quả. cong_cu.rs:139-142 so sánh `XemCongCu` đầy đủ mỗi khung (gồm `van_ban` tới 20.000 ký tự + mọi mo_ta) —
+   vài µs, không cấp phát; chấp nhận được, nhưng có thể chỉ so khi vừa doi_nguon/đổi kết quả (hoặc chỉ so `ds.len()`/con trỏ).
+   Bảng (xuong-bang/src/cong_cu.rs:55, 63, 84, 88) cấp phát 2–4 String mỗi tham số mỗi khung (`entry((dung.clone(), ten.clone()))`,
+   `format!`) — nhỏ, cỡ vài chục mục.
+
+10. [NHẸ] Bấm Huỷ khi luồng nền đang xuất GLB vào (`chuan_bi`, luot.rs:311) hoặc đọc GLB ra: không có phản hồi "Đang huỷ…", nút Huỷ
+    vẫn hiện và vẫn chờ xuất xong; `chuan_bi` không xét cờ trước khi xuất. Thêm kiểm cờ trước xuất và đổi chữ khi cờ đã bật.
+
+11. [NHẸ] Test thiếu cho hành vi quan trọng: (a) huỷ sau khi tiến trình đã thoát (mục 2); (b) kết quả về sau khi đổi nguồn (mục 3);
+    (c) Drop giết tiến trình con (mục 4); (d) tên cổng có `..` bị từ chối (mục 1). `huy_va_bam_lan_hai_bi_bo_qua`
+    (xuong-app/tests/cong_cu.rs:244-265) chỉ kiểm chữ "đã huỷ" + thời gian, không kiểm tiến trình con đã chết (phần đó chỉ có ở
+    xuong-tien-trinh/tests/huy.rs — đủ cho tầng dưới). `chay_ra_luoi_thay_nhan_vat` đọc kho tóc/vải thật qua `ghep::goc_du_an()`
+    (phụ thuộc máy, không ghi gì). Test dọn thư mục tạm qua `Nhap::drop`; nếu test hỏng giữa lúc `time.sleep(60)` đang chạy thì
+    `CongCu::drop` bật cờ và luồng nền (còn sống vì tiến trình test còn) sẽ giết — ổn.
+
+12. [NHẸ] Trùng mã: xuong-tien-trinh/src/tim.rs:7-13 có bản riêng `tuyet_doi` giống hệt xuong-cli/src/kho.rs:10-16. Có thể để
+    `tim::tuyet_doi` công khai và `kho.rs` `pub use` lại (bớt 8 dòng). Đã kiểm: mọi chỗ dùng `kho::tim_plugins` / `tuyet_doi` /
+    `kho::` trong xuong-cli/src (ung_dung.rs:42,60,68; lenh_chay.rs, lenh_luong.rs, lenh_xuat.rs, xem.rs, thu_chay.rs) vẫn khớp
+    chữ ký ⇒ nhìn mã thì biên dịch được.
+
+13. [NHẸ, chưa chắc] Nhân vật xuất qua `du_lieu_xuat_kem` có kèm tóc/áo; đọc lại bằng `nguon_tu_glb` chỉ nhận lại đồ của bộ "sẵn"
+    (`mac_san_glb`) / đồ lót; tóc (và đồ không nhận ra) có thể thành một phần lưới người cố định, và nếu dự án mới lại đội tóc thì
+    chồng hai lớp. Chưa đọc hết mac_san_glb/do_lot_glb để khẳng định; nên thử với hullyeah.don trên nhân vật có tóc.
+
+==================== ĐÃ KIỂM, KHÔNG THẤY LỖI ====================
+- xuong-tien-trinh: hành vi cũ của `chay` giữ nguyên (thông điệp, mã thoát, quá giờ, CHO_ONG 2 s, luồng đọc ống riêng nên ống lớn
+  không nghẽn); nhánh huỷ chỉ thêm một điều kiện trong vòng 15 ms; cờ bật sẵn ⇒ không spawn; `Plugin::chay` = cờ không bật.
+  tien_trinh.rs đổi kết thúc dòng sang CRLF nên `diff -u` báo đổi cả tệp; `diff --strip-trailing-cr` chỉ thấy phần huỷ.
+- Huỷ rồi chạy lại: `luot` chỉ về None khi luồng cũ đã gửi kết quả (hoặc chết) ⇒ lượt mới không thể chồng lượt cũ; mỗi lượt có
+  Arc<AtomicBool> và kênh riêng ⇒ không lẫn cờ/kết quả.
+- Luồng nền panic ⇒ `TryRecvError::Disconnected` ⇒ "luồng công cụ dừng đột ngột", giao diện không kẹt.
+- Lọc D27 với 7 plugin.toml thật khớp báo cáo A2 (bonedry.chay_tep bị loại vì `ma` bắt buộc; ffmpeg/humancreator/khung không có
+  vào glb). `ra_luoi`/`ra_glb` lấy cổng glb đầu tiên.
+- Tham số: bảng và app cùng dựa trên tên (BTreeMap ⇒ thứ tự ổn định); bắt buộc/khoảng trắng xử lý giống nhau ở bảng (nút khoá)
+  và app (lỗi); tên lạ ⇒ lỗi; `DA_HUY` không thể trùng lời lỗi khác (mọi ChayLoi khác có tiền tố `plugin.lenh:`).
+- Bảng: nút Chạy mọi lệnh khoá khi `dang_chay` khác None; ô gõ khoá; chữ giữ theo khoá (dung, tên) nên không mất khi danh sách đổi
+  hay thẻ ẩn/hiện; tên AccessKit "Chạy <dung>", "Huỷ <dung>", "<dung> <tham số>" duy nhất (trừ mục 5).
+- Tệp ≤ 300 dòng, hàm ≤ 100 dòng.

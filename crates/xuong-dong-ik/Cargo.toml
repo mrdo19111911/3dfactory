@@ -1,0 +1,15 @@
+[package]
+name = "xuong-dong-ik"
+version.workspace = true
+edition.workspace = true
+description = "IK của miền DONG: hai đoạn, quỹ đạo bước, đặt chân, với tay, nhìn theo, bám sàn"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-dong = { path = "../xuong-dong" }
+
+[dev-dependencies]
+xuong-vang.workspace = true
+xuong-npz.workspace = true
+xuong-dong-do = { path = "../xuong-dong-do" }

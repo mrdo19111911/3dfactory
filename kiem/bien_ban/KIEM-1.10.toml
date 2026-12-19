@@ -1,0 +1,31 @@
+id = "KIEM-1.10"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-kiem/src/bien_ban.rs (149 dòng)", "crates/xuong-kiem/src/lenh_bb.rs (39)", "crates/xuong-kiem/src/lenh.rs (183)", "crates/xuong-kiem/src/main.rs (4)", "crates/xuong-kiem/src/doc_toml.rs (140, phần env/ten của cổng)", "crates/xuong-kiem/tests/bien_ban_that.rs (89)", "crates/xuong-kiem/tests/env_ten.rs (110)"]
+chat_luong = "Tốt: mọi file <=200 dòng, hàm <=50 dòng, main.rs 4 dòng, lib.rs chỉ khai báo. Đọc khoan dung: file hỏng không dừng lệnh mà vào danh sách HỎNG kèm tên file và lý do; ket_luan lạ ('Dat ') bị từ chối thay vì đoán; không unwrap/panic trên đầu vào ngoài trong mã chạy thật (unwrap chỉ ở test). Một ID có nhiều file: 'có ít nhất một dat' -> xong (hợp quy trình vòng)."
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-kiem --test env_ten --test bien_ban_that -- --nocapture   (8 qua)",
+  "target/debug/xuong-kiem.exe bien-ban --gon --goc .   (kiem/bien_ban thật, chỉ đọc)",
+  "target/debug/xuong-kiem.exe bien-ban --goc <scratch>/kiem_dot/k110   (7 file tự dựng: dat/truot/khong_dat/'Dat '/trùng id/file nhị phân rác + 1 file cổng)",
+  "target/debug/xuong-kiem.exe co crates/xuong-kiem",
+]
+ly_do = "Tiêu chuẩn: `xuong-kiem bien-ban` liệt kê ID xong/đang/chưa từ kiem/bien_ban/*.toml. Tự dựng thư mục độc lập: A-1 dat -> XONG; A-2 truot, A-3 khong_dat -> ĐANG; A-6 có cổng mà không có biên bản -> CHƯA; A-4 ket_luan='Dat ' và A-7 byte rác -> mục 'HỎNG' có lý do, lệnh vẫn chạy mã 0; A-5 và A-5b trùng id -> không bị đếm trùng ở nhóm. Trên dữ liệu thật (trước khi tôi ghi biên bản vòng này): 274 biên bản đọc được, 2 hỏng, đọc 0,418 s; XONG 250, ĐANG 24, CHƯA 72; 2 file hỏng là của miền khác và được báo đúng chỗ (DONG-3.1.toml: khoá vong_2 trùng; TOC-3.2.toml: tên khoá có ký tự 'ố' không hợp lệ trong khoá trần). Tính năng env/ten của cổng (đề nghị LÕI): test env_ten 5/5 qua: env={K=V} đặt vào tiến trình con (cổng 'so' đọc %XK_SO% ra DO v=7 đo 7.0), {goc} thay bằng đường dẫn tuyệt đối dùng được (cổng 'goc' tìm thấy Cargo.toml), đối chứng {goc} sai -> TRƯỢT (không đạt giả), cổng không env không thấy biến; (id,ten) là khoá duy nhất: trùng (A,t)+(A,t) và (A,'')+(A,'') -> lỗi định dạng, khác ten hoặc khác id thì được; --muc E-1 chạy cả 3 cổng cùng id, bảng in 'E-1 [so]', 'E-1 [goc]', JSON giữ ten; file cổng cũ không có env/ten vẫn đọc được; 11 file cổng thật (354 cổng) đọc hết. Không có vế chưa kiểm."
+loi_chan = []
+loi_khong_chan = [
+  "DONG-3.1.toml và TOC-3.2.toml (miền khác) là TOML sai nên không tính vào tổng hợp: DONG-3.1 và TOC-3.2 nằm ở nhóm CHƯA dù đã có biên bản - tác giả của hai miền cần sửa file.",
+  "bien-ban luôn thoát mã 0 kể cả khi có file hỏng (thiết kế có ghi chú trong lenh_bb.rs); nếu muốn cổng bắt file hỏng thì cần lệnh/cổng riêng.",
+  "Hai file cùng id (A-5, A-5b) cùng hiện trong bảng; chỉ nhóm tổng hợp loại trùng.",
+]
+ghi_chu = [
+  "Con số 250/24/72 là chụp trước khi ghi 8 biên bản của lượt này; KIEM-1.10, 3.2, 4.1, 5.1 đang ở nhóm CHƯA lúc đó và sẽ chuyển khi biên bản có mặt.",
+  "Mọi hành vi lấy từ file bien_ban/*.toml thật chỉ qua đọc; không ghi gì ngoài file biên bản này.",
+]
+
+[so_do]
+cargo_test = "env_ten: 5 passed; bien_ban_that: 3 passed; 0 failed (test result: ok. 3 passed ... finished in 1.88s / test result: ok. 5 passed ... finished in 0.11s)"
+that = "DO so_bien_ban=274; DO so_hong=2; DO bien_ban_doc_giay=0.418; DO so_id_xong=250; DO so_id_dang=24; DO so_id_chua=72"
+doi_chieu_that = "DO checklist_so_id=332; DO checklist_thieu_cong=8; DO checklist_thieu_ca_hai=6"
+cong_that = "DO so_tep_cong=11; DO so_cong=354"
+tu_dung = "XONG (2): A-1, A-5 | ĐANG (2): A-2, A-3 | CHƯA (1): A-6 | HỎNG A-4.toml, A-7.toml | exit=0"
+xuong_kiem_co = "0 lỗi, 0 cảnh báo (crates/xuong-kiem)"

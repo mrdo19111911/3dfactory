@@ -1,0 +1,42 @@
+ten = "humancreator"
+mo_ta = "sinh người 3D (lưới thân) từ thanh trượt của newcharmorph, không cần Blender"
+chuong_trinh = "python"
+qua_gio_giay = 300
+
+[moi_truong]
+PYTHONPATH = "${env:SP4_GOC|D:/single-person-v4}"
+PYTHONIOENCODING = "utf-8"
+OPENBLAS_NUM_THREADS = "1"
+
+[[lenh]]
+ten = "sinh"
+mo_ta = "sinh lưới thân với các thanh trượt đã cho, ghi GLB (mét, y lên, mặt +z, có pháp tuyến) và báo cáo JSON"
+doi_so = ["${plugin}/chay.py", "sinh", "--ra", "${ra.mesh}", "--bao_cao", "${ra.bao_cao}", "--tham_so", "${ts.thanh}", "--du_lieu", "${ts.du_lieu}"]
+vao = []
+ra = [{ ten = "mesh", loai = "glb" }, { ten = "bao_cao", loai = "json" }]
+[lenh.tham_so]
+thanh = "-"                            # "ten=gia_tri;ten2=gia_tri2"; "-" = không chỉnh gì
+du_lieu = "-"                          # file npz nhân vật newcharmorph; "-" = bộ mặc định (Antonia E)
+
+[[lenh]]
+ten = "thanh"
+mo_ta = "ghi danh sách thanh trượt (tên, khoảng, mặc định, nhóm) ra JSON"
+doi_so = ["${plugin}/chay.py", "thanh", "--ra", "${ra.ds}", "--loc", "${ts.loc}"]
+vao = []
+ra = [{ ten = "ds", loai = "json" }]
+[lenh.tham_so]
+loc = "-"                              # chỉ lấy thanh có tên chứa chuỗi này; "-" = lấy hết
+
+[[lenh]]
+ten = "sinh_xuong"
+mo_ta = "sinh người dáng chữ A kèm mã BoneDry (xương lấy từ khớp của newcharmorph, gắn da, một động tác) — nối sang bonedry.chay_tep"
+doi_so = ["${plugin}/chay.py", "sinh_xuong", "--ra", "${ra.mesh}", "--ma", "${ra.ma}", "--tham_so", "${ts.thanh}", "--du_lieu", "${ts.du_lieu}", "--dong_tac", "${ts.dong_tac}", "--ha_tay", "${ts.ha_tay}", "--thoi_luong", "${ts.thoi_luong}", "--do_phan_giai", "${ts.do_phan_giai}"]
+vao = []
+ra = [{ ten = "mesh", loai = "glb" }, { ten = "ma", loai = "bd" }]
+[lenh.tham_so]
+thanh = "-"
+du_lieu = "-"
+dong_tac = "walk_cycle(speed=1.2, stride=0.65)"   # các lệnh BoneDry sau animate(): run_cycle(...), idle_breathe()…
+ha_tay = "50"                          # hạ tay bao nhiêu độ từ dáng chữ T
+thoi_luong = "1.0"                     # giây
+do_phan_giai = "64"                    # lưới khối khi gắn da; cao hơn = kỹ hơn, chậm hơn

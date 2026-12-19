@@ -1,0 +1,14 @@
+D38 tự vừa khung khi đổi dáng - XONG
+Cờ tu_chinh: nằm ở MayQuay (xuong-ve/src/may_quay.rs), vì chuột xoay/kéo/cuộn do bộ vẽ xử lý, app không thấy.
+ - BẬT: xoay() / doi() / phong() (chỉ chuột gọi chúng).
+ - TẮT: lenh() với mọi lệnh góc nhìn cũ (Trước, Bên, Sau, Vừa khung, Cận mặt, Cận đầu; tu_dong cũng gọi lenh) và LenhCam::BoTuChinh.
+ - vua_khung() vốn đã giữ hướng nhìn (chỉ đổi tâm, bán kính, khoảng cách) nên không cần hàm mới; hành vi nút Vừa khung không đổi.
+Thêm 2 biến thể LenhCam (xuong-ve/src/kieu.rs): TuVua (vừa khung nếu cờ tắt, không đổi cờ), BoTuChinh (chỉ hạ cờ).
+App: crates/xuong-app/src/may_tu_vua.rs (mới): dau_dang = băm riêng du_an.than + du_an.co_nguoi (Chiều cao là co_nguoi).
+ Dấu đổi => chờ; mỗi lần hộp canh.hop đổi hoặc tầng Than/GanDa/Vai xong => đặt lenh_cam_cho = TuVua. Mở dự án (duong_du_an đổi) => BoTuChinh.
+ Lệnh người dùng đang chờ (lenh_cam_cho có sẵn) thì nhường.
+Dòng thêm ngoài tệp mới: lib.rs +1 (mod), ung_dung.rs +2 (1 trường tu_vua + 1 dòng khởi tạo; sao lưu sua_1812d/), ung_dung_vo.rs +1 (gọi self.tu_vua_khung() trước lenh_cam_cho.take()). Sao lưu: giao_dien_sao_luu_2026-12-15/sua_1812d/ và sua_1812d_d38/.
+Test: xuong-app/tests/tu_vua_khung.rs (7 ca a-g), xuong-ve/tests/may_quay_tu_chinh.rs (3 ca).
+ tu_vua_khung: test result: ok. 7 passed; kiem_gd_8_1: ok. 3 passed (lệch 0); cargo test -p xuong-ve: mọi dòng "test result: ok", không lỗi.
+ Ca (a) có đối chứng: cờ bật + Chiều cao 1,4 => người tràn khung (chứng tỏ test trượt trên mã cũ).
+Chưa chắc: (1) Mở dự án chỉ nhận qua duong_du_an đổi; doi_nguon (mở GLB/npz) khi đường vẫn None không hạ cờ, trừ khi renderer tự đặt lại do lưới lệch >1,5 lần. (2) Mở dự án có dáng khác nay tự vừa khung (trước đây giữ máy). (3) Tóc không nằm trong tầng chờ, nên hộp đổi muộn do tóc không vừa lại. (4) Test mô phỏng Vong::lay_canh chứ không chạy cửa sổ thật.

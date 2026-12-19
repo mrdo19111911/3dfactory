@@ -1,0 +1,48 @@
+# ===== VÒNG 2 (2026-12-10, người kiểm độc lập đợt 7; NHÓM B — lật ở dáng cực trị, cân lặp `can_lap`) =====
+id = "DA-5.1"
+vong = 2
+ket_luan = "dat"
+ket_luan_chi_tiet = "TRẠNG THÁI MỤC DA-5.1 giữ 'dat' (không đổi). Vòng này kiểm NHÓM B (lật ở dáng cực trị; tác giả kết luận GHI TỒN): XÁC NHẬN ghi tồn, kèm hai chỉnh nhỏ. (1) Tắt = trùng từng bit: `them_theo_lap(nv, default, CauHinhLap::default()) == them_theo(nv, default)` và `them_theo(default) == them_chuoi(ba_loai)` trên 3 dáng (kiem_da_dot7b::a). (2) Phân loại lật (tự chạy `can_lap_cong::a_soi_luoi_nghi`, bật xương phụ mặc định, k=6): VAI 150° dáng 1: trái 16 = 6 ở tam giác hỏng lúc nghỉ + 8 kề 1 vòng + 2 kề 2 vòng + 0 da lành; phải 6 = 2 + 4 + 0 + 0 → ĐÚNG lời khai, do LƯỚI NGHỈ (dáng 1 có 7 tam giác đảo + 50 tam giác trong cặp cắt thêm; khi tắt phụ còn 26–27 lật ở da lành, bật phụ về 0). GỐI 120° dáng 2: trái 15, phải 17, toàn bộ ở da lành (0 hỏng/kề), lưới nghỉ dáng 2 không có tam giác đảo (30 tam giác cặp cắt thêm ở vùng háng, không trong nhóm gối) → do LUẬT. Dáng mặc định: gối/vai 0 lật. (3) Bật cân lặp (`b_cong_tat_bat`): dáng mặc định ô N 170 → 160 (mất 10), gối/vai vẫn 0; háng 90° V 0,998 → 0,772, bẹp 100 → 113, lõm −5,3 → −25,6; dáng 2 gối vẫn 17 (Σ 32 → 32); dáng 1 vai 16 (Σ 22 → 20). THÊM (tác giả chưa nêu): bật còn làm hỏng chỉ số toàn cục: |V thân−1| 0,0109 → 0,0819 (> 0,02), lệch cắt k 0,179 → 1,51 mm (> 1 mm) ở dáng mặc định; dáng 1: lệch T/P 6,43 → 11,64 mm, V thân 0,0612; dáng 2: V thân 0,0385. (4) Quét K hằng (`c_quet_k_hang_so`): gối dáng 2 tốt nhất 16/18 (K −0,15) so 17/19 (K 0) — đúng lời khai 'còn 16'. Chỉnh: vai dáng 1 với K hằng −0,3 còn 13/4 (so 16/6) — thấp hơn '16' nhưng vẫn ≠ 0; kết luận 'K không gỡ được lật' vẫn đúng. (5) Giảm nhờ cấu hình khác: #14 của DA-2.9 đưa Σ lật gối 120° dáng 2 từ 32 → 8 (tự đo) — tức vẫn là hướng thử cho phần 'do luật' của gối, nhưng không về 0. KẾT LUẬN: GHI TỒN là hợp lý — vai dáng 1 sửa ở lưới nguồn (NGUON: tam giác đảo/cắt ở nách), gối dáng 2 cần luật/hình sửa khác (DA-4); cân lặp K không đạt và gây hại toàn cục nên giữ TẮT."
+ngay = "2026-12-10"
+tong_ket = "cargo test -p xuong-phu --no-fail-fast: 19 nhóm, 83 passed, 0 failed, 0 ignored. cargo test -p xuong-da --no-fail-fast: 16 nhóm, 66 passed, 0 failed, 15 ignored. cargo test -p xuong-do-da --release --no-fail-fast: 33 nhóm, 146 passed, 0 failed, 39 ignored (test nặng chạy riêng bằng --ignored; đã chạy lại ngon_cong 4/4, thuoc_ngon 1/1, nen_cong 2/2, ba_dang 3/3, tim_he_so 1/1, can_lap_cong 3/3 đều passed; kiem_da_3_15_v3 5/6 passed, g_ghi_cat chỉ cần biến KIEM_RA). BVH kiem_dot2::bvh_xuyen::thoi_gian_toan_than_antonia (release, 3 lần): lớn nhất mỗi lần 21,7 / 20,8 / 19,6 ms (< 50 ms); lúc đo có tiến trình rustc của phiên khác, nên chưa chắc 'không cargo khác'."
+nguoi_kiem = "agent kiểm độc lập đợt 7 (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-do-da --release --test can_lap_cong -- --ignored --nocapture --test-threads=1 (a_soi_luoi_nghi, b_cong_tat_bat, c_quet_k_hang_so: 3 passed)",
+  "cargo test -p xuong-do-da --release --test kiem_da_dot7b -- --ignored --nocapture --test-threads=1 (a_mac_dinh_va_tat_trung_bit: tắt trùng bit them_theo)",
+  "cargo test -p xuong-phu --no-fail-fast; cargo test -p xuong-do-da --release --no-fail-fast",
+]
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: can_lap.rs 151, can.rs 242, cau_hinh.rs 107, xuong-phu/tests/can_lap.rs 49, xuong-do-da/tests/can_lap_cong.rs 214. Không file > 300; hàm dài nhất tim_k 24, nghiem_gan_0 (can.rs) 39, soi_dang (test) 28. lib.rs chỉ mod."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "can_lap.rs: dòng KẾT QUẢ THỬ nên ghi thêm tác hại toàn cục khi bật (V thân 0,0109 → 0,0819; lệch cắt 0,179 → 1,51 mm) và câu 'K hằng tốt nhất còn 16' chỉ đúng cho gối dáng 2 (vai dáng 1: 13/4 ở K −0,3).",
+  "ba_dang.rs dòng 26 còn nạp golden v3 `nen_antonia_phu_k6` (chỉ để biết ô NaN lồi/lõm) — nên đổi sang v4.",
+  "can.rs: chỉ mở pub(crate) + tách ma_tran_con — các test can/can_bang qua (xuong-phu 83 passed); không thấy đổi hành vi.",
+]
+
+# ===== VÒNG 1 (giữ nguyên bên dưới) =====
+[vong_1]
+id = "DA-5.1"
+vong = 1
+ket_luan = "dat"
+ket_luan_chi_tiet = "ĐẠT (mức N trượt ở dáng cực trị không chặn theo điều phối). (a) Golden: sinh lại bằng XUONG_VANG trỏ scratchpad (không ghi đè): md5 trùng cả 4 file (npz 95e25866…/b125487d…, json 3b9dc5f9…/34f63640…). Thanh trượt đều trong [nho_nhat, lon_nhat] (96 và 94 thanh, 0 ngoài biên). Tự đo: dáng 1 cao 2,0710 m, đầu/cao 0,1206 (0,888 × mặc định 0,1358); dáng 2 cao 1,4859 m, đầu/cao 0,1423 (1,048 ×) — cả hai là người lớn (≥ 1,45 m, ≤ 1,05 ×). 36 030 đỉnh/71 980 tam giác, bảng tam giác trùng Antonia, 0 NaN. Tam giác đảo: 7 và 0. Cặp tự cắt lúc nghỉ (strict, f64): mặc định 1944, dáng 1 1987 (+43), dáng 2 1949 (+5); bản Python eps 1e-6 của tác giả: +53 và +10. Số '+24' trong NEN.md cho dáng 2 là SAI: KHOA_DANG.md ghi tổng +10, còn 24 là số cặp goc–goc trong vùng hông. (b) Chạy lại ba_dang (3 test, release) và test của tôi: không panic, không NaN, 3 × 17 × 10; 95 dòng bảng trùng NEN.md từng ký tự. N đạt 170/122/123, P 147/144/149, dáng 1 lệch T/P 6,432 mm (ngưỡng 5,352), lệch cắt 0,332 (0,223); dáng 2 w cắt 4,233 % (ngưỡng N 4,139 %), lệch cắt 0,186 (0,160): trùng lời khai. (c) Nghi vấn 'w cắt 5 % bị nhân cỡ': SAI. nhan_mm_chung (nguong.rs:204) chỉ nhân lệch T/P và lệch cắt mm; cat_k_w_max không nhân. 4,14 % = nền k=6 3,94 % × HE_SO_N 1,05 (nen_o.rs:84, ngưỡng N); ngưỡng P 5 % không nhân (đo: P = 0,05 ở cả hai dáng). Ngưỡng lệch cắt mm nhân s là hợp lý. Phân loại ô N mất (so mặc định): dáng 1 48 ô = A 38, B 4, C 6; dáng 2 47 ô = A 42, B 3, C 2 (A: vẫn đạt P hoặc tệ hơn không đáng kể; B: mất ô P hoặc lật/xuyên vọt; C: tệ hơn đáng kể nhưng P không đổi trạng thái). Ô P đạt ở mặc định mà trượt ở cực trị: dáng 1: vai_90/gian2 (10→12), co_cui_40/bep05 (12→19), van_than_45/lat (0→1), van_than_45/bep05 (0→13); dáng 2: goi_120/V (0,971→0,944), goi_120/lat (0→17). Không thấy lưới hỏng nhìn thấy được (không ô nào lật/xuyên hàng trăm mới xuất hiện). Quét hằng số: xuong-phu/src và xuong-da/src KHÔNG có hằng mm/mét tuyệt đối (RONG 2,0, K_TRAN 0,15, TRAN_DAI 0,5, TI_LE_DAI 0,5, TRUNG_DAU 0,05, SIGMA 0,1 là không thứ nguyên); thước cổng đều nhân s (ban_kinh_vung.rs)."
+ngay = "2026-12-10"
+tong_ket = "cargo test -p xuong-phu --no-fail-fast: 18 nhóm, 81 passed, 0 failed (gồm 4 test kiểm mới). -p xuong-da --no-fail-fast: 16 nhóm, 66 passed, 0 failed, 15 ignored. -p xuong-do-da: bản debug quá chậm (cong.rs > 25 phút) nên dừng; chạy bản --release --no-fail-fast: 30 nhóm, 136 passed, 0 failed, 34 ignored (test nặng chạy riêng bằng --ignored như ghi ở lenh)."
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "XUONG_VANG=<scratchpad>/vang python xuong/vang_py/sinh_nguon_dang.py (md5 trùng) + python kiểm biên thanh trượt",
+  "cargo test -p xuong-do-da --release --test ba_dang -- --ignored --nocapture --test-threads=1 (3 passed)",
+  "cargo test -p xuong-do-da --release --test kiem_da_dot6 -- --ignored --nocapture --test-threads=1 (f_do_golden_dang, g_ba_dang_va_phan_loai, h_nghi_van_tat_phu_vs_bat_phu)",
+]
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: tests/ba_dang.rs 95, ba_dang/bang.rs 176, ba_dang/dang.rs 34, sinh_nguon_dang.py 114, _sinh_nguon_dang_chon.py 127; file kiểm mới kiem_dot6/dang_do.rs 132. Không file > 300; hàm dài nhất dung_bang 29, g_ba_dang_va_phan_loai 31."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "NEN.md dòng ~212: 'dáng 2 thêm 24 cặp ở háng' sai; đúng là +10 tổng (24 là cặp goc–goc).",
+  "NEN.md nguyên nhân (2) 'w bỏ 3,94 → 4,23 %' là so với ngưỡng N (nền × 1,05), không phải ngưỡng 5 % — nên ghi rõ; P đạt (5 %).",
+  "NHÓM B (nghi luật không tổng quát, CHƯA chứng minh nguyên nhân): (i) dáng 2 gối 120° lật 25 (tắt phụ) → 17 (bật phụ) và V 0,944 < 0,95, trong khi mặc định 37 → 0; (ii) dáng 1 vai 150° lật 39 → 16 (mặc định 24 → 0). Xương phụ giảm lật nhưng kém hơn ở dáng khác tỉ lệ. Đề xuất luật chung: đo bảng K/dải theo r và độ dài xương của CHÍNH dáng (đã làm) rồi lặp thêm một bước 'can_bang' trên các tư thế khó (gối 120, vai 150) cho tới khi lật = 0, thay vì chỉ một lần trên tư thế nghỉ; kiểm trước nghi vấn lưới nghỉ (dáng 1 có 7 tam giác đảo + 43 cặp cắt ở nách).",
+  "Các ô lật/bẹp ở vặn thân 45°, cúi cổ 40°, nắm tay (lật 80 → 182 dáng 2) KHÔNG đổi giữa tắt và bật xương phụ (cùng giá trị) → do trọng số/lưới nguồn, không phải luật code xương phụ.",
+  "Lệch T/P ở mặc định 4,3 mm so với ngưỡng P 0,05 mm: cột toàn cục P luôn trượt (đã có từ trước).",
+]

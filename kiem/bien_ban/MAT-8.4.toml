@@ -1,0 +1,70 @@
+id = "MAT-8.4"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-11"
+ghi_chu = '''
+ĐẠT theo cách chấm dùng tạm với fps ≥ 30 (30/50/60/120): âm vị 40 ms đạt ≥ 90,2 % đỉnh (min trên 12 000 âm vị ngẫu nhiên của tôi); đạo hàm max 24,50 /s (≤ 25); 1 phút thoại 0,15–0,18 ms (≤ 5). Kết luận PHỤ THUỘC: (1) ở 24 fps TRƯỢT không tránh được (25 âm vị/s > 24 khung/s): 277/12 000 âm vị 40 ms dưới 70 % (2,3 %); 25 fps cũng trượt 130/12 000 (1,1 %) nếu chuỗi bắt đầu đúng bội 40 ms (khung rơi sát biên f32), còn 1/12 000 khi pha ngẫu nhiên. Lời tiêu chuẩn không ghi fps; nếu tính 24 fps thì không đạt được về nguyên lý. (2) 'mức đạt' của tác giả = min tỉ số trên núm CỦA viseme (kẹp ≤ 1) — che núm khác còn dư lớn: ở khung tốt nhất, 15 % (30 fps) / 11,6 % (60 fps) âm vị 40 ms có ít nhất một kênh lệch bảng > 30 % đỉnh (tối đa 0,555 trên kênh không thuộc viseme). Theo cách chiếu α = w·b/b·b thì vẫn ≥ 0,908 (đạt). (3) '5 ms' chỉ tính đường cong TrongNut, KHÔNG tính BoTron mỗi khung (0,14–0,18 ms × 3 600 khung = 0,5–0,65 s cho 1 phút ở 60 fps); nếu tính BoTron thì trượt. Đo trên BẢN CHÉP chép lúc 02:05 ngày 2026-12-11 (đầu đợt 10; núm Close của xuong-mat-vung/src/moi*.rs đang được tác giả khác sửa, bản chép có mtime muộn nhất 01:34).
+Xác nhận lại đợt 17 (không vòng mới): dong_phat_that 1 passed: âm 40 ms min 0,902 (60 fps; đợt 16 là 1,000 ở 30 fps cấu hình 1; >= 0,70) / 0,939-0,963 (30 fps), đạo hàm 24,50 /s (<= 25), khe PP 0,289-0,324 mm, 0 khung lật hơn jaw; 1 phút thoại (665 âm vị) 0,235-1,263 ms (<= 5, không tính BoTron).
+Xác nhận lại đợt 18 (không vòng mới; lượt test chung scratchpad/test_dot18 + do_mat, bản chép 2026-12-12 10:23): dong_phat_that xanh: âm vị 40 ms min 0,902 (60 fps) / 0,939 (30 fps) (yêu cầu >= 0,70), đạo hàm 24,50 /s (<= 25), khe PP <= 0,324 mm, 0 khung lật hơn jaw; Close không dùng trong viseme.
+Xác nhận lại đợt 19 (không vòng mới; bản chép 13:00, dong_phat_that chạy lại): âm 40 ms min 0,902–1,000 của đỉnh viseme (>= 0,7; câu thử 30/60 fps), đạo hàm trọng số 24,50 /s (<= 25: sát trần, y hệt đợt 18), PP khe 0,289–0,324 mm, 0 khung lật hơn jawOpen; 1 phút thoại (3601 khung) 0,393 ms (TrongNut) / 0,128 ms (K16; <= 5 ms), một khung BoTron 0,142 ms. Không hồi quy.
+'''
+tieu_chi = "04_mat.md dòng MAT-8.4, đúng lời: 'âm vị 40 ms vẫn đạt ≥ 70 % đỉnh viseme; đạo hàm trọng số ≤ 25 /s (không giật); 1 phút thoại tính ≤ 5 ms'. 'Mức đạt' đo ba cách (min tỉ số theo núm của viseme = cách dùng tạm của tác giả; chiếu α lên bảng; mọi kênh lệch ≤ 30 % đỉnh = chặt nhất). Đạo hàm = max |Δw|·fps mọi kênh mọi khung (người kiểm tự viết)."
+
+ly_do = """
+KẾT LUẬN: ĐẠT theo cách dùng tạm, với ba chỗ phụ thuộc (ghi_chu). Mã đo riêng: scratchpad/kiem_dot10/ws/crates/xuong-mat-song/tests/kiem10_dp.rs (mức đạt, đạo hàm, chuỗi đối kháng, tất định, độ phức tạp; chỉ dùng API công khai, không dùng dong_phat_do) và kiem10_that.rs (mặt phim thật). Chuỗi do tôi sinh: xorshift riêng, seed khác tác giả.
+
+(1) MỨC ĐẠT 70 % — 200 chuỗi × 60 âm vị 40 ms (12 000 âm vị) mỗi fps, mọi âm vị liền nhau, bắt đầu t = 0; số liệu tôi tự đo:
+fps 30: min 0,939, dưới 70 %: 0 | 50: 0,922 (0) | 60: 0,902 (0) | 120: 0,902 (0) | 25: có 130 âm vị không có khung nào trong [s, e) (1,1 %; 40 ms = đúng 1 khung, sai số f32 làm khung rơi sang âm bên cạnh); thêm pha ngẫu nhiên 0–40 ms: chỉ 1/12 000 | 24: 277 âm vị dưới 70 % (2,3 %), 400 không có khung nào (pha ngẫu nhiên: 324 dưới 70 %; 478 không có khung). Tác giả báo 0,939 (30) / 0,902 (60): TÁI LẬP đúng; 24 fps: tác giả báo 1–2/60 dưới 70 % mỗi chuỗi, tôi 2,3 % — cùng bậc.
+Thêm ngoài lời (40 ms): âm 20–30 ms: 60 fps 123/8 000 dưới 70 % (min 0,608), 120 fps 28/8 000; 30 fps hơn 1 300/8 000 (không khung); âm 30–40 ms: 30 fps 21, 60 fps 5/8 000 (min 0,608), 120 fps 0; âm 40–80 ms: 0 ở 30/60/120 (min 0,936–0,939). Không tính vào lời.
+Cách chiếu α = (w·b)/(b·b) (b = bảng viseme): min 0,939 (30) / 0,927 (50) / 0,908 (60,120): đạt. Cách chặt (mọi kênh lệch ≤ 30 % max bảng ở khung tốt nhất): rớt 1 782/12 000 (30 fps), 0 (50), 1 392 (60), 456 (120) — 'lẫn' do bảng của âm 40 ms kẹp giữa các âm khác: ở khung tốt nhất vẫn còn lẫn tới 0,555 trên một kênh không thuộc viseme và/hoặc jawOpen vượt bảng. Cách của tác giả kẹp tỉ số ≤ 1 và chỉ xét núm của viseme nên không thấy phần dư này; đây là chỗ người dùng nên biết (xem câu chờ quyết).
+
+(2) ĐẠO HÀM ≤ 25 /s: max |Δw|·fps trên 52 kênh mọi khung: 24,50 ở 25/30/50/60/120 fps; 24,00 ở 24 fps (tác giả 24,50). Mọi trường hợp đầu vào xấu (xem 5) cũng ≤ 24,5 (toc_do mặc định 24,5). Gia tốc 1 152 (24 fps) … 5 880 /s² (120 fps), không chấm (tác giả 1 406–2 940, cùng dải ở 30–60).
+
+(3) CHUỖI ĐỐI KHÁNG DO TÔI SINH (khung đồng phát, đo mức đạt trên Press của PP và qua mặt phim): aa 150 ms – PP 40/30/20 ms – aa 150 ms; aa 40 – PP – aa – PP – aa (liền 40 ms); PP–FF–PP và PP–FF–PP–FF–PP (mỗi âm 40 ms); oh–PP–aa–PP; nguyên âm ngắn I/E/U xen P: Press ở khung tốt nhất của PP: 1,000 (PP 20–40 ms kẹp aa dài), 0,963 (xen nguyên âm 40 ms), 0,939 (PP-FF-PP, 30 và 60 fps); jawOpen ở khung đó = 0,0000 trong 100 % ca (kể cả 200 chuỗi nguyên âm–PP 40 ms ở 30/60 fps): PP ưu tiên ×4 kéo hàm về 0. Mặt phim thật qua BoTron: khe PP (luật bỏ cột MAT-5.6) 0,415–0,457 mm trong cả 22 (chuỗi × fps) ≤ 0,5 (tác giả max 0,457: TÁI LẬP); mọi cột 0,537–0,543 mm; 0 cặp môi cắt mới > 0,1 mm ở mọi khung đã đo (mỗi 3 khung).
+Ưu tiên PP ×4 có làm âm kề tụt dưới 70 %? KHÔNG: nguyên âm A/E/I/O/U 40 ms xen P/B/M 40 ms (200 chuỗi × 40 âm, 4 000 nguyên âm ở mỗi cấu hình): min mức đạt nguyên âm kề = 1,000 ở ưu tiên 1, 4 và 8 (30 và 60 fps), 0 âm dưới 70 %. Giá phải trả nằm ở PP: min Press 0,908 (30 fps) / 0,882 (60) ở ưu tiên 1; 0,963 / 0,963 ở ×4; 0,980 ở ×8. Tức ×4 là có lợi, không gây hại cho âm kề trong ca này.
+Khung chuyển tiếp có lật hơn riêng jawOpen không (tam giác da vùng miệng/hàm so lưới nghỉ, so cùng jawOpen một mình): CÓ ở vài khung: chuỗi 40 ms ngẫu nhiên tới 4 khung / chuỗi, hơn tối đa +8 tam giác (tác giả: +8, TÁI LẬP); các chuỗi aa–PP–aa, PP–FF–PP 0–1 khung (+1). Lời tiêu chuẩn MAT-8.4 không ghi mục này; không chấm, chỉ báo cho câu chờ quyết. Khe môi ở khung chuyển tiếp: không đo riêng (chỉ khung tốt nhất của PP).
+
+(4) KHUNG VÀ TẤT ĐỊNH: số khung dong_phat_am_vi = viseme::viseme ở 200/200 chuỗi × 6 fps (lệch 0); gọi hai lần cùng đầu vào: bit giống hệt; đảo thứ tự danh sách (không chồng lấn): bit giống hệt.
+
+(5) ĐẦU VÀO XẤU — hàm trả Vec (không có Result nên không có Err): KHÔNG panic với: chồng lấn, khoảng trống, thời điểm không tăng dần, độ dài 0, e < s, bắt đầu âm, NaN ở s hoặc e, ±inf, danh sách rỗng, toàn Im, fps 0/âm/NaN/inf/1e-3/1e5; mọi ca đầu ra hữu hạn và ∈ [0, 1], số khung bằng viseme::viseme, đạo hàm ≤ 24,5. Chỉ có: PANIC ở toc_do < 0 trong ThamSoDongPhat (index out of bounds ở dong_phat_giai.rs:50) và toc_do = NaN trả đạo hàm 60 /s mà không báo (không kiểm tham số); fps = inf / e = inf trả 0 khung; ca thời gian rất lớn (1e9 s) không thử (cấp phát tỉ lệ số khung).
+
+(6) ĐỘ PHỨC TẠP: dong_phat_am_vi, 11 âm vị/s, min 5 lần: 30 fps: 1 phút 0,18 ms (660 âm vị) / 10 phút 1,82 ms / 60 phút 12,8 ms (39 600 âm vị); 60 fps: 0,15 / 2,97 / 33,0 ms. Tuyến tính theo số âm vị (0,3 µs/âm vị ở 30 fps) và theo khung; ở 60 fps phút 1→10→60 chậm hơn tuyến tính chút (0,15 → 2,97 → 33 ms: hệ số ×20 và ×11 cho ×10 và ×6) do bộ nhớ (vec khung 45 MB ở 60 phút), không phải O(n²). viseme() cho cùng đầu vào: 0,04–8,75 ms. Tác giả 0,15–0,8 ms cho 665 âm vị: cùng bậc (tôi 0,15–0,18 ms). BoTron mỗi khung KHÔNG nằm trong số này.
+
+(7) Đã chạy lại test tác giả trên bản chép: lib 27 passed (gồm dong_phat_giai, dong_phat::thu 7 test); dong_phat_that 1 passed (khe PP max 0,457; 'lật hơn riêng jawOpen' tối đa +8).
+
+chat_luong = ĐẠT: dong_phat.rs 177, dong_phat_giai.rs 179, dong_phat_do.rs 78, dong_phat_thu.rs 125, gia.rs 57, tests dong_phat_that 128 (≤ 300); hàm dài nhất < 50 dòng; lib.rs chỉ mod + pub use; 0 unsafe / todo! / unwrap / expect / panic! ngoài khối test; không hằng/chỉ số đỉnh riêng nhân vật. Ghi chú: ThamSoDongPhat không được kiểm (toc_do < 0 panic bằng index ngoài mảng, ở mã không phải test) — không vi phạm chữ của quy tắc nhưng nên có Result/kẹp.
+"""
+
+diem_chan = []
+
+diem_nen_sua = [
+  "Kiểm tham số: toc_do ≤ 0 hoặc NaN → Result/kẹp (hiện toc_do < 0 panic ở dong_phat_giai.rs:50, NaN cho đạo hàm 60 /s âm thầm).",
+  "Chốt fps được chấm (24 fps không đạt được; 25 fps phụ thuộc pha) và định nghĩa 'mức đạt' (xem câu chờ quyết).",
+  "'Mức đạt' của dong_phat_do kẹp ≤ 1 và chỉ xét núm của viseme: nên in thêm (không chỉ 'lẫn') số âm vị có kênh khác lệch > 30 % ở khung tốt nhất để người dùng biết (15 % ở 30 fps).",
+  "Khe PP ≤ 0,5 mm chỉ giữ khi Press ≥ ~0,87 (xem MAT-8.3): hiện PP đạt ≥ 0,939 (≥ 0,902 trong bảng thử) nhưng nếu tuỳ chỉnh uu_tien_pp xuống 1 thì PP có thể xuống 0,88: nên chặn dưới uu_tien_pp hoặc test PP ≥ 0,9.",
+  "Âm 20–30 ms: dưới 70 % (min 0,608 ở 60 fps) — ngoài lời, nhưng thoại tiếng Việt nhanh có âm này; ghi vào giới hạn đã biết.",
+]
+
+diem_cho_nguoi_dung = [
+  "Có chấm '≥ 70 %' ở 24 fps không (không đạt được về nguyên lý: 25 âm vị 40 ms/s > 24 khung/s; 2,3 % âm vị dưới 70 %). Đề nghị: chấm từ 30 fps; 25 fps ghi chú pha.",
+  "Khung chuyển tiếp có phải 'không lật hơn riêng jawOpen' không (lời MAT-8.4 không đòi; số thật: tối đa +8 tam giác ở vài khung/chuỗi). Nếu muốn đòi, phải thêm tiêu chí vào 04_mat.md.",
+  "BoTron mỗi khung có tính vào '1 phút thoại tính ≤ 5 ms' không (đề nghị: không; số đường cong 0,15–0,18 ms; BoTron 0,14–0,18 ms/khung, 0,5–0,65 s cho 1 phút ở 60 fps).",
+  "'Mức đạt 70 % đỉnh viseme': cách dùng tạm (min tỉ số trên núm của viseme, kẹp ≤ 1) hay chiếu α (đều đạt) hay mọi kênh lệch ≤ 30 % (trượt 11–15 % âm vị ở 30/60 fps).",
+]
+
+lenh = [
+  "cd scratchpad/kiem_dot10/ws && CARGO_TARGET_DIR=../tgt cargo test -p xuong-mat-song --offline --release --test kiem10_dp -- --nocapture --test-threads=1",
+  "CARGO_TARGET_DIR=../tgt XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-song --offline --release --test kiem10_that -- --nocapture --test-threads=1 k10_dong_phat",
+  "log: scratchpad/kiem_dot10/k10dp.log, k10dp2.log, k10f.log, tacgia.log",
+]
+
+[so_do]
+muc_dat_40ms = "30: 0,939; 50: 0,922; 60: 0,902; 120: 0,902 (200 chuỗi x 60 âm vị); 25: 130/12000 không khung (1 với pha ngẫu nhiên); 24: 277/12000 dưới 70 %"
+dao_ham_max = "24,50 /s (24 fps: 24,00); gia tốc 1152-5880 /s2"
+chuoi_doi_khang = "PP Press 0,939-1,000, jaw tại PP = 0,0000; nguyên âm kề PP min 1,000 (ưu tiên 1/4/8); PP min 0,882/0,963/0,980"
+mat_phim = "khe PP luật 0,415-0,457; mọi cột 0,537-0,543; chuyển tiếp lật hơn jaw tới +8"
+dau_vao_xau = "không panic ở thời điểm/fps xấu; panic toc_do < 0"
+tat_dinh = "bit giống hệt; số khung = viseme()"
+do_phuc_tap = "30 fps: 0,18 / 1,82 / 12,8 ms cho 1/10/60 phút; 60 fps: 0,15 / 2,97 / 33,0"

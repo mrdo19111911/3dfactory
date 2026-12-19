@@ -1,0 +1,2 @@
+    Checking xuong-nguon v0.1.0 (D:\single-person-v4\xuong\crates\xuong-nguon)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.22s

@@ -1,0 +1,98 @@
+id = "XEM-8.3"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot8/"
+chat_luong = "Lỗi vòng 1 đã sửa đúng chỗ: kiểm trần ma trận xương ở CPU (ong.rs:57-61) TRƯỚC khi tạo bất kỳ bộ đệm nào; thông báo nêu chỉ số, số ma trận, byte và giới hạn."
+ly_do = "Vòng 1 trượt vì GanDaGpu::moi trả Ok với chỉ số xương 2^24/u32::MAX (2 lỗi wgpu). Nay: xương 16 777 216 → Err 'đòi 16777217 ma trận (1073741888 byte) vượt giới hạn 134217728 byte'; xương 4 294 967 295 → Err (274 877 906 944 byte) — cả hai 0 lỗi GPU, kiểm Err nằm trước create_buffer (đọc ong.rs:56-61 so thứ tự với :73-83). Chỉ số xương = số ma trận thật vừa đủ nhưng gan() chỉ được cấp ít ma trận hơn → bắt ở ghi_ma_tran (Err 'GanDaGpu::gan: N ma trận da, cần ≥ so_xuong'); test thiếu ma trận (kiem_xem_8_3.rs:165-169) qua. Các tiêu chuẩn pass vòng 1 vẫn đạt khi chạy lại ở release: lệch lbs 2,384e-7 m (≤1e-5), 1 triệu đỉnh 4 xương 0,368 ms / 8 xương 0,685 ms đồng hồ CPU nộp+chờ (≤1,5), vẽ thẳng GPU≡CPU 0,0000 % kể cả bóng+sàn, ghi_dinh bị bỏ qua có cảnh báo."
+lenh = [
+  "cargo test --release -p xuong-ve --offline --features gpu --test kiem_xem_8_3 -- --test-threads=1 --nocapture",
+  "  test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.91s",
+]
+loi_chan = []
+loi_khong_chan = [
+  "Nút gạt/lưới nghỉ đổi theo khung vẫn buộc dựng lại GanDaGpu::moi (6,1 ms cho 240k đỉnh lần này; 31,5 ms vòng trước): chưa có cập nhật lưới nghỉ tại chỗ — cần khi nối GD-7.4 với GPU.",
+]
+ghi_chu = [
+  "Đã mở log đầy đủ kiem/anh_moi/kiem_dot8/xem_8_3.log.",
+]
+
+[so_do]
+test_release = "7 passed"
+lech_lbs_240k = "2,384e-7 m"
+mot_trieu_4xuong = "0,368 ms"
+mot_trieu_8xuong = "0,685 ms"
+xuong_vuot_chi_so = "Err trước khi tạo bộ đệm (đúng)"
+
+[vong_1]
+id = "XEM-8.3"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 7 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_xem_8_3.rs (7 test, feature gpu). Log: kiem/anh_moi/kiem_dot7/
+
+"""
+chat_luong = """
+Tốt về lõi tính: shader gan.wgsl 56 dòng, khớp lbs_dinh; lỗi thiếu ở kiểm tra đầu vào chỉ số xương cực lớn (moi trả Ok nhưng bộ đệm không hợp lệ).
+
+"""
+ly_do = """
+TRƯỢT vì MỘT lỗi mức vừa ở đầu vào xấu 'xương vượt chỉ số': GanDaGpu::moi nhận da có chỉ số xương 2^24 hoặc u32::MAX → tính so_xuong = idx+1 rồi tạo bộ đệm ma trận 64·so_xuong byte (1 GiB / 256 GiB) vượt max_buffer_size 256 MiB → wgpu báo 2 lỗi validation (create_buffer + create_bind_group 'Buffer … is invalid') nhưng moi vẫn trả Ok; gan() sau đó chạy trên đối tượng hỏng. Mong đợi Err rõ như các ca CSR/độ dài/vượt bộ đệm khác (đã đúng).
+Các tiêu chuẩn pass đều ĐẠT: (1) khớp lbs: nhân vật giả THẬT của xuong-kieu (240 000 đỉnh, nút gạt, 12 khung chuyển động qua lbs_vao + tu_the_khung): lệch lớn nhất 2,384e-7 m (≤ 1e-5); tác giả: 1 triệu đỉnh 4,768e-7 m, pháp tuyến 2,384e-7. (2) 1 triệu đỉnh ≤ 1,5 ms: release, thiết bị chung không có truy vấn thời điểm → đồng hồ CPU nộp+chờ (cận trên): 4 xương/đỉnh 0,500 ms, 8 xương/đỉnh 0,712 ms; tác giả (có TIMESTAMP_QUERY): GPU trung vị 0,291 ms. Bản debug đồng hồ CPU 0,95 / 1,96 ms (nhiễu CPU; không dùng chấm). (3) vẽ thẳng 0 lần chép về CPU: byte ghi khung 2 và 3 = 0 (tác giả), ảnh GPU ≡ ảnh gắn da CPU 0,0000 % cả khi BẬT BÓNG ĐỔ + SÀN + BÓNG TIẾP XÚC (Don và Da), ghi_dinh lên lưới GPU bị bỏ qua (cảnh báo, ảnh không đổi). Đầu vào xấu: CSR hỏng (giảm, cuối ≠ độ dài, thiếu trọng số, dư/thiếu con trỏ, rỗng) → Err, 0 lỗi GPU; con_tro[0] ≠ 0 mà vẫn nhất quán được chấp nhận (vô hại); 0 đỉnh sạch → Ok, 0 đỉnh nhưng da còn phần tử → Err; trọng số NaN/∞/âm/0/tổng ≠ 1 khớp công thức CPU từng đỉnh và KHÔNG lan sang đỉnh khác (đỉnh sạch hữu hạn); xương = so_xuong → gan() thiếu ma trận → Err; 16 777 216 ảnh hưởng (> 128 MiB) → Err rõ.
+
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --features gpu --test kiem_xem_8_3 -- --nocapture --test-threads=1",
+  "  test result: FAILED. 6 passed; 1 failed (xuong_vuot_chi_so)",
+  "cargo test --release -p xuong-ve --offline --features gpu --test kiem_xem_8_3 mot_trieu -- --nocapture --test-threads=1",
+  "  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.59s",
+  "cargo test --release -p xuong-ve --offline --features gpu --test gpu_da -- --nocapture --test-threads=1",
+  "  test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.49s",
+]
+loi_chan = [
+  "crates/xuong-ve/src/gpu_da/ong.rs:56 (so_xuong = max+1 không kiểm trần) và :73 (ma_tran buffer 64·so_xuong): chỉ số xương ≥ ~2^22 → moi trả Ok với bộ đệm không tạo được (2 lỗi wgpu). Sửa: Err nếu so_xuong·64 > max_buffer_size (hoặc nếu so_xuong > số xương hợp lý, vd 65 536).",
+]
+loi_khong_chan = [
+  "Nút gạt/lưới nghỉ đổi theo khung (khuôn mặt 52 núm) buộc dựng lại GanDaGpu::moi (31,5 ms cho 240k đỉnh, gồm dịch shader + tạo ống mỗi lần): API chưa có cập nhật lưới nghỉ tại chỗ — cần khi nối GD-7.4 với GPU.",
+  "Ngưỡng 1,5 ms chấm trên bản tối ưu; bản debug 8 xương/đỉnh 1,96 ms theo đồng hồ CPU (không phải GPU).",
+]
+ghi_chu = [
+  "Tác giả khai đúng: lệch ≤ 1e-5 (đo 4,8e-7), 1M đỉnh 0,29 ms GPU, 0 byte từ khung 2.",
+]
+
+[vong_1.so_do]
+lech_nhan_vat_gia_240k_dinh = """
+2,384e-7 m
+
+"""
+mot_trieu_dinh_release_cpu = """
+4 xương 0,500 ms / 8 xương 0,712 ms
+
+"""
+gpu_timestamp_tac_gia = """
+0,291 ms
+
+"""
+xuong_vuot_chi_so = """
+Ok nhưng 2 lỗi wgpu (TRƯỢT)
+
+"""
+
+[[vong_1.loi]]
+muc = """
+vua
+
+"""
+file = """
+crates/xuong-ve/src/gpu_da/ong.rs:56,73
+
+"""
+mo_ta = """
+Chỉ số xương 2^24 hoặc u32::MAX trong da → GanDaGpu::moi trả Ok, nhưng tạo bộ đệm gan_da_ma_tran 1 GiB/256 GiB vượt max_buffer_size (268435456) → 2 lỗi validation wgpu, bind group 'invalid'; gan() về sau chạy trên tài nguyên hỏng. Phải trả Err.
+
+"""
+tai_hien = """
+cargo test -p xuong-ve --offline --features gpu --test kiem_xem_8_3 xuong_vuot -- --nocapture
+
+"""

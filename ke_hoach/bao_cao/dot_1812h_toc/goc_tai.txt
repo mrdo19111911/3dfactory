@@ -1,0 +1,98 @@
+TRA GỐC "TÓC CẮT QUA VÀNH TAI" (bản 1812h) — chỉ đo, không sửa mã / dữ liệu có sẵn. Ngày 2026-12-19. Máy bận: số thời gian chỉ tham khảo.
+Công cụ mới: ngoai/_cong_cu_toc/goc_tai/*.py. Số liệu / bản đồ: _log/dot_1812i/goc_tai/ (cat.tsv, mat.tsv, phan_vung.tsv, tong_hop*.txt,
+tai_hinh.json, xt_tai.txt, pre_g2_tai.txt, bd_tai_*.png, bd_bang_tai.png = bản đồ màu). Chạy lại: python -I cat_tai.py; mat_nhin.py; phan_vung.py;
+chay_bang.py; xt_tai.py; tong_hop.py (cat_tai ~4 phút, mat_nhin ~2 phút, một tiến trình).
+
+1. CÁCH ĐO
+- Giả định: +x = TRÁI nhân vật (nhìn theo +z, y lên). Ủng hộ: mh_elvs_short_side_do chỉ hở tai +x (-x bị tóc che 100 %), khớp ảnh "tai trái xuyên vừa".
+  Tổng hai bên được báo cáo; mặt nạ tai và tổng cắt của hai bên gần bằng nhau (cắt đặc: A +x/-x đều xấp xỉ; mặt nạ A 1397/1397), nên kết luận không phụ thuộc giả định (chưa kiểm từng kiểu).
+- Vành tai (CÙNG một luật cho A và B, không gõ tay): bản đồ |x| mặt NGOÀI CÙNG nhìn từ bên (tia trực giao, lưới 1 mm, y × z);
+  hộp quanh tâm O: y ∈ [O.y−85, O.y+45] mm, z ∈ [O.z−75, O.z+10] mm (cùng số cho cả hai đầu, trong khung B; A đã cộng Δy);
+  "mặt sọ" = nội suy song điều hoà (thin-plate, CG) từ khung 2 px quanh hộp; tai = điểm cao hơn mặt sọ > 3 mm, lấy thành phần liên thông lớn nhất.
+  Tam giác da tai = tâm tam giác nằm trong hộp, cao hơn mặt sọ > 3 mm, đúng bên.
+  Sửa giữa chừng: đa thức bậc 3 trên vành và nội suy điều hoà (màng) đều SAI (mặt sọ cong: màng võng → cả hộp thành "tai"); thin-plate cho mặt nạ hợp lý (xem bd_tai_*.png).
+  Da B là cả thân → cắt đầu bằng tam giác có mọi đỉnh y>1,30 m và |x|<0,16 m (cổ B có tam giác rất dài, lỗi cắt ban đầu làm trống một góc).
+- Cắt: giao tam giác–tam giác chính xác (6 phép canh–tam giác Möller–Trumbore, lọc cặp bằng hộp bao). Đồng phẳng chồng nhau KHÔNG tính (hiếm).
+  Đặc / trong suốt: tam giác tóc "đặc" nếu alpha sau làm sắc G-6 (trung bình 6 điểm trong tam giác) ≥ 0,5; không có ảnh alpha = đặc.
+  Đỉnh chìm: đỉnh nằm trên dấu vết tai (ảnh bên, nở 3 px), đếm số giao của tia ngang đi ra ngoài với da (lẻ = nằm trong đầu), độ sâu = khoảng cách ngắn nhất tới da.
+- Mắt nhìn: tia trực giao từ bên, trên điểm ảnh của tai: CHE = tóc đặc trước da tai; THÒ_NÔNG = tóc đặc nằm SAU da tai ≤ 8 mm (nằm trong thân tai dày 10–22 mm);
+  THÒ_SÂU = sau 8–40 mm; TÓC_KHÁC = có tóc nhưng chỉ trong suốt / đặc xa; TRẦN = không có tam giác tóc nào trên tia. Hai bên gộp.
+- Bảng xuyên tâm: dựng lại bằng numpy theo xuyen_tam.rs (mặc định ThamSoXt). r = bán kính mặt NGOÀI CÙNG (giao điểm đầu tiên từ r_xa = 250 mm vào tâm O; `tia()` dò
+  bằng khoảng cách, dừng ở mặt đầu tiên) ⇒ ở hướng có tai, r_A / r_B là mặt VÀNH TAI nếu tai nằm trên tia, không thì mặt sọ.
+
+2. TỰ KIỂM
+ a) Giao tam giác: tu_kiem_giao.py — 5 ca giả có đáp án (xuyên giữa, xa, song song cách 1 mm, ngoài tam giác, chạm sát cạnh) đúng 5/5; lưới 8×8 ô (128 tam giác)
+    bị 1 tam giác thẳng đứng cắt: đáp án độc lập (lấy mẫu 200 000 điểm trên đoạn giao) 8 tam giác, giao_tt ra 8.
+ b) Ảnh đã biết (7 kiểu, B s3): hair_14 xuyên rõ → thò_nông 25,9 % (cao nhất cả 67 kiểu), hair_05 15,5 %, short_side_do 15,1 % (+x hở, -x che 100 %);
+    afro01 "sạch" → 2,2 %, TRẦN 59 %; curly01 / punkduck_curly2 / chinesebob01 "che kín" → CHE 99,5 / 100 / 100 %. Khớp 7/7 về chiều.
+ c) Hai phép đo độc lập (cắt hình học vs mắt nhìn): Spearman 0,45 (A), 0,44 (B). Không cao vì nhiều "cắt" nằm khuất sau tóc che kín (xem mục 4).
+ d) Mặt nạ tai trái ≡ phải (A 1397 / 1397 mm², B 2240 / 2206); độ nhạy ngưỡng 2 / 3 / 5 mm: tổng cắt đặc ở 5 mm: A 1290 (32 kiểu), B s3 2169 (43 kiểu) so với
+    3 mm: A 1595 (34), B 2263 (44) ⇒ kết luận không đổi. Ở 2 mm mặt nạ A bị rò (z_sau −72 thay −52) → dùng 3 mm.
+ e) Bảng dựng lại so với tóc thật: |(pre − g2)·ĥ − δ_dựng lại| max 0,29 mm, p99 0,22 mm trên 37 075 đỉnh (hair_14) và 2 276 đỉnh (afro01); số đỉnh bị dời trùng khít.
+    (Sai số dư do dò tia chính xác thay trường khoảng cách + f32.) Số nút hợp lệ 5 810 vs 5 835 của mã thật.
+
+3. HÌNH HỌC TAI A vs B (mm, bên +x; bên -x sai khác ≤ 1 mm). Số "so mắt" = so với mat_y = 1634,6 / mat_z = 48,6 (không đổi khi A cộng Δy: cả hai dịch cùng nhau).
+                          A (sau Δy)      A (trước Δy, y trừ 15,3)   B
+  đỉnh tai y              1640,5 (+5,9)   1625,2                      1640,5 (+5,9)
+  dái tai y               1585,5 (−49,1)  1570,2                      1580,5 (−54,1)
+  mép trước z             −19,5 (−68,1)                               −22,5 (−71,1)
+  mép sau z               −52,5 (−101,1)                              −72,5 (−121,1)
+  cao × sâu               55 × 33                                     60 × 50
+  diện tích chiếu         1 397 mm²                                   2 240 mm²  (×1,60; ngưỡng 5 mm: 1 166 vs 1 656 = ×1,42)
+  tâm (y, z)              (1614,7; −35,4)                             (1609,4; −48,3)   ⇒ B thấp hơn 5,3 và LÙI SAU 12,9 mm
+  độ vểnh lớn nhất        22,5                                        23,1   (trung bình 11,2 vs 11,9)
+  |x| ngoài cùng          93,7                                        92,8
+  số tam giác da tai      613 (+x)                                    1 167 (+x)   (lưới B mịn hơn ×1,9)
+  Chồng nhau trong ảnh bên: 947 điểm ảnh = 68 % tai A, 42 % tai B; 1 293 điểm (58 % tai B) là phần CHỈ CÓ Ở B (A là mặt sọ trơn ở đó).
+  Tai B to hơn, kéo dài ra sau ~20 mm và xuống ~5 mm; đỉnh tai khớp mắt. Tai A (tác giả) KHÔNG dài tới vùng đó.
+
+4. KẾT QUẢ CẮT (67 kiểu, hai bên cộng lại; "dac" = tam giác tóc đặc)
+ giai đoạn  cắt đặc  cắt (cả trong suốt)  kiểu có cắt≥3  đỉnh chìm  chìm ≥3 mm  chìm lớn nhất
+  g  (A)      1 595        1 788               34           1 554        781         42,0 mm
+  g2 (B)      3 256        3 639               45           3 149      1 430         28,2
+  pre         3 076        3 470               45           2 879      1 250         27,9
+  s2          2 263        2 524               44               0          0          0
+  s3 (1812h)  2 263        2 523               44               0          0          0
+  s1 (1812g)  2 917        3 155               48               0          0          0
+ - Chiếu xuyên tâm (g2→pre) gần như không đổi gì (−180 cắt); đẩy đỉnh (pre→s2) triệt hết đỉnh chìm nhưng chỉ giảm 26 % số cắt (đỉnh ra ngoài 1 mm mà ruột tam giác vẫn
+   cắt nếp gấp của tai: cùng "dây cung lõm" như bảng lỗi sau đỉnh); mức nền (s2→s3) = 0. Khác s1: 2 917 → 2 263.
+ - Bước sinh nhiều cắt nhất, trong 43 kiểu có tăng cắt: g→g2 (đổi da A → da B sau chồng mắt) 36 kiểu; g2→pre 4; pre→s2 3. Δy tự nó = tịnh tiến cả hai ⇒ đóng góp đúng 0.
+ - Cắt trên B ở g2: 2 188 tam giác chỉ cắt phần tai nằm ngoài dấu vết tai A, 608 chỉ cắt phần chồng, 460 cả hai ⇒ 81 % chạm phần riêng của B; ở s3: 807 / 504 / 952 (78 %).
+ - Phân lớp (ngưỡng "có cắt" ≥ 3 tam giác đặc, hai bên cộng): KHÔNG CẮT 22, R1 30, R2 11, CẢ HAI 4 (B ≥ 2× A).
+   Ngưỡng "thấy được" (mắt nhìn: thò_nông ≥ 40 điểm ảnh, hai bên): không 38, R1 8, R2 12, cả hai 9.
+ - Tóc đặc hay không: cắt đặc 2 263 / 2 523 = 90 % ở s3. Thấy được: 15 kiểu có cắt≥3 nhưng tai gần như không lộ (thò_nông < 0,5 %): phần lớn là tóc CHE KÍN tai (cắt khuất, vô hại).
+ - Tai thực tế (TB 67 kiểu, % diện tích tai) A / B: trần 14,7 / 14,6; bị che 76,7 / 70,7; thò nông 2,2 / 4,1; thò sâu 1,8 / 5,1. (thò sâu B tăng gấp 2,8 lần: tóc nằm sau tai, trong khe tai–sọ lớn hơn.)
+ - 10 kiểu nặng nhất theo cắt đặc B s3 (catA catB thòA% thòB%): short_side_do 231 442 7,1 15,1; culturalibre_hair_14 113 256 7,9 25,9; o4saken_curly01 150 191 0 0,5 (che kín);
+   o4saken_chinesebob01 118 110 0 0 (che kín); elvs_lara_hair 116 96 3,2 12,4; culturalibre_hair_05 64 86 7,0 15,5; elvs_grump_hair 50 82 4,5 15,2;
+   punkduck_alpha7_long2 80 80 (che kín); o4saken_long01 56 77 (che kín); elvs_braided_rows 0 77 0 5,2 (R2).
+ - 10 kiểu nặng nhất theo THẤY được (thòB%): elvs_keylth_hair 28,6; culturalibre_hair_14 25,9; faydaen_hair_1 22,5; cortu_short_messy_hair 18,6; elvs_maxwell_hair 17,7 (R2);
+   short04 16,7; elvs_braid_bun 16,3; culturalibre_hair_05 15,5; elvs_grump_hair 15,2; short_side_do 15,1. Bảng đủ 67 kiểu: _log/dot_1812i/goc_tai/tong_hop_bang.txt.
+
+5. TRẢ LỜI
+ R1 (do tài sản) — NHẬN, một phần: trên đầu mẫu A, 34/67 kiểu có ≥3 tam giác tóc đặc cắt da vành tai A (tổng 1 595; 1 554 đỉnh chìm, sâu tới 42 mm) và 17/67 còn lộ tai thò nông
+   ≥ 40 điểm ảnh. Phần lớn là cắt khuất (tóc che kín tai: 76,7 % diện tích tai bị che TB). Đây là tình trạng nguyên bản của tài sản + phép khớp mhclo, không do ta.
+ R2 (do cách đặt) — NHẬN: tổng cắt tăng ×1,4 (1 595 → 2 263), số kiểu có cắt 34 → 44, "thấy được" 17 → 29 kiểu; 11 kiểu A sạch mà B cắt (R2 thuần), 4 kiểu B nặng ≥2× A.
+   Mức thò nông TB 2,2 → 4,1 %, thò sâu 1,8 → 5,1 %. Nguyên nhân sinh ra: bước chồng theo mắt chuyển từ da A sang da B (g→g2, 36/43 kiểu), vì TAI B KHÁC TAI A:
+   to hơn ×1,6 diện tích, lùi sau ~13 mm (mép sau −72,5 vs −52,5), dái thấp hơn 5 mm; 58 % tai B không có đối ứng ở A, nơi tóc nằm đúng mặt sọ A và đâm vào tai B.
+   Δy chỉ tịnh tiến; xuyên tâm gần như không động tới tai; đẩy đỉnh giảm 26 % cắt và xoá đỉnh chìm nhưng không xoá cắt; mức nền = 0 ở tai.
+ Bảng xuyên tâm ở hướng có tai (xt_tai.txt, 3° × 3°, hai bên giống nhau): ô hướng tai A 87, B 129, cả hai 65, chỉ A 22, chỉ B 64.
+   Cả hai: δ thô r_B−r_A TB −1,1 mm (p10 −11,1; p90 +14,3; vành tai hai đầu không tương ứng) — lọc bền (|δ − TB σ12°| ≤ 5 mm) giữ 20/65 ô; bảng δ̄ TB −1,8 (p10 −3,9; p90 +1,2), tin c TB 0,97.
+   Chỉ B (tai B nổi trên mặt sọ A): δ thô TB +11,5 mm (p50 +4,0; p90 +17,9); lọc giữ 39/64; bảng δ̄ chỉ +1,1 mm (p90 +2,9). Chỉ A: thô −6,4, bảng −4,0.
+   Phương x trên điểm ảnh chồng nhau (947): cần xB−xA TB −5,0 (p10 −10,9; p90 −0,1); bảng dời x TB −2,2 (p10 −3,5; p90 −0,8). Tai B lùi sau / sát sọ hơn ở chỗ chồng, nên cần −5 chứ bảng cho −2.
+   Mã: c lấy từ lượt thô (TRƯỚC khi lọc bền) nên ở hướng tai vẫn ≈1 dù δ̄ đã bỏ các tia tai; chỗ kẹp |δ| ≤ 25 mm hiếm khi chạm ở tai (65/65 và 62/64 hợp lệ). Bảng CỐ Ý là bảng "mặt sọ":
+   không thể mang độ cao tai. Tóc thật quanh tai (pre−g2, 7 kiểu nặng; pre_g2_tai.txt): dời dọc tia p10 −1,5..−4,0, p90 +1,2..+3,0 mm (cỡ 1–3 mm); phép đẩy đỉnh sau đó dời ngang tới 5–15 mm.
+
+6. HƯỚNG SỬA (chỉ nêu)
+ a) Khớp cục bộ vùng tai vào phép chiếu: ước lượng tai A→B (tịnh tiến (−5, −13) mm + co dãn ×1,2–1,4) và dời tóc theo trường mềm quanh tai. Được: sửa gốc R2 (81 % cắt). Mất: cần nhận diện tai
+    tin cậy; tóc ôm vành tai biến dạng; thêm tham số.
+ b) Đẩy tóc quanh tai ra ngoài "vỏ lồi" đầu + tai theo phương ngang (trường khoảng cách có dấu, tam giác chứ không chỉ đỉnh; chia nhỏ tam giác dài trước): xoá cả R1 lẫn R2 ở phần thấy được.
+    Được: sạch cả cắt nội suy ruột tam giác; Mất: tóc phình quanh tai, tóc đang che tai có thể bị đội lên làm hở tai, tốn bộ nhớ nếu chia nhỏ.
+ c) Chỉ xử lý kiểu thấy được (29 kiểu): ngưỡng "thò_nông ≥ 40 điểm ảnh". Được: ít việc, không đụng 38 kiểu khác; Mất: bỏ cắt khuất (vô hại nếu tóc che thật, nhưng sai nếu sau này đổi góc nhìn).
+ d) Để nguyên như tác giả với 8 kiểu "R1 thuần": sửa không cải thiện so với A. Được: không rủi ro; Mất: tóc vẫn xuyên tai.
+
+7. CHƯA KIỂM / CHƯA CHẮC
+ - Mặt nạ tai là luật hình học mình chọn (3 mm so với nội suy thin-plate); thay ngưỡng đổi diện tích ±30 % nhưng kết luận (xếp hạng, ×1,4, A vs B) không đổi. Tuỳ độ lệch mặt sọ thật, vài mm viền có thể sai.
+ - "Đặc" suy từ 6 điểm alpha mỗi tam giác (không phải raster thật); tam giác đồng phẳng chồng nhau không được tính; cắt trong khe nhỏ giữa tai và sọ (khuất) tính cả.
+ - Không có ảnh chụp mới: kiểm bằng ảnh chỉ dựa mô tả 7 kiểu của người giao việc (không xem ảnh). "Trái = +x" là giả định.
+ - Chưa tách riêng ảnh hưởng da B khác da A ở sọ lân cận (ngoài tai) khỏi ảnh hưởng tai: mặt nạ tai B cao > 3 mm trên sọ B nên đã lọc, nhưng chưa thử da B với tai A dán vào.
+ - Chưa kiểm tóc ở các bước khác của luồng (G-6 làm sắc, G-10 mặt) ngoài ảnh hưởng alpha đã dùng.

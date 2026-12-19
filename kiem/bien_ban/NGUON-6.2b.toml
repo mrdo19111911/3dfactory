@@ -1,0 +1,46 @@
+id = "NGUON-6.2b"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1 — bổ sung golden khung (tu_the_doi.npz, KHOA_KHUNG.md, _mo_ta tương đối)"
+lenh = [
+  "md5sum xuong/vang/nguon/*.npz   (ghi TRƯỚC; sau khi chạy lại so: golden thật không đổi)",
+  "XUONG_VANG=<scratchpad>/kiem_n21/n62b/a python xuong/vang_py/sinh_nguon_khung.py ; tương tự …/b   (cwd D:\\single-person-v4; env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4)",
+  "md5 a/b/đĩa cho 8 npz + KHOA_KHUNG.md",
+  "python -X utf8 -I (so mọi khoá vao/ra của 7 file cũ với bản chụp trước <scratchpad>/n6x/prov/nguon — md5 bản chụp = số đo biên bản NGUON-6.2; băm lại mọi tep_nguon theo đường dẫn tương đối)",
+  "python <scratchpad>/n6x/k_mo.py xuong/vang_py/sinh_nguon_khung.py tu_the_doi   (audit hook 'open' + module cấm; XUONG_VANG trỏ <scratchpad>/kiem_n21/n62b/c)",
+  "python -X utf8 -I <scratchpad>/kiem_n21/n62b/k_tu_the_doi.py D:/single-person-v4/xuong/vang/nguon   (FK + LBS tự viết từ ra.t<i>.xoay/tinh_tien, da K=0 của dung.npz)",
+]
+ly_do = "Hai lần chạy 8,4 s và 8,4 s, mỗi lần EXIT 0. 8 npz + KHOA_KHUNG.md trùng md5 giữa a, b và đĩa: ten_vrm 0aca6492…, khung 4d8c2d4e…, da e3aa9346…, dung c20d090d…, bx_ky_vong c120e73f…, tu_the_doi 95eca90f…; bx_nhan_vat 1fab65e3… và bx_chuyen_dong a2847865… không đổi. Golden thật không bị ghi đè. 7 file cũ: MỌI khoá dữ liệu trùng byte với bản trước; chỉ _mo_ta đổi (duong_dan tương đối, thêm goc_du_an, băm 2 script sinh đổi). 0 đường dẫn tuyệt đối; băm lại mọi tep_nguon: 0 lệch. tu_the_doi: FK + LBS của người kiểm từ ra.t<i>.xoay/tinh_tien khớp dinh_lbs ≤ 2,0e-15 và dinh_dat_tu_the ≤ 6,7e-8 m (ngưỡng 2e-5); tịnh tiến chỉ khác 0 ở xương goc; đổi trục đúng."
+loi = []
+ghi_chu = """
+Kết quả nguyên văn: log a và b `Thời gian: 8.4 s` / `OK`; `tu_the_doi.npz: 1150208 byte … md5=95eca90fc6346b034f525e2ffee35a51`; `KHOA_KHUNG.md: 216 dòng`.
+
+(c) _mo_ta: số tep_nguon ten_vrm 16, khung 23, da 16, dung 27, bx_ky_vong 15, tu_the_doi 28. Khoá _mo_ta khác bản trước chỉ có `goc_du_an` = 'SP4_GOC (tep_nguon.duong_dan tương đối so với gốc này)'. Tệp đổi băm: xuong/vang_py/sinh_nguon_khung.py và _sinh_nguon_khung_chung.py (đúng, vì tác giả vừa sửa). Mọi khoá vao.*/ra.* của ten_vrm/khung/da/dung/bx_ky_vong/bx_nhan_vat/bx_chuyen_dong: 0 khoá thêm, 0 khoá mất, 0 khoá đổi byte.
+
+(b) KHOA_KHUNG.md: đã có câu 'bỏ ô theo điều kiện w ≤ 0 … 408 ô; bỏ theo w ≠ 0 sẽ ra 420 ô (SAI)'; nguồn antonia_e + lưu ý 01 §1/§4 và NGUON-2.2 ghi antonia_d, test 4.5/4.6 phải nạp antonia_e; đối xứng 1e-6 chỉ ở hạ tay 0°; `thanh_da_kep` (Rust, giá trị sau kẹp) ↔ golden `thanh_da_ap`, golden `thanh_da_kep` là cờ bool. Bảng băm trong KHOA_KHUNG trùng md5 thật. Đủ cả 4 ý.
+
+(a) tu_the_doi.npz (1,15 MB, _truc=gltf). Audit chạy riêng ca: chỉ mở antonia_e.npz + tham_so_makima.json, chỉ ghi vào thư mục XUONG_VANG, CAM = [] (không nạp bo_xuong.phu, _phu_*, ghep). Số đo của người kiểm:
+- ra.khung.nghi = dung.npz ra.makima.h0.k0.nghi (lệch 0); ra.dinh_nghi_mau = dung ra.makima.h0.dinh[vao.mau] (0); goc_gltf = C·goc_py (0).
+- FK kiểu ChuyenDong (cục bộ = nghỉ-so-với-cha ∘ T(tt)·R(q)) + LBS da K=0 tại 4000 đỉnh mẫu: vs ra.t<i>.dinh_lbs ≤ 2,0e-15; vs dinh_dat_tu_the 6,0e-8 – 6,7e-8 m (Python tự ghi lech_lbs_max trên mọi đỉnh 6,9e-8 – 8,1e-8).
+- Kỳ vọng độc lập từ goc_py: phần xoay của ma trận da S_b = Π_cha (C·Rodrigues(goc_py)·Cᵀ), lệch 8,9e-16. Tức ra.xoay đúng là chuyển động mong muốn, không chỉ tự nhất quán.
+- Tịnh tiến: khác 0 chỉ ở 'goc' (tam_xoay.co chỉ goc; đầu goc cách tâm xoay 0,969 m). Ma trận da của goc giữ cố định tâm xoay, lệch 5,6e-17.
+
+Đủ cho Rust NGUON-4.6 (`tu_the_doi::sang_chuyen_dong(&KetQuaDung, &BTreeMap<String,[f64;3]>) -> Result<ChuyenDong>`)? ĐỦ: vao.t<i>.ten/goc_py (sắp tăng = thứ tự BTreeMap) → đầu vào; ra.t<i>.xoay/tinh_tien → so kết quả; dinh_dat_tu_the tại vao.mau → so lbs lõi ≤ 2e-5.
+Thiếu hoặc nên thêm (không chặn):
+1. KetQuaDung theo KHOA phải dựng bằng `dung::tu_newcharmorph` (NGUON-4.5, chưa có). Muốn test 4.6 chạy ĐỘC LẬP với 4.5 thì phải tự dựng KetQuaDung từ golden. Golden có ra.khung.ten/cha/nghi + tam_xoay, nhưng thiếu `dai` (lấy được từ dung.npz ra.makima.h0.k0.dai) và da/đỉnh (lấy dung ra.da.k0 + ra.dinh_nghi_mau, cắt theo vao.mau). Đề nghị ghi rõ đường này trong KHOA, hoặc thêm `ra.khung.dai` vào tu_the_doi.npz.
+2. Tiêu chí 01 'tên lạ → lỗi' không có ca golden; Rust tự thử bằng unit test là đủ.
+3. Golden không có tư thế nào có xương không nằm trong ra.khung.ten (sang_chuyen_dong phải trả lỗi); như ý 2.
+"""
+
+[so_do]
+thoi_gian_s = [8.4, 8.4]
+md5_a_b_dia_trung = true
+golden_that_khong_doi = true
+md5 = { ten_vrm = "0aca64921dbeb7617caba8bdda728e4e", khung = "4d8c2d4e6b7fc88df5721d45a034fc41", da = "e3aa9346c395ccff5fcaf23997ea5666", dung = "c20d090df1f0dbf4f6823abb63a46dbf", bx_nhan_vat = "1fab65e32f59be1b67c221cc15b4ae3c", bx_chuyen_dong = "a2847865a51f639c8c00a07aadbcf528", bx_ky_vong = "c120e73ff1bf22391f03858dc905a43c", tu_the_doi = "95eca90fc6346b034f525e2ffee35a51", KHOA_KHUNG_md = "ab317b1c69d344bedda7804a0cdc2934" }
+khoa_du_lieu_doi_so_truoc = 0
+tep_nguon_tuyet_doi = 0
+tep_nguon_lech_bam = 0
+tu_the_doi = { MB = 1.15, so_tu_the = 5, so_mau = 4000, lbs_vs_dinh_lbs_max = 2.0e-15, lbs_vs_dat_tu_the_max_m = 6.73e-8, nguong_m = 2e-5, xoay_vs_goc_py = 8.9e-16, tinh_tien_khac_0 = ["goc"], tam_goc_co_dinh = 5.6e-17 }
+mo_file = ["newcharmorph/du_lieu/antonia_e.npz", "newcharmorph/du_lieu/tham_so_makima.json"]
+module_cam = []

@@ -1,0 +1,30 @@
+REVIEW 2 - KHO GOI, DEN, MAU, GIAO DIEN (chi doc ma, khong chay cargo)
+
+KET LUAN CHUNG: khong thay loi NANG (sai hanh vi / mat du lieu) o phan nay. May trang thai kho dung luat o moi chuoi su kien da di (mo/chay/xoa/che nhung/hong/sua/hong kieu khac/ten sai/>1MiB/goc khong ton tai). Ba goi den, tam goi mau khop tung gia tri voi hang cu (so tung toml voi ban sao luu), thu tu + nhan Deu/1 den/2 den dung, mac dinh den la deu, nam hang mac dinh dung gia tri cu. Bang mau mac dinh ve y het cu (<=8 o/dong).
+
+--- VUA ---
+V1 (nghi, chua chac) kho.rs:98-101 + lib.rs:52-56: tep tam thoi khong stat duoc (DauTep::cua -> None) bi coi la "xoa" ngay (kho.rs:105-108 -> khoi_phuc). Trinh soan thao luu kieu xoa + doi ten (vim, mot so tool) co the tao khoang trong 1 nhip: goi chi co tren dia -> Mat -> den dang chon ve `deu` (goi/anh_sang.rs:ap) roi Them lai, nguoi dung mat lua chon. Kiem: tao script xoa tep roi tao lai sau 100 ms trong luc app chay. Sua gon: tep mat chi tinh "xoa" khi mat 2 nhip lien tiep (them co `mat_1_nhip` vao TrangThai).
+V2 (hiem) lib.rs:52-56 DauTep = gio sua + kich thuoc: hai lan sua cung kich thuoc trong cung mot tich dong ho (NTFS ~ms; FAT/exFAT/o mang 2 s) ma lan doc giua hai lan sua roi vao giua -> bo sot ban sua thu hai. Cac test dang tranh no bang cach luon doi kich thuoc (tests/kho.rs:107,115; goi_luc_chay.rs:60). Sua gon: neu gio sua >= bay_gio-2s thi chua chot dau (doc lai nhip sau); hoac chap nhan va ghi vao tai lieu.
+V3 goc_nhin.rs:90 (+ goc_nhin.rs:23-35 o_anh_sang) khoa o chon theo TEN goi, khong theo MA; goi/mod.rs:71-77 kiem_ten khong chan trung ten. Hai goi cung `ten` (copy `deu` thanh `deu2` quen doi ten) -> hop chon hien hai dong giong het, test lay_anh_sang(ten) lay nham o. Sua gon: o_anh_sang khoa theo ma; hoac `ap` (goi/anh_sang.rs) them " (ma)" vao ten khi trung.
+V4 (nghi) kho.rs:88 file_type().is_dir() cua DirEntry khong theo symlink: thu muc goi la symlink/junction bi bo qua im lang, khong co dong loi. Kiem: tao junction trong <goc>/anh_sang. Sua gon: dung fs::metadata(e.path()).is_dir() hoac bao loi.
+
+--- NHE ---
+N1 goi/mod.rs:71-77 kiem_ten khong chan ky tu dieu khien/xuong dong: ten "a\nb" lam hop chon + tooltip nhieu dong. Them `ten.chars().any(char::is_control)` -> loi.
+N2 ung_dung_chay.rs:92 env::var(..).ok(): gia tri khong phai Unicode rot im lang ve duong mac dinh; XUONG_GOI="" cho Loi voi duong dan rong (lib.rs:76-79). Dung var_os, coi rong = chua dat hoac bao ro.
+N3 kho.rs:101 thu muc goi hop le nhung `goi.toml` la thu muc / thieu: bo qua im lang (khong loi). Co the la y dinh (thu muc rong dang tao); chi can xac nhan.
+N4 goi/mod.rs:149-153 (nhip_kho) tra true ca khi chi co ThayDoi::Loi -> ap() dung lai den/bang chup moi nhip co loi bao; vo hai nhung thua. Tra `td.iter().any(|t| !matches!(t, Loi{..}))`.
+N5 thua ma: do_lot.rs:57 `.take(SO_O_TOI_DA)` + KHOA_MAU 24 chuoi viet tay (do_lot.rs:30-35) chi de phong BangMau pub >24 o (ca khong xay ra tu kho; doc() chan 24) - chap nhan duoc vi chi so mang, nhung co the sinh khoa bang format!; goi/mau.rs GoiMau mot truong `o` (lop boc dung mot cho); `[..]` thua trong ngoai_hinh_bang.rs:29-37; kho.rs:30 `nhung` sao chep chuoi (co the giu &'static str neu doi chu ky mo).
+N6 DA BIET: ngoai_hinh_bang.rs:37 hang "Mau toc" dung bang may (long may) + mac dinh LONG_MAY_MAC_DINH, khong dung bang toc (co tu truoc). Xac nhan, dung ghi chu o dong 36.
+N7 kho.rs:~118 doc_tep tin `co` luc stat; tep lon len >1 MiB giua stat va read van doc (khong hai).
+Khong co tep .rs nao trong phan nay >300 dong (kho.rs 182, lib.rs 91, goi/mod.rs 183, goi/mau.rs 114, goi/anh_sang.rs 104, gia.rs 235) va khong ham >100 dong.
+
+--- DA KIEM, KHONG LOI ---
+- Hang doc: den: NaN/inf/am/thieu-thua phan tu/khoa la/ten rong, 41 ky tu, toan dau cach/0 va 9 den/huong 0 hoac qua lon (normalize_or_zero) deu bi chan, thong diep neu khoa. Mau: 0 o/25 o/rgb khac 3 so/ngoai 0..1/NaN/ma goi la/o da ngoai vung da deu bi chan. TOML co BOM/CRLF/so nguyen cho f32 deu doc duoc.
+- Luat chay: goi den dang chon bi xoa -> deu (anh_sang.rs ap); goi mau doi chi doi chup Arc, RGB nhan vat giu (mau.rs ap + ung_dung_xem.rs:67-68); xem bi thay khoi o ung_dung.rs:190, ung_dung_ghep.rs:21, ung_dung_mo.rs:85 deu giu goc_nhin bang mem::take; bang_mau duoc gan lai moi khung nen khong mat.
+- UI: chon bang chia theo gia tri RGB khong theo chi so -> bang ngan lai khong tran; chunks(8) cho toi 3 dong; chon_toc va do_lot dung horizontal_wrapped; hop Anh sang 0 muc chi hien ma; ten 40 ky tu: popup tu gian.
+- Hieu nang: khi khong co thu muc goi, nhip() thoat ngay (kho.rs:~85); khi co: 1 read_dir + 1 stat moi goi moi 0,5 s, khong doc lai neu dau khong doi; moi khung chi them 1 Arc::clone + so sanh Instant. goc_nhin.ve them 1 phep find tren <=vai muc moi khung (truoc do da format! moi khung).
+
+--- 3 HANH VI QUAN TRONG NHAT CHUA CO TEST ---
+T1 Kho: hong da bao -> sua thanh hong KIEU KHAC -> bao lan hai dung mot lan; thu muc <goc>/<loai> chua co luc mo roi xuat hien / bien mat; goi dia che nhung bi sua hong luc chay (giu ban dia tot, khong ro ve nhung); tep >1 MiB luc chay; hai lan sua cung kich thuoc.
+T2 App: den dang chon va bang_mau con nguyen sau moi_ghep / doi_nguon (ung_dung_ghep.rs:21, ung_dung_mo.rs:85) - chi toc/do co test doi_nguon (goi_toc.rs:114).
+T3 Giao dien voi du lieu bien dong: bang 24 o (do_lot KHOA_MAU[23], chunks(8) cua ngoai_hinh_bang, chon_toc) khong tran; hop Anh sang voi ten dai 40 ky tu / hai ten trung / 0 muc; dung_app voi XUONG_GOI tro cho khong co (chi tim_goc co test, dong ghi_loi o ung_dung_chay.rs:93-96 khong).

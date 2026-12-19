@@ -1,0 +1,153 @@
+id = "TOC-2.7"
+ket_luan = "dat"
+vong = 5
+ngay = "2026-12-13"
+nguoi_kiem = "agent kiểm độc lập v4 (không phải tác giả); đánh số vong = 5 vì file đã có vòng 4 (2026-12-12)"
+lenh = [
+  "bash _thu/vai/cargo_2khe.sh test --offline -p xuong-lo-xo --no-fail-fast  (debug, toàn bộ: xanh, gồm doi_chieu_vang 3 passed)",
+  "bash _thu/vai/cargo_2khe.sh test --offline -p xuong-toc -p xuong-va-cham --no-fail-fast (debug, toàn bộ: xanh)",
+  "bash _thu/vai/cargo_2khe.sh test --offline -p xuong-lo-xo --release --test buoc_toc_do --test buoc_loc -- --ignored --nocapture  (đúng phần release của cổng; 3 lần, làm nóng bằng --no-run trước)",
+  "bash _thu/vai/cargo_2khe.sh run --offline -p xuong-kiem -- cong --mien toc  (TOC-2.7: ĐẠT, 5,58 s; cả miền 23 đạt / 1 trượt là TOC-1.4, ngoài phạm vi)",
+]
+ly_do = """ĐẠT. Số tự đo, min 5 lượt (ngưỡng 0,2 ms/khung). buoc_loc (40x8, 84 hình): lần 1 0,1194 [0,1235 0,1202 0,1194 0,1256 0,1197]; lần 2 0,1183; lần 3 0,1206. buoc_toc_do (40x8x12, chân tóc ngoài collider): lần 1 0,1156; lần 2 0,1158; lần 3 0,1198. Tải máy trước mỗi lần: tiến trình cargo/rustc/link = 4 (nền cố định, không phải của tôi), CPU tổng chụp lúc ngắn 42/99/97 % (gồm chính test vừa khởi động; 0-65 % ngay sau). Băm bit đuôi cuối trùng cả 3 lần: buoc_loc vét cạn = pha rộng = b4ffefb13261c229 (lọc không đổi bit); buoc_toc_do 5 lượt cùng 9c7f4c474ba61c02, ca nặng b5540624b1645071. Golden doi_chieu_vang xanh (3 passed; kết quả mô phỏng không đổi). Cổng TOC-2.7 ĐẠT mã thoát 0. SOÁT MÃ: test vẫn đo đúng 40 chuỗi x 8 khớp x 12 collider (3000 khung, làm nóng 120) và 40x8x84 hình; ngưỡng `< 0.2` giữ nguyên, assert min 5 lượt đúng chữ tiêu chuẩn; ca nặng 0,168-0,191 vẫn < 0,2. Lọc gần (loc_gan/va_cham_gan): chỉ bỏ hình có khoảng cách > l0 + r_cham + lề (chắc chắn không chạm); đường lấn dùng vùng thêm 0,05 m và nếu day_ra_dem đẩy điểm ra xa hơn l0+0,05-1e-4 thì bỏ kết quả, chạy lại va_cham_khop_d trên cả nhóm (đường lùi đúng); danh sách <= IT_HINH=4 hình hoặc tràn 128 hình thì dùng đường cũ. Không có TAM_DO, không unsafe, file lớn nhất src 217 dòng, test 131 dòng, hàm < 100 dòng."""
+ghi_chu = """
+- Biên an toàn: số xấu nhất 0,1206 so ngưỡng 0,2 -> dư ~40 % (vòng 4 dư 22 %); ca nặng không chấm 0,191 vẫn dưới 0,2.
+- Máy dùng chung có nền LDPlayer + python của người dùng (không đụng); cargo/rustc nền 4 tiến trình trong cả 3 lần.
+- Soi test: lượt tốc độ chỉ chặn ở release (cfg!(debug_assertions)); ca đo chỉ chạy khi chạy --ignored (cổng có --ignored). Test nội tại không phụ thuộc file tóc.
+- TOC-1.4 trượt trong cổng miền (mã thoát 101, 14,2 s): ngoài phạm vi kiểm này, không phải do hai mục.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "không sửa mã/test/cổng/ngưỡng; số tự đo; nhật ký thô: _thu/kiem_v4/ (t27_*.log, tong.log, cong.log)."
+
+[so_do]
+nguong_ms = 0.2
+buoc_loc_min_ms_3_lan = [0.1194, 0.1183, 0.1206]
+buoc_toc_do_min_ms_3_lan = [0.1156, 0.1158, 0.1198]
+ca_nang_ms_khong_cham = [0.1725, 0.1680, 0.1910]
+tien_trinh_cargo_rustc = 4
+cpu_phan_tram_truoc_moi_lan = [42, 99, 97]
+bam_buoc_loc = "b4ffefb13261c229"
+bam_buoc_toc_do = "9c7f4c474ba61c02"
+cong_ma_thoat = 0
+bien_do_so_nguong_pham_tram = 40
+
+# ==== VONG TRUOC (giu lai, da comment de khong trung khoa) ====
+# id = "TOC-2.7"
+# ket_luan = "dat"
+# vong = 4
+# ngay = "2026-12-12"
+# nguoi_kiem = "agent kiểm độc lập đợt 9 (không phải tác giả)"
+# lenh = [
+#   "target\\debug\\xuong-kiem.exe cong --mien toc --muc TOC-2.7 --json  (cổng: cargo test --offline -p xuong-lo-xo --test doi_chieu_vang && cargo test --offline -p xuong-lo-xo --release --test buoc_toc_do --test buoc_loc -- --ignored; doc = ma_thoat; 1 lượt làm nóng + 3 lượt hợp lệ, tất cả mã thoát 0)",
+#   "bash cargo_xh.sh test --offline -p xuong-lo-xo --release --test buoc_toc_do --test buoc_loc -- --ignored --nocapture  (lệnh bên trong cổng + --nocapture, để đọc số ms; 3 lượt hợp lệ)",
+# ]
+# ly_do = """ĐẠT. Luật đạt (không đổi so với biên bản vòng 3): cổng TOC-2.7 (kiem/cong/toc.toml:110-114) = test doi_chieu_vang (golden) && buoc_toc_do + buoc_loc release --ignored; doc = ma_thoat. Tốc độ chấm bằng assert min 5 lượt < 0,2 ms/khung: buoc_toc_do.rs:115-124 (cảnh 40x8x12 collider, chân tóc ngoài collider, 3000 khung, làm nóng 120) và buoc_loc.rs:114-125 (40x8, 84 hình, pha rộng min 5 lượt). Ngưỡng `< 0.2` và cách chấm (min 5 lượt, ca nặng chân tóc sâu không chấm) khớp mô tả vòng 3; không có git nên đối chiếu bằng chữ biên bản. Kiểm lại: 3 lượt cổng hợp lệ (<= 4 tiến trình cargo/rustc trước và sau) đều mã thoát 0; JSON cổng không có số ms (do_duoc = null) nên chạy thêm đúng lệnh bên trong: 3 lượt hợp lệ, min buoc_loc 0,1544 / 0,1555 / 0,1547 ms, min buoc_toc_do 0,1553 / 0,1527 / 0,1524 ms, đều < 0,2. Có 1 lượt bên trong bị bỏ (tiến trình sau = 5 > 4; số của nó cũng < 0,2: 0,1559 / 0,1537). 5 lượt của tác giả lúc 17:55 (4->4 tiến trình, mã thoát 0) khớp. Vòng 3 trượt (0,1892-0,2148) là do máy bận 9-14 tiến trình, CPU 100 %."""
+# ghi_chu = """
+# - Biên độ: max trong các số min hợp lệ 0,1555 ms so ngưỡng 0,2 -> dư ~22 %; 5 lượt trong từng lần dao động 0,152-0,171 ms. Không sát ngưỡng khi máy rảnh (<= 4 tiến trình).
+# - Rủi ro trượt oan: dưới tải nền nặng (9-14 tiến trình cargo/rustc, CPU 100 %) vòng 3 đo 0,19-0,22 ms, tức vẫn có thể trượt oan lúc máy bận; mã không chậm đi. Ca nặng (chân tóc sâu trong collider, không chấm) 0,235-0,237 ms > 0,2, không chặn nhưng là dư địa mỏng nếu tiêu chí bị hiểu rộng.
+# - JSON cổng không ghi số ms; số ms lấy từ chạy lệnh bên trong với --nocapture.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không sửa mã/test/cổng/ngưỡng; số tự đo; gate 3/3 mã thoát 0 khi <= 4 tiến trình."
+
+# [so_do]
+# nguong_ms = 0.2
+# cong_ma_thoat_3_luot_hop_le = [0, 0, 0]
+# cong_gio = ["18:01:58..18:02:21 (tt 3->0)", "18:02:21..18:02:29 (tt 0->3)", "18:02:29..18:02:51 (tt 3->2)"]
+# trong_buoc_loc_min_ms_3_luot = [0.1544, 0.1555, 0.1547]
+# trong_buoc_toc_do_min_ms_3_luot = [0.1553, 0.1527, 0.1524]
+# trong_ca_nang_ms_khong_cham = [0.2370, 0.2372, 0.2351]
+# trong_gio = ["18:02:56..18:03:04 (tt 2->2)", "18:03:05..18:03:13 (tt 2->2)", "18:03:52..18:04:00 (tt 0->4)"]
+# tac_gia_17_55_5_luot = "tt 4->4, mã thoát 0, 8,0-8,3 s mỗi lượt, cổng đạt"
+# bien_do_so_nguong_pham_tram = 22
+# tien_trinh_toi_da_cho_phep = 4
+
+# ==== VONG 3 (truot, giu lai) ====
+# id = "TOC-2.7"
+# ket_luan = "truot"
+# vong = 3
+# ngay = "2026-12-12"
+# nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả)"
+# lenh = [
+#   "cargo test --offline -p xuong-lo-xo --test doi_chieu_vang (3 passed, 2 ignored) && cargo test --offline -p xuong-lo-xo --release --test buoc_toc_do --test buoc_loc -- --ignored --nocapture  (đúng lệnh cổng toc.toml, chạy 3 lần; 5 lượt, assert lấy MIN 5 lượt)",
+#   "cargo test --offline -p xuong-lo-xo -p xuong-toc -p xuong-va-cham --no-fail-fast  (debug: toàn bộ ok, 0 failed)",
+# ]
+# ly_do = """TRƯỢT (máy bận, 9–14 tiến trình cargo/rustc, CPU 100 % trong cả 3 lần), chờ đo lại lúc máy rảnh. Đã chờ ~13 phút (tối thiểu thấy 10 tiến trình cargo, không có lúc nào <= 2) rồi đo. SOÁT TEST: buoc_toc_do.rs (dòng 114–124) và buoc_loc.rs (dòng 113–125) chỉ đổi cách lấy số: cũ một lượt -> mới min 5 lượt; ngưỡng giữ `< 0.2` ms, nội dung đo (cảnh 40x8x12 / 40x8x84, 3000 khung, ca nặng không chấm) không đổi so với mô tả vòng 1–2 (không có git để diff nguyên văn; đối chiếu bằng chữ biên bản). SỐ ĐO (min trong ngoặc): buoc_loc (84 hình): lần 1 [0.2010, 0.2017, 0.2006, 0.2005, 0.2006] min 0.2005 -> TRƯỢT (0.2005 >= 0.2), 13–14 tiến trình; lần 2 [0.2059, 0.1981, 0.1938, 0.1983, 0.1956] min 0.1938 ĐẠT, 9 tiến trình; lần 3 [0.1925, 0.2023, 0.1934, 0.1892, 0.1949] min 0.1892 ĐẠT, 14 tiến trình. buoc_toc_do (40x8x12 chân tóc ngoài collider): lần 1 KHÔNG CHẠY (cổng && dừng vì buoc_loc trượt trước); lần 2 [0.2330, 0.2187, 0.2173, 0.2148, 0.2204] min 0.2148 TRƯỢT, 12 tiến trình; lần 3 [0.2212, 0.2230, 0.2202, 0.2179, 0.2131] min 0.2131 TRƯỢT, 11 tiến trình. Ca nặng (chân tóc sâu, không chấm): 0.3346 / 0.3077 ms. So vòng 2 (0.1658 ms trung vị, CPU tới 93 %): chậm hơn ~28 % khi CPU 100 % và nhiều tiến trình biên dịch cùng chạy; 5 lượt trong cùng lần rất sát nhau (dao động < 8 %) nên là tải nền kéo dài chứ không phải nhiễu nhất thời. Kết luận: trượt (máy bận, 9–14 tiến trình), chờ đo lại lúc máy rảnh; không kết luận được là mã chậm đi. Cổng doi_chieu_vang (phần đối chiếu golden) xanh 3/3 lần."""
+# ghi_chu = """
+# - Cách lấy số mới (min 5 lượt) vẫn nhạy với tải nền: dưới tải 100 % cả 5 lượt đều cao, min không cứu được.
+# - Cổng nối bằng && nên khi buoc_loc trượt thì buoc_toc_do không chạy (lần 1 thiếu số buoc_toc_do).
+# - Không đề nghị nới ngưỡng.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không sửa mã/test/cổng; số tự đo; cargo test -p xuong-lo-xo -p xuong-toc -p xuong-va-cham (debug) xanh toàn bộ."
+#
+# [so_do]
+# buoc_loc_min_ms_3_lan = [0.2005, 0.1938, 0.1892]
+# buoc_toc_do_min_ms_lan_2_3 = [0.2148, 0.2131]
+# ca_nang_ms_lan_2_3 = [0.3346, 0.3077]
+# tien_trinh_cargo_rustc_3_lan = ["13-14", "9-12", "11-14"]
+# cpu_phan_tram = 100
+# nguong_ms = 0.2
+# cach_lay_so = "cu: mot luot -> moi: min 5 luot"
+
+# ==== VONG CU (giu lai, khong phan tich) ====
+# id = "TOC-2.7"
+# ket_luan = "dat"
+# vong = 2
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+# lenh = [
+#   "cargo test --offline -p xuong-lo-xo --release --test buoc_toc_do --no-run; chạy exe test 7 lần với --ignored --nocapture (tải CPU 4–93 %); chỉ chấm PHẦN TỐC ĐỘ (phần đối chiếu golden: đã kiểm vòng 1, không đổi)",
+# ]
+# ly_do = """ĐẠT phần tốc độ: ca 40 chuỗi×8 khớp×12 collider, chân tóc ngoài collider, 3000 khung: 0,1693 / 0,1667 / 0,1658 / 0,1669 / 0,1637 / 0,1655 / 0,1642 ms/khung (trung vị 0,1658, max 0,1693) < 0,2 — ổn định kể cả khi CPU 93 %. Tác giả thấy 0,169–0,211 do lượt đo lúc tải 68–85 %. Ghi chú ngoài ca chấm: ca 'chân tóc SÂU trong collider' (ca nặng, không có trong chữ tiêu chí) 0,2346–0,2422 ms (trung vị 0,2364) > 0,2: không chặn nhưng là dư địa mỏng nếu bị hiểu rộng."""
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không đọc lại; chỉ đo tốc độ trên exe test của tác giả (1 luồng)."
+#
+# [so_do]
+# buoc_ms_ngoai_collider = [0.1693, 0.1667, 0.1658, 0.1669, 0.1637, 0.1655, 0.1642]
+# trung_vi_ngoai_ms = 0.1658
+# buoc_ms_ca_nang = [0.2422, 0.2406, 0.2394, 0.2364, 0.2363, 0.2352, 0.2346]
+#
+# id = "TOC-2.7"
+# ket_luan = "dat"
+# vong = 1
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "OPENBLAS_NUM_THREADS=1 python xuong/vang_py/sinh_toc.py --ra <tmp>.npz: sha256 trùng golden (acfc8413...e87b) => golden tái tạo bit-chính-xác",
+#   "cargo test -p xuong-lo-xo --release --test doi_chieu_vang -- --nocapture --include-ignored --test-threads=1",
+#   "cargo test -p xuong-lo-xo --release --test buoc_toc_do -- --ignored --nocapture (3 lần) + bin nháp lx_toc (scratchpad kiem_dot_5/toc) đo cả buoc và buoc_dac_ta, cảnh 40 chuỗi x 8 khớp x 12 collider",
+# ]
+# ly_do = """ĐẠT, NHƯNG tiêu chí độ lệch chỉ thoả bằng chế độ buoc_dac_ta (va chạm đúng đặc tả), KHÔNG phải bước mặc định buoc. (i) Đọc chéo sinh_toc.py + KHOA_lo_xo.md với VRMC_springBone-1.0 / three-vrm theo hiểu biết công khai của tôi: đúng thuật toán tham chiếu: Verlet với quán tính (cur - prev)(1 - dragForce); stiffness theo xoay cha HIỆN TẠI x xoay nghỉ x trục nghỉ, nhân dt; trọng lực gravityDir*gravityPower*dt; chiếu về độ dài đốt; va chạm điểm đuôi với collider cầu/viên nang (bán kính collider + hitRadius), đẩy rồi chiếu lại độ dài ngay sau từng collider; xoay khớp bằng setFromUnitVectors nhân q nghỉ; khởi tạo cur = prev = đuôi ở tư thế nghỉ. Điểm tự chọn (tác giả đã ghi minh bạch #1-12): thứ tự collider tăng dần và không lặp (còn thâm nhập dư tới 1,03 cm), hitRadius lấy của khớp đầu đốt, khớp cuối không mô phỏng và không có đuôi ảo (three-vrm có xử lý đuôi cho khớp cuối khác), không center/scale, dt = 1/60 cố định, stiffness không chuẩn hoá theo độ dài đốt (đúng three-vrm), va chạm chỉ xét điểm đuôi không xét thân đốt. Không thấy điểm nào trái đặc tả; các lựa chọn là cái đặc tả để ngỏ. (ii) Đối chiếu Rust vs lo_xo.npz (f32 Rust vs f64 golden): buoc_dac_ta chạy tự do 600 bước: max 4,20e-7 m (bước 23), 9,7e-6 rad; tại bước 300: 4,03e-7 m (< 1e-4); một bước từ vàng chuỗi không chạm: 2,63e-7 m (1016 ca); chuỗi có chạm: 3,13e-7 m (1384 ca), số lần đẩy khớp golden 0/600 bước lệch. Bước mặc định buoc (va chạm Rust chặt hơn đặc tả): tại bước 300 5,71e-4 m (> 1e-4: KHÔNG đạt), max 0,1214 m ở bước 392; một bước từ vàng ca có chạm 2,77e-2 m. => Tiêu chí 'lệch < 1e-4 m sau 300 bước' đạt trong chế độ buoc_dac_ta (4,0e-7 m) và không đạt ở chế độ mặc định. (iii) Tốc độ 40 chuỗi x 8 khớp x 12 collider (chữ < 0,2 ms/khung): buoc mặc định 0,132-0,165 ms (chân tóc ngoài collider; 3 lần: 0,1645 / 0,1511 / 0,1535 từ test tác giả và 0,134 / 0,132 / 0,133 từ bin của tôi) và 0,184-0,229 ms ở ca nặng (chân tóc sâu trong collider: 0,187 bin của tôi, 0,221-0,229 test tác giả: > 0,2); buoc_dac_ta 0,085 ms ở cả hai ca. Chữ tiêu chí không nêu ca nặng => đạt ở ca thường cả hai chế độ."""
+# ghi_chu = """
+# - Vấn đề thiết kế KHÔNG chặn: ứng dụng dùng buoc mặc định (chặt hơn đặc tả) nên xem trước trong app có thể khác lò xo mà người dùng thấy ở trình xem three-vrm/UniVRM (độ lệch bước 300 tới 5,7e-4 m, tích luỹ tới 12 cm). Nếu mục tiêu của 2.7 là 'giống trình xem khác' thì nên dùng buoc_dac_ta cho xem trước, hoặc ghi nhận khác biệt này vào đặc tả.
+# - buoc_dac_ta nhanh hơn buoc (0,085 vs 0,13-0,19 ms).
+# - Golden do chính tác giả sinh (tuy 'không đọc code Rust'); độc lập với Rust nhưng không độc lập với người viết tiêu chí; tôi không có three-vrm thật để đối chiếu chéo.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: xuong-lo-xo/src lớn nhất tim_ngoai.rs 209, buoc.rs 192; tests/doi_chieu/mod.rs 190, tests/doi_chieu_vang.rs 155; vang_py/sinh_toc.py 273 (không file > 300); lib.rs chỉ khai báo; không todo!; hàm dài nhất < 100 dòng."
+#
+# [so_do]
+# buoc_dac_ta_300_buoc_m = 4.03e-7
+# buoc_dac_ta_600_buoc_max_m = 4.20e-7
+# buoc_mac_dinh_300_buoc_m = 5.71e-4
+# buoc_mac_dinh_600_buoc_max_m = 0.1214
+# nguong_m = 1.0e-4
+# ms_buoc_ngoai_collider = [0.1645, 0.1511, 0.1535, 0.134, 0.132, 0.133]
+# ms_buoc_sau_collider = [0.2289, 0.2213, 0.2209, 0.187, 0.186, 0.184]
+# ms_dac_ta_ngoai_va_sau = 0.085
+# dich_ms = 0.2
+
+[do_2026_12_12_cho_kiem]
+ghi_chu = "số của tác giả, chờ người kiểm độc lập; ket_luan chưa đổi (vẫn truot vòng 3); chưa có vòng mới"
+nguon = "scratchpad\\do_lai2\\toc27\\ (log.txt, luot0..6.json); lệnh cổng xuong-kiem cong --mien toc --muc TOC-2.7 --json"
+nguong = "mã thoát 0 của cổng (test buoc_toc_do/buoc_loc: min 5 lượt < 0,2 ms/khung)"
+so_do = "JSON cổng chỉ ghi trạng thái, mã thoát và giây; KHÔNG có giá trị ms (do_duoc = null)"
+luot_hop_le = [
+  "luot 2: 17:55:25..17:55:33; tiến trình cargo/rustc 4→4; mã thoát 0; cổng đạt; 8,3 s",
+  "luot 3: 17:55:33..17:55:41; tiến trình 4→4; mã thoát 0; cổng đạt; 8,0 s",
+  "luot 4: 17:55:44..17:55:52; tiến trình 4→4; mã thoát 0; cổng đạt; 8,2 s",
+  "luot 5: 17:55:52..17:56:00; tiến trình 4→4; mã thoát 0; cổng đạt; 8,0 s",
+  "luot 6: 17:56:00..17:56:08; tiến trình 4→4; mã thoát 0; cổng đạt; 8,0 s",
+]
+luot_khong_hop_le = ["luot 0 (6→6 tiến trình) và luot 1 (6→6): mã thoát 0, cổng đạt, không dùng"]

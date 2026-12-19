@@ -1,0 +1,17 @@
+//! xuong-xem [file.glb]: mở cửa sổ xem, tự nạp lại khi file đổi. Không có file thì hiện nhân vật giả.
+
+use std::path::PathBuf;
+use xuong_xem::ung_dung::XemNhanVat;
+
+fn main() {
+    let doi_so: Vec<String> = std::env::args().skip(1).collect();
+    if doi_so.iter().any(|a| a == "-h" || a == "--help") {
+        println!("dùng: xuong-xem [file.glb]\n  Mở cửa sổ xem 3D, gắn da bằng CPU (không giới hạn số xương mỗi đỉnh).\n  File được theo dõi: có bản mới là tự nạp lại. Không có file: hiện nhân vật giả.");
+        return;
+    }
+    let tep = doi_so.first().map(PathBuf::from);
+    if let Err(loi) = xuong_xem::ve::chay(Box::new(XemNhanVat::moi(tep))) {
+        eprintln!("LỖI: {loi}");
+        std::process::exit(1);
+    }
+}

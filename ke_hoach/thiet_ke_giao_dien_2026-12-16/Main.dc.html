@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xưởng nhân vật – màn hình chính</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/smartlog/colors_and_type.css">
+<link rel="stylesheet" href="ds/smartlog/fonts.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+input[type=range]{accent-color:#6F7BFF;width:100%;height:20px}
+button{min-height:32px}
+@media (min-width:900px){.goc{height:100vh}.hang{flex-wrap:nowrap!important}.cot>*,.cot>*>*{flex-shrink:0}}
+</style>
+</helmet>
+<div data-theme="dark" class="goc" style="color-scheme: dark; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-family: var(--font-body);">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4); background: var(--surface); border-bottom: 1px solid var(--line-3);">
+<h1 class="ds-h4" style="font-family: var(--font-display); font-weight: 600;">Xưởng nhân vật</h1>
+<span class="ds-xs" style="padding: 2px var(--sp-2); border: 1px solid var(--line-3); border-radius: var(--r-1);">antonia_e · chưa lưu</span>
+<div style="flex-grow: 1;"></div>
+<button class="ds-sm" style="padding: var(--pad-btn-y) var(--pad-btn-x); border: 1px solid var(--line-3); border-radius: var(--r-2); color: var(--ink);">Mở</button>
+<button class="ds-sm" style="padding: var(--pad-btn-y) var(--pad-btn-x); border: 1px solid var(--line-3); border-radius: var(--r-2); color: var(--ink);">Lưu</button>
+<button class="ds-sm" style="padding: var(--pad-btn-y) var(--pad-btn-x); border: 1px solid var(--line-3); border-radius: var(--r-2); color: var(--ink);">Hoàn tác</button>
+<button class="ds-sm" style="padding: var(--pad-btn-y) var(--pad-btn-x); border-radius: var(--r-2); background: var(--accent); color: #fff; font-weight: 600;">Xuất tệp…</button>
+</header>
+
+<div class="hang" style="flex: 1 1 0; display: flex; flex-wrap: wrap; min-height: 0; width: 100%; border-radius: 5px;">
+
+<nav aria-label="Các bước" style="flex: 0 0 212px; overflow-y: auto; display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-3) var(--sp-2); background: var(--surface-2); border-right: 1px solid var(--line-3);">
+<span class="ds-micro" style="padding: 0 var(--sp-2) var(--sp-1); color: var(--ink-2); letter-spacing: 0.08em;">Các bước</span>
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+<button onClick="{{ t.chon }}" aria-pressed="{{ t.dang }}" style="{{ t.kieu }}">
+<span style="font-family: var(--font-mono); font-size: var(--fs-xs); width: 16px;">{{ t.so }}</span>
+<span style="flex-grow: 1; text-align: left;">{{ t.ten }}</span>
+<span class="ds-xs" style="color: var(--ink-2);">{{ t.phu }}</span>
+</button>
+<sc-if value="{{ t.mo }}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Các mục của Dáng người" style="display: flex; flex-direction: column; gap: 2px; margin: 0 0 var(--sp-2) 20px; padding-left: var(--sp-2); border-left: 1px solid var(--line-3);">
+<sc-for list="{{ t.con }}" as="c" hint-placeholder-count="7">
+<button onClick="{{ c.chon }}" aria-pressed="{{ c.dang }}" style="{{ c.kieu }}">
+<span style="flex-grow: 1; text-align: left;">{{ c.ten }}</span>
+<span aria-hidden="true" style="{{ c.cham }}"></span>
+<span class="ds-xs" style="color: var(--ink-2); font-family: var(--font-mono);">{{ c.so }}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</sc-for>
+</nav>
+
+<section aria-label="Bảng điều khiển" class="cot" style="flex: 1 1 340px; max-width: 400px; display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4); background: var(--surface); border-right: 1px solid var(--line-3); overflow-y: auto;">
+
+<sc-if value="{{ laDang }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: var(--sp-3);">
+<div style="display: flex; align-items: flex-end; gap: var(--sp-2);">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px;">
+<span class="ds-xs" style="color: var(--ink-2);">Dáng người</span>
+<h2 class="ds-h3">{{ mucTen }}</h2>
+</div>
+<button onClick="{{ datLai }}" class="ds-xs" style="padding: 0 var(--sp-2); border: 1px solid var(--line-3); border-radius: var(--r-2); color: var(--ink);">{{ nutDatLai }}</button>
+</div>
+<label class="ds-xs" for="tim">Tìm trong mọi mục</label>
+<input id="tim" type="search" value="{{ q }}" onChange="{{ timKiem }}" placeholder="ví dụ: vai, eo, chân" class="ds-sm" style="margin-top: -8px; height: 36px; padding: var(--pad-input-y) var(--pad-input-x); background: var(--surface-2); border: 1px solid var(--line-3); border-radius: var(--r-2); color: var(--ink);">
+<label class="ds-sm" style="display: flex; align-items: center; gap: var(--sp-2); min-height: 32px;">
+<input type="checkbox" checked="{{ chiDaChinh }}" onChange="{{ batLoc }}" style="width: 16px; height: 16px; accent-color: #6F7BFF;">
+<span style="flex-grow: 1;">Chỉ hiện thanh đã chỉnh</span>
+<span class="ds-xs" style="font-family: var(--font-mono);">{{ soDaChinh }}</span>
+</label>
+
+<sc-if value="{{ phang }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column;">
+<sc-for list="{{ thanh }}" as="c" hint-placeholder-count="10">
+<label style="display: grid; grid-template-columns: 8px 124px 1fr 44px; align-items: center; gap: var(--sp-2); min-height: 34px;">
+<span aria-hidden="true" style="{{ c.cham }}"></span>
+<span class="ds-sm" title="{{ c.goi }}">{{ c.ten }}</span>
+<input type="range" min="{{ c.nho }}" max="{{ c.lon }}" value="{{ c.num }}" onChange="{{ c.doi }}" onPointerMove="{{ c.qua }}">
+<span class="ds-xs" style="{{ c.kieuSo }}">{{ c.so }}</span>
+</label>
+</sc-for>
+<sc-if value="{{ rong }}" hint-placeholder-val="{{ false }}">
+<p class="ds-xs" style="padding: var(--sp-3) 0;">Không có thanh nào khớp. Xoá ô tìm hoặc bỏ lọc để xem lại đủ thanh.</p>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ coPhan }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; border: 1px solid var(--line-3); border-radius: var(--r-3); overflow: hidden;">
+<sc-for list="{{ phan }}" as="n" hint-placeholder-count="3">
+<div style="border-bottom: 1px solid var(--line-3);">
+<button onClick="{{ n.bat }}" aria-expanded="{{ n.mo }}" class="ds-sm" style="width: 100%; display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); min-height: 40px; color: var(--ink); background: var(--surface-2);">
+<span style="width: 12px; font-family: var(--font-mono);">{{ n.dau }}</span>
+<span style="flex-grow: 1; text-align: left;">{{ n.ten }}</span>
+<span class="ds-xs" style="font-family: var(--font-mono);">{{ n.so }}</span>
+</button>
+<sc-if value="{{ n.mo }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; padding: var(--sp-2) var(--sp-3);">
+<sc-for list="{{ n.thanh }}" as="c" hint-placeholder-count="4">
+<label style="display: grid; grid-template-columns: 8px 124px 1fr 44px; align-items: center; gap: var(--sp-2); min-height: 34px;">
+<span aria-hidden="true" style="{{ c.cham }}"></span>
+<span class="ds-sm" title="{{ c.goi }}">{{ c.ten }}</span>
+<input type="range" min="{{ c.nho }}" max="{{ c.lon }}" value="{{ c.num }}" onChange="{{ c.doi }}" onPointerMove="{{ c.qua }}">
+<span class="ds-xs" style="{{ c.kieuSo }}">{{ c.so }}</span>
+</label>
+</sc-for>
+<sc-if value="{{ n.con }}" hint-placeholder-val="{{ true }}">
+<button class="ds-xs" style="align-self: flex-start; color: var(--accent-on-dark);">Hiện cả {{ n.so }} thanh</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ laAo }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--sp-3);">
+<h2 class="ds-h3">Quần áo</h2>
+<sc-for list="{{ boAo }}" as="b" hint-placeholder-count="3">
+<button onClick="{{ b.chon }}" aria-pressed="{{ b.dang }}" style="{{ b.kieu }}">
+<span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1; text-align: left;">
+<span class="ds-sm" style="font-weight: 600;">{{ b.ten }}</span>
+<span class="ds-xs">{{ b.phu }}</span>
+</span>
+<span class="ds-xs" style="color: var(--ink);">{{ b.nhan }}</span>
+</button>
+</sc-for>
+<div role="status" style="display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--pad-callout-y) var(--pad-callout-x); background: var(--surface-2); border: 1px solid var(--line-3); border-radius: var(--r-3);">
+<span class="ds-sm">Đang mặc {{ tenAo }} · bước 3 / 5</span>
+<div style="height: 6px; background: var(--surface-4); border-radius: var(--r-full);"><div style="width: 58%; height: 6px; background: var(--accent-on-dark); border-radius: var(--r-full);"></div></div>
+<span class="ds-xs">Vẫn xoay và chỉnh được trong lúc chờ.</span>
+</div>
+<button class="ds-sm" style="align-self: flex-start; padding: var(--pad-btn-y) var(--pad-btn-x); border: 1px solid var(--line-3); border-radius: var(--r-2); color: var(--ink);">Cởi hết</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ laKhac }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: var(--sp-3);">
+<h2 class="ds-h3">{{ khac.ten }}</h2>
+<p class="ds-xs">{{ khac.moTa }}</p>
+<div style="display: flex; flex-direction: column; border: 1px solid var(--line-3); border-radius: var(--r-3); overflow: hidden;">
+<sc-for list="{{ khac.muc }}" as="m" hint-placeholder-count="4">
+<label class="ds-sm" style="display: flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding: 0 var(--sp-3); border-bottom: 1px solid var(--line-3);">
+<input type="checkbox" defaultChecked="{{ m.bat }}" style="width: 16px; height: 16px; accent-color: #6F7BFF;">
+<span style="flex-grow: 1;">{{ m.ten }}</span>
+<span class="ds-xs">{{ m.phu }}</span>
+</label>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</section>
+
+<main style="flex: 999 1 560px; min-width: 0; min-height: 520px; display: flex; flex-direction: column;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line-3);">
+<span class="ds-xs">Góc nhìn</span>
+<button class="ds-xs" style="padding: 0 var(--sp-3); border: 1px solid var(--accent-on-dark); border-radius: var(--r-2); color: var(--ink);">Trước</button>
+<button class="ds-xs" style="padding: 0 var(--sp-3); border: 1px solid var(--line-3); border-radius: var(--r-2); color: var(--ink);">Bên</button>
+<button class="ds-xs" style="padding: 0 var(--sp-3); border: 1px solid var(--line-3); border-radius: var(--r-2); color: var(--ink);">Sau</button>
+<button class="ds-xs" style="padding: 0 var(--sp-3); border: 1px solid var(--line-3); border-radius: var(--r-2); color: var(--ink);">Vừa khung</button>
+<div style="flex-grow: 1;"></div>
+<label class="ds-xs" style="display: flex; align-items: center; gap: var(--sp-1); min-height: 32px;"><input type="checkbox" style="width: 16px; height: 16px;">Khung dây</label>
+<label class="ds-xs" style="display: flex; align-items: center; gap: var(--sp-1); min-height: 32px;"><input type="checkbox" style="width: 16px; height: 16px;">Hiện xương</label>
+</div>
+<div role="img" aria-label="Khung nhìn 3D của nhân vật" style="flex-grow: 1; position: relative; display: flex; align-items: flex-end; justify-content: center; background: var(--surface-3); overflow: hidden;">
+<svg aria-hidden="true" viewBox="0 0 200 420" style="height: 86%; max-height: 640px;" fill="none" stroke="#9aa5b5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="100" cy="400" rx="78" ry="12" fill="#212a3a" stroke="none"></ellipse>
+<circle cx="100" cy="38" r="22"></circle>
+<path d="M100 60v20M70 84h60l-6 78 10 46H66l10-46z"></path>
+<path d="M70 86 40 150l-6 60M130 86l30 64 6 60"></path>
+<path d="M78 208l-4 96 2 92M122 208l4 96-2 92"></path>
+</svg>
+<span class="ds-xs" style="position: absolute; left: var(--sp-3); top: var(--sp-3);">Kéo chuột để xoay · lăn để phóng to</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-3); background: var(--surface); border-top: 1px solid var(--line-3);">
+<button onClick="{{ batPhat }}" class="ds-sm" style="width: 72px; border-radius: var(--r-2); background: var(--accent); color: #fff; font-weight: 600;">{{ nutPhat }}</button>
+<label class="ds-xs" for="clip">Đoạn</label>
+<select id="clip" class="ds-sm" style="height: 32px; padding: 0 var(--sp-2); background: var(--surface-2); border: 1px solid var(--line-3); border-radius: var(--r-2); color: var(--ink);"><option>Đi bộ</option><option>Đứng</option></select>
+<div style="flex: 1 1 200px;"><input type="range" min="0" max="100" defaultValue="32" aria-label="Vị trí trong đoạn"></div>
+<span class="ds-xs" style="font-family: var(--font-mono);">0.34 / 1.07 s</span>
+</div>
+</main>
+</div>
+
+<footer class="ds-xs" style="display: flex; flex-wrap: wrap; gap: var(--sp-5); padding: var(--sp-1) var(--sp-4); background: var(--surface-2); border-top: 1px solid var(--line-3);">
+<span style="color: var(--ok);">Sẵn sàng</span>
+<span>36.030 đỉnh · 54 xương</span>
+<div style="flex-grow: 1;"></div>
+<span>Hoàn tác được 1 bước</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { tab: 'dang', muc: 'chinh', q: '', loc: false, mo: 0, ao: 'chien', phat: false, gt: { cao: 172, 'Hông rộng': 35, 'Eo hẹp': 130 } }; }
+renderVals() {
+const s = this.state;
+const nut = (dang) => 'display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border-radius:6px;font-size:13.5px;color:#e7ecf3;' + (dang ? 'background:#212a3a;border:1px solid #6F7BFF;font-weight:600;' : 'border:1px solid transparent;');
+const ds = [['dang','Dáng người',''],['ao','Quần áo','1 bộ'],['toc','Tóc','1 kiểu'],['mat','Biểu cảm',''],['dong','Chuyển động',''],['xuong','Xương','']];
+const goc = [['cao','Chiều cao'],...['Rộng vai','Ngực to','Eo hẹp','Hông rộng','Chân dài','Tay dài','Săn chắc','Mũm mĩm','Gầy','Đầu to'].map((t) => [t, t])];
+const muc = [
+['chinh','Thanh chính',11,[]],
+['mat','Đầu và mặt',499,[['Mắt và mày',122,['Cỡ mắt','Mắt rộng ngang','Khoảng cách hai mắt','Mắt xếch']],['Mũi',52,['Mũi dài','Sống mũi cao','Mũi hẹp','Mũi phẳng']],['Môi và miệng',76,['Môi rộng','Môi nhỏ','Miệng cong','Viền môi thả lỏng']],['Má',34,['Gò má rộng','Gò má nhỏ','Má phúng phính','Má lúm']],['Cằm và hàm',48,['Cằm dài','Cằm nhỏ','Hàm rộng','Góc hàm']],['Trán và sọ',79,['Trán cao','Trán tròn','Sọ rộng','Sọ dài']],['Tai',41,['Tai to','Tai nhỏ','Tai vểnh','Dái tai dài']],['Gáy và cổ',24,['Gáy','Cổ giữa trước']],['Kiểu mặt chung',23,['Mặt dài','Mặt phẳng','Đầu to','Mặt mũm mĩm']]]],
+['than','Thân trên',70,[['Vai và lưng',9,['Vai nhỏ','Lưng võng','Xương bả vai rõ nét','Xương sườn rõ nét']],['Ngực',38,['Ngực to','Lồng ngực nhỏ ngang 1','Lồng ngực nhỏ dọc']],['Cổ',8,['Dài cổ','Cổ dày','Vòng cổ 1/3','Cổ thả lỏng']],['Bề ngang và độ dày',15,['Ngang thân trên 1/5','Ngang thân trên 2/5','Dày trước thân trên 1/5']]]],
+['bung','Eo và hông',53,[['Eo và bụng',16,['Eo hẹp','Eo ong','Bụng phẳng','Bụng rộng']],['Hông và mông',21,['Hông dời lên','Khung chậu rõ nét','Mông bề ngang','Mông chiều cao']],['Bề ngang và độ dày',16,['Dài thân dưới','Ngang thân dưới 1/5','Ngang thân dưới 2/5']]]],
+['canh','Tay',29,[['Độ dài',6,['Dài cánh tay trái','Dài cánh tay phải','Dài cẳng tay trái','Dài cẳng tay phải']],['Vòng',20,['Vòng cánh tay trên 1/5 trái','Vòng cẳng tay 1/5 trái']],['Dáng',3,['Tay nhỏ nhắn','Bàn tay nhỏ nhắn','Móng tay dài']]]],
+['gio','Chân',33,[['Độ dài',8,['Dài đùi trái','Dài đùi phải','Dài cẳng chân trái','Dài cẳng chân phải']],['Vòng',20,['Vòng đùi 1/5 trái','Vòng cẳng chân 1/5 trái']],['Dáng',5,['Đùi đầy','Đùi rộng','Bắp chân đầy','Bàn chân nhỏ nhắn']]]],
+['khac','Khác',25,[['Dáng tổng thể',16,['Săn chắc','Gầy','Dáng đồng hồ cát','Dáng quả lê']],['Còn lại',9,['Da chùng','Biến dạng 1','Biến dạng 2']]]]];
+const thanhCua = (m) => m[0] === 'chinh' ? goc : m[3].flatMap((p) => p[2].map((t) => [t, t]));
+const tam = (id) => id === 'cao' ? 168 : 0;
+const daChinh = (id) => (s.gt[id] ?? tam(id)) !== tam(id);
+const cham = (da) => 'flex:none;width:8px;height:8px;border-radius:999px;' + (da ? 'background:#f2a837;' : 'border:1px solid #3a4454;');
+const dat = (id, v) => this.setState({ gt: { ...this.state.gt, [id]: v } });
+const keo = (g) => {
+const id = g[0], cao = id === 'cao', gt = s.gt[id] ?? tam(id), giu = cao || id === 'Đầu to', vuot = !cao && Math.abs(gt) > 100;
+return { ten: g[1], da: daChinh(id), cham: cham(daChinh(id)), nho: cao ? 150 : -100, lon: cao ? 190 : 100, num: cao ? gt : Math.max(-100, Math.min(100, gt)), so: gt + (cao ? ' cm' : ''),
+goi: giu ? g[1] : 'Kéo quá đầu thanh để vượt mức 100',
+kieuSo: 'text-align:right;white-space:nowrap;font-family:var(--font-mono);' + (vuot ? 'color:#f2a837;font-weight:600;' : ''),
+doi: (e) => dat(id, Number(e.target.value)),
+qua: (e) => {
+if (giu || !(e.buttons & 1)) return;
+const r = e.currentTarget.getBoundingClientRect(), v = Math.round((e.clientX - r.left) / r.width * 200 - 100), cu = this.state.gt[id] ?? 0;
+if (Math.abs(v) > 100 || Math.abs(cu) > 100) dat(id, Math.max(-200, Math.min(200, v)));
+} };
+};
+const nutCon = (dang) => 'display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 10px;border-radius:6px;font-size:13px;color:#e7ecf3;' + (dang ? 'background:#212a3a;border:1px solid #6F7BFF;font-weight:600;' : 'border:1px solid transparent;');
+const q = s.q.trim().toLowerCase(), loc = s.loc || !!q;
+const con = muc.map((m) => ({ ten: m[1], so: m[2], dang: !loc && s.muc === m[0], kieu: nutCon(!loc && s.muc === m[0]), cham: thanhCua(m).some((g) => daChinh(g[0])) ? cham(true) : 'display:none;', chon: () => this.setState({ muc: m[0], mo: 0, q: '', loc: false }) }));
+const tabs = ds.map((d, i) => { const dang = s.tab === d[0], cay = d[0] === 'dang'; return { so: String(i + 1), ten: d[1], phu: d[2], dang: dang, mo: dang && cay, con: con, kieu: nut(dang && !cay) + (dang ? 'font-weight:600;' : ''), chon: () => this.setState({ tab: d[0] }) }; });
+const dangMuc = muc.find((m) => m[0] === s.muc);
+const moi = [...new Map(muc.flatMap(thanhCua).map((g) => [g[0], g])).values()].map(keo);
+const thanh = loc ? moi.filter((t) => (!s.loc || t.da) && t.ten.toLowerCase().includes(q)) : goc.map(keo);
+const phan = dangMuc[3].map((p, i) => ({ ten: p[0], so: p[1], mo: s.mo === i, dau: s.mo === i ? '–' : '+', con: p[1] > p[2].length, thanh: p[2].map((t) => keo([t, t])), bat: () => this.setState({ mo: s.mo === i ? -1 : i }) }));
+const datLaiMuc = () => { const gt = { ...s.gt }; thanhCua(dangMuc).forEach((g) => delete gt[g[0]]); this.setState({ gt: gt }); };
+const the = (dang) => 'display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px;border-radius:8px;color:#9aa5b5;background:#0f141d;border:1px solid ' + (dang ? '#6F7BFF;' : '#252d3b;');
+const ao = [['vay','Váy xanh có mũ','2 mảnh'],['chien','Đồ chiến','13 mảnh'],['so','Bộ công sở','5 mảnh']];
+const boAo = ao.map((a) => ({ ten: a[1], phu: a[2], dang: s.ao === a[0], nhan: s.ao === a[0] ? 'Đang mặc' : '', kieu: the(s.ao === a[0]), chon: () => this.setState({ ao: a[0] }) }));
+const khacDs = {
+toc: { ten: 'Tóc', moTa: 'Chọn một kiểu. Tóc tự bám theo đầu khi đổi dáng.', muc: [{ ten: 'Đuôi ngựa', phu: 'đang dùng', bat: true }, { ten: 'Tóc dài xoăn', phu: '', bat: false }, { ten: 'Không tóc', phu: '', bat: false }] },
+mat: { ten: 'Biểu cảm', moTa: 'Các lựa chọn tự động cho khuôn mặt.', muc: [{ ten: 'Chớp mắt tự nhiên', phu: '', bat: true }, { ten: 'Mắt nhìn theo', phu: '', bat: true }, { ten: 'Cận mặt', phu: 'góc nhìn', bat: false }] },
+dong: { ten: 'Chuyển động', moTa: 'Chọn đoạn ở thanh dưới khung nhìn. Các lựa chọn thêm ở đây.', muc: [{ ten: 'Áo đung đưa', phu: 'thử nghiệm', bat: false }, { ten: 'Lặp lại đoạn', phu: '', bat: true }] },
+xuong: { ten: 'Xương', moTa: 'Dành cho chỉnh tay từng khớp. Phần lớn người dùng không cần mở.', muc: [{ ten: 'Hiện xương trong khung nhìn', phu: '', bat: false }, { ten: 'Chỉ hiện xương đã xoay', phu: '', bat: false }] } };
+return { tabs, thanh, phan, boAo, q: s.q, chiDaChinh: s.loc, soDaChinh: String(moi.filter((t) => t.da).length), rong: thanh.length === 0,
+phang: loc || s.muc === 'chinh', coPhan: !loc && s.muc !== 'chinh', mucTen: s.loc ? 'Thanh đã chỉnh' : q ? 'Kết quả tìm' : dangMuc[1], nutDatLai: loc ? 'Đặt lại tất cả' : 'Đặt lại mục này',
+laDang: s.tab === 'dang', laAo: s.tab === 'ao', laKhac: !!khacDs[s.tab], khac: khacDs[s.tab] || khacDs.toc,
+tenAo: (ao.find((a) => a[0] === s.ao) || ao[0])[1], nutPhat: s.phat ? 'Dừng' : 'Phát',
+timKiem: (e) => this.setState({ q: e.target.value }), batLoc: () => this.setState({ loc: !s.loc }), datLai: loc ? () => this.setState({ gt: {} }) : datLaiMuc, batPhat: () => this.setState({ phat: !s.phat }) };
+}
+}
+</script>
+</body>
+</html>

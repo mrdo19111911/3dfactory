@@ -1,0 +1,61 @@
+id = "GD-1.1"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot8/"
+chat_luong = "Bộ sinh 10 000 lệnh nay phủ cả 2 lệnh mới (18 biến thể, 14 loại trong chi_so); đảo/làm lại khứ hồi giữ nguyên."
+ly_do = "kiem_gd_1_1.rs: bộ sinh thêm DatCachGanDa và BatMoPhongVai, loai() thêm 12/13, bảng đếm 14, co_du_lieu() có cai_dat khác mặc định (Cor + vải bật): 4 qua (10 000 lệnh × 4 hạt khứ hồi + mốc giữa, ô cu sai không ảnh hưởng, làm lại 3 vòng); khẳng định 'thiếu biến thể' (mọi loại > 0) vẫn đúng với 14 loại. Phép thử mới kiem_gd_cai_dat.rs::muc_lenh_ngau_nhien_hoan_tac_het_ve_ban_dau: 1000 lệnh ngẫu nhiên (có 2 lệnh mới) rồi hoàn tác hết → DuAn trùng ban đầu; và muc_qua_app_hoan_tac_lam_lai_va_don_dap_khi_dang_tinh: 400 lệnh qua app trên 8000 đỉnh có xen khung (lệnh tới khi tầng đang tính) → tầng Da theo cài đặt cuối; hoàn tác hết → cài đặt về ban đầu, tầng Da về LBS; làm lại hết → trùng trạng thái cuối. 8/8 qua."
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_1_1 --test kiem_gd_cai_dat",
+  "  kiem_gd_1_1: 4 passed; kiem_gd_cai_dat: 8 passed",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = []
+
+[so_do]
+kiem_gd_1_1 = "4 passed (1,10 s)"
+kiem_gd_cai_dat = "8 passed"
+
+[vong_2]
+id = "GD-1.1"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). Vòng 2 sau khi DatThanh/XoayXuong đổi cu/moi sang Option. File test mới: crates/xuong-app/tests/kiem_gd_1_1_v2.rs (242 dòng); file test vòng 1 kiem_gd_1_1.rs (251 dòng) vẫn xanh."
+chat_luong = "Tốt. lenh.rs 116 dòng, du_an.rs 52 dòng, hàm dài nhất (ap) ~70 dòng (<100); lib.rs chỉ khai báo; DuAn không chứa lưới. Lỗi vừa của vòng 1 (NaN = xoá khoá ở lệnh thường) ĐÃ SỬA đúng cách đề xuất: None = xoá khoá, Some(NaN/vô cực) = từ chối và KHÔNG xoá khoá hiện có."
+ly_do = """
+Vòng 1 đạt kèm 1 lỗi vừa (quy ước NaN = xoá khoá). Vòng 2: kiểm lại bằng bộ sinh MỚI (xorshift, hạt khác vòng 1) và so theo BIT (phân biệt 0.0/-0.0), không chỉ ==. 5 hạt x 10 000 lệnh ngẫu nhiên (DatThanh ở cả 9 TangId, moi None/NaN/±vô cực/-0.0/dưới chuẩn/bit ngẫu nhiên, cu điền bậy cố ý, XoayXuong quaternion NaN từng thành phần/ngẫu nhiên, DatNutGat, DatGiay, ApMau có NaN/vô cực trong bảng, ChonToc, MacDo; bắt đầu từ DuAn mặc định và DuAn có dữ liệu): áp tuần tự rồi áp lệnh đảo theo thứ tự ngược → DuAn == ban đầu ĐÚNG TỪNG BIT, 10 mốc giữa chừng/hạt đều khớp; chạy lại cùng dãy lệnh ra kết quả giống hệt (tất định). Sau MỌI lệnh DuAn không chứa NaN/vô cực (50 000 lệnh, 18 769 lệnh vô hiệu/bị từ chối, 2 391 lệnh xoá khoá); lệnh đảo của lệnh bị từ chối không đổi gì. Ngữ nghĩa: xoá khoá vắng = không đổi (đảo cũng không đổi); đặt giá trị → đảo = xoá khoá; Some(NaN/±vô cực) từ chối và khoá cũ GIỮ NGUYÊN (Than và Mat); XoayXuong: 4 thành phần x NaN/±vô cực → từ chối, giữ xoay cũ; hoàn tác đưa -0.0 về đúng 0.0; tầng khác Than/Mat không đổi DuAn; ApMau bỏ mục NaN/vô cực và đảo trả đúng bảng cũ; JSON khứ hồi == sau mỗi 100 lệnh của 3 000 lệnh.
+
+"""
+lenh = [
+  "cargo test -p xuong-app --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot2/log/app.txt)",
+  "  tests\\kiem_gd_1_1_v2.rs test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s",
+  "  tests\\kiem_gd_1_1.rs    test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s",
+  "  tests\\lenh.rs           test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s",
+]
+ghi_chu = """
+- Lệnh đảo của DatThanh tầng khác Than/Mat không đổi gì (lệnh vào bị bỏ qua) — đúng doc.
+- Lỗi nhẹ vòng 1 'sua_du_an trả true cho lệnh không đổi gì' đã được lich_su.rs xử lý (so DuAn trước/sau) — kiểm ở GD-1.2.
+
+"""
+
+[vong_2.so_do]
+hat = 5
+lenh_moi_hat = 10000
+khu_hoi_theo_bit = "5/5 hạt, 0 lệch, mốc giữa chừng 0 lệch"
+du_an_chua_nan_hoac_vo_cuc = 0
+lenh_vo_hieu_hoac_bi_tu_choi = "18769 / 50000"
+panic = 0
+
+[[vong_2.loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/lenh.rs:79"
+mo_ta = "Không nhất quán: DatNutGat Some(NaN) vẫn = XOÁ khoá (nút gạt về theo hoạt ảnh), trong khi DatThanh/XoayXuong Some(NaN) bị TỪ CHỐI. Đã ghi trong doc đầu file nên không chặn, nhưng bảng nút gạt sinh NaN vô tình sẽ lặng lẽ xoá chỉnh tay (vẫn hoàn tác được)."
+tai_hien = "cargo test -p xuong-app --offline --test kiem_gd_1_1_v2 nut_gat_apmau -- --nocapture → \"DatNutGat Some(NaN) khoá 'a': trước Some(0.1) → sau None\""
+
+[[vong_2.loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/lenh.rs:70"
+mo_ta = "XoayXuong nhận quaternion hữu hạn nhưng không chuẩn hoá (vd (0,2,0,0)) và lưu nguyên (lỗi nhẹ vòng 1 còn tồn). Tầng dùng xoay_tay cần tự chuẩn hoá."
+tai_hien = "cargo test -p xuong-app --offline --test kiem_gd_1_1_v2 xoay_xuong -- --nocapture → 'quaternion không chuẩn hoá (0,2,0,0) được lưu nguyên'"

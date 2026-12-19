@@ -1,0 +1,17 @@
+[package]
+name = "xuong-xuat-web"
+version.workspace = true
+edition.workspace = true
+description = "Bộ xuất web: nướng xương mặt, cắt K, rút khoá, thu ảnh"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-glb = { path = "../xuong-glb" }
+xuong-xuat = { path = "../xuong-xuat" }
+xuong-anh = { path = "../xuong-anh" }
+serde_json.workspace = true
+
+[dev-dependencies]
+xuong-vang.workspace = true
+gltf = "1.4.1"

@@ -1,0 +1,33 @@
+id = "DA-0.3"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["xuong/vang_py/sinh_da_do.py (166 dòng)", "xuong/vang_py/so_da_goc.py (103)", "xuong/vang_py/kiem_da_0_3/thu_thieu_tu_the.py (72)", "xuong/vang_py/kiem_da_0_3/so_bit.py (46)", "xuong/kiem/cong/da.toml (mục DA-0.3, DA-0.3b)"]
+chat_luong = "Tách bạch tốt: DA-0.3 chỉ đo tái lập (sinh_da_do.py --chi_sinh vào %TEMP% rồi so_bit.py -> KET_QUA TRUNG_BIT, findstr làm mã thoát); DA-0.3b chỉ so bảng SOI_DA cũ với mã thoát theo bit. so_da_goc.py 103 dòng, hàm <=25 dòng; tư thế thiếu/thừa không còn bị bỏ qua lặng lẽ; phép thử thu_thieu_tu_the.py kiểm 7 ca phá. sinh_da_do.py 166 dòng (<200). Yếu nhẹ: so_bit.py chỉ in (không loại bỏ) khi file nguồn Python đổi băm so với _mo_ta, vì tái lập trùng bit vẫn đúng."
+lenh = [
+  "python xuong/vang_py/kiem_da_0_3/thu_thieu_tu_the.py   (cwd D:\\single-person-v4; OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4)",
+  "python xuong/vang_py/so_da_goc.py   (trên xuong/vang/da/do_tong.json + do_soi_da_goc.json hiện có)",
+  "python -I (tự viết) làm hỏng do_tong.json rồi chạy so_da_goc.py --tong <file>: lệch V 0,01 / bỏ ô / NaN / xuyen+1 ở ô khong_phu, lệch ô 'bật'",
+  "target/debug/xuong-kiem.exe cong --muc DA-0.3   (sinh lại 19 npz vào %TEMP% rồi so bit)",
+  "target/debug/xuong-kiem.exe cong --muc DA-0.3b",
+]
+ly_do = "Vòng 2 (vòng 1: dat 2026-12-10, gộp hai việc tái lập + so bảng cũ trong cùng cổng; lệch co_phu/dong_tac_doi đã biết). Quyết định điều phối: tách cổng. Kiểm vòng này: (1) DA-0.3 (tái lập): cổng chạy THẬT 58,42 s -> ĐẠT; file ở %TEMP% có giờ ghi mới (18:32), 19 do_*.npz sinh lại trùng bit golden theo so_bit.py (KET_QUA TRUNG_BIT, ma_thoat qua findstr). (2) so_voi_goc báo thiếu tư thế: thu_thieu_tu_the.py -> 7/7 [đạt], THU_OK: bình thường mã 12 (bit 16 tắt, không dòng THIEU/THUA); thiếu khuyu_gap_90 mã 28; thiếu khop/khuyu_120 mã 28; thừa dui_90 mã 28; bỏ hết đi bộ mã 20 (THIEU dibo_f15/f31); sinh_da_do.so_voi_goc báo THIEU co_cui_40 và KHÔNG báo tư thế không được yêu cầu. Tôi tự dựng thêm 5 ca phá trên bản sao do_tong.json: lệch V +0,01 một ô khong_phu -> mã 14 (nhóm khong_phu 407/408); bỏ một ô -> 14 ('1 ô không tính lại được'); NaN -> 14; xuyen+1 -> 14; lệch ô 'bật' (co_phu) -> vẫn 12 (không tính nhầm sang khong_phu); lỗi chạy (--tong tệp không có / thiếu PYTHONPATH) -> mã 1. (3) Mã bit đúng mô tả: 2 khong_phu, 4 co_phu, 8 dong_tac_doi, 16 tư thế thiếu/thừa, 1 lỗi chạy; trên số hiện có: 'nhóm khong_phu: 408/408 ô đạt, 0 ô không tính lại được, lệch V lớn nhất (ô đạt) 4.99e-04 — ĐẠT (phải ổn định)'; co_phu 140/407; dong_tac_doi 61/122; tư thế thiếu/thừa 0; 'KET_QUA_SO_GOC LECH nhom_lech=co_phu,dong_tac_doi ma=12'. Vế tái lập đạt, nhóm khong_phu đạt, không có đạt giả -> DA-0.3 = dat. Phần so bảng SOI_DA cũ chuyển sang DA-0.3b (biên bản riêng, trượt vì lệch co_phu/dong_tac_doi đã biết)."
+loi_chan = []
+loi_khong_chan = [
+  "Bản vòng 1 nêu lỗi sinh_da_do.py khi XUONG_VANG trỏ thư mục mới (thiếu do_soi_da_goc.json): với --chi_sinh cổng nay chạy được trong %TEMP% nên coi là hết ở đường cổng.",
+  "Các điều chưa đổi từ vòng 1: 91 lá số thô SOI_DA không tái tạo được (lech_K4_mm, biến thể phu đủ trọng số...), tư thế bảng A chưa có do_*, golden phụ thuộc _dong_di/_dong_thu/dong_tac (mốc CHOT_PYTHON 'chốt sau').",
+  "Số ô nhóm đã đổi so vòng 1 (khong_phu 393 -> 408, co_phu 391 -> 407, dong_tac_doi 122): do_tong.json được sinh lại 2026-12-11 08:26; không phải lỗi.",
+]
+ghi_chu = [
+  "Không sinh lại golden vào xuong/vang/da (chỉ chạy qua cổng vào %TEMP%). do_tong.json và do_soi_da_goc.json chỉ đọc.",
+  "DA-0.3b được ghi biên bản riêng cùng lượt (xem DA-0.3b.toml).",
+]
+
+[so_do]
+cong_DA_0_3 = "ĐẠT, mã thoát 0, 58.42 s (Tổng 1 cổng: 1 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY)"
+thu_thieu_tu_the = "7/7 [đạt], dòng cuối THU_OK"
+so_da_goc_khong_phu = "nhóm khong_phu: 408/408 ô đạt, 0 ô không tính lại được, lệch V lớn nhất (ô đạt) 4.99e-04 — ĐẠT (phải ổn định)"
+so_da_goc_ma = "KET_QUA_SO_GOC LECH nhom_lech=co_phu,dong_tac_doi ma=12; tư thế thiếu/thừa so bảng cũ: 0"
+ca_pha_tu_dung = "lệch V/bỏ ô/NaN/xuyen+1 ở khong_phu -> mã 14; lệch ô bật -> 12; lỗi chạy -> 1"
+ma_thieu_tu_the = "thiếu/thừa 1 tư thế -> 28 (12|16); bỏ hết đi bộ -> 20"

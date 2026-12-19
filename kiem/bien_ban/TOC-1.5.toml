@@ -1,0 +1,73 @@
+# ===== VÒNG 2 (2026-12-11, người kiểm độc lập, không phải tác giả) =====
+id = "TOC-1.5"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập vòng 2 (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-va-cham   (cwd D:\\single-person-v4\\xuong; 48 passed, 0 failed, 2 ignored; gồm suy_than_that 1 passed 74 s, suy_luoi 4, suy_khung)",
+  "cargo run --release --offline -- that / gia   (crate nháp C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\279084766631\\scratchpad\\kiem_dot_3\\lc; nạp thân A bằng xuong_nguon::doc_ncm::nap + dung::tu_newcharmorph như tests/suy_than_that.rs; hạt giống splitmix64 0xD07_0003 KHÁC tác giả)",
+]
+ly_do = "ĐẠT cả thân giả lẫn thân A thật. Thân A (antonia_e: 36 030 đỉnh, 71 980 tam giác, 54 xương; suy_tu_luoi cho 14 xương chính: 84 HÌNH collider trong 1,57 s; lặp lại bit = true). Tự đo bằng hình học f64 độc lập: BAO = tỉ lệ đỉnh (trọng số da ≥ 0,5 của xương) có khoảng cách có dấu tới HỢP các hình của xương ≤ 5 mm, tự tính không qua do_bao_nhom: min 92,7 % (spine.003), các xương khác 92,8–100 % (goc 94,4; spine.001 95,9; spine.002 93,9; neck 93,3; head 92,9 với 18 hình; shoulder 98,7; upper_arm 94,9/96,9; forearm 100; thigh 93,3/94,1; shin 92,8; foot 93,7) — đích ≥ 90 % đạt ở cả 14. LỒI = max kc có dấu của 4000 điểm NGẪU NHIÊN trên mặt mỗi hình (khác lưới mẫu cố định của tác giả) theo KcHop (5 thành phần liên thông, hàn+vá lỗ+hợp khối): max 9,70 mm (head), các xương khác 4,41–9,69 mm — đích ≤ 10 mm đạt. Kiểm chéo 8 điểm lồi nhất mỗi xương bằng VÉT CẠN f64 trên cả 71 980 tam giác (khoảng cách tới tam giác gần nhất + dấu theo số cuộn tổng quát): trùng KcHop tới 0,01 mm (max 9,69 mm). Thân giả (trụ tự dựng 40 đỉnh/vòng, xoay + dời ngẫu nhiên, r = 0,10 / 0,07 / 0,13): r của hình đầu tiên mỗi xương = 0,1016 / 0,1008 / 0,1008 (r=0,10), 0,0713 / 0,0700 / 0,0713 (r=0,07), 0,1311 / 0,1300 / 0,1310 (r=0,13) — đều trong ±0,002; bao 92,0–100 %, lồi ≤ 9,70 mm (sdf giải tích của trụ). Đường cũ suy_tu_khung vẫn cho r = đúng r thật (0,1000/0,0700/0,1300) ở hai xương đầu."
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l src: suy_luoi 155, bong_trong 128, chon_hinh 137, kc_hop 97, suy_khung 198, va_lo 60, the_gioi 170 (không file > 200 dòng trong crate; không file > 300); hàm dài nhất trong va-cham là han_dinh 45, tam_giac 39, cay_bao 39, luoi_bam 38 (< 100); lib.rs chỉ khai báo pub/pub(crate) mod; không todo!/unimplemented!. Lặp lại từng bit trên thân thật (Debug hai lần giống nhau)."
+ghi_chu = """
+- KHÔNG CHẶN: số hình lớn: 84 hình cho 14 xương (đầu 18), 148 hình cho cả 54 xương (2,7 s). Tiêu chí tốc độ TOC-2.7 giả định 12 collider/khung → phải xem lại (tác giả cũng đã ghi).
+- KHÔNG CHẶN (độ nhạy định nghĩa 'đỉnh của xương'): đo bao theo trọng số ≥ 0,5 (như test tác giả) thì min 92,7 %; nếu lấy 'xương có trọng số lớn nhất' (gồm đỉnh pha trộn < 0,5) thì spine.002 78,5 %, spine.003 89,5 %, neck 88,3 %. Chữ tiêu chí không nói rõ; dùng quy ước ≥ 0,5 nhất quán với các vòng trước.
+- KHÔNG CHẶN: xương ngoài 14 xương chính khi suy cho cả 54 xương: toe.R KcHop báo lồi 10,26 mm (vét cạn 8 điểm lồi nhất: 9,69 mm, tức KcHop là cận ở bên trong khối); mọi xương khác ≤ 9,81 mm.
+- KHÔNG CHẶN: ở trụ giả, hình CHỎM ĐẦU (cầu cuối chuỗi, xương 'dau') có r tới 0,1094 (> r thật 0,1, lồi 9,63 mm ≤ 10); 'r suy' chỉ chính xác ở hình viên nang dọc trục.
+- Lưu ý đo: KcLuoi cả lưới sai dấu sau nhãn cầu như tác giả đã cảnh báo; bản kiểm này dùng KcHop + vét cạn số cuộn nên không bị.
+"""
+
+[so_do]
+test_tac_gia = "xuong-va-cham: 48 passed; 0 failed; 2 ignored"
+than_a_so_xuong = 14
+than_a_so_hinh = 84
+than_a_thoi_gian_suy_s = 1.57
+than_a_bao_min_pct = 92.7
+than_a_bao_xuong_min = "spine.003"
+than_a_loi_max_mm_kchop = 9.70
+than_a_loi_max_mm_vet_can_top8 = 9.69
+than_a_lap_lai_bit = true
+than_gia_r_suy_hinh_dau_r010 = "0.1016/0.1008/0.1008"
+than_gia_r_suy_hinh_dau_r007 = "0.0713/0.0700/0.0713"
+than_gia_r_suy_hinh_dau_r013 = "0.1311/0.1300/0.1310"
+than_gia_bao_min_pct = 92.0
+than_gia_loi_max_mm = 9.70
+tat_ca_54_xuong_so_hinh = 148
+bao_theo_argmax_spine002_pct = 78.5
+
+# ===== VÒNG 1 (cũ, giữ để tra; đã chuyển thành chú thích để file là TOML hợp lệ) =====
+# id = "TOC-1.5"
+# ket_luan = "truot"
+# vong = 1
+# ngay = "2026-12-10"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "cargo test -p xuong-va-cham --test suy_khung -- --nocapture   (cwd D:\\single-person-v4\\xuong)",
+#   "cargo run -q --release -- 15   (crate nháp scratchpad\\kiem_dot_ke\\a; thân giả tự dựng + thân THẬT antonia_e: đỉnh nghỉ 36 030, 71 980 tam giác, 54 xương, da CSR, ma trận nghỉ h0 lấy từ vang/nguon (khung.npz, ten_vrm.npz) + newcharmorph/du_lieu/antonia_e.npz, đổi sang hệ glTF; |kc| của KcLuoi kiểm chéo vét cạn f64 ≤ 1,7e-7)",
+# ]
+# ly_do = "Phần thân giả ĐẠT, phần thân A TRƯỢT. Thân giả (trụ tự dựng 80×48 đỉnh, xoay+dời ngẫu nhiên, r = 0,05/0,08/0,10/0,14 và 3–4 xương): r suy = r thật đúng 0,1000 (±0,002 đạt); bất biến xoay/dời; lặp lại bit. Thân A (antonia_e, 14 xương: hips…head, vai, tay, đùi, cẳng chân, bàn chân): bao trong r+5 mm chỉ 52–75 % đỉnh (đích ≥ 90 %) ở MỌI xương (goc 54 %, spine.001 52 %, spine.002 69 %, upperChest 61 %, neck 61 %, head 65 %, upper_arm 68 %, thigh 62 %); lồi ra ngoài da tới 93,4 mm (upperChest), 72,8 mm (chest), 45,9 mm (foot), 38,9 mm (thigh), 36,2 mm (hips), 16,3 mm (head) — đích ≤ 10 mm; chỉ neck (8,4 mm) đạt. Nguyên nhân thiết kế: bán kính = trung vị khoảng cách tới trục ⇒ về lý thuyết chỉ phủ ~50 % đỉnh khi mặt cắt không tròn (chậu rộng 34 cm × sâu 24 cm, r suy 5,8 cm), và đầu 'hở' giữ nguyên nên chỏm cầu lòi ra cổ/đầu. Ngay trên thân trụ giả, test tác giả in ra hông bao 73,9 % và đầu (cầu) lồi 20,65 mm nhưng chỉ khẳng định bao cho 'nguc' và lồi cho hai xương đầu — hai điều kiện còn lại bị bỏ ngỏ."
+# ghi_chu = """
+# - Mức độ ảnh hưởng: tiêu chuẩn 'bao ≥ 90 % trong r+5 mm' khó đạt với MỘT viên nang trục Y + trung vị; cân nhắc phân vị cao hơn (vd 0,9) cho r, hoặc đổi tiêu chí thành 'viên nang bao ≥ 90 % đỉnh ở bán kính r + 5 mm' với r phân vị 0,9, rồi kiểm lồi ≤ 10 mm lại; có mâu thuẫn tự nhiên: bao tăng thì lồi tăng.
+# - Thân giả: xương ĐẦU CHUỖI (đáy kín) bao chỉ 55–85 % vì quy tắc 'đầu kín rút vào r' (đỉnh cách đáy < r nằm ngoài viên nang, ~41 % r = 41 mm với r 0,1); xương CUỐI (đầu → cầu) bao 55–60 % và lồi 20–36 mm trên trụ giả r 0,05–0,14. Xương giữa chuỗi bao 100 %, lồi 0.
+# - Thân giả elip (rx 0,12 / rz 0,08): r suy 0,102, bao 48–62 %, lồi 22 mm (chỉ ghi số đo).
+# - KcLuoi::moi_kiem báo 'lưới hở: 64 cạnh biên' với lưới antonia_e (miệng/mắt), nên số đo lồi trên thân A dùng KcLuoi::moi (không kiểm kín); dấu có thể sai ở vùng quanh lỗ, nhưng các điểm lồi lớn nhất nằm ở ngực/cổ/bàn chân, xa lỗ; trị |kc| khớp vét cạn f64 ≤ 1,7e-7.
+# - suy_tu_khung_ts nhận ThamSoSuy (phan_vi_r, nguong...) — chưa có test thử đổi tham số trên thân thật.
+# - Luật code: suy_khung.rs 198 dòng, hàm dài nhất ~30 dòng (vien_nang_tu), không todo!/unimplemented!/unwrap/HashMap, kết quả lặp lại từng bit (kiểm trên thân thật).
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: src/suy_khung.rs 198, tests/suy_khung.rs 157. Hàm dài nhất ~30 dòng. Không todo!/unimplemented!/unwrap/HashMap. Lặp lại bit: format!(Debug) hai lần giống nhau trên thân thật 14 xương. Không che NaN: bỏ xương khi ma trận suy biến hoặc < it_nhat đỉnh (hành vi có test)."
+#
+# [so_do]
+# test_tac_gia = "suy_khung: 7 passed; 0 failed; (tác giả in: r suy hong = 0.10000, nguc = 0.10000; hong bao 73.9%, dau lồi 20.65 mm)"
+# than_gia_r_suy = "0.1000 (r thật 0.05/0.08/0.10/0.14 đều đúng)"
+# than_a_so_xuong = 14
+# than_a_bao_min_pct = 52.1
+# than_a_bao_max_pct = 74.9
+# than_a_loi_max_mm = 93.40
+# than_a_so_xuong_loi_le_10mm = 1
+# than_a_neck_loi_mm = 8.39
+# than_a_head_loi_mm = 16.34
+# than_a_kiem_cheo_vet_can_lech_max = 1.7e-7
+#

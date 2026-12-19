@@ -1,0 +1,8 @@
+KIEM 1712e_b (exe target/thu/xuong-app-anh-sang.exe, chay an, Antonia, luon mac do). Anh: kiem/anh_moi/giao_dien_2026-12-15/ghep_1712e/ (kich ban + log: _thu/)
+Cac ca chay 3 app song song (fps thap hon thuc te); khong LOI, khong panic, 40/22/30/30 dong kich ban OK.
+CA1 Lech phap tuyen khi di bo: DAT. g_ca1.png, g_ca1_zoom.png. Mau to bam theo luoi dang di (chan/tay doi vi tri giua 3 khung, chenh pixel 6-22 nghin), khong dung o dang T cu, khong xam ca nguoi. fps trong log_ca1: 18-22 khung/s luc di bo (3 app cung chay), 43 khi dung.
+CA2 Doi Cong so -> Do chien -> toc (Dai gon song) khi LPT bat: DAT. g_ca2.png (c2_1,c2_2,c2_3). Lop to khop luoi moi, khong con manh luoi cu, khong sap.
+CA3 Tat LPT: DAT. c3_tat.png ve anh sang thuong, do chien binh thuong (bo do co quan tat rach la chi tiet cua bo do, khong zoom).
+CA4 Lam lai: DAT. g_ca4.png, g_ca4_nut.png. Mum mim 35% -> Hoan tac ve 0% -> Lam lai 35% -> Hoan tac 0%. Nut Lam lai mo luc dau va sau khi keo, sang sau Hoan tac, mo lai sau Lam lai het buoc. Ctrl+Y: KHONG THU (kich ban khong co lenh phim).
+CA5 Anh sang moi: tham khao, khong anh chuan. g_ca5.png (truoc, sau lung, can mat, toc dai gon song), c6_4_toctoi_mat.png (toc nau toi). Khong chay mau, da/vai khong bet; sau lung hoi toi nhung doc duoc; toc nau toi giu duoc chi tiet.
+Loi thay duoc: (1) o chan toc tren tran co mang sang khoi vuong (c6_4, dau toc) - co the la texture san co; (2) tren LPT, nhieu mep/gap/day deo do chien do-vang nhu bao cao truoc.

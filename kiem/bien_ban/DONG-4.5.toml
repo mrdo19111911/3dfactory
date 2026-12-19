@@ -1,0 +1,24 @@
+id = "DONG-4.5"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-tac/src/dang_ky.rs (17 dong)", "crates/xuong-dong-tac/tests/dang_ky.rs"]
+file_kiem = "crates/xuong-dong-tac/tests/kiem_4_5.rs (~100 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot. danh_sach tra dung 7 bo theo thu tu; moi bo tu kiem tham so (ThamSo::kiem) va xuong bat buoc (can); khong panic tren khung thieu tuy chon."
+lenh = ["cargo test -p xuong-dong-tac --test kiem_4_5 -- --nocapture --test-threads=1", "cargo test -p xuong-dong-tac --test dang_ky"]
+
+[so_do]
+test_kiem = "3/3 qua (kiem_4_5)"
+danh_sach = "DAT: 7 bo: di_bo, tho, thu_bien_do, dung_nghi, chay, ngoi, quay_nguoi, ten duy nhat, moi bo co xuong bat buoc va tham so nho < lon, mac dinh trong khoang"
+khung_thieu_tuy_chon = "DAT: 4 kieu khung (khong Toes; khong UpperChest/Shoulder; khong Neck/Eye/Jaw; khong ngon) x co/khong ngon x 7 bo: 0 panic; ket qua Ok (cd huu han) hoac ThieuXuong"
+thieu_bat_buoc = "DAT: moi xuong bat buoc cua moi bo (bo tung xuong): ThieuXuong nêu DUNG ten; bo 2 xuong cung luc: bao du ten (vi du di_bo bo [Hips, RightFoot] -> [Hips, RightFoot])"
+tham_so_ngoai_khoang = "DAT: moi tham so cua 7 bo: nho - eps, lon + eps, NaN, inf -> ThamSoSai"
+bat_nhat_quan = "KHONG CHAN: chay.sai_buoc khai bao [0.3, 3.0] nhung chi nhan [0.694, 1.402] tren khung gia (0,85-1,7 x dai chan 0.82045 m) — bien khai bao 0.3 va 3 bi tu choi; GD dung tham_so() de dat thanh truot se gap loi o hai dau"
+file_dai_nhat = 17
+
+ly_do = "Dat: danh_sach du 7, khong panic tren khung thieu tuy chon, thieu bat buoc nêu dung ten, tham so ngoai khoang ThamSoSai. Ghi chu khong chan: chay.sai_buoc khai bao ngoai pham vi thuc te."
+
+loi_chan = []
+loi_khong_chan = [
+  "chay.rs THAM_SO sai_buoc nho 0.3 lon 3.0 nhung nhan thuc te [0.694, 1.402] (theo dai chan) — khai bao khong nhat quan; nen doi khai bao thanh [0.7, 1.4] hoac mo ta 'tuy chon, ti le theo dai chan'.",
+]

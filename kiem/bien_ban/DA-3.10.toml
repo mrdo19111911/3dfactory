@@ -1,0 +1,18 @@
+id = "DA-3.10"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-do-da --no-fail-fast  (chạy từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot2 -- --nocapture"
+
+[so_do]
+test_kiem_doc_lap = "test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.35s (kiem_da_3_dot2.rs)"
+tep_kiem = "tests/kiem_dot2/lat_gian_nep.rs"
+vang_tat = "30 nhóm: số nếp, danh sách cạnh nếp, nhị diện max (<= 1e-7 độ) trùng"
+nghi = "lưới Antonia nghỉ so với chính nó: 0 nếp"
+giai_tich = "hai tam giác gập 0..180 độ: nhị diện = góc (<= 1e-5 độ); 59,9 -> 0, 60,1 -> 1; nghỉ 29 -> 1, nghỉ 31 -> 0; lưới 8x8 gập 90 độ: đúng 8 nếp; cạnh bội 3 tam giác: 2 mục; không cạnh trong: NaN"
+file = "nep.rs 81 dòng, hàm dài nhất 12 dòng"
+
+ly_do = "Trùng đáp án; ngưỡng ngặt đúng. Luật: file < 300 dòng, hàm < 100 dòng, không unsafe, không todo!/unimplemented! trong phần mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+]

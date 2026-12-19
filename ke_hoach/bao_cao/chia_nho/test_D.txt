@@ -1,0 +1,6 @@
+TEST-D (log: _log/chia_nho_D/*.log). TRUOT MOI: 0
+xuong-bang 193/0/1 (bang moc), canh bao cu kiem_gd_3_5.rs:63:13 (1)
+xuong-app 434/1/82 (bang moc C); trượt duy nhất CU: do_lot::khong_lot_ra_sau_ao (do_lot.rs:218)
+GD-8.1 17/0/0; lech anh chuan 0,0000 %; mo lai vs truc tiep 0,0000 %; phan chung 8,2008 %
+cargo check app --tests: 0 canh bao
+tre::* khong trượt, khong can chay lai.

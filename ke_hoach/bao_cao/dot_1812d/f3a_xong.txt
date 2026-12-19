@@ -1,0 +1,32 @@
+F3a xong (2026-12-18). cargo check --offline --profile thu -p xuong-app --tests: SẠCH toàn crate.
+Test: tach_xem_truoc 7/7, tach_du_an 8/8, kiem_gd_1_1 4/4, unit tach_xem_canh::thu 1/1 (đều qua).
+
+TỆP SỬA (sao lưu ở giao_dien_sao_luu_2026-12-15/sua_1812d_tach2/)
+- src/tach_xem_canh.rs: [V3] `tong: Option<usize>` = None khi còn lưới (chia && hien) chưa có Mem ⇒ `so_vuot()` None.
+  [N2] Mem.ts_vuot (Option<ThamSo>): chỉ gọi `vuot()` khi ngưỡng đổi hoặc vừa đo lại (theo_doi đặt None). [N9] bỏ `tong: usize`
+  cũ (gộp vào Option); LƯU Ý: giữ Mem.so_vuot (đếm theo lưới, cần để cộng) — chỉ bỏ được một nơi cộng thừa, không bỏ hẳn cả hai.
+  Thêm unit test `luoi_an_khong_dem_va_chua_do_thi_none` (ẩn không đếm / hoãn None / hết hoãn Some / không thuộc diện chia Some(0)).
+- src/ung_dung_xuat.rs: [V1] `chu_chia(tk, cham_tran: bool)` thêm " (dừng ở trần)". src/ung_dung_xuat_nen.rs: sửa chú thích dòng 83 [N9]
+  + 2 chỗ gọi `chu_chia(tk, false)`.
+- tests/kiem_gd_1_1.rs: thêm `Lenh::DatTach { .. } => 18` vào `loai` (bộ sinh không phát lệnh này, dem[17] giữ 17 ô như cũ, phép chấm y nguyên).
+- tests/tach_du_an.rs [V5]: f_ so (a0,b0) trước với sau khi đổi "phinh": assert b != b0 và có lưới con mới; b_ kiểm `so_bo` tăng và
+  số lưới sống của bộ vẽ về đúng số lúc chưa tách.
+- tests/tach_xem_truoc.rs: +2 ca (hoãn ⇒ None rồi Some; Lệch pháp tuyến + xem trước ⇒ canh() = xt.vat). Ca `hien=false` ở
+  unit test trong tach_xem_canh.rs (app thật không có cách ẩn lưới da/áo).
+- tests/tach_thoi_gian.rs (mới, #[ignore]).
+
+CẦN NỐI (V1): `ghep::chia_xuat::ThongKeChia` chưa có trường chạm trần (chưa sửa tệp agent khác). Cần thêm `pub cham_tran: bool`
+(= any BangChia::cham_tran của các nguồn); khi có thì đổi `chu_chia(tk, false)` ở 3 chỗ (ung_dung_xuat.rs:92, ung_dung_xuat_nen.rs:87,96)
+thành `chu_chia(tk, tk.map_or(false, |t| t.cham_tran))`.
+
+ĐO THỜI GIAN (Antonia thật, profile thu, 1 lần; ts = tham_so_tach, co_nguoi 1)
+lưới | ngưỡng    | tam trước | tam sau   | so_do_tach ms | lap_bang ms | chạm trần (vượt)
+da   | 5mm,15°  |    49.856 | 1.194.649 |  14.9 | 490.3 | true (2.208)
+da   | 2mm,5°   |    49.856 |   809.836 |  14.8 | 721.0 | true (38.901)
+da   | 1mm,2°   |    49.856 |   746.481 |  21.3 | 557.0 | true (48.331)
+áo0  | 5mm,15°  |     6.824 | 1.475.869 |   2.4 | 724.2 | true (1.559)
+áo0  | 2mm,5°   |     6.824 |   948.616 |   1.6 | 443.6 | true (3.954)
+áo0  | 1mm,2°   |     6.824 | 1.352.361 |   1.6 | 955.6 | true (6.001)
+Nhận xét: lap_bang 0,44–0,96 s MỖI LƯỚI trên luồng giao diện (da + áo cộng lại ~1–1,7 s đứng hình mỗi lần lập bảng); so_do_tach
+chỉ ≤ 21 ms. Chạm trần ở CẢ BA mức, kể cả 5 mm/15° (da 1,19 triệu tam giác, áo 1,48 triệu ≈ sát trần 1,5 triệu) và "tam sau" không
+đơn điệu theo ngưỡng (lượt cuối bị bỏ ở trần nên dừng ở độ mịn khác nhau) ⇒ V1 (báo dừng ở trần) là thật trên dữ liệu thật.

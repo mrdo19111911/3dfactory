@@ -1,0 +1,30 @@
+TEST-5 (bản 1812f). Log thô: _log/dot_1812f/test_5/*.log, chay.sh, tong.txt; build: _log/dot_1812f/build.log.
+KẾT LUẬN: bản 1812f ĐÃ CÓ. Tổng: 1 TRƯỢT (xuong-app, tests/chan_toc.rs::b_cong_20_dich_phan_truoc_dinh_va_gay_yen), tất cả mục khác 0 trượt.
+Bản giao: D:\single-person-v4\xuong\target\release\xuong-app-1812f.exe | 24.212.480 byte | 2026-12-18 19:26:55 |
+SHA-256 764988e752a066b5cced816f6b37e375b68c2ef41eeea346ddd8c0bd4a22762e
+Dựng: cargo build --offline --release -p xuong-app, rc=0, 4m24s (265 s), 0 cảnh báo. Không chạy exe nào, không đụng tệp exe khác.
+mục                                   | qua/trượt/bỏ qua | thời gian
+xuong-toc (toàn bộ)                   | 64/0/15          | 38 s
+xuong-bang (toàn bộ)                  | 212/0/1          | 17 s
+xuong-app (toàn bộ)                   | 532/1/94         | 192 s  <-- TRƯỢT 1
+GD-8.1 (kich_ban,kiem_gd_8_1,7_1,7_5) | 17/0/0           | 3 s
+--ignored toc_trung_bit               | 1/0/0            | 31 s
+--ignored toc_khung_dau               | 1/0/0            | 21 s
+--ignored do_nang_chan (toc)          | 1/0/0            | 2 s
+xuong-nhat-ky                         | 11/0/0           | <1 s
+xuong-chuyen-xuong                    | 5/0/2            | <1 s
+toc --test cong_toc_phong --ignored   | 1/0/0            | 5 s
+toc --test do_nang_chan_luoi --ignored| 1/0/0            | 2 s
+toc --test do_nang_chan --ignored     | 1/0/0            | 2 s
+BÀI TRƯỢT (không chữa): xuong-app tests/chan_toc.rs::b_cong_20_dich_phan_truoc_dinh_va_gay_yen
+ Chạy lại riêng 2 lần: đều trượt y hệt (không chập chờn, tất định). Test chan_toc khác 6/7 qua.
+ Đầu ra:
+  mũ thử: 234 đỉnh trong thân trước, 12 sau dịch + đẩy
+  thread 'b_cong_20_dich_phan_truoc_dinh_va_gay_yen' panicked at crates\xuong-app\tests\chan_toc.rs:121:17:
+  Vec3(0.09192388, 1.5, 0.09192388): 0.013671875
+  (dòng 121 = assert!((s - 0.020).abs() < 1e-6, ...) : đỉnh trước, dưới chân tóc >= 20 mm, mà do_dich trả 13,67 mm thay vì 20 mm)
+ Nhận xét: nghi liên quan thay đổi nang_chan.rs (Chân tóc chiều âm / chỉ dời mép trán) làm do_dich không còn đạt đủ 20 mm
+ ở đỉnh sát mép; test lượt 1812e (test_4) không có bài này trượt. Chưa điều tra sâu (đúng luật: không chữa).
+CẢNH BÁO BIÊN DỊCH: 1, cũ — xuong-bang tests/kiem_gd_3_5.rs:63:13 (mut thừa). Mới: 0.
+CHƯA CHẠY: --workspace, các --ignored khác ngoài danh sách, kiểm tay bản exe (không mở cửa sổ), xuong-xem.
+Lưu ý: số "bỏ qua" xuong-toc 15 (trước 11), xuong-bang 212 (trước 210) do test mới thêm; chưa tách chi tiết.

@@ -1,0 +1,76 @@
+ĐẦU: y_chan(0°) cao hơn lông mày 46.7 mm; đỉnh đầu (hộp) cao hơn 93.2 mm; đỉnh đầu theo MocDau 93.2 mm; tâm mắt THẤP hơn mép trên lông mày 21.3 mm (p50 sợi: 16.5 mm); cằm thấp hơn 139.3 mm
+lông mày: p99 y sợi = 1655.9 mm (hệ lưới thân)
+id | tên | số đỉnh dải | mep | mep_sat | mep_30 | can | can_sat   (mm so với mép trên lông mày; can = 50 − mep; ! = ngoài −20..+40)
+mh_punkduck_alpha7_long | Dài thẳng trùm đầu | 68 | -137.3 | trống | -134.8 | 187.3! | -
+mh_punkduck_alpha7_long2 | Dài thẳng sợi mảnh | 91 | -108.3 | -89.3 | -125.6 | 158.3! | 139.3!
+mh_bob01 | Bob tối xù | 400 | -99.5 | -88.0 | -123.3 | 149.5! | 138.0!
+mh_culturalibre_hair_18 | Dài mái bằng nhiều lớp | 250 | -88.1 | trống | -87.4 | 138.1! | -
+mh_bob02 | Bob sọc | 72 | -63.4 | -63.4 | -66.0 | 113.4! | 113.4!
+mh_cortu_short_messy_hair | Ngắn rối dải | 73 | -53.1 | -53.1 | -42.7 | 103.1! | 103.1!
+mh_culturalibre_hair_13 | Đuôi ngựa cao tém | 1880 | -48.3 | 12.0 | -51.9 | 98.3! | 38.0
+mh_elvs_inverted_curly_bob | Xoăn ngang vai gợn | 155 | -43.0 | 40.4 | -128.3 | 93.0! | 9.6
+mh_elvs_katherine_hair | Dài mái bằng ngang vai | 388 | -40.5 | -42.9 | -41.4 | 90.5! | 92.9!
+mh_cortu_straight_bangs | Dài thẳng có mái | 56 | -34.8 | -31.6 | -34.8 | 84.8! | 81.6!
+mh_short03 | Ngắn pixie nữ | 43 | -32.3 | -38.0 | -38.0 | 82.3! | 88.0!
+mh_elvs_witchy_lil_bob | Bob mái bằng vàng | 106 | -32.0 | trống | -32.3 | 82.0! | -
+mh_cortu_shaggy_green_hair | Ngang vai rối xanh | 87 | -29.7 | 9.9 | -58.9 | 79.7! | 40.1!
+mh_braid01 | Bím một bên | 28 | -25.3 | 39.0 | -25.3 | 75.3! | 11.0
+mh_sonntag78_junglebook_hair | Dài rối toon | 166 | -22.8 | -2.7 | -20.1 | 72.8! | 52.7!
+mh_toigo_curled_under_bob_with_bangs | Bob cụp có mái | 924 | -18.7 | 79.3 | -19.1 | 68.7! | -29.3!
+mh_culturalibre_hair_06 | Ngắn lớp vảy hồng | 829 | -18.4 | 38.0 | -21.6 | 68.4! | 12.0
+mh_elvs_double_mh_braid | Hai bím | 29 | -15.7 | -15.7 | -15.7 | 65.7! | 65.7!
+mh_short02 | Ngắn nam xù | 125 | -12.7 | -14.0 | -12.9 | 62.7! | 64.0!
+mh_elvs_french_braid_variation | Bím Pháp | 55 | -12.5 | trống | -26.4 | 62.5! | -
+mh_elvs_unkempt_french_braid | Bím Pháp rối | 55 | -12.5 | trống | -26.4 | 62.5! | -
+mh_toigo_blunt_bob_with_bangs | Bob thẳng có mái | 911 | -12.2 | 77.9 | -12.2 | 62.2! | -27.9!
+mh_elvs_lady_hippy_hair | Dài thẳng hippy | 160 | -12.0 | 0.9 | -28.2 | 62.0! | 49.1!
+mh_o4saken_long01 | Dài layer rối | 407 | -11.9 | 7.7 | -39.4 | 61.9! | 42.3!
+mh_culturalibre_hair_14 | Kiểu Superman | 3443 | -10.6 | -11.2 | -14.6 | 60.6! | 61.2!
+mh_littleright_bobcut_hair | Bob tròn đỏ | 36 | -10.5 | -10.5 | -24.2 | 60.5! | 60.5!
+mh_elvs_50s_updo | Búi cao cổ điển | 144 | -10.2 | 7.0 | -16.6 | 60.2! | 43.0!
+mh_elvs_ashley_may_hair | Dài sóng lệch vai | 334 | -9.2 | -8.4 | -49.3 | 59.2! | 58.4!
+mh_elvs_reverse_french_braid_bun | Búi bím to | 196 | -8.4 | 85.2 | -19.8 | 58.4! | -35.2!
+mh_toigo_inverted_bob_with_bangs | Bob xéo có mái | 853 | -7.8 | 64.2 | -8.5 | 57.8! | -14.2
+mh_o4saken_curly01 | Xoăn dày | 725 | -6.7 | -2.3 | -15.0 | 56.7! | 52.3!
+mh_elvs_lara_hair | Bím dài sau lưng | 655 | -5.7 | -6.3 | -5.9 | 55.7! | 56.3!
+mh_elvs_braid_bun | Búi bím nón len | 326 | -3.3 | -3.6 | -3.6 | 53.3! | 53.6!
+mh_elvs_island_princess_hair | Dài đen buông thưa | 251 | -1.9 | 1.0 | -10.2 | 51.9! | 49.0!
+mh_elvs_short_side_do | Bob đen xéo nặng | 1865 | -1.0 | 37.4 | -53.3 | 51.0! | 12.6
+mh_o4saken_chinesebob01 | Bob dài tối | 668 | 1.2 | 0.9 | 0.2 | 48.8! | 49.1!
+mh_culturalibre_hair_17 | Dài sóng nhiều lớp | 309 | 4.5 | 2.5 | -37.4 | 45.5! | 47.5!
+white_hair_arraged_to_one_side_with_bones | White hair arraged to one side (with bones) — Tóc "White hair arraged to one side (with bones)" — tác giả zHairezt, giấy phép CC-BY-4.0 (đã căn lại, dựng lại xương) | 275 | 5.3 | 21.0 | -15.0 | 44.7! | 29.0
+mh_elvs_hazel_hair | Dài thẳng đuôi mảnh | 164 | 6.7 | 8.0 | -2.3 | 43.3! | 42.0!
+mh_elvs_that_80s_babe_hair | Dài rối thập niên 80 | 343 | 7.6 | 1.3 | -42.6 | 42.4! | 48.7!
+mh_punkduck_alpha7_curly2 | Xoăn dài | 168 | 7.8 | 7.1 | -132.3 | 42.2! | 42.9!
+mh_punkduck_alpha7_curly | Xoăn dài sợi | 202 | 7.9 | 7.4 | 6.3 | 42.1! | 42.6!
+mh_cortu_strawberry_cloud_hair | Xoăn bồng | 7 | 8.0 | 8.0 | -10.7 | 42.0! | 42.0!
+voluminous_long_ponytail_with_bones | Voluminous long ponytail (with bones) — Tóc "Voluminous long ponytail (with bones)" — tác giả zHairezt, giấy phép CC-BY-4.0 (đã căn lại, dựng lại xương) | 823 | 8.6 | 6.2 | 11.9 | 41.4! | 43.8!
+mh_culturalibre_hair_05 | Nam ngắn khối | 815 | 10.7 | 12.1 | -8.6 | 39.3 | 37.9
+mh_elvs_micky_afro | Hai búi tròn | 35 | 12.9 | 12.9 | 12.5 | 37.1 | 37.1
+mh_elvs_grump_hair | Nam chải ngược | 249 | 14.6 | 35.9 | 11.0 | 35.4 | 14.1
+mh_elvs_braided_rows | Cornrow hạt cườm | 568 | 14.8 | 14.8 | 10.1 | 35.2 | 35.2
+mh_culturalibre_hair_02 | Nam ngắn xù | 115 | 15.1 | 14.8 | 15.9 | 34.9 | 35.2
+mh_sonntag78_blond_with_headband | Vàng rối có băng đô | 77 | 17.8 | 47.7 | 8.0 | 32.2 | 2.3
+mh_elvs_adrienne_hair | Dài sóng nhẹ | 808 | 21.0 | 14.5 | -10.1 | 29.0 | 35.5
+mh_elvs_maxwell_hair | Nam gai đỏ | 213 | 21.9 | 90.9 | 20.7 | 28.1 | -40.9!
+mh_toigo_inverted_bob | Bob xéo | 50 | 23.3 | 23.3 | 9.8 | 26.7 | 26.7
+mh_afro01 | Afro | 78 | 23.4 | 23.4 | 21.4 | 26.6 | 26.6
+mh_culturalibre_hair_01 | Dài thẳng đen mượt | 57 | 24.1 | 24.1 | 4.4 | 25.9 | 25.9
+mh_long01 | Dài thẳng | 72 | 24.3 | 24.3 | 20.3 | 25.7 | 25.7
+mh_toigo_blunt_bob | Bob thẳng | 39 | 25.1 | 25.1 | 3.8 | 24.9 | 24.9
+mh_elvs_keylth_hair | Nam nửa búi dài | 124 | 26.2 | 20.9 | 20.9 | 23.8 | 29.1
+mh_elvs_daisy_hair | Dài thẳng rẽ giữa | 168 | 33.6 | 33.6 | -112.3 | 16.4 | 16.4
+mh_elvs_short_daisy_hair | Bob dài rẽ giữa | 163 | 33.6 | 33.6 | -112.3 | 16.4 | 16.4
+mh_ponytail01 | Đuôi ngựa | 52 | 33.6 | 33.6 | 33.4 | 16.4 | 16.4
+mh_rehmanpolanski_hair_bun_brown | Búi thấp | 36 | 34.9 | 34.8 | 34.4 | 15.1 | 15.2
+mh_short04 | Ngắn bông tối | 61 | 35.7 | 35.7 | 34.6 | 14.3 | 14.3
+mh_short01 | Ngắn nam gọn | 180 | 39.1 | 38.2 | 37.4 | 10.9 | 11.8
+mh_faydaen_hair_1 | Vàng ngang vai thô | 34 | 39.2 | trống | -62.1 | 10.8 | -
+mh_learning_anime_hair | Bob anime hồng | 2169 | 39.8 | 39.5 | 20.4 | 10.2 | 10.5
+mh_toigo_curled_under_bob | Bob cụp | 125 | 41.3 | 41.3 | 37.0 | 8.7 | 8.7
+mh_grinsegold_wig_bow_tie | Tóc giả nơ | 34 | 43.5 | 43.5 | 43.5 | 6.5 | 6.5
+mh_grinsegold_wig_bun_blonde_braids | Búi tóc giả | 13 | 46.0 | 46.0 | 41.5 | 4.0 | 4.0
+mep: n=69 trung vị -1.0 | p10 -43.0 | p90 34.9
+mep_sat: n=63 trung vị 12.9 | p10 -31.6 | p90 46.0
+mep < 0: 35 | 0–30: 23 | 30–45: 10 | 45–55: 1 | > 55: 0 | trống: 0
+cần nâng quá +40 mm (can > 40): 44 kiểu

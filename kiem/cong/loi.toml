@@ -1,0 +1,157 @@
+# Cổng miền LÕI (LOI-99.1). Chạy: `cargo run -p xuong-kiem -- cong --mien loi` (cwd = xuong/).
+# Định dạng: crates/xuong-kiem/src/doc_toml.rs. Mỗi mục checklist LOI-* đúng 1 cổng (id = ID mục).
+# NGUON-1.1, NGUON-1.2 (crate xuong-npz) thuộc miền LÕI theo 00_subchat.md nên khai ở đây.
+#
+# Ghi chú cách viết:
+# - `[[cong]]` chưa có ô `env`, lệnh chạy không qua shell → cổng cần XUONG_VANG_BAT_BUOC=1 (hoặc nhiều lệnh nối
+#   nhau) gọi qua `cmd /C "set X=1&& ..."` (máy này là Windows). Xem ke_hoach/yeu_cau/loi_gui_kiem.md.
+# - Lọc test theo tên module (`-- toan::thu vang_toan`) để mỗi cổng chỉ chạy test của mục đó.
+# - Cổng đo thời gian chạy test `#[ignore] do_*` ở --release; test tự assert ngưỡng nên đọc mã thoát.
+# - Cổng Python sinh lại golden vào %TEMP%\xuong_cong_vang (không ghi đè xuong/vang/) rồi `fc /b` so byte với đĩa.
+
+[[cong]]
+id = "LOI-0.1"
+mo_ta = "cargo metadata thấy mọi crate trong crates/; manifest gốc hợp lệ"
+lenh = ["cargo", "metadata", "--no-deps", "--format-version", "1"]
+doc = "ma_thoat"
+qua_gio_giay = 120
+
+[[cong]]
+id = "LOI-1.1"
+mo_ta = "check xuong-kieu (+serde), clippy -D warnings, Trs::DON_VI = I"
+lenh = ["cmd", "/C", "cargo check -p xuong-kieu && cargo check -p xuong-kieu --features serde && cargo clippy -p xuong-kieu --all-targets -- -D warnings && cargo test -p xuong-kieu --lib -- trs::thu"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "LOI-1.2"
+mo_ta = "toan.rs: 1000 quat, khung_tu_dau_duoi, slerp_ngan; golden loi/toan bắt buộc"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-kieu -- toan::thu vang_toan"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "LOI-1.3"
+mo_ta = "khung.rs: 6 ca từ chối; vi_tri 800 xương ≤ 1 µs (release, do_vi_tri_800)"
+lenh = ["cmd", "/C", "cargo test -p xuong-kieu --lib -- khung::thu && cargo test -p xuong-kieu --release --lib -- --ignored do_vi_tri_800"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "LOI-1.4"
+mo_ta = "da.rs: CSR khứ hồi, cat_k; golden loi/da_cat bắt buộc"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-kieu -- da::thu vang_da_cat"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "LOI-1.5"
+mo_ta = "luoi.rs: kiem() bắt đủ loại lỗi"
+lenh = ["cargo", "test", "-p", "xuong-kieu", "--lib", "--", "luoi::thu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "LOI-1.6"
+mo_ta = "chuyen_dong.rs: nghi() đồng nhất, kiem() bắt F·B / hinh sai"
+lenh = ["cargo", "test", "-p", "xuong-kieu", "--lib", "--", "chuyen_dong::thu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "LOI-1.7"
+mo_ta = "may_nguoi.rs: Box<dyn MayHinhNguoi> biên dịch + chạy"
+lenh = ["cargo", "test", "-p", "xuong-kieu", "--lib", "--", "may_nguoi::thu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "LOI-1.8"
+mo_ta = "ten_vrm (55/15), khop_dinh, vat_lieu, lo_xo, bieu_cam, gan_da"
+lenh = ["cargo", "test", "-p", "xuong-kieu", "--lib", "--", "ten_vrm::thu", "khop_dinh::thu", "vat_lieu::thu", "lo_xo::thu", "bieu_cam::thu", "gan_da::thu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "LOI-2.1"
+mo_ta = "dong_hoc.rs: golden gia_fk/antonia_fk bắt buộc; the_gioi 800 xương ≤ 50 µs (release)"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-kieu -- dong_hoc::thu gia_fk antonia_fk && cargo test -p xuong-kieu --release --lib -- --ignored do_the_gioi_800_xuong"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "LOI-2.2"
+mo_ta = "lbs.rs: golden gia_fk/antonia_fk bắt buộc; pháp tuyến; lbs Antonia ≤ 15 ms (release)"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-kieu -- lbs::thu gia_fk antonia_fk && cargo test -p xuong-kieu --release --test vang_fk -- --ignored do_lbs_antonia"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "LOI-2.3"
+mo_ta = "doi_hoat.rs: khứ hồi, lấy mẫu, lặp kín"
+lenh = ["cargo", "test", "-p", "xuong-kieu", "--lib", "--", "doi_hoat::thu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "LOI-2.4"
+mo_ta = "gia.rs: nhan_vat_gia trùng vao.* golden gia_fk (bắt buộc); MayNguoiGia phinh"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-kieu -- gia::thu gia_rust_trung_vao_gia_fk"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "LOI-2.5"
+mo_ta = "khop_tn.rs (trục ⟂, gập 90°), ke.rs (vét cạn), bam.rs"
+lenh = ["cargo", "test", "-p", "xuong-kieu", "--lib", "--", "khop_tn::", "ke::thu", "bam::thu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "LOI-3.1"
+mo_ta = "crate xuong-vang: test + clippy -D warnings"
+lenh = ["cmd", "/C", "cargo test -p xuong-vang && cargo clippy -p xuong-vang --all-targets -- -D warnings"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "LOI-3.2"
+mo_ta = "python xuong/vang_py/chung.py --tu_thu in OK (cwd D:\\single-person-v4)"
+lenh = ["cmd", "/C", "set PYTHONIOENCODING=utf-8&& set OPENBLAS_NUM_THREADS=1&& set PYTHONPATH=%CD%&& python xuong/vang_py/chung.py --tu_thu"]
+doc = "ma_thoat"
+qua_gio_giay = 120
+thu_muc = ".."
+
+[[cong]]
+id = "LOI-3.3"
+mo_ta = "sinh_loi.py chạy lại vào %TEMP% (≤ 15 MB, in OK) và 4 npz khớp xuong/vang/loi (so_vang.py: từng byte dữ liệu, bỏ trường ngay của _mo_ta)"
+lenh = ["cmd", "/C", 'set PYTHONIOENCODING=utf-8&& set OPENBLAS_NUM_THREADS=1&& set PYTHONPATH=%CD%&& set SP4_GOC=%CD%&& set XUONG_VANG=%TEMP%\xuong_cong_vang\loi_33&& python xuong\vang_py\sinh_loi.py && python xuong\vang_py\so_vang.py %TEMP%\xuong_cong_vang\loi_33\loi xuong\vang\loi toan.npz da_cat.npz gia_fk.npz antonia_fk.npz']
+doc = "ma_thoat"
+qua_gio_giay = 180
+thu_muc = ".."
+
+[[cong]]
+id = "LOI-3.4"
+mo_ta = "XUONG_VANG_BAT_BUOC=1: mọi test golden của lõi (vang_fk, vang_da, vang_toan) qua, in BaoCao"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-kieu --test vang_fk --test vang_da --test vang_toan -- --nocapture"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "LOI-3.5"
+mo_ta = "doctest (≥ 3 ví dụ), example vi_du chạy, cargo doc -D warnings sạch"
+lenh = ["cmd", "/C", "cargo test -p xuong-kieu --doc && cargo run -q -p xuong-kieu --example vi_du && set RUSTDOCFLAGS=-D warnings&& cargo doc -p xuong-kieu --no-deps"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "LOI-99.1"
+mo_ta = "mọi file kiem/cong/*.toml đọc được (xuong-kiem đọc cả thư mục rồi chạy 1 cổng nhẹ LOI-0.1)"
+lenh = ["cargo", "run", "-q", "-p", "xuong-kiem", "--", "cong", "--mien", "loi", "--muc", "LOI-0.1"]
+doc = "ma_thoat"
+qua_gio_giay = 300
+
+[[cong]]
+id = "NGUON-1.1"
+mo_ta = "xuong-npz: npy 10 dtype, 0 chiều, rỗng, lỗi rõ; clippy -D warnings"
+lenh = ["cmd", "/C", "cargo test -p xuong-npz && cargo clippy -p xuong-npz --all-targets -- -D warnings"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "NGUON-1.2"
+mo_ta = "npz stored/deflate/zip64 với numpy thật; antonia_d 41 khoá; nạp (release)"
+# KIEM-4.2: về tầng nhanh 2026-12-14: số đo SẠCH lớn nhất 2.0 s < 10 s (do_lai_2026-12-13.json); số 10-25 s cũ là số bẩn lúc máy bận
+lenh = ["cmd", "/C", "cargo test -p xuong-npz -- --include-ignored && cargo test --release -p xuong-npz --test numpy_that -- --ignored do_nap_antonia"]
+doc = "ma_thoat"
+qua_gio_giay = 900

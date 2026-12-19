@@ -1,0 +1,812 @@
+[
+  {
+    "id": "XUAT-1.1",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.5339446,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-1.2",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.3910828,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-1.3",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.2479099,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-1.4",
+    "ten": "don_vi",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.2490289,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-1.4",
+    "ten": "vang",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.6350394,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-1.5",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 3.4720402,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.1",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.5109523,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.1",
+    "ten": "gia",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.3512247,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.2",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.7178998,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.3",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.6133338,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.4",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 42.6884222,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.5",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.6932502,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.6",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.4669937,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.7",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.6329209,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.8",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.6157078,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.9",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.470588,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.10",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 3.2546196,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.11",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 2.9337524999999998,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.11",
+    "ten": "ghi_ms",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 14.4,
+    "nguong": "ghi_ms_nguoi_k8 ≤ 300",
+    "giay": 0.9388985,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.12",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.348404,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.13",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.3689876,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.1",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.5133765,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.2",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.3711486,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.3",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.3513107,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.4",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.3480462,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.5",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.3482312,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.6",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.370789,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.7",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.3899457,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.7",
+    "ten": "tay_ngang",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "tay_ngang_sau_do ≤ 3",
+    "giay": 0.2470345,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.7",
+    "ten": "mat_z",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "mat_z_sau_do ≤ 2",
+    "giay": 0.2452103,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.7",
+    "ten": "luoi_t",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "luoi_T_lech_mm ≤ 0.05",
+    "giay": 0.2446538,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.7",
+    "ten": "hoat_anh",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.00017881393,
+    "nguong": "hoat_anh_the_gioi_lech_mm ≤ 0.05",
+    "giay": 0.2662862,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.8",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.4910556,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.8",
+    "ten": "ghi_ms",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 1.7,
+    "nguong": "bo_xuat_vrm_ghi_ms ≤ 400",
+    "giay": 0.4531795,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.8",
+    "ten": "tu_the_t_phu",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 8.9230046,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.8",
+    "ten": "thu_vrm_so_loi",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "thu_vrm_so_loi ≤ 0",
+    "giay": 11.9455876,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-4.1",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.4312318,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-4.2",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.6926153,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-4.3",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.6534933,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-4.4",
+    "ten": "meta",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.4310361,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-4.4",
+    "ten": "bieu_cam",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.411272,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-4.5",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.3698125,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-4.6",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.5326219,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-4.6",
+    "ten": "giay",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.056,
+    "nguong": "kiem_vrm_nguoi_that_giay ≤ 0.5",
+    "giay": 0.3701149,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.1",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 2.7070596,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.2",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 2.6847852,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.3",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.4693034,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.4",
+    "ten": "rut_khoa",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.6283029,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.4",
+    "ten": "anh_nho",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 5.7912468,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.4",
+    "ten": "quat_do",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.1,
+    "nguong": "rut_quat_lech_max_do ≤ 0.1",
+    "giay": 0.3896421,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.4",
+    "ten": "vec3_mm",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.0996,
+    "nguong": "rut_vec3_lech_max_mm ≤ 0.1",
+    "giay": 0.3678519,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.5",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.6536448,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.5",
+    "ten": "cat_k8",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "xuat_web_phan_cat_k8 ≤ 0",
+    "giay": 0.2680401,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.5",
+    "ten": "ms",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.55,
+    "nguong": "xuat_web_ms ≤ 1500",
+    "giay": 18.7910434,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-6.1",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 86.0,
+    "nguong": "dong_huong_dan ≤ 150",
+    "giay": 0.1466772,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-6.2",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 7.4406557,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-6.2",
+    "ten": "gltf_validator",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "gltf_validator_so_loi ≤ 0",
+    "giay": 0.7778318,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-8.1",
+    "ten": "doc",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.7750511,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-8.1",
+    "ten": "hong",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.6564298,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-8.1",
+    "ten": "vang",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.4872897,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-8.2",
+    "ten": "doc",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.4296124,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-8.2",
+    "ten": "hong",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.7299251,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-2.11",
+    "ten": "python_doc",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.00048,
+    "nguong": "doc_dac_py_lech_mm ≤ 0.05",
+    "giay": 3.8453852,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.7",
+    "ten": "nguoi_hoat_anh",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.00051013357,
+    "nguong": "tu_the_t_hoat_anh_lech_mm ≤ 0.05",
+    "giay": 3.1642766,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.7",
+    "ten": "nguoi_doan_tay",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 8.5377366e-7,
+    "nguong": "tu_the_t_doan_tay_lech_do ≤ 3",
+    "giay": 2.8626125,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.8",
+    "ten": "nguoi_doc_lai",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.00072817755,
+    "nguong": "vrm_doc_lai_hoat_anh_lech_mm ≤ 0.05",
+    "giay": 9.2550137,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.8",
+    "ten": "nguoi_kiem_vrm",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "vrm_nguoi_that_so_loi ≤ 0",
+    "giay": 8.5341484,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.8",
+    "ten": "nguoi_4_xuong",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 5.7589226,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-3.8",
+    "ten": "nguoi_ghi_ms",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 44.4,
+    "nguong": "nguoi_k8_vrm_ghi_ms ≤ 400",
+    "giay": 1.3431072,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.4",
+    "ten": "nguoi_k8",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.2721,
+    "nguong": "rut_luoi_lech_mm ≤ 0.5",
+    "giay": 0.4498115,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.4",
+    "ten": "nguoi_phu",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.2721,
+    "nguong": "rut_luoi_lech_mm ≤ 0.5",
+    "giay": 0.3740712,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.4",
+    "ten": "nguoi_121_khung",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.3656,
+    "nguong": "rut_luoi_lech_mm ≤ 0.5",
+    "giay": 0.4936685,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.5",
+    "ten": "nguoi_ms",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 19.5,
+    "nguong": "xuat_web_that_ms ≤ 1500",
+    "giay": 0.3523579,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-5.5",
+    "ten": "nguoi_mb",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 2.649,
+    "nguong": "xuat_web_that_mb ≤ 6",
+    "giay": 0.3502289,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-8.1",
+    "ten": "fuzz",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 6.3722848,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-8.1",
+    "ten": "hong_json",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 8.6204348,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-8.2",
+    "ten": "quan_ao",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 1.0,
+    "nguong": "1 ≤ so_bo_khop_dat",
+    "giay": 1.2425812999999999,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-7.1",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "san_pham_XUAT-7.1 ≤ 0",
+    "giay": 0.1276121,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-7.2",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "truot",
+    "do_duoc": 1.0,
+    "nguong": "san_pham_XUAT-7.2 ≤ 0",
+    "giay": 0.1277214,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-7.3",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "san_pham_XUAT-7.3 ≤ 0",
+    "giay": 0.1275552,
+    "ghi_chu": ""
+  },
+  {
+    "id": "XUAT-7.4",
+    "ten": "",
+    "mien": "xuat",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "san_pham_XUAT-7.4 ≤ 0",
+    "giay": 0.1472752,
+    "ghi_chu": ""
+  }
+]

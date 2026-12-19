@@ -1,0 +1,198 @@
+# Cổng miền VAI (TOC-99.1). Chạy: `cargo run -p xuong-kiem -- cong --mien vai` (cwd = xuong/).
+# Định dạng: crates/xuong-kiem/src/doc_toml.rs. Mỗi mục VAI-* trong ke_hoach/05_toc_vai.md đúng 1 cổng (id = ID mục).
+# Cổng nặng (VAI-3.5, VAI-3.6, phần thật của VAI-2.3/3.4) chạy test #[ignore] ở --release, cần GLB thật + thân A;
+# 3.5 và 3.6 ghi bảng vào xuong/_thu/vai/ (bang.csv, bang_tu_the.csv, toan_kho.csv).
+# VAI-2.6 thật: tests/mat_na_that.rs (thân A + áo thật qua nap_kho); ảnh mặt nạ màu thật do XEM chụp.
+# Test không đưa vào cổng: pbd/tests/tam_chan_doan.rs (nháp chẩn đoán).
+
+[[cong]]
+id = "VAI-0.1"
+mo_ta = "Interface + giả xuong-pbd: test gia xanh"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-pbd --test gia"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "VAI-0.2"
+mo_ta = "Interface + giả xuong-vai + LopDo: test gia xanh (kho giả 2 bộ)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --test gia"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "VAI-1.1"
+mo_ta = "Dựng ràng buộc (dải 21x21)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-pbd --test dung"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "VAI-1.2"
+mo_ta = "Tích phân Euler bán ẩn"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-pbd --test tich_phan"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "VAI-1.3"
+mo_ta = "Ràng buộc kéo (+ neo tầm xa)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-pbd --test keo --test neo_xa"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "VAI-1.4"
+mo_ta = "Ràng buộc uốn (+ ngẫu nhiên)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-pbd --test uon --test uon_ngau_nhien"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "VAI-1.5"
+mo_ta = "Ghim"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-pbd --test ghim"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "VAI-1.6"
+mo_ta = "Va chạm vải (bản 600 khung ở release)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-pbd --release --test va_cham_vai --test buoc_no -- --include-ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "VAI-1.7"
+mo_ta = "Số đo vải"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-pbd --test so_do"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "VAI-1.8"
+mo_ta = "Ghép bước XPBD (10^4 khung, lặp lại bit, giãn) ở release"
+tang = "cham"  # KIEM-4.2: đo 38.8 s (truot) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 7-8%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-pbd --release --test buoc --test nhan -- --include-ignored --skip toc_do_luoi_5k"]  # 2026-12-14 (người dùng đồng ý): test tốc độ tách sang VAI-1.9; test 40 s muoi_nghin_khung vẫn chạy ở đây
+doc = "ma_thoat"
+qua_gio_giay = 1500
+
+[[cong]]
+id = "VAI-1.9"
+mo_ta = "Tốc độ vải 5k đỉnh (test #[ignore] đo ms/khung của buoc.rs; bench thủ công: cargo bench -p xuong-pbd --bench pbd)"
+# KIEM-4.2: tầng nhanh: đo 0.7 s (dat) < 10 s; 3 lần, trung vị (0.7, 0.7, 0.7); đo sạch 2026-12-14f sau opt-level 3 (0-0 tiến trình cargo/rustc, CPU nền <= 25% theo bộ đếm hiệu năng; WMI do_cong ghi 0-21%, nhiễu)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-pbd --release --test buoc -- --ignored toc_do_luoi_5k"]  # 2026-12-14 (người dùng đồng ý): test tốc độ chạy RIÊNG như cách đo gốc của ngưỡng 8 ms (ngưỡng không đổi)
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "VAI-2.1"
+mo_ta = "Nạp kho (giả + _ket_qua.json thật, bộ loại cứng không xuất hiện)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --test nap_kho"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "VAI-2.2"
+mo_ta = "Phân loại mảnh: giả + bất biến trên kho thật (ignored). Tỉ lệ 90 % theo bảng nhãn mù CHỈ người kiểm chấm (bảng không nằm trong repo)"
+# KIEM-4.2: tầng nhanh: đo 4.8 s (dat) < 10 s; 3 lần, trung vị (4.8, 4.8, 5.1); đo sạch 2026-12-14f sau opt-level 3 (0-0 tiến trình cargo/rustc, CPU nền <= 25% theo bộ đếm hiệu năng; WMI do_cong ghi 0-37%, nhiễu)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --test phan_loai_manh && cargo test --offline -p xuong-vai --release --test phan_loai_that -- --ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "VAI-2.3"
+mo_ta = "Vừa dáng: giả + thật toàn kho >= 81 % (ignored, GLB thật)"
+tang = "cham"  # KIEM-4.2: đo 70.0 s (dat) >= 10 s; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 2-1%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --test vua_dang && cargo test --offline -p xuong-vai --release --test vua_dang -- --ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "VAI-2.4"
+mo_ta = "Chuyển trọng số (+ 20k đỉnh < 1 s ở release)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --release --test chuyen_trong_so -- --include-ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "VAI-2.5"
+mo_ta = "Bám thanh trượt (+ 20k đỉnh < 2 ms ở release)"
+# KIEM-4.2: tầng nhanh: đo 0.7 s (dat) < 10 s; 3 lần, trung vị (0.7, 0.6, 0.7); đo sạch 2026-12-14f sau opt-level 3 (0-0 tiến trình cargo/rustc, CPU nền <= 25% theo bộ đếm hiệu năng; WMI do_cong ghi 1-39%, nhiễu)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --release --test bam_truot -- --include-ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "VAI-2.6"
+mo_ta = "Mặt nạ ẩn thân: giả (12 hướng + dải độ cao −30°…+45°) + thân A thật với áo thật (ignored); ảnh màu do XEM chụp"
+tang = "cham"  # KIEM-4.2: đo 66.2 s (truot) >= 10 s; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 7-4%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --release --test mat_na_an && cargo test --offline -p xuong-vai --release --test mat_na_that -- --ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 3600
+
+[[cong]]
+id = "VAI-2.7"
+mo_ta = "Đẩy áo ra (+ 20k đỉnh < 1 ms/khung ở release)"
+# KIEM-4.2: về tầng nhanh: đo 2.9 s (dat) < 10 s; 3 lần, trung vị; đo sạch 2026-12-14d (0-0 tiến trình cargo/rustc, CPU nền 5-9%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --release --test day_ao -- --include-ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "VAI-2.8"
+mo_ta = "Đo xuyên (đếm tuyệt đối)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --test do_xuyen --test do_xuyen_dem"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "VAI-3.1"
+mo_ta = "Ghim vào thân"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --test ghim_than"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "VAI-3.2"
+mo_ta = "Lưới proxy (gồm bộ 531k tam giác ở release)"
+# KIEM-4.2: về tầng nhanh: đo 7.5 s (dat) < 10 s; 3 lần, trung vị; đo sạch 2026-12-14d (0-0 tiến trình cargo/rustc, CPU nền 5-11%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --release --test proxy --test proxy_ca_kiem -- --include-ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 1500
+
+[[cong]]
+id = "VAI-3.3"
+mo_ta = "Mô phỏng mảnh rộng 10 s trên thân giả ở release"
+tang = "cham"  # KIEM-4.2: đo 274.0 s (dat) >= 10 s; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 6-2%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --release --test vai_rong -- --include-ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "VAI-3.4"
+mo_ta = "Váy sang lò xo VRM: thân giả + thân A thật 6 tư thế"
+tang = "cham"  # KIEM-4.2: đo 19 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_vai.json 2026-12-12, máy bận
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --test vay_lo_xo && cargo test --offline -p xuong-vai --release --test vay_than_that -- --include-ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "VAI-3.5"
+# 2026-12-12: người dùng "Đồng ý 3 bộ" — cổng chấm test ba_bo (vay_xanh_mu, do_chien, bo_cong_so); ngưỡng không đổi.
+# Cũ (nay là test tham khảo, vẫn chạy và báo số): --test dau_cuoi (gloria, tifa sườn xám, capheny kimono).
+mo_ta = "Đầu-cuối 3 bộ thật cố định (vay_xanh_mu, do_chien, bo_cong_so) trên thân A; ghi _thu/vai/ba_bo.csv"
+tang = "cham"  # KIEM-4.2: đo 62.6 s (truot) >= 10 s; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 2-2%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --release --test ba_bo -- --ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 3600
+
+[[cong]]
+id = "VAI-3.6"
+# 2026-12-12: người dùng "Đồng ý 3 bộ" — cổng chấm test ba_bo, đạt = cả 3 bộ x 6 tư thế; ngưỡng không đổi.
+# Cũ (nay là test tham khảo, vẫn chạy và báo số): --test toan_kho (>= 81 % số bộ toàn kho).
+mo_ta = "3 bộ cố định x 6 tư thế đều đạt (thay đo toàn kho); ghi _thu/vai/ba_bo.csv"
+tang = "cham"  # KIEM-4.2: đo 62.3 s (truot) >= 10 s; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 1-5%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-vai --release --test ba_bo -- --ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 7200
+

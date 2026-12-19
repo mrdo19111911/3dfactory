@@ -1,0 +1,60 @@
+G-11 "KHỚP RIÊNG VÙNG TAI" — CÀI XONG, 2026-12-19. (a)(b)(c)(e) ĐẠT; (d) ĐẠT trừ 1 bài kiểm nhất quán ở tệp cấm sửa (toc_mat.rs). KHOP_TAI = true trên đĩa.
+Không dựng bản thử (theo lời điều phối). Log: _log/dot_1812i/khop_tai/. Sao lưu: giao_dien_sao_luu_2026-12-15/toc_khop_tai/.
+================================================================
+CỔNG
+ (a) ĐẠT
+   - Hình giả (xuong-toc/tests/khop_tai.rs, 4 bài): tai giả to lên ⇒ điểm trên tai A sang tai B sai lớn nhất 0,188 mm (≤ 0,5); điểm xa trùng bit;
+     điểm phía trán trùng bit; A ≡ B ⇒ sai ≤ 1e-6; tai nhỏ (120 mm²) < 300 mm² ⇒ không khớp, 0 đỉnh dời.
+   - Tai trên da thật (tai_that, so với goc_tai/tai_hinh.json): lệch hộp lớn nhất 0,0 mm (≤ 2).
+       A+x 1.397 mm², y 1585,5..1640,5, z −52,5..−19,5 | A−x 1.397, z −53,5..−19,5
+       B+x 2.240 mm², y 1580,5..1640,5, z −72,5..−22,5 | B−x 2.206, z −71,5..−22,5   (diện tích trùng Python)
+   - S = (sy, sz): +x (1,103; 1,390), −x (1,102; 1,343)  (Python 1,098/1,406 và 1,105/1,343).
+ (b) ĐẠT (khop_tai_67, đo sau day_va_do + day_mat, mảnh "đặc" theo alpha)
+   - Tổng mảnh cắt tai B: trước 2.251 (Python s3 2.263) → sau 1.111 (ngưỡng ≤ 1.923,55; −50,6 %; đầu mẫu A Python 1.595).
+   - Kiểu ≥ 3 mảnh: 45 → 33. Kiểu vượt A: 22 → 7 (< 22).
+   - 10 kiểu đổi nhiều nhất (trước → sau): elvs_short_side_do 435→146, o4saken_curly01 196→121(−75), culturalibre_hair_14 251→31,
+     grump_hair 82→3, braided_rows 77→0, lara_hair 94→28, culturalibre_hair_05 85→44, o4saken_long01 77→40,
+     chinesebob01 109→81, culturalibre_hair_17 63→88 (TĂNG +25).
+   - 10 kiểu tăng: hair_17 63→88, alpha7_long2 80→86, littleright_bobcut 10→17, bob02 3→8, 80s_babe 0→5, alpha7_curly2 76→79, còn lại +1.
+ (c) ĐẠT: Lip(E∘R) max 0,882 (< 1; tại culturalibre_hair_13), p99 0,423; tam giác lật 2.253 → 2.147 (≤ 3.249); đỉnh trán đổi 0.
+ (e) ĐẠT: dựng E (tìm 4 tai + fit) 83–106 ms mỗi cặp đầu (≤ 150); áp trung vị 0,62 ms, lớn nhất 18,7 ms (≤ 5 trung vị).
+     Tìm tai đã tăng tốc 314 → 70 ms/tai (Laplace theo hàng + tích vô hướng 8 tổng riêng, tất định); kết quả không đổi.
+ Kho thật trùng bit với đường test có E: 67/67.
+
+(d) TẮT / BẬT (KHOP_TAI false rồi true, cùng mã)
+   cong_g9: tắt ĐẠT mọi mục. Bật, chưa sửa bài: TRƯỢT (d') "số đỉnh nâng day_mat khớp 0/67" — vì bài tự dựng lại đường R → day_va_do
+     KHÔNG có E nên mọi đỉnh E dời bị tính là "nâng". Đã sửa bài (om_dau/cong_g9.rs, +3 dòng: bảng test gắn khớp tai qua
+     khop_tai::them_tai, pre và f9 qua E) ⇒ bật ĐẠT mọi mục: lật 2.147, đẩy loại a 5.140 → 3.441, Lip 0,882, (d') 67/67,
+     ho_fit ≥1 % 1 kiểu, áp max 24,6 ms (≤ 30, tắt 8,1 — sát ngưỡng hơn).
+   toc_g9 (1/1), toc_trung_bit (1/1): ĐẠT cả tắt lẫn bật, không đổi.
+   toc_mat_67_kieu: tắt ĐẠT; bật TRƯỢT 67/67 dòng "kho thật không trùng từng bit dat_xuyen_tam + day_mat" và KHÔNG lỗi nào khác.
+     Nguyên nhân: đường tham chiếu dựng bảng bằng bang_dau_mau (không có E). Đây là kiểm nhất quán kho = test, không phải mốc bit
+     của tóc danh mục; số đo G-10 trong bang7 (đo trên đường test) trùng nhau tắt/bật. toc_mat.rs là tệp CẤM sửa ⇒ chưa sửa;
+     cách sửa: gắn bang.tai như cong_g9 (gọi khop_tai::them_tai hoặc tương đương). bang7.tsv của day_mat đã khôi phục nguyên bản.
+   Không bài nào thuộc danh sách trượt sẵn R6b (lượt 9: (c), (h), (f)) đổi do G-11 trong các bài đã chạy (các bài R6b (c)/(h)/(f) không chạy lại).
+   Hai kiểu cũ: không có đầu mẫu ⇒ không qua E (toc_dau_mau_app không có đỉnh mắt ⇒ không khớp, trùng bit).
+
+TEST TOÀN BỘ: xuong-toc 94 qua / 0 trượt / 16 bỏ qua; xuong-app 568 / 0 / 132 (130 + 2 bài #[ignore] mới).
+
+TỆP (dòng)
+ Mới:  xuong-toc/src/tim_tai.rs 193; xuong-toc/src/khop_tai.rs 167; xuong-toc/tests/khop_tai.rs 134;
+       xuong-app/tests/om_dau/cat_tai.rs 78; xuong-app/tests/om_dau/khop_tai.rs 216.
+ Sửa:  xuong-toc/src/xuyen_tam.rs 281 (DoXt.tai, BangXuyenTam.tai); can_dau_mau.rs 80 (gọi E sau R trong dat_xuyen_tam); lib.rs 48;
+       xuong-app/src/ghep/toc_xuyen_tam.rs 173 (dựng KhopTai cùng bảng, nhật ký "khớp tai"); tests/om_dau_thu.rs 370 (+4, đã > 300 từ trước);
+       tests/om_dau/cong_g9.rs 256 (+3).
+
+ĐÁNG NGỜ / LỆCH HỢP ĐỒNG
+ 1. Tìm tai = CG đúng 3000 vòng như Python, CHƯA hội tụ (hội tụ cần ~8.500 vòng, khi đó tai B nhỏ đi 2.240 → 1.497 mm², lệch hộp 5 mm).
+    "Thin-plate" thực chất là bản dừng sớm; giữ để khớp tai_hinh.json.
+ 2. E dời tới 21,4 mm ở vài kiểu (hair_13, short_side_do, braid_bun, short03, ponytail01): mô hình S afin có sz ≈ 1,39 nên dời lớn ở
+    rìa vùng ảnh hưởng (r0 + D = 50 mm). Lip vẫn < 1 nhưng cần xem ảnh thật.
+ 3. Kết quả 1.111 tốt hơn dự báo Python (1.708): Rust tính d tới tam giác chính xác (Python dùng 12.000 điểm mẫu), phân vị theo 16 điểm
+    đều mỗi tam giác (Python mẫu ngẫu nhiên). Chưa tra riêng vì sao chênh.
+ 4. dung_khop_tai nhận thêm r: Option<&BangXuyenTam> (tai A phải qua R như Python E1G) — thêm so với chữ hợp đồng.
+    Cắt đầu theo O (y > O.y − 0,345) thay mốc tuyệt đối 1,30. Không có đỉnh mắt ⇒ bỏ khớp tai.
+ 5. Một lần chạy xuong-toc toàn bộ khởi động lúc máy có 4 cargo.exe (phiên khác); script không chờ lại — vi phạm luật ≤ 2 một lần.
+ 6. Bài thời gian/tải: áp E cộng vào thời gian kéo thanh, cong_g9 (f) áp max 24,6 / 30 ms.
+
+KHUYẾN NGHỊ: GIỮ (KHOP_TAI = true). Trước khi dựng bản: sửa toc_mat.rs cho đường test có E (người giữ tệp đó), xem ảnh thật vùng tai
+ ở các kiểu dời lớn / tăng mảnh (hair_17, alpha7_long2, hair_13, short_side_do).
+Handoff C:/Users/Ryzen/.claude/handoffs/d-single-person-v4-xuong.md: CHƯA cập nhật (bị cấm ghi) — người gọi tự cập nhật.

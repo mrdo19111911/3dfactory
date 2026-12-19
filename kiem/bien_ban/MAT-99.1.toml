@@ -1,0 +1,29 @@
+id = "MAT-99.1"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "Đúng định dạng công cụ; mỗi mục đúng 1 cổng, lệnh trỏ test có thật; thiếu env XUONG_VANG_BAT_BUOC=1 nên cổng có thể xanh giả khi mất golden."
+ngay = "2026-12-11"
+nguoi_kiem = "dot13 (ban chep 2026-12-11 18:28; scratchpad/kiem_dot13/ws)"
+ghi_chu = '''
+ĐẠT. mat.toml: 44 [[cong]], 44 id duy nhất, trùng đúng 44 mục của bảng 04_mat.md (0 thiếu, 0 thừa); tomllib parse được; công cụ xuong-kiem (deny_unknown_fields) nạp được; chạy thật qua công cụ 3 cổng nhẹ: MAT-7.4 ĐẠT (5,75 s), MAT-1.1 ĐẠT (0,26 s), MAT-99.1 ĐẠT (0,78 s). Kiểm tĩnh mọi lệnh cargo test: 100 % --test trỏ file có thật; 100 % bộ lọc --lib khớp >= 1 test (liệt kê 291 test lib của 8 crate) => không cổng nào xanh vì 0 test. Chưa chạy hết 44 cổng (MAT-10.1 riêng có hạn 2 giờ); đủ cho 'đọc được + lọc --mien mat chạy'.
+Xác nhận lại đợt 17: kiểm tĩnh bằng tomllib: 44 [[cong]], 44 id duy nhất, trùng đúng 44 hàng của bảng 04_mat.md (0 thiếu, 0 thừa); mọi cổng cargo test (trừ 99.1 chạy xuong-kiem) đã có env XUONG_VANG_BAT_BUOC = "1" (0 cổng thiếu). Lưu ý: cổng MAT-10.1 chưa --bat ham,phoi_hop (xem MAT-10.1.toml); cổng MAT-5.7 chạy cả ham_that nên đỏ (ham_xuyen_that, ngoài lời).
+Xác nhận lại đợt 18 (không vòng mới; lượt test chung scratchpad/test_dot18 + do_mat, bản chép 2026-12-12 10:23): kiem/cong/mat.toml không đổi từ 2026-12-11 18:50: 44 [[cong]] = 44 mục MAT, env XUONG_VANG_BAT_BUOC=1 đủ; không chạy xuong-kiem cong (chạy nặng, theo luật).
+'''
+tieu_chi = "04_mat.md dòng MAT-99.1: mỗi mục MAT có >= 1 [[cong]] (id = ID mục); xuong-kiem cong --mien mat chạy hết, in bảng."
+ly_do = "ĐẠT theo chữ lời. Điểm yếu không chặn: mat.toml không đặt env XUONG_VANG_BAT_BUOC=1 (công cụ hỗ trợ ô env; loi.toml/nguon.toml dùng 'set ...&&'): các test dùng nap_mat::nap() trả None khi thiếu golden rồi return, nên cổng xanh mà không đo. 3 cổng đặc biệt: MAT-0.0 python pytest (thu_muc ..), MAT-10.1 cargo run example do_mat --chay-test (7200 s, thoát 2 = TRƯỢT), MAT-99.1 chạy lồng xuong-kiem cong MAT-7.4. Mọi cổng doc = ma_thoat, không cổng nào dùng 'DO <ten>' có số. Mục chưa đạt vẫn có cổng và sẽ TRƯỢT đúng thực trạng (đúng thiết kế ghi ở đầu file)."
+diem_chan = [
+]
+diem_nen_sua = [
+  "Thêm env = { XUONG_VANG_BAT_BUOC = \"1\" } vào mọi [[cong]] cargo test (hoặc 'set XUONG_VANG_BAT_BUOC=1&&') để mất golden thì TRƯỢT thay vì xanh giả.",
+  "Gộp/giảm trùng lặp: MAT-10.1 chạy lại 19 test mà các cổng khác đã chạy.",
+]
+diem_cho_nguoi_dung = [
+]
+lenh = "CARGO_TARGET_DIR=scratchpad/kiem_dot13/tgt_cong cargo run -q -p xuong-kiem --offline -- cong --mien mat --muc MAT-7.4 | MAT-1.1 | MAT-99.1 (cwd = xuong/); python tomllib + so với bảng 04_mat.md; cargo test -p <crate> --lib -- --list 8 crate đối chiếu bộ lọc; xuong-kiem co."
+bao_cao_chi_tiet = "scratchpad/kiem_dot13/ (log k_b1_new.log, k_b1_old.log, k_92_*.log, k_ma.log, k_cong.log)"
+
+[so_do]
+cong = "44 cổng, 44 id duy nhất, trùng 44 mục của bảng"
+cong_chay_thu = "MAT-7.4 ĐẠT 5,75 s; MAT-1.1 ĐẠT 0,26 s; MAT-99.1 ĐẠT 0,78 s"
+kiem_tinh = "0 --test thiếu file; 0 bộ lọc không khớp test lib (291 test lib)"

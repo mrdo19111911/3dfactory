@@ -1,0 +1,62 @@
+id = "TOC-3.1"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "scratchpad kiem_dot_5/toc: cargo run --release --bin toc31 (thân A thật antonia_e qua xuong-nguon; đúng 2 tệp tóc đã chốt chỉ qua xuong-glb + nguon_toc::can_vao_than, ThamSoCan mặc định, toi_thieu 1 mm; hộp đầu = đỉnh có trọng số Head >= 0,6 (tác giả dùng 0,5))",
+]
+ly_do = """ĐẠT theo chữ mới (căn khớp vào đầu thật + đẩy; kc >= 0 ở >= 99,5 %, min >= -2 mm, <= 2 % đỉnh bị đẩy dời > 10 mm). white_hair (7649 đỉnh): sau căn + đẩy kc >= 0 ở 100,000 %, min +0,58 mm; trước đẩy (sau căn tinh) 98,091 % và min -13,32 mm (phần dư do đẩy xử lý); đỉnh bị đẩy dời > 10 mm: 0,052 % (4 đỉnh), dời max 14,3 mm. ponytail (21273 đỉnh): 100,000 %, min +0,94 mm; trước đẩy 99,577 % (tự đạt ngưỡng 99,5 % cả khi chưa đẩy), min -5,38 mm; dời > 10 mm: 0,000 %, dời max 6,4 mm. Phép căn là ĐỒNG DẠNG thật: ma trận tổng có 3 cột dài bằng nhau (0,96150 / 1,21778) và trực giao (cos < 1e-8); tỉ lệ khoảng cách cặp đỉnh sau căn tinh/trước căn tinh (20000 cặp ngẫu nhiên) nằm trong [0,87857, 0,87858] (white) và [0,93077, 0,93078] (ponytail) => không méo kiểu tóc. Đo kc độc lập: vét cạn khoảng cách điểm-tam giác (Ericson) trên 600 đỉnh mẫu mỗi tóc so với |KcHop|: lệch max 2,2e-8 m; dấu lấy từ KcHop. Dựng đầy đủ 0,70 s (white), 1,36 s (ponytail)."""
+ghi_chu = """
+- Ngưỡng hộp đầu của tôi (0,6) khác tác giả (0,5) vẫn ra cùng kết luận => kết quả không nhạy ngưỡng.
+- Giữ nguyên rủi ro vòng 1: tiêu chí kc có dấu phụ thuộc dấu của KcHop (lưới thân đầy đủ); tôi chỉ kiểm độ lớn độc lập, không kiểm dấu bằng cách khác.
+- Ghi công zHairezt CC-BY-4.0: không kiểm lại phần UI.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: nguon_toc.rs 127, can_dau.rs 191, do_can.rs <= 100, kieu_can.rs < 100 (không file > 300); không hàm > 100 dòng (quét thô); không todo!/unimplemented!; lib.rs chỉ khai báo."
+
+[so_do]
+white_sau_day_ge0_pct = 100.0
+white_sau_day_min_mm = 0.58
+white_truoc_day_ge0_pct = 98.091
+white_truoc_day_min_mm = -13.32
+white_doi_tren_10mm_pct = 0.052
+white_doi_max_mm = 14.3
+ponytail_sau_day_ge0_pct = 100.0
+ponytail_sau_day_min_mm = 0.94
+ponytail_truoc_day_ge0_pct = 99.577
+ponytail_doi_tren_10mm_pct = 0.0
+ponytail_doi_max_mm = 6.4
+dong_dang_cos_cot_max = 1.0e-8
+ti_le_cap_diem_white = [0.87857, 0.87858]
+ti_le_cap_diem_ponytail = [0.93077, 0.93078]
+vet_can_lech_max_m = 2.2e-8
+
+# ===== VÒNG TRƯỚC (giữ làm chú thích) =====
+# id = "TOC-3.1"
+# ket_luan = "truot"
+# vong = 1
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "cargo build --release --offline --bin toc31 / toc31b / toc345 (crate nháp scratchpad\\kiem_dot_4; thân A thật antonia_e qua xuong-nguon, 2 tóc thật chỉ đọc qua xuong-glb; không đọc GLB khác)",
+# ]
+# ly_do = """TRƯỢT — chưa kết luận (tiêu chí không nói đẩy khỏi da có thuộc 'căn' hay không). Tác giả đo trên đầu cầu giả r = 9 cm: KHÔNG đủ theo chữ 'tóc thật' + 'da đầu'. Tôi đo trên THÂN A THẬT (hộp đầu = đỉnh có trọng số Head >= 0,5; kc có dấu tới lưới thân đầy đủ, KcHop; kc thân >= 0 kéo theo kc đầu >= 0). (1) Phần giả (đạt): can_theo_moc với xoay+dời+tỉ lệ ngẫu nhiên, 240 ca, 6 hạt giống/cỡ tóc: sai max 0,0016 mm (< 1 mm); can_theo_hop_dau (chỉ dời+tỉ lệ, 120 ca) sai max 0,004 mm; hop_dau KHÔNG xử lý xoay (xoay 0,5 rad → sai 172 mm), tóc thật chỉ căn được bằng hộp đầu vì không có mốc. (2) Tóc thật, SAU CĂN (can_theo_hop_dau), CHƯA đẩy: white_hair 7649 đỉnh: kc >= 0 ở 91,894 % (620 đỉnh < 0), min -56,84 mm; ponytail 21273 đỉnh: 92,469 % (1602 đỉnh < 0), min -45,44 mm → KHÔNG đạt (>= 99,5 %, min >= -2 mm). (3) Sau căn + day_khoi_da(1 mm) (bước của nguon_toc, dùng ở TOC-3.6): 100,000 % >= 0, min +0,86 mm / +1,00 mm → đạt, nhưng do chính phép đẩy bảo đảm; đẩy 702 đỉnh (9,18 %) và 1798 đỉnh (8,45 %), dịch chuyển max 57,8 mm và 46,4 mm (p99 29,2 / 23,7 mm). Chữ tiêu chí 'sau căn' không nói có đẩy hay không: không đẩy → trượt; có đẩy → đạt tầm thường. Không chốt được nên ghi truot + chưa kết luận; nếu điều phối chốt 'căn gồm đẩy khỏi da' thì mục này đạt (cần ghi giới hạn biến dạng tóc 5–6 cm)."""
+# ghi_chu = """
+# - Hai số quyết định: kc>=0 trước đẩy 91,894 % / 92,469 % (< 99,5 %); sau đẩy 100 %.
+# - Căn bằng hộp đầu cho tỉ lệ 1,0944 và 1,3083 (đơn vị trong file đúng là không tin được).
+# - Ghi công zHairezt CC-BY-4.0: test tác giả đã kiểm ghi_cong() có chuỗi đó; tôi không kiểm lại UI.
+# - Luật code: nguon_toc.rs 113, hop_dau.rs 148, tuong_tu.rs 98 dòng; hàm dài nhất cau_trong_toc ~40; không todo!; lib.rs chỉ khai báo.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: nguon_toc.rs 113, hop_dau.rs 148, tuong_tu.rs 98, tests/nguon_toc.rs 153; hàm dài nhất < 45 dòng; không todo!/unimplemented!."
+#
+# [so_do]
+# gia_can_theo_moc_sai_max_mm = 0.0016
+# gia_can_theo_hop_dau_sai_max_mm = 0.004
+# toc_that_white_truoc_day_ge0_pct = 91.894
+# toc_that_white_truoc_day_min_mm = -56.84
+# toc_that_ponytail_truoc_day_ge0_pct = 92.469
+# toc_that_ponytail_truoc_day_min_mm = -45.44
+# toc_that_sau_day_ge0_pct = 100.0
+# toc_that_day_dich_max_mm = "57.8 / 46.4"

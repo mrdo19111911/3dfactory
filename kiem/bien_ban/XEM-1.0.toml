@@ -1,0 +1,73 @@
+id = "XEM-1.0"
+ket_luan = "dat"
+ngay = "2026-12-10"
+ly_do = """
+Khung crate xuong-ve đạt cả 6 tiêu chuẩn: cargo check 0 lỗi, 0 cảnh báo trong crate (chỉ 1 cảnh báo manifest của workspace,
+không thuộc phạm vi); 14/14 test lib qua; 4/4 phép kiểm độc lập qua. lib.rs chỉ //! + pub mod + pub use, khai đủ module cây mục 2
+(bo_do thay do; gpu_da sau feature "gpu"). Mọi file trong phạm vi ≤ 163 dòng, hàm dài nhất ≈ 25 dòng. AnhRgba8/Vec2/Vec3/Mat4/Quat
+lấy từ xuong_kieu::kieu, không định nghĩa lại; không NhanVat/gltf/xuong-xem. Phụ thuộc ngoài trùng bản trong Cargo.lock và
+xuong-xem; phụ thuộc nội bộ xuong-kieu + xuong-anh (tầng 1, KIEN_TRUC §2 cho phép "ve(anh)"). luoi_gia(): 5 vật đủ 5 loại vật liệu,
+100 % pháp tuyến đỉnh cùng phía mặt và hướng ra ngoài, tất định. may_quay.rs giống hệt bản cũ (chỉ khác dòng //! và derive PartialEq);
+may_quay_thu.rs giống hệt. Lỗi build do agent khác: không gặp.
+"""
+
+[so_do]
+cargo_check_loi = 0
+canh_bao_trong_pham_vi = 0
+canh_bao_workspace_manifest = 1
+test_lib_qua = 14
+test_lib_truot = 0
+test_doc_lap_qua = 4
+test_doc_lap_truot = 0
+dong_lon_nhat_file_pham_vi = 163   # gia_ung_dung.rs
+dong_lib_rs = 47
+so_vat_luoi_gia = 5
+so_loai_vat_lieu = 5
+dinh_tam = ["ong 425/768", "cau_da 425/720", "toc 39/48", "vai 225/384", "mat 425/720"]
+phap_lech_don_vi_max = 1.2e-7
+phan_tram_phap_dinh_cung_phia_mat = 100.0
+phan_tram_phap_dinh_ra_ngoai = 100.0
+phan_tram_tam_giac_ra_ngoai = 100.0
+dien_tich_tam_min_m2 = 4.45e-6   # mắt cầu bán kính 3 cm
+uv_trong_0_1 = true
+tat_dinh = true
+ung_dung_gia_so_khung = 100
+ung_dung_gia_so_ghi_dinh = 100
+ung_dung_gia_so_tai_luoi = 5
+ung_dung_gia_byte_ghi = 1020000   # 100 × 425 đỉnh × 24 B
+bo_ve_gia_byte_tai_kiem = 81728
+may_quay_khac_ban_cu = ["dòng //! đầu file", "derive thêm PartialEq"]
+may_quay_thu_khac_ban_cu = 0
+
+lenh = [
+  "cargo check -p xuong-ve --offline --message-format short  →  Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.13s (1 warning: unused workspace dependency `xuong-nguon`, ở Cargo.toml gốc)",
+  "cargo test -p xuong-ve --offline --lib  →  test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+  "cargo test -p xuong-ve --offline --test kiem_xem_1_0 -- --nocapture  →  test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+  "diff (bỏ CR) crates/xuong-xem/src/ve/may_quay.rs crates/xuong-ve/src/may_quay.rs  →  chỉ khác dòng 1 (//!) và dòng 12 (#[derive(Clone, Debug, PartialEq)])",
+  "diff (bỏ CR) crates/xuong-xem/src/ve/may_quay_thu.rs crates/xuong-ve/src/may_quay_thu.rs  →  không khác",
+]
+
+[[loi]]
+muc = "vua"
+file = "crates/xuong-ve/src/gia_thu.rs"
+mo_ta = "Test ham_chua_co_tra_loi_ro gọi chay(...) và đòi lỗi chứa 'XEM-1.4' / 've_ngoai' chứa 'XEM-2.1'. Khi XEM-1.4/XEM-2.1 điền thân thật, test này sẽ trượt, và tệ hơn: gọi chay thật trong cargo test sẽ MỞ CỬA SỔ. Đề nghị chủ mục XEM-1.4/2.1 được phép sửa/bỏ test này (hoặc đổi sang chỉ kiểm chữ ký bằng con trỏ hàm, không gọi)."
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/gia.rs"
+mo_ta = "Mục 3 của 06_xem_giao_dien.md nói dữ liệu giả là xuong_ve::gia::canh_gia(); bản cài là luoi_gia() + UngDungGia (vì Canh mượn dữ liệu nên không trả trực tiếp được). Hợp lý, nhưng nên sửa tên trong file miền cho khớp."
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/kieu.rs"
+mo_ta = "Khác mục 3 (đều hợp lý): kiểu vật liệu/đèn/nền tách sang vat_lieu.rs rồi pub use; thêm BoVe::bo_anh; thêm NutChuot, LoaiChuot; SuKienChuot mang px + vung + may; định nghĩa Doan = (Vec3, Vec3, [f32;3]), LenhCam, Tia (mục 3 dùng mà chưa định nghĩa); pub use thêm tiep_tuyen. Nên ghi các bổ sung này vào mục 3 của file miền."
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/Cargo.toml"
+mo_ta = "Phụ thuộc xuong-anh (path) hợp lệ theo KIEN_TRUC §2 (tầng 1, 've(anh)'), nhưng 06_xem_giao_dien.md §4 còn ghi 'xuong-ve KHÔNG phụ thuộc miền nào ngoài LOI' — nên sửa câu đó trong file miền. (chup.rs của XEM-1.4 đã dùng xuong_anh.)"
+
+[[loi]]
+muc = "nhe"
+file = "ke_hoach/06_xem_giao_dien.md"
+mo_ta = "Cột pass của XEM-1.0 ghi `cargo check --workspace`, trái luật §8 (không --workspace); đã kiểm bằng `cargo check -p xuong-ve` thay thế."

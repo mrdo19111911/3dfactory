@@ -1,0 +1,61 @@
+DUNG: xuong-app 1712c dung xong 09:08 ngay 2026-12-17 (bat dau 09:04:46, 3m41s). target/release/xuong-app-1712c.exe, 21.944.320 byte
+SHA-256: 15b75f40de56f3ef5c5eddfffbe97ddb773e85f8d9ed7b47dc417b159778d444
+Truoc khi dung: sua 2 bai ignored (sao luu cp -n: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/ghep_1712c/{glb_toc_mau.rs,glb_xuat_lai.rs}). Khong co tep .rs nao duoi crates/ moi hon luc bat dau dung. Log: kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712c/log/ (viet tat L/)
+ - glb_toc_mau.rs: do_chien_van_bi_tu_choi -> do_chien_mac_duoc_tren_than_glb (mac duoc, co ao_bo, khong co cau "khong vua than nay").
+ - glb_xuat_lai.rs::mac_tren_than_glb_roi_xuat: them mot Antonia mac Cong so xuat thang; so tam giac da va mong cua tep GLB va VRM phai BANG tep do; vat lieu khac van doi giu nguyen nhu cu (so tam giac da/mong cua tep goc duoc thay bang so chuan truoc khi so; mau + anh van so). Ghi chu: bang "goc" in ra man hinh nay hien so da/mong chuan, khong phai so tep goc.
+
+KET LUAN: ban 1712c KHONG co loi nao ma 1712b khong co. Moi bai/cong truot deu nam trong danh sach cu (cung 3 test app, cung 4 cong nhanh, cung cong day-du). Ba viec "khac" so voi 1712b la nhieu do may ban / xep tang, khong phai sai ket qua (xem TRUOT MOI). Bon bai moi (glb_xuat_lai, glb_toc_mau, glb_may_san, ao_dung_yen) va hai bai da sua DEU QUA.
+
+TEST (profile thu, --offline --no-fail-fast; L/test_<crate>.log; da cong tung dong "test result")
+| crate | qua | truot | bo |
+| xuong-pbd | 68 | 0 | 4 |
+| xuong-va-cham | 50 | 0 | 2 |
+| xuong-lo-xo | 44 | 0 | 4 |
+| xuong-toc | 51 | 0 | 7 |
+| xuong-vai | 160 | 0 | 67 |
+| xuong-ve | 268 | 0 | 3 |
+| xuong-bang | 167 | 0 | 1 |
+| xuong-xuat | 58 | 0 | 2 |
+| xuong-glb | 61 | 0 | 2 |
+| xuong-app | 345 | 3 (do_lot::khong_lot_ra_sau_ao, kich_ban::gd_8_1_kich_ban_tong_tang_gia, kiem_gd_8_1::anh_chuan_da_duyet_cham_dung_du_an_va_phan_chung) | 70 |
+(xuong-vrm: khong chay theo yeu cau. So voi 1712b: app 337->345 qua (them test moi), bo 56->70 (them bai ignored); xuong-glb la crate moi dua vao danh sach; 3 truot y het.)
+
+BAI IGNORED (--include-ignored --test-threads=1, rieng tung tep; L/ign_*.log)
+| bai | ket qua |
+| do_may_that | 3/3 qua |
+| do_may_canh | 5/5 qua |
+| de_dung_ao_song | 2/2 qua |
+| ao_dung_dua_lop | 1/1 qua |
+| duong_lui_antonia_khong_do_mac (--lib) | qua |
+| glb_do_lot | 3/3 qua |
+| glb_mac_do | 5/5 qua (GLB_THAN = duong dan day du toi do_may/_thu/nguoi_lot.glb, 102 s) |
+| glb_xuat_lai (MOI) | 5/5 qua, gom mac_tren_than_glb_roi_xuat da sua (in "da: chuan = GLB = VRM") |
+| glb_toc_mau (MOI) | 5/5 qua, gom do_chien_mac_duoc_tren_than_glb da sua (209 s) |
+| glb_may_san (MOI) | 5/5 qua |
+| ao_dung_yen (MOI) | 1/1 qua |
+
+CONG
+| Cong | Ket qua |
+| xuong-kiem --tang nhanh toan bo (cong_tong.py, --ra ra_tong; 665 s cong / 900 s tuong = tran) | 4 cong khong dat: DA-2.10, DA-4.2, DA-5.2, GD-8.1 (y het 1712b). Mien xuat bao "QUA GIO" (0/80 chua chay) vi tong thoi gian cham tran 900 s: may ban (kiem 103 s so voi 46 s o 1712b) - xem TRUOT MOI. Chay lai rieng xuat tang nhanh 2 lan: 80/80 dat ca hai (L/cong_nhanh_xuat_lan1.log 77 s, lan2.log 74 s). LOI TANG: GD-3.2 23,1 s, GD-1.0 10,6 s, KIEM-1.8 21,6 s, KIEM-3.2 45,4 s (deu >= 10 s, do nhieu may ban; KIEM-2.2 lan nay 9,1 s). L/cong_tong_nhanh.log |
+| da, day-du (L/cong_dd_da.log) | 44 cong: 40 dat, 4 truot: DA-2.9, DA-2.10, DA-4.2, DA-5.2. Ca 4 da biet |
+| dong, day-du | 40 cong, 0 truot (khong loi tang), 682 s. Muc bang "xong" cuoi log: 0 khong dat |
+| kiem, day-du | 19/19 dat |
+| loi, day-du | 22/22 dat |
+| mat, day-du | 44/44 dat, 399 s |
+| nguon, day-du | 22/22 dat |
+| toc, day-du | 24/24 dat. LOI TANG: TOC-1.4 (9,58 s), TOC-2.4 (9,63 s), TOC-3.1 (9,73 s) la cong "cham" nhung < 10 s (nhu 1712b) |
+| vai, day-du | 25 cong: 22 dat, 3 truot: VAI-2.6, VAI-3.5, VAI-3.6 (da biet). VAI-1.8 QUA |
+| xem, day-du | 32/32 dat. LOI TANG: XEM-6.1 7,47 s < 10 s (da biet) |
+| gd, day-du | 27 cong: 26 dat, GD-8.1 truot (da biet). LOI TANG: GD-3.2 21,2 s (phai la cham), GD-2.3 9,72 s (<10 s) - da biet |
+| xuat, day-du | 82/82 dat |
+| GD-2.3 --release rieng (L/cong_gd23_release.log) | DAT 3/3 bai (1,24 s) |
+| DA-1.9 --release x3 (L/cong_da19_{1,2,3}.log) | DAT 3/3 lan (song_song 5 qua + do_song_song 1 qua). 500k dinh/8 luong p50 2,71 / 2,42 / 2,66 ms; p90 3,09 / 2,76 / 2,94 ms (<= 4 ms) |
+| dong_bo.sh | rc 0: 324 xong, 18 bo / 342 (L/dong_bo.log) |
+Ma thoat cong_tong tung mien la 1 (nhu 1712b): --mien khong tinh la cong toan du an va/hoac co cong truot/loi tang. Giay tung mien: L/cong_dd_rc.txt.
+
+TRUOT CU (da biet, gap lai): do_lot::khong_lot_ra_sau_ao; kich_ban::gd_8_1_...; kiem_gd_8_1::anh_chuan...; GD-8.1; DA-2.10, DA-4.2, DA-5.2; DA-2.9; VAI-2.6, VAI-3.5, VAI-3.6; GD-3.2 vuot 10 s; TOC-1.4/2.4/3.1, XEM-6.1, GD-2.3 duoi 10 s.
+TRUOT MOI: khong co bai/cong nao truot ve ket qua. Chi co:
+ 1) Tang nhanh: mien xuat "QUA GIO" (80 cong chua chay) vi tran tong 900 s bi cham khi may ban (mien kiem 103 s so voi 46 s o 1712b). Chay rieng lai 2 lan deu 80/80 dat -> nhieu do may, khong phai loi that.
+ 2) LOI TANG moi o tang nhanh: GD-1.0 (10,6 s), KIEM-1.8 (21,6 s), KIEM-3.2 (45,4 s) vuot 10 s trong luc may ban; o day-du: GD-1.0 6,5 s, kiem 19/19 khong loi tang. Ranh thoi gian trong toml, ket qua cong van DAT; khong sua.
+
+CHUA CHAY: xuong-vrm; cong goi cargo test -p xuong-vrm bi xuong-kiem loai khoi dung san (3 lenh "chờ phép người dùng"); khong chup anh/khong do toc do (viec cua agent khac).

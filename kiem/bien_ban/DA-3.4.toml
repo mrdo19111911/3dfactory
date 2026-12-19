@@ -1,0 +1,26 @@
+id = "DA-3.4"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = "cargo test -p xuong-do-da --no-fail-fast (từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot4 -- --nocapture"
+
+[ket_qua_nguyen_van]
+tac_gia = "the_tich_than.rs: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.68s"
+kiem = "test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 30.70s (kiem_da_3_dot4.rs; v1_*, v2_*)"
+
+[so_do]
+hinh_giai_tich = "v1: cầu UV 5 762 đỉnh: V lưới 4,183025 vs 4πr³/3 = 4,188790 (−0,138 %; ≤ 0,5 %); the_tich_than = Σdet/6 tự viết ≤ 1e-9 tương đối"
+bo_manh_nho = "v1: cầu nhỏ 20 đỉnh trong 5 882 (0,34 %) bị bỏ (V = V cầu lớn, 1e-9); cầu 4,1 % được giữ (V = tổng, 1e-9); ngưỡng đúng ở 20/1000 = 2,0 %: giữ với ti_le 0,02, bỏ với 0,0201"
+bat_bien = "v1: tịnh tiến + xoay + đảo thứ tự tam giác + xoay vòng chỉ số: 1e-6 tương đối; phóng 2× → 8,000; gương x→−x + lật chiều: 1e-9; phóng 1,1× → 1,331"
+antonia_nghi = "v2: 5 thành phần [34 584, 514, 514, 209, 209] — giữ 1, bỏ 4 (mỗi cái < 2 %); V0 = 0,060460927 m³ = Python thuoc.the_tich_nap (0,060460926699) lệch < 1e-6 tương đối; tam giác giữ 69 164/71 980"
+ti_le_lbs_6_tu_the = "v2: hang_90 −2,957 %, ngoi_xom −7,611 %, goi_120 −2,209 %, khuyu_120 −0,295 %, vai_150 −0,830 %, van_than_45 −0,460 % = trùng numpy độc lập ≤ 0,005 % (bỏ mảnh nhỏ chỉ khác toàn lưới 0,002 % ở ngồi xổm)"
+tuan_thu = "the_tich_than.rs 69 dòng, hàm dài nhất ~20 dòng; không unsafe/todo!"
+
+ly_do = "Hình giải tích ≤ 0,5 % (0,14 %); nền Antonia đúng 5 thành phần/giữ 1/bỏ 4 < 2 %; V0 và 6 tỉ lệ LBS trùng thước Python độc lập; bất biến đúng."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "tam_than_chinh dùng đỉnh của thành phần chứa đỉnh 0 của tam giác (t[0]) — đúng vì thành phần liên thông, nhưng không kiểm tam giác nối hai thành phần (không thể xảy ra theo cách dựng nhãn).",
+  "Ngưỡng 2 % theo số đỉnh (không theo thể tích): mảnh nhỏ nhiều đỉnh nhưng thể tích bé (răng) hay mảnh ít đỉnh thể tích lớn đều theo luật đỉnh — ghi rõ trong tài liệu; hiện đúng cho Antonia.",
+]
+ghi_chu = "Điểm (c): xem DA-3.15 — V thân háng 90° LBS = −2,957 % đúng (Python người kiểm tự đo trên cùng golden cũng −2,957 %), nền '+1,34 %' là cột CŨ của bản xương phụ cũ chứ không phải LBS."

@@ -1,0 +1,16 @@
+{
+ "bat_dau": "2026-12-16T15:41:32",
+ "ket_thuc": "2026-12-16T15:52:20",
+ "giay_tuong": 647.85,
+ "tang": "day-du",
+ "tran": null,
+ "bi_dung_vi_tran": false,
+ "so_cong": 27,
+ "dung_san_giay": 251.02,
+ "dung_san_loi": [
+  "cargo check -p xuong-bang -p xuong-app --offline --all-targets: mã thoát 101; error: could not compile `xuong-bang` (test \"bo_cuc_v2\") due to 1 previous error | warning: build failed, waiting for other jobs to finish...",
+  "cargo test -p xuong-cli --offline --no-run --test kiem_gd_9_1 --test kiem_gd_9_2: mã thoát 101; error: could not compile `xuong-app` (lib) due to 2 previous errors | warning: build failed, waiting for other jobs to finish..."
+ ],
+ "dung_san_khong_duoc": [],
+ "dung_san_bi_loai": []
+}

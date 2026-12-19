@@ -1,0 +1,95 @@
+id = "VAI-1.8"
+ket_luan = "truot"
+ket_luan_chi_tiet = "TRƯỢT lượt sạch: lệnh cổng chạy 5 lần, 3 đạt / 2 trượt (lần 1, 4), cả hai chỉ ở toc_do_luoi_5k (buoc.rs:207, ms < 8,0): 8,485 / 9,185 ms. Mọi test còn lại (giãn, năng lượng, lặp lại từng bit, song song trùng bit, 6 test nhan) đạt 5/5. Test tốc độ chạy RIÊNG 5 lần: 6,635-7,100 ms (đạt 5/5, trung vị 6,853)."
+vong = 4
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 2 miền vải + tóc (không phải tác giả)"
+lenh = [
+  'lệnh cổng đúng nguyên văn (tuần tự, 0 tiến trình cargo/rustc khác, CPU nền 1-16 %, vong_2/K_cong18_tai.txt): cargo test --offline -p xuong-pbd --release --test buoc --test nhan -- --include-ignored (K_cong_1_8_1..5.log)',
+  'chạy riêng: cargo test --offline -p xuong-pbd --release --test buoc -- --ignored --nocapture toc_do_luoi_5k (5 lần, K_rieng_1..5.log)',
+]
+ly_do = '''TRƯỢT (theo đúng kết quả lượt sạch: cổng đỏ 2/5). Nguyên nhân loại (a): tiêu chí thời gian nhạy tải, không phải lỗi thuật toán; không sửa mã, không nới ngưỡng, không đổi lệnh cổng. VAI-1.8 là cổng "ghép bước XPBD 10^4 khung, lặp lại bit, giãn" (mô tả trong vai.toml) — KHÔNG có tiêu chí tốc độ, nhưng --include-ignored kéo theo toc_do_luoi_5k (tiêu chí của VAI-1.9) chạy SONG SONG với muoi_nghin_khung_khong_nan_mac_dinh (~40 s) trong cùng tiến trình.
+Binary test buoc-f17c5c6171f65f91 là MỘT BẢN DUY NHẤT từ 00:24 (toc_1_4/log/vai18_1..3: 3/3 đạt) tới 04:57 (cong_1_8/9_*: 3/5 trượt mỗi cổng, 8,27-11,56 ms) và tới lượt này; buoc.rs sửa lần cuối 2026-12-13 23:38 (trước lần đạt 00:24), src xuong-pbd không đổi từ 2026-12-13 00:00, lệnh VAI-1.8/1.9 trong vai.toml giống hệt bản .bak 2026-12-12 (diff rỗng), muoi_nghin_khung_khong_nan_mac_dinh đã là #[ignore] cùng nhóm từ trước (pbd_v5.log 2026-12-13 22:03). Vậy cổng KHÔNG đổi, mã KHÔNG chậm đi: dao động là do máy (cùng ba_bo T0G0 chậm hơn 6-7 % so với vòng cuối: 237,4/44,0/246,5 -> 251,6/47,0/263,7 ms). Chưa có bằng chứng cổng đạt ỔN ĐỊNH bằng đúng lệnh này: các vòng 2-4 của biên bản gốc (6,1-7,2 ms) đo bằng harness nháp kiem_pbd chạy RIÊNG test tốc độ, trung vị 7 lượt (30 khung nóng + 120 đo), không phải bằng lệnh cổng; lần duy nhất lệnh cổng đạt là 3/3 lúc 00:24.'''
+ghi_chu = '''ĐỀ XUẤT cho người điều phối (không tự sửa vai.toml): thêm "--skip toc_do_luoi_5k" vào lệnh VAI-1.8 (cargo test ... --test buoc --test nhan -- --include-ignored --skip toc_do_luoi_5k): tốc độ đã được chấm ở VAI-1.9, không có lý do để 1.8 đỏ vì thời gian. Không nới 8 ms.'''
+chat_luong = "dat"
+chat_luong_so_lieu = "10 log cổng + 5 log riêng + 5 log chung trong _thu/vai/vong_2/K_cong_1_8_*, K_cong_1_9_*, K_rieng_*, K_chung_*"
+
+[so_do]
+so_lan_chay = 5
+so_lan_trat = 2
+lan_trat_ms = [8.485, 9.185]
+rieng_ms = [7.100, 6.853, 6.899, 6.756, 6.635]
+
+# ==== VONG 3 (2026-12-14, giu lai, khong phan tich) ====
+# id = "VAI-1.8"
+# ket_luan = "truot"
+# vong = 3
+# ngay = "2026-12-14"
+# nguoi_kiem = "agent điều tra thất thường vòng 2 (không phải tác giả)"
+# lenh = ["cargo test --offline -p xuong-pbd --release --test buoc --test nhan -- --include-ignored  (đúng lệnh cổng, 5 lần; thêm 7 lần chẩn đoán --nocapture)"]
+# ly_do = "Lần chạy này TRƯỢT ở cổng thật: 3/5 lần trượt, chỉ vì test toc_do_luoi_5k (buoc.rs:207, ms < 8,0) đo 11,556 / 11,100 / 10,643 ms ở 3 lần trượt (hai lần còn lại đạt). Mọi test khác (giãn, năng lượng, lặp lại từng bit, song song trùng bit) đạt 5/5."
+# ket_luan_chi_tiet = "Nguyên nhân loại (a): tiêu chí thời gian nhạy tải, không phải lỗi thật hay hồi quy; không sửa mã, không nới ngưỡng. Chạy riêng test: 6,86-7,57 ms (đạt, biên 0,4-1,1 ms). Chạy chung với muoi_nghin_khung_khong_nan_mac_dinh (cổng dùng --ignored nên hai test song song) và có tiến trình khác của agent khác: 8,27-11,56 ms (trượt). nhom_luong.rs:63,91-106 quay chờ nên nhạy mất lõi. Chi tiết: _thu/vai/vong_2/that_thuong_1_8_1_9.md."
+# chat_luong = "dat"
+# chat_luong_so_lieu = "10 log cong_1_8_n/cong_1_9_n + 7 log chẩn đoán trong _thu/vai/vong_2/"
+#
+# [so_do]
+# lan_trat = [11.556, 11.100, 10.643]
+# so_lan_trat = 3
+# so_lan_chay = 5
+
+# ==== VONG CU (giu lai, khong phan tich) ====
+# id = "VAI-1.8"
+# ket_luan = "dat"
+# vong = 2
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+# lenh = [
+#   "kiem_dot_6/pbd (crate nháp, bản của kiem_pbd + lệnh mac/cau_test): cargo run --release -- mac | tc | muoi_nghin | bit | cau_test",
+#   "tự tính lại giãn (max/tb) và năng lượng bằng f64 độc lập (không dùng so_do) cho ThamSoVai::default() NAY = 12 bước con × 1 vòng, kéo quét xuôi-ngược",
+# ]
+# ly_do = """ĐẠT với cấu hình MẶC ĐỊNH mới (12×1). Dải 20 cm 21×21 đỉnh, ghim cứng 2 góc trên, 600 khung: giãn max 1,742 % (< 3), giãn tb lớn nhất theo khung 0,109 % (< 0,5), tb theo thời gian 0,064 %; E(t) không vượt E(0) (−0,014 %). 10⁴ khung: không NaN, giãn max vẫn 1,742 %, E không tăng. Lưới khác (10/30/40/15 ô, cạnh 0,1–1 m, ghim 2/3 điểm): giãn max 0,11–2,81 % (xấu nhất 30 ô ghim 3 điểm 2,81 %, vẫn < 3), E không tăng ở mọi ca. Lặp lại từng bit: 1/2/3/8/8/13 luồng trên lưới 5k, 40 khung, có/không cầu, cả 12×1 và 4×8: cùng băm; mặc định tự chọn luồng = 1 luồng. Ca cầu giữ nguyên: tấm phủ cầu r 15 cm (bố trí như va_cham_vai.rs, 600 khung): kc_min > −1 mm, 0 bỏ qua, hữu hạn; nhưng giãn khi phủ cầu/viên nang: 12×1 là 7,0 % / 13,0 % so với cũ 16×1 5,5 % / 9,4 % (cả hai không có ngưỡng trong chữ; ghi nhận hơi xấu đi). Ghi chú: mô phỏng tấm rơi tự do quanh cầu nhỏ (không ghim) có giãn 11–35 % ở mọi cấu hình (cũ 16×1 cũng 9–25 %): hiện tượng chạm-trượt-rơi, không thuộc tiêu chí dải ghim."""
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không đọc mã tác giả ngoài kieu.rs (mặc định); số đo từ chạy thật."
+#
+# [so_do]
+# mac_dinh_buoc_con = 12
+# gian_max_pt_600 = 1.742
+# gian_tb_max_pt = 0.109
+# nang_luong_tang_pt = -0.014
+# gian_max_pt_10000 = 1.742
+# gian_max_luoi_khac_pt = 2.812
+# bit_1_den_13_luong = true
+# gian_cau_12x1_vs_16x1_pt = [7.01, 5.49]
+# gian_vnang_12x1_vs_16x1_pt = [13.04, 9.40]
+#
+# # ==== VONG CU (giu lai, khong phan tich) ====
+# # id = "VAI-1.8"
+# # ket_luan = "dat"
+# # vong = 1
+# # ngay = "2026-12-11"
+# # nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# # lenh = [
+# #   "crate nháp scratchpad/kiem_pbd (release, opt 3), chạy: tc | khac | vc | bit | no | muoi_nghin",
+# # ]
+# # ly_do = "Ca tiêu chí (dải 20 cm, 21×21 đỉnh, ghim cứng 2 góc trên, 600 khung dt=1/60) ở cấu hình MẶC ĐỊNH 16 bước con × 1 vòng: giãn max 2,643 % (< 3), giãn tb lớn nhất theo khung 0,372 % (< 0,5); E(t) không bao giờ vượt E(0) (E0 0,03139, Emax 0,03136, tăng −0,10 %). Tự tính lại giãn và năng lượng bằng f64 độc lập (không dùng so_do): khớp. 10⁴ khung: không NaN, giãn max vẫn 2,643 %, E không tăng. Lặp lại từng bit: 1/2/3/8/13 luồng trên lưới 5k, 40 khung, cùng băm (cả 16×1 và 4×8, có và không có cầu). Kết luận ĐẠT với cấu hình mặc định; nhưng đạt này PHỤ THUỘC cấu hình: ở 4 bước con × 8 vòng (cấu hình của VAI-1.9) cùng ca cho giãn max 5,105 % và tb 0,653 % (TRƯỢT cả hai ngưỡng)."
+# # ghi_chu = """
+# # - Không lỗi chặn cho VAI-1.8 (theo mặc định 16×1 của code).
+# # - Giãn định nghĩa: max theo mọi khung của max theo cạnh (max(0,(l−l0)/l0)) — nghiêm hơn lấy khung cuối. Năng lượng = động + thế trọng trường (ràng buộc kéo cứng mem=0 nên không có đàn hồi); mô hình tính E giảm đều, 600 khung đều ≤ E0.
+# # - Lưới khác (mặc định 16×1, 600 khung): ô10/cạnh0,1m ghim 2 góc 1,34 %; ô30/0,4m 7,10 %; ô40/1m 3,48 %; ghim 3 góc (0,n,hàng cuối) tới 9,9 % (ô40). Tức giãn < 3 % chỉ đúng với đúng ca dải 20 cm; lưới lớn hoặc ghim lệch thì giãn > 3 %. Không nằm trong tiêu chí nhưng VAI-3.3 (giãn max < 5 % váy) sẽ chạm vấn đề này.
+# # - Va chạm cầu/viên nang (tấm ngang rơi, không sàn): không xuyên (kc_min = day 0,005 mọi khung), không NaN, nhưng giãn max 8–101 % khi tấm trượt khỏi cầu nhỏ và rơi (đã kẹp v ≤ 30 m/s; 1,3–3 triệu lần kẹp). Ghim 2 góc + cầu: 18–36 % (16×1), 19–32 % (4×8). Đáng chú ý, không chặn.
+# # - Ổn định xấu: dt=0,1 và 1,0 s, buoc_con=1/vong=1, w×1e±6, mem 1e-9 và 1e3, trọng lực 1e4, tắt dần 1e3, nhiều ghim mềm+cứng, van_toc_max=∞ trên tấm 31×31 đỉnh có cầu: mọi ca hữu hạn, không NaN, không LoiBuoc. (dt=1 s thì tấm rơi xa hàng nghìn mét — hữu hạn do kẹp tốc độ.)
+# # - 1×1 (một bước con một vòng): giãn max 392 % — cấu hình quá thô, chỉ để biết.
+# # - Cấu hình mặc định bị đổi từ 4×8 sang 16×1 để đạt giãn < 3 %; VAI-1.9 ghi 4×8. Xem biên bản VAI-1.9.
+# # """
+# # chat_luong = "dat"
+# # chat_luong_so_lieu = "wc -l src: lớn nhất nhom_luong.rs 190, buoc.rs 188, dung.rs 185 (không file > 300; tests ≤ 189, bench 151); lib.rs chỉ khai báo pub mod; không todo!/unimplemented!; không hàm > 100 dòng (quét awk thô)."
+# #
+# # [so_do]
+# # gian_max_16x1_pct = 2.643
+# # gian_tb_max_16x1_pct = 0.372
+# # e_tang_16x1_pct = -0.101
+# # gian_max_4x8_pct = 5.105
+# # gian_tb_max_4x8_pct = 0.653
+# # gian_max_32x1_pct = 0.693
+# # muoi_nghin_khung_nan = false
+# # bit_so_luong_khop = "1/2/3/8/13 luồng, 16x1 và 4x8, có/không cầu: bằng nhau"

@@ -1,0 +1,9 @@
+Nút "Làm lại" - DAT (phần mình); app còn 3 trượt không liên quan.
+Tệp sửa: xuong-bang/src/{kieu,kieu_xem,thanh_tren,gia}.rs, xuong-app/src/{ung_dung_lenh,ung_dung_xem}.rs,
+  xuong-bang/tests/kiem_gd_3_6/tro_giup.rs (thêm trường so_buoc_toi vào struct literal).
+Test mới: xuong-bang/tests/lam_lai.rs, xuong-app/tests/lam_lai.rs (đều qua).
+thanh_tren.rs: ui.horizontal -> horizontal_wrapped (thêm nút làm dải tràn ở cửa sổ 360 rộng, test kiem_gd_xuat_nut bắt được).
+xuong-bang (--profile thu): trước ~166 đạt (không đo trước khi sửa) -> sau 168 đạt, 0 trượt, 1 bỏ qua. log: ke_hoach/bao_cao/_log/lam_lai_bang2.log
+xuong-app: sau 347 đạt (đã sửa 1 lỗi tràn), 3 trượt, 77 bỏ qua. log: _log/lam_lai_app.log
+ Trượt: do_lot::khong_lot_ra_sau_ao, kich_ban::gd_8_1_kich_ban_tong_tang_gia, kiem_gd_8_1::anh_chuan_da_duyet... (lệch ảnh chuẩn 9,24%) - không dính giao diện, nghi do việc khác.
+Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/lam_lai/

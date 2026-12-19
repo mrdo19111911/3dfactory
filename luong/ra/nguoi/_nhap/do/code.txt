@@ -1,0 +1,1 @@
+p = load("D:/single-person-v4/xuong/luong/ra/nguoi/nguoi.glb")

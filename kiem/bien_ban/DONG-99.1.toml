@@ -1,0 +1,12 @@
+
+
+id = "DONG-99.1"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap dot 5 (khong phai tac gia)"
+file_muc = ["xuong/kiem/cong/dong.toml (40 [[cong]])"]
+file_kiem = "(khong co test rieng; chay cargo run -q -p xuong-kiem --offline -- cong --mien dong mot lan o cuoi)"
+chat_luong = "Tot: 40/40 muc DONG trong 03_chuyen_dong.md co dung 1 cong (script doi chieu: 40 ID bang = 40 id cong, khong thieu/thua/trung), moi `--test <ten>` tro toi file test ton tai. Muc 5.5 nay da co kiem_5_5 nen cong chay duoc. Diem yeu: cong 7.2 khong chay kiem_gai (nam o xuong-dong-tac) nen DAT du kiem_gai do; cong 4.2/4.4/6.5/7.5 DAT."
+lenh = "cargo run -q -p xuong-kiem --offline -- cong --mien dong   (2 phut 10 giay; thoat ma 1)"
+bang = "Tong 40 cong: 34 DAT, 6 TRUOT, 0 BO QUA, 0 LOI CHAY. TRUOT: DONG-0.1 (cho golden Python: 6/21 npz moi, sinh_dong.py --kiem thoat 1), DONG-2.5 (kiem_2_5 do 2 test nhay: 90 deg tho, quaternion dau), DONG-3.1 (kiem_3_1 giu_co_chan gia toc 1,0666 > 1,05), DONG-5.5 (kiem_5_5 cat trong vung tron), DONG-8.1 (chua lam, cho NGUON — test ngoai muc), DONG-8.2 (cho duyet FBX)."
+ly_do = "Dat: moi muc co cong va cong chay het (khong loi chay). 6 cong TRUOT dung thuc trang (3 la loi that cua muc: 2.5, 3.1, 5.5; 3 cho ngoai mien: 0.1, 8.1, 8.2). Luu y: 7.2 ĐAT tren cong vi kiem_gai khong nam trong lenh cong — can them `cargo test -p xuong-dong-tac --test kiem_gai` vao cong 7.2 neu muon cong phan anh ket luan truot (toi khong sua dong.toml)."

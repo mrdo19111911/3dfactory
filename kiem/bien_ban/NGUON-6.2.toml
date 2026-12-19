@@ -1,0 +1,54 @@
+id = "NGUON-6.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+lenh = [
+  "md5sum xuong/vang/nguon/*   (ghi md5 TRƯỚC; chạy lại bằng XUONG_VANG trỏ vào scratchpad nên golden thật không bị ghi đè)",
+  "XUONG_VANG=<scratchpad>/a python xuong/vang_py/sinh_nguon_khung.py   (cwd D:\\single-person-v4; env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4)",
+  "XUONG_VANG=<scratchpad>/b python xuong/vang_py/sinh_nguon_khung.py   (lần 2)",
+  "md5sum <a>/nguon/* <b>/nguon/* xuong/vang/nguon/*",
+  "python <scratchpad>/n6x/k_dinh_dang.py",
+  "python <scratchpad>/n6x/k_mo.py xuong/vang_py/sinh_nguon_khung.py <ca>   (audit hook 'open' + module cấm, từng ca ten_vrm/khung/da/dung/bx)",
+  "python <scratchpad>/n6x/k_khung.py   (numpy của người kiểm: lưới dung h0/h45 từ antonia_e + json, đổi trục, khớp/đầu xương, đối xứng, da sắp ổn định, bx_ky_vong từ đọc thẳng bx_*.npz + FK/LBS tự viết; bo_xuong.ten_vrm chỉ làm tham chiếu thứ hai)",
+]
+ly_do = "Đạt mọi tiêu chí. Hai lần chạy 9,5 s và 8,3 s (≤ 120 s). 7 npz + KHOA_KHUNG.md trùng md5 giữa hai lần và với file thật. File lớn nhất dung.npz 7,854 MB (≤ 8 MB, sát trần). Đủ khoá _*; _truc py cho ten_vrm/khung/da, gltf cho dung/bx_ky_vong; băm lại mọi tep_nguon: 0 lệch. Không nạp bo_xuong.phu/_phu_*/ghep; chỉ mở antonia_e.npz (+ 2 json tham số ở ca dung); chỉ ghi vào thư mục golden. Tính lại độc lập: đỉnh dung 8 ca (2 tham số × hạ tay 0/45) lệch ≤ 4,4e-16, C4·nghi_py = nghi lệch 0, đầu xương = khớp tính từ lưới ≤ 2,2e-16; da K=0/4/8 trên 500 đỉnh antonia + 300 hàng hoa: 0 chỉ số sai, trọng số lệch 0; bx_ky_vong khớp đọc thẳng + đổi trục (lệch 0), FK ≤ 4,4e-16, LBS ≤ 1,3e-9; ten_vrm 55/15 khớp bo_xuong.ten_vrm."
+loi = []
+ghi_chu = """
+Xác minh hai ghi chú của tác giả:
+- Nguồn là antonia_e.npz: ĐÚNG. Audit hook chỉ thấy mở newcharmorph/du_lieu/antonia_e.npz ở ten_vrm/khung/da/dung. Đo d so với e: nen, tam, mọi xuong.* trùng bit; 385 morph của d có trong e với delta trùng bit; 324 thanh thêm của e đều DON, mặc định 0. Vì vậy với ThamSo chỉ có 385 tên của d, dùng d hay e cho kết quả như nhau. Tuy vậy 01_loi_nguon.md §1/§4 và NGUON-2.2 vẫn ghi antonia_d, còn 6.1 dùng antonia_d: agent chính nên ghi rõ test NGUON-4.5 nạp antonia_e.
+- Đối xứng ở hạ tay 45° chỉ đạt ~1e-4 ngay trong Python: ĐÚNG. Đo trên khung.npz, X_trái so −G·X_phải: h0 lệch 4,7e-15 (đầu 2,2e-16); h45 lệch 1,013e-4 (đầu 1,88e-5). Tiêu chí NGUON-4.3 '≤ 1e-6' cần sửa thành 'chỉ ở hạ tay 0°' (hoặc nới ngưỡng cho 45°).
+
+Điểm cần lưu ý (không làm trượt):
+- bx_nhan_vat.npz có 12 ô trọng số âm rất nhỏ (−5,55e-17, ví dụ đỉnh 228–239). bx_ky_vong bỏ ô theo điều kiện w > 0 (_sinh_loi_fk._csr), còn KHOA_KHUNG ghi 'bỏ ô trọng số 0'. Nếu Rust bỏ theo w != 0 sẽ ra 420 ô thay vì 408 và trượt. Đề nghị sửa câu chữ trong KHOA_KHUNG (và ghi vào NGUON-2.4) thành 'bỏ ô w ≤ 0'.
+- ra.fk.dinh lệch 1,3e-9 so với LBS f64 của người kiểm: do nhân nút gạt ở f32 (giống LOI-3.3). Vẫn dưới ngưỡng 1e-6 của 2.4.
+- _mo_ta.tep_nguon ghi đường dẫn tuyệt đối D:/single-person-v4/...
+- dung.npz 7,854 MB: sát trần 8 MB, thêm ca sẽ vượt.
+- File code ≤ 128 dòng (_sinh_nguon_khung_y.py, _sinh_nguon_khung_khung.py).
+
+Tính đủ cho Rust:
+- NGUON-2.4: đủ (bx_nhan_vat/bx_chuyen_dong + ky_vong: đỉnh, nghi, da (N,K) và CSR, tên/vrm, cd, fk). Thiếu câu chữ về quy tắc w > 0, như trên.
+- NGUON-4.1: đủ (6 danh sách: antonia, rigify_goc, thieu_chest, thieu_mat, thieu_bat_buoc, sai_cay; vrm_ten/nguon/xuong, thieu_*, sai_cay).
+- NGUON-4.2: đủ (thu_tu 5 ca, có cha sau con và 2 vòng lặp → loi; dau/duoi/tam antonia h0/h45).
+- NGUON-4.3: đủ (nghi antonia h0/h45 + 4 suy biến + luat/x_gap/dau_z để gỡ lỗi). Tiêu chí đối xứng phải sửa như trên.
+- NGUON-4.4: đủ (antonia + hoa với hoà và doi_chi_so; K 0/4/8; cat_k4/k8/cat).
+- NGUON-4.5: đủ (đỉnh, nghi, nghi_py, dai, da, vrm, tam_xoay, bao_cao đủ trường, thanh_da_ap/kep). Đầu vào phụ thuộc antonia_e + 2 json, kiểm sha256 trong _mo_ta. Thời gian ≤ 150 ms không cần golden.
+- NGUON-4.6: THIẾU golden trực tiếp. Không có dat_tu_the Python (5 tư thế ≤ 40°, gốc lệch tâm) trên nhân vật dựng bởi dung, và không có ChuyenDong kỳ vọng của tu_the_sang_chuyen_dong. tu_the.npz là antonia_d với lưới chữ T, không có khung. Rust chỉ dựa được vào chuỗi gián tiếp: tu_the_ncm của Rust (NGUON-3.3, ≤ 1e-9) trên đỉnh dung. Đề nghị thêm một ca nhỏ, ví dụ makima h0: vao.goc (5,54,3) → ra.dinh_dat_tu_the (glTF) + ra.cd.xoay/tinh_tien. Khi thêm cần lấy mẫu đỉnh để dung.npz không vượt 8 MB, hoặc tách thành file riêng.
+"""
+
+[so_do]
+thoi_gian_s = [9.5, 8.3]
+co_MB = { ten_vrm = 0.103, khung = 0.092, da = 6.256, dung = 7.854, bx_nhan_vat = 0.006, bx_chuyen_dong = 0.002, bx_ky_vong = 0.181 }
+md5_lan1_lan2_that_trung = true
+md5 = { ten_vrm = "0dde7a3c2b53a86da631bdb0548b3944", khung = "a3c7b12ce69bf25ac8b4ff5e63e5bc22", da = "f3458854e195cb6b6d583a52b3d5c8f8", dung = "e84854bc4f41e1366bac605747eb3d5f", bx_nhan_vat = "1fab65e32f59be1b67c221cc15b4ae3c", bx_chuyen_dong = "a2847865a51f639c8c00a07aadbcf528", bx_ky_vong = "25869d3c112c4585e5cdce3b35536a2c", KHOA_KHUNG_md = "3f1ddc3be03cd4f00b3f6f8c11dce9ed" }
+so_tep_nguon = { ten_vrm = 16, khung = 23, da = 16, dung = 27, bx_ky_vong = 15 }
+tep_nguon_lech_bam = 0
+phu_ghep_bi_import = false
+tep_du_lieu_mo = ["newcharmorph/du_lieu/antonia_e.npz", "newcharmorph/du_lieu/tham_so_makima.json", "newcharmorph/du_lieu/tham_so_nv_giap_tim_canh.json"]
+d_vs_e = { nen = 0.0, tam_trung = true, xuong_trung = true, morph_chung = 385, delta_lech = 0.0, thanh_them_e = 324, mac_dinh_them_max = 0.0 }
+dung_doc_lap = { dinh_gltf_max = 4.4e-16, nguoc_truc_max = 4.4e-16, C4_nghi = 0.0, dau_vs_khop_max = 2.2e-16, truc_chuan_max = 6.7e-16, det_max = 6.7e-16, thanh_da_ap = 0.0, so_ca = 8 }
+doi_xung = { h0_X = 4.7e-15, h0_dau = 2.2e-16, h45_X = 1.013e-4, h45_dau = 1.88e-5 }
+da_doc_lap = { antonia_so_dinh = 500, hoa_so_hang = 300, chi_so_sai = 0, trong_so_lech = 0.0, K = [0, 4, 8] }
+bx_doc_lap = { dinh = 0.0, nghi = 0.0, da_csr = 0.0, hinh_delta = 0.0, xoay = 0.0, tinh_tien = 0.0, fk_the_gioi = 4.4e-16, fk_dinh = 1.3e-9, o_trong_so_am_nho = 12 }
+ten_vrm = { so_ten = 55, bat_buoc = 15, bang_khop_bo_xuong = true, antonia_anh_xa_khop = true, vrm_xuong_dung = true }
+dong_code_max = 128

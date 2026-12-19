@@ -1,0 +1,20 @@
+[package]
+name = "xuong-dong-tron"
+version.workspace = true
+edition.workspace = true
+description = "Trộn chuyển động (miền DONG): nội suy, đổi fps, trộn N clip, chuyển tiếp, xếp lớp, dòng thời gian"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+xuong-dong = { path = "../xuong-dong" }
+
+[dev-dependencies]
+xuong-vang.workspace = true
+xuong-npz.workspace = true
+xuong-dong-do = { path = "../xuong-dong-do" }
+xuong-dong-ik = { path = "../xuong-dong-ik" }
+# DONG-5.2 (đi + chạy thật); đã kiểm 2026-12-11: xuong-dong-tac không phụ thuộc xuong-dong-tron (kể cả gián tiếp).
+xuong-dong-tac = { path = "../xuong-dong-tac" }

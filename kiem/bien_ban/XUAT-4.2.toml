@@ -1,0 +1,26 @@
+id = "XUAT-4.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiem doc lap"
+lenh = [
+  "bash <scratchpad>/cargo_xh.sh test --offline -p xuong-kiem-vrm",
+  "CARGO_TARGET_DIR=D:/single-person-v4/xuong/target bash <scratchpad>/cargo_xh.sh run --offline --manifest-path <scratchpad>/kiem_vrm/pha/Cargo.toml   # 51 ca phá riêng + fuzz tất định",
+  "python -I <scratchpad>/kiem_vrm/dung_glb.py <scratchpad>/kiem_vrm/glb; xuong/target/debug/kiem-vrm.exe <glb> [--json]   # 8 GLB dựng bằng Python thuần",
+]
+ly_do = "Đủ 6 quy tắc của 07: accessor trong buffer (GLTF_VIEW_NGOAI_BUFFER, GLTF_ACCESSOR_NGOAI_BUFFER), căn (GLTF_LECH_CAN: byteOffset theo cỡ thành phần, thuộc tính đỉnh bội 4, byteStride bội 4 trong [4,252]), JOINTS < số joints (GLTF_JOINT_VUOT), Σweights=1±2e-3 (GLTF_TONG_TRONG_SO), cây nút không vòng (GLTF_NUT_VONG + GLTF_NUT_NHIEU_CHA), input thời gian tăng ngặt (GLTF_THOI_GIAN); thêm asset.version và kiểm mọi chỉ số (GLTF_CHI_SO). tests/qt_gltf.rs: test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s (mỗi quy tắc một ca phá + 200 lần sửa ngẫu nhiên). Ca phá riêng đúng mã: byteStride 3; buffers[0].byteLength > BIN; WEIGHTS u8 normalized tổng 254/255 → bắt, tổng 255 → 0 lỗi; JOINTS u16 = 2 với 2 joints; accessor f32 lệch 2 byte; thời gian [0, 0.5, 0.5]; skin.joints trỏ nút 99; vòng 2 nút (ra VONG + NHIEU_CHA, đúng vì nút có 2 cha); nút tự làm con mình (VONG + NHIEU_CHA). Chỉ gọi doc_f64 cho accessor đã qua kiểm biên/căn, nên fuzz count/offset khổng lồ không panic."
+ghi_chu = [
+  "Chưa phủ (không thuộc tiêu chuẩn 07): accessor.componentType/type không hợp lệ (vd componentType 9999) → 0 lỗi, accessor bị bỏ qua lặng lẽ; nên báo GLTF_CHI_SO hoặc mã riêng.",
+  "Chưa phủ: scenes[].nodes chứa nút không phải gốc (vd [0, 15, 2] với 2 là con của spine; hoặc GLB Python py_vong: nút lưới có con là hips) → 0 lỗi; glTF 2.0 yêu cầu scene.nodes là nút gốc.",
+  "Chưa phủ: children lặp trong cùng một cha ([1,1]) không báo; accessor sparse và accessor không bufferView không được kiểm JOINTS/WEIGHTS/thời gian (bỏ qua lặng lẽ); count = 0 không báo.",
+  "File 275 dòng: dưới trần 300 nhưng trên mục tiêu 200; nên tách (vd kiểm chỉ số / kiểm dữ liệu).",
+  "bao() bỏ trùng bằng quét tuyến tính → O(số lỗi²) với tệp rất hỏng; không ảnh hưởng đúng sai.",
+]
+
+[so_do]
+test_qt_gltf_qua = 12
+ca_pha_rieng = 12
+ca_pha_rieng_dung_ma = 10
+ca_pha_rieng_lo_hong_ghi_chu = 2
+dong_qt_gltf = 275
+ham_dai_nhat_qt_gltf = 33
+fuzz_panic = 0

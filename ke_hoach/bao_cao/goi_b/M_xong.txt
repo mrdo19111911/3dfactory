@@ -1,0 +1,32 @@
+B0-M: MỐC (viết trên mã hiện tại, chưa dời gì; không sửa lib.rs, không sửa tệp nào khác)
+
+TỆP
+- crates/xuong-ve/tests/moc_b0.rs (36 dòng) — test tích hợp, API công khai: xuong_ve::bang_vl::{TAT_CA, ghep_wgsl} (bang_vl.rs:84, :87) và xuong_ve::nen::ghep_wgsl (nen.rs:48). Cả hai dùng NguonShader rỗng = bản NHÚNG, không đọc đĩa.
+- crates/xuong-app/tests/moc_b0.rs (41 dòng)
+In số mới: biến môi trường XUONG_IN_MOC=1 và --nocapture.
+
+XUONG-VE: (tên, độ dài byte, FNV-1a 64)
+ don      8698   0xbb7df34cdeb737c1
+ da       15212  0xd4b2f8b5b3fbe322
+ toc_soi  12514  0x59550b3adf237797
+ toc_the  15109  0xa20e3c8384350086
+ vai      10871  0x3dc6e87b6be8f48a
+ mat      15439  0xb4e95048b40c7648
+ nen      11711  0x76265c55c3df78bd
+(6 ống vật liệu trong TAT_CA + ống nền/sàn. Ngoài ra bong_sau.wgsl và gpu_da/gan.wgsl là shader riêng, không ghép chung.wgsl → không nằm trong mốc.)
+
+XUONG-APP: nền NEN_APP, phơi sáng PHOI_SANG_MAC_DINH (0.7232); băm FNV-1a 64 trên bit f32 của [f32; SO_THUC]
+ gói      sau dong_goi        sau ghi_moi_truong   den_bong (bit)                          số đèn  moi_truong bit
+ deu      0xbe6d1b6c80af6d32  0xabd00eff70a9cb2d   None                                    0       0x3f800000
+ mot_den  0x12b6ac04c6122528  0x6af51610c5f514e8   Some([3198557535,3209667766,3204000783]) 1      0x3f2aaaab
+ hai_den  0x7ca3fc9889daf996  0x564810818c89e521   Some([3198557535,3209667766,3204000783]) 2      0x3f200000
+
+VỊ TRÍ ĐOẠN SẼ DỜI (tính lại trên tệp hiện tại; cả hai tệp dùng LF, 0 ký tự CR)
+- chung.wgsl khối kiểu đèn: dòng 18–32 (2 dòng chú thích 18–19, struct DenGpu 20–24, chú thích AnhSang, struct AnhSang 25–32); dòng 33 là `@group(0) @binding(1) var<uniform> anh_sang: AnhSang;` (khảo sát ghi 18–33 gồm dòng này; quyết định dời hay để lại cho agent K/V theo bản đang có trong den_kieu.wgsl).
+- chung.wgsl khối hàm đèn: dòng 82–146 (từ chú thích "Ánh trời theo pháp tuyến" đến `}` hết khuech_tan; dòng 147 trống, 148 là chú thích ACES). Không phải 150 như khảo sát.
+- toc.wgsl den_toc: dòng 38–53 (fn bắt đầu 38, `return t;` 52, `}` 53; khảo sát ghi 38–52 là thiếu dấu `}`).
+
+KẾT QUẢ (mỗi test chạy 2 lần, số ổn định)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s   (xuong-ve moc_b0, 2 lần)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s   (xuong-app moc_b0, 2 lần)
+Ghi chú: cargo từng báo lỗi manifest xuong-anh-sang (đang viết dở); chờ rồi chạy lại được, không đụng crate đó.

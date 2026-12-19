@@ -1,0 +1,57 @@
+REVIEW 1 — LUỒNG + BỘ VẼ (chặng A, gói nạp nóng). Chỉ đọc mã, không chạy cargo. 17/12/2026.
+
+PHÁT HIỆN (nặng → nhẹ)
+1. VỪA — goi/bo_do.rs:87-92 (giới hạn tự khai 4). Xoá gói bộ đang mặc rồi thêm lại thì kẹt. Kịch bản: mặc vay_thu, xoá thư mục gói,
+   kéo một thanh thân → tầng Vai tính lại, báo "không có món đồ", áo biến mất. Thêm lại gói → ap chỉ chép danh sách, Vai không bẩn
+   → lỗi và mất áo kéo dài tới khi có việc khác làm Vai bẩn, trong khi bảng vẫn tích "đang mặc". Tóc thì đã xử lý đúng (toc.rs:61).
+   Sửa: trong ap, so tập id của du_an.do_mac có trong danh sách trước/sau; khác thì danh_dau_tang(Vai) + gui_tho (khoảng 3 dòng).
+2. VỪA, nghi, chưa chắc — ung_dung_chay.rs:88-96 và :123. dung_app_tai mở dự án (u.mo) TRƯỚC dat_goc_goi, nên tầng tóc/đồ đầu tiên
+   có thể tính trên danh sách nhúng. Tóc tự lành nhờ chep → doi; đồ thì không (xem mục 1). Thực tế khó xảy ra vì Vai phải chờ
+   Than → Xuong → Da, còn dat_goc_goi chạy ngay sau. Cách kiểm: một dự án mặc bộ chỉ có trên đĩa, cho thợ chạy trước dat_goc_goi.
+   Sửa mục 1 thì hết phụ thuộc thứ tự này.
+3. VỪA — crates/xuong-ve/tests/dung_lai_shader.rs:135-136 (test chua_dung_xong_tra_false chập chờn). Dòng 136 đòi Ok(false) ngay sau
+   dung_san(). Kết quả chỉ đúng khi 6 luồng nền tạo ống (ve_vl.rs dung_san) CHƯA xong lúc san_xong() đọc is_finished(). Nếu cache
+   shader của driver đang ấm (các test GPU khác chạy song song trong cùng tiến trình) hoặc luồng chính bị hệ điều hành tạm dừng
+   lâu hơn thời gian dựng thì cả 6 xong trước → Ok(true) → trượt. Sửa gọn nhất: bỏ assert ở dòng 136, giữ vòng lặp (cuối cùng
+   Ok(true), không lỗi GPU). Nhánh Ok(false) đã có test tất định ở xuong-app/tests/shader_nong.rs:146 với bộ vẽ giả.
+4. NHẸ — goi/toc.rs:60-63. chep giữ khoá GHI trong lúc danh_muc_tu giải mã 7 ảnh PNG nhỏ (toc_that.rs:44-45,68). Trong thời gian đó,
+   luồng thợ tóc đọc ds (dung) phải chờ. Không kẹt khoá: chỉ có một khoá, không lồng nhau. Sửa: tính danh_muc_tu(&moi) trước khi gọi write().
+5. NHẸ — vai_that.rs:241. Khoá ĐỌC ds bị giữ trong lúc co_do_may làm 4 lần exists() trên đĩa (closure filter). Luồng chính ghi (ap)
+   phải chờ I/O đó. Sửa: chép ds ra Vec trước, hoặc chỉ giữ khoá trong lúc lấy danh sách id.
+6. NHẸ — xuong-toc/src/goi.rs:69-72. Hàm đọc gói tóc tự kiểm `ten` và báo lỗi toml không có số dòng, khác app (goi/mod.rs:60-77 có
+   "toml dòng N", kiem_ten từ chối tên toàn dấu cách). Hệ quả: cùng một lỗi, gói tóc báo khác các loại gói khác, và ten = "  "
+   được nhận. Sửa: dùng chung phép kiểm (đưa kiem_ten/doc_toml xuống xuong-goi) hoặc chép đúng luật.
+7. NHẸ — API công khai thừa trong xuong-ve: các hàm sau chỉ được dùng trong crate, nên để pub(crate):
+   bang_vl::ghep_wgsl_nguon, nen::ghep_wgsl_nguon, BoNen::{dung_lai, thay_ong}, BoVatLieu::{san_xong, dung_lai, thay_ong},
+   OngVlMoi (ve_vl.rs:226), shader_nong::tep_vl.
+8. NHẸ — vai_that.rs:166. self.ten(id) luôn được tính khi gọi chan_manh_loai (khoá + cấp phát mỗi lần mặc đường cũ), dù chỉ dùng khi
+   có mảnh hỏng. Chi phí nhỏ; có thể chỉ tra tên lúc tạo lời lỗi.
+
+ĐÃ KIỂM, KHÔNG THẤY LỖI
+- Mặc định không đổi: 5 tệp toml khớp bảng KIEU_SINH cũ; test bit ở xuong-toc/tests/goi_toc.rs:35. Thứ tự gồm kiểu tệp trước, rồi
+  thu_tu 1..5. Ảnh nhỏ tra theo cùng mã. Đồ (do_chien, bo_cong_so) có cùng id, tên và thứ tự. ghep_wgsl() ra chuỗi y hệt bản cũ.
+  co_do_may vẫn xét MỌI bộ trong danh sách, đúng K8.
+- Luồng: mỗi ds chỉ có một RwLock, không lồng khoá, nên không có thứ tự khoá để kẹt. dung và mac đọc ds đúng một lần cho mỗi lượt
+  quyết định (k được chép ra), nên nhất quán trong một lượt tính. Khoá bị đầu độc: cả hai phía dùng into_inner.
+  doi_nguon → noi_goi nối ds mới trước danh_muc; Arc cũ chỉ còn trong thợ cũ (kết quả bị bỏ theo thế hệ).
+- Shader: dựng lại cả 8 ống trong error scope, tất cả hoặc không (thay_ong chỉ chạy sau khi cả vl lẫn nền đều Ok). Ống mới giữ
+  chỉ số và bố cục nhóm 1 nên cache nhóm 1 vẫn hợp lệ. Không rò tài nguyên: ống cũ bị drop khi thay; bố cục mới chỉ được giữ khi
+  thành công. Ok(false) chỉ lặp tới khi các luồng dựng sẵn xong (is_finished cũng đúng khi luồng panic), nên không lặp vô hạn;
+  mỗi khung chỉ tốn một phép kiểm. Không đặt XUONG_SHADER_DIR → buoc_shader trả về ngay ở dòng đầu (clone một None), chi phí
+  bằng 0. impl BoVe for BoVeGpu chuyển đủ 7 phương thức của KhoLuoi (kieu.rs:122-149), nên đưa &mut bv không đổi cách vẽ thường.
+- Tóc không sinh lại khi không cần: chep chỉ đánh dấu Toc khi KieuSinh của kiểu đang đội đổi (đổi tên hoặc thứ tự thì không).
+- Tệp .rs trong phạm vi đều dưới 300 dòng; không hàm nào dài quá 100 dòng.
+
+4 GIỚI HẠN TỰ KHAI (a4b_a5_ghep_xong.txt)
+1. GLB chỉ nhận bộ nhúng → CHẤP NHẬN. Hiếm gặp (bộ chỉ có trên đĩa mà lại có tệp may sẵn); hậu quả là áo dính vào thân, không mất dữ liệu.
+2. than_antonia nhớ kết quả cũ → CHẤP NHẬN có ghi chú. noi_goi chạy trước lần gọi đầu, nên lúc mở tệp đã tính trên danh sách có gói
+   đĩa. Chỉ gói thêm SAU đó mới mặc bằng đường cũ trên thân Antonia của tệp; hình vẫn hợp lý, nhưng lệch với luật K8.
+3. Gói đồ chỉ có mã + tên → CHẤP NHẬN, đúng K8 (lỗi hiện lúc mặc như hôm nay).
+4. Xoá bộ đang mặc không đánh dấu bẩn → NÊN SỬA NGAY (mục 1): thêm lại gói không tự lành, lệch với cách tóc làm.
+
+3 HÀNH VI QUAN TRỌNG CHƯA CÓ TEST
+1. (Không cần Antonia) Sửa số liệu gói tóc đang đội → do_thi.ban() có Toc. Đổi tên/thu_tu hoặc sửa gói khác → không có Toc.
+   Hiện chỉ có ca #[ignore] với thân thật.
+2. Bộ đồ đang mặc: xoá gói → thêm lại → áo mặc lại, hết lỗi. Kèm doi_nguon với gói đồ trên đĩa (goi_do chưa có ca đổi nguồn).
+3. Thứ tự lúc khởi động: dự án đội/mặc gói chỉ có trên đĩa, mở bằng dung_app (mo trước dat_goc_goi) → không còn lỗi
+   "không có kiểu tóc/món đồ" sau khi tính xong.

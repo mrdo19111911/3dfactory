@@ -1,0 +1,40 @@
+id = "GHEP-0.3b"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "Bổ sung ở xuong/vang_py/kiem_chot.py (danh sách DU_LIEU_BAT_BUOC 16 file dữ liệu golden phụ thuộc + kiem_du_lieu_bat_buoc) và xuong/vang/CHOT_PYTHON.md (nhóm CHỐT SAU)."
+lenh = [
+  "python xuong/vang_py/kiem_chot.py   (cwd D:\\single-person-v4, PYTHONIOENCODING=utf-8)",
+  "python <scratchpad>/k71/thu_chot.py   (chạy kiem_chot.py trên 7 BẢN SAO bảng trong <scratchpad>/k71/chot/*.md + gọi thẳng kiem_du_lieu_bat_buoc với một tên không có trên đĩa)",
+  "md5sum xuong/vang/CHOT_PYTHON.md trước/sau: a6767b640d09cc72b659d2f2bee973bb (không đổi)",
+]
+ly_do = "Đạt. Bảng thật: 'Số file trong bảng: 102 (chốt 84, CHỐT SAU 18)', 'Lệch nhóm chốt: 0; file mới chưa có trong bảng: 0; lỗi dữ liệu bắt buộc: 0/16; lệch nhóm CHỐT SAU (chỉ báo): 4', dòng cuối OK, mã thoát 0. DU_LIEU_BAT_BUOC có 16 tên, không trùng, cả 16 có trên đĩa và trùng đúng 16 file của newcharmorph/du_lieu/. Nhóm CHỐT SAU đúng 18: phu.py, 13 _phu_* (can, da, do, khop, khop_do, khop_gia, luat, nuong, ong, tim_he_so, tu_the, ve, vong), _dong_di/_dong_khop/_dong_thu, dong_tac.py. Thử âm trên bản sao: bỏ dòng antonia_e.npz hoặc tham_so_makima_chu_T.json → LỖI 'không có dòng trong bảng' + FILE MỚI, LECH, mã 1; đổi antonia_d.da.json sang CHỐT SAU → LỖI 'đang ghi CHỐT SAU', LECH; md5 sai ở dòng chốt → LECH; md5 sai ở dòng CHỐT SAU (phu.py) → chỉ báo, vẫn OK mã 0; tên không có trên đĩa → LỖI 'không có file trên đĩa'."
+loi = []
+ghi_chu = """
+- 4 file CHỐT SAU đang lệch băm so với bảng (chỉ báo, đúng thiết kế): bo_xuong/_dong_di.py (b6a22a7b… → e3878f7c…),
+  _dong_khop.py (caa76a61… → b0c0f3ec…), _dong_thu.py (4b35e328… → 4e5f12b8…), dong_tac.py (742c0618… → d7667529…).
+  Khi nhóm DONG báo vòng 2 đạt phải chốt lại băm 18 file này; trước đó golden phụ thuộc chúng (DA-0.2, DONG-0.1) chưa thể coi là chốt.
+- Nhánh 'thiếu file trên đĩa' chỉ thử được bằng cách gọi hàm kiem_du_lieu_bat_buoc với danh sách có thêm một tên
+  không tồn tại (không được xoá/đổi tên file thật); qua CLI chỉ thấy được qua nhánh MẤT FILE của kiem_bang (đã thử: LECH).
+- Lưu ý nhỏ (không chặn): trạng thái được coi là 'chốt' khi KHÔNG bắt đầu bằng 'CHỐT SAU' — ô trạng thái gõ sai
+  (vd trống, 'chot') vẫn được tính là chốt. Có thể siết thành so khớp đúng 'chốt'.
+- So với biên bản GHEP-0.3 vòng 2 (85 chốt / 17 CHỐT SAU): nay 84 / 18 do dong_tac.py chuyển sang CHỐT SAU — có ghi lý do trong bảng (dòng 58).
+- Bảng thật không bị sửa (md5 trước = sau).
+"""
+
+[so_do]
+ma_thoat_bang_that = 0
+dong_cuoi = "OK"
+so_file_bang = 102
+so_chot = 84
+so_chot_sau = 18
+lech_nhom_chot = 0
+file_moi = 0
+loi_du_lieu_bat_buoc = "0/16"
+lech_chot_sau_chi_bao = 4
+du_lieu_bat_buoc_co_tren_dia = 16
+du_lieu_bat_buoc_trung_thu_muc = true
+thu_am = { bo_dong_antonia_e = "LECH rc=1", bo_dong_makima_chu_T = "LECH rc=1", da_json_chot_sau = "LECH rc=1", md5_sai_chot = "LECH rc=1", md5_sai_chot_sau = "OK rc=0", dong_file_khong_ton_tai = "LECH rc=1", ham_thieu_tren_dia = "1 lỗi" }
+md5_CHOT_PYTHON_md = "a6767b640d09cc72b659d2f2bee973bb"
+dong_kiem_chot_py = 127

@@ -1,0 +1,33 @@
+id = "XUAT-6.1"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["HUONG_DAN_XUAT.md (77 dòng)"]
+chat_luong = "Tài liệu ngắn (77 dòng), tự khai rõ ngay đầu: Unity/Unreal chưa kiểm trên động cơ; phần Blender có số đo thật. Có mục 'Việc chưa kiểm' ở cuối. Không có code."
+lenh = [
+  "đọc HUONG_DAN_XUAT.md; đếm dòng/bước/bảng (wc -l, đọc tay)",
+  "đối chiếu crates/xuong-xuat/src/doi_ten.rs (BANG 55 cặp), kieu.rs (BangTen::Unity, TuyChonXuat), hinh.rs (extras.targetNames), luoi.rs, rap.rs/bo_glb.rs, crates/xuong-vrm (VRMC_vrm/VRMC_springBone)",
+  "python -I: đọc vang/xuat/nguoi_k8.npz (ra.thong_ke, vao.khung.ten, ra.nut.ten) và JSON của vang/xuat/nguoi_k8.glb (meshes, nodes, min/max POSITION)",
+  "blender -b --python <nháp> nhập nguoi_k8.glb in tên đối tượng/action (đối chiếu mục 3)",
+]
+ly_do = "Tiêu chuẩn: mỗi động cơ <=10 bước + bảng trục/tỉ lệ/tên xương; <=150 dòng. Tự đo: 77 dòng (<=150). Số bước: Blender 7, Unity 8, Unreal 8 (<=10 cả ba). Bảng mục 2 có đủ 3 loại (đơn vị/tỉ lệ, trục lên + mặt nhìn, tên xương) cho 3 cột Blender/Unity/Unreal và bảng đổi tên VRM->Unity. Đối chiếu với code/dữ liệu thật: (1) tên xương 'goc', 'spine.001', 'upper_arm.L', 'thigh.R' có trong vao.khung.ten của nguoi_k8; (2) nguoi_k8: 54 xương, 36 030 đỉnh, 71 980 tam, 1 animation, K=8 ubyte đúng npz; cao 1.7468 m đúng (max y 1.749039 - min y 0.002225); (3) 1 mesh 1 primitive 1 skin, nút cuối là lưới 'nhan_vat' đúng; (4) bảng đổi tên Unity khớp doi_ten.rs: 55 xương, ngón có khoảng trắng 'Left Index Proximal', ngón cái Metacarpal->'Left Thumb Proximal', Proximal->'Left Thumb Intermediate', Distal->'Left Thumb Distal' đúng từng dòng; (5) BangTen::Unity, extras.targetNames (hinh.rs), VRMC_springBone (xuong-vrm/kieu.rs) đều có thật; (6) Blender thật nhập nguoi_k8.glb ra đúng 'Icosphere', armature 'khung', mesh 'nhan_vat' (con của khung), action 'di_bo' như mục 3; mặt nhìn +z -> -Y của Blender, quaternion (w,x,y,z) là hành vi chuẩn của bộ nhập glTF. Không thấy câu nào sai so với code. Vế chưa kiểm (tài liệu tự khai, công cụ chưa có): toàn bộ bước Unity/Unreal và các ô Unity/Unreal của bảng trục (đảo x, mặt +X, 1 đơn vị = 1 cm, thân/ngón cái theo UniVRM). Vế tiêu chuẩn đo được (số dòng, số bước, có bảng, nội dung khớp code) đều đạt; phần chưa kiểm là độ đúng trên động cơ thật, không phải vế đo được của tiêu chuẩn."
+loi_chan = []
+loi_khong_chan = [
+  "Các ô Unity/Unreal trong bảng mục 2 (mặt nhìn, đảo x, cm) là suy đoán chưa kiểm; nên giữ chữ 'chưa kiểm' như hiện tại tới khi có Unity/Unreal.",
+  "Mục 3 bước 6 gọi chay_an_toan.py với '--gb 4 ... --timeout 600' nhưng cổng kiem/cong/xuat.toml dùng thêm '--lang 1'; không sai nhưng hai chỗ không đồng nhất.",
+  "Đơn vị 'Blender Z lên, mặt -Y' là kết quả của bộ nhập glTF; nếu người dùng tắt 'Y up conversion' thì khác - chưa ghi.",
+]
+ghi_chu = [
+  "Cổng XUAT-6.1 (phu_cong.py huong-dan) chỉ đếm dòng; số bước và nội dung do người kiểm đọc tay ở đây.",
+  "Chưa kiểm: Unity (glTFast/UniVRM), Unreal (FBX/Interchange), ghi rõ trong tài liệu mục 6.",
+]
+
+[so_do]
+so_dong = "77 (tối đa 150)"
+so_buoc_blender = 7
+so_buoc_unity = 8
+so_buoc_unreal = 8
+bang_truc_ti_le_ten = "có: bảng mục 2 (đơn vị, trục lên, mặt nhìn, quaternion, tên xương) + bảng VRM->Unity 55 xương"
+nguoi_k8_so_lieu = "54 xương, 36030 đỉnh, 71980 tam, 1 animation, cao 1.7468 m - khớp npz/GLB"
+doi_ten_unity = "55/55 cặp, thumb Metacarpal->Proximal đúng doi_ten.rs"
+blender_doi_tuong = "Icosphere, khung (ARMATURE), nhan_vat (parent khung), action di_bo - khớp mục 3"

@@ -1,0 +1,34 @@
+id = "DONG-3.3"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-tac/src/thu_bien_do/{mod 119, ban_le 77, ngon 17, than_dau 32, vai 41}.rs", "crates/xuong-dong-tac/tests/thu_bien_do.rs (2 test + 1 #[ignore] golden vang_python_hien_tai cho Python chot)"]
+file_kiem = "crates/xuong-dong-tac/tests/kiem_3_3.rs (~140 dong, cua agent kiem, giu lai; 22 dong du lieu Python)"
+chat_luong = "Tot. Port Python moi nhat (7 doan + nam tay neu co ngon, nghi xen giua, meta doan/goc_do/ghi_chu), tien do sin(2*pi*s)/0,5-0,5cos, ham doan chia theo file (ban_le, vai, than_dau, ngon); tham so fps xau tra Err."
+lenh = ["python (env nhu cac muc truoc) chay TRUC TIEP bo_xuong.dong_tac.thu_bien_do (khung_nguoi_gia hat 0 co ngon) 30 fps va 24 fps: vi tri 11 khop (moi 12/10 khung), meta doan, goc_do, dinh goc moi doan, chim (ma_tran_da)", "cargo test -p xuong-dong-tac --test kiem_3_3 -- --nocapture --test-threads=1", "cargo test -p xuong-dong-tac --test thu_bien_do (2/2 + 1 ignored)"]
+
+[so_do]
+test_kiem = "3/3 qua (kiem_3_3)"
+g_golden = "DAT: vi tri 11 khop lech Python HIEN TAI 1.44e-7 m (30 va 24 fps, 651 va 5xx khung); tieu chuan G-golden 2e-5 m"
+meta = "DAT: doan (8 doan: gap_khuyu 9-68, van_cang_tay 78-167, gio_tay 177-236, gap_goi 246-305, gap_hang 315-374, cui_ngua_dau 384-473, van_than 483-572, nam_tay 582-641) khop Python tung truong; goc_do lech Python 1.0e-4 deg (< 0,01)"
+dinh_goc_moi_doan = "DAT o 30 fps: lech goc toi da lon nhat 0.0980 deg (gap_khuyu 139.902) <= 0,1; Rust = Python 0e0. O 24 fps: lech lon nhat 0.1544 deg (gap_khuyu 139.8456), GIONG HET Python (Rust vs Python 0e0) — do luong tu hoa khung, khong phai loi port; ngoai +-0,1 deg o 24 fps (tieu chuan danh cho 30 fps)"
+chim_bai_thu = "XAC NHAN: chim -46.2651 mm o khung 254 (doan gap_goi); Python HIEN TAI cung -46.265119 mm o khung 254 (do bang ma_tran_da + diem_de cua Python); khong phai loi port — bai thu gap goi 130 deg khong gio chan tren san (T-chim chi chung cho di/chay)"
+golden_ignore = "tests/thu_bien_do.rs::vang_python_hien_tai #[ignore: cho Python chot (pytest bo_xuong con do)] — thay bang so voi Python truc tiep trong kiem_3_3 (1.4e-7 m, goc_do 1e-4 deg)"
+file_dai_nhat = 119
+
+ly_do = "Dat: vi tri lech Python hien tai 1.4e-7 m; meta doan/goc_do khop (< 0,01 deg); dinh goc moi doan o 30 fps trong +-0,098 deg. Xac nhan: chim -46 mm o gap_goi la dung Python (khung 254), 24 fps lech 0.154 deg giong Python."
+
+loi_chan = []
+loi_khong_chan = [
+  "tests/thu_bien_do.rs vang_python_hien_tai van #[ignore] (golden *_moi.npz chua sinh) — da thay bang so Python truc tiep.",
+  "Bai thu chim -46 mm (khong co khoang cham, khong chong chim) — dung theo Python; nguong T-chim khong ap cho bai thu.",
+]
+
+[vong_2]
+ngay = "2026-12-11"
+vong = 2
+nguoi_kiem = "agent kiem doc lap dot 5 (khong phai tac gia)"
+ket_luan = "dat"
+chat_luong = "Bai thu_bien_do mien chim dung nhu quyet dinh; khong anh huong dong tac khac."
+lenh = "cargo run -p xuong-dong-tac --offline --example do_dong (7/7 PASS, ma thoat 0); cargo test -p xuong-dong-do --test kiem_7_5 chi_rieng_thu_bien_do_duoc_mien_chim"
+mien_chim = "thu_bien_do in chim -46,265 mm (khop Python -46,265), duoc MIEN theo nguong_cho('thu_bien_do'); CHI rieng bai nay: 11 ten khac van cham chim (xem DONG-7.5 vong_2); gai moi 0,00; vuot gioi han 0 khung."

@@ -1,0 +1,29 @@
+id = "XUAT-2.3"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả) — subchat XUAT"
+lenh = [
+  "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh test --offline -p xuong-xuat --test skin -- --nocapture  → 4 passed; 'đã chạy 11/11 ca'; DO ibm_* lớn nhất 1.395e-7 (ng_g3_b260_k8_s0_2cd), W·IBM−I ≤ 1.192e-7",
+  "python scratchpad/kiem_xuat/kiem_skin_pt.py (numpy, tự tính từ vao.khung.nghi của 11/11 ca)  → |inv(nghi) f64 − ra.ibm| = 0 mọi ca; đường Rust mô phỏng (nghi→f32, nghịch f64, ra f32) lệch ra.ibm ≤ 1.40e-7 — trùng từng ca với số Rust in ra; hàng cuối lệch 0; W·IBM−I ≤ 6.7e-16; C4ᵀ·IBM_glb − ra.ibm ≤ 6.0e-8 (khẳng định công thức KHOA.md)",
+  "đọc skins[0] của gia.glb/ng_g3_k8_s4.glb/nguoi_phu.glb: khoá {name='khung', joints=0..B−1, skeleton, inverseBindMatrices}, accessor MAT4 count=B; skeleton = ra.skin.skeleton (0 hoặc B khi nhiều gốc) — 11/11 khớp",
+  "cargo test (crate nháp thu_rieng) k23_ibm_nghich_dao_ma_tran_xoay_lon_va_xa_goc → lệch inv64 3.6e-6, W·IBM−I 3.3e-6 ở 50 xương xoay lớn, tịnh tiến ~100 m (sàn làm tròn f32 của ra); k23_json_glTF_hop_le_va_khung_1_xuong → ok",
+]
+
+ly_do = "IBM = nghi⁻¹ (nghịch đảo f64, ép hàng cuối 0,0,0,1) lệch golden ≤ 1.4e-7 < 1e-6 ở cả 11 ca (gồm nguoi_k8, nguoi_phu, gia, b300, b260); tôi tự tính bằng numpy ra cùng con số. Hàng cuối đúng tuyệt đối (so bằng ==). JSON skin đúng dạng glTF và trùng skins[0] Python (name, joints 0..B−1, skeleton, inverseBindMatrices). Khung rỗng → DauVaoSai (glTF cấm joints rỗng)."
+ghi_chu = [
+  "Test crate: thiếu file golden thì xuong_vang::nap chỉ in 'BỎ QUA' ra stderr và test vẫn qua (trừ khi đặt XUONG_VANG_BAT_BUOC=1); skin.rs đếm da_chay nhưng KHÔNG assert da_chay == 11 → nên thêm assert hoặc đặt biến môi trường trong cổng.",
+  "Ngưỡng assert W·IBM−I = 1e-5 (đo được 1.2e-7) hơi lỏng nhưng ngưỡng chính IBM ≤ 1e-6 là chặt đúng 07.",
+  "json_khop_golden_skin chỉ so joints + skeleton với golden; name/inverseBindMatrices kiểm ở json_skin_dung_dang. Chỉ số accessor ibm do bo_glb (2.11) quyết.",
+  "Khi khung.nghich_gan = Some (GLB lạ) thì dùng nguyên, chỉ ép hàng cuối — không kiểm W·IBM = I trong trường hợp đó (đúng ý đồ: giữ bind gốc).",
+  "Lệch 1e-7 là do nghi f32 ở interface (KIEN_TRUC: f32 ở interface chung) + ra f32 như GLB; không phải lỗi thuật toán.",
+]
+
+[so_do]
+ca_chay = 11
+ibm_lech_max_rust = 1.395e-7
+ibm_lech_max_numpy_mo_phong = 1.40e-7
+nguong_07 = 1e-6
+hang_cuoi_lech = 0.0
+w_ibm_tru_i_rust = 1.192e-7
+w_ibm_tru_i_golden = 6.7e-16
+khoa_C4T_ibm_glb_lech = 6.0e-8

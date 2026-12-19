@@ -1,0 +1,78 @@
+id = "MAT-8.1"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-11"
+ghi_chu = '''
+ĐẠT, nhưng kết luận PHỤ THUỘC ba chỗ (xem diem_cho_nguoi_dung): (1) 'trục mắt' = trục qua tâm quay và ĐỈNH GIÁC MẠC (đỉnh xa tâm nhất của mảnh cầu; trùng trục khớp mắt 0,000° ở tư thế nghỉ): hội tụ đo trên đỉnh lưới sau trộn 0,0039 mm tới trục, 0,0064 mm tới điểm hội tụ (≤ 5). Nếu định 'trục mắt' bằng trọng tâm các đỉnh mống thì lệch hằng 0,086° (do lưới mống không đều, không phải lỗi quay: góc giữa hai ước lượng đổi 0,0859–0,0886° qua 24 phương vị × 3 tư thế đầu) ⇒ điểm→trục 1,55 mm (đạt) nhưng điểm hội tụ→điểm 45 mm (trượt; điểm hội tụ của hai trục gần song song nhạy: 0,01° mỗi mắt ≈ 5 mm ở 1 m). (2) 'kẹp góc đúng' không định nghĩa trong 04_mat.md dòng 141; MAT-5.3 (dòng 128) ghi theo từng thành phần (lên 25, xuống 30, ngang 35). Theo thành phần: ĐẠT (ngang 35,000° tổng/40,033° yaw tuyệt đối; lên 24,962° pitch ở tâm mắt; xuống −29,984°). Theo GÓC TỔNG giữa hướng nghỉ và hướng mới: lên 25,905°, xuống 30,747° (sai > 0,5°; trục nghỉ lệch ngoài 5,03° nên 'nhìn thẳng lên' vẫn có thành phần ngang −7,1°) và kẹp chéo cho tổng tới 43–46° (hình hộp 35/25/30, không hình nón). (3) 'liếc nhỏ 0,5–2°' đạt cho từng bước nhảy (cả bước 'rời' lẫn bước 'về' dài 0,5–2°), nhưng độ lệch khỏi điểm nhìn kéo dài 0,34–0,94 s tới 2° (≈ 35 mm ở 1 m): với liếc BẬT hội tụ lệch tới 2°, không phải ≤ 5 mm; tiêu chí hội tụ chỉ đúng với liếc tắt (lech = 0). Đo trên BẢN CHÉP workspace chép lúc 02:31 ngày 2026-12-11. Mã đo riêng: tests/kiem11_81_that.rs (mắt thật qua BoTron/tron, KHÔNG dùng nhin_theo_do) và kiem11_81_liec.rs (liếc, đầu vào xấu, đếm cấp phát bằng global allocator).
+Xác nhận lại đợt 17 (không vòng mới): nhin_theo_that 2 passed (+ lib song 36 passed): hội tụ điểm 0,0009-0,0039 mm (<= 5 mm), 212,9 ns/khung.
+Xác nhận lại đợt 18 (không vòng mới; lượt test chung scratchpad/test_dot18 + do_mat, bản chép 2026-12-12 10:23): xuong-mat-song nhin_theo_that xanh: hội tụ điểm max 0,0054 mm (<= 5), trục max 0,0039 mm.
+Xác nhận lại đợt 19 (không vòng mới; bản chép 13:00, mã tôi chạy lại nhin_theo_that): 2 passed; hội tụ điểm max 0,0054 mm, điểm -> trục max 0,0039 mm, dư quay cứng 0,00013 mm (<= 5 mm), 282,5 ns/khung (đợt 18 203 ns; máy tải 100 %). Không hồi quy.
+'''
+tieu_chi = "04_mat.md dòng MAT-8.1, đúng lời: 'điểm nhìn ở 1 m lệch 20°: hai trục mắt hội tụ cách điểm ≤ 5 mm; kẹp góc đúng; liếc nhỏ 0,5–2°, 1–3 lần/s'. Hội tụ đo trên đỉnh lưới nhãn cầu SAU trộn (tron + vùng nhãn cầu + mí) bằng 2 ước lượng trục: đỉnh giác mạc (chính) và trọng tâm đỉnh mống; hai độ đo: điểm→tia mỗi mắt và điểm hội tụ (vuông góc chung, f64)→điểm. Kẹp đo theo thành phần (MAT-5.3) và theo góc tổng. Liếc đo ở 30/60/120 fps và cửa sổ trượt 1 s (đếm 'bắt đầu trong cửa sổ' và 'nằm trọn trong cửa sổ')."
+
+ly_do = """
+KẾT LUẬN: ĐẠT (vòng 1), với ba chỗ phụ thuộc ở ghi_chu. Số liệu do mã của tôi đo (seed của tôi), không dùng nhin_theo_do.
+
+(1) HỘI TỤ trên mắt thật (Antonia, 209 đỉnh mống + mảnh cầu mỗi mắt; trục nghỉ khớp = đỉnh giác mạc 0,000°, lệch ngoài 5,033°):
+- 1 m, lệch 20°, 24 phương vị (0–345°, bước 15°), đầu nghỉ: đỉnh giác mạc → điểm→tia max 0,0039 mm, điểm hội tụ→điểm max 0,0048 mm. Đầu quay/dời (hai tư thế: YXZ 0,5/−0,3/0,2 + dời (0,1;1,5;−0,2); và −1,0/0,4/−0,3 + dời (−0,3;1,2;0,4); điểm là điểm CỐ ĐỊNH tính trong thế giới): 0,0039 / 0,0060–0,0064 mm. Tác giả báo 0,0039 / 0,0054: TÁI LẬP (cùng bậc; tôi 0,0064 vì dùng f64 hội tụ trên đỉnh lấy trực tiếp, không quay cứng 3 đỉnh).
+- Điểm gần (hội tụ mạnh; điểm ở giữa hai mắt, lệch 20° hoặc 10° với đầu quay): 0,20 / 0,25 / 0,30 / 0,50 m: điểm→tia 0,0008–0,0019 mm, điểm hội tụ 0,0007–0,0019 mm.
+- Ước lượng trục bằng trọng tâm 209 đỉnh mống: điểm→tia 1,547 mm (≤ 5 đạt), điểm hội tụ 45,1 mm (trượt) ở 1 m; ở 0,2/0,3/0,5 m: 1,9/4,2/11,6 mm. Lệch này HẰNG: góc giữa trọng tâm mống và đỉnh giác mạc sau trộn đổi 0,0859–0,0886° trong mọi ca (= 0,003°, tức phép quay cứng), nên là sai khác lưới mống (vành đỉnh không đối xứng: 0,03–0,17° tuỳ vành), không phải lỗi của nhin_theo. Chỉ ra rằng 'trục mắt' phải được định nghĩa (xem câu chờ quyết).
+- Điểm đặc biệt: NaN, ±inf, 1e30 → góc 0 (nhìn thẳng), mọi trọng số hữu hạn trong [0,1]; điểm sau đầu (0,0,−1) và lệch ±1 mm: cả hai mắt kẹp ±35° ngang ngược nhau (L −35, R +35) bất kể lệch trái/phải 1 mm (không nhảy lật; điểm đúng sau đầu thì nhìn ra ngoài, hợp lý); sau đầu + lệch lên 1 mm: dọc 5,565° (nhảy so với 0): không giật quan trọng; điểm trùng tâm mắt L: L = 0, R kẹp 35°; điểm trùng điểm giữa hai mắt: L −35°, R +35° (hai mắt đảo vào hết cỡ, đúng giới hạn).
+
+(2) KẸP trên đỉnh lưới (mắt L): ngang 60° → tổng 35,000°; lên 50° → pitch 24,962°, tổng 25,905°; xuống 60° → pitch −29,984°, tổng 30,747°; chéo 60/50 → yaw 42,6° pitch 22,56° (tổng 42,95°); chéo 60/−60 tổng 46,02°. Lên 24° (không kẹp) → pitch 23,988° (tổng 24,93°). Không có khung nào vượt kẹp khi cộng liếc (xem 3). Tác giả: 35,000 / 25,000 / −30,000 thành phần quay cứng: TÁI LẬP theo thành phần.
+
+(3) LIẾC (seed 0x5EED0001, 77, 123456789, 0xABCDEF, 5, 31337 × 10 phút = 6 seed):
+- Biên độ (khoảng cách hai mức đứng yên): fps 30 / 60 / 120 cùng 0,5006–1,9997° (min và max không đổi theo fps vì mức đứng yên). Trên lưới thật (góc giữa hai hướng đỉnh giác mạc, 400 lần/ca): thẳng 0,5105–1,9988°; ngang 25 + lên 15: 0,5040–1,9929°; (ca kẹp: xem dưới).
+- Tần số: 1,5628 / 1,5631 / 1,5631 lần/s (30/60/120 fps; tác giả 1,5625). Cửa sổ cắt đều 1 s: 1–2. Cửa sổ TRƯỢT 1 s (bước 0,5 ms, 3 seed × 10 phút, bắt đầu chính xác từ tín hiệu 1000 fps): 'bắt đầu trong cửa sổ' 1–2 (seed 1592590337) và 1–3 (seed 99, 2024) — tức ĐÚNG 1–3, có cửa sổ trượt chứa 3 lần (tác giả chỉ nói 1–2 cho cửa sổ cắt đều); 'nằm trọn trong cửa sổ (30 ms)' 1–2. Khoảng cách hai lần 0,341–0,932 s (≥ 0,34 nên tối đa 3; < 1 nên tối thiểu 1).
+- Cộng TRƯỚC kẹp: có (nhin_theo_dau cộng lech vào góc rồi mới kẹp). Quét 36 000 khung: 0 khung vượt kẹp ở điểm ngang 35 / lên 25 / xuống 30 / ngang 80°; max |ngang| 35,0000. Hệ quả: khi mắt ở biên kẹp, liếc bị cắt (ngang 80°: kẹp 36 000/36 000 khung, biên độ hiệu dụng 0; ca ngang −30/xuống −20 và ngang 30,5/lên 20 trên lưới thật: 400/400 lần liếc nằm trong vùng kẹp, biên độ thật 0,0000–1,99°) — hợp lý (kẹp thắng liếc) nhưng 'liếc 0,5–2°' không còn đúng khi mắt đang ở biên.
+- Kiểu sóng vuông 'rời rồi về': chẵn k đưa mắt rời điểm nhìn 0,5–2° và giữ 0,34–0,94 s; lẻ k kéo về đúng 0. Mọi bước nhảy dài 0,5–2° (đạt chữ). Nhưng nửa thời gian mắt lệch điểm nhìn một góc 0,5–2°, tức hội tụ KHÔNG ≤ 5 mm khi liếc bật (0,5° ≈ 8,7 mm ở 1 m): tiêu chí hội tụ chỉ chạy với lech = 0 (mặc định của người gọi). Chữ của dòng MAT-8.1 không đòi hai thứ cùng lúc.
+- Chuyển trơn smoothstep ~22–25 ms (tác giả); không đo thêm vì lời không ghi.
+
+(4) TẤT ĐỊNH: liec_ts hai lần cùng seed, 20 000 khung: bit giống hệt; hàm thuần theo (t, seed) nên không phụ thuộc thứ tự lấy mẫu (tác giả đảo thứ tự: đúng). Seed khác: 200/200 cặp seed ngẫu nhiên cho chuỗi khác; seed 5 vs 6: 12 087/20 000 khung khác.
+
+(5) ĐẦU VÀO XẤU (hàm không trả Result): GioiHanMat âm hoặc NaN → PANIC (f32::clamp min > max / NaN, kep_goc dòng 40 của nhin_theo.rs); GioiHanMat = 0 → trọng số NaN/inf (chia cho 0 ở ghi_goc); gh.len = inf → góc ngang 3,89 vô nghĩa nhưng không panic; dau.s = 0 hoặc NaN → góc 0, không NaN; dau.s âm → góc vô nghĩa (−4,45°, −30°) nhưng hữu hạn; trục nghỉ = 0 → góc 0. ThamSoLiec: chu_ky ≤ 0 hoặc NaN → liếc 0; bien_do_min > max hoặc âm → vượt 2° (tới 2,994°) vì không kiểm; bien_do_max NaN → 10 163/20 000 khung NaN; t NaN/inf → 0. Không có tham số số đỉnh trong API nên 'số đỉnh lệch' không áp dụng. Với tham số mặc định mọi ca đều hữu hạn.
+
+(6) CẤP PHÁT / THỜI GIAN: đếm global allocator trong vòng 2 000 000 khung (liec_ts + nhin_theo_dau, đầu quay): 0 lần cấp phát. Đọc mã: KetQuaNhin trên stack, không Vec/Box/String, không đệ quy. Thời gian 194,5 ns/khung (tôi, 2 000 000 khung), 196,1 ns/khung (chạy lại test tác giả); tác giả báo ~200 ns.
+
+(7) TEST TÁC GIẢ chạy lại trên bản chép: lib 31 passed (gồm liec 2, nhin_theo 3, nhin_theo_do 1); nhin_theo_that 2 passed (HỘI TỤ 0,0039 / 0,0054 mm, kẹp 35,000 / 25,000 / −30,000 thành phần).
+
+(8) CHẤT LƯỢNG MÃ: nhin_theo.rs 141, nhin_theo_do.rs 100, liec.rs 123, kieu.rs 103, gia.rs 62, lib.rs 14 (≤ 300); hàm dài nhất < 25 dòng; lib.rs chỉ mod + pub use (14 dòng, 12 mod; không có pub use nhưng đúng 'chỉ mod'); 0 unsafe / todo! / unwrap / expect / panic! ngoài khối thu; không hằng/chỉ số đỉnh riêng nhân vật (25/30/35 là giới hạn MAT-5.3, không phải chỉ số đỉnh). Điểm trừ nhẹ: kep_goc panic với GioiHanMat không hợp lệ.
+"""
+
+diem_chan = []
+
+diem_nen_sua = [
+  "Kiểm GioiHanMat / ThamSoLiec khi dựng (Result hoặc kẹp): GioiHanMat âm/NaN panic ở f32::clamp (nhin_theo.rs kep_goc), GioiHanMat = 0 sinh NaN, ThamSoLiec bien_do_min > max vượt 2°, bien_do_max NaN cho NaN.",
+  "Định nghĩa 'trục mắt' và 'kẹp góc đúng' trong 04_mat.md (đề nghị: trục = qua tâm quay và đỉnh giác mạc; kẹp theo thành phần như MAT-5.3), thêm test đo trên đỉnh giác mạc vào nhin_theo_that để khoá điều này.",
+  "Nói rõ trong tài liệu: hội tụ ≤ 5 mm chỉ với liếc tắt; liếc bật cho lệch tới 2° nửa thời gian.",
+  "Liếc ở biên kẹp bị cắt hoàn toàn (không còn 0,5–2°): nếu muốn liếc luôn thấy được, đẩy liếc ngược vào trong khi điểm nhìn gần biên (hiện không làm).",
+  "Trọng số thành phần ngang ở 'nhìn thẳng lên': mắt thật nghỉ lệch ngoài 5,03° nên nhìn lên 50° cho tổng 25,9° và thành phần ngang −7,1°; chỉ báo, không sửa.",
+]
+
+diem_cho_nguoi_dung = [
+  "'Trục mắt' để chấm hội tụ là trục qua đỉnh giác mạc (= trục khớp mắt, đạt 0,006 mm) hay trọng tâm đỉnh mống (lệch hằng 0,086° ⇒ điểm hội tụ cách điểm 45 mm ở 1 m, trượt)? Đề nghị: đỉnh giác mạc, vì lưới mống không đối xứng.",
+  "'Kẹp góc đúng' = từng thành phần (ngang ±35, lên 25, xuống 30 — như MAT-5.3, đạt) hay góc tổng giữa hướng nghỉ và hướng mới (lên 25,9°, xuống 30,7°, trượt ±0,5°)? Kẹp hiện là hình hộp (chéo tổng tới 43–46°); có muốn hình nón/elip không?",
+  "Hội tụ ≤ 5 mm chấm với liếc tắt (đề nghị, đúng như test tác giả) hay bật (độ lệch liếc tới 2° ≈ 35 mm ở 1 m nên không đạt)? Liếc 'rời rồi về' có tính là 'liếc nhỏ 0,5–2°' (mỗi bước nhảy 0,5–2°) hay chỉ tính độ lệch khỏi điểm nhìn (0 hoặc 0,5–2°)?",
+  "'1–3 lần/s' chấm theo cửa sổ 1 s trượt (1–3, có cửa sổ chứa 3) hay cắt đều (1–2): đều đạt.",
+]
+
+lenh = [
+  "cd scratchpad/kiem_dot11/ws && CARGO_TARGET_DIR=../tgt XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-song --offline --release --test kiem11_81_that -- --nocapture --test-threads=1",
+  "CARGO_TARGET_DIR=../tgt cargo test -p xuong-mat-song --offline --release --test kiem11_81_liec -- --nocapture --test-threads=1",
+  "CARGO_TARGET_DIR=../tgt XUONG_VANG=... XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-song --offline --release --lib ; ... --test nhin_theo_that",
+  "log: scratchpad/kiem_dot11/k11_that.log, k11_liec.log",
+]
+
+[so_do]
+hoi_tu_1m_20do = "đỉnh giác mạc: điểm→tia 0,0039 mm, điểm hội tụ 0,0048 mm (đầu nghỉ) / 0,0064 mm (đầu quay-dời); trọng tâm mống: 1,55 / 45,1 mm (lệch hằng 0,086°)"
+hoi_tu_gan = "0,2–0,5 m: 0,0007–0,0019 mm (đỉnh giác mạc)"
+kep = "thành phần: ngang 35,000 / lên 24,962 / xuống −29,984; góc tổng: 35,000 / 25,905 / 30,747; chéo tới 43–46°"
+lieu_bien_do = "0,5006–1,9997° ở 30/60/120 fps; lưới thật 0,504–1,999°"
+lieu_tan_so = "1,5628–1,5631 lần/s; cắt đều 1–2; trượt 1 s: 1–3"
+cong_truoc_kep = "có; 0 khung vượt kẹp; ở biên liếc bị cắt về 0"
+tat_dinh = "bit giống hệt cùng seed; 200/200 cặp seed khác nhau khác chuỗi"
+cap_phat = "0 lần / 2 000 000 khung; 194,5 ns/khung"
+dau_vao_xau = "GioiHanMat âm hoặc NaN panic; = 0 sinh NaN; tham số liếc xấu vượt 2° / NaN"
+test_tac_gia = "lib 31 passed; nhin_theo_that 2 passed"

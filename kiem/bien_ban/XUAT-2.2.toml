@@ -1,0 +1,26 @@
+id = "XUAT-2.2"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-xuat/src/cay_nut.rs (119 dòng)", "crates/xuong-xuat/tests/cay_nut.rs (115 dòng)"]
+chat_luong = "File 119 dòng, hàm dài nhất dưới 40 dòng, lib.rs chỉ khai báo; tính TRS bằng f64 rồi hạ f32; danh sách con dựng O(B); không unwrap/panic trong src, đầu vào xấu (khung rỗng, cha không đứng trước, TRS không hữu hạn) trả LoiXuat::DauVaoSai. Test không bỏ qua im lặng (nap(...).unwrap_or_else(panic) khi thiếu golden), đếm da_chay == 11."
+lenh = [
+  "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh test --offline -p xuong-xuat --test cay_nut -- --nocapture",
+  "target/debug/xuong-kiem.exe co crates/xuong-xuat",
+]
+ly_do = "Tiêu chuẩn: 8 ca golden, tên + children + scene giống hệt Python, TRS lệch <= 1e-6. Test chạy 11 ca (8 ca ng_* + gia + nguoi_k8 + nguoi_phu), assert_eq tên nút, children từng nút, scene, goc_chung, skeleton; TRS so có xử lý q = -q, assert <= 1e-6, scale = 1. Số đo: lệch tịnh tiến lớn nhất 1.306e-7 (ng_g1_b300_k4), lệch xoay lớn nhất 1.210e-8 (gia). Đạt mọi vế. Ghi chú nguoi_k8/nguoi_phu: golden đã cũ so với Python hiện tại (KIEM-2.2 đỏ do chuyển động đi bộ đổi), nhưng mục này chỉ dùng khung nghỉ, không dùng chuyển động nên kết luận không bị ảnh hưởng; test so với npz đang nằm đó."
+loi_chan = []
+loi_khong_chan = [
+  "Tên khung_tu_vang bị nhân bản ở nhiều file test (cay_nut, hoat_anh, cat_da) dù đã có xuat_b_chung; không ảnh hưởng đúng sai.",
+]
+ghi_chu = [
+  "Không tự đo ngoài test được giao (mục không yêu cầu); đối chiếu từng vế với assert trong test.",
+]
+
+[so_do]
+cargo_test = "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+so_ca = "đã chạy 11/11 ca"
+lech_t_lon_nhat = "1.306e-7 (ng_g1_b300_k4)"
+lech_r_lon_nhat = "1.210e-8 (gia)"
+xuong_kiem_co = "0 lỗi, 2 cảnh báo (ngoài mục: kieu_vrm.rs, tests/bo_glb.rs)"

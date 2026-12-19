@@ -1,0 +1,182 @@
+id = "DONG-7.2"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = [
+  "crates/xuong-dong-do/src/lap_kin.rs (99 dong)",
+  "crates/xuong-dong-do/src/gia_toc.rs (94 dong)",
+  "crates/xuong-dong-do/tests/lap_kin.rs (106 dong)",
+  "crates/xuong-dong-do/tests/gia_toc.rs (91 dong)",
+]
+file_kiem = "crates/xuong-dong-do/tests/kiem_7_2.rs (204 dong, cua agent kiem, giu lai)"
+lenh = [
+  "cargo test -p xuong-dong-do --test lap_kin --test gia_toc --test khung -- --nocapture",
+  "cargo test -p xuong-dong-do --test kiem_7_2 -- --nocapture --test-threads=1",
+  "wc -l + doc code lap_kin.rs, gia_toc.rs; grep todo!/unimplemented!/panic!/unwrap/expect trong 2 file -> 0",
+  "ls mtime src/tests cua crate: lib.rs, kieu.rs, Cargo.toml khong doi tu DONG-0.2 (14:13); khong thay file ngoai muc bi tac gia sua",
+]
+
+ly_do = "Dat ca 3 tieu chuan pass cua 03_chuyen_dong.md (dong DONG-7.2) voi du lieu cua agent kiem: (1) cat lech 1 khung -> T-lap FAIL o moi ca thu (bo 1 / them 1 / bo 2 khung, 30 va 120 fps, ca noi tai dinh sin); (2) clip gia co gai -> gai > 4 (chen khung nhay 2 cm vao clip tuan hoan 120 khung: gai 17,8; ra_gai_gia >= 60 khung: gai 9e4); (3) gia toc giai tich lech <= 1% (tron deu 60/120 fps 0,09%/0,02%, 30 fps 0,37%; roi tu do f64 4e-13; thang deu 6e-13; con lac tac gia 2,3e-4). Ca bien khong panic, khong NaN. File < 200 dong, ham < 100 dong, khong sua file ngoai muc. Dinh nghia trong code khop ke hoach: r_p = buoc noi / max buoc trong, r_v = sai phan bac hai o moi noi / max sai phan bac hai trong, lay max; a = |p[f+1]-2p[f]+p[f-1]|*fps^2 tu vi tri the gioi FK f64; gai = max/p95."
+
+luu_y = [
+  "ra_gai_gia (DONG-0.3) voi < 60 khung cho gai = 2,0 (khong > 4): gai rong 3 khung = 10% mau cua clip 30 khung nen p95 roi vao chinh gai. Day la tinh chat cua cong thuc max/p95 trong ke hoach (moi cach cai dat dung nghia deu ra 2), khong phai loi cua muc; tac gia da tu khai. Cac muc sau (DONG-2.6...) dung ra_gai_gia de thu phai goi >= 60 khung, hoac dung clip co chuyen dong nen.",
+  "p95 gop MOI khop x khung: clip muot ma chi it khop chuyen dong (vd con lac cang tay, khung 23 xuong) cho p95 = 0 va gai ~ 4900 -> FAIL oan. Se dinh voi dong tac thu tung khop (thu_bien_do), vay tay khi dung yen. Tac gia da ghi trong doc gia_toc.rs. De xuat (hoi nguoi dung): tinh p95 chi tren khop co chuyen dong, hoac max/p95 theo tung khop.",
+  "NaN bi nuot: vi tri NaN (mot phan hay toan bo) hoac fps NaN -> do_lap/do_gia_toc tra 0 hoac bo qua o NaN (f64::max, so sanh v > m), nen clip hong co the PASS T-lap/T-gia-toc. Tieu chuan pass chi doi 'khong NaN, khong panic' nen khong tinh truot; nen bao NaN/inf (hoac co rieng) de clip hong bi FAIL.",
+  "Tu uoc dich chu ky khi thieu meta quang_duong_chu_ky la yeu: clip di toi cua kiem ra 1,423 (tac gia 1,44), sat nguong 1,5; gia toc o moi noi khi uoc lon hon 42% so voi khi co quang duong dung. Cac bo sinh di/chay nen luon ghi meta quang_duong_chu_ky.",
+  "Chi so vi tri r_p mot minh khong bat duoc cat lech 1 khung o fps cao (r_p 1,64-1,66 o ba sin; 0,10 khi noi tai dinh sin); phan van toc r_v moi la phan bat (2,5-7,6, tang theo fps). Vi vay khong duoc bo phan van toc.",
+  "do_lap tra 0 khi cd.lap = false (hop ly: T-lap chi cho clip lap), nhung bo sinh quen dat lap = true se PASS T-lap ngam. San nhieu 1 um (do f32) va gai huu han khi p95 = 0 (max/1e-3) la hop ly: tranh chia 0 va giu JSON hop le.",
+  "Roi tu do qua cap cao (tinh_tien f32) chi dat 4,6e-5 tuong doi: gioi han luu f32 cua ChuyenDong, khong phai loi; 1e-9 dat o loi thuan gia_toc_mang.",
+]
+
+ket_qua_nguyen_van = '''
+$ cargo test -p xuong-dong-do --test lap_kin --test gia_toc --test khung -- --nocapture
+warning: unused workspace dependency `xuong-nguon`
+  --> Cargo.toml:20:1
+warning: workspace (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.88s
+     Running tests\gia_toc.rs (target\debug\build\xuong-dong-do/92c0e0aa950d1506\out\gia_toc-92c0e0aa950d1506.exe)
+
+running 5 tests
+test lap_vong_qua_moi_noi ... ok
+test dung_nghi_va_clip_ngan ... ok
+muot: max = 12.988 m/s2, gai = 1.112
+test clip_muot_gai_nho ... ok
+con lac: L = 0.2700, max giai tich = 5.3296, max do = 5.3284, lech max = 2.261e-4, lech tung khung / max = 4.853e-4
+gai: max = 90.000 m/s2 tai khop 40 khung 30, p95 = 0.000e0, gai = 90000.0
+test gai_bat_duoc ... ok
+test con_lac_giai_tich_lech_duoi_1pt ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\khung.rs (target\debug\build\xuong-dong-do/a92b310c4df1ad02\out\khung-a92b310c4df1ad02.exe)
+
+running 1 test
+test do_tat_ca_chay ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\lap_kin.rs (target\debug\build\xuong-dong-do/bff9148d068fd129\out\lap_kin-bff9148d068fd129.exe)
+
+running 6 tests
+test mang_thuan_vong_tron ... ok
+test clip_khong_lap_tra_0 ... ok
+test dung_nghi_va_clip_ngan ... ok
+lap lai khung dau: r_p = 0.0000, r_v = 4.7813
+test van_toc_bat_khung_dau_lap_lai ... ok
+lap: kin = 1.0000, bo khung cuoi = 5.2581, lap lai khung dau = 4.7813
+di toi: tai_cho = 83.291, uoc = 1.4435, co quang duong = 0.6198
+test clip_kin_pass_cat_lech_fail ... ok
+test di_toi_tru_quang_duong ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+$ cargo test -p xuong-dong-do --test kiem_7_2 -- --nocapture --test-threads=1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.76s
+     Running tests\kiem_7_2.rs (target\debug\build\xuong-dong-do/52b9b7e158d3f7cf\out\kiem_7_2-52b9b7e158d3f7cf.exe)
+
+running 6 tests
+test a_tron_deu ... tron 30 fps: mang lech = 3.650e-3, gai = 1.0000; cap cao lech = 3.648e-3, gai = 1.0000
+tron 60 fps: mang lech = 9.135e-4, gai = 1.0000; cap cao lech = 9.085e-4, gai = 1.0000
+tron 120 fps: mang lech = 2.284e-4, gai = 1.0000; cap cao lech = 1.956e-4, gai = 1.0000
+ok
+test b_roi_tu_do_va_c_thang_deu ... roi tu do (mang f64): lech tuong doi max = 4.398e-13
+roi tu do (cap cao, tinh_tien f32): max = 9.810448, lech = 4.564e-5
+thang deu: max = 5.995e-13, gai = 0
+ok
+test d_lap_ba_sin_cat_lech ... ba sin 30 fps (F=36): kin = 0.8484, bo 1 = 2.624 (r_p 1.640, r_v 2.624), them 1 = 2.021, bo 2 = 4.476
+ba sin 120 fps (F=144): kin = 0.8180, bo 1 = 7.560 (r_p 1.658, r_v 7.560), them 1 = 6.991, bo 2 = 14.839
+mot sin noi tai dinh 120 fps: kin r_p 0.026 r_v 1.000; bo 1 r_p 0.1047 r_v 2.499
+ok
+test e_di_toi_quang_duong ... di toi: tai_cho = 95.77, uoc = 1.4232, dung = 0.8925, +5cm = 4.499, -5cm = 4.391
+  gia toc: khi uoc max 16.120 gai 1.539; khi dung max 11.326 gai 1.486
+ok
+test f_gai ... muot: max 2.285 p95 1.933 gai 1.182; chen 2 cm: max 36.349 khung 60 p95 2.038 gai 17.835
+ra_gai_gia(20): max 90.0 p95 45.0 gai 2.0
+ra_gai_gia(30): max 90.0 p95 45.0 gai 2.0
+ra_gai_gia(40): max 90.0 p95 45.0 gai 2.0
+ra_gai_gia(59): max 90.0 p95 45.0 gai 2.0
+ra_gai_gia(60): max 90.0 p95 0.0 gai 90000.0
+ra_gai_gia(120): max 90.0 p95 0.0 gai 90000.0
+con lac muot LeftUpperArm (B=53): max 12.988 p95 1.168e1 gai 1.112e0
+con lac muot LeftLowerArm (B=23): max 4.892 p95 0.000e0 gai 4.892e3
+con lac muot LeftHand (B=23): max 0.000 p95 0.000e0 gai 0.000e0
+ok
+test g_ca_bien ... NaN mot o: lap (1.0409739059068113, 0.778316694552977), gia toc max 29.16817821344892 p95 29.16817821344892 gai 1
+NaN toan bo: lap (0.0, 0.0), gia toc max 0 p95 NaN gai 0; fps NaN: max 0 gai 0
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+'''
+
+[so_do]
+test_tac_gia = "12/12 qua (lap_kin 6, gia_toc 5, khung 1)"
+test_kiem = "6/6 qua"
+file_tren_200_dong = 0
+ham_tren_100_dong = 0
+# (a) tron deu R=0,3 m, 1 Hz: lech |a| so R*w^2 (mang f64 / cap cao qua FK, goc R=0,5 m)
+tron_30fps = "3.650e-3 / 3.648e-3 (ghi lai; ly thuyet (w*h)^2/12)"
+tron_60fps = "9.135e-4 / 9.085e-4"
+tron_120fps = "2.284e-4 / 1.956e-4"
+con_lac_tac_gia_120fps = "lech max 2.261e-4"
+# (b)(c)
+roi_tu_do_mang_f64 = 4.398e-13      # nguong 1e-9
+roi_tu_do_cap_cao_f32 = 4.564e-5    # tinh_tien luu f32, khong the dat 1e-9
+thang_deu_max = 5.995e-13           # m/s^2
+# (d) T-lap, 4 khop, tong 3 sin, chu ky 1,2 s
+ba_sin_30fps = { kin = 0.848, bo_1 = 2.624, bo_1_r_p = 1.640, them_1 = 2.021, bo_2 = 4.476 }
+ba_sin_120fps = { kin = 0.818, bo_1 = 7.560, bo_1_r_p = 1.658, them_1 = 6.991, bo_2 = 14.839 }
+mot_sin_noi_tai_dinh_120fps_bo_1 = { r_p = 0.105, r_v = 2.499 }   # chi van toc bat duoc
+# (e) di toi 0,9 m/s, 40 khung, tay phai vung 2 hai
+di_toi = { coi_tai_cho = 95.77, uoc_khong_meta = 1.423, quang_duong_dung = 0.893, sai_cong_5cm = 4.499, sai_tru_5cm = 4.391 }
+di_toi_gia_toc = { uoc_max = 16.12, uoc_gai = 1.539, dung_max = 11.33, dung_gai = 1.486 }
+# (f) gai
+ba_sin_120_khung_muot_gai = 1.182
+ba_sin_120_khung_chen_2cm_gai = 17.835   # max 36.35 m/s^2 dung khung 60
+ra_gai_gia = { n20 = 2.0, n30 = 2.0, n40 = 2.0, n59 = 2.0, n60 = 90000.0, n120 = 90000.0 }
+con_lac_muot_LeftLowerArm_B23_gai = 4892.0   # clip muot, chi it khop chuyen dong -> p95 = 0
+# (g) ca bien: 0/1/2/3 khung x lap T/F x fps 30/0/NaN, so_xuong 0 -> khong panic, khong NaN
+nan_mot_o = { lap = [1.041, 0.778], gia_toc_max = 29.17, gai = 1.0 }
+nan_toan_bo = { lap = [0.0, 0.0], gia_toc_max = 0.0, gai = 0.0 }
+fps_nan = { gia_toc_max = 0.0, gai = 0.0 }
+
+[vong_2]
+ngay = "2026-12-11"
+vong = 2
+nguoi_kiem = "agent kiem doc lap dot 5 (khong phai tac gia)"
+ket_luan = "truot"
+chat_luong = "Dinh nghia moi (dinh mot khung) loai het canh bao oan tren clip tron that: di_bo 0,135 / chay 0,732 / quay_nguoi 0,000 / thu_bien_do 0,000 (<= 4), NaN -> +inf (FAIL). Nhung do nhay voi gai that tren clip co chuyen dong manh THAP: chen lech 1-2 cm mot khung vao clip that cho gai <= 4 o nhieu khop (xem duoi), gai 2 khung lien bang nen, dau/cuoi clip khong lap khong bat duoc."
+file_kiem = "crates/xuong-dong-do/tests/kiem_7_2.rs (204 -> 232 dong: chu thich dau file cap nhat, them h_gai_dinh_mot_khung_do_nhay_va_lo_hong); crates/xuong-dong-tac/tests/kiem_gai.rs (MOI, ~210 dong: chen gai vao clip that di_bo/di_toi/chay/quay_nguoi/thu_bien_do)"
+lenh = ["cargo test -p xuong-dong-do --offline --test kiem_7_2 -- --nocapture --test-threads=1  => 7 passed", "cargo test -p xuong-dong-tac --offline --test kiem_gai -- --nocapture --test-threads=1  => 5 passed, 2 FAILED (gai_gia_mot_khung_vao_clip_that_bi_bat, dau_cuoi_clip_khong_lap_va_moi_noi: do co chu dich — khoa yeu cau 1-2 cm bi bat)"]
+so_cu_va_moi = "max/p95 (cach cu, p95 tinh tren moi khop x khung) -> gai dinh mot khung (moi): di_bo 5,99 -> 0,135; quay_nguoi 6,08 -> 0,000; chay 4,56 (so cua tac gia, clip chay cu) -> 0,732 (do lai tren clip chay hien tai: max/p95 = 2,12); thu_bien_do 4,81 -> 0,000. Clip tron that deu <= 4."
+yeu_cau_1_2cm_tren_clip_that = "TRUOT: chen lech vi tri 2 cm (va 1 cm) MOT khung o 7 khop (Hips, Head, LeftHand, RightFoot, LeftLowerLeg, RightUpperArm, LeftToes) x khung dau/mối noi/giua/cuoi: 222/462 ca KHONG bi bat (gai <= 4). Mối noi clip lap: di_bo chen 2 cm o tay trai tai khung 0,1,2,F-3,F-2,F-1 -> 2,5; 2,6; 2,8; 2,7; 2,6; 2,5 (lot). Do nhay theo do lech (7 khop x 4 khung trong clip, ty le bi bat): di_bo 0,5cm 3/28, 1cm 3/28, 2cm 16/28, 3cm 22/28, 5cm 22/28, 12cm 24/28, 20cm 27/28, 50cm 28/28; chay 2cm 0/28, 5cm 8/28, 12cm 15/28, 20cm 17/28, 50cm 28/28; quay_nguoi 2cm 21/28, 5cm 25/28, 8cm 28/28; thu_bien_do 3cm 28/28. Nguyen nhan: dinh nghia tuong doi voi gia toc cuc bo cua chinh khop (nen = max(|d[f+-2]|, 1 % max)): spike D = delta*fps^2 = 18 m/s^2 voi 2 cm, bang gia toc tu nhien cua tay luc di (~7) / chay (~50). Gai gia lon (ra_gai_gia 5 cm toan than tren clip dung yen: 50; 3-sin 2 cm: 18,4) van bi bat."
+dau_cuoi_clip_khong_lap = "LO HONG: clip khong lap, chen 2 cm o khung 0, 1, F-2, F-1 -> khong du hai khung ke de xet nguoc chieu -> khong bat (quay_nguoi gai 0,0 o khung 0,1,44,45; clip ba-sin 90 khung: khong bat = [0, 1, 88, 89]). Clip lap bat het (mối noi tinh vong)."
+phan_bien = "(a) Gai 2 khung lien (5/10/20 mm tren tay; di_bo/chay/quay_nguoi): gai = nen (0,13 / 0,73 / 0,00) -> khong bat: LO HONG (theo quyet dinh chi bao so); 3 khung lien cung khong (0,13 / 0,73 / 0,00; ba-sin 100 mm -> 0,03). (b) Gai nho 2-5 mm tren tay: di_bo 2mm 0,13 / 5mm 0,13 / 10mm 1,04; chay 10mm 0,73; quay_nguoi 2mm 0,00 / 5mm 1,24 / 10mm 3,02 -> lot. Clip rat muot ba-sin: 5mm 1,8; 10mm 3,7; >= 12mm bat. (c) Khop gan dung yen nhat (gia toc max 3,0 m/s^2 o di_bo): 2mm 0,7 / 5mm 1,6 / 10mm 3,2 / 20mm 6,4 -> bat tu ~2 cm; quay_nguoi (gia toc 0,058): 2mm 8,4 -> bat. (d) Gai CHI o xoay (+15 deg mot khung): LeftUpperArm di_bo gai 20,0 / quay 47,5 (bat); LeftHand di_bo 4,24 (sat nguong) / quay 9,43; LeftToes va LeftIndexDistal (xuong la, khong con): 0,13 / 0,00 = nen -> LO HONG (chi so do vi tri dau xuong, xoay xuong la khong doi vi tri khop nao). (e) NaN o vi tri bat ky/tinh_tien: gai = +inf (FAIL) tren ca 5 clip, ca duong mang va duong ChuyenDong."
+loi_chan = ["xuong-dong-do/src/gia_toc.rs dinh_mot_khung: 1-2 cm mot khung tren clip di/chay that lot (gai 2,5 / 0,73), dau/cuoi clip khong lap khong bat, hai khung lien khong bat. Neu muon bat gai that tren clip co chuyen dong: them kiem sai phan bac 3 (jerk) hoac nen theo gia toc trung vi cua khop thay vi max(|d[f+-2]|)."]
+ly_do = "TRUOT theo yeu cau kiem bo sung (dot 5): 'gai gia MOT khung 1-2 cm chen vao clip that van bi bat (> 4)' khong dat (222/462 lot; di_bo tay 2,5-2,8; chay gan nhu khong bat duoi 5 cm). Ba tieu chuan goc cua 7.2 (cat lech 1 khung -> T-lap FAIL, clip gia gai > 4, con lac <= 1 %) van DAT va clip that tron <= 4; ket qua truot nay la ve DO NHAY cua dinh nghia moi."
+
+[vong_3]
+vong = 3
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap dot 6 (khong phai tac gia)"
+ket_luan = "truot"
+chat_luong = "Gai dinh nghia lai (phan du noi suy bac ba cua 7 khung + cap cung): het lo hong dau/cuoi clip khong lap (2 cm mot khung bat o MOI khung, ca 90 khung ba-sin), NaN -> inf, clip that tron <= 4 (max 1,93), hai khung lien khong tinh. Nhung gai 1-2 cm mot khung tren clip that van LOT o goi trai trong pha vung chan va mui chan => yeu cau 'khong con ca 1-2 cm lot' TRUOT."
+file_kiem = "kiem_7_2.rs (sua assert h_gai_dinh_mot_khung: khong con lo hong 0,1,F-2,F-1 -> xanh 7/7); kiem_gai.rs (khong sua, van DO); kiem_gai2.rs (MOI, chi do + in)"
+lenh = ["cargo test --release -p xuong-dong-do --offline --test kiem_7_2 => 7 passed", "cargo test --release -p xuong-dong-tac --offline --test kiem_gai => gai_gia_mot_khung_vao_clip_that_bi_bat FAIL (17/462 'trong' / 21 tong), con lai xanh", "cargo test --release -p xuong-dong-tac --offline --test kiem_gai2 -- --nocapture", "cargo run --release -p xuong-dong-tac --offline --example do_dong => ma thoat 0, 7 PASS", "cong --mien dong: DONG-7.2 TRUOT (ma thoat 101)"]
+dem_lot = "Luoi 5 clip (di_bo, di_toi, chay, quay_nguoi, thu_bien_do) x khung (lap: 0,1,F/3,F/2,F-2,F-1; khong lap: 0-3,F/2,F-4..F-1) x 7 khop x 2 huong (doc, ngang) = 462 ca moi muc: lech 0,5 cm 74 lot; 1 cm 26 lot; 2 cm 6 lot; 3 cm 1 lot; 5 cm 0 lot (gai <= 4)."
+ca_lot_2cm = "di_bo va di_toi khung 30/32 leftToes doc gai 3,96; chay f0/18 leftLowerLeg ngang 3,14; chay f1/18 leftLowerLeg ngang 2,82; quay_nguoi f0/46 leftLowerLeg ngang 2,48; quay_nguoi f45/46 leftLowerLeg ngang 2,40 (2 ca sau: clip khong lap, khung dau/cuoi — tac gia chi thu 2 cm huong doc nen khong thay). Ca lot 1 cm: chu yeu leftLowerLeg (5 ca moi clip di/chay, 4 quay_nguoi) va leftToes (2-3 ca) — dung nhan xet cua tac gia (goi trai, pha vung chan; kiem_gai.rs: 21 ca lot, 17 tinh la 'trong')."
+clip_that_tron = "DAT: do_dong release: di_bo 1,81; tho 0,00; thu_bien_do 1,19; dung_nghi 0,00; chay 1,93; ngoi 1,56; quay_nguoi 1,65 (<= 4, max 1,93 dung nhu tac gia); 7 PASS 0 FAIL, ma thoat 0."
+cum_va_hai_khung = "Hai khung lien 2 cm: di_bo 1,70-1,81; chay 1,84-2,42; quay_nguoi 1,65-2,00; thu_bien_do 1,19-1,64 (lot, theo quyet dinh khong tinh). Cum 3 khung 2 cm GIUA clip: di_bo 3,43; chay 2,77; quay_nguoi 3,85; thu_bien_do 2,40 (<= 4 nhung CAO HON '<= 2,9' tac gia ghi: quay_nguoi 3,85 sat nguong). Cum 3 khung o BIEN clip khong lap (quay_nguoi): [0..2] va [F-3..F-1] 9,57-9,63; [1..3],[2..4],[F-5..F-3],[F-4..F-2] 4,2-4,4 -> bi tinh (tac gia noi toi 7,7; do duoc 9,6) — trung ngoai le da ghi 'tru khi cham 4 khung dau/cuoi'. NaN o bat ky dau -> +inf (kiem_gai::nan_la_fail xanh)."
+loi_chan = ["xuong-dong-do/src/gia_toc.rs: 1-2 cm mot khung o goi trai (pha vung chan di/chay/quay) va 2 cm mui chan van lot (gai 2,4-3,96): khong dat 'bat het 1-2 cm'. Dieu phoi quyet: ha yeu cau xuong 3 cm (lot 1 ca / 462) hoac sua thang (vd. thang theo rho tung chuoi hep hon cho goi)."]
+
+[vong_4]
+ngay = "2026-12-11"
+vong = 4
+nguoi_kiem = "agent kiem doc lap luot chot (khong phai tac gia)"
+ket_luan = "dat"
+quyet_dinh = "2026-12-11 (dieu phoi theo uy quyen nguoi dung; doi tieu chuan co nguon): phat hien gai gia mot khung chot la 'tu 3 cm bat (gai > 4) >= 99 % ca; tu 5 cm bat 100 %; ca 2 cm va nho hon chi ghi so'."
+file_kiem = "crates/xuong-dong-tac/tests/kiem_gai.rs: gai_gia_mot_khung_vao_clip_that_bi_bat doi assert theo tieu chuan moi (3 cm: lot*100 <= tong; 5 cm: lot == 0), in so lot o 0,5/1/2/3/5 cm, chu thich ghi ngay + nguon. kiem_gai2.rs khong sua (chi do + in)."
+lenh = ["CARGO_TARGET_DIR=<scratchpad>/target_dong cargo test --release -p xuong-dong-tac --offline --test kiem_gai gai_gia_mot -- --nocapture => 1 passed"]
+bang_so = "Luoi 462 ca moi muc (5 clip x khung x 7 khop x 2 huong). So ca LOT (gai <= 4): 0,5 cm 74 (16,0 %); 1 cm 26 (5,6 %); 2 cm 6 (1,3 %); 3 cm 1 (0,2 %, bat 99,8 %); 5 cm 0 (bat 100 %). Dung so vong 3."
+ca_lot = "2 cm: di_bo & di_toi f30/32 leftToes 3,96; chay f0/18 leftLowerLeg 3,14; chay f1/18 leftLowerLeg 2,82; quay_nguoi f0/46 leftLowerLeg 2,48; quay_nguoi f45/46 leftLowerLeg 2,40. 3 cm: quay_nguoi f45/46 leftLowerLeg 3,95."
+ly_do = "DAT theo tieu chuan moi: 3 cm bat 461/462 = 99,8 % >= 99 %; 5 cm bat 462/462 = 100 %. Ba tieu chuan goc cua 7.2 van dat (xem vong 2-3); clip that tron <= 4."
+ton = ["Lo goi/mui chan: 1-2 cm mot khung o leftLowerLeg (pha vung chan) va leftToes van lot (gai 2,4-3,96; 0,5 cm lot 74, 1 cm lot 26, 2 cm lot 6)", "Hai khung lien khong bat (theo quyet dinh chi bao so): 2 cm cho gai 1,2-2,4", "Cum 3 khung sat dau/cuoi clip KHONG lap (quay_nguoi [0..2], [F-3..F-1]) bi tinh oan gai 9,6 (clip that vo can); cum 3 khung giua clip quay_nguoi 3,85 sat nguong 4", "Gai chi o xoay cua xuong la (LeftToes, LeftIndexDistal) khong bat"]

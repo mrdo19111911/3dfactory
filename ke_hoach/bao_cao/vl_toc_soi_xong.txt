@@ -1,0 +1,1 @@
+2026-12-16 15:45 XONG: VlToc.soi (Default 0.0) o xuong-ve/src/vat_lieu.rs + ..VlToc::default() o 4 test. CHUA bien dich. CON 1 cho dung du truong ngoai danh sach, TOC sua giup (tep cua TOC): tests/vl_toc_soi.rs:77 -> them ..VlToc::default().

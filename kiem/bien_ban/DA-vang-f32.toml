@@ -1,0 +1,27 @@
+id = "DA-vang-f32"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = "python xuong/vang_py/sinh_da_phu.py (XUONG_VANG=<scratchpad>/vang_tam; cwd D:\\single-person-v4; OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4) và cùng lệnh thêm --f32 (XUONG_VANG=<scratchpad>/vang_f32); so từng mảng bằng numpy (tobytes); cargo test -p xuong-phu --no-fail-fast -- --nocapture"
+
+[ket_qua_nguyen_van]
+cargo_phu = "xuong-phu --no-fail-fast: 14 dòng test result, 67 qua, 0 trượt, 0 bỏ qua; các dòng: ok. 4 passed (4,51s); 5 passed (1,31s); 3 passed (3,10s); 3 passed (0,06s); 7 passed (0,01s); 5 passed (4,86s); 3 passed (0,05s); 17 passed (3,66s); 5 passed (0,08s); 3 passed (0,03s); 4 passed (1,50s); 4 passed (0,30s); 4 passed (0,59s); 0 passed (lib)"
+regen_cu = "sinh_da_phu.py (không --f32) 33,8 s, dòng cuối OK"
+regen_f32 = "sinh_da_phu.py --f32 24,2 s, dòng cuối OK"
+
+[so_do]
+i_file_cu_khong_doi = "regen bản mặc định (code hiện tại) vs file trên đĩa: 21 file phu_*.npz, 489 mảng (trừ _mo_ta), 0 mảng khác từng bit (dtype/shape/byte). Mốc thời gian phu_*.npz cũ 14:13 (trước công việc f32 lúc 17:45) → không bị ghi lại"
+ii_chi_ep_f32_dau_vao = "đọc _sinh_da_phu_f32.py: chỉ ep() f64→f32→f64 cho dinh, khung.nghi, khung.dai (nv_f32); tam, da, hinh, meta giữ nguyên; thuật toán là CÙNG B.ca_phu của bản f64 (bản mặc định không đổi — i). So f32 vs f64 trên 21 cặp file: đỉnh ≤ 4,0e-7, khung ≤ 6e-8, xoay ≤ 5,4e-7, ma_tran_da ≤ 8,7e-7, trọng số ≤ 6,6e-7 (ống/háng) / 1,73e-6 (vai) / 2,62e-6 (Antonia); con_tro và xương giống hệt trừ 40 vị trí hoán đổi do hoà ở vai; bảng K Antonia khác 0,165 chỉ ở 2 ô hàng φ=180° suy biến (khai trước) — đúng cỡ nhiễu làm tròn đầu vào, không đổi thuật toán"
+ii_nguong_tu_kiem = "NGUONG_TU_KIEM nới 1e-9 → 1e-6 chỉ trong _sinh_da_phu_f32 (L.NGUONG gán trong sinh(), tiến trình --f32 riêng). Độ lệch tự kiểm thật trong _mo_ta: ống 1,0e-15, vai 1,1e-15, háng 8,9e-16, Antonia f32 7,5e-8 (f64: 2,7e-15) → nới là HỢP LÝ về nguyên nhân (khối xoay nghỉ ép f32 không còn trực chuẩn tuyệt đối) nhưng 1e-6 rộng gấp 13× số đo; 1e-7 vẫn đủ và chặt hơn"
+tat_dinh = "regen --f32 lần hai vs file trên đĩa: 21 file, 489 mảng, 0 khác từng bit"
+iii_test_rust_so_f32 = "xoan.rs/ban_le.rs/chuoi.rs/khop_cau.rs/can.rs/trong_so.rs: ngưỡng da 1e-6, bảng K 1e-6 với bản _f32 (nguong_da = if f32 {1e-6} else {2e-6/5e-6}), mọi ca tên _f32 nằm trong hai_ban(). Ở bản f32: ô φ=180° khác golden = 0 (assert !f32 || s180 == 0); số ô bị xếp 'lật làm tròn' (|x−y| ≤ 6e-6, bị loại khỏi so 1e-6): Antonia upper_arm.L 1 ô (chênh đúng 1,0e-5 = một đơn vị làm tròn 5 số lẻ), mọi ca f32 khác 0 ô → đúng 1 ô như khai; bản f64 xuống thang 3–6 ô lật + 2–3 ô φ=180° (không loại ở f32)"
+ket_qua_so = "da Rust vs f32: xoắn 2,98e-8, chuỗi/bản lề 0 (ban_le.rs in 'da w 0e0'), khung ≤ 5,8e-8, bảng K 0; vs f64: 6,6e-7…2,6e-6 (> 1e-6 chỉ vì làm tròn đầu vào f32, đúng như tác giả khai)"
+
+ly_do = "(i) 489/489 mảng file cũ trùng bit khi sinh lại, file chưa bị ghi lại; (ii) chế độ f32 chỉ ép đầu vào, thuật toán chung, sai khác f32↔f64 đúng cỡ làm tròn; ngưỡng tự kiểm nới do nguyên nhân có thật; (iii) test Rust so với _f32 ở 1e-6, ngoại lệ duy nhất đúng 1 ô bảng K lật làm tròn (diff = đúng 1e-5); cargo test -p xuong-phu 67 qua 0 trượt; sinh f32 tất định."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "so_bang (chung_b/mod.rs) loại ô 'lật làm tròn' không có trần: hiện chỉ 1 ô ở f32 nhưng một lỗi tương lai làm tăng số ô lật vẫn qua — nên assert lat ≤ 1 cho bản f32.",
+  "Ngưỡng tự kiểm 1e-6 rộng gấp 13× số đo 7,5e-8 — nên đặt 1e-7.",
+  "02_da.md/da.md ghi 'bản f32 ... hàng φ=180° cũng trùng' — đúng chỉ khi đầu vào f32 (vai/Antonia f64 vẫn có 2–3 ô φ=180° khác, nên f64 chỉ còn là phép so phụ — đã ghi).",
+]

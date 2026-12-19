@@ -1,0 +1,40 @@
+id = "KIEM-1.7"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (Opus), không phải tác giả"
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-kiem   (tests/do_hn.rs: 8 test qua)",
+  "xuong-kiem.exe do bai.toml --goc <scratch>/do1",
+  "xuong-kiem.exe do cham.toml --goc <scratch>/do1",
+  "xuong-kiem.exe do hong.toml | hong2.toml | hong3.toml | khong_co.toml",
+]
+ly_do = "Trung vị/p90 trên N lần đúng số đếm tay; trượt khi trung vị > 1,2 × mốc; bài cố ý chậm → dat=false và mã thoát 1; mỗi dòng ra là JSON parse được bằng json.loads."
+
+ghi_chu = [
+  "Kết quả nguyên văn bài chậm: {\"dat\":false,\"moc\":0.1,\"p90\":0.3607337,\"so_lan\":5,\"ten\":\"co_y_cham\",\"trung_vi\":0.3487969}, mã thoát 1.",
+  "Không có hạn giờ cho mỗi lần chạy: bài đo bị treo sẽ treo cả 'xuong-kiem do' (07 không đòi, nên thêm qua_gio_giay như cổng).",
+  "JSON in ra stdout (mỗi bài một dòng), không tự ghi file; muốn lưu phải chuyển hướng. Chấp nhận vì 07 chỉ ghi 'ghi JSON'; KIEM-3.2 sẽ cần ghi kiem/do/moc.json.",
+  "Một bài lỗi (thoát ≠ 0) làm dừng cả tệp bài đo với mã 2; các bài sau không chạy.",
+  "Tên module do_hn.rs thay cho do.rs của 07 vì 'do' là từ khoá Rust — hợp lý.",
+  "Đường dẫn tệp bài đo hiểu theo thư mục hiện tại, còn thu_muc của bài theo --goc.",
+]
+
+[so_do]
+# Bài tự báo DO ms theo dãy biết trước: làm nóng 999, đo [5,1,9,3,7,2,8,4,10,6] ms
+tu_bao_trung_vi_giay = 0.0055       # tay: (5+6)/2 = 5,5 ms
+tu_bao_p90_giay = 0.009             # tay: k = ceil(0,9·10) = 9 → 9 ms
+tu_bao_so_lan_chay_that = 11        # 1 làm nóng + 10 đo (đếm bằng file dem.txt)
+tu_bao_moc = 0.005
+tu_bao_dat = true                   # 0,0055 ≤ 1,2·0,005 = 0,006
+ngu_0_3_trung_vi_giay = 0.3531      # thời gian tường, gồm khởi động python ~50 ms
+ngu_0_3_moc_1_dat = true
+co_y_cham_trung_vi_giay = 0.3488
+co_y_cham_moc = 0.1
+co_y_cham_dat = false
+co_y_cham_ma_thoat = 1
+khong_moc_dat = true
+json_parse_duoc = 4
+loi_lenh_thoat_3_ma = 2
+so_lan_0_ma = 2
+truong_la_va_moc_am_ma = 2
+tep_khong_co_ma = 2

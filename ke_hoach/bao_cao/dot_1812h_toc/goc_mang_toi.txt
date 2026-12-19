@@ -1,0 +1,9 @@
+TRA GỐC MẢNG TỐI SAU BƯỚC "NÂNG MẢNH TO" (day_mat, G-10) — 2026-12-19. Chỉ tra, không sửa mã.
+Công cụ: ngoai/_cong_cu_toc/goc_toi/{co_so,phap,a1..a13}.py ; số liệu + hình: _log/dot_1812i/goc_toi/ (a1_<id>.png: màu texel trước | sau | bản đồ đỏ = tam giác nâng nằm trên cùng; a4_<id>.png: mô phỏng độ sáng sang | E | sắc độ).
+
+GỐC: bước nâng ĐẢO THỨ TỰ LỚP. Mảnh X (lớp lót nằm DƯỚI lớp ngoài Y theo thiết kế tài sản; trên đầu mẫu A, X chìm dưới da A ở 45 / 73 / 31 % diện tích và thấp hơn Y 3,1 / 8,8 / 5,3 mm)
+bị nâng thành tấm phẳng cao hơn da B tới 5,6 / 6,9 / 13,4 mm (trung vị; do dây cung của tấm phẳng 40–70 mm trên sọ cong) nên trồi lên TRÊN Y (X−Y: −2,4 → +1,8 mm ở hair_18).
+Mảng tối = lớp lót lộ ra: texel của nó tối hơn lớp ngoài (hệ số sắc độ 0,85 / 0,65 / 0,85 so với vòng quanh), phẳng, không có hoạ tiết sợi. Ánh sáng theo pháp tuyến góp ít (0,94–0,96).
+88 % diện tích "đổi lớp trên cùng" ở cả lớp 67 kiểu là chỗ vốn đã có lớp ngoài che (không thủng); chỉ 12 % là lấp lỗ thật.
+
+(Số liệu đầy đủ: xem phần trả lời của tác nhân; các bảng dưới đây là bản chép.)

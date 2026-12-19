@@ -1,0 +1,27 @@
+A4a XONG: đọc gói tóc + 5 gói mặc định (chỉ phần "thêm"; KIEU_SINH, kieu(id), id/ten, sinh giữ nguyên)
+
+TỆP MỚI
+- crates/xuong-toc/src/goi.rs (116 dòng): GoiToc, MAC_DINH, doc(ma, noi_dung)
+- crates/xuong-toc/goi_mac_dinh/toc/{sinh_ngang_cam,sinh_mai_ngang,sinh_dai_thang,sinh_dai_song,sinh_bui_cao}/goi.toml
+- crates/xuong-toc/tests/goi_toc.rs (135 dòng): 8 test
+- ke_hoach/bao_cao/goi_a/do_sinh_toc.txt
+TỆP SỬA (đã sao lưu ở ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_a/)
+- crates/xuong-toc/Cargo.toml (+serde, +toml workspace), src/lib.rs (+pub mod goi), src/sinh_kieu.rs (NEN -> pub(crate), một chữ)
+- crates/xuong-toc/tests/sinh_kieu.rs: duyệt 5 gói MAC_DINH qua goi::doc theo danh sách mã cố định (kieu_goi), giữ phép so và anh_soi();
+  thêm test #[ignore] do_thoi_gian_sinh. Không đổi ngưỡng.
+
+KIỂM
+cargo test --offline -p xuong-toc --profile thu --no-fail-fast: mọi binary ok, 0 trượt (goi_toc 8/8, sinh_kieu 2 qua + 1 ignore).
+Phát hiện khi test: serde [f32;N] của toml nhận thừa phần tử âm thầm (bui = [0,0,0] qua). Đã sửa: đọc Vec rồi kiểm đúng độ dài; có test.
+Cảnh báo có sẵn (không do tôi): "unused workspace dependency xuong-goi" ở Cargo.toml gốc.
+
+ĐO + LUỒNG: xem do_sinh_toc.txt (320x28: 60,5 ms; 1000x40: 170,5 ms; sinh chạy ở luồng thợ nền "xuong-tho-tang-Toc").
+
+CHƯA LÀM / CHƯA KIỂM
+- Chưa gỡ bảng cũ (đợt sau). Chưa nối kho gói với app. Chưa kiểm xuong-app biên dịch (không đụng).
+- Mã gói `ma` trong doc() chưa dùng (đúng yêu cầu).
+
+NƠI KHÁC ĐANG DÙNG (để đợt sau gỡ)
+- crates/xuong-app/src/ghep/toc_that.rs:1 (chú thích), :18 (use kieu, sinh, KIEU_SINH), :94 (KIEU_SINH.iter() lấy k.id, k.ten), :99 (kieu(id)), :109-110 (k.mau, sinh(k,..) qua Some(k))
+- Trong xuong-toc: src/sinh_kieu.rs:60-71 (bảng + kieu), :13-14 (id/ten). Không còn tham chiếu nào trong tests/ (tests/sinh_kieu.rs đã chuyển sang gói).
+- Các tệp sinh_dau/sinh_soi chỉ dùng KieuSinh làm tham số, không dùng id/ten.

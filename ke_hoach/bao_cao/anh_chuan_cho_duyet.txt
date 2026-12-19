@@ -1,0 +1,33 @@
+ẢNH CHUẨN CHỜ NGƯỜI DÙNG DUYỆT (ánh sáng môi trường mới) — 2026-12-17. KHÔNG ghi đè gì; chỉ liệt kê.
+Thư mục ảnh ghép/ảnh mới (gọi tắt M\): D:\single-person-v4\xuong\kiem\anh_moi\giao_dien_2026-12-15\dot6\anh_sang\anh_chuan_moi\
+Ảnh chuẩn thật (gọi tắt C\): D:\single-person-v4\xuong\kiem\anh_chuan\xem\   (GD-8.1: ...\kiem\anh_chuan\gd\)
+% lệch = tỉ lệ điểm có kênh lệch > 8/255 (cách bài test tính), ngưỡng đạt <= 0,5 %.
+Ghép: trái = chuẩn cũ, phải = mới (cùng cỡ 640x400). Cách ghi đè khi duyệt (chỉ ghi cách): chép ảnh mới đè ảnh chuẩn, ví dụ
+  copy M\moi_<tên>.png C\<tên>.png   (ảnh xem là PNG, test cũng ghi đúng định dạng này)
+
+1. xem_4_1_den_3.png — lệch 42,258 % — bài xuong-ve/tests/den.rs canh_gia_3_den_v3_san_khong_chay_va_ghi_anh
+   ảnh mới M\moi_xem_4_1_den_3.png, ghép M\ghep_xem_4_1_den_3.png. Nhìn thấy: hai đèn điểm cam/lam gần như mất màu, tổng thể sáng hơn (TB 151 → 180).
+2. xem_4_2_bong.png — lệch 50,660 % — bài xuong-ve/tests/bong.rs bong_duoi_khoi_cau_toi_hon_40_phan_tram
+   M\moi_xem_4_2_bong.png, M\ghep_xem_4_2_bong.png. Nhìn thấy: bóng vẫn rõ, sàn xám hơn, vật ít tương phản hơn.
+3. xem_4_2_bong_tren.png — lệch 89,78 % (bài dừng trước khi so; số do agent trước tự đo cùng ngưỡng 8) — cùng bài bong.rs
+   M\moi_xem_4_2_bong_tren.png, M\ghep_xem_4_2_bong_tren.png. Nhìn thấy: sàn xám hơn (TB 213 → 195).
+4. xem_4_3_tiep_xuc.png — lệch 100,000 % — bài xuong-ve/tests/nen.rs bong_tiep_xuc_va_anh_nen_tat_dinh
+   M\moi_xem_4_3_tiep_xuc.png, M\ghep_xem_4_3_tiep_xuc.png. Nhìn thấy: cả khung là sàn, xám hơn (TB 227 → 197).
+5. xem_4_3_nen.png — lệch 46,9973 % — cùng bài nen.rs (bài trượt ở mục 4 nên chưa tới đây; tôi dựng lại đúng đoạn đó)
+   M\moi_xem_4_3_nen.png, M\ghep_xem_4_3_nen.png. Nhìn thấy: cùng cảnh (cầu, cột xanh, tấm vải, cột nâu); nền trên và sàn xám/tối hơn (TB 192 → 183), sàn hiện ô lưới rõ hơn, mặt cầu ít đỏ ở cạnh, bóng vẫn còn.
+6. xem_4_3_nen_khong_bong.png — lệch 46,9977 % — cùng bài nen.rs
+   M\moi_xem_4_3_nen_khong_bong.png, M\ghep_xem_4_3_nen_khong_bong.png. Nhìn thấy: giống mục 5 nhưng không bóng; sàn xám hơn (TB 194 → 185), cầu sáng đều hơn.
+7. xem_6_2_gizmo.png — lệch 9,797 % — bài xuong-ve/tests/kiem_xem_6_2.rs anh_tat_dinh_va_so_anh_chuan (kiem_xem_6_2.rs:260; ở xuong-app theo báo cáo 1712e)
+   M\moi_xem_6_2_gizmo.png, M\ghep_xem_6_2_gizmo.png. Nhìn thấy: đổi nhẹ, sáng TB 223 → 220.
+8. GD-8.1: gd_8_1_kich_ban_gia.bmp — lệch 33,6262 % (trước ánh sáng mới: 9,2391 %)
+   Bài: xuong-app/tests/kich_ban.rs gd_8_1_kich_ban_tong_tang_gia (so_anh_chuan) và kiem_gd_8_1.rs anh_chuan_da_duyet_cham_dung_du_an_va_phan_chung (cùng ảnh chuẩn).
+   Ảnh chuẩn thật: D:\single-person-v4\xuong\kiem\anh_chuan\gd\gd_8_1_kich_ban_gia.bmp (12-12 11:19)
+   Ảnh ghép BA CỘT: M\ghep3_gd_8_1.png = chuẩn cũ | 1712d (ánh sáng cũ, lệch 9,2391 %) | mới (lệch 33,6262 %).
+   Nguồn: 1712d = kiem\anh_moi\gd_8_1\kich_ban_gia_1797496016.bmp (12-17 15:26, bài chạy lúc kiểm 1712d; chép sang M\1712d_gd_8_1.png);
+          mới = kiem\anh_moi\gd_8_1\kich_ban_gia_1797503717.bmp (12-17 17:35, kiểm 1712e; chép sang M\moi_gd_8_1.png). Cả hai do chính bài test ghi.
+   Nhìn thấy: cảnh giả là MỘT CỘT TRỤ (da) đứng trên sàn có bóng, KHÔNG có người, không đồ lót, an toàn. Chuẩn cũ vs 1712d: cột trắng hồng nhạt (chuẩn) so với cột hồng da đậm hơn (1712d), sàn đồng đều;
+   có sẵn lệch 9,24 % từ trước ánh sáng mới (màu cột + vệt tối ở mép sàn). 1712d vs mới: sàn xám hơn và hiện ô lưới; cột gần như giữ nguyên, nên 33,6 % phần lớn là sàn/nền đổi do ánh sáng.
+   Ghi đè khi duyệt: copy kiem\anh_moi\gd_8_1\kich_ban_gia_1797503717.bmp kiem\anh_chuan\gd\gd_8_1_kich_ban_gia.bmp (BMP). Lưu ý: ảnh chuẩn đã lệch 9,24 % TRƯỚC ánh sáng mới, nên cần duyệt ảnh chuẩn dù có ánh sáng mới hay không.
+
+Ghi chú: ảnh mục 5-6 tạo bằng bài tạm (nay lưu ở ...\dot6\anh_sang\_thu\zz_tam_nen_moi.rs.txt, đã chạy rồi chuyển khỏi crates; không đụng mã/test/ảnh chuẩn).
+Bài tạm chạy bằng: cargo test --offline --release -p xuong-ve --test zz_tam_nen_moi (cần chép lại thành crates\xuong-ve\tests\zz_tam_nen_moi.rs).

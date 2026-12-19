@@ -1,0 +1,34 @@
+id = "LOI-3.1b"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "Bổ sung cộng thêm ở crate xuong-vang: Nguong::tuong_doi, NguongTuongDoi (co_rms, dat_o, chuoi), so::so_so_tuong_doi, so::so_f32_tuong_doi, tests/thu_tuong_doi.rs. Kèm chạy test/clippy xuong-npz (không đổi)."
+lenh = [
+  "cargo test -p xuong-vang -p xuong-npz   (cwd D:\\single-person-v4\\xuong; thư mục build chung xuong/target, không cargo khác đang chạy lúc bắt đầu)",
+  "cargo clippy -p xuong-vang -p xuong-npz --all-targets -- -D warnings",
+  "đọc src/kieu.rs, src/so.rs, src/lib.rs, tests/thu_tuong_doi.rs; grep cách dùng API cũ trong xuong/crates/xuong-kieu/tests/ (vang_da.rs, vang_fk.rs, vang_toan.rs, chung/mod.rs)",
+]
+ly_do = "Đạt. Test: xuong-npz 5+8+2 (1 ignored) qua; xuong-vang thu_nap 7, thu_so 6, thu_tuong_doi 5 qua, doctest 2 qua; clippy -D warnings mã thoát 0 (chỉ cảnh báo cấp workspace 'unused workspace dependency xuong-nguon' từ Cargo.toml gốc, không thuộc hai crate). Công thức đúng: NguongTuongDoi::dat_o = |Δ| ≤ tuyet_doi + tuong_doi·|vàng|; so_so_tuong_doi = mọi ô dat_o VÀ (nếu có) rms(|Δ|) ≤ rms. NaN bất kỳ bên → tong_hop trả lech_max=∞, dat=false; ∞ (thực hoặc vàng, hay ∞−∞=NaN) → nhánh is_infinite đặt dat=false; khác độ dài → khac_do_dai trượt có ghi chú. API cũ không đổi: Nguong vẫn 2 trường {tuyet_doi, rms}, Nguong::tuyet_doi(f64), Nguong::co_rms(f64, f64), chuoi(); so_so/so_f32/so_vec3/so_mat4/so_quat/so_nguyen/so_chuoi giữ chữ ký — đúng như xuong-kieu/tests dùng; NguongTuongDoi là kiểu riêng nên struct literal Nguong {..} cũ vẫn biên dịch."
+loi = []
+ghi_chu = """
+- Đọc mã các nhánh biên (không thêm test vào crate vì không được sửa file tác giả):
+  - thực = ∞, vàng = 1: |Δ| = ∞, tong_hop tạm cho đạt (vì ngưỡng tạm = ∞) nhưng nhánh lech_max.is_infinite() đặt dat = false → đúng.
+  - vàng = ±∞ hoặc ∞ − ∞: NaN/∞ → trượt; test nan_va_khac_do_dai_thi_truot phủ (∞, ∞).
+  - vàng = 0: chỉ phần tuyệt đối cho phép (test vang_bang_0_can_tuyet_doi); ngưỡng ô = 0 mà Δ ≠ 0 → tỉ lệ ∞, o_lech_max trỏ ô đó.
+  - ngưỡng NaN (người gọi truyền sai): dat_o so với NaN → false → trượt (an toàn).
+- Ngữ nghĩa cần biết khi dùng: lech_max/rms vẫn là |Δ| TUYỆT ĐỐI (ô lệch lớn nhất có thể khác ô o_lech_max), còn o_lech_max/ghi_chu chỉ ô có tỉ lệ |Δ|/ngưỡng ô lớn nhất. Đã ghi ở doc của mô-đun so và hàm, test nguong_o_ti_le_theo_gia_tri_vang kiểm đúng điều này.
+- Đặt tên không đối xứng: Nguong::co_rms(t, rms) là hàm dựng còn NguongTuongDoi::co_rms(self, rms) là phương thức — không lỗi, chỉ lưu ý.
+- Tính tỉ lệ gọi ti_le(i) hai lần mỗi ô và dat_o thêm một vòng: O(n), không vấn đề với cỡ golden hiện tại.
+- Clippy kết thúc 0,34 s (dùng lại kết quả đã có trong thư mục build chung); mã thoát 0.
+"""
+
+[so_do]
+test_xuong_vang = { thu_nap = 7, thu_so = 6, thu_tuong_doi = 5, doctest = 2, truot = 0 }
+test_xuong_npz = { khu_hoi = 5, npy_tu_dung = 8, numpy_that = 2, bo_qua = 1, truot = 0 }
+clippy_ma_thoat = 0
+clippy_canh_bao_crate = 0
+api_cu_doi = false
+cong_thuc = "|Δ| ≤ tuyet_doi + tuong_doi·|vàng| (mọi ô) và rms(|Δ|) ≤ rms nếu có"
+nan_inf_khac_do_dai_truot = true
+dong = { kieu_rs = 158, so_rs = 182, thu_tuong_doi_rs = 70 }

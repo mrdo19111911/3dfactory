@@ -1,0 +1,75 @@
+id = "XUAT-7.4"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 2 (không phải tác giả, không phải người kiểm vòng 1)"
+chat_luong = "Tsv 12 dòng dữ liệu, đủ 5 cột, mọi dòng ghi 'cần người dùng cho phép' kèm điều kiện/rủi ro cụ thể; vòng này đã sửa các điều vòng 1 chỉ ra (do_soi_da_goc đánh dấu GIỮ, bằng chứng KIEM-2.2/XUAT-2.x nêu trong dòng _cu_2026-12-10, test anh_moi nêu rủi ro). Cổng đã kiểm đường dẫn có thật (đường dẫn ma bị bắt). Chỉ đề xuất, không xoá gì."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien <miền> --muc <ID>  (7 mục: XUAT-7.1..7.4, KIEM-3.1, KIEM-4.2, KIEM-4.1)",
+  "python -I kiem/cong_tong.py --khung ; python phat_hanh/dong_goi.py --tu-kiem",
+  "python phat_hanh/dong_goi.py --thu-sach --ra phat_hanh/ra/kiem2_015856   (chạy khô, thư mục MỚI; mã thoát 1 vì còn 2 chờ miền GD)",
+  "cargo tree --offline --prefix none -e normal --target x86_64-pc-windows-msvc -p xuong-cli|xuong-xem|xuong-kiem|xuong-kiem-vrm|xuong-app (chỉ đọc)",
+  "python scratchpad/kiem_v7_pha.py ; kiem_v7_tsv.py ; kiem_v7_e2e.py  (ca phá trên bản sao kiem/*.py trong scratchpad/kiem_v7/)",
+  "xuong.exe luong luong/nguoi_khung.toml --bien 'thanh=Breast big=1' --kiem ; kiem-vrm.exe <vrm> ; xuong-kiem.exe co crates/xuong-xuat ; python kiem/thu_vrm/chay.py",
+]
+ly_do = "Cổng san_pham_XUAT-7.4 = 0, ĐẠT (tự chạy lại). Tiêu chí: mọi dòng ghi cần cho phép: 12/12 dòng có. Đối chiếu thực tế từng dòng (Test-Path + đo cỡ + Grep người dùng): 11/11 đường dẫn trong dự án có thật; cỡ khớp (chay.py 2180 B; main.rs.cho 804 B, đang được lib.rs:9 nhắc 'giữ theo quyết định người dùng' — tsv đã nêu; _cu_2026-12-10 32,9 MB, được 5 biên bản + KHOA.md + _sinh_xuat_khoa.py trích — tsv nêu rủi ro; do_soi_da_goc.json 42472 B còn được vang_py/in_bang.py và cổng DA đọc — tsv ghi GIỮ; _thu 112,5 MB; target/release 5,6 GB; anh_moi 399 MB, 90 tệp .rs/.py/.toml nhắc anh_moi — tsv nêu rủi ro; gói thử 24,3 MB). plugins/khung/chay.py vẫn được luong/nguoi_khung.toml dùng qua plugin khung: tsv ghi điều kiện GD-9.2. Thử phá: đường dẫn ma BỊ BẮT; đường dẫn có thật nhưng đang dùng (vang/xuat/gia.glb, cả thư mục xuong) qua được vì cổng không biết 'đang dùng' — chấp nhận được (chỉ đề xuất, người dùng quyết). Phần khung của miền Xuất + Kiểm thử: ĐÃ KIỂM ĐẠT."
+loi_chan = [
+]
+loi_khong_chan = [
+  "de_xuat_xoa.tsv dòng 7 (xuong/_thu/): ly_do nói 'kết quả đã vào vang/ và kiem/bien_ban/' nhưng các test xuong-vai/xuong-toc ghi lại vào _thu/vai, _thu/vua, _thu/toc mỗi lần chạy (create_dir_all, tự sinh lại, xoá không làm đỏ test); nên ghi thêm câu này và cỡ 112,5 MB.",
+  "de_xuat_xoa.tsv dòng 6 (do_soi_da_goc.json) và dòng 5 là một dòng 'GIỮ' nằm trong file tên de_xuat_xoa: hơi lệch tên nhưng đã nói rõ, không gây xoá nhầm.",
+  "Chưa có dòng cho phat_hanh/ra/sua_015549, sua_015618 (nháp của tác giả) và kiem2_015856 (của người kiểm vòng 2, 23,3 MB); dòng 12-13 ghi 24,7 MB, đo lại 24,3 MB (lệch nhỏ).",
+  "Cổng phu_san_pham.py:90-109 chỉ kiểm chuỗi + đường dẫn tồn tại, không kiểm cỡ/thay_bang đúng; chấp nhận được.",
+]
+ghi_chu = [
+  "Vòng 1 ĐẠT: vòng 2 giữ ĐẠT. Đường dẫn ma (nhược điểm vòng 1) đã được cổng bắt.",
+]
+
+[so_do]
+so_dong_du_lieu = "12, mỗi dòng 5 cột, 12/12 có 'cần người dùng cho phép'"
+duong_dan_ton_tai = "11/11 trong dự án (+1 scratchpad ngoài dự án)"
+ca_pha_T1_duong_ma = "BẮT (DO 1)"
+ca_pha_T0_T7_duong_co_that_dang_dung = "QUA MẶT (DO 0) — chấp nhận được"
+phan_khung_xuat_kiem_thu = "đạt"
+cong_7_1_7_2_7_3_7_4 = "7.1 TRƯỢT (3); 7.2 TRƯỢT (1: chưa có zip); 7.3 TRƯỢT (6 chỗ chờ miền: GD 4, TOC 1, XEM 1); 7.4 ĐẠT (0)"
+
+[vong1]
+# ===== VÒNG 1 (giữ nguyên, chuyển vào bảng vong1) =====
+id = "XUAT-7.4"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["xuong/kiem/de_xuat_xoa.tsv (11 dòng: 1 tiêu đề + 10 đề xuất)", "xuong/kiem/phu_san_pham.py (hàm de_xuat_xoa, dòng 100-119)"]
+chat_luong = "Tsv đủ 5 cột, mọi dòng ghi cần người dùng cho phép kèm điều kiện cụ thể; chỉ đề xuất, không xoá gì. Tất cả 9 đường dẫn trong repo (dòng thứ 10 là scratchpad ngoài dự án) đều có thật. Điểm yếu: cổng chỉ đọc chuỗi, không kiểm đường dẫn tồn tại hay đang được dùng; và lý do ở một số dòng chưa nêu hết chỗ đang dùng (xem loi_khong_chan)."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc XUAT-7.4",
+  "Test-Path + đo cỡ cho từng đường dẫn trong de_xuat_xoa.tsv; Get-FileHash hai file do_soi_da_goc*.json",
+  "Grep do_soi_da_goc|_cu_2026-12-10|khung/chay|main.rs.cho|anh_moi trong xuong/ (*.toml,*.rs,*.py)",
+  "scratchpad/kiem_v6_pha.py ca K (tsv đường dẫn ma)",
+]
+ly_do = "Tiêu chí: mọi dòng ghi cần cho phép. Cổng ĐẠT, san_pham_XUAT-7.4 = 0. Tự kiểm: 10/10 dòng dữ liệu có đúng 5 cột và có cụm cần người dùng cho phép; các đường dẫn thật trong dự án đều tồn tại (plugins/khung/chay.py 2180 B, main.rs.cho 804 B, vang/xuat/_cu_2026-12-10 32,9 MB, do_soi_da_goc.json và bản _cu đều 42472 B và sha256 trùng nhau 917AD327...EA88 như tsv nói, _thu, vang_py/__pycache__, kiem/anh_moi 33 mục, target/release 55 exe). Không đề xuất nào bị thực thi. NHƯNG cổng ĐẠT một tsv có đường dẫn không tồn tại (ca K, DO 0): chỉ kiểm chuỗi. Đề xuất vẫn hợp lệ theo tiêu chí vì mọi dòng đều có điều kiện cho phép, nhưng tác giả cần sửa lý do ở các dòng liệt kê dưới đây trước khi người dùng quyết định."
+
+loi_chan = []
+loi_khong_chan = [
+  "de_xuat_xoa.tsv dòng 5 (vang/da/do_soi_da_goc.json): ly_do/dieu_kien chỉ nhắc cổng DA-0.3b, nhưng file này còn được ĐỌC làm đáp án đối chiếu bởi vang_py/_sinh_da_do_so.py:1 và vang_py/kiem_da_0_3/in_bang.py:28 (cổng DA-0.3) và là đối tượng so của so_da_goc.py --bang. Xoá sẽ làm hỏng DA-0.3. Cần thêm điều kiện: DA-0.3 và in_bang.py đã chuyển sang bảng mới.",
+  "de_xuat_xoa.tsv dòng 3 (xuong-xem/src/main.rs.cho): crates/xuong-xem/src/lib.rs:9 ghi giữ theo quyết định của người dùng; tsv nên ghi rõ đây là hỏi lại quyết định đó.",
+  "de_xuat_xoa.tsv dòng 4 (vang/xuat/_cu_2026-12-10): được các biên bản KIEM-2.2, XUAT-2.8/2.10/2.11 trích làm bằng chứng đối chiếu (sha256sum xuong/vang/xuat/_cu_2026-12-10/*) và ghi ở vang_py/_sinh_xuat_khoa.py:139; xoá làm các biên bản đó không tái lập được. Cần ghi trong dieu_kien.",
+  "de_xuat_xoa.tsv dòng 9 (kiem/anh_moi): 41 file test Rust (xuong-ve, xuong-app, xuong-mat-vung...) dùng đường dẫn kiem/anh_moi (86 chỗ); phần lớn là ghi ra, nhưng xuong-mat-vung/tests/anh_moi_that.rs đọc/ghi 5 chỗ; nên liệt kê test phụ thuộc.",
+  "de_xuat_xoa.tsv dòng 2 (plugins/khung/chay.py): luong/nguoi_khung.toml:13 vẫn dung = khung.nguoi (luồng mặc định); tsv đã ghi điều kiện GD-9.2 nên ổn, nhưng cổng XUAT-7.1 và dòng này phải xoá cùng lúc.",
+  "phu_san_pham.py:103-119: không kiểm đường dẫn có tồn tại (ca K) và không kiểm 'thay_bang'; chỉ kiểm chuỗi.",
+  "Dòng 8 ghi KHÔNG đụng kiem-vrm.exe nhưng file này chưa có trong target/release; không sai nhưng dễ gây hiểu nhầm.",
+  "Dòng 10 (scratchpad ngoài dự án) và dòng 8-9 'chưa đo' cỡ: người dùng cần số trước khi cho phép; chưa cản trở.",
+]
+ghi_chu = [
+  "Tác giả khai 7.4 ĐẠT: đúng theo tiêu chí checklist (mọi dòng cần cho phép), tự chạy lại ra 0 điều thiếu.",
+  "Không file nào bị xoá hay chạm khi kiểm.",
+]
+
+[vong1.so_do]
+cong_XUAT_7_4 = "ĐẠT, san_pham_XUAT-7.4 = 0"
+so_dong_du_lieu = "10, mỗi dòng 5 cột, 10/10 có cần người dùng cho phép"
+duong_dan_ton_tai = "9/9 đường dẫn trong repo (Test-Path); scratchpad ngoài dự án không kiểm"
+sha_do_soi_da_goc = "hai file 42472 B, sha256 trùng 917AD327F51531FAAE360BE1F207E803B52A5A78ED7437808238B9C58F10EA88"
+cong_o_tsv_dang_duoc_dung_lam_dap_an = "do_soi_da_goc.json (DA-0.3), _cu_2026-12-10 (bằng chứng KIEM-2.2/XUAT-2.x)"
+ca_pha_K_tsv_duong_dan_ma = "ĐẠT NHẦM (DO 0)"

@@ -1,0 +1,25 @@
+# Màu da (mỗi ô phải nằm trong khoảng màu da người thật). Mỗi [[mau]] là một ô (1–24 ô, theo thứ tự hiện): `ten` 1–40 ký tự, `rgb` 3 số RGB tuyến tính 0..1.
+
+[[mau]]
+ten = "Rất sáng"
+rgb = [0.78, 0.53, 0.42]
+
+[[mau]]
+ten = "Sáng"
+rgb = [0.66, 0.40, 0.29]
+
+[[mau]]
+ten = "Vừa"
+rgb = [0.52, 0.29, 0.19]
+
+[[mau]]
+ten = "Bánh mật"
+rgb = [0.35, 0.18, 0.105]
+
+[[mau]]
+ten = "Nâu"
+rgb = [0.18, 0.085, 0.048]
+
+[[mau]]
+ten = "Nâu đậm"
+rgb = [0.085, 0.039, 0.024]

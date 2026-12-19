@@ -1,0 +1,173 @@
+id = "MAT-10.1"
+vong = 6
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat (không đổi mã cổng đợt 20: cong_mat*.rs, examples/do_mat.rs ≤ 300 dòng, hàm ≤ 100, 0 unsafe/todo!/unwrap/expect ở mã sản xuất; test crates xuong-mat* không đổi; 0 cảnh báo biên dịch ở log test_dot20)"
+ngay = "2026-12-13"
+nguoi_kiem = "dot20 (người kiểm độc lập miền Mặt; scratchpad/kiem_dot20; lượt chung scratchpad/test_dot20)"
+ghi_chu = '''
+ĐẠT vòng 6 (đợt 20; vòng 4 TRƯỢT ở [vong_4], bản ghi 'bỏ' lịch sử ở [vong_5_bo]). Điều kiện điều phối 'chỉ đạt khi dòng ham_xuyen_that xanh' NAY ĐÚNG: tôi tự chạy lại ham_that (2 test xanh, 12,5 s) — chi tiết ở MAT-5.7 vòng 6 (jawForward 0 cặp, jawLeft/Right 1 cặp sâu 0,028 mm, jawOpen ≤ 4 cặp sâu 0,052; ngưỡng đòi 0 cặp sâu > 0,1 mm, không đổi).
+BẢNG do_mat đợt 20 (đọc test_dot20/6_do_mat.log + do_mat.json, không chạy lại; lệnh = lệnh cổng: cargo run -q -p xuong-mat --offline --release --example do_mat -- --chay-test --bat ham,phoi_hop): mã thoát 0, 1153 s (đợt 19: 1180 s, thoát 1); TỔNG 28 đạt / 0 trượt / 0 chưa chạy (đợt 19: 27 / 1 / 0). MAT-10.1 dòng 52/52 núm ĐẠT; 20 cặp L/R; combo 20; 18 preset VRM; MAT-5.7 hàm (ham_that: 2 test qua, 30 số đo DO) và hàm–môi (4 test) ĐẠT; 6.3 hàm giãn và combo 20 ĐẠT; 5.2 x2, 5.6, 5.8, 6.1, 6.2, 7.1 x2, 7.2 x2, 7.3, 8.1, 8.3, 8.4, 9.2, 1.4, 1.1, 1.5 x2, 7.4 x3 ĐẠT. Khối TỒN ngoài lời (không tính cổng) 3 đỏ, GIỐNG đợt 19: mat_that::khe_nham_theo_nhin (0,58 mm), mi_xuyen_that::mi_ngau_nhien_co_nghia, mi_xuyen_that::mi_khong_xuyen_w_nho. DO ham_*: ham_sau_mm 0,052; ham_xuyen_jawOpen 4 cặp, jawForward 0, jawLeft 1, jawRight 1 (sâu 0,0283); ham_noi_mien jawLeft 110/90/0,7503, jawRight 115/86/0,6809; ham_gian jawOpen 2,1142×, jawForward 1,1982×, jawLeft/Right 1,9299× (w 1); ham_dx_max 0,0002 mm; ham_khe_rang_cua 26,4553 mm; ham_goc 23,2576°.
+Biên độ mm: jawForward 7,854 (đợt 19: 7,684), jawLeft/Right 12,601, jawOpen 47,943, mouthClose 29,304. Nướng: sàn 52/52 đạt; tỉ lệ |dời y|/dời 0,800 / 0,460 / 0,458 (trần 0,81 / 0,47); mouthClose khe còn − nghỉ 0,035 (≤ 0,521); game vs phim w = 1 ≤ 0,00012 mm; nướng trung vị 14,9 ms, max 19,4 (đợt 19: 13,5 / 13,8; ≤ 300). BoTron rig chuẩn 0,8002 ms (≤ 1,5; đợt 19: 0,7466). Phối hợp: 0/20 trượt, 0 cặp, giãn c19 1,98×, tổng 22 hình (không đổi), sinh phối hợp 21,6 s (đợt 19: 29,3 s). khop crate: 42 xanh, 0 đỏ (phoi_that 1057 s; đợt 19: 959 s); check --examples mã thoát 0. Lượt chung các crate: vung 97 xanh / 0 đỏ / 7 ignored; mat 67; xuong 59; hinh 44 / 2 ignored; tach 28; song 40; nep 19 — y hệt đợt 19 ngoài vung (không còn ham_xuyen_that đỏ).
+THỜI GIAN: do_mat 1153 s; khop 1179 s (phoi_that 1057 s = 90 %). Vẫn nên tách cổng nặng.
+'''
+tieu_chi = "04_mat.md dòng MAT-10.1: do_mat in đủ: 52/52 núm, biên độ mm từng núm, đối xứng, xuyên môi/mí THÊM (sâu > 0,1 mm) = 0, lệch L3, ms; mọi số đạt ngưỡng; đã ghi vào ke_hoach/04_mat.md mục trạng thái. Quyết định điều phối: chỉ đạt khi dòng ham_xuyen_that xanh."
+ly_do = "ĐẠT: do_mat thoát 0, 28 đạt / 0 trượt / 0 chưa chạy; dòng ham_xuyen_that (MAT-5.7) xanh, tự chạy lại xác nhận; khối TỒN còn 3 đỏ ngoài lời như đợt 19."
+diem_chan = []
+diem_nen_sua = [
+  '''
+Tách cổng nặng (phoi_that ~1057 s, do_mat ~1153 s) khỏi cổng chung; thêm dòng in số ham_xuyen_that theo lưới w dày (w ≤ 0,05) vào do_mat khi test có lưới đó.
+''',
+]
+diem_cho_nguoi_dung = [
+  '''
+ke_hoach/04_mat.md mục 9 (trạng thái) vẫn ghi số đợt 18 ('43 đạt, 1 trượt (MAT-10.1)'): điều phối cần cập nhật thành đợt 20 (lời 10.1 đòi 'đã ghi vào 04_mat.md mục trạng thái'); tôi không sửa 04_mat.md theo lệnh giao. Chấm ĐẠT dựa trên mọi số đạt ngưỡng + dòng ham_xuyen_that xanh.
+''',
+]
+lenh = "Đọc test_dot20/6_do_mat.log (mã thoát 0 theo tien_do2.txt: khop 0, check 0, do_mat 0), do_mat.json ({chi_so, ton}: 28 mục), 4_khop.log (36 + 1 + 2 + 1 + 1 + 1 test xanh), 1_vung.log … 3_*.log (0 failed, 0 cảnh báo). Tự chạy: ham_that (kiem_dot20_ham_that.log), nuong_that (kiem_dot20_nuong.log). Cổng thật: kiem/cong/mat.toml MAT-10.1."
+bao_cao_chi_tiet = "scratchpad/test_dot20/6_do_mat.log, do_mat.json, 4_khop.log; scratchpad/kiem_dot20_*.log"
+
+[vong_4]
+id = "MAT-10.1"
+vong = 4
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat (không đổi mã cổng đợt 19: cong_mat*.rs, examples/do_mat.rs ≤ 300 dòng, hàm ≤ 100, 0 unsafe/todo!/unwrap/expect ở mã sản xuất)"
+ngay = "2026-12-12"
+nguoi_kiem = "dot19a (người kiểm 1; bản chép ~13:00; scratchpad/kiem_dot19a/ws; lượt chung test_dot19)"
+ghi_chu = '''
+TRƯỢT vòng 4 (đợt 19; vòng 3 TRƯỢT ở [vong_3]) theo quyết định điều phối 10.1: "chỉ đạt khi dòng ham_xuyen_that xanh". Dòng ham_xuyen_that VẪN ĐỎ sau khi áp A + B + hình sửa lưỡi: jawForward w = 1 → 21 cặp xuyên mới > 0,1 mm (răng trên–lưỡi, sâu 0,352 mm); jawLeft 4 cặp (da–răng trên, 0,368 mm); jawOpen 0; jawRight 0 (đợt 18: 178 / 1,9874; 1856 / 0,9336; 943 / 1,3184; 928 / 1,1588 — giảm mạnh nhưng chưa hết). Số tôi tự đo KHỚP tác giả (xem MAT-5.7). do_mat thoát 1 là hệ quả chắc chắn (cùng test, cùng assert).
+BẢNG GỘP do_mat đợt 19 (lượt chung nhóm B lần 2, test_dot19/do_mat.log + do_mat.json + KET_QUA_B.md; lần 1 bị ngắt, bỏ): do_mat --chay-test --bat ham,phoi_hop thoát 1, 1180 s (đợt 18: 1175 s); 28 mục: 27 ĐẠT, 1 TRƯỢT (MAT-5.7 'hàm: jawOpen khe 22–30 mm, tâm quay, jawLeft/Right xuyên THÊM = 0' ← xuong-mat-vung::ham_that: 1 qua, 1 hỏng ham_xuyen_that), 0 chưa chạy; khối TỒN ngoài lời 3 đỏ (mat_that::khe_nham_theo_nhin 0,58 mm, mi_xuyen_that::mi_ngau_nhien_co_nghia, mi_xuyen_that::mi_khong_xuyen_w_nho; đúng như đợt 18, không tính cổng). Đủ số: 52/52 núm (MAT-10.1 dòng ĐẠT), 20 cặp L/R, combo 20, 18 preset VRM; biên độ mm từng núm (jawForward 7,684; jawLeft/Right 12,601); nướng 52/52 sàn đạt, trần |dời y|/dời 0,800/0,460/0,458; L3 24/24 (Smile max 2,038); sửa L3 max 0,0103; trộn mặt thật trung vị 0,267 ms; rig chuẩn 0,7466 ms (≤ 1,5); nướng 16,4 ms (≤ 300; trung vị 13,5–16); xuyên môi/mí THÊM 0 (5.2, 5.6 ĐẠT); phối hợp 0/20 trượt, 0 cặp, sâu 0,001; MAT-5.8 lưỡi, 6.2, 7.3, 8.1, 8.3, 8.4, 9.2 ĐẠT. Không đổi màu so đợt 18 (27/1/0); khop 42/42 xanh.
+THỜI GIAN CHẠY CỔNG: do_mat 1180 s; xuong-mat-khop 1049 s (phoi_that 958,8 s = 91 %; đợt 18: 891 s — chậm do chia tải với nhóm A); sinh phối hợp 29,3–30,7 s (đợt 18: 17 s; máy bận; mốc cảnh báo 20 s); dựng vùng mí 3,6–6,1 s; ham_that riêng 22,4 s.
+KẾT: dòng ham_xuyen_that đỏ ⇒ TRƯỢT giữ nguyên (jawForward 21 cặp/0,352 mm răng trên–lưỡi; jawLeft 4 cặp/0,368 mm da–răng trên); mọi dòng khác đạt.
+Đề xuất giữ: tách cổng nặng (phoi_that ~960 s) khỏi cổng chung; vẫn nên thêm dòng in số "ham_xuyen_that" theo lưới w dày (w ≤ 0,05) vào do_mat khi lưới mới được tác giả thêm vào test.
+'''
+tieu_chi = "04_mat.md dòng MAT-10.1: do_mat in đủ: 52/52 núm, biên độ mm từng núm, đối xứng, xuyên môi/mí THÊM (sâu > 0,1 mm) = 0, lệch L3, ms; mọi số đạt ngưỡng; đã ghi vào ke_hoach/04_mat.md mục trạng thái. Quyết định điều phối: chỉ đạt khi dòng ham_xuyen_that xanh."
+ly_do = "TRƯỢT: ham_xuyen_that đỏ (jawForward 21 cặp / 0,352 mm răng trên–lưỡi; jawLeft 4 cặp / 0,368 mm da–răng trên) ⇒ do_mat thoát 1; do_mat đầy đủ đã chạy (1180 s, 27/1/0)."
+diem_chan = [
+  '''
+Dòng MAT-5.7 'ham_xuyen_that' còn đỏ: jawForward 21 cặp / 0,352 mm (trên–lưỡi), jawLeft 4 cặp / 0,368 mm (da–trên).
+''',
+  '''
+Lượt do_mat đầy đủ của đợt 19 chưa có (tiến trình bị ngắt 12:54; không có do_mat.json).
+''',
+]
+diem_nen_sua = [
+  '''
+Sửa hai cặp còn lại (xem diem_nen_sua của MAT-5.7) rồi chạy lại do_mat để dòng ham_xuyen_that xanh.
+''',
+]
+diem_cho_nguoi_dung = [
+  '''
+Lời 5.7 "cặp khác vẫn đếm" có đòi 0 cặp không (quyết định điều phối: đỏ thì 10.1 trượt)?
+''',
+]
+lenh = "Bản chép ~13:00 (scratchpad/kiem_dot19a/ws). Cổng thật: kiem/cong/mat.toml MAT-10.1 = cargo run -q -p xuong-mat --offline --release --example do_mat -- --chay-test --bat ham,phoi_hop (đã có --bat từ đợt 18; qua_gio_giay 7200). Lượt chung nhóm B (scratchpad/test_dot19/chay.ps1): khop.log xong (EXIT 0, 1049 s) nhưng do_mat.log chỉ 1506 byte, KHÔNG có do_mat.json: tiến trình do_mat bị ngắt lúc 12:54 (app đổi tài khoản), không còn tiến trình khi kiểm; không chạy do_mat song song theo lệnh điều phối. Chứng cứ thay thế: chạy riêng đúng test mà do_mat gọi cho dòng MAT-5.7 (cargo test -p xuong-mat-vung --release --test ham_that, t_ham.log: ham_that xanh, ham_xuyen_that ĐỎ, 22,4 s) và nhóm A (test_dot19/A: xuong-mat-vung ham_xuyen_that FAILED, 18,4 s)."
+bao_cao_chi_tiet = "scratchpad/kiem_dot19a/t_ham.log; test_dot19/khop.log, test_dot19/A/xuong-mat-vung.log, KET_QUA_A.md"
+
+[vong_3]
+id = "MAT-10.1"
+vong = 3
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = '''dat (cong_mat.rs, cong_mat_chay.rs 198, cong_mat_do.rs, cong_mat_test.rs 260, examples/do_mat.rs 124 dòng (<= 300); hàm dài nhất cong_mat_test::chay_nhom 38; 0 unsafe/todo!/unwrap/expect ở mã sản xuất; do_mat.rs chỉ khởi tạo + gọi)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot18 (ban chep 2026-12-12 10:23; scratchpad/kiem_dot18/ws)"
+ghi_chu = '''
+TRƯỢT vòng 3 (đợt 18; vòng 2 TRƯỢT ở [vong_2]) theo quyết định điều phối 10.1 ('chỉ đạt khi dòng ham_xuyen_that xanh'). do_mat --chay-test --bat ham,phoi_hop chạy trọn (lượt test chung 10:14:12 -> 10:33:47 = 1175 s; đợt 17: 1031 s): TỔNG 27 đạt, 1 trượt, 0 chưa chạy -> mã thoát 1. Dòng trượt duy nhất: 'MAT-5.7 | hàm ... | xuong-mat-vung::ham_that: 1 qua, 1 hỏng: ham_xuyen_that' (jawOpen 178 cặp/1,9874 mm; jawForward 1856/0,9336; jawLeft 943/1,3184; jawRight 928/1,1588 - giống hệt đợt 17).
+ĐÃ CÓ: khối 'TỒN ngoài lời (không tính cổng)' (3 dòng đỏ: MAT-5.2 khe_nham_theo_nhin 0,58 mm; mi_ngau_nhien_co_nghia lún thêm 0,0425; mi_khong_xuyen_w_nho lún thêm 0,0267/0,0346 mm - cả ba #[ignore]); JSON nay {chi_so (28), ton (3)}; không mã nào khác đọc do_mat.json (chỉ ghi). Bảng đủ số: 52/52 núm, biên độ mm 52 núm (mouthClose 29,304, tongueOut 59,992), đối xứng, xuyên THÊM 0, L3 24/24 (Smile max 2,038, RMS 0,683), ms (BoTron mặt thật 0,227 ms, rig chuẩn 0,4216, nướng 13,7 ms, dựng mí 3,0-5,4 s), mi_ca_hong 0, phoi_combo_truot 0/20, phoi_sinh_giay 17 s (<= mốc cảnh báo 20 s).
+THỜI GIAN (máy bận do tôi chạy song song): lượt test từng crate (nối tiếp): mat 21 s, hinh 3 s, tach ~19 s, xuong ~39 s, vung ~3,5 phút (9:51:48 -> 9:55:16), khop ~16,5 phút (phoi_that 890,8 s), song ~1,4 phút, nep ~1 phút; do_mat 1175 s; pytest 1,08 s (7 passed). Cổng mat.toml MAT-10.1 vẫn thiếu --bat ham,phoi_hop (chưa đổi từ đợt 17: tệp mat.toml sửa lần cuối 2026-12-11 18:50).
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-10.1: `do_mat` in đủ: 52/52 núm, biên độ mm từng núm, đối xứng, xuyên môi/mí THÊM (sâu > 0,1 mm) = 0, lệch L3, ms; mọi số đạt ngưỡng; đã ghi vào `ke_hoach/04_mat.md` mục trạng thái.
+'''
+ly_do = '''
+TRƯỢT (theo quyết định điều phối): do_mat 27 đạt / 1 trượt (ham_xuyen_that, ngoài lời 5.7) / 0 chưa chạy; thoát 1; 1175 s.
+'''
+diem_chan = [
+  '''do_mat thoát 1: dòng MAT-5.7 'ham_xuyen_that' còn đỏ (xuyên răng/lưỡi do hàm, ngoài lời 5.7, đợt 19 sẽ áp A+B để sửa).''',
+]
+diem_nen_sua = [
+  '''Xếp ham_xuyen_that vào khối 'TỒN ngoài lời' (như 3 test mí) HOẶC áp bản nháp A+B (đã duyệt) rồi chạy lại do_mat để dòng này xanh.''',
+  '''Sửa lệnh cổng MAT-10.1 trong kiem/cong/mat.toml thêm --bat ham,phoi_hop; tách cổng nặng (phoi_that 890 s; do_mat 1175 s) khỏi cổng chung.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 10:23 (scratchpad/kiem_dot18/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot18/b (kb.exe + cmd_c.rs), xuong-mat-vung/tests/kiem18_close.rs + kiem18_rang.rs, xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot18/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; lượt test chung scratchpad/test_dot18.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot18/ (log); test_dot18/do_mat.log, do_mat.json, KET_QUA.md, pytest.log"
+
+[vong_2]
+id = "MAT-10.1"
+vong = 2
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = '''dat (cong_mat.rs 199, cong_mat_chay.rs 140, cong_mat_do.rs 123, cong_mat_test.rs 166, examples/do_mat.rs 106 dòng (<= 300); hàm dài nhất 38 dòng; 0 unsafe/todo!/unwrap/expect ở mã sản xuất; 0 cảnh báo biên dịch)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot17 (ban chep 2026-12-12 06:16; scratchpad/kiem_dot17/ws)"
+ghi_chu = '''
+TRƯỢT vòng 2 (đợt 17; vòng 1 TRƯỢT ở [vong_1]) — còn đúng một ý của lời: "mọi số đạt ngưỡng". Đã khắc phục so vòng 1: (1) bảng in đủ số: log do_mat đợt 17 (test_dot17/do_mat.log 1033 dòng; chạy `do_mat --chay-test --bat ham,phoi_hop`, 1031 s, mã thoát 1, "TỔNG: 27 đạt, 1 trượt, 0 chưa chạy") có 52/52 núm đúng tên + thứ tự; biên độ mm từng núm: 52 núm (DO bien_do_<núm>_mm, 104 dòng từ nuong_that + tron_that); đối xứng: mat_dx / ham_dx / moi_dx_p95 0,0088 max 0,0275 / doi_xung dáng 0-4 100 % cặp, p95 0, max 0,00024-0,00036 mm; xuyên mí THÊM: mi_ca_hong = 0, sâu 0 mm; xuyên môi THÊM: moi_*_sau_mm = 0 (Close x jaw, Press x jaw, núm đơn); lệch L3: khop_l3 24 núm (RMS/max), sua_l3, duong_l3, botron_l3; ms: tron_that 0,239/0,288/0,64 ms mặt thật, BoTron rig chuẩn 0,4178 ms, nướng 14,8/15,1 ms, dựng BoTron 9,1 ms, dựng vùng mí 1135-1390 ms, nén cạnh 0,0186/0,0333 ms, đồng phát 1 phút 0,2-1,3 ms. Không ý nào "đạt mà 0 dòng DO". (2) "chưa chạy" không bao giờ tính đạt: 0 chưa chạy khi bật ham, phoi_hop; mặc định không --bat: nhóm tắt -> mã thoát 2 (đúng thiết kế). (3) ĐÃ ghi vào mục trạng thái 04_mat.md: do người kiểm ghi (mục "9. Trạng thái miền MẶT" cuối 04_mat.md, ngày 2026-12-12, nguồn do_mat.log + biên bản này; không đổi lời tiêu chuẩn).
+CÒN TRƯỢT: bảng có 1 dòng TRƯỢT: "MAT-5.7 | hàm: jawOpen khe 22-30 mm, tâm quay, jawLeft/Right xuyên THÊM = 0 | xuong-mat-vung::ham_that: 1 qua, 1 hỏng: ham_xuyen_that" -> mã thoát 1, nên "mọi số đạt ngưỡng" không đúng như bảng in. Nguyên nhân: do_mat gộp ham_xuyen_that vào dòng MAT-5.7, nhưng test đó KHÔNG thuộc lời 5.7 (xem MAT-5.7.toml, ghi_chu "Xác nhận lại đợt 17": nó dựng VungHam một mình, đếm răng-răng / lưỡi-răng / da-da do thiếu lớp môi; cấu hình app 0 cặp môi-môi). Có hai cách đóng: (a) do_mat xếp ham_xuyen_that thành dòng "tồn ngoài phạm vi lời, chỉ in" (không tính đạt/trượt), hoặc (b) sửa chính xuyên răng-răng/lưỡi (jawForward 1856 cặp, sâu 0,934; jawOpen 178 cặp, sâu 1,987 mm lưỡi-răng). Chọn (a) hay (b) là việc điều phối/tác giả; sau đó chạy lại do_mat: thoát 0 là ĐẠT 10.1.
+THỜI GIAN CHẠY (theo yêu cầu điều phối 2026-12-12: cổng miền Mặt chạy > 30 phút chưa ra số): lượt test đợt 17 (release, nối tiếp): mat 12 s, hinh 2 s, tach 14 s, xuong 28 s, vung 184 s, khop 824 s (phoi_that 702 s), song 83 s, nep 36 s; do_mat --chay-test --bat ham,phoi_hop 1031 s (nó chạy lại gần như mọi test thật nên TRÙNG với các cổng khác). Đo của tôi khi máy bận (nhiều tiến trình song song): phoi_that 957 s; kiem17_phoi 720 s. CHẬM NHẤT: phoi_that (khop) ~12-16 phút = chuẩn bị dáng 7,0 s + sinh 43 hình ~10-18 s + CHẤM lưới dày 8x8 x 20 combo (trước/sau) bằng bộ đếm cặp cắt (phần lớn thời gian); kế đó sua_that/khop_l3_that ~10 s, moi_that 46 s, kiem-style quét jaw mịn 45-100 s. Vì sao cổng > 30 phút: 44 cổng chạy từng cái, mỗi cổng gọi lại cargo (build + test) và nhiều cổng chạy CÙNG test (vung_that ở 5.1/5.4/5.5, mat_that ở 5.2/5.3, phoi_that ở 6.3 rồi lại trong cổng 10.1 do_mat, cổng 0.x/1.x biên dịch debug), cổng 10.1 lại chạy lại tất cả (1031 s). ĐỀ XUẤT RÚT NGẮN: (1) khi chỉ cần kết luận cả miền, chạy riêng cổng MAT-10.1 (có --bat ham,phoi_hop) — nó đã chứa mọi test thật, không chạy 43 cổng kia; (2) chạy cổng song song theo crate (xuong-kiem hiện nối tiếp) hoặc dùng chung CARGO_TARGET_DIR để khỏi biên dịch lại, tránh biên dịch debug cho cổng 0.x-4.x; (3) phoi_that: chấm các combo song song bằng thread (bộ sinh đã song song theo combo, bộ chấm thì tuần tự) hoặc tách lưới dày thành test #[ignore] chạy ở lượt đêm, giữ lưới MOC cho cổng; (4) ghi vào mô tả cổng số phút dự kiến (phoi_that 12-16 phút, do_mat 17 phút) và đặt qua_gio_giay sát (6.3: 3600 -> 1800 là đủ khi máy rảnh).
+CỔNG (xuong/kiem/cong/mat.toml, không phải mã tác giả): lệnh MAT-10.1 hiện chưa có `--bat ham,phoi_hop` (mo_ta của cổng tự ghi "khi xong thêm"): chạy cổng sẽ in nhóm ham/phoi_hop "chưa chạy" -> mã thoát 2 -> TRƯỢT dù các nhóm đó đã xanh; cần sửa lệnh cổng thành `... --example do_mat -- --chay-test --bat ham,phoi_hop`. Cũng mo_ta của cổng MAT-5.2 ("đang TRƯỢT có chủ ý ... 0,338") và MAT-6.1/6.3 đã cũ. Qua giờ cổng 7200 s (do_mat 1031 s: còn dư). 99.1: 44 cổng = 44 mục, mọi cổng cargo test có XUONG_VANG_BAT_BUOC=1 (kiểm lại bằng tomllib).
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-10.1: `do_mat` in đủ: 52/52 núm, biên độ mm từng núm, đối xứng, xuyên môi/mí THÊM (sâu > 0,1 mm) = 0, lệch L3, ms; mọi số đạt ngưỡng; đã ghi vào `ke_hoach/04_mat.md` mục trạng thái.
+'''
+ly_do = '''
+TRƯỢT vì còn 1 dòng TRƯỢT trong bảng do_mat (MAT-5.7, ham_xuyen_that: test không thuộc lời 5.7 nhưng bị gộp vào dòng 5.7) -> mã thoát 1; cổng mat.toml chưa có --bat ham,phoi_hop (-> mã thoát 2). Mọi ý còn lại đã đạt (đủ số, không có "chưa chạy", đã ghi trạng thái vào 04_mat.md).
+'''
+diem_chan = [
+  '''do_mat thoát 1: dòng MAT-5.7 TRƯỢT do ham_xuyen_that (ngoài lời 5.7): "mọi số đạt ngưỡng" chưa đúng.''',
+  '''Cổng MAT-10.1 trong mat.toml thiếu --bat ham,phoi_hop (thoát 2).''',
+]
+diem_nen_sua = [
+  '''Tách ham_xuyen_that khỏi dòng MAT-5.7 của do_mat (hoặc xếp "tồn, chỉ in") — hoặc sửa xuyên răng-răng/lưỡi-răng/răng-môi theo hàm; rồi sửa lệnh cổng thêm --bat ham,phoi_hop.''',
+]
+diem_cho_nguoi_dung = [
+  '''ham_xuyen_that (răng-răng, lưỡi-răng, và răng/lưỡi xuyên da môi 0,69-1,79 mm khi jawL/R/F): xử lý bằng sửa hay ghi tồn ngoài phạm vi?''',
+]
+lenh = '''Bản chép 2026-12-12 06:16 (scratchpad/kiem_dot17/ws = xuong/crates hiện tại + mã đo riêng); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot17/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng đợt 17: kiem_dot17/b (kb.exe: hh.rs hình học riêng — khoảng cách điểm–tam giác Ericson, dấu chẵn lẻ 3 tia, cắt đoạn–tam giác Möller, khe cột 1 mm; lệnh xuyen/khe/dada/tong/nhin/xau; env NGAU/NN/SEED/NHO/NGHIA/SC); xuong-mat-khop/tests/kiem17_phoi.rs (bộ đếm cặp cạnh–tam giác riêng kiem16_do.inc; lưới MOC ∪ {1/16,1/8,3/16,5/16,5/8,15/16} + 48 điểm ngẫu nhiên mỗi combo + giãn núm đơn 52 núm × 8 mức + trộn xấu nhất), kiem17_thap.rs (điểm w < 0,125), kiem16_nuong.rs (7.2), xuong-mat-song/tests/kiem16_viseme.rs, xuong-mat-vung/tests/kiem12_a/b, kiem13_ma, kiem15_c/go, kiem16_f. Log scratchpad/kiem_dot17/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot17/ (đọc test_dot17/do_mat.log, do_mat.json), kiểm tĩnh mat.toml"
+
+[vong_1]
+id = "MAT-10.1"
+vong = 1
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "Khung sạch, ngưỡng không bị đặt lại khác lời, 'chưa chạy' không bao giờ được tính đạt (mã thoát 2, cổng tool TRƯỢT); nhưng bảng thiếu số đo đa phần ý lời đòi và chưa ghi vào mục trạng thái 04_mat.md."
+ngay = "2026-12-11"
+nguoi_kiem = "dot13 (ban chep 2026-12-11 18:28; scratchpad/kiem_dot13/ws)"
+ghi_chu = "TRƯỢT. Lời: do_mat in đủ 52/52 núm, biên độ mm từng núm, đối xứng, xuyên môi/mí THÊM = 0, lệch L3, ms; mọi số đạt ngưỡng; đã ghi vào mục trạng thái 04_mat.md. Thực tế: (1) bảng chỉ có số cho 52/52, 20 cặp, bảng ngưỡng, combo, 18 preset, trọng số preset và hai số ms trên RIG TỔNG HỢP (BoTron 0,627 ms, nướng 14,65 ms); mọi ý đo trên mặt thật (biên độ mm, đối xứng, xuyên, lệch L3, ms mặt thật) chỉ là đạt/trượt theo mã thoát cargo test, không in số mm (gia_tri = null); (2) mặc định không --chay-test: 9 đạt, 0 trượt, 19 chưa chạy, mã thoát 2 (đúng thiết kế: chưa chạy không tính đạt); nhóm ham và phoi_hop tắt mặc định ngay cả khi có --chay-test; (3) mục trạng thái 04_mat.md chưa có bảng do_mat; (4) lời đòi mọi số đạt ngưỡng: 5.2, 5.5, 5.6, 5.7, 6.1, 6.3, 7.2, 4.4 đang trượt."
+tieu_chi = "04_mat.md dòng MAT-10.1: do_mat in đủ: 52/52 núm, biên độ mm từng núm, đối xứng, xuyên môi/mí THÊM (> 0,1 mm) = 0, lệch L3, ms; mọi số đạt ngưỡng; đã ghi vào 04_mat.md mục trạng thái."
+ly_do = "TRƯỢT. Đọc cong_mat.rs, cong_mat_do.rs, cong_mat_test.rs, examples/do_mat.rs: ngưỡng chép đúng lời (1,5 ms; 300 ms; 52; 20; 18...), không nới; NguongCong::Khong + số -> trượt; NaN -> trượt; ma_thoat: có trượt -> 1, chưa chạy hoặc rỗng -> 2, còn lại 0; test đơn vị ma_thoat_theo_trang_thai đạt (lib xuong-mat 46/0). Lượt test chung (do_mat --bat ham,phoi_hop, không --chay-test): 9 đạt, 0 trượt, 19 chưa chạy, mã thoát 2. Bảng ủy quyền gom 19 bài test qua mã thoát cargo (cong_mat_test::chay_y: ChiSo::dat_truot, không số). Không đạt các ý: biên độ mm từng núm, đối xứng (p95/max mm), số xuyên môi/mí THÊM, lệch L3 (RMS/max mm), ms mặt thật đều không có số trong bảng; chưa ghi vào 04_mat.md. Chạy --chay-test đủ mất hàng giờ (cổng 7200 s) nên người kiểm không chạy; không cần để kết luận."
+diem_chan = [
+  "Bảng không in số cho biên độ/đối xứng/xuyên/L3/ms mặt thật (chỉ đạt/trượt theo mã thoát cargo test).",
+  "Chưa ghi bảng do_mat vào mục trạng thái 04_mat.md.",
+]
+diem_nen_sua = [
+  "Cho các test that in dòng 'DO <ten>=<số>' hoặc ghi JSON và do_mat đọc lại (công cụ cổng đã hỗ trợ doc = 'DO <ten>'), để bảng có số mm.",
+  "Chỉ chạy 10.1 khi các mục 4.4, 5.2, 5.5, 5.6, 5.7, 6.1, 6.3, 7.2 xong; đưa --bat ham,phoi_hop vào lệnh cổng khi xong.",
+]
+diem_cho_nguoi_dung = [
+]
+lenh = "cargo test -p xuong-mat --offline --release --lib (lượt test chung 46/0); do_mat --bat ham,phoi_hop --ra do_mat.json (lượt test chung; log scratchpad/test_dot13/do_mat.log); đọc mã nguồn; không chạy --chay-test."
+bao_cao_chi_tiet = "scratchpad/kiem_dot13/ (log k_b1_new.log, k_b1_old.log, k_92_*.log, k_ma.log, k_cong.log)"
+
+[vong_1.so_do]
+do_mat_mac_dinh = "9 đạt, 0 trượt, 19 chưa chạy, mã thoát 2"
+chi_so_co_so = "52/52; 20 cặp; 52 núm có ngưỡng; combo 20; 18 preset; 0 núm thiếu; 0 ô ngoài [0;1]"
+ms_rig_tong_hop = "BoTron trung vị 0,627 ms (p95 0,774; max 1,092); nướng 14,65 ms"
+
+[vong_5_bo]
+id = "MAT-10.1"
+vong = 5
+ket_qua = "bo"
+ket_luan = "truot"
+trang_thai = "bỏ"
+ngay = "2026-12-12"
+nguon = "lời người dùng qua phiên điều phối"
+loi_nguoi_dung = 'Trích dòng "Mặt (2 mục): hàm và lưỡi còn lệch khoảng 0,35 mm khi há miệng." — người dùng trả lời nguyên văn: "boẻ qua đi"'
+ghi_chu = '''
+BỎ theo lời người dùng (không phải đạt). Số đo cuối giữ nguyên từ vòng đợt 19: do_mat --chay-test --bat ham,phoi_hop thoát 1, 27 đạt / 1 trượt (MAT-5.7 ham_xuyen_that) / 0 chưa chạy; ham_xuyen_that jawForward 21 cặp sâu nhất 0,352 mm (răng trên–lưỡi), jawLeft 4 cặp 0,368 mm (da–răng trên). Ngưỡng không đổi: xuyên = cặp sâu > 0,1 mm. Test ham_xuyen_that vẫn đỏ; tồn kỹ thuật vẫn còn (xem mục ĐỂ TỐI ƯU SAU — hàm–lưỡi trong mat.md).
+Cơ chế: ket_luan giữ "truot" (dong_bo.sh chỉ nhận dat/truot); trạng thái "bỏ" do điều phối ghi ở CHECKLIST (cap_nhat.py nhận 'bỏ').
+'''
+

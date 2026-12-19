@@ -1,0 +1,31 @@
+ten = "ghe"
+mo_ta = "Ghế dựng bằng Sculta → Hullyeah soi lưới → Jolteon chụp ảnh"
+xem = ["hinh.mesh"]
+
+[bien]
+cao = "0.45"      # chiều cao mặt ghế (m)
+rong = "0.42"
+
+[[buoc]]
+id = "hinh"
+dung = "sculta.eval"
+ra = { mesh = "ghe.glb" }
+[buoc.tham_so]
+code = '''
+units("m")
+_chan = box(0.04, 0.04, ${cao}, z0=0)
+ghe = box(${rong}, ${rong}, 0.04, z0=${cao}) | add(_chan, at=[(-0.18,-0.18,0),(0.18,-0.18,0),(-0.18,0.18,0),(0.18,0.18,0)]) | add(box(${rong}, 0.04, 0.45, at=(0, 0.19, ${cao} + 0.265)))
+'''
+
+[[buoc]]
+id = "soi"
+dung = "hullyeah.soi"
+vao = { mesh = "${hinh.mesh}" }
+ra = { bao_cao = "ghe_soi.json" }
+
+[[buoc]]
+id = "anh"
+dung = "jolteon.render"
+vao = { mesh = "${hinh.mesh}" }
+ra = { anh = "ghe.png" }
+tham_so = { co = "640x640" }

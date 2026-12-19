@@ -1,0 +1,26 @@
+TEST-6 (bản 1812g). Log: _log/dot_1812g/test_6/*.log, tong.txt (lần 1), tong_lan2.txt (lần 2); build: _log/dot_1812g/build.log.
+KẾT LUẬN: 0 bài trượt. ĐÃ DỰNG bản 1812g.
+Lần 1 bị ngắt (máy khởi động lại): xuong-app chết 25 tệp cuối vì STATUS_DLL_INIT_FAILED (môi trường). Sau đó có sửa toc_that.rs (+ toc_nho_gioi_han.rs) nên xuong-app chạy lại toàn bộ ở lần 2.
+mục                          | test_6 qua/trượt/bỏ | nguồn  | test_5 (1812f)
+xuong-toc                    | 66/0/16   | lần 1 | 64/0/15
+xuong-bang                   | 212/0/1   | lần 1 | 212/0/1
+xuong-app (toàn bộ)          | 549/0/97  | lần 2 | 532/1/94
+xuong-ve                     | 283/0/3   | lần 1 | (không chạy)
+xuong-nhat-ky                | 11/0/0    | lần 1 | 11/0/0
+xuong-chuyen-xuong           | 5/0/2     | lần 1 | 5/0/2
+GD-8.1 (4 tệp)              | 17/0/0    | lần 2 | 17/0/0
+--ignored toc_trung_bit      | 1/0/0     | lần 2 | 1/0/0
+--ignored toc_khung_dau      | 1/0/0     | lần 2 | 1/0/0
+--ignored toc_tep_that (mới) | 2/0/0     | lần 2 (lần 1 cũng rc=0) | -  (dựng 67 kiểu danh mục thật)
+--ignored toc_nho_gioi_han   | 1/0/0     | lần 2 | -
+--ignored do_nang_chan       | 1/0/0     | lần 1 | 1/0/0
+--ignored cong_toc_phong     | 1/0/0     | lần 1 | 1/0/0
+--ignored do_nang_chan_luoi  | 1/0/0     | lần 1 | 1/0/0
+Bài trượt: KHÔNG. chan_toc::b_cong_20_... (trượt ở test_5) nay QUA. Lần 2 không còn DLL_INIT_FAILED.
+toc_dau_mau_app.rs, can_dau_mau.rs: không có bài #[ignore]; chạy trong bộ thường.
+Bản giao: D:\single-person-v4\xuong\target\release\xuong-app-1812g.exe | 24.370.688 byte | 2026-12-18 20:53:57 |
+SHA-256 079351ae0d346179fb3f2148df7c6c853c5b3ccb89e145abca5e4fa0a1a1da70
+Dựng: cargo build --offline --release -p xuong-app, rc=0, 4m23s, 0 cảnh báo.
+Kiểm tệp (không chạy): PE subsystem = 2 (GUI, không cửa sổ lệnh); FileDescription = ProductName = 3Dfactory; FileVersion 0.1.0.
+CHƯA chạy / kiểm: --workspace; chạy thật exe (không mở); biểu tượng hiển thị; chữ in ra console thật (--help); xuong-xem.
+Lưu ý: các crate ngoài xuong-app lấy từ lần 1, không đổi sau đó.

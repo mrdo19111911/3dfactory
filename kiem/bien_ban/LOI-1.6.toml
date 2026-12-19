@@ -1,0 +1,15 @@
+id = "LOI-1.6"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = ["cd D:\\single-person-v4\\xuong && cargo test -p xuong-kieu"]
+ly_do = "nghi() đồng nhất; kiem() bắt sai F·B và hinh sai độ dài (≥ 3 test); có trường meta."
+loi = []
+ghi_chu = "Không có."
+
+[so_do]
+cargo_test = "unittests: test result: ok. 65 passed; 0 failed; 1 ignored | vang_da 1 passed | vang_fk 3 passed, 1 ignored | vang_toan 1 passed | doc-tests 0"
+clippy = "EXIT 0, không cảnh báo của crate (chỉ cảnh báo manifest gốc: unused workspace dependency xuong-nguon)"
+test = "chuyen_dong::thu: nghi_la_dong_nhat_va_hop_le (mọi xoay = I, tịnh tiến = 0, meta rỗng rồi chèn được), bat_sai_fb (thiếu/thừa xoay, tinh_tien, so_xuong sai), bat_hinh_sai_do_dai, bat_fps_nan_quat_khong_don_vi, nghi_toan_don_vi — 5/5 ok"
+meta = "ChuyenDong.meta: BTreeMap<String,String> có"

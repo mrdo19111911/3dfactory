@@ -1,0 +1,14 @@
+X3 XONG. Chia nho vao duong xuat GLB/VRM.
+Moc ca TAT (do bang ma CU, truoc khi sua; FNV-1a 64, app gia nhan_vat_a, xuat_dang): glb=0x754ebde284d5577 vrm=0x69c08b642517f3d8
+  Dong ket qua truoc khi sua: "BAM glb=0x754ebde284d5577 vrm=0x69c08b642517f3d8" (chay lai 2 lan, on dinh).
+Diff ngan:
+ - ghep/xuat.rs: CachXuat them `chia: Option<ThamSo>` (bo Eq, default None); xuat_byte_voi_chia (None => goi thang xuat_byte_voi); xuat_tep_voi giu chu ky, goi xuat_tep_voi_chia (tra them ThongKeChia).
+ - ghep/xuat_moi.rs: xuat_tep_moi giu chu ky, goi xuat_tep_moi_chia (tra them thong ke).
+ - ung_dung_xuat.rs: cach_xuat_chia() (doc self.canh.chia.{bat,ts} o luong giao dien), chu_chia(tk) => ", chia nho: A -> B tam giac[ (tep nang) khi B>300000]"; xuat_dang dong bo dung chung.
+ - ung_dung_xuat_nen.rs: xuat_nen_bat_dau / xuat_nen_vao doc cach TRUOC closure, thong bao them chu_chia.
+Phep chia chay trong closure luong nen: ung_dung_xuat_nen.rs:86 (xuat_tep_moi_chia) va :95 (xuat_tep_voi_chia), goi trong closure truyen cho chay_nen -> std::thread spawn (chay_nen). Doc cach o :83 va :93 (luong giao dien, chi sao chep ThamSo Copy). Test nen_bat_thi_chia_trong_luong_nen kiem xuat nen van ve thong bao.
+Khong dung toi chia_nho_canh.rs (bat/ts da pub). CLI, cong_cu/luot.rs, test cu: khong sua; xuong-cli check OK.
+Test: chia_nho_xuat: 6 passed (tat_thi_byte_nhu_cu, bat_roi_tat_van_nhu_cu, cach_xuat_mac_dinh_khong_chia, bat_thi_goi_chia, thong_bao_co_chu_chia_nho_khi_bat, nen_bat_thi_chia_trong_luong_nen).
+  Cac test xuat co san qua het: de_dung_xuat, glb_xuat_lai, kiem_gd_xuat_nen, kiem_gd_xuat_nut, tac_gia_xuat, tac_gia_xuat_cli, xuat_mau_ao, xuat_toc, kiem_gd_dot11.
+Luu y: bat_thi_goi_chia chi khang dinh Some + tep doc lai == tk.tam.1 (dung voi ca khung lan ban that).
+Sao luu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812d/. Tep <=300 dong.

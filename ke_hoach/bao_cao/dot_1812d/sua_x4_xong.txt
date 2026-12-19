@@ -1,0 +1,34 @@
+SỬA-X4 (VỪA-1/2/3, NHẸ-4) — XONG 2026-12-18. cargo check -p xuong-app sạch; test chia_nho_lap_lai 6/6 đạt; lib chia_nho_dau 1/1.
+Tệp sửa (sao lưu ở giao_dien_sao_luu_2026-12-15/sua_1812d_tach/):
+- src/ung_dung_vo.rs (134 dòng): bỏ `let hoan = ...`; thêm `fn dau_hieu_nghi(&self, &moi)`. Vẫn giữ `tach::dong_bo` ngay trước
+  `dat_dau_hieu(d)` (d tính trước dong_bo; dong_bo không đổi thứ gì d đọc), giữ `xt.dong_bo_vat`.
+- src/chia_nho_canh.rs (181): DauHieuNghi thêm `cho`, `hien`; ChiaCanh thêm trường riêng `cho`; `hoan()` = dau.hoan || hien < cho
+  (chữ ký giữ nguyên, T3b đọc được); cap_nhat dùng `self.hoan()`. Chữ ký cap_nhat/dong_bo_vat/so_tam/thay/duoc_chia giữ.
+- src/chia_nho_dau.rs (74): dau_nghi `| 1` (không bao giờ 0; 0 = Tách tắt); chú thích co_nguoi; thêm unit test i_dau_nghi (chuyển từ tệp test).
+- tests/chia_nho_lap_lai.rs (300): viết lại, bật Tách bằng Lenh::DatTach, so bảng với đối chứng tính lại (không chép số mốc).
+Lập luận VỪA-1 + VỪA-2 (cùng gốc):
+- "Hình đang hiện đúng dấu nghỉ hiện tại" ⇔ kết quả GanDa trên cảnh có thế hệ ≥ thế hệ GanDa bị bẩn lúc dấu nghỉ đổi. Khi có sự kiện
+  (dấu nghỉ đổi / đang hoãn / khung ngay sau khi hết hoãn) chốt `cho = do_thi.ban_tu(GanDa)`; hoãn tới khi `hien` (max thế hệ GanDa
+  trong `moi` và trên cảnh) ≥ cho. Ngoài sự kiện KHÔNG chốt lại → clip / Nhìn theo làm GanDa (Mat) bẩn mỗi khung không giữ hoãn mãi.
+- Bỏ vế "Mat bẩn" (gốc VỪA-2). Hoãn còn: kéo, chớp (dang_chop), Than/Da/Vai bẩn, Vai trong cho_ve / giua, canh.cho_anh().
+  Vai dùng cờ bẩn chứ không dùng thế hệ vì the_he Toc/Vai bị đẩy lên (tao_dang_toc_vai). GanDa không bị đẩy nên tin được.
+- GanDa trong bi_loi → cho = 0 (không chờ mãi). Chốt cả ở khung hết hoãn để phủ lần gửi trọng số chớp = 0 và lần thả kéo.
+- Ít mã: ~15 dòng logic; không thêm luồng.
+NHẸ-4 / mục 4: du_an.tach None và không mở xem trước (xt.nhap None) → DauHieuNghi::default(): không băm dau_nghi, không do_thi.ban()
+(bỏ hẳn lời gọi ban() cấp phát; dùng la_ban không cấp phát). Lúc bật: nghi 0→X là "đổi" nên chốt ngay.
+Test (tests/chia_nho_lap_lai.rs): a_doi_dang_nguon_tre_lap_tren_hinh_moi (GanDa bị chặn bằng cổng, Than/Da/Mat đã sạch, 36 khung →
+phải hoãn, giữ bảng; mở cổng → bảng == đối chứng phinh=3); b đổi liên tục; c phát clip 120 khung 0 lần lập lại + ghi_dinh ≥100, rồi
+Mat bẩn mỗi khung + tắt/bật Tách → phải lập trong ≤30 khung; d mặc đồ/e tắt; g kéo; h chớp THẬT (mat_song.chop, đồng hồ thật, bật Tách
+giữa lần chớp → hoãn, so_tam (0,0); sau chớp bảng == đối chứng; lần chớp sau hoãn rồi nhả, 0 lần lập lại).
+- Sửa phụ trong test: app giả lấy danh mục clip từ ghep::danh_muc (moi_voi_may để trống → clip không phát, ghi_dinh 1/120).
+Chứng minh trượt trên mã CŨ: a trượt (hoan()=false khi GanDa còn bị chặn; tắt assert đó thì bảng (576,36192) lập trên hình cũ ≠ đối
+chứng); c trượt ở "sau 30 khung vẫn chưa lập bảng" (VỪA-2). b,d,g,h đạt cả trên mã cũ (chống hồi quy).
+Kích thước bảng: 576 → 36.192 tam giác (12 lượt, ngưỡng 1 mm); cả tệp test 4,7 s (chủ yếu chờ chớp thật). Chưa đo riêng thời gian lập.
+Chưa chắc:
+(a) id lưới Vai giữ khi chỉ vị trí đổi: ĐÚNG (canh_luoi::dua_len cùng cấu trúc → giữ id, chỉ ghi_dinh) → kịch bản 2 VỪA-1 có thật, đã
+    phủ bằng Vai bẩn/cho_ve/giua trong hoan.
+(b) co_nguoi: chỉ phóng lúc vẽ (Canh::co_nguoi ở xuong-ve), đỉnh ChiaCanh thấy không đổi → loại khỏi dau_nghi là đúng, không sửa.
+Báo (tệp người khác, KHÔNG sửa):
+- Xuất: phong_deu chạy TRƯỚC bước chia và canh_nho_nhat tính mm tuyệt đối → co_nguoi≠1 thì số tam giác hiển thị và tệp xuất lệch.
+- cai_dat (mô phỏng vải) làm Vai bẩn nhưng dấu nghỉ không đổi → bảng áo cùng id không lập lại (chỉ hoãn trong lúc Vai bẩn).
+- Nên chạy lại tests/tach_xem_truoc.rs (T3b) và tests/chia_nho.rs trong lượt test chung: hoan() nay còn gồm "hình chưa lên".

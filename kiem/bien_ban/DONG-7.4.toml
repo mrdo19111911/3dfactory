@@ -1,0 +1,90 @@
+id = "DONG-7.4"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-dong-do --test trong_tam -- --nocapture",
+  "cargo test -p xuong-dong-do --test khung -- --nocapture",
+  "cargo test -p xuong-dong-do --test kiem_7_4 -- --nocapture --test-threads=1   (test doc lap cua nguoi kiem, giu lai)",
+  "PowerShell: LastWriteTime + so dong moi file .rs/.toml cua crates/xuong-dong-do",
+  "doc src/trong_tam.rs, tests/trong_tam.rs, src/kieu.rs, src/lib.rs, xuong-dong/src/{gia,xoay_tg,huong}.rs, xuong-kieu/src/ten_vrm.rs, 03_chuyen_dong.md muc 3 + dong DONG-4.1/4.3/7.4",
+]
+
+[so_do]
+test_muc_trong_tam = "7/7 qua"
+test_khung = "1/1 qua"
+test_kiem_7_4 = "6/6 qua"
+dong_trong_tam_rs = 179            # < 200
+dong_tests_trong_tam_rs = 131
+ham_dai_nhat_dong = 12             # khoi_doan; moi ham << 100
+nghi_x_max = 1.301e-18             # 6 hat x co/khong ngon (12 ca), ca qua FK the_gioi_d: |fk - nghi| <= 2.3e-16
+lech_tu_tinh_doc_lap_max = 3.3e-16 # ma rieng (bang TI_LE_KHOI + dau/duoi lay thang tu BoKhung) vs trong_tam_nghi, ke ca cac ca bo xuong
+tong_ti_le_tho = 0.9999
+tong_ti_le_chuan = 1.000000000000000
+phan_chieu_tay_sai_max = 7.9e-10   # m; gio tay trai <-> phai 30/50/90/140 do quanh TRUOC
+xoay_doi_ca_nguoi_sai_max = 2.25e-8 # m; xoay goc quanh truc y 0/37/-120/180 do + doi (sai do quaternion f32 cua ChuyenDong)
+bao_loi_le_nho_nhat_mm = 10.3      # 10 000 huong; ca chi dung DAU xuong cung khong huong nao loai
+ti_le_chieu_cao = 0.5672           # 0.9643 m / 1.700 m (dinh dau), trong khoang 53-58 %
+bo_xuong_tuy_chon_dich_mm = { ngon = 0.042, LeftToes = 0.363, Toes_2_ben = 0.725, Shoulder_1_ben = 0.0, Shoulder_2_ben = 0.0, Neck = 0.0, UpperChest = 0.0, Chest = 16.875, Neck_UpperChest = 14.651, Chest_UpperChest = 0.0, Chest_UpperChest_Neck = 14.651, tat_ca_tuy_chon_va_ngon = 14.587 }
+bo_xuong_tuy_chon = "moi ca: 16 doan, tong khoi = 1 (+-1e-15), x <= 1.3e-11, khong panic"
+thieu_xuong_bat_buoc = "khong panic: bo Spine -> 14 doan; Head -> 15; Hips -> 16 (doan Hips dung GiuaHong+Spine, khong can xuong Hips); LeftHand -> 14; LeftUpperLeg -> 14 (mat ca doan Hips vi GiuaHong can 2 dui); 2 Foot -> 12; ca tay trai -> 13. Tong khoi luon chuan hoa lai = 1, tt huu han, FK cho cung ket qua."
+file_ngoai_muc_bi_sua = 0          # kieu.rs/lib.rs/Cargo.toml mtime 14:13 (DONG-0.2); file khac moi sua thuoc muc khac (gia 0.3, gia_toc/lap_kin)
+
+ly_do = "Du tieu chuan pass. Bang 10 doan (16 dong trai/phai dung CHUNG hang) co ghi nguon de Leva 1996 J.Biomech 29(9) Bang 4 (nu). Tong tho 0,9999 -> chuan hoa = 1 (1e-15). Khung gia doi xung o tu the nghi: |x| = 1.3e-18 tren 12 ca (6 hat x co/khong ngon), ca qua FK. Ma tu tinh doc lap trung ham cua muc toi 3.3e-16. Phan chieu tu the bat doi xung <= 7.9e-10 m; xoay+doi ca nguoi dung theo <= 2.3e-8 m; trong tam nam trong bao loi (le >= 10 mm), o 56,7 % chieu cao. Bo tung xuong tuy chon va to hop: khong panic, tong = 1. Thieu xuong bat buoc: khong panic, bo doan thieu moc va chuan hoa lai. File 179 dong, ham ngan, lib/kieu khong doi."
+
+luu_y = [
+  "Bang so: doi chieu voi hieu biet cua nguoi kiem ve de Leva 1996 nu, KHONG thay so nao lech: khoi % = dau 6,68; UPT 15,45; MPT 14,65; LPT 12,47; canh tay 2,55; cang tay 1,38; ban tay 0,56; dui 14,78; cang chan 4,81; ban chan 1,29 (tong 99,99); khoi tam % = 58,94 (tu dinh dau); 20,77 (tu C7); 45,12 (tu mui uc); 49,20 (tu ron); 57,54; 45,59; 74,74 (toi MET3); 36,12; 44,16; 40,14. Van nen doi chieu ban goc vi ca tac gia va nguoi kiem deu dua tri nho (cang chan 44,16 la so nguoi kiem it chac nhat).",
+  "Mot doan > 50 %? Khong (lon nhat 15,45 %). vt deu trong [0,1]. Trai = phai tuyet doi.",
+  "Bo Chest (VRM tuy chon): moc mui uc lay Dau(UpperChest) truoc Duoi(Spine) -> tren khung gia mui uc nhay 15 cm len (dich 16,9 mm). Neu dao thu tu (Duoi(Spine) truoc) thi khung gia dich 0. Tren model that duoi Spine thuong = dau xuong con nen khac biet nho; ghi de muc sau can nhac.",
+  "Bo Neck+UpperChest: C7 roi xuong Dau(Head) (cao hon goc co ~9 cm tren khung gia) -> dich 14,7 mm. Chap nhan duoc (xuong tuy chon hiem khi thieu ca hai).",
+  "Moc dung DUOI xuong (Head, Toes/Foot, Hand khi khong co ngon): glTF/VRM khong luu duoi; `dai` cua BoKhung do bo nap suy ra, nen dinh dau va mui chan phu thuoc cach nap. DONG-4.1/4.3 dung chieu ngang (x,z) cua trong tam nen anh huong nho, nhung nen kiem lai tren model that.",
+  "Xap xi ban chan (mat ca thay got) da tu khai trong doc; anh huong khoi tam ban chan theo phuong truoc-sau vai cm x 1,29 %.",
+  "Thieu xuong bat buoc: ham khong bao loi ma lang le bo doan va chuan hoa lai (vd thieu 1 dui -> mat ca doan Hips, trong tam lech ngang 19 mm). DONG-4.1/4.3 nen kiem `xuong_can` truoc khi goi.",
+  "tests/trong_tam.rs (cua muc) dung nguong dich 20 mm cho ca 'ngon+tuy_chon' (do duoc 14,6 mm) - noi, nhung khop voi luu y tren.",
+  "kieu.rs chi re-export `trong_tam` + `TI_LE_KHOI`; `trong_tam_the_gioi` (cho DONG-4.1/4.3 khi da co ma tran the gioi) phai goi qua `xuong_dong_do::trong_tam::*`.",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-do --test trong_tam -- --nocapture
+warning: unused workspace dependency `xuong-nguon`  (+ 'workspace (manifest) generated 1 warning')
+    Blocking waiting for file lock on build directory
+   Compiling xuong-kieu v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-kieu)
+   Compiling xuong-dong v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-dong)
+   Compiling xuong-dong-do v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-dong-do)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.43s
+     Running tests\\trong_tam.rs (target\\debug\\build\\xuong-dong-do/fab2d953dd3b6291\\out\\trong_tam-fab2d953dd3b6291.exe)
+running 7 tests
+test ca_giai_tich_hai_doan ... ok
+hat 0 ngon false: x = 1.3010426069826057e-18
+trọng tâm ở 56.72% chiều cao 1.700 m
+test tong_ti_le_bang_mot_va_doi_xung ... ok
+bỏ ngon: dịch 0.042 mm
+test trong_tam_dung_hop_ly_giai_phau ... ok
+giơ tay: Δ = DVec3(0.004468214811902573, 0.009582119428137692, 2.5331747983969866e-11) (tay tính DVec3(0.004468214648780194, 0.009582120134199729, 0.0)), sai 7.251028946616506e-10 m
+dời cả người: sai 1.3597399555105182e-16 m
+test gio_tay_trai_sang_ngang ... okbỏ ngon+tuy_chon: dịch 14.587 mm
+test doi_ca_nguoi_doi_trong_tam ... ok
+test bo_xuong_tuy_chon_dich_it ... ok
+hat 0..3 ngon false/true: x = 1.3010426069826057e-18  (8 dong giong nhau)
+f64 đối xứng tuyệt đối: x = 1.3010426069826057e-18
+test khung_doi_xung_nghi_x_bang_0 ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo test -p xuong-dong-do --test khung -- --nocapture
+   Compiling xuong-dong v0.1.0 / xuong-dong-do v0.1.0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 25.27s
+     Running tests\\khung.rs (target\\debug\\build\\xuong-dong-do/a92b310c4df1ad02\\out\\khung-a92b310c4df1ad02.exe)
+running 1 test
+test do_tat_ca_chay ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo test -p xuong-dong-do --test kiem_7_4 -- --nocapture --test-threads=1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.48s
+test k1_nghi_doi_xung_va_doc_lap ... hat 0/1/2/7/42/12345 x ngon false/true: x=+1.301e-18 |muc-toi|=2.22e-16 |fk-nghi|<=2.27e-16 ; tổng thô 0.999900, chuẩn hoá 1.000000000000000 ... ok
+test k2_phan_chieu_tay_trai_phai ... sai phản chiếu 30°: 4.20e-10, 50°: 7.16e-10, 90°: 7.88e-10, 140°: 4.22e-10 ... ok
+test k3_doi_xoay_ca_nguoi ... xoay y 0°+dời: 0.00e0; 37°: 1.19e-9; -120°+dời: 2.10e-8; 180°+dời: 2.25e-8 m ... ok
+test k4_trong_bao_loi ... hat 0 ngon true: lề 10.3 mm, chỉ-đầu loại 0; hat 3 ngon false: lề 12.6 mm, chỉ-đầu loại 0; trọng tâm y = 0.9643 m = 56.72% chiều cao 1.700 m ... ok
+test k5_bo_xuong_tuy_chon ... (16 đoạn, tổng 1.000000000000000 mọi ca; dịch mm xem so_do) ... ok
+test k6_thieu_xuong_bat_buoc ... Spine 14 đoạn; Head 15; Hips 16; LeftHand 14 (x=-0.0088); LeftUpperLeg 14 (x=-0.0190); 2 Foot 12; cả tay trái 13 (x=-0.0159); tổng 1.000000000000 ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+(Lan chay dau k2 do vi chinh test cua nguoi kiem gia dinh sai dau x o 140° - tay vat qua dau nen x doi dau; sai phan chieu van 4e-10. Da sua dieu kien thanh 'trai dau', khong lien quan muc.)
+"""

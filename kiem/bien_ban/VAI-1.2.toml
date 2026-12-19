@@ -1,0 +1,39 @@
+id = "VAI-1.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-pbd --test tich_phan --test keo --test ghim -- --nocapture",
+  "wc -l crates/xuong-pbd/src/tich_phan.rs crates/xuong-pbd/tests/tich_phan.rs",
+  "grep -n 'todo!|unimplemented!|HashMap' (src + tests cua muc)",
+  "crate nhap doc lap: scratchpad/kiem_vai12 (cargo run; cargo run --bin a2) - roi tu do v0!=0, con lac 600 buoc, ghim cung + van toc, san chieu tay",
+]
+
+[so_do]
+test_qua = 4
+test_truot = 0
+test_result = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+sai_roi_rac_test_tac_gia_m = 9.131e-7        # x0=(0.1,2,-0.3), v0=(0.5,1,0): sat tran 1e-6
+lech_lien_tuc_half_g_t2_m = 0.08175          # = 1/2*g*dt*t, sai so bac 1 cua Euler ban an (dung ly thuyet)
+tu_do_a_v0_khac0_x0_5m_m = 3.662e-6          # x0=(-0.7,5,1.3), v0=(2,3.5,-0.4), g=(0.3,-9.81,-1.2): VUOT 1e-6 do lam tron f32
+tu_do_a_x0_1m_v0_0_m = 1.323e-6              # roi tu nghi tu y=1: van vuot 1e-6 (f32)
+tu_do_a_x0_1m_v0_4_m = 6.66e-7
+dang_tho_x_tru_xcu_chia_dt_m = 2.196e-4      # cung ca x0=5m: meo v_dd giam sai so ~60-100 lan
+dinh_w0_doi_bit = 0                          # test tac gia: x, v cua dinh w=0 giu tung bit qua 60 buoc
+con_lac_max_lech_do_dai = 1.003e-7           # 600 buoc dt=1/240, 4 vong, mem=0
+con_lac_max_tang_nang_luong_moi_buoc_J = 0.0
+con_lac_mat_nang_luong_J = 1.679             # tat dan so (dac trung PBD), khong tang
+con_lac_max_v_doc_day_m_s = 3.902e-2         # = |v|^2*dt/(2L) cua van toc day cung, ti le 0.9 % |v|
+ghim_cung_dich_dung_yen_max_v_m_s = 1.427e-5 # ~ ulp(x)/dt -> v ve 0
+ghim_cung_dich_di_sai_v_m_s = 1.431e-5
+san_chieu_tay_v_y = -2.4                     # dung bang -x_cu.y/dt: mat van toc xuyen
+dong_file_lon_nhat = 109                     # tests/tich_phan.rs; src 55
+ham_dai_nhat_uoc = 30                        # test roi_tu_do_khop_nghiem_roi_rac; src <= 20
+todo_unimplemented = 0
+
+ly_do = "Test cua muc xanh 4/4. Code dung so do Euler ban an kieu.rs: v <- (v + g dt)*max(0,1 - tat_dan dt), x <- x + v dt; dinh w=0 bo qua hoan toan (giu tung bit, v dat 0 o cap_nhat_van_toc). 'Giai tich' ma test so la NGHIEM ROI RAC cua so do x_n = x0 + n dt v0 + g dt^2 n(n+1)/2 (khong phai 1/2 g t^2 lien tuc - lech dung 1/2 g dt t = 0.08175 m, test cung kiem lech nay khop ly thuyet). Voi nghiem lien tuc, tieu chuan < 1e-6 la bat kha voi bat ky so do bac 1 nao, nen cach doc 'nghiem roi rac' la hop ly. cap_nhat_van_toc dung meo v = v_dd + (x - x_dd)/dt, x_dd = x_cu + v_dd dt: dong nhat thuc chinh xac voi (x - x_cu)/dt cho MOI v_dd, nen van dung khi rang buoc/va cham da doi x (do: ghim cung v ~1e-5 ~ ulp/dt; san chieu tay v.y = -x_cu.y/dt dung; con lac giu do dai 1e-7, nang luong khong tang). Xac dinh tung bit: ham thuan, khong trang thai an, test xac_dinh_tung_bit qua. File/ham trong han muc, khong todo!/unimplemented!."
+
+ghi_chu = """
+- RUI RO TIEU CHUAN: < 1e-6 m chi dat voi toa do ~1-2 m. Ca doc lap x0.y = 5 m -> 3.7e-6 m; roi tu nghi tu y = 1 m -> 1.3e-6 m. Nguyen nhan la lam tron f32 (cong don v += g dt va x += v dt, ~n^2/2 * ulp * dt), khong phai loi toan: mo phong f64 cung so do khop nghiem roi rac ~1e-14, va meo v_dd con giam sai so ~100 lan so voi dang tho. Ket luan 'dat' vi f32 la quyet dinh kien truc (kieu.rs); de nghi sua cau chu tieu chuan trong 05_toc_vai.md thanh 'khop nghiem roi rac, sai so <= 1e-6 voi |x| <= 2 m (hoac tuong doi 1e-6)'. Test tac gia 9.13e-7 sat tran - doi dau vao nhe co the do.
+- Cho VAI-1.8: (1) x_cu phai la vi tri truoc du_doan cua CUNG buoc con; (2) neu ma sat/va cham sua v.v giua du_doan va cap_nhat_van_toc thi meo van dung ve toan (dong nhat thuc) nhung v.v bi ghi de hoan toan - ma sat phai sua x (vi tri) chu khong sua v, hoac sua v SAU cap_nhat_van_toc; (3) dinh w=0 luon ra v=0 ke ca khi ghim cung keo theo da than (dich di chuyen) - dong nang/ma sat lien quan dinh do se bo qua van toc than; (4) van toc PBD la van toc day cung: thanh phan doc day ~ |v|^2 dt/(2L) (0.9 % o con lac 1 m) - binh thuong, giam khi tang buoc_con.
+- Tat dan nhan ca phan g dt (v_moi = (v+g dt)*giu): dung y kieu.rs; test tat_dan_khop_cong_thuc (g = 0) va kep giu >= 0 qua.
+"""

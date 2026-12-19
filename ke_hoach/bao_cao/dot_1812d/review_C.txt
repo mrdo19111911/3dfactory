@@ -1,0 +1,71 @@
+REVIEW-C: "Tách tam giác theo ngưỡng" (T-1…T-9). Chỉ đọc mã, không chạy cargo. 2026-12-18.
+Kết luận: 0 NẶNG / 5 VỪA / 9 NHẸ. Không thấy lỗi làm sai kết quả hay rò rỉ; phần lớn là chỗ người dùng không được báo.
+
+== ĐÃ KIỂM VÀ ĐẠT (đọc mã) ==
+- "VÀ": xuong-chia/src/chon.rs:14-17 `gieo` = !giu && e>ngưỡng && canh_dai>=canh_min && doi(). `danh_dau` (chon.rs:~160) và
+  `SoDoTach::vuot` (so_do.rs:29-33) gọi cùng `gieo`, không chép. Cả hai ngưỡng đều phải qua.
+- lap_bang y từng bit: diff chon.rs chỉ đổi 3 chỗ: (1) `!(e>ng)||KHONG` → gieo(giu=false) sau `continue` của KHONG; (2) `any(dist>=min)` →
+  `max(dist)>=min` (fold bỏ NaN như any; cả 3 NaN → -inf → false, như cũ); (3) thứ tự điều kiện giữ nguyên (doi_hinh vẫn cuối, lazy).
+  Cùng biểu thức `p[k].distance(p[k+1])` nên không lệch bit. lap.rs, luot.rs không đổi.
+- Lệnh: lenh.rs:119-125 ghi `du_an.tach` chỉ khi hop_le; trùng/xấu → DuAn không đổi → lich_su.rs:57 (`*du_an==truoc`) không tạo bước.
+  Đảo = DatTach{cu:mới, moi:cũ thật}, áp lại cho ra lệnh xuôi. Một lần bấm Tách = 1 `DatTach` = 1 bước (không BatDauKeo).
+- Tệp: kieu.rs:54-56 `default + skip_serializing_if Option::is_none + with=tach_tep` → None không ghi khoá; ngoài khoảng → None (tach_tep.rs:24).
+- Mở dự án / hoàn tác / làm lại: `tach::dong_bo` mỗi khung (ung_dung_vo.rs:67) đặt chia.bat/ts, nên cảnh tự đúng.
+- Xuất: ung_dung_xuat.rs:50-52 đọc `du_an.tach` trực tiếp; None → `chia:None` = đường cũ (CachXuat::default).
+- Xem trước: không đụng du_an / lich_su / canh.chia (tach_xem_canh.rs chỉ ghi `xt`). Đóng popup / nháp==ap → `bat()` false → trả hết lưới con (dòng 62-68),
+  rồi `mem.drain(n..)` cho lưới thừa. Không thấy rò bộ đệm. Cảnh mặc định: `dau_hieu_nghi` trả mặc định, `xt.cap_nhat` thoát sớm, `canh()` rơi về
+  nhánh cũ → y như trước (test popup_dong_canh_y_nhu_cu kiểm số lần tai/bo bộ vẽ).
+- Luật: mọi tệp ≤ 300 dòng (canh.rs đúng 300), hàm < 100 dòng, không thêm crate (serde remote có sẵn), thuật toán tất định.
+
+== VỪA ==
+V1. Chạm trần / dừng sớm: người dùng không thấy gì.
+  luot.rs `mot_luot` trả false khi `so_tam+them_tam > tam_toi_da` (1,5 triệu, TÍNH RIÊNG TỪNG LƯỚI/nguồn, không phải tổng) → bỏ cả lượt đó,
+  lưới dừng ở độ mịn lượt trước, vẫn còn tam giác vượt cả hai ngưỡng. UI chỉ hiện "đã tách: A → B" (chia_nho.rs:27); xuất chỉ thêm "(tệp nặng)" khi
+  B>300.000 (ung_dung_xuat.rs:44). Kịch bản: 1 mm / 2° trên thân → B≈1,5 triệu, người dùng tưởng đã tách tới hết. Cũng không có số nào cho biết kết quả
+  sẽ lớn cỡ nào trước khi bấm ("sẽ tách N" chỉ là số tam giác GỐC ở lượt 1, không phải số sau tách).
+  Sửa gợi ý: BangChia/ThongKe thêm cờ `cham_tran` (mot_luot trả enum lý do dừng), dòng trạng thái thêm "(dừng ở trần 1,5 triệu)"; hoặc cảnh báo
+  khi so_tam.1 > 0,9×trần. Lượt 12 hết không phải nguyên nhân thực tế (test c cho còn_vượt=0 ở mọi ca thử, nhưng chỉ trên 3 lưới trơn).
+V2. Chưa chắc – lập bảng chạy ĐỒNG BỘ trên luồng giao diện. chia_nho_canh.rs:`lap` (gọi từ cap_nhat) chạy `lap_bang` tới 12 lượt (trước đây
+  ít lượt hơn nhiều). Bấm Tách ở ngưỡng nhỏ, hoàn tác/làm lại, và mỗi lần đổi dáng + yên 12 khung đều lập lại → có thể đứng hình nhiều giây;
+  chữ "đang tách…" (chia_nho.rs:25) không kịp vẽ vì khung bị chặn. Xem trước cũng gọi `so_do_tach` đồng bộ lúc mở popup (T1: "chưa đo 70k").
+  Cách kiểm: đo thời gian `lap_bang` + `so_do_tach` trên lưới da thật (~70k+) ở 1 mm/2° và 5 mm/15° (test có `Instant`, ghi ra eprintln).
+  Người dùng đã chốt giữ luồng hiện tại (D44) nên chỉ cần ghi số đo vào báo cáo.
+V3. so_vuot = Some(0) sai khi chưa đo xong. tach_xem_canh.rs:75-79: lưới chưa có `Mem` (đang `hoan`: kéo thanh dáng, chớp mắt, hình mới chưa lên cảnh)
+  vẫn `continue` → `tong` = 0 nhưng `so_vuot()` trả Some(0) (bat() đúng) → popup hiện "sẽ tách 0 tam giác", nút Tách bật. Bấm Tách lúc đó áp ngưỡng
+  khi người dùng chưa thấy vùng cam. Sửa: nếu có lưới `chia && hien` mà `mem` còn None → `so_vuot()` trả None (dòng trạng thái hiện "đang đo…").
+V4. "Vượt" khác lời người dùng ở tam giác sát cạnh cứng / biên. Vị từ có điều kiện "có cạnh đổi hình" (chon.rs:~108 doi_hinh: nc==0 → false).
+  Tam giác có CẢ BA cạnh là cạnh cứng (>60°) hoặc biên mở (mép áo, mép mắt…) mà e > Y và cạnh > X thì KHÔNG tô cam, KHÔNG tách, dù đúng chữ
+  "cạnh > X VÀ lệch > Y". Đúng hợp đồng T-2 (và cần để đệ quy dừng, vì chia cạnh cứng không đổi hình) nhưng người dùng sẽ hỏi "sao vùng này không cam".
+  Sửa gợi ý: ghi một dòng chú thích trong popup ("không tách tam giác chỉ nằm trên cạnh cứng/biên"), hoặc đếm riêng số này.
+V5. Test yếu / thiếu (mục 5):
+  - tach_du_an.rs `f_doi_dang_sau_khi_tach_van_tach`: chỉ assert `b > a` và không lỗi bộ vẽ; bảng cũ (không lập lại) cũng qua → KHÔNG thể trượt khi
+    "đổi dáng thì tách lại" hỏng. Nên so `so_tam` hoặc dấu bảng trước/sau đổi dáng (dáng thật sự đổi số đo), hoặc đếm số lần `lap`.
+  - tach_du_an.rs `b_…` dòng "hết lưới con": khi bat=false thì `so_tam()` luôn (0,0) → vế `.1==.0` đúng hiển nhiên; kiểm số lần `bo` của bộ vẽ giả mới chắc.
+  - tach_du_an.rs `e_…`: đáp án `tk` lấy từ chính `xuat_byte_voi_chia` + `tham_so_tach` (cùng mã thật) – chỉ kiểm tệp đọc lại khớp thống kê, chấp nhận được.
+  - so_do_tach.rs (c) chỉ chạy cầu / trụ / sóng trơn; nhân vật thật (cạnh cứng, mép áo) chưa có ca. Cầu g=8,15 rỗng ngay từ đầu (T1 đã nêu).
+  - Thiếu: xem trước khi lưới đổi vị trí liên tục (phát hoạt ảnh) → ghi_dinh con mỗi khung, mặt nạ cũ đến khi yên 12 khung; lưới `hien=false`; xem trước
+    khi Lệch pháp tuyến đang bật (thứ tự canh()); xem trước đang `hoan`; test ngưỡng 1 mm chạm trần (xác nhận V1).
+
+== NHẸ ==
+N1. chia_nho.rs:44: mở popup → nháp = ap hoặc MẶC ĐỊNH; hợp đồng T-6 ghi "nháp lần trước". T2 đã báo là theo lời giao; ghi vào hợp đồng cho khớp.
+N2. tach_xem_canh.rs:100-103: `m.so.vuot(&ts)` (cấp phát Vec<bool> n) + so sánh Vec mỗi KHUNG khi popup mở, không chỉ khi kéo (hợp đồng nói "kéo ngưỡng chỉ gọi vuot").
+  ~0,2 ms/100k tam giác, chấp nhận được; muốn gọn thì nhớ `ts` lần trước, ngưỡng không đổi thì bỏ qua.
+N3. Mỗi nguồn khi xem trước giữ thêm tới 2 bản đỉnh+pháp+uv đầy đủ (dung(): `vi_tri.clone()`…) → bộ nhớ GPU ×3 cho da lúc mở popup. Chấp nhận; T3b đã ghi (API BoVe không ghi chỉ số).
+N4. tach_tep.rs: giá trị XẤU kiểu số ngoài khoảng → None (tốt), nhưng SAI KIỂU / thiếu một trường (`{"canh_mm":5}`, `"tach":"x"`) làm cả tệp báo lỗi không mở được.
+  Nếu muốn "giá trị xấu = None" trọn vẹn thì đọc qua `serde_json::Value` rồi lọc.
+N5. `>=` thay vì `>`: chon.rs `canh_dai >= canh_min` (tam giác có cạnh dài nhất đúng X mm vẫn tách); hợp đồng nói "> X". Chênh 1 giá trị biên, không đáng sửa; ghi chú.
+N6. `gieo(...)` nhận `self.canh_dai(m)` tính SẴN cho mọi tam giác (3 căn bậc hai) dù e đã loại (trước đây ngắn mạch): lap_bang chậm thêm chút mỗi lượt.
+  Muốn y nguyên tốc độ: truyền closure cho `canh_dai` như `doi`.
+N7. Dải Góc nhìn "đúng một dòng" chỉ kiểm ở 1280×800 (dải 760). Cửa sổ 1000-1279 dải hẹp hơn 760 → `horizontal_wrapped` xuống dòng; test hẹp
+  (`khong_nut_nao_chong_nhau_khi_hep`) chỉ kiểm không chồng nút, không đếm dòng. V2 (không đè nút) đạt; ngưỡng 1000/360 là số ước lượng (T2 đã nêu).
+N8. CLI: khung_rs.rs:96-97 `xuat_byte(.., None)` không theo `du_an.tach` → xuất CLI không tách (hợp đồng cho phép, cần ghi vào báo cáo cuối).
+N9. Mã/chú thích thừa: ung_dung_xuat_nen.rs:83 còn "đọc ô \"Chia nhỏ\""; kieu_xem.rs:37 "hai ô bật tắt"; canh.rs:46-47 chú thích cuối dòng nén để đủ 300 dòng và
+  closure `chia` 1 dòng ~250 ký tự (canh.rs:188) – dễ đọc hơn nếu tách `fn nguon_chia(&self)`. Nút "Tách" vẫn bật khi so_vuot=Some(0) (nên mờ).
+  `tach_xem_canh::Mem.so_vuot` và `tong` trùng thông tin (tong = tổng so_vuot) – bỏ được một.
+
+== GHI CHÚ THEO MỤC ==
+- Mục 3 (hoạt ảnh): theo_doi() đồng bộ đỉnh con mỗi khung vị trí đổi (2 lần ghi_dinh), so_do_tach chỉ chạy khi yên ≥12 khung và không hoãn → màu cam
+  trễ so với hình lúc đang chuyển động; đúng thiết kế. Chưa chắc: lưới da trong app là tư thế nghỉ hay đã skin trên CPU? Kiểm: in `vi_tri != Mem.vi_tri` khi phát clip.
+- Mục 4: popup không tự đóng khi bấm ngoài (IgnoreClicks) có test; TachNhap chỉ phát khi `can != phat` → không lặp; `ve_tach` chạy mỗi khung kể cả khi
+  bảng bị ẩn? chưa chắc – nếu dải không được vẽ lúc popup mở thì `TachNhap(None)` không bao giờ phát và xem trước kẹt bật; kiểm: ẩn bảng giữa chừng.
+- tên vi_tri đúng: "Tách tam giác", "Cạnh dài hơn", "Lệch hơn", "Tách", "Bỏ tách", "Đóng tách" (lưu ý nút Đóng ghi tên "Đóng tách", nhãn trên nút là "Đóng").

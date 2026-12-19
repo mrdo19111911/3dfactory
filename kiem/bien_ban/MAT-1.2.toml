@@ -1,0 +1,48 @@
+id = "MAT-1.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+
+[so_do]
+so_luoi_tac_gia = 370
+lech_max_f64_tac_gia_m = 2.222e-16         # cả 5 dáng như nhau
+lech_max_f32_tac_gia_m = 5.975e-8
+so_luoi_nguoi_kiem = 370                   # tự đo cả 370 bằng numpy, khôi phục lưới thưa bằng code riêng
+lech_max_f64_nguoi_kiem_m = 2.222e-16
+lech_max_f32_nguoi_kiem_m = 5.975e-8
+lech_dinh_ngoai_danh_sach_thua_m = 0.0     # đỉnh không có trong ra.chi_so: Rust giữ đúng bit nền
+dich_max_dap_an_m = 0.0398                 # đáp án có dịch thật (tối đa 39,8 mm), không phải so nền với nền
+gia_tri_ngoai_dap_an = "0,3 → 4,8e-10 m; 0,77 → 7,6e-10 m; 1,5 (kẹp về 1) → 2,2e-16 m — 37 núm × 2 dáng (eyes_big_m1, lips_full_p1), so với bo_xuong.arkit chạy trực tiếp trên dữ liệu mặt thật"
+lech_lenh_trung_gian = 0.0                 # tâm/trục-góc/tịnh tiến so ra.tam/truc_goc/tinh_tien (test tác giả)
+so_num_cong_thuc = "37/37 trùng arkit._cong_thuc từng núm (loại, hình+hệ số, xương, nhóm+hệ số, tâm, góc, tịnh tiến); 15 núm còn lại đều None ở cả hai"
+tap_ngay = "ten_lai (npz) == 37 núm có công thức Rust == arkit.kha_nang 'ngay'"
+so_dong = "cong_thuc.rs 171, ap.rs 153, tests/vang_mat.rs 111, tests/chung/mod.rs 111"
+xuong_kiem_co = "0 lỗi; cảnh báo duy nhất ở bien_do.rs (không thuộc mục)"
+test_result_vang_mat = "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.01s"
+
+ly_do = """
+Công thức nằm trong code Rust (bảng hằng port _arkit_cong_thuc.py + logic arkit._cong_thuc/lai_ngay); cong_thuc.rs và ap.rs
+không biết gì về npz. vao.ct.* chỉ dùng ĐỐI CHIẾU trong test cong_thuc_trung_bang_python, không lái; ra.* chỉ để so.
+Người kiểm chạy crate nháp ngoài dự án: nạp vao.l3/nhom/khop/nen bằng code riêng, gọi cong_thuc + ap_f64/ap cho cả 370 lưới,
+so bằng numpy với lưới đáp án tự khôi phục (nền + ghi đè đỉnh thưa) trên MỌI đỉnh: f64 2,2e-16 m, f32 6,0e-8 m < 1e-6.
+Thử phá bằng giá trị không có trong đáp án (0,3; 0,77; 1,5) so trực tiếp với bo_xuong.arkit: lệch ≤ 7,6e-10 m → không phải tra bảng.
+Đối chiếu từng núm 37 công thức: không có chỗ lệch. Test của tác giả so đủ 370 lưới, khôi phục thưa đúng, tính max trên mọi đỉnh,
+assert ngưỡng 1e-6 (BaoCao::kiem + assert so_luoi == 370). File < 200 dòng, hàm < 100, không unsafe/todo!/unimplemented!.
+"""
+
+ghi_chu = [
+  "ĐẠT TRÊN ĐẦU VÀO LẤY TỪ ĐÁP ÁN (vao.l3/nhom/khop/nen của vang_mat.npz); dữ liệu thật NGUON-7.1 chưa có — PHẢI CHẠY LẠI khi NGUON-7.1 xong.",
+  "Cả ba test trong tests/vang_mat.rs có `let Some(da) = dap_an() else { return };`: thiếu vang_mat.npz thì test QUA IM LẶNG (chỉ in 'BỎ QUA' ra stderr của xuong-vang). Nên bật chế độ bắt buộc (xuong_vang::nap::bat_buoc_tu_moi_truong) ở cổng.",
+  "Giá trị núm vào là f32 (cong_thuc(n, gia_tri: f32)); với giá trị không biểu diễn đúng ở f32 (0,3) lệch so Python ~5e-10 m — vô hại.",
+  "Khớp: tests/chung/mod.rs và crate nháp đều ép trọng số khớp f64 → f32 (KhopDinh lõi f32); trên đáp án vẫn trùng ~1e-16, không ảnh hưởng.",
+  "Cargo.toml của crate: [dependencies] xuong-kieu, glam (workspace, có từ MAT-0.2) + [dev-dependencies] xuong-vang — không crate ngoài mới. Không xác định được kieu.rs có bị đổi chữ ký (không có git); kieu.rs sửa 14:10, chỉ re-export kiểu lõi + tam.rs, không định nghĩa lại kiểu lõi trong các file của mục.",
+  "cargo đã 'Updating crates.io index' một lần khi khoá Cargo.lock cho crate nháp ngoài dự án (không tải crate mới).",
+]
+
+lenh = [
+  "cd xuong && cargo test -p xuong-mat",
+  "cd xuong && cargo test -p xuong-mat --test vang_mat -- --nocapture",
+  "CARGO_TARGET_DIR=D:\\single-person-v4\\xuong\\target cargo run --release --manifest-path <scratch>/kiem_mat11/rs/Cargo.toml -- <scratch>/kiem_mat11",
+  "python <scratch>/kiem_mat11/kiem.py <scratch>/kiem_mat11   # env: OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4",
+  "xuong/target/debug/xuong-kiem.exe co crates/xuong-mat",
+  "scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad",
+]

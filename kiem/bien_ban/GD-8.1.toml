@@ -1,0 +1,95 @@
+id = "GD-8.1"
+vong = 4
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 12 (không phải tác giả). Dữ liệu GIẢ. Log/tệp thử: kiem/anh_moi/kiem_dot12/"
+chat_luong = "Mọi tiêu chí kế hoạch GD-8.1 đạt trên tầng giả; ảnh chuẩn đã duyệt và so thật."
+ly_do = "Người dùng duyệt ảnh chuẩn: \"Duyệt cả 13\" (2026-12-12, trả lời câu điều phối hỏi \"Bạn duyệt 13 ảnh vừa gửi làm ảnh chuẩn chứ?\"); ghi chú kèm: ảnh tóc sợi còn là khối đều chưa có lọn. Ảnh chuẩn kiem/anh_chuan/gd/gd_8_1_kich_ban_gia.bmp sha256 47277fae3ea4ad555f428c615190204ea5ddc1dfe50c7d2009ce3551364a9a8d (trùng byte gd_8_1_kich_ban_gia_v2.bmp trước và sau test). Tiêu chí (06_xem_giao_dien.md dòng GD-8.1): (1) kịch bản mở mẫu → kéo 3 thanh → đổi tóc → hoàn tác 3 → lưu → mở lại → chụp: kich_ban.rs chạy đủ 6 bước, 0 lỗi nhật ký — ĐẠT; (2) DuAn cuối == mong đợi (assert_eq trước lưu và sau mở lại) — ĐẠT; (3) ảnh lệch ảnh chuẩn ≤ 0,5 %: kich_ban đo 0,0863 %; test kiểm độc lập (kiem_gd_8_1.rs::anh_chuan_da_duyet_cham_dung_du_an_va_phan_chung, dựng DuAn mong đợi riêng) cũng 0,0863 %; phản chứng DuAn khác (Chiều cao 0,9, Cân nặng -0,6) lệch 5,0832 % > 0,5 % nên so ảnh phân biệt được — ĐẠT; (4) ≤ 20 s: 3,37 s (kich_ban), 0,53 s (kiem_gd_8_1) — ĐẠT; (5) file xuong-app/tests/kich_ban.rs — ĐẠT. Cổng GD-8.1 (kich_ban + kiem_gd_8_1 + kiem_gd_7_1 + kiem_gd_7_5) ĐẠT 8,3 s trong cong --mien gd."
+lenh = [
+  "cargo test -p xuong-app --offline --test kich_ban --test kiem_gd_8_1 -- --nocapture --test-threads=1 (4 test ok)",
+  "target/debug/xuong-kiem.exe cong --goc D:/single-person-v4/xuong --mien gd → 26 ĐẠT, GD-2.3 trượt do máy tải, chạy riêng ĐẠT 17,1 s → 27/27",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "Kịch bản chạy trên TẦNG GIẢ (--gia) và ảnh chuẩn là cảnh giả (ống giả), đúng thứ người dùng đã duyệt; tầng thật GD-7.1/7.5 đạt ở biên bản riêng + cổng.",
+  "Lệch 0,0863 % khác 0 (ổn định hai lần chạy); trong ngưỡng.",
+  "Mô tả cổng trong gd.toml (mo_ta) còn nói \"ảnh chuẩn chưa được duyệt\" — chữ cũ, chỉ có tác giả/điều phối sửa.",
+]
+
+[so_do]
+ket_qua = "dat"
+lech_phan_tram = 0.0863
+lech_du_an_khac_phan_tram = 5.0832
+giay = 3.37
+
+[vong_3]
+id = "GD-8.1"
+vong = 3
+ket_luan = "truot"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 11 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot11/"
+chat_luong = "Cổng và test tầng giả đúng; phần ảnh chuẩn chưa được người dùng duyệt nên KHÔNG tự cho đạt phần ảnh (quy ước)."
+ly_do = "Chấm lại theo tiêu chí kế hoạch: (1) tầng giả: kiem_gd_8_1 + kich_ban của tác giả từng ĐẠT (đợt 6, 10); cổng ghi 'đạt' ngày 11/12 là cổng chạy, chưa phải duyệt ảnh. (2) Ảnh chuẩn gd_8_1_kich_ban_gia.bmp CHƯA được duyệt (kiem/anh_chuan/gd chưa có) → phần so ảnh không chấm. (3) Trên exe RELEASE mới (xuong-app.exe 11.350.016 byte, 07:37:59) chạy tay các bước tương đương (test chỉ chạy được trong tiến trình, không có đường exe): --gia --mo du_an.xuong.json (than Chiều cao 0,5 + Cân nặng 0,2 + toc_3) cửa sổ ẩn, XUONG_XEM_KHONG_VSYNC=1 (bắt buộc, không có thì cửa sổ ẩn treo), CO 640x400, THOAT_SAU 30k, DT 1/60, CHUP .png → mã 0, PNG thật; hai lần chạy trùng byte (sha256 f4626af9…); dự án mặc định ra ảnh khác (f8ca608c…). Lần chạy đầu của exe mới đôi khi treo (bị timeout 25 s) rồi lần sau thoát ~2 s. (4) Cổng --mien gd hiện đỏ vì khoá liên kết target\\debug\\xuong-app.exe (xem GD-7.6), chưa chạy lại được."
+lenh = [
+  "target/release/xuong-app.exe --gia --mo ... (cửa sổ ẩn, chụp png x2 trùng byte)",
+  "target/debug/xuong-kiem.exe cong --mien gd (đỏ vì khoá liên kết)"
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "Chờ duyệt ảnh chuẩn GD-8.1; tầng thật GD-7.1/7.5 ghi ở biên bản tương ứng."
+]
+
+[vong_3.so_do]
+png_hai_lan_trung_byte = "co"
+anh_chuan = "chua duyet"
+
+
+[vong_2]
+vong = 2
+ket_luan = "truot"
+ngay = "2026-12-11"
+nguoi_kiem = """
+agent kiểm độc lập đợt 6 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot6_ve_{a,b,c}.rs, xuong-app/tests/kiem_dot6_app.rs, xuong-bang/tests/kiem_dot6_bang.rs. Ảnh/log: kiem/anh_moi/kiem_dot6/.
+"""
+chat_luong = """
+Cổng đã sửa đúng.
+"""
+ly_do = """
+Cổng GD-8.1 nay TRƯỢT đúng: 'target/debug/xuong-kiem.exe cong --muc GD-8.1' → '1 TRƯỢT … mã thoát 101' (thiếu test kiem_gd_7_1/7_5, 0,37 s). Ảnh gd_8_1_kich_ban_gia_v2.bmp: vẫn ống giả (chưa nhân vật thật), nay có nền dải, sàn và bóng đổ; chưa duyệt được làm ảnh chuẩn.
+"""
+lenh = [
+  "target/debug/xuong-kiem.exe cong --muc GD-8.1",
+  "  GD-8.1 [TRƯỢT]: mã thoát 101",
+]
+ghi_chu = "Vòng cũ giữ trong [vong_1] trở xuống. Cổng đợt 6: xem 28/32 đạt, gd 18/27 đạt."
+
+[vong_2.so_do]
+cong_gd_8_1="truot đúng"
+
+[vong_1]
+id = "GD-8.1"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Test của tôi: crates/xuong-app/tests/kiem_gd_8_1.rs (2 test, ~150 dòng); chạy kèm tests/kich_ban.rs của tác giả. LÝ DO TRƯỢT: chờ miền khác — kịch bản tiêu chí 'mở mẫu → kéo 3 thanh → đổi tóc → hoàn tác 3 → lưu → mở lại → chụp, so ảnh chuẩn ≤ 0,5 %' phụ thuộc GD-7.1 (tầng thân thật) + GD-7.5 (tóc/vải thật) chưa làm, và ảnh chuẩn gd_8_1_kich_ban_gia.bmp CHƯA được duyệt (ứng viên cho_duyet/gd_8_1_kich_ban_gia.bmp). Không nới tiêu chí."
+chat_luong = "Tốt cho phần đã có: vỏ app tách ung_dung_luu/phat/thoat 60–110 dòng, dựng bằng dung_app_tai (đường thật của bin: hook panic, nhật ký tệp, tự lưu, thư mục dự án)."
+ly_do = """
+Phần TẦNG GIẢ (đã kiểm, đạt): kịch bản KHÁC tác giả — kéo Chiều cao (7 bước) + Cơ bắp (5 bước), chọn tóc + clip, hoàn tác 2 rồi làm lại 1, Ctrl+S, kéo thêm Tuổi, Ctrl+S lần 2 → GHI ĐÈ đúng tệp (thư mục chỉ có 1 tệp .xuong.json), lưu thêm vào đường có dấu + khoảng trắng ('thư mục có dấu/dự án số 1.xuong.json'); mở lại bằng đường của bin (--mo) cả hai tệp → DuAn == lúc lưu, lịch sử trống (so_buoc_lui = 0), 0 lỗi, hoàn tác sau khi mở → false; kịch bản 0,30 s (≤ 20 s). Tệp hỏng/thiếu: mở bị từ chối, DuAn cũ nguyên, lỗi vào nhật ký; --mo tệp hỏng khi khởi động → app vẫn dựng với DuAn mặc định; thoát: dự án bẩn → tự lưu đúng 1 tệp, gọi thoat() lần 2 → None, drop() không thêm tệp.
+Tác giả: tests/kich_ban.rs ok (35 khung UI, 1,59 s; ảnh mở lại vs dựng trực tiếp lệch 0,0000 %; chưa có ảnh chuẩn → chỉ cảnh báo). Ảnh ứng viên (đã xem qua bản PNG chuyển đổi): một ống (tầng giả) trên nền trời + sàn lưới cũ, có vài đoạn xương vàng; ống bị cắt đáy — là hình giả, không phản ánh nhân vật thật.
+"""
+lenh = [
+  "cargo test --offline -p xuong-app --test kiem_gd_8_1 --test kich_ban -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  kich_ban: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.60s",
+  "  kiem_gd_8_1: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s",
+]
+ghi_chu = """
+- Cổng gd.toml GD-8.1 chỉ chạy `--test kich_ban` (chưa có kiem_gd_8_1) và sẽ ĐẠT dù mục chờ tầng thật; đề nghị thêm `--test kiem_gd_8_1` hoặc chỉnh mô tả cổng. Thư mục thử ở %TEMP% (kiem_gd_8_1 ...), không xoá.
+"""
+
+[vong_1.so_do]
+kich_ban_tang_gia_giay = 0.3
+luu_2_lan_so_tep = 1
+mo_lai_lich_su = "trống"
+tep_hong = "giữ dự án cũ + nhật ký lỗi"

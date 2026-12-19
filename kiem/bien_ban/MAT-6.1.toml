@@ -1,0 +1,1025 @@
+id = "MAT-6.1"
+vong = 5
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat (không đổi mã; chỉ sửa lệnh cổng trong kiem/cong/mat.toml)"
+ngay = "2026-12-14"
+nguoi_kiem = "nguoi_chan_doan (chẩn đoán cổng MAT-6.1 trượt ngày 2026-12-13; KHÔNG phải kiểm viên chính thức, ghi theo lệnh điều phối)"
+ghi_chu = '''
+Chẩn đoán: cổng MAT-6.1 trượt (mã 101) KHÔNG phải do nhạy tải máy, KHÔNG phải hồi quy mã. Cổng chạy bản debug (lệnh thiếu --release) nên assert thời gian `tong_s <= 10 s` (khop_l3_that.rs:177) đỏ; độ chính xác 24/24 không đổi. Ngưỡng 10 s và test không đổi.
+Câu MAT-Q2 ("chạy <= 10 s" tính song song hay một luồng) VẪN TREO: test hiện chấm theo song song; người chẩn đoán không quyết.
+Bảng chạy (XUONG_VANG_BAT_BUOC=1, --nocapture; tải = số tiến trình cargo/rustc / %CPU lúc bắt đầu):
+- debug lần 1: tải 5 / 44%; mã 101; song song 36,63 s; một luồng 105,90 s; 24/24; đỏ khop_l3_that (chậm quá 10 s)
+- debug lần 2: tải 0 / 1%; mã 101; song song 35,82 s; một luồng 104,41 s; 24/24; đỏ như trên
+- debug lần 3: tải 0 / 4%; mã 101; song song 36,04 s; một luồng 106,58 s; 24/24; đỏ như trên
+- release lần 4: tải 2 / 100%; mã 0; song song 1,53 s; một luồng 4,34 s; 24/24
+- release lần 5: tải 0 / 0%; mã 0; song song 1,53 s; một luồng 4,27 s; 24/24
+Số chính xác (debug và release giống hệt, trùng biên bản vòng 4): mouthSmileLeft/Right max da 2,038, RMS 0,683, rò 1,884; mouthPucker max da 2,076, RMS 0,709; khối răng dời 0,000; Kabsch răng 0,000. Lệnh `--lib -- khop` 11/11 đạt.
+Hồi quy mã: không thấy. giai_khop.rs/bai_khop.rs sửa lần cuối 2026-12-12 01:16, khop_l3_that.rs 01:45, đều trước biên bản vòng 4 (10:57). Đợt 20 (xuong-mat-vung ham*.rs) chỉ là dev-dependency, test 6.1 không dùng.
+SỬA LỆNH CỔNG (người chẩn đoán, theo lệnh điều phối): kiem/cong/mat.toml MAT-6.1 thêm --release vào cả hai lệnh cargo + một câu mo_ta; chạy lại đúng lệnh cổng mới: mã thoát 0 (khop_l3_that 1 passed 8,31 s; --lib khop 11 passed). Bản sao lưu trước khi sửa: scratchpad/mat61/bak/. Dòng `tang = "cham"` giữ nguyên (chưa đo lại tầng, việc của KIEM-4.2).
+'''
+tieu_chi = '''
+Như vòng 4 (04_mat.md dòng MAT-6.1); không đổi ngưỡng.
+'''
+ly_do = '''
+Đạt: lệnh cổng mới (--release) mã 0; 24/24; song song 1,53 s (<= 10 s). Vòng này chỉ chẩn đoán + sửa lệnh cổng, không chạy lại kiểm độc lập.
+'''
+diem_chan = []
+diem_nen_sua = [
+  "MAT-Q2 vẫn treo: nếu hiểu '<= 10 s' là một luồng thì release 4,3 s vẫn đạt; debug thì không thể đạt.",
+]
+diem_cho_nguoi_dung = [
+  "MAT-Q2 (song song hay một luồng) chưa được chốt.",
+]
+lenh = '''cd D:/single-person-v4/xuong; XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-khop --offline --release --test khop_l3_that -- --nocapture (2 lần); cổng mới: cargo test -p xuong-mat-khop --offline --release --test khop_l3_that && cargo test -p xuong-mat-khop --offline --release --lib -- khop. Log scratchpad/mat61/lan1-3.log (debug), lan4_release.log, lan5_release.log, cong_moi.log.'''
+
+[vong_4]
+vong = 4
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (xuong-mat-khop/src/giai_khop.rs 149, bai_khop.rs 182 dòng (<= 300); hàm dài nhất 46 dòng (giai_tu); 0 unsafe/todo!/unwrap/expect ở mã sản xuất; lib.rs 49 dòng chỉ mod + pub use)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot17 (ban chep 2026-12-12 06:16; scratchpad/kiem_dot17/ws)"
+ghi_chu = '''
+ĐẠT vòng 4 (đợt 17; vòng 3 TRƯỢT 22/24 ở [vong_3]). Chạy khop_l3_that (tác giả; 9,0 s) trên bản chép: 24/24 núm ĐẠT. Số (mm; đo ĐỘC LẬP với bộ giải: test tự áp lbs_gia rồi so TỪNG đỉnh da với nền + hình L3 đích, vùng đích |L3| >= 2 % max): max da lớn nhất mouthPucker 2,076, mouthSmileLeft/Right 2,038 (đợt 16: 3,149 — nguyên nhân trượt), mouthFrown 1,185, eyeBlink 1,331, browInnerUp 1,555, còn lại <= 1,362 (<= 3); RMS vùng đích lớn nhất 0,709 Pucker, Smile 0,683 (<= 1,0); lưới răng (lệch khỏi chuyển động cứng Kabsch từng thành phần) 0,000 mm cả trên lẫn dưới (<= 0,05); khối răng dời 0,000 mm ở cả 24 núm (xương răng khoá); thời gian khớp 24 núm: song song (24 luồng) 1,75 s, một luồng 4,79 s (<= 10 s); song song == một luồng bit-giống (assert trong test).
+XÁC MINH KHÔNG LÁCH CHẤM (câu hỏi điều phối): (1) thay đổi mã chỉ ở giai_khop::diem (dùng sai_so_chinh_duoc thay cho sai_so — bỏ qua đỉnh không nghe xương nào khi so các nghiệm) + bai_khop::sai_so_loc; hàm CHỌN NGHIỆM, không đổi cách đo. (2) test khop_l3_that so với bản đợt 16: chỉ thêm các dòng println "DO ..." và đổi chữ trong thông báo assert; ngưỡng RMS 1,0 / max 3,0 / cứng 0,05 / 10 s / doi_rang 1e-3 KHÔNG đổi; phép đo do_nut không gọi sai_so của bộ giải. (3) Cột "maxMọi" (mọi đỉnh, kể cả đỉnh không chỉnh được như lưới răng/lưỡi có delta L3 không cứng) GIỐNG HỆT đợt 16: Smile 9,134, Pucker 6,021, Frown 4,837 mm — đó là lệch hằng không phụ thuộc nghiệm, đúng như comment của tác giả; số đo của test trên đỉnh da không bị lọc. (4) Đánh đổi có thật (minimax): Smile RMS da 0,540 -> 0,683, rò da (dời ngoài vùng đích) 1,321 -> 1,884 mm, Pucker max 2,381 -> 2,076 / RMS 0,715 -> 0,709: lời 6.1 không có ngưỡng rò; RMS vẫn <= 1,0.
+Kéo theo: 6.2 (sua_that 24/24) và 7.1 (tron_that) chạy lại, xem biên bản của hai mục đó. NenGo: lớp nền gỡ cài: đường L3 mọi núm = 0 lệch lưới đã gỡ 3,7e-9 m (<= 1e-6; tron_that) — khớp 6.1 chạy trên lưới GỐC (so golden) như cũ, lưới đã gỡ chỉ qua lớp nền cố định.
+Xác nhận lại đợt 18 (không vòng mới; lượt test chung scratchpad/test_dot18 + do_mat, bản chép 2026-12-12 10:23): do_mat dòng MAT-6.1 ĐẠT: khop_l3_nut_dat 24/24; Smile max da 2,038 (<= 3), RMS 0,683 (<= 1,0); giống hệt đợt 17; khop 5,23 s một luồng / 1,86 s song song. Đường L3 qua BoTron (đổi biến): Smile max 0,010 mm.
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-6.1: 24 núm có L3: chỉ xương, chấm trên đỉnh DA: RMS <= 1,0 mm trên vùng đích (|L3| >= 2 % max), max <= 3 mm so với L3; lưới răng kiểm cứng <= 0,05 mm; xương răng khoá; chạy <= 10 s (thời gian song song).
+'''
+ly_do = '''
+ĐẠT 24/24: max da lớn nhất 2,076 mm (Smile 2,038; <= 3), RMS lớn nhất 0,709 (<= 1,0), răng cứng 0,000 (<= 0,05), khối răng dời 0,000, 1,75 s song song (<= 10 s). Sửa chỉ ở hàm chọn nghiệm `diem`; test và ngưỡng không đổi; đo độc lập với bộ giải.
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Rò da Smile tăng 1,321 -> 1,884 mm và RMS 0,540 -> 0,683 (đánh đổi minimax); nếu sau này đặt ngưỡng rò cho 6.1 thì phải xem lại.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 06:16 (scratchpad/kiem_dot17/ws = xuong/crates hiện tại + mã đo riêng); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot17/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng đợt 17: kiem_dot17/b (kb.exe: hh.rs hình học riêng — khoảng cách điểm–tam giác Ericson, dấu chẵn lẻ 3 tia, cắt đoạn–tam giác Möller, khe cột 1 mm; lệnh xuyen/khe/dada/tong/nhin/xau; env NGAU/NN/SEED/NHO/NGHIA/SC); xuong-mat-khop/tests/kiem17_phoi.rs (bộ đếm cặp cạnh–tam giác riêng kiem16_do.inc; lưới MOC ∪ {1/16,1/8,3/16,5/16,5/8,15/16} + 48 điểm ngẫu nhiên mỗi combo + giãn núm đơn 52 núm × 8 mức + trộn xấu nhất), kiem17_thap.rs (điểm w < 0,125), kiem16_nuong.rs (7.2), xuong-mat-song/tests/kiem16_viseme.rs, xuong-mat-vung/tests/kiem12_a/b, kiem13_ma, kiem15_c/go, kiem16_f. Log scratchpad/kiem_dot17/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot17/t_khop_that.log, t_tron.log"
+
+
+[vong_3]
+id = "MAT-6.1"
+vong = 3
+ket_qua = "dat_22_24_giao_MAT-6.2"
+ket_luan = "truot"
+ghi_chu = "đạt 22/24; phần dư hai núm cười giao MAT-6.2 (max da Smile L/R 3,152 mm > 3)"
+chat_luong = "dat"
+ngay = "2026-12-10"
+ket_luan_rang_duoc_doi = "dat_24_24_tren_da_nhung_rang_truot_cung_khong_dung_duoc"
+ket_luan_rang_khoa = "dat_22_24_smile_da_3_152_giao_MAT-6.2"
+tieu_chi = "Theo quyết định điều phối (khoá xương răng) và lời tiêu chuẩn mới trong 04_mat.md: 24 núm có L3, chỉ xương; chấm trên đỉnh DA (mảnh loại 0): max <= 3 mm so với L3 (mặt gốc), RMS <= 1,0 mm trên vùng đích (|L3| >= 2 % max); lưới răng kiểm cứng: lệch khỏi chuyển động cứng (Kabsch từng thành phần liên thông) <= 0,05 mm; xương răng khoá: khối răng KHÔNG dời ở núm không có hàm (24 núm L3 không núm nào có hàm); thời gian cả 24 núm chấm theo SONG SONG <= 10 s."
+
+ly_do = """
+KẾT LUẬN: ĐẠT 22/24, phần dư (mouthSmileLeft/Right da 3,152 mm > 3) GIAO MAT-6.2 (hình sửa), đúng như điều phối đã nói; test khop_l3_that ĐỎ có chủ ý (thông báo 'đạt 22/24 ... phần dư giao MAT-6.2') là đúng thiết kế, không phải lỗi. Không còn câu 'cho_quyet': điều phối đã chốt KHOÁ xương răng.
+
+Đo ĐỘC LẬP: mã riêng kiem_v4/b61/src/kt5b.rs (bản kt5 vòng 2 sửa VaoTrongSo.manh và mặt nạ xương được dời do TÔI tự dựng theo gốc tên 'teeth', không gọi duoc_doi_khoa_rang của tác giả) xuất dịch chuyển LBS tự viết f64 (không dùng lbs_gia / do_nut của bộ giải); phân tích bằng Python pt61v.py (kiem_v4): mảnh da/răng theo mat_vat_lieu (loại 0 da, 2 răng), Kabsch từng thành phần liên thông, vùng đích |L3| >= 2 % max. Hai phương án trên CÙNG crate gốc, chỉ đổi mặt nạ duoc_doi: LOCK=1 khoá (175/231 xương được dời, 2 xương teeth.* khoá) và LOCK=0 răng được dời (177/231).
+
+(1)+(2) BẢNG 24 NÚM (mm): xem hai mảng bang_khoa_rang và bang_rang_duoc_doi cuối; tóm tắt:
+PHƯƠNG ÁN KHOÁ (đang áp dụng): max da <= 3: 22/24 (Smile L/R 3,152 trượt 0,152; Pucker 2,381; Frown 1,426; lớn nhất còn lại 1,555 browInnerUp); RMS vùng đích da <= 1,0: 24/24 (lớn nhất Pucker 0,715; Smile 0,540); rò (dời ngoài vùng đích) da và mọi đỉnh lớn nhất 1,659 mm (Pucker), Smile 1,321; Kabsch răng trên/dưới 0,0000 mm ở 24/24; KHỐI RĂNG KHÔNG TRƯỢT: dời lớn nhất của mọi đỉnh răng = 0,000000 mm ở cả 24 núm (đo f64, không phải dung sai 1 um); max mọi đỉnh (kể cả lợi/răng) Smile 9,134, Pucker 6,021, Frown 4,837 là sai khác L3 trên lưới răng (hình L3 làm răng biến dạng không cứng, KHÔNG chấm, đúng như vòng 2). Số tác giả (3,152; 2,381; 1,426; răng dời <= 4e-6 mm) tái lập: dời răng của tôi 0 (tác giả đo f32 qua lbs_gia).
+PHƯƠNG ÁN RĂNG ĐƯỢC DỜI: max da <= 3: 24/24 (Smile 1,985; Pucker 1,545; Frown 1,208); RMS da 24/24 (lớn nhất Pucker 0,799); Kabsch răng 0,0001 mm (răng cứng); NHƯNG khối răng TRƯỢT cứng: dời khối răng trên/dưới Smile 3,598 / 4,765 mm, Pucker 3,045 / 2,879, Frown 2,096 / 2,566; các núm không động răng 0; rò mọi đỉnh 4,492 (Smile, đỉnh răng) so rò da 1,855. Số tác giả 3,6 / 4,8, Pucker ~3, Frown ~2,5 tái lập.
+=> Đổi chác (đã quyết khoá): khoá làm da Smile xấu đi 1,985 -> 3,152 mm (bộ giải không còn dùng xương răng để bù da), đổi lấy răng đứng yên đúng (không trượt 3,6–4,8 mm trong lúc cười).
+
+(3) MAT-4.4 kiểm lại (kt44n, các phần a–e): KHÔNG ĐỔI so [sua_nho_2]: tổng hàng lệch 1 tối đa 4,563e-8 sau cắt; ảnh hưởng tối đa 8 (trước cắt 22); 1 870 đỉnh bị cắt; mất khi cắt 8 quần thể 15 751 đỉnh đầu trung bình 0,339 % (vùng tác giả 16 526: 0,323 %), tệ nhất 12,01 %; da mặt 5 248: 1,018 %; da có nhóm mặt 4 199: 1,273 %; 0/5 248 đỉnh da mặt có trọng số cổ (đỉnh cổ cao nhất y = 1541,73 mm, 15,5 mm dưới môi dưới theo xương môi); đối xứng da mặt max 0,0094; hàm quay 15°: cạnh miệng 2 142 cạnh > 1 mm 221, > 3 mm 6, max 3,72 mm; cằm p50 1,890, p95 8,913, max 9,204 mm (96/118 > 0,05 mm) — từng số giống hệt log vòng sửa nhỏ 2. Báo cáo mới có thêm so_dinh_cung = 8 075 (đúng số tác giả). Số '527 đỉnh đổi' của tác giả CHƯA kiểm riêng (chỉ kiểm: các tiêu chí MAT-4.4 không đổi). Luật rang_cung CÓ phải luật chung: mảnh da = mảnh có đỉnh có cạnh da (theo cạnh, không theo chỉ số), mảnh không phải da mà xương rigify có tổng trọng số lớn nhất là xương gốc tên 'teeth' thì mọi đỉnh nghe một xương trọng số 1; không chỉ số đỉnh/toạ độ; phụ thuộc quy ước tên 'teeth' (hằng GOC_RANG) và mảnh lưới. Trường manh lấy từ ĐẦU VÀO VaoTrongSo.manh (caller; test thật lấy từ mat_vat_lieu.ra.manh_dinh, nguồn NGUON), không từ hàm trọng số. Đầu vào xấu (mã kiem_v4/b61/src/kt61x.rs, không panic ở 8 ca): manh ngắn hơn 1 / dài hơn 1 / rỗng -> Err(KichThuoc); toàn 0, u32::MAX, id lớn, mỗi đỉnh một mảnh, hoán đổi mảnh da -> Ok (7 758–10 097 đỉnh cứng tuỳ cách chia; kết quả đúng luật 'mảnh da theo cạnh').
+
+(4) Thời gian (release, 24 luồng, máy còn agent khác chạy): KHOÁ song song 1,710 / 1,716 / 1,716 s (trung vị 1,716; tác giả 1,80), một luồng ép gương 4,87 / 4,82 / 4,84 s, giải riêng tuần tự 24 núm không gương 7,60 s; RĂNG ĐƯỢC DỜI song song 2,04 s (một luồng 5,40; riêng 8,59). Test khop_l3_that tự đo 1,96 s song song, 5,54 s một luồng. Tất định: khop_nhieu hai lần bằng nhau, song song == 1 luồng == 3 luồng từng bit (cả hai phương án). Đều <= 10 s.
+
+(5) Lời tiêu chuẩn MAT-6.1 trong 04_mat.md (dòng 134) khớp quyết định: chấm trên đỉnh DA, RMS <= 1,0 vùng đích (|L3| >= 2 % max), max <= 3 mm so với L3, Kabsch răng <= 0,05, xương răng khoá (khối răng không dời ở núm không có hàm), <= 10 s song song. Test khop_l3_that chấm đúng thế: la_da theo mảnh loại 0 từ dữ liệu vật liệu (không từ hàm trọng số), thành phần răng theo loại 2, vùng đích |L3| >= 2 % max, rò, Kabsch <= 0,05 (CUNG_MM), khối răng dời <= 1 um (DOI_RANG_MM) cho mọi núm, thời gian song song <= 10 s, so sánh song song == một luồng, assert cuối đạt 24/24 (đỏ có chủ ý ở 22/24, thông báo giao MAT-6.2). Điểm yếu nhỏ: dung sai khối răng 1 um (đo thật 0), có thể siết = 0 hoặc 1e-9.
+
+(6) chat_luong: xuong-mat-xuong 37 file / xuong-mat-khop 17 file (src + tests): lớn nhất 207 dòng (trong_so_mat_thu.rs) / 180 (khop_l3_thu.rs); 0 file > 300; 0 unsafe / todo! / unwrap / expect ở mã sản xuất; hàm: chỉ một hàm test 107 dòng (tests/trong_so_that.rs::trong_so_that, > 100; điểm nhỏ). rang_cung.rs 94 dòng, khoa_rang.rs 22 dòng, khop_vung.rs 78 dòng. Test chạy tại chỗ: xuong-mat-xuong 47 unit + 5 test dữ liệu thật passed; xuong-mat-khop 17 unit passed; khop_l3_that FAILED có chủ ý (22/24, trượt ['mouthSmileLeft','mouthSmileRight']).
+"""
+
+diem_chan = []
+
+diem_nen_sua = [
+  "khop_l3_that: siết dung sai khối răng (hiện 1 um, đo thật 0).",
+  "tests/trong_so_that.rs có hàm test 107 dòng (> 100).",
+  "Smile da 3,152 mm: phần dư 0,152 mm giao MAT-6.2 (hình sửa); lưu ý khoá răng làm da Smile xấu đi từ 1,985 (răng được dời) lên 3,152.",
+]
+
+diem_cho_nguoi_dung = []
+
+lenh = [
+  "cd scratchpad/kiem_v4/b61 && CARGO_TARGET_DIR=../tgt_b61 cargo build --release --offline ; LOCK=1|0 ../tgt_b61/release/kt5b.exe <thu_muc_ra> ; python ../pt61v.py <thu_muc_ra>",
+  "kt44n.exe a|b|c|d|e (MAT-4.4) ; kt61x.exe (đầu vào xấu manh)",
+  "cd D:/single-person-v4/xuong && cargo test --release --offline -p xuong-mat-xuong ; cargo test --release --offline -p xuong-mat-khop",
+]
+
+[vong_3.so_do]
+phuong_an_khoa = "22/24 (max da), 24/24 (RMS da), Kabsch 0,0000, khối răng dời 0,000000 mm, song song 1,72 s"
+phuong_an_rang_duoc_doi = "24/24 (max da 1,986), nhưng khối răng trượt Smile 3,6/4,8 mm, Pucker ~3, Frown ~2,5; song song 2,04 s"
+
+bang_khoa_rang = [
+  "eyeBlinkLeft: maxDA 1.331; RMS vung dich da 0.575; ro da 1.106 / moi dinh 1.106; max moi dinh 1.331; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "eyeSquintLeft: maxDA 0.773; RMS vung dich da 0.355; ro da 0.706 / moi dinh 0.706; max moi dinh 0.773; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "eyeWideLeft: maxDA 0.940; RMS vung dich da 0.326; ro da 0.734 / moi dinh 0.734; max moi dinh 0.940; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "eyeBlinkRight: maxDA 1.331; RMS vung dich da 0.575; ro da 1.106 / moi dinh 1.106; max moi dinh 1.331; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "eyeSquintRight: maxDA 0.773; RMS vung dich da 0.355; ro da 0.706 / moi dinh 0.706; max moi dinh 0.773; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "eyeWideRight: maxDA 0.940; RMS vung dich da 0.326; ro da 0.734 / moi dinh 0.734; max moi dinh 0.940; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthPucker: maxDA 2.381; RMS vung dich da 0.715; ro da 1.659 / moi dinh 1.659; max moi dinh 6.021; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthSmileLeft: maxDA 3.152; RMS vung dich da 0.540; ro da 1.321 / moi dinh 1.321; max moi dinh 9.134; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthSmileRight: maxDA 3.152; RMS vung dich da 0.540; ro da 1.321 / moi dinh 1.321; max moi dinh 9.134; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthFrownLeft: maxDA 1.426; RMS vung dich da 0.324; ro da 1.358 / moi dinh 1.358; max moi dinh 4.837; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthFrownRight: maxDA 1.426; RMS vung dich da 0.324; ro da 1.358 / moi dinh 1.358; max moi dinh 4.837; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthLowerDownLeft: maxDA 0.658; RMS vung dich da 0.261; ro da 0.607 / moi dinh 0.607; max moi dinh 0.658; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthLowerDownRight: maxDA 0.658; RMS vung dich da 0.261; ro da 0.607 / moi dinh 0.607; max moi dinh 0.658; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthUpperUpLeft: maxDA 1.043; RMS vung dich da 0.274; ro da 0.354 / moi dinh 0.354; max moi dinh 1.347; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthUpperUpRight: maxDA 1.043; RMS vung dich da 0.274; ro da 0.354 / moi dinh 0.354; max moi dinh 1.347; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "browDownLeft: maxDA 1.362; RMS vung dich da 0.429; ro da 0.823 / moi dinh 0.823; max moi dinh 1.362; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "browDownRight: maxDA 1.362; RMS vung dich da 0.429; ro da 0.823 / moi dinh 0.823; max moi dinh 1.362; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "browInnerUp: maxDA 1.555; RMS vung dich da 0.589; ro da 0.922 / moi dinh 0.922; max moi dinh 1.555; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "browOuterUpLeft: maxDA 1.313; RMS vung dich da 0.478; ro da 0.781 / moi dinh 0.781; max moi dinh 1.313; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "browOuterUpRight: maxDA 1.313; RMS vung dich da 0.478; ro da 0.781 / moi dinh 0.781; max moi dinh 1.313; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "cheekSquintLeft: maxDA 1.267; RMS vung dich da 0.510; ro da 0.675 / moi dinh 0.675; max moi dinh 1.267; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "cheekSquintRight: maxDA 1.267; RMS vung dich da 0.510; ro da 0.675 / moi dinh 0.675; max moi dinh 1.267; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "noseSneerLeft: maxDA 1.140; RMS vung dich da 0.381; ro da 0.922 / moi dinh 0.922; max moi dinh 1.140; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "noseSneerRight: maxDA 1.140; RMS vung dich da 0.381; ro da 0.922 / moi dinh 0.922; max moi dinh 1.140; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+]
+
+bang_rang_duoc_doi = [
+  "eyeBlinkLeft: maxDA 1.331; RMS vung dich da 0.575; ro da 1.106 / moi dinh 1.106; max moi dinh 1.331; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "eyeSquintLeft: maxDA 0.773; RMS vung dich da 0.355; ro da 0.706 / moi dinh 0.706; max moi dinh 0.773; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "eyeWideLeft: maxDA 0.940; RMS vung dich da 0.326; ro da 0.734 / moi dinh 0.734; max moi dinh 0.940; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "eyeBlinkRight: maxDA 1.331; RMS vung dich da 0.575; ro da 1.106 / moi dinh 1.106; max moi dinh 1.331; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "eyeSquintRight: maxDA 0.773; RMS vung dich da 0.355; ro da 0.706 / moi dinh 0.706; max moi dinh 0.773; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "eyeWideRight: maxDA 0.940; RMS vung dich da 0.326; ro da 0.734 / moi dinh 0.734; max moi dinh 0.940; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthPucker: maxDA 1.545; RMS vung dich da 0.799; ro da 1.203 / moi dinh 3.045; max moi dinh 4.721; Kabsch rang tren/duoi 0.0001/0.0001; doi khoi rang tren/duoi 3.045286/2.879142 mm",
+  "mouthSmileLeft: maxDA 1.985; RMS vung dich da 0.700; ro da 1.855 / moi dinh 4.492; max moi dinh 4.617; Kabsch rang tren/duoi 0.0001/0.0001; doi khoi rang tren/duoi 3.597578/4.764797 mm",
+  "mouthSmileRight: maxDA 1.986; RMS vung dich da 0.700; ro da 1.855 / moi dinh 4.492; max moi dinh 4.618; Kabsch rang tren/duoi 0.0001/0.0001; doi khoi rang tren/duoi 3.597578/4.764797 mm",
+  "mouthFrownLeft: maxDA 1.208; RMS vung dich da 0.425; ro da 1.191 / moi dinh 2.419; max moi dinh 2.494; Kabsch rang tren/duoi 0.0001/0.0001; doi khoi rang tren/duoi 2.095648/2.565662 mm",
+  "mouthFrownRight: maxDA 1.208; RMS vung dich da 0.425; ro da 1.191 / moi dinh 2.419; max moi dinh 2.494; Kabsch rang tren/duoi 0.0001/0.0001; doi khoi rang tren/duoi 2.095648/2.565662 mm",
+  "mouthLowerDownLeft: maxDA 0.658; RMS vung dich da 0.261; ro da 0.607 / moi dinh 0.607; max moi dinh 0.658; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthLowerDownRight: maxDA 0.658; RMS vung dich da 0.261; ro da 0.607 / moi dinh 0.607; max moi dinh 0.658; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthUpperUpLeft: maxDA 1.043; RMS vung dich da 0.274; ro da 0.354 / moi dinh 0.354; max moi dinh 1.347; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "mouthUpperUpRight: maxDA 1.043; RMS vung dich da 0.274; ro da 0.354 / moi dinh 0.354; max moi dinh 1.347; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "browDownLeft: maxDA 1.362; RMS vung dich da 0.429; ro da 0.823 / moi dinh 0.823; max moi dinh 1.362; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "browDownRight: maxDA 1.362; RMS vung dich da 0.429; ro da 0.823 / moi dinh 0.823; max moi dinh 1.362; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "browInnerUp: maxDA 1.555; RMS vung dich da 0.589; ro da 0.922 / moi dinh 0.922; max moi dinh 1.555; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "browOuterUpLeft: maxDA 1.313; RMS vung dich da 0.478; ro da 0.781 / moi dinh 0.781; max moi dinh 1.313; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "browOuterUpRight: maxDA 1.313; RMS vung dich da 0.478; ro da 0.781 / moi dinh 0.781; max moi dinh 1.313; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "cheekSquintLeft: maxDA 1.267; RMS vung dich da 0.510; ro da 0.675 / moi dinh 0.675; max moi dinh 1.267; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "cheekSquintRight: maxDA 1.267; RMS vung dich da 0.510; ro da 0.675 / moi dinh 0.675; max moi dinh 1.267; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "noseSneerLeft: maxDA 1.140; RMS vung dich da 0.381; ro da 0.922 / moi dinh 0.922; max moi dinh 1.140; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+  "noseSneerRight: maxDA 1.140; RMS vung dich da 0.381; ro da 0.922 / moi dinh 0.922; max moi dinh 1.140; Kabsch rang tren/duoi 0.0000/0.0000; doi khoi rang tren/duoi 0.000000/0.000000 mm",
+]
+
+[vong_2]
+vong = 2
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-10"
+tieu_chi = "HIỆN HÀNH (không đổi): 24 núm có L3, chỉ xương, RMS vùng đích ≤ 1,0 mm, max trên MỌI đỉnh ≤ 3 mm so với L3 (mặt gốc); chạy ≤ 10 s (chấm theo song song). Vòng 2 sau lượt sửa núm cười (luật 'xương teeth*/tongue* không lái đỉnh da', ép nghiệm gương L/R, nang_ngoai = 1,5). Mục vẫn chưa đủ điều kiện (vùng 5.1–5.6 chưa gộp xong)."
+
+ly_do = """
+TRƯỢT theo tiêu chí hiện hành: 22/24 núm đạt; mouthSmileLeft và mouthSmileRight KHÔNG đạt max ≤ 3 mm (4,052 mm cả hai; trước 4,071 / 4,085). RMS vùng đích nay đạt cả 24/24 (Smile 0,992 cả hai; trước 1,223 / 0,876). Hai núm cười nay GƯƠNG NHAU đúng (lat_guong): lệch L/R p95 0,0000 / max 0,147 mm (trước p95 1,542 / max 3,428).
+
+BA KHẲNG ĐỊNH CỦA TÁC GIẢ (đo bằng mã riêng kiem_dot5/new/src/kt5.rs: LBS tự viết f64, rồi Python pt61*.py; không dùng hàm đo của bộ giải; số tác giả được tái lập):
+(i) XÁC NHẬN: max 4,052 mm nằm trên lưới RĂNG, không phải da. Đỉnh tệ nhất v13760 (27,9; 1566,4; 45,3 mm) thuộc mảnh rang_duoi (lợi/răng dưới sát khoé miệng), |L3| 9,05 mm, đạt 5,06 mm, trọng số teeth 0,376 còn lại là xương môi/má. Theo mảnh: da 3,012; rang_tren 3,473; rang_duoi 4,052; lưỡi/mắt 0. Đỉnh lưới răng sai > 3 mm: 9; đỉnh da sai > 3 mm: 1.
+(ii) XÁC NHẬN: max trên DA = 3,012 mm (tác giả 3,01), VẪN > 3 mm (hơn 0,012 mm) nên 'chỉ da' cũng trượt sát ngưỡng ở nang_ngoai = 1,5. Với nang_ngoai = 1,0 (đổi qua TuyChonKhop, không sửa crate): max da 2,920 (khớp tác giả 2,92), RMS vùng 0,984 (chỉ da 0,837), max mọi đỉnh 4,033, rò 3,143 mm (mặc định 2,951). Tức nang_ngoai = 1 đưa Smile về ≤ 3 mm trên da nhưng tăng rò 0,19 mm; các núm khác ở nang_ngoai = 1 CHƯA đo (chỉ đo Smile/Frown) nên chưa kết luận cho 22 núm còn lại.
+(iii) XÁC NHẬN, và là đặc tính của DỮ LIỆU NGUỒN, không do cách nạp: hình mẫu L3 của Smile làm lưới răng biến dạng không cứng. Khớp biến đổi cứng tốt nhất (Kabsch, trên từng thành phần liên thông của lưới răng; phần dư = lệch của rest+L3 khỏi biến đổi cứng) cho hình mẫu L3 thuần: Smile rang_duoi max 8,904 / RMS 0,495 mm, rang_tren 6,923 / 0,263; Frown 4,782 / 0,236 và 3,904 / 0,111; Pucker 5,925 / 0,389 và 5,130 / 0,224; LowerDown 0,629; UpperUp 1,339; các núm mắt/mày/má/mũi 0. Chỉ 135/3 924 đỉnh răng dưới (3,4 %) có L3 ≠ 0 (62 đỉnh lệch cứng > 1 mm, x 9–31 mm, y 1553–1576 mm, tức vùng khoé miệng): L3 chỉ kéo phần lợi/răng sát môi theo da. Đỉnh lưới răng chỉ nghe xương răng (8 435 đỉnh): L3 dời tối đa 2,60 mm (khớp tác giả 2,6); đỉnh trộn xương răng với xương môi/má (216 đỉnh): L3 dời tới 9,13 mm (khớp tác giả 9,1) và lỗi giải 4,052 mm, RMS 1,41. Sau khớp: Smile Kabsch răng dưới 5,273 / 0,464 (nghiệm xương nhỏ hơn hình mẫu vì không theo hết biến dạng không cứng). Cách nạp đúng: L3 cộng thẳng delta nguồn vào lưới nghỉ (cùng chỉ số với bản vòng 1 đã tái lập).
+
+Thời gian (bản release, 24 luồng, máy ít việc hơn vòng 1): song song 0,998 / 0,994 / 0,978 s, trung vị 0,994 s (ĐẠT ≤ 10 s; tác giả 1,0–1,25). Một luồng có ép gương (khop_nhieu_luong ... 1): 3,04 / 3,11 / 2,90 s, trung vị 3,04. Một luồng giải riêng cả 24 núm (không gương, chon_xuong + khop_hinh): 4,87 / 4,59 / 4,72 s, trung vị 4,72 (vòng 1: 10,78 s do máy bận). Tất định: khop_nhieu 2 lần bằng nhau từng bit; song song == 1 luồng == 3 luồng từng bit (24/24).
+
+Test: xuong-mat-xuong 43 unit + 5 test dữ liệu thật passed (thường và XUONG_VANG_BAT_BUOC=1); xuong-mat-khop 16 unit passed; test dữ liệu thật khop_l3_that FAILED có chủ ý (22/24) ở cả hai chế độ.
+"""
+
+diem_chan = [
+  "(1) Tiêu chí hiện hành 'max mọi đỉnh ≤ 3 mm' trượt ở mouthSmileLeft/Right: 4,052 mm trên lưới răng dưới (da 3,012).",
+]
+
+diem_nen_sua = [
+  "Số liệu chuẩn bị tiêu chí mới 'chỉ DA' (ngưỡng giữ 3 mm / 1,0 mm), cả 24 núm: RMS vùng đích chỉ da ≤ 1,0: 24/24 (Smile 0,848; lớn nhất 0,848). Max chỉ da ≤ 3,0: 22/24 (Smile 3,012 trượt 0,012 mm ở nang_ngoai = 1,5; đạt 2,920 ở nang_ngoai = 1,0). Mọi núm còn lại max da ≤ 2,133 (Pucker). Nếu chọn A thì Smile CHƯA tự đạt: phải kèm nang_ngoai = 1 (hoặc luật khác) và đo lại 22 núm kia.",
+  "Số liệu cho phép kiểm 'lưới cứng vẫn cứng' (Kabsch từng thành phần răng/lưỡi/nhãn cầu/móng mắt, mm; ngưỡng dự kiến ≤ 0,05): 13/24 núm vượt 0,05 tuyệt đối (Pucker 3,370; Smile 5,273; Frown 2,501; LowerDown 0,836; UpperUp 1,234; cheekSquint 0,173; noseSneer 1,521; eyeSquint 0,007 đạt). Trong đó chỉ 6/24 (LowerDown L/R, noseSneer L/R, cheekSquint L/R) vượt hình mẫu L3 hơn 0,05 mm: noseSneer và cheekSquint có L3 cứng (0) mà nghiệm xương làm răng trên/dưới lệch 1,52 / 0,17 mm vì đỉnh lưới răng nghe xương da (216 đỉnh trộn). => ngưỡng 'tuyệt đối ≤ 0,05' không đạt được kể cả khi hình mẫu cứng; nên đo 'Kabsch(sau khớp) ≤ Kabsch(L3) + 0,05' (đạt 18/24) hoặc tách đỉnh trộn (cấm xương da lái đỉnh lưới răng, tức luật ngược lại với luật đã làm). Mắt (nhãn cầu, móng mắt): 0,000–0,007 mm, đạt.",
+  "Rò ngoài vùng đích (|L3| < 2 % mức lớn nhất; mm), tách da / lưới khác: lớn nhất Smile 2,070 / 2,951; Pucker 1,623 / 2,266; Frown 1,149 / 1,625 (4 446 đỉnh > 0,05 mm: nhiều nhất); các núm còn lại ≤ 1,106 mm. Luật mới giảm rò Smile trên mọi đỉnh (4,046 → 2,951 mm); phần rò da 2,070, phần rò lưới răng 2,951 mm.",
+  "Luật 'teeth*/tongue* không lái da' (MAT-4.4 sua_nho_2): hợp luật chung (theo gốc tên xương, theo đỉnh có cạnh da, không dính chỉ số đỉnh/toạ độ). Nhược điểm chỉ ở lưới răng (đỉnh không phải da) vẫn giữ trọng số cũ ở 216 đỉnh trộn, và 6 đỉnh nhãn 'da' nhưng không có cạnh da (nằm trong miệng, gần khoé, 0,32 teeth) không áp luật.",
+  "Test khop_l3_that vẫn đỏ có chủ ý; khi chốt phương án A cần đổi test sang tiêu chí mới (chỉ da + Kabsch), không để đỏ vĩnh viễn.",
+]
+
+diem_cho_nguoi_dung = [
+  "Phương án A (tiêu chí chỉ đo DA + kiểm lưới cứng) đã được người dùng chọn qua điều phối, kèm điều kiện: XÁC NHẬN max 4,05 nằm trên lưới răng (ĐÃ XÁC NHẬN) và L3 làm răng biến dạng không cứng (ĐÃ XÁC NHẬN). Nhưng với số vòng này: da max vẫn 3,012 (> 3) ở nang_ngoai = 1,5, nên nếu không nới ngưỡng thì MAT-6.1 chỉ ghi 'đạt 22/24, phần dư hai núm cười giao MAT-6.2' trừ khi dùng nang_ngoai = 1 (da 2,920, RMS 0,984) và đo lại 22 núm kia.",
+  "Ngưỡng kiểm 'lưới cứng ≤ 0,05 mm' tuyệt đối không đạt (13/24); cần chốt dạng tương đối so với L3 (xem diem_nen_sua).",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-xuong --offline --release ; cargo test -p xuong-mat-khop --offline --release ; lặp lại với XUONG_VANG_BAT_BUOC=1",
+  "cd scratchpad/kiem_dot5/new && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin kt5 --bin kt44n --bin kt44bn ; kt5.exe <thư mục ra> (xuất dịch chuyển LBS 24 núm, tính giờ, tất định, gương, đầu vào xấu)",
+  "python scratchpad/kiem_dot5/pt61.py ; pt61b.py ; pt61c.py ; pt61d.py (bảng 24 núm, tách mảnh da/răng/lưỡi/mắt, Kabsch từng thành phần liên thông, nang_ngoai 1 và 1,5, gương xương/đỉnh/núm)",
+  "bản 'cu' (bỏ luật teeth): scratchpad/kiem_dot5/mx_cu + cu/ ; kt44n_cu.exe e / dump.exe so sánh trọng số",
+]
+
+[vong_2.so_do]
+test_unit_mat_xuong = "43 passed; 5 test dữ liệu thật (doi_xung, duong, lop, rigify, trong_so) passed; thường và XUONG_VANG_BAT_BUOC=1"
+test_unit_mat_khop = "16 passed; khop_l3_that FAILED có chủ ý (22/24) cả hai chế độ"
+thoi_gian = "song song 0,998 / 0,994 / 0,978 s (trung vị 0,994); một luồng ép gương 3,04 / 3,11 / 2,90; một luồng giải riêng 4,87 / 4,59 / 4,72 (trung vị 4,72)"
+tat_dinh = "khop_nhieu 2 lần giống hệt; song song == 1 luồng == 3 luồng, từng bit"
+guong_xuong = "177/177 xương lớp mới có gương, đối hợp (gương của gương = chính nó), 13 xương tự gương (jaw, nose*, tongue*, teeth.B...); 143 theo tên đổi bên, 34 (moi.ngoai.*) khác tên nhưng đầu lệch gương ≤ 1,88 mm; trọng số qua gương trên 14 302 đỉnh có xương mặt: TV max 0,080, p99 0,0025, 104 đỉnh > 0,01, 12 đỉnh > 0,05 (do hoà hạng khi cắt 8)"
+guong_dinh = "36 030/36 030 đỉnh có gương, đối hợp, lệch vị trí max 0,00024 mm"
+doi_xung_LR = "dịch chuyển LBS so gương (p95 / max mm): eyeBlink 0 / 0; eyeSquint 0 / 0; eyeWide 0 / 0; mouthSmile 0 / 0,147 (L3 nguồn 0,0007 / 0,100); mouthFrown 0 / 0,043; mouthLowerDown 0 / 0,141; mouthUpperUp 0 / 0,027; brow 0 / 0; cheekSquint 0 / 0,0001; noseSneer 0 / 0,010; mouthPucker tự gương 0,020 / 0,109; browInnerUp tự gương 0,002 / 0,006. Thứ tự Smile R trước L: kết quả lat_guong = [false, true] đúng"
+dau_vao_xau = "9 ca không panic: hàng da lặp xương -> Err; delta 2 m -> Err; NaN, Inf -> Err; chỉ số ngoài lưới -> Err; hình rỗng -> Ok(0); duoc_doi sai độ dài -> Err; không xương nào được dời -> Ok(0); delta 1e-9 -> Ok(6 xương)"
+trong_so_luat_moi = "xem MAT-4.4 [sua_nho_2]"
+luat_code = "wc -l (dòng không trống như Measure-Object): trong_so.rs 138, trong_so_mat.rs 184, guong.rs 111, nhieu.rs 82, bai_khop.rs 170, giai_khop.rs 147, khop_l3.rs 143, cholesky.rs 77, kieu.rs 117, tests/khop_l3_that.rs 121; 0 file > 200 dòng; hàm dài nhất giai_tu 46 dòng, khop_l3_that (test) 49; 0 hàm > 100; 0 unsafe/todo!/unwrap/expect/panic! ở mã sản xuất. => chat_luong dat"
+
+[[vong_2.bang_24_nut]]
+nut = "eyeBlinkLeft"
+rms_vung_dich_mm = 0.575
+rms_vung_dich_chi_da_mm = 0.575
+rms_moi_dinh_bi_doi_mm = 0.455
+max_moi_dinh_mm = 1.331
+max_chi_da_mm = 1.331
+max_luoi_khong_phai_da_mm = 0.000
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 1.106
+ro_ngoai_vung_dich_luoi_khac_mm = 0.000
+so_dinh_ro_tren_0_05mm = 299
+kabsch_rang_luoi_mat_sau_khop_mm = 0.000
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "eyeSquintLeft"
+rms_vung_dich_mm = 0.355
+rms_vung_dich_chi_da_mm = 0.355
+rms_moi_dinh_bi_doi_mm = 0.257
+max_moi_dinh_mm = 0.773
+max_chi_da_mm = 0.773
+max_luoi_khong_phai_da_mm = 0.007
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.706
+ro_ngoai_vung_dich_luoi_khac_mm = 0.007
+so_dinh_ro_tren_0_05mm = 327
+kabsch_rang_luoi_mat_sau_khop_mm = 0.007
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "eyeWideLeft"
+rms_vung_dich_mm = 0.326
+rms_vung_dich_chi_da_mm = 0.326
+rms_moi_dinh_bi_doi_mm = 0.244
+max_moi_dinh_mm = 0.940
+max_chi_da_mm = 0.940
+max_luoi_khong_phai_da_mm = 0.000
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.734
+ro_ngoai_vung_dich_luoi_khac_mm = 0.000
+so_dinh_ro_tren_0_05mm = 253
+kabsch_rang_luoi_mat_sau_khop_mm = 0.000
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "eyeBlinkRight"
+rms_vung_dich_mm = 0.575
+rms_vung_dich_chi_da_mm = 0.575
+rms_moi_dinh_bi_doi_mm = 0.455
+max_moi_dinh_mm = 1.331
+max_chi_da_mm = 1.331
+max_luoi_khong_phai_da_mm = 0.000
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 1.106
+ro_ngoai_vung_dich_luoi_khac_mm = 0.000
+so_dinh_ro_tren_0_05mm = 299
+kabsch_rang_luoi_mat_sau_khop_mm = 0.000
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "eyeSquintRight"
+rms_vung_dich_mm = 0.355
+rms_vung_dich_chi_da_mm = 0.355
+rms_moi_dinh_bi_doi_mm = 0.257
+max_moi_dinh_mm = 0.773
+max_chi_da_mm = 0.773
+max_luoi_khong_phai_da_mm = 0.007
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.706
+ro_ngoai_vung_dich_luoi_khac_mm = 0.007
+so_dinh_ro_tren_0_05mm = 327
+kabsch_rang_luoi_mat_sau_khop_mm = 0.007
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "eyeWideRight"
+rms_vung_dich_mm = 0.326
+rms_vung_dich_chi_da_mm = 0.326
+rms_moi_dinh_bi_doi_mm = 0.244
+max_moi_dinh_mm = 0.940
+max_chi_da_mm = 0.940
+max_luoi_khong_phai_da_mm = 0.000
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.734
+ro_ngoai_vung_dich_luoi_khac_mm = 0.000
+so_dinh_ro_tren_0_05mm = 253
+kabsch_rang_luoi_mat_sau_khop_mm = 0.000
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "mouthPucker"
+rms_vung_dich_mm = 0.876
+rms_vung_dich_chi_da_mm = 0.778
+rms_moi_dinh_bi_doi_mm = 0.739
+max_moi_dinh_mm = 2.976
+max_chi_da_mm = 2.133
+max_luoi_khong_phai_da_mm = 2.976
+manh_chua_max = "rang_duoi"
+ro_ngoai_vung_dich_da_mm = 1.623
+ro_ngoai_vung_dich_luoi_khac_mm = 2.266
+so_dinh_ro_tren_0_05mm = 611
+kabsch_rang_luoi_mat_sau_khop_mm = 3.370
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 5.925
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "mouthSmileLeft"
+rms_vung_dich_mm = 0.992
+rms_vung_dich_chi_da_mm = 0.848
+rms_moi_dinh_bi_doi_mm = 0.836
+max_moi_dinh_mm = 4.052
+max_chi_da_mm = 3.012
+max_luoi_khong_phai_da_mm = 4.052
+manh_chua_max = "rang_duoi"
+ro_ngoai_vung_dich_da_mm = 2.070
+ro_ngoai_vung_dich_luoi_khac_mm = 2.951
+so_dinh_ro_tren_0_05mm = 751
+kabsch_rang_luoi_mat_sau_khop_mm = 5.273
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 8.904
+dat_hien_hanh = false
+dat_chi_da = false
+
+[[vong_2.bang_24_nut]]
+nut = "mouthSmileRight"
+rms_vung_dich_mm = 0.992
+rms_vung_dich_chi_da_mm = 0.848
+rms_moi_dinh_bi_doi_mm = 0.836
+max_moi_dinh_mm = 4.052
+max_chi_da_mm = 3.012
+max_luoi_khong_phai_da_mm = 4.052
+manh_chua_max = "rang_duoi"
+ro_ngoai_vung_dich_da_mm = 2.070
+ro_ngoai_vung_dich_luoi_khac_mm = 2.951
+so_dinh_ro_tren_0_05mm = 751
+kabsch_rang_luoi_mat_sau_khop_mm = 5.273
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 8.904
+dat_hien_hanh = false
+dat_chi_da = false
+
+[[vong_2.bang_24_nut]]
+nut = "mouthFrownLeft"
+rms_vung_dich_mm = 0.572
+rms_vung_dich_chi_da_mm = 0.540
+rms_moi_dinh_bi_doi_mm = 0.902
+max_moi_dinh_mm = 1.695
+max_chi_da_mm = 1.316
+max_luoi_khong_phai_da_mm = 1.695
+manh_chua_max = "rang_duoi"
+ro_ngoai_vung_dich_da_mm = 1.149
+ro_ngoai_vung_dich_luoi_khac_mm = 1.625
+so_dinh_ro_tren_0_05mm = 4446
+kabsch_rang_luoi_mat_sau_khop_mm = 2.501
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 4.782
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "mouthFrownRight"
+rms_vung_dich_mm = 0.572
+rms_vung_dich_chi_da_mm = 0.540
+rms_moi_dinh_bi_doi_mm = 0.902
+max_moi_dinh_mm = 1.695
+max_chi_da_mm = 1.316
+max_luoi_khong_phai_da_mm = 1.695
+manh_chua_max = "rang_duoi"
+ro_ngoai_vung_dich_da_mm = 1.149
+ro_ngoai_vung_dich_luoi_khac_mm = 1.625
+so_dinh_ro_tren_0_05mm = 4446
+kabsch_rang_luoi_mat_sau_khop_mm = 2.501
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 4.782
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "mouthLowerDownLeft"
+rms_vung_dich_mm = 0.288
+rms_vung_dich_chi_da_mm = 0.288
+rms_moi_dinh_bi_doi_mm = 0.236
+max_moi_dinh_mm = 0.828
+max_chi_da_mm = 0.718
+max_luoi_khong_phai_da_mm = 0.828
+manh_chua_max = "rang_duoi"
+ro_ngoai_vung_dich_da_mm = 0.616
+ro_ngoai_vung_dich_luoi_khac_mm = 0.828
+so_dinh_ro_tren_0_05mm = 232
+kabsch_rang_luoi_mat_sau_khop_mm = 0.836
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.629
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "mouthLowerDownRight"
+rms_vung_dich_mm = 0.288
+rms_vung_dich_chi_da_mm = 0.288
+rms_moi_dinh_bi_doi_mm = 0.236
+max_moi_dinh_mm = 0.828
+max_chi_da_mm = 0.718
+max_luoi_khong_phai_da_mm = 0.828
+manh_chua_max = "rang_duoi"
+ro_ngoai_vung_dich_da_mm = 0.616
+ro_ngoai_vung_dich_luoi_khac_mm = 0.828
+so_dinh_ro_tren_0_05mm = 232
+kabsch_rang_luoi_mat_sau_khop_mm = 0.836
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.629
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "mouthUpperUpLeft"
+rms_vung_dich_mm = 0.265
+rms_vung_dich_chi_da_mm = 0.267
+rms_moi_dinh_bi_doi_mm = 0.204
+max_moi_dinh_mm = 0.773
+max_chi_da_mm = 0.773
+max_luoi_khong_phai_da_mm = 0.627
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.491
+ro_ngoai_vung_dich_luoi_khac_mm = 0.627
+so_dinh_ro_tren_0_05mm = 482
+kabsch_rang_luoi_mat_sau_khop_mm = 1.234
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 1.339
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "mouthUpperUpRight"
+rms_vung_dich_mm = 0.265
+rms_vung_dich_chi_da_mm = 0.267
+rms_moi_dinh_bi_doi_mm = 0.204
+max_moi_dinh_mm = 0.773
+max_chi_da_mm = 0.773
+max_luoi_khong_phai_da_mm = 0.627
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.491
+ro_ngoai_vung_dich_luoi_khac_mm = 0.627
+so_dinh_ro_tren_0_05mm = 482
+kabsch_rang_luoi_mat_sau_khop_mm = 1.234
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 1.339
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "browDownLeft"
+rms_vung_dich_mm = 0.429
+rms_vung_dich_chi_da_mm = 0.429
+rms_moi_dinh_bi_doi_mm = 0.266
+max_moi_dinh_mm = 1.362
+max_chi_da_mm = 1.362
+max_luoi_khong_phai_da_mm = 0.000
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.823
+ro_ngoai_vung_dich_luoi_khac_mm = 0.000
+so_dinh_ro_tren_0_05mm = 341
+kabsch_rang_luoi_mat_sau_khop_mm = 0.000
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "browDownRight"
+rms_vung_dich_mm = 0.429
+rms_vung_dich_chi_da_mm = 0.429
+rms_moi_dinh_bi_doi_mm = 0.266
+max_moi_dinh_mm = 1.362
+max_chi_da_mm = 1.362
+max_luoi_khong_phai_da_mm = 0.000
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.823
+ro_ngoai_vung_dich_luoi_khac_mm = 0.000
+so_dinh_ro_tren_0_05mm = 341
+kabsch_rang_luoi_mat_sau_khop_mm = 0.000
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "browInnerUp"
+rms_vung_dich_mm = 0.589
+rms_vung_dich_chi_da_mm = 0.589
+rms_moi_dinh_bi_doi_mm = 0.365
+max_moi_dinh_mm = 1.555
+max_chi_da_mm = 1.555
+max_luoi_khong_phai_da_mm = 0.000
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.922
+ro_ngoai_vung_dich_luoi_khac_mm = 0.000
+so_dinh_ro_tren_0_05mm = 632
+kabsch_rang_luoi_mat_sau_khop_mm = 0.000
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "browOuterUpLeft"
+rms_vung_dich_mm = 0.478
+rms_vung_dich_chi_da_mm = 0.478
+rms_moi_dinh_bi_doi_mm = 0.302
+max_moi_dinh_mm = 1.313
+max_chi_da_mm = 1.313
+max_luoi_khong_phai_da_mm = 0.000
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.781
+ro_ngoai_vung_dich_luoi_khac_mm = 0.000
+so_dinh_ro_tren_0_05mm = 354
+kabsch_rang_luoi_mat_sau_khop_mm = 0.000
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "browOuterUpRight"
+rms_vung_dich_mm = 0.478
+rms_vung_dich_chi_da_mm = 0.478
+rms_moi_dinh_bi_doi_mm = 0.302
+max_moi_dinh_mm = 1.313
+max_chi_da_mm = 1.313
+max_luoi_khong_phai_da_mm = 0.000
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.781
+ro_ngoai_vung_dich_luoi_khac_mm = 0.000
+so_dinh_ro_tren_0_05mm = 354
+kabsch_rang_luoi_mat_sau_khop_mm = 0.000
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "cheekSquintLeft"
+rms_vung_dich_mm = 0.510
+rms_vung_dich_chi_da_mm = 0.510
+rms_moi_dinh_bi_doi_mm = 0.302
+max_moi_dinh_mm = 1.267
+max_chi_da_mm = 1.267
+max_luoi_khong_phai_da_mm = 0.174
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.676
+ro_ngoai_vung_dich_luoi_khac_mm = 0.174
+so_dinh_ro_tren_0_05mm = 525
+kabsch_rang_luoi_mat_sau_khop_mm = 0.173
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "cheekSquintRight"
+rms_vung_dich_mm = 0.510
+rms_vung_dich_chi_da_mm = 0.510
+rms_moi_dinh_bi_doi_mm = 0.302
+max_moi_dinh_mm = 1.267
+max_chi_da_mm = 1.267
+max_luoi_khong_phai_da_mm = 0.174
+manh_chua_max = "da"
+ro_ngoai_vung_dich_da_mm = 0.676
+ro_ngoai_vung_dich_luoi_khac_mm = 0.174
+so_dinh_ro_tren_0_05mm = 525
+kabsch_rang_luoi_mat_sau_khop_mm = 0.173
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "noseSneerLeft"
+rms_vung_dich_mm = 0.392
+rms_vung_dich_chi_da_mm = 0.392
+rms_moi_dinh_bi_doi_mm = 0.315
+max_moi_dinh_mm = 1.522
+max_chi_da_mm = 1.131
+max_luoi_khong_phai_da_mm = 1.522
+manh_chua_max = "rang_tren"
+ro_ngoai_vung_dich_da_mm = 0.950
+ro_ngoai_vung_dich_luoi_khac_mm = 1.522
+so_dinh_ro_tren_0_05mm = 644
+kabsch_rang_luoi_mat_sau_khop_mm = 1.521
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+[[vong_2.bang_24_nut]]
+nut = "noseSneerRight"
+rms_vung_dich_mm = 0.392
+rms_vung_dich_chi_da_mm = 0.392
+rms_moi_dinh_bi_doi_mm = 0.315
+max_moi_dinh_mm = 1.522
+max_chi_da_mm = 1.131
+max_luoi_khong_phai_da_mm = 1.522
+manh_chua_max = "rang_tren"
+ro_ngoai_vung_dich_da_mm = 0.950
+ro_ngoai_vung_dich_luoi_khac_mm = 1.522
+so_dinh_ro_tren_0_05mm = 644
+kabsch_rang_luoi_mat_sau_khop_mm = 1.521
+kabsch_rang_luoi_mat_hinh_mau_L3_mm = 0.000
+dat_hien_hanh = true
+dat_chi_da = true
+
+# ---------------------------------------------------------------------------------------------
+# VÒNG 1 (giữ nguyên nội dung, đổi tên bảng thành vong_1.*)
+# ---------------------------------------------------------------------------------------------
+[vong_1]
+id = "MAT-6.1"
+vong = 1
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-10"
+tieu_chi = "24 núm có L3: chỉ xương, RMS ≤ 1,0 mm, max ≤ 3 mm so với L3 (mặt gốc); chạy ≤ 10 s. Quyết định điều phối: RMS tính trên 'vùng đích' (đỉnh |L3| ≥ 2 % mức lớn nhất), max trên mọi đỉnh; phải ghi thêm RMS trên mọi đỉnh bị dời và rò ngoài vùng đích; thời gian ghi cả song song và một luồng, chấm theo song song. Mục chưa đủ điều kiện: chưa có vùng 5.1–5.5 (xương mặt dùng chung, chưa chia theo vùng) nên chỉ là phần đã xong."
+
+ly_do = """
+TRƯỢT (không phải 'đạt một phần'): 22/24 núm đạt, mouthSmileLeft và mouthSmileRight KHÔNG đạt max ≤ 3 mm (4,071 / 4,085 mm); mouthSmileLeft còn trượt RMS vùng đích (1,223 > 1,0). Phép đo của người kiểm (kt61.rs: LBS tự viết bằng DQuat/f64 trên chính công thức p + Σ w (h + R(p−h) + t − p), không dùng lbs_gia hay rms_mm/max_mm của bộ giải, khớp dạng công thức của xuong_mat::tron::dich_diem với s = 1) tái lập ĐÚNG số tác giả cho cả 24 núm (đến 3 chữ số). Mục cũng chưa đủ điều kiện vì vùng 5.1–5.5 chưa có (kế hoạch: 'phụ thuộc 5.1–5.6').
+
+Thời gian (bản release, 24 luồng): song song 1,68 / 1,69 / 1,77 s, trung vị 1,69 s (≤ 10 s ĐẠT). Một luồng (tuần tự chon_xuong + khop_hinh 24 hình): 10,78 / 12,59 / 9,39 s, trung vị 10,78 s — VƯỢT 10 s (tác giả báo ~8,8 s; máy đang chạy việc khác của các agent nên có nhiễu 20–30 %). Chấm theo song song như điều phối: ĐẠT; ghi để biết nếu chạy trên máy ít lõi sẽ vượt.
+
+Tất định: khop_nhieu chạy 2 lần cho kết quả KhopXuong bằng nhau từng bit (PartialEq) ở cả 24 núm; kết quả song song == một luồng từng bit.
+"""
+
+diem_chan = [
+  "(1) mouthSmileLeft max 4,071 mm / RMS vùng đích 1,223 mm; mouthSmileRight max 4,085 mm (RMS 0,876). Tiêu chí 'cả 24 núm' chưa đạt.",
+  "(2) Một luồng 10,78 s > 10 s (không chấm vì điều phối chấm theo song song; ghi để biết).",
+]
+
+diem_nen_sua = [
+  "Nguyên nhân hai núm cười (đo): lỗi tập trung ở đỉnh ngoài vùng L3 (L3 ≈ 0 hoặc rất nhỏ) mà bộ giải lại kéo đi 3,3–4,1 mm. Smile trái: 22 đỉnh sai > 3 mm, 153 đỉnh > 2 mm; 6 đỉnh tệ nhất: (a) v32453, v13311, v6174, v15656 (x 26–35 mm, y ≈ 1525–1533 mm, z ≈ 0–10 mm, tức dưới góc hàm hai bên): |L3| 0–0,1 mm nhưng bị kéo 3,3–3,5 mm vì trọng số nằm ở jaw.L.001 (0,38–0,62, xương ĐƯỢC chọn dời), phần còn lại neck/jaw/head (xương thân, không dời); (b) v31111 (môi dưới giữa, x 12,8 y 1552,8 z 57,5): |L3| 0,79 mm, đạt 4,07 mm lệch vì teeth.B 0,50 (xương thân không dời), lip.B.L.001 0,26, chin.L 0,24; (c) v13760: |L3| 9,05 mm (khoé dưới/cằm, x 27,9 y 1566,4 z 45,3), chỉ đạt 5,3 mm vì teeth.B 0,29 + teeth.T 0,09 (hai xương thân không dời) cộng cheek.B.L 0,33 + chin.L 0,18 + lip.B.L.001 0,11. Smile phải: các đỉnh tệ là phản chiếu (v21711 ↔ v13760 …). Hai nguyên nhân gốc: (i) Trọng số MAT-4.4 cho cằm/môi dưới vào teeth.B (0,29–0,50) và cho vùng góc hàm vào jaw.L.001 chung với neck/head, mà bộ giải chỉ được dời xương mặt nên phần trọng số xương thân là 'neo cứng': đỉnh có L3 lớn không tới đích (đạt ≤ 71 %), đỉnh không có L3 lại bị xương mặt chung kéo theo. (ii) Chọn xương (ty_le_chon 0,25) đã chọn jaw.L.001 vì nó cần cho đỉnh cằm; hậu quả phụ là kéo cả vùng góc hàm.",
+  "Thử nghiệm của người kiểm cho Smile (kt61.rs): cho phép MỌI xương mặt (177) → RMS 0,859/0,862, max 4,054/4,046 (hầu như không đổi, chậm 28 s); ty_le_chon 0,10 → 71 xương, RMS 0,876/0,880, max 4,081/4,075; ty_le_chon 0,05 → RMS 1,207/0,876, max 4,057/4,079. Kết luận: nguyên nhân KHÔNG phải luật chọn xương mà là cấu trúc trọng số (teeth.B, jaw.L.001 chung với xương thân) — sửa luật chọn không cứu được 4 mm. Hướng sửa luật chung (cho lượt sau, ở xuong-mat-xuong): (1) giảm trọng số teeth.B/teeth.T trên da môi dưới–cằm–khoé (da môi theo răng chỉ cần khi há hàm, mà há hàm đã có ham.* riêng), tăng cho lip.B.*/chin.*; hoặc (2) thêm lớp xương 'cằm/khoé dưới' nhẹ làm xương da quanh khoé, hoặc (3) cho bộ giải mặt nạ 'xương neo cứng' là hàm lỗi (đỉnh có ≥ 30 % trọng số xương thân thì thêm vào max/RMS thành lệch tối thiểu thay vì bắt buộc đạt), hoặc (4) đỉnh L3 ≈ 0 mà dính jaw.L.001: thêm phạt 'giữ yên' (đã có vì lệch tính trên mọi đỉnh bài, nhưng bộ giải minimax chỉ nâng nặng vài lần). Phần dư sẽ do hình sửa MAT-6.2 xử lý nên 4 mm là rủi ro cho 6.2 (RMS ≤ 0,2 mm sau sửa), chưa chắc cần sửa ở 6.1.",
+  "Tính đối xứng của hai núm cười: L3 nguồn đối xứng (p95 0,001 / max 0,100 mm) nhưng nghiệm xương LỆCH L/R p95 1,542 mm / max 3,428 mm (2120 đỉnh) vì bộ giải giải riêng từng bên; các cặp khác đạt (≤ 0,163 mm). Nếu 6.2/7.x áp ràng buộc 'đối xứng p95 ≤ 0,1 / max ≤ 0,3 mm' của bảng ngưỡng cho kết quả xương thì Smile trượt nặng — nên ép nghiệm gương (giải một bên, lật cho bên kia) trong luật chung.",
+  "RMS trên mọi đỉnh bị dời (đỉnh L3 ≠ 0 hoặc bị nghiệm dời > 0,1 µm) cao hơn RMS vùng đích ở mouthFrown ×2 (0,901 vs 0,566) và mouthSmileLeft (1,124 vs 1,223 — thấp hơn vì thêm nhiều đỉnh sai nhỏ); đều ≤ 1,0 trừ Smile trái (1,124). Frown dời 4455 đỉnh ngoài vùng đích trên 0,05 mm (3125 đỉnh trên 0,5 mm) — rò nhiều nhất cả 24 núm; rò Smile trái 4,046 mm (795 đỉnh > 0,05, 455 > 0,5), Smile phải 3,377, Pucker 2,580, noseSneer 1,416 mm. mouthFrown 1,625 mm, eyeBlink 1,13 mm; các núm còn lại rò ≤ 1,0 mm.",
+  "Bộ giải trả Err thay vì giảm hãm khi Cholesky gặp trụ ≤ 0 (giai_tu: giai_cholesky(..)? thoát cả hàm; vòng thử λ chỉ tăng khi chi phí không giảm): với Tikhonov + λ·diag chưa bao giờ xảy ra trên dữ liệu thật, nhưng một hàng da có xương lặp (vd. [1, 1]) khiến lap_he cộng thiếu một nửa khối chéo đối xứng và ra 'không xác định dương' (Err gây hiểu lầm); xuong_mat::kieu::Da::kiem không từ chối xương lặp trong một hàng. Nên cộng trọng số trùng khi dựng bài hoặc kiểm trong kiem_vao.",
+  "Test khop_l3_that dùng gia_luoi::lbs_gia của chính crate làm thước đo; vì công thức khớp với người kiểm nên chấp nhận được, nhưng chuẩn hơn dùng xuong_mat::tron (khop_vung::khop_l3 đã làm, chỉ trên đầu giả).",
+]
+
+diem_cho_nguoi_dung = [
+  "Chấm theo song song (điều phối). Một luồng 10,78 s: có tính là chạy ≤ 10 s hay không nếu máy chạy đa luồng được thì không; người dùng chốt.",
+  "Có sửa trọng số MAT-4.4 (teeth.B trên da môi–cằm) cho Smile không, hay để hình sửa MAT-6.2 hấp thụ 4 mm — ảnh hưởng đến luật chung của xuong-mat-xuong (lượt sửa hai núm cười, kế tiếp).",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-khop --offline --release  (unit 15 passed)",
+  "cargo test -p xuong-mat-khop --offline --release --test khop_l3_that -- --nocapture  (FAILED có chủ ý: 22/24; 2,02 s song song 24 luồng; chính test tự báo)",
+  "cd scratchpad/kiem_mat61 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin kt61 --bin kt61c ; target/release/kt61.exe > kt61.log ; kt61c.exe > kt61c.log  (kt61c include cholesky.rs của crate qua #[path] để thử độc lập)",
+  "wc -l src/*.rs tests/khop_l3_that.rs ; python scratchpad/kiem_mat56/hamdai.py <các file> ; awk bỏ phần sau #[cfg(test)] rồi grep unwrap/expect/panic!/unsafe/todo!",
+]
+
+
+[vong_1.so_do]
+test_unit = "cargo test -p xuong-mat-khop --offline --release: 15 passed; 0 failed"
+test_that = "khop_l3_that: FAILED (assert 22 == 24) có chủ ý; tự báo 2,02 s song song"
+thoi_gian = "song song (24 luồng) 1,68 / 1,69 / 1,77 s, trung vị 1,69; một luồng 10,78 / 12,59 / 9,39 s, trung vị 10,78. Dựng xương + trọng số (MAT-4.x, ngoài thời gian khớp) 2,2 s. Số xương mặt 177, tổng xương 231 (54 thân), 36 030 đỉnh"
+tat_dinh = "khop_nhieu 2 lần giống hệt từng bit (24/24); song song == một luồng từng bit (24/24)"
+doi_xung_LR = "đo trên dịch chuyển nghiệm xương so với gương L3: eyeBlink p95 0,038 / max 0,124; eyeSquint 0,000 / 0,001; eyeWide 0,000 / 0,001; mouthSmile 1,542 / 3,428 (KHÔNG đạt); mouthFrown 0,021 / 0,100; mouthLowerDown 0,030 / 0,089; mouthUpperUp 0,030 / 0,063; browDown 0 / 0; browOuterUp 0 / 0; cheekSquint 0 / 0; noseSneer 0,042 / 0,163; mouthPucker tự đối xứng 0,026 / 0,235. L3 nguồn đối xứng: p95 ≤ 0,001, max ≤ 0,100 mm (Smile)"
+cholesky = "kt61c, include cholesky.rs gốc: Hilbert m = 4/8/10/12 đúng (sai x 1e-13 / 4e-8 / 2e-5 / 2e-3, ngang Gauss có chọn trụ); m = 14 (điều kiện ~1e18) trả Err; vvT + εI (m = 30): ε 1e-6…1e-15 đúng (dư 1e-15, sai x tăng như số điều kiện, ngang Gauss; ε 1e-15 sai x 0,118 vs Gauss 0,032 — kém hơn 4×), ε 1e-17 và 0 trả Err (trụ 0 / âm); đường chéo có phần tử 1e-17: đúng; = 0, NaN, Inf: Err (không panic, không NaN âm thầm); 1e300 và 1e-300: đúng; m = 0 OK; SPD ngẫu nhiên m = 60/300/600: dư 4e-16/7e-16/1e-15, 0,0/2,8/25,4 ms; kích thước sai: Err; chỉ đọc tam giác dưới (đúng ý). Kết luận: ổn định tương đương Gauss cho ma trận gần suy biến nhưng KHÔNG có chọn trụ/hãm — Err sớm hơn Gauss ở m = 14 Hilbert; trong bộ giải Tikhonov + λ·diag giữ ma trận xa suy biến nên không gặp trên dữ liệu thật"
+dau_vao_xau = "kt61c: khop_hinh/chon_xuong/khop_nhieu không panic ở 60+ ca: hình rỗng (Ok, xương đứng yên), chỉ số ngoài lưới/lệch độ dài/NaN/Inf (Err), delta 1e30 và 1e6 m (Ok nhưng t ~ 5e29 / 5e5 m — hữu hạn nhưng vô nghĩa), delta trùng chỉ số (Ok), mặt nạ chọn sai độ dài/toàn false (Err/Ok rỗng), duoc_doi sai độ dài (Err), nen rỗng/NaN, dau NaN (Err), da xương ngoài phạm vi/con_tro hỏng/trọng số NaN/âm (Err), da rỗng (Err), 0 xương (Ok rỗng), hai xương trùng đầu và trọng số (suy biến; Ok cả khi dieu_hoa = 0), xương không đỉnh + dieu_hoa 0 (Ok), TuyChonKhop: canh_tay ≤ 0 / NaN, dieu_hoa < 0 / NaN, rms_dich 0 (Err); ty_le_* NaN (Ok, không panic); so_vong 0 (Ok); so_lan_minimax 1000 (Ok); khop_nhieu rỗng (len 0) và 1 hình tốt + 1 xấu (cả hai Err/Ok đúng thứ tự). Lỗi: hàng da có xương lặp [1, 1] trả Err 'không xác định dương' (xem diem_nen_sua)"
+luat_code = "wc -l: kieu.rs 100, khop_l3.rs 143, bai_khop.rs 137, giai_khop.rs 147, cholesky.rs 63, khop_vung.rs 64, gia_luoi.rs 111, gia.rs 36, lib.rs 18, khop_l3_thu.rs 158, tests/khop_l3_that.rs 120. 0 file > 200 dòng. Hàm dài nhất (đếm ngoặc): giai_khop::giai_tu 46 dòng (vòng LM + thử hãm + dừng), tests::khop_l3_that 48, chon_xuong 28, dung_bai 29, lap_he 29 — 0 hàm > 100. 0 unsafe/todo!/unimplemented!; production không có unwrap/expect/panic!. Lặp nhỏ: tập (r, c) đảo chỉ số trong lap_he; cholesky cấp phát to_vec mỗi cột (không đáng kể: 25 ms ở m = 600). giai_tu hơi nhiều việc (khởi tạo μ, dựng hệ, hãm, nhận bước, dừng) nhưng < 50 dòng. => chat_luong dat"
+
+[[vong_1.bang_24_nut]]
+nut = "eyeBlinkLeft"
+xuong_chon = 23
+rms_vung_dich_mm = 0.568
+rms_moi_dinh_bi_doi_mm = 0.458
+rms_dinh_co_L3_mm = 0.549
+max_moi_dinh_mm = 1.292
+ro_ngoai_vung_dich_max_mm = 1.127
+so_dinh_ro_tren_0_05mm = 299
+so_dinh_ro_tren_0_5mm = 67
+so_dinh_vung_dich = 268
+so_dinh_bi_doi = 636
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "eyeSquintLeft"
+xuong_chon = 13
+rms_vung_dich_mm = 0.352
+rms_moi_dinh_bi_doi_mm = 0.260
+rms_dinh_co_L3_mm = 0.352
+max_moi_dinh_mm = 0.759
+ro_ngoai_vung_dich_max_mm = 0.717
+so_dinh_ro_tren_0_05mm = 330
+so_dinh_ro_tren_0_5mm = 2
+so_dinh_vung_dich = 231
+so_dinh_bi_doi = 641
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "eyeWideLeft"
+xuong_chon = 24
+rms_vung_dich_mm = 0.316
+rms_moi_dinh_bi_doi_mm = 0.243
+rms_dinh_co_L3_mm = 0.316
+max_moi_dinh_mm = 0.966
+ro_ngoai_vung_dich_max_mm = 0.782
+so_dinh_ro_tren_0_05mm = 257
+so_dinh_ro_tren_0_5mm = 5
+so_dinh_vung_dich = 281
+so_dinh_bi_doi = 666
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "eyeBlinkRight"
+xuong_chon = 23
+rms_vung_dich_mm = 0.567
+rms_moi_dinh_bi_doi_mm = 0.457
+rms_dinh_co_L3_mm = 0.548
+max_moi_dinh_mm = 1.323
+ro_ngoai_vung_dich_max_mm = 1.130
+so_dinh_ro_tren_0_05mm = 299
+so_dinh_ro_tren_0_5mm = 67
+so_dinh_vung_dich = 268
+so_dinh_bi_doi = 636
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "eyeSquintRight"
+xuong_chon = 13
+rms_vung_dich_mm = 0.352
+rms_moi_dinh_bi_doi_mm = 0.260
+rms_dinh_co_L3_mm = 0.352
+max_moi_dinh_mm = 0.759
+ro_ngoai_vung_dich_max_mm = 0.717
+so_dinh_ro_tren_0_05mm = 330
+so_dinh_ro_tren_0_5mm = 2
+so_dinh_vung_dich = 231
+so_dinh_bi_doi = 641
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "eyeWideRight"
+xuong_chon = 24
+rms_vung_dich_mm = 0.316
+rms_moi_dinh_bi_doi_mm = 0.243
+rms_dinh_co_L3_mm = 0.316
+max_moi_dinh_mm = 0.966
+ro_ngoai_vung_dich_max_mm = 0.782
+so_dinh_ro_tren_0_05mm = 257
+so_dinh_ro_tren_0_5mm = 5
+so_dinh_vung_dich = 281
+so_dinh_bi_doi = 666
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "mouthPucker"
+xuong_chon = 64
+rms_vung_dich_mm = 0.827
+rms_moi_dinh_bi_doi_mm = 0.705
+rms_dinh_co_L3_mm = 0.818
+max_moi_dinh_mm = 2.976
+ro_ngoai_vung_dich_max_mm = 2.580
+so_dinh_ro_tren_0_05mm = 612
+so_dinh_ro_tren_0_5mm = 219
+so_dinh_vung_dich = 1201
+so_dinh_bi_doi = 2023
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "mouthSmileLeft"
+xuong_chon = 66
+rms_vung_dich_mm = 1.223
+rms_moi_dinh_bi_doi_mm = 1.124
+rms_dinh_co_L3_mm = 1.192
+max_moi_dinh_mm = 4.071
+ro_ngoai_vung_dich_max_mm = 4.046
+so_dinh_ro_tren_0_05mm = 795
+so_dinh_ro_tren_0_5mm = 455
+so_dinh_vung_dich = 1324
+so_dinh_bi_doi = 2213
+dat = false
+
+[[vong_1.bang_24_nut]]
+nut = "mouthSmileRight"
+xuong_chon = 66
+rms_vung_dich_mm = 0.876
+rms_moi_dinh_bi_doi_mm = 0.723
+rms_dinh_co_L3_mm = 0.827
+max_moi_dinh_mm = 4.085
+ro_ngoai_vung_dich_max_mm = 3.377
+so_dinh_ro_tren_0_05mm = 729
+so_dinh_ro_tren_0_5mm = 122
+so_dinh_vung_dich = 1324
+so_dinh_bi_doi = 2213
+dat = false
+
+[[vong_1.bang_24_nut]]
+nut = "mouthFrownLeft"
+xuong_chon = 47
+rms_vung_dich_mm = 0.566
+rms_moi_dinh_bi_doi_mm = 0.901
+rms_dinh_co_L3_mm = 0.555
+max_moi_dinh_mm = 1.699
+ro_ngoai_vung_dich_max_mm = 1.625
+so_dinh_ro_tren_0_05mm = 4455
+so_dinh_ro_tren_0_5mm = 3125
+so_dinh_vung_dich = 717
+so_dinh_bi_doi = 5425
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "mouthFrownRight"
+xuong_chon = 47
+rms_vung_dich_mm = 0.568
+rms_moi_dinh_bi_doi_mm = 0.901
+rms_dinh_co_L3_mm = 0.557
+max_moi_dinh_mm = 1.699
+ro_ngoai_vung_dich_max_mm = 1.625
+so_dinh_ro_tren_0_05mm = 4455
+so_dinh_ro_tren_0_5mm = 3129
+so_dinh_vung_dich = 717
+so_dinh_bi_doi = 5425
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "mouthLowerDownLeft"
+xuong_chon = 32
+rms_vung_dich_mm = 0.282
+rms_moi_dinh_bi_doi_mm = 0.235
+rms_dinh_co_L3_mm = 0.281
+max_moi_dinh_mm = 0.869
+ro_ngoai_vung_dich_max_mm = 0.869
+so_dinh_ro_tren_0_05mm = 239
+so_dinh_ro_tren_0_5mm = 5
+so_dinh_vung_dich = 393
+so_dinh_bi_doi = 756
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "mouthLowerDownRight"
+xuong_chon = 32
+rms_vung_dich_mm = 0.282
+rms_moi_dinh_bi_doi_mm = 0.235
+rms_dinh_co_L3_mm = 0.281
+max_moi_dinh_mm = 0.869
+ro_ngoai_vung_dich_max_mm = 0.869
+so_dinh_ro_tren_0_05mm = 238
+so_dinh_ro_tren_0_5mm = 5
+so_dinh_vung_dich = 393
+so_dinh_bi_doi = 756
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "mouthUpperUpLeft"
+xuong_chon = 22
+rms_vung_dich_mm = 0.255
+rms_moi_dinh_bi_doi_mm = 0.199
+rms_dinh_co_L3_mm = 0.252
+max_moi_dinh_mm = 0.740
+ro_ngoai_vung_dich_max_mm = 0.653
+so_dinh_ro_tren_0_05mm = 480
+so_dinh_ro_tren_0_5mm = 2
+so_dinh_vung_dich = 499
+so_dinh_bi_doi = 1276
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "mouthUpperUpRight"
+xuong_chon = 22
+rms_vung_dich_mm = 0.255
+rms_moi_dinh_bi_doi_mm = 0.198
+rms_dinh_co_L3_mm = 0.252
+max_moi_dinh_mm = 0.723
+ro_ngoai_vung_dich_max_mm = 0.646
+so_dinh_ro_tren_0_05mm = 480
+so_dinh_ro_tren_0_5mm = 2
+so_dinh_vung_dich = 499
+so_dinh_bi_doi = 1276
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "browDownLeft"
+xuong_chon = 20
+rms_vung_dich_mm = 0.427
+rms_moi_dinh_bi_doi_mm = 0.267
+rms_dinh_co_L3_mm = 0.421
+max_moi_dinh_mm = 1.356
+ro_ngoai_vung_dich_max_mm = 0.849
+so_dinh_ro_tren_0_05mm = 347
+so_dinh_ro_tren_0_5mm = 11
+so_dinh_vung_dich = 209
+so_dinh_bi_doi = 728
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "browDownRight"
+xuong_chon = 20
+rms_vung_dich_mm = 0.427
+rms_moi_dinh_bi_doi_mm = 0.267
+rms_dinh_co_L3_mm = 0.421
+max_moi_dinh_mm = 1.356
+ro_ngoai_vung_dich_max_mm = 0.849
+so_dinh_ro_tren_0_05mm = 347
+so_dinh_ro_tren_0_5mm = 11
+so_dinh_vung_dich = 209
+so_dinh_bi_doi = 728
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "browInnerUp"
+xuong_chon = 35
+rms_vung_dich_mm = 0.586
+rms_moi_dinh_bi_doi_mm = 0.367
+rms_dinh_co_L3_mm = 0.571
+max_moi_dinh_mm = 1.552
+ro_ngoai_vung_dich_max_mm = 0.963
+so_dinh_ro_tren_0_05mm = 629
+so_dinh_ro_tren_0_5mm = 39
+so_dinh_vung_dich = 369
+so_dinh_bi_doi = 1223
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "browOuterUpLeft"
+xuong_chon = 18
+rms_vung_dich_mm = 0.476
+rms_moi_dinh_bi_doi_mm = 0.304
+rms_dinh_co_L3_mm = 0.472
+max_moi_dinh_mm = 1.303
+ro_ngoai_vung_dich_max_mm = 0.808
+so_dinh_ro_tren_0_05mm = 362
+so_dinh_ro_tren_0_5mm = 16
+so_dinh_vung_dich = 202
+so_dinh_bi_doi = 703
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "browOuterUpRight"
+xuong_chon = 18
+rms_vung_dich_mm = 0.476
+rms_moi_dinh_bi_doi_mm = 0.304
+rms_dinh_co_L3_mm = 0.472
+max_moi_dinh_mm = 1.303
+ro_ngoai_vung_dich_max_mm = 0.808
+so_dinh_ro_tren_0_05mm = 362
+so_dinh_ro_tren_0_5mm = 16
+so_dinh_vung_dich = 202
+so_dinh_bi_doi = 703
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "cheekSquintLeft"
+xuong_chon = 16
+rms_vung_dich_mm = 0.509
+rms_moi_dinh_bi_doi_mm = 0.309
+rms_dinh_co_L3_mm = 0.503
+max_moi_dinh_mm = 1.240
+ro_ngoai_vung_dich_max_mm = 0.698
+so_dinh_ro_tren_0_05mm = 537
+so_dinh_ro_tren_0_5mm = 18
+so_dinh_vung_dich = 261
+so_dinh_bi_doi = 1057
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "cheekSquintRight"
+xuong_chon = 16
+rms_vung_dich_mm = 0.509
+rms_moi_dinh_bi_doi_mm = 0.309
+rms_dinh_co_L3_mm = 0.503
+max_moi_dinh_mm = 1.240
+ro_ngoai_vung_dich_max_mm = 0.698
+so_dinh_ro_tren_0_05mm = 537
+so_dinh_ro_tren_0_5mm = 18
+so_dinh_vung_dich = 261
+so_dinh_bi_doi = 1057
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "noseSneerLeft"
+xuong_chon = 22
+rms_vung_dich_mm = 0.466
+rms_moi_dinh_bi_doi_mm = 0.431
+rms_dinh_co_L3_mm = 0.466
+max_moi_dinh_mm = 1.406
+ro_ngoai_vung_dich_max_mm = 1.406
+so_dinh_ro_tren_0_05mm = 732
+so_dinh_ro_tren_0_5mm = 159
+so_dinh_vung_dich = 675
+so_dinh_bi_doi = 1497
+dat = true
+
+[[vong_1.bang_24_nut]]
+nut = "noseSneerRight"
+xuong_chon = 22
+rms_vung_dich_mm = 0.467
+rms_moi_dinh_bi_doi_mm = 0.432
+rms_dinh_co_L3_mm = 0.467
+max_moi_dinh_mm = 1.416
+ro_ngoai_vung_dich_max_mm = 1.416
+so_dinh_ro_tren_0_05mm = 733
+so_dinh_ro_tren_0_5mm = 161
+so_dinh_vung_dich = 675
+so_dinh_bi_doi = 1497
+dat = true

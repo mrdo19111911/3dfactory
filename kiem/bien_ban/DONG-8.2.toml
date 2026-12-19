@@ -1,0 +1,140 @@
+id = "DONG-8.2"
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-nhap/cong_cu/fbx_sang_bvh.py (248 dong)", "crates/xuong-dong-nhap/tests/fbx_qua_blender.rs (45, #[ignore])", "crates/xuong-dong-nhap/tests/sinh_bvh_8_2.rs (45, #[ignore])"]
+file_kiem = "crates/xuong-dong-nhap/tests/kiem_8_2.rs (clip dung yen -> 0 khoang cham, giu lai); script phu o scratchpad kiem_8_2 (b2f.py, so.py) khong dua vao du an"
+chat_luong = "Kha. Script dung API Blender 5.3 (channelbag), khong ghi de dau vao (tu choi ra == vao, tu choi ra da co tru khi --de), khong mang, khong ghi vao du an, ma thoat 0/1/2/3/4 dung (da thu), <= 300 dong, ham <= 100 dong."
+chua_duyet = "Muc ghi '(Cho duyet)': NGUOI DUNG CHUA DUYET - cho nguoi dung duyet (khong ghi thay). Chua co FBX that (khong co file, cam tai)."
+
+lenh = [
+  "cargo test -p xuong-dong-nhap --offline --test sinh_bvh_8_2 -- --ignored --nocapture (DONG_8_2_BVH_GOC=scratchpad/kiem_8_2/goc.bvh)",
+  "python cau_hinh/chay_an_toan.py --gb 4 --min-free 0.7 --max-proc 3 --timeout 600 --log ... -- -b --python b2f.py -- <bvh> <fbx> ...   (BVH -> FBX, nhieu tuy chon xuat)",
+  "python cau_hinh/chay_an_toan.py ... -- -b --python fbx_sang_bvh.py -- <fbx> <bvh> [--fps N] [--de]   (OK moi lan, 2.5-5 s)",
+  "cargo test -p xuong-dong-nhap --offline --test fbx_qua_blender -- --ignored --nocapture   (DONG_8_2_BVH=..., DONG_8_2_QD=1.495)",
+  "cargo test -p xuong-dong-nhap --offline --test kiem_8_2 -- --nocapture",
+  "python so.py goc.bvh ra.bvh  (FK tu viet: lech vi tri khop lon nhat qua moi khung)",
+]
+
+[so_do]
+vong_kin_chinh = "BVH golden (di_bo_p1_tai_cho, 52 xuong, 32 khung, 30 fps, hips lam ROOT + 1 khung nghi T dau de bind pose la T) -> FBX (Blender, FBX_SCALE_NONE/-Z Y) -> fbx_sang_bvh.py -> BVH -> doc 6.1 -> anh xa 52/52 -> gan_vrm -> sau_nhap: 6 khoang cham; T-truot TRUOC 6.5 = 0.062 mm, SAU 6.5 = 0.038 mm (<= 3); chim -0.000 -> 0.000 mm; 0 khung vuot > 0,5 deg. Doi chung BVH golden doc truc tiep: 0.061 -> 0.038."
+lech_vi_tri_khop = "Lech vi tri khop lon nhat qua MOI khung so voi BVH goc: 0.0009-0.0010 mm (1 micromet), tren 52-53 khop; ca khi doi truc/don vi/fps."
+bien_the_xuat_fbx = "FBX_SCALE_NONE -Z Y: 0.0009 mm; FBX_SCALE_ALL va truc -Y Z: 0.0009 mm, T-truot 0.062->0.038; Mixamo-giong (xuong cm, armature scale 0.01): 0.0009 mm, T-truot 0.038, don vi ra dung met, Y len. fps scene 24: khung 32, frame time 1/24, lech 0.0009 mm, T-truot 0.038. --fps 60: 63 khung, khung chan khop goc 0.001 mm; --fps 45: 48 khung."
+bat_loi = "Khong armature -> LOI ma 2; ra da co -> ma 3; vao khong ton tai -> 1; --fps 0 -> 1; FBX hong (ascii) -> 4; --de ghi de duoc va ra dung noi dung. Khong tao file ra khi loi."
+pha_test_8_2 = "Test fbx_qua_blender do T-truot dung cach tests/sau_nhap.rs (do_truot tren khoang cham tra ve cua sau_nhap) va co assert cham >= 4 nen KHONG xanh gia: BVH dung yen -> 0 khoang cham -> do; BVH treo cao 0,3 m -> do; BVH nhieu ngau nhien +-8 deg -> do; BVH cut khung (Frames khai 32, co 20) -> bo doc 6.1 bao BvhHong -> do; BVH truot hips 2 cm/khung -> do. Chi co 'tai tay giu nguyen': test KHONG assert chim >= -1 va 0 khung vuot (chi in) - nhe, ke hoach chi doi T-truot."
+
+[loi]
+nhe_1 = "fbx_sang_bvh.py:119 - ten xuong co dau cach (vd 'my spine') ghi tho vao BVH => BVH sai chinh ta, bo doc 6.1 doc im lang thanh 'my' + token thua (thu: 51/52 xuong anh xa, 1 ten la, van PASS). FBX that dung ten co dau cach (mot so rig Daz/Maya) se hong am tham. De xuat: thay ' ' bang '_' khi ghi (va in canh bao)."
+nhe_2 = "fbx_sang_bvh.py: so thuc ghi round 7 chu so (so()) - du cho mm; Frame Time %.8f nen fps doc lai 30.000004 (sai 1e-7, vo hai)."
+nhe_3 = "Test 8.2 mac dinh can DONG_8_2_QD cho clip tai cho; quang duong chu ky khong co trong BVH => nguoi dung phai khai. Da ghi trong doc test; khong sua."
+luu_y_fixture = "Fixture vong kin can tuyet chieu: Blender BVH importer bo kenh tinh tien cua khop khong phai ROOT, va bind pose cua FBX xuat = pose o khung hien tai => phai de hips lam ROOT va them 1 khung nghi T dau (tac gia da lam dung; tu BVH goc co ROOT 'dat' + khung 0 khong phai T, vong kin that bai: 0 khoang cham, chim 42,7 mm - day la loi fixture, khong phai loi script). Day khong phai loi san pham."
+
+[chua_kiem_duoc]
+fbx_that = "(cap nhat 2026-12-12, xem [fbx_that]) DA kiem 1 nguon FBX that: Kenney Protagonists 1.2 (walk/idle/run, animation KEYFRAME lam tay, KHONG phai mocap; FBX do Blender 2.79/2.80 xuat => rig quy uoc Blender, khong phai Maya/Mixamo). Walk + idle dat tieu chuan 8.2; run CHUA dat (0 khoang cham, T-truot khong do duoc). VAN CHUA kiem: mocap that (CMU/Mixamo/Rokoko...), rig Maya/Mixamo co roll xuong + ten co ':', nhieu armature, NLA, armature xoay/scale khong deu, FBX don vi cm (Kenney da la m, scale 1)."
+nguoi_dung_duyet = "Cho nguoi dung duyet muc '(Cho duyet)'. Nguoi dung chua duyet; agent kiem khong ghi thay."
+
+ket_qua_nguyen_van = """
+$ cargo test ... --test fbx_qua_blender -- --ignored --nocapture   (BVH ra tu Blender, hips ROOT, QD=1.495)
+32 khung, 52 xuong, 30.000004 fps; 52 xuong anh xa, 0 ten la
+T-truot: truoc 6.5 0.062 mm, sau 6.5 0.038 mm (6 khoang chap); chim -0.000 -> 0.000 mm; vuot >0,5: 0
+test result: ok. 1 passed
+$ cargo test ... --test kiem_8_2 : clip dung yen: 0 khoang cham, T-truot 0.000 mm ; 1 passed
+"""
+
+ly_do = "Tieu chi do duoc DAT trong vong kin tu sinh (T-truot 0.038 mm <= 3 mm; doc lai 6.1 khong loi; lech khop 0.001 mm; don vi/truc/fps dung), test khong xanh gia, script khong loi that anh huong vong kin. Loi nhe: ten xuong co dau cach. Chua kiem FBX that; viec nguoi dung duyet la rieng."
+
+[vong_2]
+ngay = "2026-12-12"
+vong = 2
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia), dot DONG-8.1"
+ket_luan = "dat"
+ly_do = "Sua them fbx_sang_bvh.py (ten_bvh_sach: khoang trang trong ten xuong -> '_') da CHAY LAI trong Blender 5.3 (nen, chay_an_toan, khong dung Blender dang mo): vong kin van dat."
+lenh = [
+  "python cau_hinh/chay_an_toan.py --gb 4 --min-free 0.7 --max-proc 3 --timeout 600 --log scratchpad/kiem_8_2b/s1.log -- -b --python fbx_sang_bvh.py -- kiem_8_2/s1.fbx kiem_8_2b/s1_moi.bvh  => OK 3.6 s",
+  "idem voi sp.fbx (xuong 'my spine') => OK 7.6 s, CANH BAO 'my spine -> my_spine'",
+  "DONG_8_2_BVH=s1_moi.bvh DONG_8_2_QD=1.495 cargo test -p xuong-dong-nhap --offline --test fbx_qua_blender -- --ignored --nocapture  => 1 passed",
+  "idem voi sp_moi.bvh => 1 passed",
+]
+s1_hrest_khong_dau_cach = "32 khung, 52 xuong, 30.000004 fps; 52 xuong anh xa, 0 ten la; T-truot truoc 6.5 = 0.062 mm, sau 6.5 = 0.038 mm (6 khoang cham); chim -0.000 -> 0.000 mm; vuot >0,5 deg: 0. Giong het vong 1."
+sp_ten_co_dau_cach = "BVH ra co 'JOINT my_spine' (khong con dau cach => khong lam hong dong BVH nhu loi nhe_1 vong 1); 32 khung, 52 xuong, 51 xuong anh xa + 1 ten la (my_spine khong co trong bang alias, dung nhu mong doi); T-truot 0.062 -> 0.038 mm; chim 0; vuot 0: PASS. Lech so voi vong 1: khong."
+luu_y = "a.fbx (armature 'goc', ROOT 'dat', 53 xuong) KHONG dat bai test: 0 khoang cham, 'do duoc < 4 khoang cham' - dung nhu da ghi o luu_y_fixture (fixture can hips lam ROOT), khong phai loi script moi. Chon s1/sp (armature hrest) de thu."
+
+[duyet_anh]
+ngay = "2026-12-12"
+nguon = "nguoi dung uy quyen truc tiep o phien DONG: 'bạn tự duyệt cho tôi'"
+nguoi_duyet = "phien DONG (duyet thay)"
+anh = "duyet"
+ngoi = "giu ban A mac dinh; ban B chi de xem; ton dang tay 150 do, xet lai khi co video"
+quay_nguoi = "chap nhan goi khuyu ~52 do, ghi ton"
+nguon_2 = "nguoi dung tra loi nguyen van o phien dieu phoi: 'ổn'"
+dien_giai_dieu_phoi = "(dien giai, khong phai loi nguoi dung) bo anh duoc duyet nhu dang co; ngoi giu ban A mac dinh; goi khuyu 52 do khi quay nguoi duoc chap nhan"
+
+[fbx_that]
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia), dot 2026-12-12"
+nguon = "xuong/ngoai/kenney_protagonists/ : Kenney 'Animated Characters Protagonists' 1.2, 3 file Animations/FBX format (walk/run/idle.fbx). Zip goc khong giu lai => SHA zip ghi trong NGUON.md khong kiem lai duoc."
+giay_phep = "CC0 1.0 - License.txt trong goi ghi dung 'Creative Commons Zero, CC0' + link publicdomain/zero/1.0; ghi cong khong bat buoc."
+sha256 = [
+  "walk.fbx 614444 B 6a34267233587ccd3a0e0fb0582a4c8aa37720cc65d5c549abdf3839fbbe9991 (khop NGUON.md)",
+  "run.fbx  572732 B e635461fc8dace85ec67a7f7941e949a7c3f108b51ae4d2da1557e6e01749df8 (khop)",
+  "idle.fbx 608188 B c8a24e0294376ee5a195c56752a13310e1c0b5f8588a4db50e094120e3e4cc74 (khop)",
+]
+dau_file = "Ca 3: 'Kaydara FBX Binary', FBX 7400. Creator = 'Blender (stable FBX IO)': walk/idle 2.79 (3.7.17), run 2.80 (4.14.14) => Kenney xuat bang Blender CU, KHONG phai Blender 5.3 cua du an xuat lai. NGUON.md ghi 'xuat tu cong cu cua Kenney' la chua chinh xac (sua chu, khong anh huong ket qua). He qua: day la vong Blender->Blender, chua thu rig Maya/Mixamo."
+lenh = [
+  "cargo test -p xuong-dong-nhap --offline --test fbx_that -- --include-ignored --nocapture --test-threads=1  (chay lai cua tac gia: so trung khit, 3 SVG ra trung bit SHA cu)",
+  "python cau_hinh/chay_an_toan.py ... -- -b --python crates/xuong-dong-nhap/cong_cu/kiem_fbx_doc_lap.py -- <clip>.fbx <bvh tac gia> 60 <ra.txt>  (script nguoi kiem: nhap BVH bang BO NHAP BVH CUA BLENDER, so pose_bone.head)",
+  "fbx_sang_bvh.py KHONG --nghi-action -> ko_<clip>.bvh; DONG_KIEM_FBX=<thu muc> cargo test -p xuong-dong-nhap --offline --test kiem_8_2_fbx_that -- --ignored --nocapture",
+]
+lech_khop_doc_lap = "Bo nhap BVH cua Blender vs FBX (pose_bone.head, 58/58 xuong, 65/65/41 khung @60 fps): walk 0.0024 mm, idle 0.0022 mm, run 0.0070 mm. Tac gia: 0.0022/0.0020/0.0032 mm (thuoc cua tac gia dung chung ham lay_khung/tl voi script san pham nen khong doc lap; thuoc cua nguoi kiem doc lap va khop)."
+truc_don_vi = "Dung: nhan vat nhin -Y Blender (ban chan->ngon = -Y) => +Z trong BVH Y-len; vai TRAI o +X; dau tren hong tren ban chan (khong lon nguoc); scale_length 1, matrix_world scale 1 (FBX da la met, khong co buoc cm->m de kiem). Chieu cao nhan vat 3.69 m, hong 1.24 m: nhan vat khoi ti le hoat hinh (dau to), KHONG phai ti le nguoi; gan_vrm chia ti le hong 0.778. fps nguon walk/idle 30, run 24 (chu thich trong fbx_that.rs noi '24 fps' cho moi clip la sai mot phan)."
+nghi_action = "KHONG phai meo che loi. Rest/bind cua armature = DUNG khung dau clip (nguoi kiem do: REST va 'Walk khung 1' trung tung goc: tay ha 54-75 do, dui lech 15-32 do). Take 'Targeting Pose' la tu the T that: canh tay/cang tay ha 4.5-5.1 do duoi mat ngang, dui doc 0.1-0.2 do (run.fbx: dui dang 8-9 do). Khong co co: idle chim 52 mm (sau 6.5 van chim 56.8 mm), vuot gioi han 168-171 do, idle/run 0 khoang cham; walk 'T-truot 0.222 mm' nhung vuot 171 do. Han che: ten take ghi cung trong test, nguon khac phai tu khai; chua co cach tu nhan tu the nghi."
+t_truot = "Do that, khong phai thuoc 'khong do': walk sau 6.5 = 0.560 mm tren 6 khoang (Trai de[9..19]=11 khung, Phai de[47..50]=4, got/ngon 3-9 khung) - phu 17/64 khung; idle 0.278 mm tren 6 khoang phu 64/64. Truoc 6.5: 4.636 / 10.733 mm. Nguong 3 mm = nguong_nhap() = ke hoach; TOC_CHAM 0.15 m/s, CAO_CHAM 4 mm khong doi trong test. NHUNG: (1) walk chi do duoc tren ~17/64 khung - pha tru that ~60 % chu ky; phan con lai bi loai vi chan troi > 0.15 m/s so voi toc do dat; (2) toc do dat (quang duong chu ky 1.913 m) do test TU UOC tu chinh du lieu (trung vi troi chan) - ep 0 thi walk 0 khoang cham => T-truot phu thuoc hoan toan buoc uoc nay; (3) sau 6.5 bam_san khoa diem ti nen T-truot nho gan nhu theo cau tao."
+pha_thu = "fbx_sang_bvh.py: FBX cat cut 200 kB -> LOI ma 4 ('failed to read complete nested block'); file chu doi duoi .fbx -> ma 4 ('ASCII FBX not supported'); FBX armature khong animation -> ma 2; --action KhongCo -> ma 2; --nghi-action KhongCo -> ma 2. Ca 5: khong sinh file BVH. Dat."
+vong_kin_cu = "fbx_sang_bvh.py ban moi tren s1.fbx (khong co moi) -> fbx_qua_blender (QD 1.495): 32 khung, 52 xuong; T-truot 0.062 -> 0.038 mm, chim 0, vuot 0. Trung vong 1. Dat."
+bo_qua_xanh_gia = "CO: tests/fbx_that.rs chay_cac_clip() bien MOI Err cua mot_clip thanh println 'BO QUA' roi test XANH - gom ca khi fbx_sang_bvh.py / fbx_vi_tri_khop.py tra LOI (loi that cua script, khong chi thieu Blender), thieu FBX, python loi. Khung that A loi thi lang le doi sang khung gia. => Cong co the xanh gia khi script hong. Can tac gia sua (chi bo qua khi thieu Blender/FBX; LOI cua script phai do)."
+ngoai_tieu_chuan = "(thong tin) sau 6.5: walk khung_bay 60/64 khung (khong diem ti nao <= 0.5 mm => chan lo lung phan lon chu ky), idle khung_bay 18/64; walk gia toc max 84 -> 241 m/s2 SAU 6.5 (6.5 lam tang gai); run giat_than + khung_bay. Khong thuoc chu tieu chuan 8.2 nhung nguoi dung nen xem khi duyet anh."
+anh = "kiem/anh_moi/cho_duyet/dong_8_2_fbx_that_{walk,idle,run}.svg - CHO NGUOI DUNG DUYET (nguoi kiem khong duyet)."
+ket_luan = "dat"
+ly_do = "Theo CHU ke hoach 8.2 ('script Blender chay nen doi 1 FBX -> BVH; doc lai bang 6.1 khong loi; T-truot <= 3 mm sau 6.5'): voi FBX that Kenney walk (0.560 mm) va idle (0.278 mm) dat, do duoc that (> 0 khoang cham), vi tri khop khop doc lap 0.002 mm, truc/huong/trai-phai dung. Run CHUA dat (0 khoang cham, test #[ignore]). Day la animation keyframe, CHUA thu mocap that. Muc van '(Cho duyet)' - nguoi dung chua duyet; anh cho duyet. Loi can sua: BO QUA xanh gia (nang), walk chi do tren 17/64 khung."
+
+[sua_sau_kiem]
+ngay = "2026-12-12"
+nguoi_sua = "tac gia (KHONG phai nguoi kiem); chua co vong kiem doc lap lai"
+da_sua = [
+  "1. tests/fbx_that.rs + tests/fbx_that_chung/mod.rs: chi BO QUA khi thieu python/Blender hoac thieu FBX (in ly do); Blender loi/LOI/TIMEOUT, khong sinh BVH/vi tri khop, khung that A nap hong -> panic. DONG_FBX_BAT_BUOC=1 -> thieu Blender/FBX cung do. Chu thich fps sua: walk/idle 30, run 24 (doc tu log fbx_sang_bvh.py).",
+  "2. kiem/cong/dong.toml DONG-8.2: lenh = cmd /C set DONG_FBX_BAT_BUOC=1&& cargo test -q -p xuong-dong-nhap --offline --test fbx_that (qua_gio 1800); mo ta: walk + idle cham, run chua dat la ton.",
+  "3. vang_py/_sinh_dong_kiem.py: npz khong co nhom/phu_thuoc (4 npz bvh_*) so bam dung tep_nguon cua chinh no. sinh_dong.py --kiem: 12/27 npz MOI (4 bvh_* nay MOI); 15 npz con lai CU cho bo_xuong => cong 0.1 van TRUOT (dung).",
+  "4. ngoai/kenney_protagonists/NGUON.md: Creator Blender 2.79/2.80 do Kenney xuat; zip goc khong giu lai.",
+]
+ket_qua_chay = [
+  "a. cargo test -p xuong-dong-nhap --offline: bien dich duoc, TAT CA xanh (0 do); #[ignore] co chu y: do_toc_do_1mb, long_sau_200k, bvh_tu_fbx_qua_blender, fbx_that_doc_lap, video_bvh_pha_thu, sinh_bvh_di_bo_goc. fbx_that: kenney_walk_idle ok (12.8 s), run ignored. --test fbx_that -- --include-ignored: 1 passed, 1 failed; chi fbx_that_kenney_run do: 'run: do duoc 0 < 4 khoang cham (T-truot khong do duoc)' (fbx_that.rs:114), dung ky vong.",
+  "b. pha thu: SP4_BLENDER=D:/khong_ton_tai/blender.exe + DONG_FBX_BAT_BUOC=1 cargo test -q -p xuong-dong-nhap --offline --test fbx_that -> DO (walk_idle panic fbx_that.rs:121: thieu dau vao, khong tim thay Blender). Khong dat BAT_BUOC -> xanh (bo qua). Dung y.",
+  "c. cargo run -q -p xuong-kiem --offline -- cong --mien dong --muc DONG-8.2 --goc . : DAT (16.34 s, chay that; 1 DAT 0 TRUOT).",
+  "d. cargo test -p xuong-dong-tac --offline (debug, ~38 phut, EXIT 0): 35 binary test ok, 120 test passed, 0 failed.",
+  "e. cong --mien dong --goc . : 40 cong, 39 DAT, 1 TRUOT (chi DONG-0.1, ma thoat 1, dung ky vong), 0 BO QUA, 0 LOI CHAY.",
+  "f. file .rs/.py > 300 dong trong crates/xuong-dong*/{src,examples,tests} + xuong-dong-nhap/cong_cu (tru _moi_truong_yolo): KHONG CO (lon nhat chuyen_tiep.rs 300, kiem_1_3.rs 299, xoay_tg.rs 299).",
+]
+ton = [
+  "walk chi do T-truot tren 17/64 khung va phu thuoc toc do mat dat tu uoc",
+  "sau 6.5 walk 60/64 khung bay, gia toc 84 -> 241 m/s2",
+  "clip run 0 khoang cham",
+]
+
+[vong_2_fbx_that]
+ngay = "2026-12-13"
+vong = 2
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia), vong kiem LAI phan [sua_sau_kiem]"
+ket_luan = "dat"
+ly_do = "Ca 5 diem dat, chay lai that. Ton giu nguyen su that: clip run chua dat; walk do tren 17/64 khung; sau 6.5 walk 60/64 khung bay; chua thu mocap that; anh cho nguoi dung duyet."
+diem_1 = "DAT. Doc ma fbx_that.rs + fbx_that_chung/mod.rs: moi nhanh loi (Blender LOI/TIMEOUT/ma != 0 -> assert trong chay_blender; BVH khong sinh -> assert is_file; file vi tri khop khong sinh -> assert; khung A nap hong -> unwrap_or_else panic) deu panic; chi con bo qua khi thieu python/Blender/FBX (in ly do). Pha thu: (i) SP4_BLENDER=D:/khong_ton_tai/blender.exe + DONG_FBX_BAT_BUOC=1 -> DO (panic fbx_that.rs:121); khong bat buoc -> xanh co in 'BO QUA ... khong tim thay Blender'; (ii) SP4_BLENDER=C:/Windows/System32/where.exe (khong bat buoc) -> DO (mod.rs:46 'LOI exit=2 ... Invalid pattern'); (iii) test khong co bien tro thu muc FBX (duong FBX viet cung) -> CHUA pha thu duoc. Nguong T-truot 3 mm (fbx_that.rs:115) va TOC_CHAM/CAO_CHAM khong doi."
+diem_2 = "DAT. cong --mien dong --muc DONG-8.2 -> DAT 13.59 s. Cung lenh voi SP4_BLENDER sai -> TRUOT (0.36 s, ma thoat 101): bien bat buoc toi duoc test qua cmd /C set. Mo ta cong dung su that (walk+idle cham, run ton)."
+diem_3 = "DAT. _sinh_dong_kiem.py: npz khong nhom/phu_thuoc so dung tep_nguon cua no; tep thieu tren dia -> CU. Thu ban sao scratchpad: doi bam 1 tep nguon cua bvh_nho_xyz -> bao CU; xoay (nhom bo_xuong) giu MOI/khong anh huong. --kiem that: 12/27 MOI (ma thoat 1). Khong noi long. Luu y nho: nguon doi KHONG nam trong tep_nguon cua npz thi khong bi bat (ban chat cua phep kiem theo danh sach). Chay --kiem tren cp1252 can PYTHONIOENCODING=utf-8 (UnicodeEncodeError neu khong; cong da dat bien)."
+diem_4 = "DAT. NGUON.md: Creator Blender 2.79/2.80 do Kenney xuat, du an khong xuat lai, zip goc khong giu lai - khop dau file da do o vong truoc."
+diem_5 = "DAT. cargo test -p xuong-dong-nhap --offline: 0 do (tat ca 'ok'). --test fbx_that -- --include-ignored: 1 passed, 1 failed; chi fbx_that_kenney_run do 'run: do duoc 0 < 4 khoang cham' (fbx_that.rs:114). KHONG chay lai xuong-dong-tac va cong 40 muc."
+ton = [
+  "clip run chua dat (0 khoang cham)",
+  "walk do T-truot tren 17/64 khung, phu thuoc toc do mat dat tu uoc",
+  "sau 6.5 walk 60/64 khung bay (gia toc 84 -> 241 m/s2)",
+  "chua thu mocap that (rig Maya/Mixamo, ten co ':', cm); (iii) chua pha thu duoc",
+  "anh cho nguoi dung duyet; muc ke hoach van (Cho duyet)",
+]

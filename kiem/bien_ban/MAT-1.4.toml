@@ -1,0 +1,44 @@
+id = "MAT-1.4"
+ket_luan = "dat"
+ngay = "2026-12-10"
+
+[so_do]
+cargo_test_toan_crate = "lib 26/26, doi_xung_that 1/1, vrm_preset 5/5, doc 0/0 (tat ca ok)"
+test_result_doi_xung_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.89s"
+test_lib_doi_xung = "doi_xung::thu::{dau_gia_doi_xung_tuyet_doi, bam_trung_vet_can, phat_hien_lech_va_bien} ok"
+rust_dang0_vung_mat = "13704 dinh, co cap 13704 (100 %), p95 0.000000 mm, max 0.000240 mm; toan luoi 36030/36030"
+python_kdtree_luat_tac_gia_dang0 = "13704 dinh, 100 %, p95 0 mm, max 0.000240 mm (trung Rust tung so)"
+python_luat_rieng_dang0 = "y >= ymax-0,26; |x| <= 0,10; z >= trung vi: 7900 dinh, 100 %, max 0.000240 mm"
+python_toan_luoi_5_dang = "36030/36030 ca 5 dang; max lech 0.000240 mm (dang 2: 0.000358 mm)"
+cap_hai_chieu = "36030/36030 (i->j thi j->i)"
+dinh_tren_mat_giua_tu_ghep = 418
+vi_tri_trung_lap = 0
+so_dong_doi_xung_rs = 194
+so_dong_test = 66
+
+ly_do = """
+Tu do lai bang Python (scipy cKDTree, ep ve f32 nhu Rust, doi truc (x,y,z)->(x,z,-y)) tren vao.nen ca 5 dang:
+100 % dinh co cap guong lech < 0,5 mm voi ca luat vung mat cua tac gia (13 704 dinh) lan luat rieng cua nguoi kiem
+(7 900 dinh); p95 0, max 0,00024 mm, trung tung so voi test Rust in ra. Truc guong dung x = 0 trong he glTF
+(guong (x,y,z) -> (-x,y,z), 'Left' = +x). Luoi bam canh = nguong, xet 27 o => du moi diem cach < nguong; test so
+trung vet can. p95 = phan tu round(0,95(n-1)) sau sap xep (dinh nghia hop ly, khop np.percentile voi du lieu nay).
+Dau gia: 100 % co cap, do_lech p95/max < 1e-3 mm. do_lech phat hien lech 2 mm mot ben -> bao 2,000 mm.
+Ham deu < 100 dong, khong todo!/unimplemented!/unsafe; rong/NaN khong no (NaN -> None, rong -> (0,0)).
+"""
+
+ghi_chu = [
+  "Tieu chuan 98 % gan nhu tam thuong tren du lieu nay: luoi nghi doi xung tuyet doi (toan luoi 100 %), nen vung mat chon the nao cung dat.",
+  "Luat vung mat cua tac gia rong (13 704 dinh, gom co/co ao truoc, mat, rang, luoi) - khong anh huong ket qua vi luoi doi xung toan bo.",
+  "cap_guong khong ep cap hai chieu; voi luoi khong doi xung co the i->j ma j->k. Tren du lieu that kiem duoc 100 % hai chieu. Dinh trung vi tri: hoa thi lay chi so nho (tat dinh); du lieu that khong co dinh trung.",
+  "Tren luoi nghi, dinh lech > 0,5 mm thi mat cap (None) chu khong bao lech ~1 mm; do lech bien dang (do_lech) moi bao so mm - co test 2 mm. Thieu test 'lam lech mot dinh 1 mm tren dau gia roi thong_ke_cap' (chi co bam_trung_vet_can lech 0-2 mm kiem cap, khong kiem so mm).",
+  "doi_xung_that: thieu file golden thi 'return' im lang (test xanh gia). Nen in canh bao hoac that bai khi chay kiem chinh thuc.",
+  "do_lech/thong_ke_cap panic neu bien/chon dai khong khop dinh (chi so ngoai bien) - chap nhan duoc, chi la ghi chu.",
+  "Khong kiem duoc 'khong doi kieu.rs' bang so sanh ban cu (khong git); kieu.rs sua luc 14:10, khong thay doi_xung.rs phu thuoc gi ngoai Vec3.",
+]
+
+lenh = [
+  "cargo test -p xuong-mat   (trong D:/single-person-v4/xuong)",
+  "cargo test -p xuong-mat --test doi_xung_that -- --nocapture",
+  "cargo test -p xuong-mat --lib -- doi_xung bien_do vrm_preset",
+  "PYTHONIOENCODING=utf-8 python C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat14/do.py",
+]

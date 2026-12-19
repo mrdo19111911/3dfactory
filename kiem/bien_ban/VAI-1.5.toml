@@ -1,0 +1,32 @@
+id = "VAI-1.5"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-pbd --test tich_phan --test keo --test ghim -- --nocapture",
+  "wc -l crates/xuong-pbd/src/ghim.rs crates/xuong-pbd/tests/ghim.rs",
+  "grep -n 'todo!|unimplemented!|HashMap' (src + tests cua muc)",
+  "crate nhap doc lap: scratchpad/kiem_vai12 (cargo run) - ghim mem 2 ca khac tac gia; ghim cung trong vong du_doan -> ghim -> cap_nhat_van_toc",
+]
+
+[so_do]
+test_qua = 3
+test_truot = 0
+test_result = "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+ghim_cung_lech_dich = 0.0                    # so tung bit, w = 1, 0, 250
+ghim_mem_tac_gia_sai_x_lambda = 3.562e-8     # w=2, mem=2e-5, dt=1/240
+ghim_mem_tac_gia_sai_C = 1.641e-8
+ghim_mem_doc_lap_1_sai = 2.464e-8            # w=0.5, mem=1e-3, dt=1/60 (alpha~3.6), 6 vong
+ghim_mem_doc_lap_2_sai = 2.655e-7            # w=40, mem=1e-6, dt=1/240 (alpha~0.0576); x tuyet doi + lambda tuong doi
+ghim_cung_trong_buoc_max_v_dich_yen_m_s = 1.427e-5
+ghim_cung_trong_buoc_sai_v_dich_di_m_s = 1.431e-5
+dong_file_lon_nhat = 75                      # tests/ghim.rs; src 40
+ham_dai_nhat_uoc = 30                        # test ghim_mem_khop_nghiem_xpbd; giai_ghim ~23
+todo_unimplemented = 0
+
+ly_do = "Test cua muc xanh 3/3. Ghim cung (mem=0): gan x = dich -> lech dich 0 tuyet doi (so bit), lambda khong doi. Ghim mem: C = |x - dich|, n = (x - dich)/C, dlambda = (-C - alpha~*lambda)/(w + alpha~), x += w*dl*n - dung XPBD; vong sau dlambda = 0 vi C tuyen tinh theo lambda doc n. Hai ca doc lap khac tac gia (alpha~ 3.6 va 0.058, w 0.5 va 40) khop nghiem dong <= 2.7e-7. Ghim cung trong chu trinh buoc con cho van toc dung: dich dung yen v ~1.4e-5 m/s (~ulp/dt), dich di 1.25 m/s -> v khop toc dich sai 1.4e-5. Suy bien (C < 1e-12, w + alpha~ = 0) khong NaN. Ham thuan -> xac dinh tung bit."
+
+ghi_chu = """
+- Lua chon thiet ke: ghim cung dat x = dich KE CA dinh w = 0 (dich theo da than). Nhung cap_nhat_van_toc dat v = 0 cho dinh w = 0, nen dinh ghim cung w=0 di theo than KHONG mang van toc than - can nho khi tinh ma sat/dong nang tuong doi o VAI-1.8.
+- Ghim cung dinh w > 0 trong Gauss-Seidel: neu keo/uon/va cham giai SAU ghim thi dinh bi doi khoi dich (lech != 0 cuoi buoc). VAI-1.8 phai giai ghim cung cuoi cung, hoac dat w = 0 cho dinh ghim cung, de giu 'lech dich = 0' o muc khung.
+- Ghim mem tren dinh w = 0: lambda van cong don (huu han) nhung x khong doi - vo hai.
+"""

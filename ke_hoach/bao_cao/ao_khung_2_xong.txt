@@ -1,0 +1,41 @@
+DAT
+Áo đung đưa lúc đứng yên (agent ao_khung_2, 17/12). Đường dẫn tính từ D:\single-person-v4\xuong\. K2\ = kiem\anh_moi\giao_dien_2026-12-15\dot6\ao_khung_2\
+
+1. NGHI VẤN: ĐÚNG (đã tái hiện, cửa sổ ẩn, Bộ công sở, chờ 5 s, bật Áo đung đưa; mỗi nhật ký có "OK … bam Áo đung đưa")
+ a) Ngồi, Phát 1 s, Dừng, tua tới 2,03 s (bấm thanh giờ), chờ 2 s, chụp trước/bên/sau (K2\ra\ngoi_*):
+    exe cũ (target\release\xuong-app-ao-khung.exe) BẬT so với cũ TẮT: 0 / 1 / 0 điểm ảnh khác (trước/bên/sau) = áo đứng mãi ở bản bám da.
+    exe mới (xuong-app-ao-khung2.exe) bật so với tắt: 63.895 / 69.853 / 59.377 điểm khác (có kể khác nhỏ ở thân do máy quay "Vừa khung" theo lưới).
+ b) Không clip, xoay thigh.L/thigh.R bằng tay (mở dự án K2\du_an\dui_tay.xuong.json, bật ô; kịch bản không kéo được gizmo nên nạp xoay_tay từ tệp):
+    cũ bật so với cũ tắt: 4 / 0 / 0 điểm khác; mới bật so với tắt: 10.918 / 11.510 / 5.772. 1712b so với mới: 5.501 / 7.627 / 3.296 (vải mô phỏng khác nhau chút là bình thường).
+ Nguyên nhân: `buoc_ao_song` chỉ ghi áo khi bản Vai mới nằm trong `moi`; luồng nền đặt lại xong thì không còn gì đẩy Vai nữa.
+
+2. ĐÃ SỬA (sao lưu: ke_hoach\bao_cao\giao_dien_sao_luu_2026-12-15\ao_khung_2\ung_dung_ao_song.rs, ung_dung_theo.rs)
+ - ung_dung_ao_song.rs (232 dòng): khi `can_dat_lai` hoặc `tron` < 1 mà `moi` không có Vai: lấy bản LBS từ `kho` (tao_dang với ma trận da hiện tại, thế hệ = max(Vai, Dong, đang hiện + 1)) đưa vào `moi` -> bắt đầu đặt lại / vẽ lại MỘT lần bằng mô phỏng đã trộn đủ (`tron`=1). Sau đó khung không có Vai thì không làm gì (không tính liên tục).
+ - ung_dung_theo.rs (1 dòng): thế hệ của Toc/Vai tạo dáng không bao giờ thấp hơn thế hệ đang hiện + 1. Lý do: bản vẽ lại ở trên mang thế hệ nhỉnh hơn; lần đổi kế tiếp (vd tắt ô) có thế hệ bằng đúng số đó nên bị cảnh bỏ -> tắt ô mà áo còn mô phỏng. Lỗi này tôi gặp ở lượt thử bấm liên tục (1/2 lượt) rồi sửa.
+ - Test mới: crates\xuong-app\tests\ao_dung_yen.rs (#[ignore], Antonia thật): ngồi+tua và xoay tay đùi; chờ bản mô phỏng hiện ra trong <= 20 s, lệch LBS > 1 cm, rồi 30 khung trống không đưa thêm Vai nào. Kết quả: lệch 28,7 cm (ngồi), 40,2 cm (xoay tay). Chưa chạy bài này với mã cũ (chỉ kiểm cũ bằng exe).
+
+3. SỐ ĐO (K2\log_dy_*.txt, mau_dy_*.tsv; kịch bản K2\dung_yen.kb.txt: ngồi, dừng, tua, đứng yên 4 + 15 s; không có cargo chạy lúc đo)
+                         1712b      ao-khung(cũ)   ao-khung2(mới)
+ khung/s đứng yên        59,5       59,8           59,3   (khung vẽ vẫn chạy 60/s ở mọi bản, vòng Poll)
+ CPU tb 22-32 s (1 lõi)  9,9%       10,2%          7,9%
+ F5 (K2\log_F5_k2_1/2.txt, 2 lượt, mỗi lượt đúng 1 "OK … bam Áo đung đưa", 0 lỗi): khung dài nhất 18 ms, 18 ms (<= 35)
+ Mô phỏng (bài ao_dung_dua_lop, bo_cong_so ngồi): lòi tb 3,6, hở tb 73,9, lệch tb 95,3 mm, gia tốc max 35,6, giãn p99,9 253,2% (cũ 3,5 / 74,0 / 95,5 / 35,2 / 253,2): không đổi.
+
+4. BẤM LIÊN TỤC (K2\m_bam.kb.txt: 6 lần đổi động tác trong ~2 s, Phát/Dừng nhanh, bật/tắt ô 9 lần, cởi áo/đổi Công sở-Đồ chiến-Công sở lúc luồng nền chạy, rồi ngồi-dừng-tua)
+ Cuối mỗi lượt chụp ô bật, tắt, bật lại (K2\ra\bam_*): 4/4 lượt mới (p1..p4) bật khác tắt 20.301 / 20.428 / 20.546 / 20.193 điểm. Không panic, không dòng lỗi app. Mỗi lượt có 1 "LOI" của kịch bản ở dòng 24 ("bam Phát" khi nút đang ghi "Dừng"): lỗi kịch bản, không phải app.
+ Bản sửa dở (chưa có dòng ung_dung_theo) lượt n2: bật = tắt (0 điểm) -> chính là lỗi thế hệ ở mục 2.
+
+5. TEST (--profile thu --offline --no-fail-fast -p xuong-app; ke_hoach\bao_cao\ao_khung_2_test.log): 344 đạt, 3 trượt đều là trượt đã biết (do_lot::khong_lot_ra_sau_ao, kich_ban gd_8_1_kich_ban_tong_tang_gia, kiem_gd_8_1 anh_chuan_da_duyet_…).
+ Ignored (ao_khung_2_testign.log): ao_dung_dua_lop (do_om_khong_loi_ra_ngoai_vai_rong) đạt, de_dung_ao_song::antonia_ao_di_bo_dung_dua đạt, ao_dung_yen::ao_dung_yen_ve_lai_mot_lan đạt.
+ Lần chạy test đầu bị lỗi biên dịch do ghep\vai_that.rs của bên kia (gop, gop_da); chờ vài phút chạy lại thì được.
+
+6. ẢNH: K2\ra\ (ngoi_*, tay_*, bam_*); K2\ghep_fin.png = hàng trên ngồi (trước/bên/sau), hàng dưới xoay đùi tay. Tôi mô tả: ngồi bên, vạt áo đỏ ca-rô buông trước đùi, không xuyên đùi; xoay tay, váy rủ quanh hông, đùi thò ra ngoài phía trước. Chưa duyệt "đẹp".
+
+7. ĐIỀU CHƯA CHẮC
+ - Xoay tay thật bằng gizmo chưa chụp (kịch bản chưa kéo được); dùng tệp dự án có xoay_tay.
+ - "Về đầu", "khoá >", "< khoá": Ngồi/Đi bộ không có khoá nên 2 nút khoá mờ; tua chỉ thử bằng bấm thanh giờ. Về đầu cùng đường DatGiay nên cùng cơ chế, không chụp riêng.
+ - Bài mới chưa thử trên mã cũ (chỉ bằng exe cũ).
+ - Vòng chính chạy Poll, khung luôn ~60/s kể cả đứng yên ở mọi bản; "như 1712b" nghĩa là cùng số khung/s và CPU, không phải ngừng vẽ.
+ - Exe mới: target\release\xuong-app-ao-khung2.exe. Thư mục K2 còn kb/log/ảnh tạm (không xoá); K2\_thu\ có 3 ảnh thử lúc đầu.
+
+Đã nhả tệp: ung_dung_ao_song.rs, ung_dung_theo.rs, tests\ao_dung_yen.rs (không còn giữ; tiến trình tôi mở đã thoát).

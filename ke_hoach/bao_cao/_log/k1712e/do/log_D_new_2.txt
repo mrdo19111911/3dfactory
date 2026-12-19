@@ -1,0 +1,26 @@
+[   1.60] xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Dx12)
+[   2.31] do_khung: mốc thân hiện
+[   2.32] do_khung: mốc don
+[   2.35] do_khung: mốc vai
+[   2.35] do_khung: mốc toc_soi
+[   2.44] do_khung: mốc toc_the
+[   2.58] do_khung: mốc mat
+[   2.87] do_khung: mốc da
+[   3.11] do_khung: mốc khung đầu
+[   3.22] kich_ban: OK dòng 1 (2.5 s): cho_xong 300
+[   5.12] do_khung: 59.7 khung/s, dài nhất 84 ms | egui 1.00 giao_dien 0.62 app 0.26 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.21 gpu_ghi 6.51 ve 1.81 cho_man 13.66 [Than 0.1ms/1] [Xuong 62.3ms/1] [Da 0.2ms/1] [Mat 0.7ms/6] [Toc 0.0ms/1] [Vai 351.3ms/1] [Dong 0.0ms/1] [GanDa 23.0ms/6] [Ve 0.1ms/6]
+[   7.12] do_khung: 60.0 khung/s, dài nhất 29 ms | egui 1.01 giao_dien 0.60 app 0.32 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.26 gpu_ghi 0.10 ve 1.18 cho_man 13.79 [Mat 0.1ms/9] [GanDa 18.1ms/9] [Ve 0.0ms/9]
+[   9.12] do_khung: 60.0 khung/s, dài nhất 22 ms | egui 1.02 giao_dien 0.61 app 0.01 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.00 gpu_ghi 0.10 ve 1.11 cho_man 14.16
+[   9.23] kich_ban: cho 6 s = 288 khung (48.0 khung/s)
+[   9.23] kich_ban:   trước: clip None 0.00 s, phát=false, khung app 9 | sau: clip None 0.00 s, phát=false, khung app 366
+[   9.23] kich_ban: OK dòng 2 (8.5 s): cho 6
+[   9.31] kich_ban: OK dòng 3 (8.6 s): the Quần áo
+[   9.39] kich_ban: OK dòng 4 (8.7 s): bam Bộ công sở
+[  10.10] kich_ban: OK dòng 5 (9.4 s): cho_xong 600
+[  11.13] do_khung: 60.0 khung/s, dài nhất 18 ms | egui 0.74 giao_dien 0.41 app 0.39 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.38 gpu_ghi 0.12 ve 1.17 cho_man 13.89 [Vai 667.0ms/1] [Ve 0.0ms/1]
+[  13.12] kich_ban: cho 3 s = 168 khung (56.0 khung/s)
+[  13.12] kich_ban:   trước: clip None 0.00 s, phát=false, khung app 419 | sau: clip None 0.00 s, phát=false, khung app 599
+[  13.12] kich_ban: OK dòng 6 (12.4 s): cho 3
+[  13.12] kich_ban: OK dòng 7 (12.4 s): thoat
+[  13.12] kich_ban: xong, 0 dòng lỗi
+[  13.12] kich_ban: cửa sổ thật: 600 khung trong 12.4 s (48.3 khung/s), 0 dòng lỗi — thoát

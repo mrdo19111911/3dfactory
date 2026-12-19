@@ -1,0 +1,88 @@
+id = "XEM-0.4"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). Chỉ sửa file test của mình: tests/kiem_xem_0_4.rs (296 dòng), kiem_xem_0_4_b.rs (283), kiem_xem_0_4_c.rs (236, mới ở vòng 2)"
+chat_luong = "Tốt. Phần đọc GLB được chia mô-đun rõ: mod (mở tệp) / kiem (kiểm bộ đệm, phần thưa) / xuong / luoi / hoat (lấy mẫu) / nhip (mới: nhịp + trần + kẹp mốc). Mọi file src/doc dưới 200 dòng (lớn nhất là luoi.rs 192). Mọi hàm dưới 100 dòng (dài nhất là doc_xuong 66). Trần được kiểm TRƯỚC khi cấp phát, theo hai lượt. Mọi file test dưới 300 dòng (lớn nhất 296)."
+ly_do = """
+Vòng 1 trượt vì 1 lỗi vừa và 3 lỗi nhẹ. Vòng 2 cả 4 lỗi đã sửa, và tôi kiểm lại bằng test của chính mình:
+(1) Mốc cách nhau 60 s, 100 s, 1e5 s, mốc âm, hay mốc âm rất xa đều không còn panic. fps nay dương (ví dụ 1/60), số khung bằng số mốc, và lấy mẫu lúc chạy đúng giá trị tại mốc gốc.
+(2) Bước ≤ 1 µs nay luôn Err, kể cả một kênh, hai kênh hay không đều.
+(3) Có thêm trần tổng khung × kênh cho cả file (2·10^7). Vượt trần thì Err sau khoảng 15 ms; đúng trần vẫn Ok.
+(4) Thử 512 tổ hợp tên mesh: không có tên mặc định nào bị trùng.
+Ba test tái hiện từ vòng 1 đã bỏ #[ignore] và đều qua. Thử 120 bản hỏng ngẫu nhiên: 0 panic. File thật đọc được, `di_bo` vẫn 32 khung @ 30 fps. cargo test -p xuong-xem: 0 test hỏng.
+Các lỗi của vòng 1 (lỗi 1, 3, 4, 5, 6) vẫn qua.
+"""
+lenh = [
+  "cargo test -p xuong-xem --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong, debug, exit 0)",
+  "  src\\lib.rs              test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  src\\main.rs             test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  tests\\bang.rs           test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  tests\\bang_rong.rs      test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  tests\\da.rs             test result: ok. 9 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out",
+  "  tests\\doc.rs            test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  tests\\doc_loi.rs        test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  tests\\doc_loi_2.rs      test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  tests\\doc_loi_3.rs      test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  tests\\kiem_doc_lap.rs   test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  tests\\kiem_doc_lap_2.rs test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out",
+  "  tests\\kiem_xem_0_4.rs   test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  tests\\kiem_xem_0_4_b.rs test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  tests\\kiem_xem_0_4_c.rs test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  tests\\tat_dinh.rs       test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  tests\\ung_dung.rs       test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "  doc-tests                test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+  "cargo test -p xuong-xem --offline --no-fail-fast --test kiem_xem_0_4 --test kiem_xem_0_4_b --test kiem_xem_0_4_c -- --nocapture --test-threads=1   (exit 0; số đo bên dưới)",
+]
+ghi_chu = """
+- Mốc NaN: kênh có mốc NaN bị bỏ, nên hoạt ảnh còn 0 khung (Ok, đứng ở tư thế nghỉ). Đề cho phép cả Ok lẫn Err, nên không tính là lỗi.
+- Đúng trần 2·10^7 khung × kênh: đọc mất khoảng 2,8 s ở bản debug. Ca này đã nằm ở giới hạn, chấp nhận được.
+- Mốc không đều có trùng hoặc lộn xộn ([0,1,1,2], [1,0,2]) cho Ok ở 30 fps. Mốc trùng hết hoặc giảm dần cho Err. Không có ca nào panic. Lấy mẫu lúc chạy với thời điểm NaN, −1, 1e9, ∞ cũng không panic.
+- Lỗi 1, 3, 4, 5, 6 của vòng 1 vẫn qua (số đo giống vòng 1). Bảng rộng 300,0 điểm ở cả 16 tổ hợp.
+- Chỉ tạo thêm một file test mới (kiem_xem_0_4_c.rs) vì hai file cũ đã gần trần 300 dòng. Không sửa code sản phẩm, không --release, không mở cửa sổ, không tắt tiến trình nào.
+"""
+
+[so_do]
+# Lỗi 2 sau khi sửa (vòng 2)
+moc_60s = "Ok, fps 1/60, 3 khung, đúng giá trị tại mốc"
+moc_100s = "Ok, fps 0.01, 2 khung"
+moc_1e5s = "Ok, fps 1e-5, 2 khung, đúng tại mốc"
+moc_am = "Ok, fps 0.2, 3 khung, đúng tại mốc"
+moc_am_rat_xa_1e6 = "Ok, fps 1e-6, 2 khung"
+moc_khong_deu_0_01_500_1000 = "Ok, 30 fps, 30001 khung, đúng tại mốc"
+moc_khong_deu_0_1_5000 = "Err (150001 khung > 100000)"
+mot_moc = "Ok, 1 khung"
+moc_trung_het = "Err"
+moc_giam_dan = "Err"
+moc_nan = "Ok, 0 khung (kênh bị bỏ)"
+buoc_nho_err = "6/6 Err: 1 µs 1 kênh, 1 µs 2 kênh, 0,5 µs 2 kênh, 0,1 µs không đều, 2 µs, 0,5 ms (fps 2000)"
+tran_tong_201_kenh_ms = 15.0
+tran_tong_67x3_hoat_ms = 16.2
+tran_tong_200_kenh_dung_tran = "Ok, 2,82 s (debug)"
+tran_tong_100x2_hoat_dung_tran = "Ok, 2,84 s (debug)"
+tran_100000_khung = "Ok"
+tran_100001_khung = "Err"
+fps_1000_1001 = "Ok / Err"
+moc_lac_1e6_ms = 6.6
+# Lỗi 4 (tên)
+to_hop_ten_mesh = 512
+to_hop_bi_gop = 0
+# Fuzz + file thật
+fuzz_ban = 120
+fuzz_ok = 49
+fuzz_err = 71
+fuzz_panic = 0
+file_that = "36030 đỉnh, 174 xương, 24 nút gạt; di_bo 32 khung @ 30 fps, dài 1,0667 s (giống vòng 1 và nguoi_khung.json)"
+# Lỗi 1, 5 (giữ từ vòng 1, chạy lại vẫn qua)
+l1_lech_max_m = 6.53e-7
+l5_rong_bang_diem = 300.0
+# Cỡ
+file_src_doc_lon_nhat = "luoi.rs 192 dòng"
+ham_lon_nhat = "xuong.rs::doc_xuong 66 dòng"
+file_test_lon_nhat = "kiem_xem_0_4.rs 296 dòng"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-xem/src/doc/luoi.rs"
+mo_ta = "Không chặn. Nút gạt CÓ tên thật trùng với tên mặc định của mesh khác vẫn bị gộp. Ví dụ mesh 'a' có nút gạt không tên (tên mặc định 'a_hinh_0'), còn mesh 'b' có nút gạt tên 'a_hinh_0': hai cái thành một thanh. Đây là va chạm giữa tên thật và tên tự đặt, rất hiếm. Nếu muốn chặn: chỉ gộp theo tên khi cả hai đều là tên thật."
+tai_hien = "cargo test -p xuong-xem --offline --test kiem_xem_0_4_c v2_ten_mac_dinh_khong_trung -- --nocapture  → dòng '[V2-ten] mesh 'a' ... → [\"a_hinh_0\", \"luoi_2_hinh_0\"]'"

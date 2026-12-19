@@ -1,0 +1,395 @@
+id = "XUAT-7.2"
+ket_luan = "dat"
+vong = 7
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 7 (không phải tác giả, không phải người kiểm vòng 1-6)"
+tieu_chi_nguyen_van = "Bảng checklist XUAT-7.2 'Gói phát hành Windows': tiêu chuẩn pass = \"zip ≤ 60 MB; chạy ở máy sạch\"; phụ thuộc XUAT-2.11, XUAT-3.8, XUAT-5.5, GD-8.1. Tiêu chuẩn KHÔNG đòi mọi exe phải mới hơn mã nguồn."
+chat_luong = "Gói 0.1.4 đúng như tác giả báo (11.752.744 B, sha256 ffb20c7f…a6caa6ca3c, 388 tệp, testzip OK, bảng sha 386 dòng 0 lệch/0 thừa, 0 tệp rỗng). So với 0.1.3: cùng danh sách 388 tệp, chỉ 3 tệp khác nội dung: BANG_SHA256.txt, GOI.json, HUONG_DAN_GOI.md; 5 exe trùng từng byte với 0.1.3 và với target-phat-hanh\\release nên KHÔNG quét lại dấu vết exe (kết quả vòng 6 giữ nguyên: 0 tên người/máy/Users\\/single-person-v4). Quét riêng tư 3 tệp đã đổi: tên người dùng, tên máy, /home/ = 0; Users\\, Users/, single-person-v4 chỉ ở GOI.json dưới dạng TÊN KHOÁ dau_vet_trong_exe (giá trị 0); HUONG_DAN_GOI.md chỉ có ví dụ chung D:\\xuong và C:\\Windows\\System32. Mục 5 mới: 9/9 biến XUONG_XEM_* có trong exe (CHUP, THOAT_SAU, CO, AN_BANG, AN_CUA_SO, GOC, GIAY, DT, KHONG_VSYNC; không biến thừa/thiếu so với chuỗi trong exe) và chạy thật đúng lời (máy này có RTX 4060 Ti/Vulkan; PATH chỉ System32): ví dụ trong mục 5 mã 0, in \"đã chụp khung 10\", ra PNG 320x240; .bmp 320x240, .ppm P6 320x240; CO=640x480 ra 640x480; GOC truoc/ben/sau chạy (ben/sau khác truoc); DT=1/60 hai lần chụp ra PNG trùng từng byte; AN_BANG=0 khác ảnh ẩn bảng; THOAT_SAU=1 (giây) thoát mã 0 ở khung 60; CO=abc in cảnh báo rồi bỏ qua (ảnh ra mặc định 2560x1600) đúng lời; không THOAT_SAU thì chụp rồi chạy tiếp (hết timeout 15 s, đã có ảnh) đúng lời. Các lệnh không GUI: 5 exe --help mã 0; xuat glb/vrm/web --k 8 mã 0, ghi đè mã 2; kiem-vrm .vrm 0 lỗi 0 cảnh báo, .glb mã 1. xuong-xem mở tệp GLB do chính xuất ra: mã 0, PNG 320x240. Cổng ĐẠT và chọn đúng zip 0.1.4; --tu-kiem 46 ca ĐẠT, DO goi_tu_kiem_loi=0. GOI.json canh_bao_exe nay trung thực: liệt kê 3 exe cũ hơn mã nguồn (xuong.exe, xuong-app.exe cũ hơn xuong-mat; xuong-kiem.exe cũ hơn mã xuong-kiem) và ghi rõ \"chưa phải bản mới, gói chép nguyên bản có sẵn\"."
+lenh = [
+  "python -I -X utf8 scratchpad/kiem_v21/k1.py (cỡ, sha256 5 zip, testzip, bảng sha, so danh sách/nội dung 0.1.3 vs 0.1.4, so 5 exe, quét riêng tư tệp đã đổi)",
+  "Giải nén xuong-0.1.4-win64.zip -> scratchpad/kiem_v21/goi",
+  "python -I -X utf8 scratchpad/kiem_v21/k2.py (subprocess PATH=C:\\Windows\\System32, cwd=goi, CREATE_NO_WINDOW, timeout; 5 exe --help; xuong-xem với từng biến XUONG_XEM_*: PNG/BMP/PPM, CO, GOC x3, DT, AN_BANG, KHONG_VSYNC, THOAT_SAU giây, CO sai, không THOAT_SAU)",
+  "python -I -X utf8 scratchpad/kiem_v21/k3.py (xuong xuat glb|vrm|web --k 8|ghi đè; kiem-vrm .vrm|.glb; xuong-xem mở nguoi_gia.glb)",
+  "đối chiếu chuỗi XUONG_XEM_ trong xuong-xem.exe",
+  "python phat_hanh/dong_goi.py --tu-kiem",
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc XUAT-7.2 --json",
+  "python -I (kiem/phu_zip.goi_phat_hanh + kiem_zip trên zip 0.1.4) và glob chọn theo mtime",
+]
+ly_do = "Tiêu chuẩn nguyên văn: \"zip ≤ 60 MB; chạy ở máy sạch\". Đo: zip 0.1.4 = 11,75 MB (≤ 60); máy sạch (PATH chỉ System32) chạy đủ lệnh dòng lệnh và mọi biến XUONG_XEM_* mà hướng dẫn mục 5 nêu, đúng như lời (mã thoát, định dạng, cỡ ảnh); cổng ĐẠT, --tu-kiem 46 ca ĐẠT. Tồn vòng 6 (HUONG_DAN_GOI.md:84,86 lỗi thời về xuong-xem) đã sửa thật, không còn lỗi lời. Vẫn là dat KÈM TỒN: GUI chưa được mở tay ở máy sạch thật (chỉ chạy chế độ chụp ẩn cửa sổ trên máy dựng có GPU); GD-8.1 đạt theo biên bản (vòng 4, 2026-12-12; lúc kiểm vòng 7 người kiểm ghi nhầm là trượt); xuong.exe, xuong-app.exe, xuong-kiem.exe cũ hơn mã nguồn (đã khai trung thực trong GOI.json). Không có lỗi chặn."
+loi_chan = []
+loi_khong_chan = [
+  "Tồn: exe xuong.exe, xuong-app.exe (cũ hơn crate xuong-mat) và xuong-kiem.exe (chưa có --tang) cũ hơn mã nguồn; GOI.json canh_bao_exe nêu đúng. Hành vi trong gói không sai, chỉ chưa phản ánh mã mới nhất.",
+  "Tồn: GUI (xuong-app, cửa sổ xuong-xem hiện hình) chưa ai mở tay ở máy sạch thật; chế độ chụp ẩn đã chạy được nhưng ở máy có RTX 4060 Ti, không phải máy sạch không GPU. Hướng dẫn mục 5/7 có ghi rõ điều này.",
+  "Tồn: phụ thuộc GD-8.1, nhưng biên bản GD-8.1 (vòng 4, 2026-12-12) ghi đạt; người kiểm vòng 7 ghi nhầm là trượt; gd_ban_cuoi là cờ người đóng gói tự bật, người điều phối cần chấp nhận khi ghi mục xong.",
+  "Tồn: cổng chọn zip theo giờ sửa mới nhất (kiem/phu_zip.py:139); hiện chọn đúng 0.1.4, rủi ro chỉ khi một zip khớp mẫu bị chạm sau cùng. Tệp .lan1_loi_home không khớp mẫu nên không bị chọn.",
+  "Tồn: cổng lấy tên người/máy từ máy chạy cổng; chạy ở máy khác không bắt được tên khác (vẫn bắt Users\\ và single-person-v4).",
+  "Tồn nhỏ: mục 5 nói chụp ở \"khung cuối\" khi có THOAT_SAU; với THOAT_SAU=1 (giây) chụp ở khung 60 (khung cuối), đúng; thời gian chạy ẩn cửa sổ 1,7-12,8 s mỗi lần tuỳ khởi động đồ hoạ (không ổn định), nhưng luôn trong 15 s.",
+]
+ghi_chu = [
+  "Không xoá/ghi đè gì trong dự án, không cargo. Ảnh/tệp ra nằm trong scratchpad/kiem_v21/goi (kể cả vài tệp .cu* do chạy lặp). Bản sao biên bản vòng 6: scratchpad/kiem_v21/XUAT-7.2.vong6.toml.bak.",
+  "Zip 0.1.1, 0.1.2, 0.1.3 và xuong-0.1.3-win64.zip.lan1_loi_home còn nguyên (sha khớp biên bản cũ; lan1_loi_home 763c427c…).",
+  "xuong-kiem.exe trong tasklist là của người khác, không đụng.",
+]
+
+[so_do]
+zip = "xuong-0.1.4-win64.zip 11.752.744 B (11,75 MB), sha256 ffb20c7f91893c8970a5850844163f962cc4c2e641d63042bd916a59caa6ca3c, 388 tệp, testzip OK"
+zip_cu_con_nguyen = "0.1.1 11.716.698 B sha 6fb7f597…dcab; 0.1.2 11.721.196 B sha 94894aa8…575a; 0.1.3 11.751.922 B sha 072d021d…9130; 0.1.3.lan1_loi_home 11.751.917 B sha 763c427c…1e08"
+bang_sha = "386 dòng, 0 thiếu, 0 thừa, 0 lệch"
+so_voi_0_1_3 = "danh sách 388 tệp giống hệt; nội dung khác: BANG_SHA256.txt, GOI.json, HUONG_DAN_GOI.md (136 dòng) và chỉ 3 tệp đó"
+exe = "5/5 trùng byte với zip 0.1.3 và với target-phat-hanh\\release: không quét lại dấu vết exe"
+rieng_tu_tep_doi = "tên người/máy/home = 0; GOI.json chỉ tên khoá; HUONG_DAN_GOI.md chỉ ví dụ chung D:\\xuong, C:\\Windows\\System32"
+bien_xuong_xem = "9/9 biến trong hướng dẫn có trong exe; chạy thật: PNG 320x240 mã 0; BMP 320x240; PPM 320x240; CO 640x480 -> 640x480; DT trùng byte; CO sai cảnh báo+bỏ qua; không THOAT_SAU chạy tiếp"
+lenh_khong_gui = "5 exe --help 0; xuat glb/vrm/web 0, ghi đè 2; kiem-vrm .vrm 0 lỗi 0 cảnh báo; .glb mã 1"
+goi_json_canh_bao_exe = "3 mục (xuong, xuong-kiem, xuong-app) ghi đúng cũ hơn mã nguồn; tong_dau_vet 0"
+cong_XUAT_7_2 = "ĐẠT (mã 0, 3,51 s), chọn zip 0.1.4 (goi_phat_hanh [])"
+tu_kiem = "46 ca ĐẠT, DO goi_tu_kiem_loi=0"
+ton = "GUI chưa mở tay ở máy sạch; GD-8.1 (biên bản ghi đạt, không còn là tồn); exe cũ hơn mã nguồn (xuong, xuong-app, xuong-kiem); cổng chọn zip theo mtime; cổng lấy tên người/máy từ máy chạy"
+
+[vong6]
+# ===== VÒNG 6 (giữ nguyên nội dung, chuyển vào bảng vong6) =====
+id = "XUAT-7.2"
+ket_luan = "dat"
+vong = 6
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 6 (không phải tác giả, không phải người kiểm vòng 1-5)"
+tieu_chi_nguyen_van = "Bảng checklist XUAT-7.2 'Gói phát hành Windows': tiêu chuẩn pass = \"zip ≤ 60 MB; chạy ở máy sạch\"; phụ thuộc XUAT-2.11, XUAT-3.8, XUAT-5.5, GD-8.1. Mốc M10: \"Bản phát hành Windows chạy ở máy sạch\" = \"zip ≤ 60 MB; luồng người → GLB + kiem-vrm 0 lỗi\". Tiêu chuẩn KHÔNG đòi mọi exe phải mới hơn mã nguồn."
+chat_luong = "Gói 0.1.3 đúng như tác giả báo về số đo (11.751.922 B, 388 tệp, sha256 072d021d…da449130, bảng sha 386 dòng 0 lệch, 191/191 giấy phép, 0 tệp rỗng, 5 exe trùng từng byte với target-phat-hanh\\release). Đếm riêng tư tự viết, ASCII + UTF-16LE không phân biệt hoa thường, trên mọi tệp: tên người dùng máy, tên máy, Users\\, Users/, single-person-v4, /home/nguoi = 0 trong cả 5 exe và trong mọi tệp thật của gói (GOI.json chỉ chứa các từ đó ở dạng TÊN KHOÁ đếm = 0 và cờ remap trung tính, không phải dấu vết). 0 đường dẫn tuyệt đối kiểu ổ:\\thư_mục trong exe (ký tự ':\\' còn lại là byte mã máy). Còn chuỗi trung tính: /cargo/registry/…, cargo\\registry\\src\\index.crates.io-…, tên .pdb (xuong.pdb…), 1 chuỗi 'xuong\\target-phat-hanh\\release\\build\\glutin_wgl_sys' (tên thư mục dựng, không có tên người) trong xuong-xem và xuong-app. target\\release\\*.exe không bị chạm (5/5 trùng bản sao lưu, giờ sửa cũ). Máy sạch (PATH chỉ System32, cwd = thư mục giải nén): 5 exe --help mã 0; mọi lệnh không GUI của HUONG_DAN_GOI.md mã thoát đúng lời; kiem-vrm 0 lỗi; glTF-Validator 0 lỗi/0 cảnh báo/0 info/0 hint trên 4 GLB. Kết quả xuất của exe MỚI trùng từng byte với exe CŨ cho cùng lệnh (glb 23.668 B, vrm 26.112 B, web --k 8 27.372 B, luồng nguoi_khung glb 67.052 B + vrm 66.828 B). Cổng ĐẠT, --tu-kiem 46 ca ĐẠT. Phá thử: exe cũ (có dấu vết) thay vào bản sao zip bị phu_zip bắt kể cả khi đã sửa sha trong GOI.json và bảng; tên người dùng UTF-16 đứng riêng và tên máy trong exe cũng bị bắt. Điểm yếu thật: HUONG_DAN_GOI.md mục 5 (dòng 84, 86) còn nói xuong-xem là bản cũ 10/12 chưa dựng lại và chưa có XUONG_XEM_*, trong khi exe trong gói đã là bản dựng mới (chứa 10 chuỗi XUONG_XEM_, có XUONG_XEM_GOC) -> lời sai với gói 0.1.3; --help của xuong-xem vẫn 3 dòng cũ nên không lộ biến."
+lenh = [
+  "python -I scratchpad/kiem_v14/k1.py, k1b.py, k1c.py (cỡ, sha256, 388 tệp, bảng sha tính lại, so 5 exe zip với target-phat-hanh\\release và target\\release với thư mục sao lưu, đếm riêng tư mọi tệp + 20 đường dẫn tuyệt đối đầu tiên mỗi exe + AppData/sccache/OUT_DIR/pdb/remap)",
+  "Expand-Archive xuong-0.1.3-win64.zip -> scratchpad/kiem_v14/goi",
+  "python -I scratchpad/kiem_v14/k3.py (subprocess PATH=C:\\Windows\\System32, cwd=goi): 5 exe --help; xuong luong --kiem | --ra ra_nguoi (2 lần) | --bien dong_tac=ngoi k=4; xuong plugin; xuat glb | glb --clip di_bo --k 8 | vrm | web --k 8 | ghi đè | thư mục ra thiếu; kiem-vrm .vrm x2 | .glb | không có; xuong-kiem co .",
+  "python -I scratchpad/kiem_v14/k3c.py (xuat/luong với exe MỚI và exe CŨ từ phat_hanh/exe_truoc_dung_lai_105427, so sha/cỡ; đếm XUONG_XEM_ trong xuong-xem mới/cũ)",
+  "ngoai/gltf-validator/gltf_validator.exe -o <glb> x4 (nguoi_gia, di_bo, nguoi_gia_web, nguoi_khung)",
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc XUAT-7.2 --json",
+  "python phat_hanh/dong_goi.py --tu-kiem",
+  "python -I scratchpad/kiem_v14/k4.py (6 zip phá trên bản sao + goi_phat_hanh + glob chọn zip)",
+]
+ly_do = "Tiêu chuẩn nguyên văn: \"zip ≤ 60 MB; chạy ở máy sạch\" (M10 thêm: luồng người → GLB + kiem-vrm 0 lỗi). Đo: zip 0.1.3 = 11,75 MB (≤ 60); máy sạch chạy đủ lệnh dòng lệnh (xem số đo); luồng nguoi_khung → GLB + VRM, kiem-vrm 0 lỗi, validator 0 lỗi; cổng san_pham_XUAT-7.2 = 0 (ĐẠT, mã 0, 3,5 s); --tu-kiem 46 ca ĐẠT, DO goi_tu_kiem_loi=0. Tồn lớn nhất của vòng 5 (exe nhúng đường dẫn build có tên người dùng) đã sửa thật: 0 trong cả 5 exe, cổng nay bắt lại nếu tái phát. Vẫn là dat KÈM TỒN, không phải dat sạch: GUI trong gói chưa được mở tay ở máy sạch (chỉ --help; xuong-app --help mất 3,7 s lần đầu); phụ thuộc GD-8.1 vẫn ghi trượt ở biên bản GD-8.1 (gd_ban_cuoi=true là cờ người đóng gói tự bật, người điều phối cần chấp nhận khi ghi mục 'xong'); exe mới nằm ở target-phat-hanh còn target\\release vẫn là bản cũ (nguồn của dong_goi.py mặc định lấy target\\release); lời HUONG_DAN_GOI.md mục 5 lỗi thời như nêu trên. Không có lỗi chặn."
+loi_chan = []
+loi_khong_chan = [
+  "phat_hanh/HUONG_DAN_GOI.md:84 và :86 (có trong zip 0.1.3): ghi xuong-xem là 'bản cũ ngày 10/12 (chưa dựng lại)' và 'chưa có biến XUONG_XEM_* của bản mới'. Exe trong gói là bản dựng 12/12 11:07, chứa 10 chuỗi XUONG_XEM_ (bản cũ 3) và XUONG_XEM_GOC; --help vẫn 3 dòng giống bản cũ nên người dùng gói không có chỗ nào biết các biến này. Lời sai, hành vi không sai; cần sửa tài liệu và đóng lại 0.1.4 (hoặc chấp nhận).",
+  "Tồn: exe mới chỉ nằm ở target-phat-hanh\\release; target\\release\\*.exe là bản cũ có dấu vết (đã đối chiếu 5/5 trùng bản sao lưu phat_hanh\\exe_truoc_dung_lai_105427). Chạy dong_goi.py không kèm --thu-muc-exe sẽ đóng bản cũ; cổng sẽ bắt (exe có Users\\) chứ không đóng lẫn âm thầm.",
+  "Cổng phu_zip_exe.dem lấy tên người dùng/tên máy từ MÁY ĐANG CHẠY cổng (USERNAME / socket.gethostname): chạy ở máy khác thì tên Ryzen/DESKTOP-312HF47 không bị bắt (vẫn bắt Users\\ và single-person-v4); tên < 3 ký tự hoặc không lấy được thì bỏ qua âm thầm (phu_zip_exe.py:25-30). Không chặn: gói hiện 0 ở cả ba cách đếm.",
+  "Cổng chọn zip 'mới nhất theo giờ sửa' (phu_zip.py:139) như vòng 5. Đã thử: tệp xuong-0.1.3-win64.zip.lan1_loi_home nằm cạnh KHÔNG bị chọn (glob 'xuong-*-win64.zip' không khớp đuôi), kết quả chọn đúng 0.1.3. Rủi ro còn lại chỉ khi một zip khớp mẫu bị chạm sau cùng.",
+  "Chuỗi trung tính còn trong exe (chỉ báo): /cargo/registry/… (4 lần mỗi exe), cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\<crate> (6 đến 195 đường dẫn khác nhau), tên .pdb, 'xuong\\target-phat-hanh\\release\\build\\glutin_wgl_sys' (1 lần xuong-xem, xuong-app). Không có tên người dùng/tên máy/ổ đĩa.",
+  "Khởi động: xuong-app --help mất 3,68 s lần đầu (xuong 0,14, xem 0,10, kiem 0,08, kiem-vrm 0,06): khởi động nặng (khả năng khởi tạo đồ hoạ/nạp tài nguyên), không lỗi; GUI chưa thử.",
+  "Phụ thuộc GD-8.1: biên bản GD-8.1 ghi trượt (ảnh chuẩn chưa duyệt).",
+]
+ghi_chu = [
+  "Không xoá/ghi đè gì trong dự án, không cargo, không GUI. Bản sao biên bản vòng 5 và xuat_kiem.md cũ: scratchpad/kiem_v14/XUAT-7.2.vong5.toml.bak, xuat_kiem.md.bak. Thư mục giải nén, exe cũ chép, zip phá: scratchpad/kiem_v14/{goi,cu,cu_ra,pha_*.zip}.",
+  "Mã (cỡ dòng): kiem/phu_zip.py 149, kiem/phu_zip_exe.py 40, phat_hanh/dong_goi.py 105, phat_hanh/goi_dau_vet.py 32; hàm dài nhất: main (dong_goi.py) 29, kiem_zip 29, dem 16, thong_tin 13. Đều ≤ 300/100. Không thấy lỗi code trong phu_zip_exe.py, goi_dau_vet.py, phần --thu-muc-exe của dong_goi.py (cờ --bin giữ làm bí danh).",
+  "GOI.json: canh_bao_exe = [] (cu_hon_ma_nguon false ở cả 5 exe, tính theo giờ sửa crate gồm cả crate phụ thuộc), thu_muc_exe = target-phat-hanh/release, tong_dau_vet = 0, dau_vet_trong_exe 5 exe x 5 nhãn đều 0, thong_tin_dung có cờ remap dưới dạng tên trung tính (không lộ tên máy).",
+  "kiem-vrm --help nay ghi '<tep.vrm> … chỉ kiểm tệp .vrm', khớp HUONG_DAN_GOI.md mục 4 (tồn lời của vòng 5 đã hết). HUONG_DAN.md dòng 73 và 102 đã sửa đúng như tác giả báo.",
+]
+
+
+[vong6.so_do]
+zip = "xuong-0.1.3-win64.zip 11.751.922 B (11,75 MB), sha256 072d021d6d8e0f1bd7501fb4a481a17cb4cc45f9dafdc47e6d4fbff6da449130, 388 tệp, testzip OK"
+zip_011_012_con_nguyen = "0.1.1 11.716.698 B sha 6FB7F597… (khớp); 0.1.2 11.721.196 B sha 94894AA8… (khớp)"
+bang_sha = "386 dòng (388 trừ BANG_SHA256.txt và GOI.json), 0 thiếu, 0 thừa, 0 lệch khi tính lại từ zip"
+exe_zip_so_voi_target_phat_hanh = "5/5 trùng byte (xuong b9c7dfe3…, xuong-xem 376bca75…, xuong-app 977cb8f2…, xuong-kiem fdff6a89…, kiem-vrm a8dcf8a6…)"
+target_release_exe_khong_doi = "5/5 trùng bản sao lưu exe_truoc_dung_lai_105427 (xuong 1e9e481a…, xuong-xem d316f751…, xuong-app c8ab76ad…, xuong-kiem 03d5c0a5…, kiem-vrm 9bfd73bf…); giờ sửa cũ nguyên (07:35, 10/12 14:03, 07:37, 11/12 18:22, 01:54)"
+tep_rong = "0"
+nguoi_k8_vang_trong_ten_tep = "0"
+giay_phep = "191 thư mục, 362 tệp, 0 rỗng"
+rieng_tu_dem_exe = "xuong.exe, xuong-xem.exe, xuong-app.exe, xuong-kiem.exe, kiem-vrm.exe: mỗi exe Users\\ 0, Users/ 0, Ryzen 0, DESKTOP-312HF47 0, single-person-v4 0, .cargo 0, .rustup 0, /home/nguoi 0 (ASCII và UTF-16LE); 'registry' xuong 75, xem 444, app 441, kiem 56, kiem-vrm 6 (đều /cargo/registry hoặc cargo\\registry\\src: trung tính); ':\\' 4/20/22/4/1 (byte mã máy, 0 đường dẫn ổ:\\tên thật); email: 1 chuỗi rác trong xuong/xuong-app/kiem-vrm (không phải email thật: da.cach_gan@vai.mo_phongcordqslbsch, U@u.H), 0 trong xem/kiem"
+rieng_tu_tep_khac = "0 khớp Ryzen, DESKTOP-312HF47, /home/nguoi, Users[\\/] kiểu đường dẫn; GOI.json khớp 5 'Users\\' + 5 'Users/' + 5 'single-person-v4' chỉ là TÊN KHOÁ dau_vet_trong_exe (giá trị 0) và 1 '.cargo' + 1 '.rustup' là hậu tố cờ remap trung tính; email chỉ trong GIAY_PHEP_BEN_THU_BA"
+duong_dan_tuyet_doi_trong_exe = "0 đường dẫn kiểu ổ:\\thư mục (ASCII và UTF-16LE) trong cả 5 exe; không AppData, không sccache, không OUT_DIR, không Temp; có 'target-phat-hanh' 1 lần ở xuong-xem và xuong-app (tên thư mục dựng, sau tiền tố /xuong)"
+may_sach_help = "5/5 exe --help mã 0 (xuong 0,14 s; xuong-xem 0,10; xuong-kiem 0,08; kiem-vrm 0,06; xuong-app 3,68)"
+huong_dan_goi_lenh = "luong --kiem 0; luong --ra ra_nguoi 0 (lần 2 'nhớ' 0,03 s); --bien dong_tac=ngoi k=4 0; plugin 0; xuat glb/glb --clip di_bo --k 8/vrm/web --k 8 mã 0; xuat ghi đè mã 2; thư mục ra thiếu mã 1; kiem-vrm .vrm x2 0 lỗi 0 cảnh báo mã 0; kiem-vrm .glb mã 1 META_THIEU_VRM; kiem-vrm tệp không có mã 2; xuong-kiem co . mã 0 (0 lỗi 0 cảnh báo)"
+gltf_validator = "nguoi_gia.glb, di_bo.glb, nguoi_gia_web.glb, nguoi_khung.glb: numErrors 0, numWarnings 0, numInfos 0, numHints 0"
+exe_moi_so_voi_cu = "xuat glb 23.668 B (8b5610d24112), vrm 26.112 B (3eeda312c7e0), web --k 8 27.372 B (7a12e0567f26), luong nguoi_khung glb 67.052 B (9b133816601d), vrm 66.828 B (5e5baef5865f), json 558 B: TRÙNG từng byte giữa exe mới và cũ"
+xuong_xem_moi = "--help 3 dòng, giống hệt bản cũ; chuỗi XUONG_XEM_ 10 (cũ 3), XUONG_XEM_GOC 1 (cũ 0); HUONG_DAN_GOI.md mục 5 'bản cũ ngày 10/12' nay LỆCH"
+goi_json = "canh_bao_exe = [] ; dau_vet_trong_exe 25 số đều 0; tong_dau_vet 0; thu_muc_exe target-phat-hanh/release; thong_tin_dung có cờ remap trung tính + giờ dựng 10:55:30..11:08:29"
+cong_XUAT_7_2 = "ĐẠT (san_pham_XUAT-7.2 = 0, mã thoát 0, 3,51 s)"
+tu_kiem = "46 ca ĐẠT, 0 ca khác, DO goi_tu_kiem_loi=0"
+pha_exe_cu_thay_vao = "BẮT: sha lệch GOI.json + exe nhúng Users\\ 71/ten_nguoi 71 + bảng sha sai; khi đã sửa sha trong GOI.json và bảng (xuong.exe cũ) vẫn BẮT 1 lỗi (Users\\ 71); xuong-xem.exe cũ BẮT (Users\\ 437, single-person-v4 1)"
+pha_ten_nguoi_utf16_dung_rieng = "BẮT (ten_nguoi 1)"
+pha_ten_may_ascii = "BẮT (ten_may 1)"
+zip_goc_qua_kiem_zip = "0 lỗi (cả bản đã sửa sha lại với exe sạch)"
+cong_chon_zip = "goi_phat_hanh chọn xuong-0.1.3-win64.zip; xuong-0.1.3-win64.zip.lan1_loi_home không khớp glob nên không bao giờ được chọn; kết quả []"
+file_moi_lon_nhat = "kiem/phu_zip.py 149 dòng; hàm dài nhất 29 dòng"
+ton = "GUI chưa thử ở máy sạch; phụ thuộc GD-8.1 trượt; exe mới ở target-phat-hanh còn target\\release là bản cũ; HUONG_DAN_GOI.md:84,86 lỗi thời về xuong-xem; cổng lấy tên người/máy từ máy chạy cổng; cổng chọn zip theo giờ sửa; chuỗi trung tính /cargo/registry còn trong exe"
+
+
+[vong5]
+# ===== VÒNG 5 (giữ nguyên nội dung, chuyển vào bảng vong5) =====
+id = "XUAT-7.2"
+ket_luan = "dat"
+vong = 5
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 5 (không phải tác giả, không phải người kiểm vòng 1-4)"
+tieu_chi_nguyen_van = "Bảng checklist XUAT-7.2 'Gói phát hành Windows': tiêu chuẩn pass = \"zip ≤ 60 MB; chạy ở máy sạch\"; phụ thuộc XUAT-2.11, XUAT-3.8, XUAT-5.5, GD-8.1. Mốc M10: \"Bản phát hành Windows chạy ở máy sạch\" = \"zip ≤ 60 MB; luồng người → GLB + kiem-vrm 0 lỗi\". Tiêu chuẩn KHÔNG đòi mọi exe phải mới hơn mã nguồn."
+chat_luong = "Gói 0.1.2 đúng như tác giả báo về số đo (11.721.196 B, 388 tệp, sha256 94894AA8…B3575A, bảng sha 386 dòng 0 lệch, 5 exe trùng bản 0.1.1 từng byte, 191/191 giấy phép, 0 tệp rỗng, zip 0.1.1 còn nguyên). Quét riêng tư tự viết trên MỌI tệp không phải exe: 0 trúng (Users[\\/], ryzen, single-person-v4, /home/, tên máy, nguoi_k8); chỉ 8 địa chỉ email, tất cả trong thư mục giấy phép bên thứ ba (tác giả crate). HUONG_DAN_GOI.md: 21 lệnh chạy thật với PATH chỉ System32, cwd = thư mục giải nén, mã thoát đúng lời (0/0/0/2/1/...); không câu nào đòi cargo/python/tệp ngoài gói (ngoại lệ chỉ ghi rõ ở bảng sự cố cho plugin humancreator/khung). Phần xuong-xem và xuong-app khớp --help. Bản sao plugin.toml với chỗ giữ chỗ không làm xuong plugin / lenh / luong --kiem lỗi; chỉ khi CHẠY plugin ngoài thì báo lỗi mã 1 (đúng thiết kế). Cổng quét văn bản bắt đủ ca phá (toml, md hoa/thường, /home/, D:/single-person-v4) và không bắt nhầm URL. Điểm yếu còn: quét chỉ theo đường dẫn, tên người dùng đứng riêng (không kèm Users\\) không bị bắt (gói hiện sạch); exe vẫn nhúng đường dẫn build."
+lenh = [
+  "python -I scratchpad/kiem_v13/k12.py  (cỡ, sha256, 388 tệp, bảng sha tính lại, so 5 exe với zip 0.1.1, quét riêng tư mọi tệp + đếm trong exe)",
+  "Expand-Archive xuong-0.1.2-win64.zip -> scratchpad/kiem_v13/goi",
+  "python -I scratchpad/kiem_v13/k3.py (subprocess PATH=C:\\Windows\\System32, cwd=goi): 5 exe --help; xuong luong luong\\nguoi_khung.toml --kiem | --ra ra_nguoi (2 lần) | --ra ra_nguoi_ngoi --bien dong_tac=ngoi --bien k=4; xuong plugin; xuong xuat --dang glb|vrm|web (+ ghi đè); kiem-vrm .vrm/.glb/không có; xuong-kiem co .",
+  "python -I scratchpad/kiem_v13/k3b.py: xuong plugin --json, lenh bonedry.soi, lenh khung.nguoi, chay gia.tao/bonedry.soi/khung.nguoi, luong --kiem các luồng khác; xuong chay bonedry.soi|sculta.eval --ts code=x",
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc XUAT-7.2 --json",
+  "python phat_hanh/dong_goi.py --tu-kiem",
+  "python -I scratchpad/kiem_v13/k4.py (9 ca phá trên bản sao zip, gọi kiem/phu_zip.kiem_zip)",
+]
+ly_do = "Tiêu chuẩn nguyên văn: \"zip ≤ 60 MB; chạy ở máy sạch\" (M10 thêm: luồng người → GLB + kiem-vrm 0 lỗi). Đo: zip 0.1.2 = 11,7 MB (≤ 60); máy sạch chạy đủ (xem số đo); cổng san_pham_XUAT-7.2 = 0 (ĐẠT, mã 0, 0,90 s); --tu-kiem 38 ca ĐẠT, DO goi_tu_kiem_loi=0. Hai tồn của vòng 4 đã sửa thật: (a) 0 đường dẫn máy trong mọi tệp văn bản của gói; (b) HUONG_DAN_GOI.md đúng với gói. Vẫn là dat KÈM TỒN, không phải dat sạch: xuong-xem.exe (10/12 14:03) và xuong-kiem.exe (11/12 18:22) cũ hơn mã nguồn, xuong.exe (07:35) và xuong-app.exe (07:37) cũ hơn crate xuong-mat (08:21), gói chép nguyên 5 exe cũ (trùng từng byte với 0.1.1) và GOI.json ghi đủ 4 cảnh báo; tiêu chuẩn không đòi exe mới hơn mã nguồn nên không làm trượt. GUI trong gói chưa được mở tay ở máy sạch (chỉ --help): phần 'chạy ở máy sạch' được đo bằng dòng lệnh. Phụ thuộc GD-8.1 vẫn ghi trượt ở biên bản GD-8.1 (ảnh chuẩn chưa duyệt); gd_ban_cuoi=true trong GOI.json là cờ người đóng gói bật, người điều phối cần chấp nhận khi ghi mục 'xong'."
+loi_chan = []
+loi_khong_chan = [
+  "Tồn: xuong-xem.exe và xuong-kiem.exe trong gói là bản cũ, chờ người dùng cho phép dựng lại; xuong.exe và xuong-app.exe cũ hơn crate xuong-mat (cảnh báo đã ghi trong GOI.json canh_bao_exe, đủ 4). Bản dựng lại sẽ cần đóng gói lại (0.1.3).",
+  "Tồn riêng tư (không chặn): các exe nhúng đường dẫn build của cargo/rustc. Đếm `Users\\` trong exe: xuong.exe 71, xuong-xem.exe 437, xuong-app.exe 434, xuong-kiem.exe 52, kiem-vrm.exe 2 (tất cả kèm tên người dùng máy); `single-person-v4` 1 lần trong xuong-xem và xuong-app. Tiêu chuẩn không đòi; muốn sạch cần build với --remap-path-prefix (ngoài quyền người kiểm).",
+  "Cổng chọn zip 'mới nhất theo giờ sửa' (phu_zip.py goi_phat_hanh: sorted(glob('xuong-*-win64.zip'), key=st_mtime)[-1:]) chứ không theo số phiên bản: một zip rác hay zip cũ được chạm/ghi sau cùng, đặt tên khớp mẫu, sẽ bị chọn thay zip 0.1.2 (rủi ro làm trượt giả nếu rác; nếu là zip cũ sạch thì cổng ĐẠT trên zip sai). Hiện zip mới nhất đúng là 0.1.2 (10:46 so với 0.1.1 08:24). Không sửa theo ràng buộc.",
+  "Cổng quét đường dẫn máy chỉ theo dạng đường dẫn (ổ:\\Users\\, /home/, ổ:\\single-person-v4) và chỉ trong .toml/.md/.json/.txt/.html: chuỗi `Ryzen` đứng riêng, tên máy, email không bị bắt (ca phá pha_toml_ryzen_nopath và pha_txt_ten_may: 0 lỗi). Gói hiện sạch (đã tự quét), nên chỉ là điểm yếu của cổng.",
+  "HUONG_DAN_NGUON.md trong gói còn nhắc vang\\xuat\\gia.glb (không có trong gói) và câu 'người thật' bị thay bằng chỗ giữ chỗ nên đọc hơi lạ (HUONG_DAN_NGUON.md:75); tài liệu này đã ghi rõ dành cho người có mã nguồn, không chặn.",
+  "HUONG_DAN_GOI.md mục 4 nói kiem-vrm 'chỉ dùng cho tệp .vrm', nhưng --help của exe ghi <tep.vrm|tep.glb>; thực tế đưa .glb thì thoát 1 META_THIEU_VRM (đúng như tài liệu nói). Lệch nhẹ về lời, không sai hành vi.",
+  "Phụ thuộc GD-8.1: biên bản GD-8.1 ghi trượt (ảnh chuẩn chưa được người dùng duyệt); gd_ban_cuoi=true là cờ tự khai trong GOI.json.",
+]
+ghi_chu = [
+  "Không xoá/ghi đè gì trong dự án. Bản sao biên bản vòng 4 và xuat_kiem.md cũ: scratchpad/kiem_v13/XUAT-7.2.vong4.toml.bak, xuat_kiem.md.bak. Thư mục giải nén và zip phá: scratchpad/kiem_v13/{goi,lamviec,pha_*.zip}.",
+  "Không mở GUI (xuong-app/xuong-xem chỉ --help). GUI trong gói CHƯA thử ở máy sạch: chưa kiểm.",
+  "Danh sách khớp riêng tư (tệp không phải exe): 0 khớp Users[\\/], ryzen, single-person-v4, /home/, tên máy DESKTOP-312HF47, nguoi_k8, vang/. Email: 8 trong GIAY_PHEP_BEN_THU_BA/ (tác giả crate), 0 ở tệp khác. Tệp nhị phân nhỏ mau/gia.glb: 0 khớp.",
+  "plugins/*/plugin.toml: 4 plugin ngoài dùng ${env:XUONG_SRC|<thư mục mã nguồn plugin>}, humancreator/khung dùng ${env:SP4_GOC|<thư mục gốc dự án>}; xuong plugin liệt kê 9 plugin (bonedry, ffmpeg, gia, hullyeah, humancreator, jolteon, khung, khung_rs, sculta); chạy bonedry.soi/sculta.eval mã 1 'không khởi động được chương trình <...> (os error 123)', khung.nguoi mã 2 'không tìm thấy chương trình: python': khớp lời ở mục 8 của HUONG_DAN_GOI.md.",
+  "Cỡ file (dòng): HUONG_DAN_GOI.md 120, goi_duong_dan.py 43, goi_ghi_chu_exe.py 85, goi_tu_kiem_zip.py 69, goi_tu_kiem.py 76, goi_gom.py 88, goi_thu.py 68, dong_goi.py 103, kiem/phu_zip.py 142: đều ≤ 300; hàm dài nhất < 40 dòng. Không thấy lỗi code.",
+]
+
+
+[vong5.so_do]
+zip = "xuong-0.1.2-win64.zip 11.721.196 B (11,7 MB), sha256 94894AA8DEBDBBB15DFB00C76D5B01506D853BF7E313A91EBCCFEDA690B3575A, 388 tệp, testzip OK"
+zip_011_con_nguyen = "xuong-0.1.1-win64.zip 11.716.698 B, sha256 6FB7F597…51DCAB (khớp)"
+bang_sha = "386 dòng (388 trừ BANG_SHA256.txt và GOI.json), 0 thiếu, 0 thừa, 0 lệch khi tính lại từ zip"
+sha_5_exe_so_voi_011 = "5/5 TRÙNG từng byte (xuong 1e9e481a…, xuong-xem d316f751…, xuong-kiem 03d5c0a5…, kiem-vrm 9bfd73bf…, xuong-app c8ab76ad…)"
+tep_rong = "0"
+nguoi_k8_vang_trong_ten_tep = "0"
+giay_phep = "191 thư mục, 362 tệp, 0 rỗng"
+rieng_tu_tep_khong_phai_exe = "0 khớp Users[\\/], ryzen, single-person-v4, /home/, tên máy, nguoi_k8; email 8 (chỉ trong giấy phép bên thứ ba)"
+rieng_tu_exe_dem_Users = "xuong.exe 71; xuong-xem.exe 437; xuong-app.exe 434; xuong-kiem.exe 52; kiem-vrm.exe 2 (mỗi lần kèm tên người dùng máy); single-person-v4: 1 trong xuong-xem, 1 trong xuong-app"
+huong_dan_goi = "21 lệnh chạy thật PATH=System32 cwd=thư mục giải nén: 5 exe --help mã 0; luong --kiem 0; luong --ra 0 (lần 2 'nhớ' 0 ms); biến dong_tac=ngoi k=4 mã 0; plugin 0; xuat glb/glb --clip --k 8/vrm/web mã 0, ghi đè mã 2, thư mục ra thiếu mã 1 (đúng bảng sự cố); kiem-vrm .vrm x2 0 lỗi mã 0, .glb mã 1 META_THIEU_VRM, tệp không có mã 2; xuong-kiem co . mã 0; 0 câu sai"
+xuong_xem_help_khop = "có: cửa sổ 3D, da CPU, theo dõi tệp, không tệp thì người giả; không nhắc XUONG_XEM_*"
+plugin_trong_goi = "9 plugin liệt kê mã 0; lenh/luong --kiem không lỗi vì chỗ giữ chỗ; chạy plugin ngoài mã 1 hoặc 2 đúng thiết kế"
+cong_XUAT_7_2 = "ĐẠT (DO san_pham_XUAT-7.2 = 0, mã thoát 0, 0,90 s)"
+tu_kiem = "38 ca ĐẠT, DO goi_tu_kiem_loi=0, mã 0"
+ca_pha_C_Users_toml = "BẮT (plugins/bonedry/plugin.toml, `C:\\Users\\`)"
+ca_pha_C_Users_md = "BẮT (HUONG_DAN_GOI.md)"
+ca_pha_c_users_chu_thuong_md = "BẮT (HUONG_DAN_NGUON.md, `c:/users/`)"
+ca_pha_home = "BẮT (plugins/README.md, `/home/`)"
+ca_pha_D_single_person_v4 = "BẮT"
+ca_pha_URL_https_co_Users_va_home = "KHÔNG bắt nhầm (0 lỗi)"
+ca_pha_ten_Ryzen_dung_rieng = "QUA MẶT (0 lỗi): cổng chỉ quét dạng đường dẫn"
+ca_pha_ten_may_trong_md = "QUA MẶT (0 lỗi)"
+ca_pha_khong_cap_nhat_bang = "BẮT 2 lỗi (sha sai + đường dẫn máy)"
+zip_goc_qua_kiem_zip = "0 lỗi"
+file_moi_lon_nhat = "kiem/phu_zip.py 142 dòng; hàm dài nhất < 40 dòng"
+ton = "xuong-xem/xuong-kiem bản cũ chờ người dùng cho phép dựng lại; xuong/xuong-app cũ hơn xuong-mat; exe nhúng đường dẫn build (có tên người dùng); GUI chưa thử ở máy sạch; phụ thuộc GD-8.1; cổng chọn zip theo giờ sửa; quét cổng chỉ theo dạng đường dẫn"
+
+[vong4]
+# ===== VÒNG 4 (giữ nguyên, chuyển vào bảng vong4) =====
+id = "XUAT-7.2"
+ket_luan = "dat"
+vong = 4
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 4 (không phải tác giả, không phải người kiểm vòng 1-3)"
+tieu_chi_nguyen_van = "Bảng checklist XUAT-7.2 'Gói phát hành Windows': tiêu chuẩn pass = \"zip ≤ 60 MB; chạy ở máy sạch\"; phụ thuộc XUAT-2.11, XUAT-3.8, XUAT-5.5, GD-8.1. Mốc M10: \"Bản phát hành Windows chạy ở máy sạch\" = \"zip ≤ 60 MB; luồng người → GLB + kiem-vrm 0 lỗi\". Tiêu chuẩn KHÔNG đòi mọi exe phải mới hơn mã nguồn."
+chat_luong = "Gói thật xuong-0.1.1-win64.zip đúng như tác giả báo về số đo (11.716.698 B, 387 tệp, sha256 6FB7F597…51DCAB, bảng sha 385 dòng 0 lệch, 191/191 giấy phép, 0 tệp rỗng, không nguoi_k8/vang trong TÊN tệp). Chạy ở máy sạch thật (PATH chỉ System32, cwd ngoài dự án, thư mục giải nén mới): 5/5 exe --help mã 0, xuat glb/vrm/web mã 0, luồng nguoi_khung với --ra mới mã 0, kiem-vrm 0 lỗi, glTF-Validator 0 lỗi/0 cảnh báo. goi_ghi_chu_exe.py (44 dòng) gọn và trung thực nhưng chỉ so mã nguồn của CHÍNH crate, bỏ sót phụ thuộc (xuong-app.exe 07:37:59 cũ hơn xuong-mat sửa 07:40-08:21). Cổng không đọc canh_bao_exe nên không chặn exe cũ (đúng với tiêu chuẩn). Điểm yếu thật nằm ở HUONG_DAN.md trong gói (viết cho cây nguồn) và vài tệp văn bản lộ tên người dùng máy; không chạm tiêu chuẩn pass nhưng nên sửa trước khi phát cho người ngoài."
+lenh = [
+  "python -I scratchpad/kiem_v12_zip.py  (cỡ, sha256, 387 tệp, bảng sha tính lại, quét văn bản tìm C:\\Users/Ryzen/D:/nguoi_k8/vang)",
+  "Expand-Archive xuong-0.1.1-win64.zip -> scratchpad/kiem_v12/goi ; PATH=C:\\Windows\\System32 ; cwd=scratchpad/kiem_v12/lamviec",
+  "<goi>\\{xuong,xuong-xem,xuong-kiem,kiem-vrm,xuong-app}.exe --help",
+  "<goi>\\xuong.exe xuat --dang glb|vrm gia ra_glb\\nguoi_gia.{glb,vrm} ; xuat --dang web --k 8 gia ra_glb\\nguoi_gia_web.glb ; xuat glb lại cùng đích (đòi mã 2)",
+  "<goi>\\xuong.exe luong <goi>\\luong\\nguoi_khung.toml --ra ra_nguoi (tuyệt đối) và luong luong\\nguoi_khung.toml --ra <mới> (cwd=gói)",
+  "<goi>\\kiem-vrm.exe ra_glb\\nguoi_gia.vrm và ra_nguoi2\\nguoi_khung.vrm ; xuong\\ngoai\\gltf-validator\\gltf_validator.exe -o <glb> (glb và web)",
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc XUAT-7.2 --json",
+  "python phat_hanh/dong_goi.py --tu-kiem",
+  "python -I scratchpad/kiem_v12_pha.py (6 ca phá trên bản sao zip trong scratchpad/kiem_v12/)",
+]
+ly_do = "Tiêu chuẩn nguyên văn: \"zip ≤ 60 MB; chạy ở máy sạch\" (M10 thêm: luồng người → GLB + kiem-vrm 0 lỗi). Đo: zip 11,7 MB (≤ 60); máy sạch chạy đủ (xem số đo); cổng san_pham_XUAT-7.2 = 0 (ĐẠT), --tu-kiem DO goi_tu_kiem_loi=0. Tiêu chuẩn không đòi exe mới hơn mã nguồn nên xuong-xem.exe (10/12 14:03, sha d316f751…) và xuong-kiem.exe (11/12 18:22) cũ hơn mã nguồn KHÔNG làm trượt; gói ghi cảnh báo trung thực trong GOI.json canh_bao_exe. Đây là kết luận dat kèm tồn bên dưới, không phải dat sạch: gói CHƯA có xuong-xem bản mới (chờ người dùng cho phép dựng lại xuong-xem). xuong-kiem là crate miền Xuất: nên dựng lại (cần cargo build, ngoài quyền người kiểm); bản cũ trong gói thiếu chuỗi stderr_cuoi/stdout_cuoi (đếm byte = 0) và chỉ có ma_thoat ở mức cũ, nên cổng JSON của bản gói kém bản debug mới; không ảnh hưởng người dùng cuối vì gói không kèm kiem/cong."
+loi_chan = []
+loi_khong_chan = [
+  "HUONG_DAN.md trong gói (141 dòng, tệp thật giống bản nguồn) viết cho cây nguồn: Việc 1 bước 1 đòi `cargo build --release ...` và các lệnh gọi `target\\release\\xuong*.exe`; Việc 3 bước 2 `cargo test -p xuong-xuat`; Việc 4 `cargo test -p xuong-vrm`; Việc 5 mục 2,3,5,6,7 gọi `python kiem\\thu_vrm\\chay.py`, `..\\cau_hinh\\chay_an_toan.py`, `kiem\\cong_tong.py`, `xuong-kiem co crates\\xuong-xuat`, `python -I kiem\\thu_gltf\\chay.py`; trong gói KHÔNG có `kiem\\`, `crates\\`, `ngoai\\`, `vang\\`, `target\\` và máy sạch không có python/cargo. Chạy được đúng: mục (a) ở Đọc trước, `xuong-app.exe --gia`, `xuong.exe luong luong\\nguoi_khung.toml --ra <mới>`, `xuong.exe xuat ...`, `kiem-vrm.exe <vrm>`, `xuong-kiem.exe co/cong` (cổng cho 0 mục vì không có kiem/cong, thoát 1). Câu dòng 34-35 'đã build sẵn ngày 10 tháng 12 … hãy build lại bằng bước 1' vô nghĩa với người chỉ có gói. Ví dụ chụp ảnh dùng XUONG_XEM_GOC/AN_BANG/QUAY mà xuong-xem.exe trong gói không có (đếm chuỗi: CHUP 1, THOAT_SAU 1, GOC 0, AN_BANG 0, QUAY 0). Nên có HUONG_DAN_GOI.md riêng cho gói.",
+  "Tên người dùng máy lộ trong văn bản của gói: `C:/Users/Ryzen/src` ở plugins/bonedry, hullyeah, jolteon, sculta (plugin.toml) và plugins/README.md (mặc định của ${env:XUONG_SRC|...}); `D:/single-person-v4` mặc định ở plugins/humancreator, khung (plugin.toml). Cổng chỉ quét GOI.json nên không bắt.",
+  "nguoi_k8 xuất hiện trong văn bản: GOI.json thu_sach.kiem_vrm_mau.dau_ra (\"nguoi_k8.vrm: 0 lỗi…\"), HUONG_DAN.md (vang\\xuat\\nguoi_k8.glb, nguoi_k8.vrm), HUONG_DAN_XUAT.md (nguoi_k8.glb, vang/xuat/nguoi_k8.npz, 3 chỗ). Chỉ là TÊN và số đo, không có dữ liệu Antonia trong gói (không tệp nào tên nguoi_k8/vang).",
+  "goi_ghi_chu_exe.py:17-24 so giờ sửa chỉ trong crates/<crate chính> (Cargo.toml, build.rs, src/**/*.rs), không tính crate phụ thuộc: xuong-app.exe (dựng 07:37:59) ghi cu_hon_ma_nguon=false nhưng xuong-app/Cargo.toml:25 phụ thuộc xuong-mat mà xuong-mat/src/lib.rs, tron_bo.rs... sửa 07:40-08:21 (và xuong-mat-vung 08:13-08:16 qua các crate mat). Cảnh báo thiếu 1 exe; cần kiểm hạ nguồn bằng cargo tree hoặc ghi 'chưa đối chiếu phụ thuộc'.",
+  "Cổng (kiem/phu_zip.py) không đọc canh_bao_exe/cu_hon_ma_nguon và GOI.json không nằm trong bảng sha: sửa GOI.json bằng tay (xoá canh_bao_exe, đặt cu_hon_ma_nguon=false) vẫn ĐẠT (ca phá pha_che_canh_bao.zip: 0 thiếu). thu_sach.dat, gd_ban_cuoi, xuat_glb.dat đều tự khai trong GOI.json. Chấp nhận được vì tiêu chuẩn không đòi, nhưng cổng không chứng minh 'bản cuối'.",
+  "Phụ thuộc GD-8.1: biên bản GD-8.1 vẫn ghi truot (ảnh chuẩn chưa được người dùng duyệt) và checklist ghi 'trượt'; gd_ban_cuoi=true trong GOI.json là cờ --gd-ban-cuoi người đóng gói tự bật, không phải kết quả của GD-8.1. Người điều phối cần chấp nhận điều này khi ghi XUAT-7.2 'xong'.",
+]
+ghi_chu = [
+  "Không xoá/ghi đè gì trong dự án. Thư mục giải nén và 6 zip phá của người kiểm: scratchpad/kiem_v12/{goi,lamviec,pha_*.zip}; bản cũ biên bản: scratchpad/kiem_v12/XUAT-7.2.vong3.toml.bak, xuat_kiem.md.bak.",
+  "Không chụp ảnh bằng xuong-xem.exe/xuong-app.exe vì chúng mở cửa sổ (chỉ --help, an toàn). GUI trong gói CHƯA mở bằng tay ở máy sạch: chưa kiểm.",
+  "kiem-vrm chỉ chạy trên .vrm; glTF-Validator không nhận đuôi .vrm (bình thường), nhận .glb và web.glb: 0 lỗi, 0 cảnh báo, 0 info, 0 hint.",
+  "tu_kiem: 29 ca ĐẠT, 0 ca khác, DO goi_tu_kiem_loi=0 (khớp báo cáo tác giả).",
+]
+
+
+[vong4.so_do]
+zip = "xuong-0.1.1-win64.zip 11.716.698 B (11,7 MB), sha256 6FB7F597F4229D4C345B8ECA3563C7AC0BAD41FB95F425DB73452703FA51DCAB, 387 tệp, testzip OK"
+bang_sha = "385 dòng (387 trừ BANG_SHA256.txt và GOI.json), 0 thiếu, 0 thừa, 0 lệch khi tính lại từ zip"
+tep_rong = "0"
+nguoi_k8_vang_trong_ten_tep = "0"
+giay_phep = "191 thư mục, 362 tệp, 0 rỗng; GOI.json can 191 / co_tep 191 / chi_khai_bao 0 / bo_sung 10 / thieu []"
+sha_xuong_exe = "1e9e481a08dc20dfb8ee9201cc180ce8f3663e8c8897c933ee9c445ae724ec41 (khớp xem_gd.md)"
+sha_xuong_app_exe = "c8ab76ad78d31e3ebd025f05e6273738410e2ccd8f55e4d0413a5c53097e7bb0 (khớp xem_gd.md)"
+sha_xuong_xem_exe = "d316f751f15eaeaf20bcc08597f9cbeebf327eb32646d46980c79100f4314703 (khớp xem_gd.md, bản 10/12 14:03 CŨ hơn mã nguồn 12/12 07:01)"
+sha_xuong_kiem_exe = "03d5c0a5ec5bc0fa29410ba02dbdd045ef13e239321c3fd847835a876fe14117 (bản 11/12 18:22 CŨ hơn mã nguồn 12/12 06:43)"
+exe_help_may_sach = "5/5 mã 0 (xuong 0,34 s; xuong-xem 0,15; xuong-kiem 0,13; kiem-vrm 0,09; xuong-app 0,45); PATH=C:\\Windows\\System32, cwd ngoài dự án"
+xuat_glb_vrm_web = "glb 23.668 B mã 0; vrm 26.112 B mã 0 (cảnh báo CHO_NGUOI_DUNG); web --k 8 27.372 B mã 0; ghi đè đích có sẵn -> mã 2"
+luong_nguoi_khung = "--ra mới: mã 0, 122-129 ms, glb 67.052 B, vrm 66.828 B (đường tuyệt đối và tương đối từ thư mục gói)"
+kiem_vrm = "ra_glb\\nguoi_gia.vrm và nguoi_khung.vrm: 0 lỗi, 0 cảnh báo, mã 0"
+gltf_validator = "nguoi_gia.glb, nguoi_gia_web.glb: numErrors 0, numWarnings 0, numInfos 0, numHints 0"
+cong_XUAT_7_2 = "ĐẠT (DO san_pham_XUAT-7.2 = 0, mã thoát 0, 0,59 s)"
+tu_kiem = "DO goi_tu_kiem_loi=0, mã 0"
+ca_pha_zip_thieu_exe = "BẮT (2 lỗi: thiếu xuong-app.exe + bảng sha lệch)"
+ca_pha_exe_thay_rac_MZ_200KB = "BẮT (sha lệch GOI.json và bảng)"
+ca_pha_giay_phep_ghi_de_rong = "BẮT"
+ca_pha_sua_GOI_json_tay_xoa_canh_bao = "QUA MẶT (0 lỗi) — GOI.json tự khai, không nằm trong bảng sha; chấp nhận được với tiêu chuẩn này"
+exe_cu_hon_ma_nguon = "xuong-xem.exe, xuong-kiem.exe (GOI.json ghi cảnh báo, đúng); xuong-app.exe cũ hơn crate phụ thuộc xuong-mat nhưng GOI.json KHÔNG ghi"
+file_moi_lon_nhat = "goi_ghi_chu_exe.py 44 dòng; dong_goi.py 104 dòng; hàm dài nhất ~25 dòng (dong_goi.main ~30)"
+ton = "gói CHƯA có xuong-xem bản mới (chờ người dùng cho phép dựng lại); xuong-kiem nên dựng lại; sửa HUONG_DAN trong gói; bỏ C:/Users/Ryzen khỏi plugin.toml; mở GUI thật ở máy sạch chưa kiểm"
+
+[vong3]
+# ===== VÒNG 3 (giữ nguyên, chuyển vào bảng vong3) =====
+id = "XUAT-7.2"
+ket_luan = "truot"
+vong = 3
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 3 (không phải tác giả, không phải người kiểm vòng 1-2)"
+chat_luong = "dong_goi.py sửa hợp lý: mục 'chờ GD' về xuong xuat nay chỉ còn khi xuong.exe trong gói thiếu chuỗi 'xuong xuat' (trước: luôn còn). Không phải nới sai vì GD-9.1/9.2 đã xong thật, nhưng kiểm chuỗi dễ qua mặt (chỉ cần exe chứa chuỗi). Gói nháp đúng: 5 exe, giấy phép 191/191, 385 dòng sha256 khớp, không có nguoi_k8/vang. Cổng trượt đúng lý do."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc <ID>",
+  "python -I kiem/phu_cong.py san-pham XUAT-7.2 ; python phat_hanh/dong_goi.py --tu-kiem (23 ca ĐẠT) ; python phat_hanh/dong_goi.py --thu-sach --ra <scratchpad>/kiem_v9/goi_moi (và goi_moi2, thư mục mới)",
+  "python tính lại BANG_SHA256.txt của phat_hanh/ra/xuong-0.1.1-win64 (385 dòng, 0 lệch)",
+]
+ly_do = "Cổng san_pham_XUAT-7.2 = 1 (thiếu phat_hanh/xuong-<ver>-win64.zip) TRƯỢT. Lý do đúng: chưa có zip vì xuong.exe release (980 KB, 12-10) không có chuỗi 'xuong xuat' nên còn 1 mục chờ GD, và chưa có --gd-ban-cuoi (GD-8.1). Chạy khô mới: 5/5 exe, giấy phép cần 191 / có file 191 (bổ sung 10) / thiếu 0, thử thư mục sạch đạt; cả 2 mục chờ hiện ra. Gói nháp xuong-0.1.1-win64: 387 tệp, 25 MB, không có nguoi_k8 hay thư mục vang; bảng sha256 385 dòng khớp 100%, GOI.json là tệp duy nhất ngoài bảng (đúng thiết kế). tu-kiem 23/23 ĐẠT."
+loi_chan = [
+  "Chờ build lại release (xuong-cli có lệnh xuat: cần cargo build --release, ngoài quyền của người kiểm) và miền GD xác nhận bản cuối (GD-8.1, --gd-ban-cuoi); sau đó dong_goi.py --thu-sach --zip.",
+]
+loi_khong_chan = [
+  "dong_goi.py:35 điều kiện `DAU_XUAT in exe.read_bytes()`: chỉ tìm chuỗi 'xuong xuat' trong file; dễ qua mặt và không chứng minh lệnh chạy được. Đề nghị chạy `xuong.exe xuat --dang glb gia <tệp tạm>` trong thử thư mục sạch (goi_thu) và đòi mã thoát 0.",
+  "Vòng 2 nêu phu_zip.py:44-49 (exe chỉ MZ + >100 KB) và :64-72 (giấy phép lỏng): còn nguyên, chấp nhận được.",
+  "--gd-ban-cuoi vẫn là cờ tự khai; chỉ nên người điều phối bật.",
+]
+ghi_chu = [
+  "Tác giả báo trượt vì release cũ chưa có xuat: đúng (grep 'xuong xuat' = 0 trong target/release/xuong.exe, = 3 trong debug).",
+]
+
+[vong3.so_do]
+cong_XUAT_7_2 = "TRƯỢT (DO 1: chưa có zip)"
+goi_nhap = "387 tệp / 25 MB, không có nguoi_k8/vang"
+BANG_SHA256 = "385 dòng, 0 lệch"
+giay_phep = "191/191, thiếu 0"
+tu_kiem = "23/23 ĐẠT"
+zip_le_60MB = "chưa kiểm được (chưa có zip)"
+
+[vong2]
+# ===== VÒNG 2 (giữ nguyên, chuyển vào bảng vong2) =====
+id = "XUAT-7.2"
+ket_luan = "truot"
+vong = 2
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 2 (không phải tác giả, không phải người kiểm vòng 1)"
+chat_luong = "Tốt hơn hẳn vòng 1. Bộ kiểm zip (phu_zip.py, 120 dòng) đòi mỗi exe > 100 KB + 'MZ', bảng sha256 phủ ĐÚNG tập file và tính lại khớp, khớp GOI.json, GOI.json không đường dẫn tuyệt đối, thư mục giấy phép phải có file, chỉ xét zip mới nhất. Giấy phép lấy theo cargo tree (191 crate thật, không còn 376 thừa): 0 thiếu, đã mở kiểm đúng nội dung. Cổng không còn 'chết': tự dựng zip từ bản chạy khô thật + mô phỏng GD xong thì cổng = 0. Còn các đường qua mặt nhỏ ở mục ca phá (không chống được gian lận cố ý, nhưng 2 chỗ nên siết rẻ)."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien <miền> --muc <ID>  (7 mục: XUAT-7.1..7.4, KIEM-3.1, KIEM-4.2, KIEM-4.1)",
+  "python -I kiem/cong_tong.py --khung ; python phat_hanh/dong_goi.py --tu-kiem",
+  "python phat_hanh/dong_goi.py --thu-sach --ra phat_hanh/ra/kiem2_015856   (chạy khô, thư mục MỚI; mã thoát 1 vì còn 2 chờ miền GD)",
+  "cargo tree --offline --prefix none -e normal --target x86_64-pc-windows-msvc -p xuong-cli|xuong-xem|xuong-kiem|xuong-kiem-vrm|xuong-app (chỉ đọc)",
+  "python scratchpad/kiem_v7_pha.py ; kiem_v7_tsv.py ; kiem_v7_e2e.py  (ca phá trên bản sao kiem/*.py trong scratchpad/kiem_v7/)",
+  "xuong.exe luong luong/nguoi_khung.toml --bien 'thanh=Breast big=1' --kiem ; kiem-vrm.exe <vrm> ; xuong-kiem.exe co crates/xuong-xuat ; python kiem/thu_vrm/chay.py",
+]
+ly_do = "Cổng san_pham_XUAT-7.2 = 1 (chưa có phat_hanh/xuong-<ver>-win64.zip) nên TRƯỢT. Zip chưa ra vì đúng: dong_goi.py:19 CHO_MIEN_CO_DINH luôn còn (GD-9.1/9.2) và chưa có --gd-ban-cuoi (GD-8.1) — chờ miền GD. Chạy khô thư mục mới kiem2_015856: 5/5 exe, giấy phép cần 191 / có file 181 / chỉ khai báo 10 / thiếu 0, 23,3 MB (còn xa 60 MB), thử thư mục sạch đạt cả 5 exe (≤ 0,5 s, PATH không Python/cargo), mã thoát 1 chỉ vì 2 mục chờ miền GD. Mô phỏng GD xong: zip 10,3 MB, cổng = 0 (không còn nguyên nhân kỹ thuật làm 7.2 không thể đạt). Giấy phép: cargo tree -e normal ra đúng 191 như dong_goi; 10/10 thư mục mở ngẫu nhiên đúng nội dung; 10 crate chỉ khai báo đều ghi loại (8 MIT OR Apache-2.0, BSL-1.0, Apache-2.0). Phần khung của miền Xuất + Kiểm thử: ĐÃ KIỂM ĐẠT (đường đóng gói, giấy phép, bộ kiểm zip, tự kiểm 18/18), chỉ còn chờ GD và người chạy bước cuối."
+loi_chan = [
+  "Chờ miền GD: exe giao diện bản cuối (GD-8.1, dùng --gd-ban-cuoi) và lệnh xuong xuat/luồng người → GLB (GD-9.1/9.2, bỏ CHO_MIEN_CO_DINH ở dong_goi.py:19); sau đó chạy dong_goi.py --thu-sach --zip để ra zip thật.",
+]
+loi_khong_chan = [
+  "phu_zip.py:44-49 _exe: chỉ kiểm 'MZ' + cỡ > 100 KB; một file MZ + 100 KB rác (hoặc PE giả) qua. Siết rẻ: kiểm đầu PE (e_lfanew → 'PE\\0\\0') hoặc so sha với exe thật; chấp nhận được vì không cần chống gian lận cố ý.",
+  "phu_zip.py:64-72: giấy phép chỉ kiểm cần > 0, thiếu == [], co_tep + chi_khai_bao == can, số file ≥ co_tep. Qua mặt: file giấy phép 0 byte, can = 1, hoặc khai 191 chỉ-khai-báo với 1 file. Siết rẻ: yêu cầu can ≥ số tối thiểu hợp lý (vd ≥ 100) hoặc số dòng bảng trong GIAY_PHEP_BEN_THU_BA.md == can, và mỗi file giấy phép > 0 byte.",
+  "phu_zip.py:57-63: thu_sach.dat/exe do GOI.json tự khai (không chạy lại exe khi kiểm): chấp nhận được (cổng không chạy lại exe).",
+  "phu_zip.py:11 DUONG_TUYET_DOI chỉ bắt D:\\ / D:/ / UNC, không bắt /c/Users/... (kiểu bash): nhẹ.",
+  "goi_gom.py:56 --kem-mau đưa nguoi_k8.glb/.vrm (dữ liệu Antonia thật) vào gói và bộ kiểm zip không cấm: chỉ chạy khi người dùng thêm cờ, chấp nhận được.",
+  "8 crate egui (MIT OR Apache-2.0) và accesskit, profiling chỉ khai báo, không có file giấy phép trong GIAY_PHEP_BEN_THU_BA/: MIT/Apache yêu cầu kèm văn bản giấy phép khi phân phối binary; nên chép mẫu MIT/Apache-2.0 (từ egui trên GitHub, nhưng ĐỪNG tải khi chưa được phép) hoặc ghi chú. Pháp lý, nhắc người phát hành.",
+]
+ghi_chu = [
+  "Đối chiếu 9 nhóm lỗi vòng 1: (1) zip rỗng/bảng sha rỗng: ĐÃ BẮT; (2) giấy phép 161 crate thiếu: ĐÃ SỬA (cargo tree, 0 thiếu); (3) cổng không bao giờ đạt do xuong-xem: ĐÃ SỬA (KHONG_THU rỗng, xuong-xem có --help); (4) tsv đường dẫn ma: ĐÃ BẮT; (5) HUONG_DAN sai cú pháp: ĐÃ SỬA; (6) 3.1 ảnh rỗng/không bảng sha: ĐÃ BẮT; (7) 3.1 LỖI CHẠY thay vì TRƯỢT: ĐÃ SỬA; (8) khung_tong cây rỗng: ĐÃ BẮT; (9) nhiều zip cũ: ĐÃ SỬA (chỉ zip mới nhất).",
+  "Kiểm độc lập không xoá/ghi đè gì; thư mục ra do người kiểm tạo: phat_hanh/ra/kiem2_015856 (23,3 MB), theo luật không xoá, người dùng có thể xoá.",
+  "vòng 2c: giấy phép bổ sung (kiểm 2026-12-12, người kiểm vòng 6 XUAT-3.8): 10 crate chỉ-khai-báo đã có văn bản trong ngoai/giay_phep_bo_sung/ (18 tệp: 8 crate egui/accesskit/profiling MIT+Apache-2.0, clipboard-win BSL-1.0, spirv Apache-2.0). Tự tính sha256 + cỡ 18/18 khớp NGUON.md; nội dung 18/18 đúng loại (MIT 8, Apache-2.0 9 gồm spirv, BSL-1.0 1 là clipboard-win), không HTML/404; loại khớp trường license trong Cargo.toml registry cục bộ (MIT OR Apache-2.0 / BSL-1.0 / Apache-2.0); URL trỏ đúng kho repository (egui monorepo cho ecolor/emath/epaint/egui-*, kho riêng cho accesskit, profiling, clipboard-win, rspirv) và commit == .cargo_vcs_info.json (18/18); không tải lại từ mạng. Chạy khô thư mục mới phat_hanh/ra/kiem3_023407 --thu-sach: 5/5 exe, giấy phép cần 191 / có file 191 (bổ sung 10) / chỉ khai báo 0 / thiếu 0; 191 thư mục, 0 file rỗng, BANG_SHA256 384 dòng tính lại 0 sai, GOI.json khớp (can 191, co_tep 191, bo_sung 10, thieu []), không có nguoi_k8 hay vang\\ trong gói, GOI.json không đường dẫn tuyệt đối; thử thư mục sạch dat=True; --tu-kiem DO goi_tu_kiem_loi=0; mã thoát 1 vì còn 2 mục chờ miền GD (GD-9.1/9.2, GD-8.1). Ket luận vẫn truot (chờ GD, chưa có zip).",
+  "vòng 2b: đã siết thêm (giấy phép 0 byte, can ≥ 100, can == co_tep + chi_khai_bao, số thư mục == co_tep, đường tuyệt đối bash /c/ /d/ /mnt/), kiểm lại 2026-12-12: dong_goi.py --tu-kiem 0 lỗi (23 ca ĐẠT); cổng vẫn TRƯỢT đúng (đo 1: thiếu phat_hanh/xuong-<ver>-win64.zip). Zip dựng từ bản chạy khô phat_hanh/ra/kiem2_015856 + mô phỏng GD xong (gd_ban_cuoi, cho_mien rỗng) -> kiem_zip/goi_phat_hanh 0 thiếu (10,3 MB): đường ĐẠT có thật; 5 ca phá của người kiểm (giấy phép 0 byte, can 99, can lệch, thư mục lệch, đường bash) đều trượt. Lưu ý không chặn: regex đường tuyệt đối khớp nhầm mọi URL (https:/ khớp [A-Za-z]:/) và không bắt /home/, /Users/.",
+]
+
+[vong2.so_do]
+ca_pha_zip_exe_rong_0byte = "BẮT (DO 5)"
+ca_pha_zip_exe_99KB_hoac_khong_MZ = "BẮT (DO 1)"
+ca_pha_zip_bang_sha_hoa_thieu_1_file_trung_ten = "BẮT"
+ca_pha_zip_cu_hong_moi_sach = "đạt đúng (chỉ xét zip mới nhất)"
+ca_pha_zip_exe_MZ_dem_rac_100KB = "QUA MẶT (DO 0) — chấp nhận được"
+ca_pha_zip_giay_phep_tep_0byte = "QUA MẶT (DO 0)"
+ca_pha_zip_giay_phep_can1 = "QUA MẶT (DO 0)"
+ca_pha_zip_thu_sach_dat_tu_khai_gia = "QUA MẶT (DO 0) — chấp nhận được"
+ca_pha_zip_kem_mau_nguoi_k8_glb = "QUA MẶT (DO 0) — chấp nhận được"
+ca_pha_zip_duong_dan_unix_tuyet_doi = "QUA MẶT (DO 0) — nhẹ"
+thu_muc_ra_cua_kiem = "phat_hanh/ra/kiem2_015856"
+phan_khung_xuat_kiem_thu = "đạt (chờ GD để ra zip thật)"
+gia_phep_cargo_tree = "cargo tree -e normal --target windows-msvc, 5 crate exe: 34 + 421 + 69 + 5 + 460 dòng registry, gộp 191 crate duy nhất (khớp 191 của dong_goi)"
+gia_phep_dry_run = "cần 191 / có file 181 / chỉ khai báo 10 / thiếu 0; 181 thư mục, 344 file, 0 file rỗng, 0 KHONG_GHI"
+gia_phep_so_cay_voi_thu_muc = "10 crate không có thư mục = đúng 10 crate chỉ khai báo; 0 thư mục thừa"
+gia_phep_10_ngau_nhien = "10/10 đúng crate + đúng nội dung: webbrowser, bytemuck_derive, serde_json, zerocopy, toml_datetime, linebender_resource_handle, wgpu, serde_core, parking_lot (Apache-2.0 đủ dài 9,7-11,3 KB), icu_collections (Unicode License v3)"
+gia_phep_chi_khai_bao = "10/10 có loại: accesskit, ecolor, egui, egui-wgpu, egui-winit, emath, epaint, profiling = MIT OR Apache-2.0; clipboard-win = BSL-1.0; spirv = Apache-2.0"
+chay_kho_kiem2_015856 = "5/5 exe (xuong 980480 B, xuong-xem 9488896, xuong-kiem 1198592, kiem-vrm 338944, xuong-app 10509824), 16 tài liệu/mẫu, 366 dòng sha256, 368 file, 23,3 MB, thu_sach.dat = true (0,087/0,162/0,154/0,100/0,463 s; kiem-vrm mẫu 0,038 s), GOI.json không có đường dẫn tuyệt đối"
+zip_mo_phong_tu_ban_chay_kho = "GOI.json đặt cho_mien=[] và gd_ban_cuoi=true (mô phỏng khi GD xong), nén 10,3 MB: san_pham_XUAT-7.2 = 0 (đường đóng gói thật khớp bộ kiểm zip)"
+tu_kiem = "dong_goi.py --tu-kiem: 18/18 ĐẠT, DO goi_tu_kiem_loi=0"
+cong_7_1_7_2_7_3_7_4 = "7.1 TRƯỢT (3); 7.2 TRƯỢT (1: chưa có zip); 7.3 TRƯỢT (6 chỗ chờ miền: GD 4, TOC 1, XEM 1); 7.4 ĐẠT (0)"
+kich_co_ma = "file lớn nhất kiem/*.py + phat_hanh/*.py = 157 dòng (cong_tong.py, phu_cong.py, phu_san_pham.py); hàm dài nhất 40 dòng (cong_tong.main); HUONG_DAN.md 141 dòng"
+xoa_ghi_de = "grep rmtree/unlink/remove/rename: 0 kết quả; mọi ghi vào thư mục ra MỚI hoặc thư mục tạm; chup_anh_chuan --duyet từ chối ghi đè; tao_zip từ chối ghi đè"
+
+[vong1]
+# ===== VÒNG 1 (giữ nguyên, chuyển vào bảng vong1) =====
+id = "XUAT-7.2"
+ket_luan = "truot"
+vong = 1
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = [
+  "xuong/phat_hanh/dong_goi.py (95 dòng)", "xuong/phat_hanh/goi_gom.py (68)", "xuong/phat_hanh/goi_giay_phep.py (64)",
+  "xuong/phat_hanh/goi_thu.py (46)", "xuong/phat_hanh/goi_tu_kiem.py (46)", "xuong/phat_hanh/dong_goi.ps1 (5)",
+  "xuong/kiem/phu_san_pham.py (145 dòng, hàm goi_phat_hanh và _kiem_zip)",
+]
+chat_luong = "Script gọn (≤ 95 dòng/file), không build, không xoá, không ghi đè: thư mục ra phải CHƯA có, zip không ghi đè, mọi ghi đều vào thư mục ra mới hoặc thư mục tạm. Báo thiếu rõ ràng, không im lặng. Điểm yếu nặng nằm ở độ tin cậy của cổng và giấy phép: (1) bộ kiểm zip qua mặt được bằng file rỗng; (2) 161/376 crate không có giấy phép trong gói mà gói vẫn không bị coi là thiếu; (3) bước thử sạch luôn để xuong-xem.exe vào khong_thu nên cổng không bao giờ đạt được."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc XUAT-7.2",
+  "python phat_hanh/dong_goi.py --tu-kiem",
+  "python phat_hanh/dong_goi.py --thu-sach --ra phat_hanh/ra/kiem_014358   (chạy khô, thư mục mới)",
+  "python scratchpad/kiem_v6_pha.py   (ca phá A-F trên cây giả trong scratchpad/kiem_v6/)",
+  "đọc code: Grep rmtree|unlink|remove|write_text|copyfile trong phat_hanh/*.py",
+  "so Cargo.lock (376 crate registry) với goi_giay_phep.doc_lock/_tim",
+]
+ly_do = "Tiêu chí: zip ≤ 60 MB, chạy ở máy sạch. Không có zip nào (phat_hanh/xuong-*-win64.zip không tồn tại) nên cổng đo san_pham_XUAT-7.2 = 1, TRƯỢT. Chạy khô ra thư mục mới: 4/5 exe (thiếu kiem-vrm.exe trong target/release), 16 tài liệu/mẫu, 215 giấy phép, 406 dòng sha256, 408 file, 24,3 MB (còn xa mức 60 MB); mã thoát 1 do thiếu kiem-vrm.exe và 2 mục chờ miền GD (lệnh xuong xuat GD-9.1/9.2, exe giao diện bản cuối GD-8.1). Thử sạch: xuong.exe 0,094 s, xuong-kiem.exe 0,103 s, xuong-app.exe 0,421 s, đều thoát 0; xuong-xem.exe và kiem-vrm.exe chưa thử. --tu-kiem: 5/5 ĐẠT, DO goi_tu_kiem_loi=0. Ca phá: zip thiếu xuong-app.exe, sha sai, GOI.json còn cho_mien, thiếu GOI/BANG: cổng đều BẮT (DO 1,1,1,2). NHƯNG zip toàn file rỗng với GOI.json tự khai sạch và bảng sha rỗng cho DO = 0 (ĐẠT NHẦM, ca A) và bảng sha chỉ liệt kê 1/5 file cũng DO = 0 (ca E). Giấy phép: Cargo.lock có 376 crate registry; gom được 215 dòng (203 thư mục có file giấy phép, 12 crate chỉ có khai báo, vd egui-0.38.0, accesskit-0.25.2); 161 crate không có mã nguồn trên máy nên KHÔNG có giấy phép trong gói; dong_goi.py:30 chỉ coi là thiếu khi so_crate = 0 nên zip vẫn ra được. Trong 161 có nhiều crate thuần Rust dùng mọi nền tảng, nhiều khả năng liên kết vào exe Windows (hashbrown-0.15.5, thiserror-1.0.69, memmap2, ab_glyph, ttf-parser, tiny-skia, slab, bytes, petgraph, walkdir, windows-sys-0.59.0, windows-link-0.101.0...). Đạt cần: kiem-vrm.exe release, GD-8.1/9.1, zip thật, và sửa các lỗi chặn dưới đây."
+
+loi_chan = [
+  "Chờ build kiem-vrm.exe release (thiếu trong target/release) và miền GD: exe giao diện bản cuối GD-8.1, lệnh xuong xuat GD-9.1/9.2; chưa có zip thật.",
+  "phu_san_pham.py:40-68 (_kiem_zip) bị qua mặt: zip gồm 5 exe 0 byte + GIAY_PHEP_BEN_THU_BA.md rỗng + GOI.json tự khai thieu/cho_mien rỗng, gd_ban_cuoi true, thu_sach.dat true + BANG_SHA256.txt rỗng cho DO san_pham_XUAT-7.2 = 0 (ĐẠT NHẦM). Cần: kiểm cỡ tối thiểu mỗi exe, MZ đầu file, bảng sha phủ đúng mọi file trong zip (tập tên bằng nhau), thư mục GIAY_PHEP_BEN_THU_BA/ có file, khớp sha exe với trường sha256 trong GOI.json.",
+  "goi_giay_phep.py:42-47 + dong_goi.py:30-31: 161/376 crate (43 %) không có giấy phép trong gói (không có mã nguồn trong ~/.cargo/registry/src) nhưng không vào danh sách thieu; thieu_nguon chỉ ghi số trong GOI.json/.md và cổng không đọc nó. Giấy phép bên thứ ba thiếu là lỗi pháp lý khi phát hành. Cần: coi thieu_nguon > 0 là thiếu (hoặc lọc theo crate thật sự liên kết vào exe Windows bằng cargo tree --target x86_64-pc-windows-msvc), và thêm vào cổng.",
+  "goi_thu.py:14 KHONG_THU = (xuong-xem.exe,) luôn đưa xuong-xem.exe vào thu_sach.khong_thu, còn phu_san_pham.py:60-61 coi khong_thu khác rỗng là thiếu: cổng XUAT-7.2 KHÔNG BAO GIỜ đạt được dù gói đủ (cổng chết). Cần cách ghi nhận xuong-xem đã thử trên máy thật (vd cờ --da-thu-xem do người chạy xác nhận) hoặc bỏ khỏi điều kiện.",
+]
+loi_khong_chan = [
+  "GOI.json trường nguon chứa đường dẫn tuyệt đối D:/single-person-v4/xuong/target/release/... (lộ cấu trúc máy làm việc vào gói); nên bỏ hoặc để tương đối.",
+  "goi_gom.py:49 chỉ kèm nguoi_k8.glb/.vrm (dữ liệu Antonia thật) khi có --kem-mau: mặc định an toàn, chỉ có mau/gia.glb (người giả 27 KB); không gom vang/ hay file ngoài xuong/ nào khác. Đã kiểm.",
+  "dong_goi.py:72 cho --ra trỏ thư mục bất kỳ (kể cả ngoài xuong/) nhưng bắt buộc CHƯA tồn tại; chấp nhận được.",
+  "phu_san_pham.py:76 glob xuong-*-win64.zip: nhiều zip thì bắt mọi zip đạt, kể cả zip cũ; nên chỉ kiểm bản mới nhất hoặc bản theo --ver.",
+]
+ghi_chu = [
+  "Tác giả khai 7.2 TRƯỢT có chủ ý: đúng, nhưng lý do thật còn nhiều hơn tác giả khai (thêm 3 lỗi chặn ở trên).",
+  "Không có đoạn code nào xoá hay ghi đè file có sẵn (rmtree/unlink/remove: 0 kết quả); chỉ write_text/copyfile vào thư mục ra mới hoặc TemporaryDirectory.",
+  "Thư mục ra dùng thử của kiểm: phat_hanh/ra/kiem_014358 (24,3 MB) do chính người kiểm tạo, theo luật không xoá; người dùng có thể xoá.",
+]
+
+[vong1.so_do]
+cong_XUAT_7_2 = "TRƯỢT, san_pham_XUAT-7.2 = 1 (ngưỡng ≤ 0): thiếu zip"
+zip_phat_hanh = "không có"
+chay_kho = "4/5 exe, 16 tài liệu/mẫu, 215 giấy phép, 406 dòng sha256, 408 file, 24,3 MB, mã thoát 1"
+tu_kiem = "5/5 ĐẠT, DO goi_tu_kiem_loi=0"
+thu_sach_exe = "xuong 0,094 s; xuong-kiem 0,103 s; xuong-app 0,421 s; xuong-xem và kiem-vrm chưa thử; PATH không có python/cargo"
+crate_cargo_lock = "376 crate registry (417 package gồm workspace)"
+crate_co_giay_phep = "215 dòng (203 có file giấy phép, 12 chỉ khai báo)"
+crate_thieu_nguon = "161 (43 %)"
+ca_pha_A_zip_rong = "ĐẠT NHẦM (DO 0)"
+ca_pha_B_thieu_exe = "bắt (DO 1)"
+ca_pha_C_sha_sai = "bắt (DO 1)"
+ca_pha_D_cho_mien = "bắt (DO 1)"
+ca_pha_E_bang_sha_1_trong_5 = "ĐẠT NHẦM (DO 0)"
+ca_pha_F_thieu_GOI = "bắt (DO 2)"
+file_dai_nhat = "phu_san_pham.py 145 dòng; mọi file mới ≤ 300"
+ham_dai_nhat = "goi_giay_phep.gom ~25 dòng; mọi hàm ≤ 100"

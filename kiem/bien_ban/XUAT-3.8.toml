@@ -1,0 +1,244 @@
+id = "XUAT-3.8"
+ket_luan = "dat"
+vong = 6
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả) — vòng 6: lỗi chặn xương phụ (ThieuGhiXuongPhu / GhiXuongPhuHong); không đọc crates/xuong-kiem-vrm"
+file_muc = [
+  "crates/xuong-vrm/src/cat_xuong.rs (104 dòng: la_xuong_phu, kiem_xuong_phu), bo_vrm.rs (124, gọi kiem_xuong_phu dòng 47)",
+  "crates/xuong-xuat/src/kieu.rs (174: LoiXuat::ThieuGhiXuongPhu, GhiXuongPhuHong)",
+  "crates/xuong-vrm/tests/chan_xuong_phu.rs (54 dòng, 4 ca), tests/cat_xuong.rs",
+]
+chat_luong = """Sửa đúng chỗ và gọn: kiểm O(số xương) ngay đầu BoXuatVrm::xuat, lỗi có kiểu, thông báo tiếng Việt nêu số xương, ví dụ tên và cách khắc phục; không có đường vòng nào ghi VRM mà bỏ qua kiểm (hàm công khai khác chỉ nhận/ra byte GLB hoặc NhanVat). Nhận diện xương phụ theo tên (hậu tố + chữ số) khớp tuyệt đối với danh sách thật: nguoi_phu 120/120 (174 − 54), nguoi_k8 0 (forearm_xoan.L/R không bị nhận nhầm), 0 sót, 0 thừa; xuong_phu chỉ có đúng 3 chỗ sinh tên (xoan.rs:82, ban_le.rs:37, khop_cau.rs:142). Điểm yếu: ghi 'của người khác' có tên khớp nhưng tham số khác không bị phát hiện (xem loi_khong_chan); xuong-app chưa truyền ghi_chu (việc của miền GD)."""
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-vrm",
+  "bash cargo_xh.sh test --offline -p xuong-xuat",
+  "python kiem\\thu_vrm\\chay.py   (XUONG_VANG_BAT_BUOC=1)",
+  "target\\debug\\xuong-kiem.exe cong --mien xuat --muc XUAT-3.8 ; ... --muc XUAT-3.7",
+  "python phat_hanh\\dong_goi.py --tu-kiem",
+  "python phat_hanh\\dong_goi.py --thu-sach --ra phat_hanh\\ra\\kiem3_023407",
+  "python -I scratchpad/kiem6/ten_xuong.py  (đọc khung.ten của golden nguoi_k8/nguoi_phu, đối chiếu luật nhận diện)",
+  "python -I scratchpad/kiem6/kiem_gp.py  (sha256 + loại + license + URL/commit của 18 file giấy phép bổ sung)",
+  "target\\debug\\xuong-kiem.exe co crates/xuong-vrm ; co crates/xuong-xuat",
+]
+ly_do = """ĐẠT (vòng 6). Tự chạy lại, tự đo, không dựa lời tác giả.
+(1) cargo test -p xuong-vrm: 56 passed, 0 failed (chan_xuong_phu 4 passed 8,34 s; cat_xuong 5; tu_the_t_phu 1; tu_the_t_nguoi 3; vrm_4_xuong_nguoi 2; ghi_tep_vrm 2). cargo test -p xuong-xuat: 55 passed, 0 failed, 2 ignored (có sẵn). chay.py: nguoi_gia XONG dat; nguoi_k8 và nguoi_phu XONG dat_thieu_bieu_cam; DO thu_vrm_khong_bieu_cam=2; DO thu_vrm_so_loi=0. Cổng XUAT-3.8: Tổng 8 cổng: 8 ĐẠT (nguoi_doc_lai 0,00072817755 mm; nguoi_ghi_ms 118,9 ms ≤ 400; ghi_ms 1,5). Cổng XUAT-3.7: Tổng 7 cổng: 7 ĐẠT.
+(2i) Luật 'có chữ số ngay sau _xoan/_sua/_khop': đọc khung.ten golden bằng Python độc lập (regex viết lại): nguoi_phu 174 xương, nhận diện 120; nguoi_k8 54 xương, nhận diện 0; tập 'phu − k8' = 120 tên, sót 0, thừa 0 (phân bố sua 48, khop 48, xoan 24). k8 có forearm_xoan.L/R (không số) → không bị nhận nhầm. Đọc xuong-phu/src: chỉ ba nơi sinh tên xương: xoan.rs:82 `{tren}_xoan{k}`, ban_le.rs:37 `{duoi}_sua{k}`, khop_cau.rs:142 `{duoi}_khop{k}`; ngon/, vung_tron/, can/ không sinh tên → không có loại xương phụ nào ngoài mẫu: chưa thấy lỗ hổng. Rủi ro lý thuyết: rig ngoài tự đặt xương tên '*_sua1' (không phải phụ) sẽ bị chặn nhầm nếu thiếu ghi (lỗi kêu to, không gãy im lặng).
+(2ii) Đường vòng: kiem_xuong_phu chỉ được gọi ở bo_vrm.rs:47, đầu BoXuatVrm::xuat, trước mọi bước ghi. Hàm công khai khác của xuong-vrm: mo_rong_vrm (ra JSON), gan_vao_glb/tim_nut_luoi (nhận byte GLB đã có), ve_chu_t (ra NhanVat + chuyển động, không ghi tệp; dat_xuong_phu bên trong tự trả Err khi ghi hỏng). Không crate nào ngoài xuong-vrm (trừ xuong-kiem-vrm không đọc) tạo VRMC_vrm: grep chỉ ra xuong-vrm, xuong-xuat/kieu_vrm.rs (kiểu), xuong-glb (đọc tên), xuong-mat (test preset). Không thấy đường ghi VRM nào vòng qua kiểm.
+(2iii) Ghi phủ MỘT PHẦN xương phụ → GhiXuongPhuHong('N xương phụ của khung không có trong ghi (vd …)') (test ghi '[]' bắt). Ghi hỏng cú pháp → GhiXuongPhuHong. Ghi của người khác nhưng TÊN trùng, tham số khác (bán kính, bảng K, hệ số): tinh_ghi chỉ kiểm độ dài he_so/ten (ban_le_tinh.rs:88) nên không bắt được; kết quả là lưới nghỉ T sai im lặng (không bậc thang kiểu cũ nhưng không đúng luật). Không có băm/khoá khớp ghi↔khung: ghi nhận lỗi không chặn.
+(2iv) Thông báo: nêu số xương phụ, 3 tên mẫu, tên khoá ghi_chu[\"xuong_phu\"], hậu quả (bậc thang ~52 mm), cách khắc phục (xuong_phu::chuoi::them_chuoi) — đủ rõ cho lập trình viên; hơi kỹ thuật cho người dùng cuối của app; xuat_byte của app bọc thành 'xuất vrm: …'.
+(2v) GLB thường không bị chặn: BoXuatGlb (xuong-xuat) không phụ thuộc xuong_phu, không gọi kiem_xuong_phu; xuong-xuat test 55 passed (bo_glb.rs:176, cat_da, cay_nut, hinh, hoat_anh, skin… xuất nguoi_phu thô, không ghi_chu) → GLB của người 174 xương không ghi vẫn xuất bình thường.
+(2vi) xuong-app (chỉ đọc): crates/xuong-app/src/ghep/xuat.rs:24-45 xuat_byte nhận &NhanVat và chuyển thẳng vào GoiXuat; toàn xuong-app không có chuỗi xuong_phu / KHOA_GHI_CHU / them_chuoi / ghi_chu của nhân vật. Nghĩa là: nếu nhân vật app dựng có xương phụ mà không mang ghi_chu['xuong_phu'] thì xuất .vrm sẽ báo lỗi (đúng), nhưng app không tự tạo ghi → VIỆC CỦA MIỀN GD: bảo đảm NhanVat truyền vào xuat_byte giữ ghi_chu do xuong_phu::chuoi::them_chuoi sinh (không bị mất khi ghép/clone), và hiện lỗi cho người dùng. Không sửa.
+(3) Giấy phép bổ sung: xem XUAT-7.2 vòng 2c.
+(5) Chất lượng: xuong-kiem co crates/xuong-vrm: 0 lỗi, 0 cảnh báo; crates/xuong-xuat: 0 lỗi, 2 cảnh báo (kieu_vrm.rs 223 dòng > 200, tests/bo_glb.rs 259 > 200; không > 300). cat_xuong.rs 104, bo_vrm.rs 124, kieu.rs 174, chan_xuong_phu.rs 54; hàm dài nhất cat_xuong.thong_ke_giua ~30 dòng.
+CHƯA KIỂM: biểu cảm người thật (chờ miền Mặt); Blender/UniVRM; đường app thật truyền ghi (miền GD)."""
+
+loi_chan = []
+loi_khong_chan = [
+  "Ghi xương phụ khớp tên nhưng tham số khác (ghi của người khác) không bị phát hiện: cat_xuong.rs:97-103 chỉ đối chiếu TÊN; ban_le_tinh.rs:88 chỉ kiểm độ dài. Đề nghị (nếu muốn): lưu thêm băm khung (tên+cha+nghỉ) trong ghi, hoặc kiểm số xương/cha khớp.",
+  "crates/xuong-app/src/ghep/xuat.rs:24-45: app không truyền/giữ ghi_chu['xuong_phu'] (xuong-app không nhắc xuong_phu): việc của miền GD, nếu không người 174 xương xuất VRM sẽ luôn báo lỗi.",
+  "tu_the_t_phu.rs dòng 12 (chú thích đầu file): 'Không có ghi → giữ dời cứng như cũ' đã lỗi thời: nay xuong-vrm chặn trước khi tới đó khi có xương phụ (chỉ còn đúng với người không có xương phụ).",
+  "la_xuong_phu nhận diện theo tên: rig ngoài tự đặt '*_khop3' không phải phụ bị chặn nhầm khi thiếu ghi (kêu to, không gãy im lặng).",
+  "Thông báo lỗi nhắc API (xuong_phu::chuoi::them_chuoi) — cho người dùng cuối nên có lớp dịch ở app.",
+  "xuong-xuat: 2 cảnh báo cỡ (kieu_vrm.rs 223, tests/bo_glb.rs 259 > 200; chưa tới 300).",
+]
+ghi_chu = [
+  "Vòng 5 và 4 giữ nguyên dưới dạng chú thích bên dưới.",
+  "Bản sao biên bản trước vòng 6: scratchpad/kiem6/XUAT-3.8.truoc_v6.toml.",
+  "Thư mục chạy khô của người kiểm: phat_hanh/ra/kiem3_023407 (theo luật không xoá).",
+]
+
+[so_do]
+cargo_test_xuong_vrm = "56 passed, 0 failed, 0 ignored (chan_xuong_phu 4/4)"
+cargo_test_xuong_xuat = "55 passed, 0 failed, 2 ignored"
+chay_py = "nguoi_gia XONG dat; nguoi_k8, nguoi_phu XONG dat_thieu_bieu_cam; DO thu_vrm_khong_bieu_cam=2; DO thu_vrm_so_loi=0"
+cong_xuat_3_8 = "Tổng 8 cổng: 8 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+cong_xuat_3_7 = "Tổng 7 cổng: 7 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+nhan_dien_xuong_phu = "nguoi_phu 120/174 (đúng 120 = phu − k8, sót 0, thừa 0); nguoi_k8 0/54"
+cho_sinh_ten_xuong_phu = "3 (xoan.rs:82, ban_le.rs:37, khop_cau.rs:142) — đều khớp mẫu"
+duong_vong = "0 (kiem_xuong_phu chỉ gọi ở bo_vrm.rs:47)"
+glb_thuong_nguoi_phu_khong_ghi = "xuất bình thường (xuong-xuat 55 passed)"
+xuong_kiem_co = "xuong-vrm 0 lỗi 0 cảnh báo; xuong-xuat 0 lỗi 2 cảnh báo (>200 dòng)"
+tu_kiem_dong_goi = "dong_goi.py --tu-kiem: DO goi_tu_kiem_loi=0"
+
+# ==== VONG 5 (giu lai nguyen van, dang chu thich) ====
+# id = "XUAT-3.8"
+# ket_luan = "dat"
+# vong = 5
+# ngay = "2026-12-12"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả) — vòng 5, kiểm lại sau 2 lượt sửa (tu_the_t_phu + trang thử); không đọc crates/xuong-kiem-vrm"
+# file_muc = [
+#   "crates/xuong-vrm/src/tu_the_t_phu.rs (82 dòng), tu_the_t.rs (167), cat_xuong.rs (89)",
+#   "crates/xuong-vrm/tests/tu_the_t_phu.rs (118), tests/chung_t/ghi_phu.rs",
+#   "kiem/thu_vrm/chay.py (118), kiem_luoi.js (~90), kiem_tu_the.js, kiem_hoat_anh.js, kiem_bieu_cam.js, so_luoi.js",
+#   "kiem/cong/xuat.toml (cổng tu_the_t_phu, thu_vrm_so_loi)",
+# ]
+# chat_luong = """Sửa đúng gốc: xương phụ ở nghỉ T nay đi qua đúng hàm dẫn động của app (xuong_phu::chuoi::tinh_ghi) thay vì dời cứng; O(xương), file mới 82 dòng, hàm dài nhất < 40 dòng, 0 lỗi cỡ. Kết quả được kiểm bằng ĐÁP ÁN ĐỘC LẬP (Python bo_xuong: xương phụ nướng bằng phu.nuong, hai tay về ngang): lưới nghỉ T của nguoi_phu trong three-vrm khớp đáp án 1,06 mm lớn nhất (p99 0), nên bậc thang vai/khuỷu 51,8 mm đã hết thật; phần lệch 10,15 mm so với k8 cũng có mặt trong đáp án Python, tức khác biệt thật giữa hai rig (xương sửa bù thể tích), nằm đúng vùng vai–cánh tay. Trang thử nay bắt được lỗi cũ (kiem_luoi.js tái dựng đúng số: 0,043/209 cũ trượt; 0,53/28 k8 và 0,610/21 phu đạt) và bắt 4/4 tệp lỗi tôi tự tạo từ nguoi_phu. Yếu: thước (c) của test là vòng tròn về luật (xem ly_do); chay.py in tiếng Việt có ký tự ngoài cp1252 nên nhánh quá giờ/cổng bận/không có tệp sẽ văng UnicodeEncodeError khi stdout là ống mặc định Windows."""
+# lenh = [
+#   "bash cargo_xh.sh test --offline -p xuong-vrm",
+#   "python D:\\single-person-v4\\xuong\\kiem\\thu_vrm\\chay.py",
+#   "bash cargo_xh.sh run --offline -p xuong-kiem -- cong --mien xuat --muc XUAT-3.8  (XUONG_VANG_BAT_BUOC=1)",
+#   "bash cargo_xh.sh run --offline -p xuong-kiem -- cong --mien xuat --muc XUAT-3.7  (XUONG_VANG_BAT_BUOC=1)",
+#   "OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4 python scratchpad/kiem_v5/tham_chieu_py.py  (đáp án bo_xuong: them_xoan+them_sua_khop, tay về ngang bằng cung ngắn nhất từng đoạn, phu.nuong, LBS đủ và cat_4)",
+#   "python scratchpad/kiem_v5/so_py.py, vung.py  (numpy tự skinning từ .vrm: so với đáp án Python, so với k8, vùng lệch, độ dốc lệch dọc cạnh)",
+#   "python scratchpad/kiem_v5/pha5.py rồi chay_pha5.py (4 tệp lỗi từ nguoi_phu + đối chứng; cổng 8031 của riêng tôi)",
+#   "python scratchpad/kiem_v5/thu_timeout.py  (gọi chay.thu_mot với timeout 0,3 s qua subprocess.run bọc ngoài, ghi ra thư mục nháp)",
+#   "target/debug/xuong-kiem.exe co crates/xuong-vrm",
+# ]
+# ly_do = """ĐẠT (vòng 5). Lỗi chặn của vòng 4 (bậc thang vai/khuỷu ở nguoi_phu) đã hết; tự đo, không dựa lời tác giả.
+# (1) Chạy lại: cargo test -p xuong-vrm: mọi nhóm ok (tu_the_t_phu 1 passed 14,97 s; tu_the_t_nguoi 3 passed; ghi_tep_vrm 2 passed; vrm_4_xuong_nguoi 2 passed; cat_xuong 5 passed). chay.py: nguoi_gia XONG dat; nguoi_k8 và nguoi_phu XONG dat_thieu_bieu_cam; DO thu_vrm_khong_bieu_cam=2; DO thu_vrm_so_loi=0. Cổng XUAT-3.8: Tổng 8 cổng: 8 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY (thu_vrm_so_loi 0, tu_the_t_phu ĐẠT, nguoi_doc_lai 0,00072817755 mm, nguoi_ghi_ms 92,1 ms). Cổng XUAT-3.7: Tổng 7 cổng: 7 ĐẠT (luoi_t 0, hoat_anh 0,000179 mm, nguoi_hoat_anh 0,00051013 mm, nguoi_doan_tay 8,5e-7 độ).
+# (2) Tự đo bậc thang bằng numpy tự skinning từ .vrm vừa ghi (cùng 36 030 đỉnh): phu so k8: max 10,149 mm, p99 5,420, p50 0, 1022 đỉnh > 2 mm, 418 đỉnh > 5 mm (vòng 4: 51,82 / 16,12 / 1158 / 877; khớp số tác giả 10,15 / 5,42). Tỉ lệ cạnh T/A nhỏ nhất phu 0,6105, k8 0,5295; cạnh gập > 20 độ so với A: phu 21, k8 28 (cũ: 0,043 và 209) — numpy tự tính trùng đúng số của kiem_luoi.js (0,5295/28 k8; 0,6105/21 phu). Ảnh ra/nguoi_phu.png và ra/nguoi_k8.png (Read): hai ảnh giống nhau, vai và khuỷu liền mạch, không gãy khúc ở độ phân giải ảnh (ảnh nhỏ, chỉ chứng cứ phụ; số đo là chính).
+# (3i) Thước (c) 'so với lưới app' là VÒNG TRÒN về luật: luoi_app_t gọi chính xuong_phu::chuoi::tinh_ghi với cùng ghi và cùng cục bộ xương chính như tu_the_t_phu.rs, nên (c) chỉ chứng minh phần đại số D_j = W_j·nghi_j⁻¹ và IBM đúng, không chứng minh luật phụ đúng (nếu tinh_ghi sai, hai vế cùng sai). Thước độc lập tôi dựng: đáp án Python bo_xuong (phu.them_xoan + them_sua_khop, ha_tay_do 50, k 8; hai tay về ngang theo cung ngắn nhất từng đoạn; phu.nuong; LBS) đổi sang hệ y lên: lưới nghỉ T trong three-vrm của nguoi_phu so đáp án da đầy đủ: max 1,059 mm, p99 0,000, 88 đỉnh > 0,1 mm, 11 > 0,5 mm, 2 > 1 mm (đều ở nách x≈0,15, y≈1,33, do vrm cắt 4 xương); so đáp án da cắt 4: max 2,254 mm (1 đỉnh > 2 mm), p99 0. Đối chứng cùng cách làm: k8 trong three-vrm so Python 54 xương: max 0,136 mm. Kết luận: lưới T của phu = lưới do luật xương phụ Python (cài đặt độc lập, ngôn ngữ khác) cho, trong 1,1 mm.
+# (3ii) Lệch phu–k8 10,15 mm: nằm đúng vùng xương phụ: đỉnh lệch > 2 mm đều ở |x| 0,10–0,36 và y 1,16–1,48 (vai–cánh tay–khuỷu); |x| < 0,1 (thân, chân): 19 490 đỉnh, max 2,03 mm (đúng 1 đỉnh > 2 mm); |x| > 0,5: 0. Đáp án Python (phu và k8 cùng hệ Python) cho cùng 10,149 / p99 5,420 / 1017 đỉnh > 2 mm: tức lệch này có trong đáp án, không phải lỗi của tu_the_t_phu. Độ trơn: độ dốc lệch dọc cạnh (|Δu|/chiều dài cạnh A, cạnh > 0,5 mm, 108 002 cạnh): mới max 0,94, p99.9 0,289, 95 cạnh > 0,3, 13 cạnh > 0,5; cũ (vòng 4): max 2,92, p99.9 0,975, 1806 cạnh > 0,3, 1012 > 0,5 — giảm ~19 lần số cạnh dốc, trơn ở thang cm; còn vài cạnh nhỏ ở nách (cạnh A 1,2 mm, đỉnh 24376–32621 tại x 0,152, y 1,375) dốc 0,94 mm/mm: nên nhìn bằng mắt khi chờ app dựng thật, không chặn.
+# (3iii) Ngưỡng (a) 15 mm / 8 mm = số đo × 1,5: hợp lý cho vai trò CHẶN HỒI QUY (cách lỗi cũ 51,8 mm 3,5 lần; p99 8 mm so với cũ 16,1 mm chỉ cách 2 lần nên p99 là ngưỡng yếu hơn); không phải thước chất lượng. Ý kiến: giữ, nhưng gắn thêm một thước khác vòng tròn nếu sau này có dữ liệu (xem loi_khong_chan 1). Không sửa.
+# (3iv) Hoạt ảnh XUAT-3.7 giữ tư thế thế giới: tests/chung_t `nguoi()` NAY chèn ghi xương phụ cho nguoi_phu nên tu_the_t_nguoi chạy trên đường mới: lệch lưới mọi khung trước/sau 0,00051013357 mm (≤ 0,05), đoạn tay 8,5e-7 độ, lưới nghỉ T = LBS 0 mm; nguoi_doc_lai (đọc .vrm lại) 0,000728 mm. Hoạt ảnh trong three-vrm: di_bo 9 khung đo, 0 NaN, lệch cao 0,016 (≤ 0,2), dịch lớn nhất 746,88 mm ở khung 3, trùng số giữa phu và k8.
+# (4) Thử phá trang thử: tệp lỗi tôi tự tạo từ nguoi_phu.vrm (thư mục nháp, tên mới): phu_goc (đối chứng) XONG dat_thieu_bieu_cam; xoay nghỉ 40 độ các nút *_khop* XONG truot (luoi=False); xoay 10 độ *_khop* XONG truot (luoi=False — bắt cả lỗi nhỏ); xoay 25 độ *_xoan*/*_sua* XONG truot (tu_the và luoi=False); dời 3 cm các nút *_xoan* XONG truot (tu_the và luoi=False). Lỗi cũ thật (lưới T cũ lưu ở sp.npy vòng 4): tỉ lệ 0,0430, 209 cạnh: trượt cả hai ngưỡng (0,25; 100), cách ngưỡng ~6 lần và ~2 lần; ngưỡng nằm giữa tốt (0,53/28) và lỗi — hợp lý. Nhánh quá giờ của chay.py (bọc subprocess.run với timeout 0,3 s từ script nháp): chạy đúng — in '[chay] nguoi_gia: LOI (quá giờ)', trả (False, False), ghi json có 'loi_ngoai_le' và tieu_de 'LOI' (nên so_loi tăng 1); NHƯNG nếu stdout là ống mặc định Windows (cp1252, như khi cổng gọi) thì dòng in này văng UnicodeEncodeError (xem loi_khong_chan 2).
+# (5) Chất lượng: xuong-kiem co crates/xuong-vrm: 0 lỗi, 0 cảnh báo; file lớn nhất src: tu_the_t.rs 167; tests/chung_t/mod.rs 151; chay.py 118; không file mới > 300 dòng; hàm ≤ 100.
+# CHƯA KIỂM ĐƯỢC (không tính là đạt): biểu cảm trên người thật — file Antonia chưa có biểu cảm (bieu_cam.co=false cả nguoi_k8 và nguoi_phu); chờ miền Mặt. Đường kiểm biểu cảm chỉ chạy được trên nguoi_gia (người GIẢ). Trang nay đúng ý: báo 'dat_thieu_bieu_cam' và in DO thu_vrm_khong_bieu_cam=2, không tính lỗi. Cũng chưa kiểm: Blender/UniVRM/vrm-validator trong vòng này; thời gian ghi người phụ (nguoi_phu) sau khi thêm bước tinh_ghi (cổng chỉ chấm nguoi_k8: 92,1 ms)."""
+#
+# loi_chan = []
+# loi_khong_chan = [
+#   "tests/tu_the_t_phu.rs:97-104 thước (c) là vòng tròn: luoi_app_t (dòng 71-78) và tu_the_t_phu.rs:58 cùng gọi tinh_ghi với cùng đầu vào, nên đạt 0,0004 mm là hiển nhiên về luật; chỉ chứng minh đại số D·IBM. Đề nghị thêm thước độc lập: đáp án số của Python bo_xuong (phu.nuong, tay ngang) lưu thành golden nhỏ (vd. hộp bao hoặc lưới) với dung sai ~2 mm (đo 1,06 mm đủ da; 2,25 mm da cắt 4), thay vì chỉ tự so.",
+#   "kiem/thu_vrm/chay.py dòng 34, 80, 91, 100: print tiếng Việt có ký tự ngoài cp1252 (ổ, ờ, ụ ...) — với stdout là ống Windows mặc định (cp1252) các nhánh cổng 8031 đã mở sẵn (rất dễ gặp khi nhiều miền cùng chạy), trình duyệt quá giờ, chụp ảnh quá giờ, không có tệp .vrm đều văng UnicodeEncodeError và không in dòng DO (cổng ra 'LỖI CHẠY', không đạt nhầm). Đề nghị đầu main(): sys.stdout.reconfigure(encoding='utf-8', errors='replace').",
+#   "Ngưỡng (a) 15 mm / 8 mm chỉ chặn hồi quy (số đo × 1,5); p99 8 mm chỉ gấp 2 lần cách lỗi cũ (16,1 mm).",
+#   "kiem_luoi.js đo T so A (POSITION thô) nên mọi tay-hạ-50-độ→T đều đổi hình; ngưỡng 0,25 và 100 cạnh được đặt giữa tốt và lỗi cũ (đo: tốt 0,53–0,61 và 21–28; lỗi 0,043 và 209) nên khoảng an toàn phía số cạnh chỉ ~3,6 lần so với tốt nhất, ~2 lần so với lỗi.",
+#   "Còn vài cạnh nhỏ ở nách (đỉnh 24376–32621, A x=0,152, y=1,375) độ dốc lệch 0,94 mm/mm; 13 cạnh > 0,5. Không phải bậc thang; nhìn bằng mắt khi có ảnh phóng.",
+#   "cat_xuong.rs:78 canh_bao_xuong_phu nhận diện xương phụ bằng tên chứa _xoan/_sua/_khop (đúng với Antonia: upper_arm.L_khop1, forearm_sua6); rig đặt tên khác sẽ không được cảnh báo.",
+#   "Golden vang/xuat/nguoi_phu.npz không mang ghi luật xương phụ; test tự dựng lại từ nguoi_k8 (them_chuoi) và kiểm khung/da trùng golden ≤ 1e-5 — đúng cách, nhưng ghi thật của app (miền DA) phải được truyền vào GoiXuat khi xuất thật, nếu không file .vrm sẽ quay lại dời cứng (có cảnh báo canh_bao_xuong_phu).",
+# ]
+# ghi_chu = [
+#   "Tác giả khai: 45,4 mm -> 0,0004 mm (c); phu–k8 max 10,15 / p99 5,42; tỉ lệ cạnh 0,043 -> 0,61; cạnh gập 209 -> 21: đã tự đo lại, đều đúng (10,149 / 5,420; 0,6105; 21).",
+#   "Máy chủ của tôi dùng cổng 8031 (chay.py tự mở/tắt, chay_pha5.py riêng), không đụng 8010, viewer\\, .claude\\. Tệp lỗi và đáp án ở scratchpad/kiem_v5/ (không ghi vào vang\\).",
+#   "Tệp Python tham chiếu chỉ dựng tư thế T bằng cung ngắn nhất từng đoạn (cùng quy tắc hình học với tu_the_t.rs nhưng viết lại độc lập); xương phụ do bo_xuong.phu.nuong (luật Python gốc) quyết định, không dùng code Rust.",
+#   "Biểu cảm trên người thật: chưa kiểm được — file Antonia chưa có biểu cảm, chờ miền Mặt.",
+#   "Vòng 4 giữ nguyên dưới dạng chú thích.",
+# ]
+#
+# [so_do]
+# cargo_test_xuong_vrm = "mọi nhóm ok: lib 7, bieu_cam 4, bo_vrm 6, cat_xuong 5, ghi_tep_vrm 2, humanoid 4, lo_xo 4, meta 4, nhin 4, tu_the_t 6, tu_the_t_nguoi 3, tu_the_t_phu 1, vrm_4_xuong_nguoi 2; 0 failed"
+# chay_py = "nguoi_gia XONG dat; nguoi_k8 XONG dat_thieu_bieu_cam; nguoi_phu XONG dat_thieu_bieu_cam; DO thu_vrm_khong_bieu_cam=2; DO thu_vrm_so_loi=0"
+# cong_xuat_3_8 = "Tổng 8 cổng: 8 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+# cong_xuat_3_7 = "Tổng 7 cổng: 7 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+# phu_vs_k8_three_vrm = "max 10,149 mm; p99 5,420; p50 0; 1022 đỉnh > 2 mm; 418 > 5 mm (cũ 51,82 / 16,12 / 1158 / 877)"
+# ty_le_canh = "phu 0,6105; k8 0,5295 (cũ phu 0,043); numpy trùng kiem_luoi.js"
+# canh_gap_20 = "phu 21; k8 28 (cũ phu 209)"
+# phu_vs_dap_an_python = "da đầy đủ: max 1,059 mm, p99 0, 88 đỉnh > 0,1 mm, 2 > 1 mm; da cắt 4: max 2,254 mm; k8 vs Python 54 xương: max 0,136 mm"
+# phu_vs_k8_python = "max 10,149 mm, p99 5,420, 1017 đỉnh > 2 mm (cùng số với three-vrm: lệch có trong đáp án)"
+# vung_lech = "đỉnh > 2 mm đều ở |x| 0,10–0,36, y 1,16–1,48 (vai–tay); |x| < 0,1: max 2,03 mm (1 đỉnh > 2 mm); |x| > 0,5: 0"
+# do_doc_lech_canh = "mới max 0,94 p99.9 0,289, 95 cạnh > 0,3, 13 > 0,5; cũ max 2,92 p99.9 0,975, 1806 > 0,3, 1012 > 0,5"
+# hoat_anh = "nguoi_hoat_anh 0,00051013 mm; hoat_anh 0,000179 mm; nguoi_doc_lai 0,000728 mm; three-vrm di_bo 0 NaN, lệch cao 0,016"
+# thu_pha = "4 tệp lỗi từ nguoi_phu: 4/4 XONG truot (luoi=False); đối chứng phu_goc XONG dat_thieu_bieu_cam; lỗi cũ thật: 0,043 và 209 trượt cả hai ngưỡng"
+# timeout_chay_py = "nhánh quá giờ chạy đúng với UTF-8; văng UnicodeEncodeError với stdout cp1252"
+# xuong_kiem_co = "0 lỗi, 0 cảnh báo (crates/xuong-vrm)"
+# file_dai_nhat = "src/tu_the_t.rs 167; tests/chung_t/mod.rs 151; kiem/thu_vrm/chay.py 118; tu_the_t_phu.rs 82"
+# bieu_cam_nguoi_that = "chưa kiểm được — file Antonia chưa có biểu cảm, chờ miền Mặt"
+#
+# ==== VONG 4 (giu lai nguyen van, dang chu thich) ====
+# id = "XUAT-3.8"
+# ket_luan = "truot"
+# vong = 4
+# ngay = "2026-12-12"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả) — vòng 'three-vrm' (thử bằng three-vrm 3.6.1 trong trình duyệt); checklist không có mã riêng cho việc này nên ghi vào XUAT-3.8"
+# file_muc = [
+#   "kiem/thu_vrm/index.html (26 dòng), main.js (35), nap_vrm.js (10), loi_bat.js (13), kiem_nap.js (17), kiem_humanoid.js (14), kiem_tu_the.js (61), kiem_hoat_anh.js (42), kiem_bieu_cam.js (25), luoi.js (58), ve_khung.js (31), ket_qua.js (15), chay.py (104)",
+#   "crates/xuong-vrm/tests/ghi_tep_vrm.rs (50 dòng)",
+#   "file kiểm thêm (người kiểm): kiem/thu_vrm/so_luoi.html (8), so_luoi.js (63) — so lệch đỉnh sau skinning giữa hai .vrm",
+# ]
+# chat_luong = """Bộ thử gọn, đúng một việc, file nhỏ (lớn nhất chay.py 104 dòng, hàm dài nhất ~25 dòng), main.js/index.html chỉ nối/khai báo. Kiểm CÓ THẬT ở các điểm: nạp bằng GLTFLoader+VRMLoaderPlugin thật, bắt console.error/onerror/unhandledrejection, đo qua skinning thật (getVertexPosition), xoay tay làm lưới dịch rồi trả về 0. Thử phá 11 tệp hỏng/biến đổi: cả 11 đều bị báo LOI hoặc XONG truot, không có đạt nhầm. Chỗ yếu: kiểm tư thế chỉ đo vị trí XƯƠNG (chuẩn hoá), không đo lưới có khớp xương hay không, nên không bắt được lỗi 'bậc thang' ở nguoi_phu; ngưỡng tay 10° lỏng hơn tiêu chí XUAT-3.7 (3°); hoạt ảnh chỉ kiểm không NaN và có dịch chuyển."""
+# lenh = [
+#   "bash cargo_xh.sh test --offline -p xuong-vrm --test ghi_tep_vrm",
+#   "python D:\\single-person-v4\\xuong\\kiem\\thu_vrm\\chay.py",
+#   "python scratchpad/kiem_thu_vrm/chay_trang.py \"http://127.0.0.1:8031/kiem/thu_vrm/so_luoi.html?a=/kiem/thu_vrm/ra/nguoi_phu.vrm&b=/kiem/thu_vrm/ra/nguoi_k8.vrm\"",
+#   "python scratchpad/kiem_thu_vrm/pha.py  (tạo 11 tệp hỏng trong scratchpad/kiem_thu_vrm/nhap/) rồi python chay_pha.py <tên...> (máy chủ riêng cổng 8031, ánh xạ /nhap/)",
+#   "python scratchpad/kiem_thu_vrm/phan_tich.py, phan_tich2.py, phan_tich3.py, phan_tich4.py (numpy tự skinning từ .vrm và golden vang/xuat/nguoi_phu.npz)",
+#   "target/debug/xuong-kiem.exe co crates/xuong-vrm",
+# ]
+# ly_do = """TRƯỢT (vòng three-vrm). (1) Tự chạy lại: cargo test ghi_tep_vrm 2 passed, 5,40 s test / 6,3 s tường; chay.py 18,2 s: nguoi_gia XONG dat; nguoi_k8 XONG truot; nguoi_phu XONG truot; DO thu_vrm_so_loi=2 (khớp lời tác giả). Cả ba nạp được, 0 lỗi console, humanoid 15/15 (52 xương), tay ngang 2,7e-6 độ, chân 7,04 độ, cao 1,7468 m, hoạt ảnh di_bo 0 NaN. (2) Hai file người thật trượt chỉ vì KHÔNG có biểu cảm (bieu_cam.co=false): khả năng biểu cảm trên người thật CHƯA KIỂM ĐƯỢC (không có nút gạt/biểu cảm trong file; đường kiểm biểu cảm chỉ được chạy trên nguoi_gia, là người GIẢ) nên không được coi là đạt. (3) BẬC THANG ở nguoi_phu là có thật (xem ảnh: vai và khuỷu gãy khúc; nguoi_k8 mượt). Đo trong three-vrm, cùng lưới 36 030 đỉnh, tư thế nghỉ T: lệch đỉnh nguoi_phu so nguoi_k8 lớn nhất 51,82 mm, p99 16,12 mm, p50 0, 1158 đỉnh > 2 mm, 877 đỉnh > 5 mm; xương trội: upper_armR/L_khop5..12, upper_armR/L_xoan2, shoulderR/L, spine003, forearm_xoan1, forearm_sua6 (852/877 đỉnh > 5 mm nằm ở |x| > 0,12 tức tay/vai). Numpy tự skinning từ file khớp three-vrm (max 51,821, p99 16,114, 1158, 877). Tách nguyên nhân: (a) cắt 4 xương KHÔNG phải nguyên nhân: LBS file (4 xương) so LBS da ĐẦY ĐỦ của golden (tối đa 8 xương) chỉ lệch tối đa 0,52 mm, p99 4,8e-5 mm, 0 đỉnh > 2 mm (k8: 0,136 mm); 24,35 % trọng số bỏ chỉ ở vài đỉnh. (b) Hoạt động của xương phụ cũng không: gộp mọi xương phụ (lớp sua/xoan: 96 + 24) về tổ tiên 'chinh' cho lưới T lệch 8,8e-5 mm so với đầy đủ, tức ở tư thế nghỉ T các xương phụ đã bị quay cứng cùng tổ tiên (khop* là con shoulder nên D = đơn vị; xoan*/forearm_sua* là con upper_arm/forearm nên nhận cả phép xoay 50 độ), không còn nội suy nửa chừng như rig gốc. (c) Đối chứng lưới: tỉ lệ cạnh T/A của nguoi_phu nhỏ nhất 0,043, 391 cạnh > 1,25 (k8: nhỏ nhất 0,53, 178 cạnh); góc nhị diện đổi so với tư thế A: nguoi_phu 209 cạnh > 20 độ, 94 cạnh > 40 độ, lớn nhất 172 độ tại vai trái (0,206; 1,422; -0,029); nguoi_k8 28 cạnh > 20 độ, 11 > 40 độ, lớn nhất 78 độ. KẾT LUẬN: tệp hợp lệ và đúng tiêu chí XUAT-3.7 (lưới T = LBS tuyệt đối của lưới cũ), nhưng với bộ trọng số 174 xương của người phụ, phép dời cứng cây con 50 độ (A sang T) cho lưới hiển thị méo ở vai/khuỷu tới ~52 mm so với phiên bản 54 xương: lỗi chất lượng của cách dựng T (crates/xuong-vrm/src/tu_the_t.rs, tinh_doi và xoay_cay: dời cứng xương phụ theo tổ tiên), không phải của cắt 4 xương, không phải của three-vrm. Đề nghị sửa (chỉ báo, không sửa): cho xương phụ (khop/xoan/sua) một phần xoay nội suy theo trọng số/vị trí giữa hai xương chính thay vì dời cứng (hoặc nướng lại lưới vùng vai/khuỷu có đo ≤ vài mm), hoặc ghi chú rõ giới hạn và chọn bộ trọng số gọn cho VRM; sau sửa chạy lại so_luoi.html để so p99 và số cạnh gập. (4) Chất lượng file: không file nào > 300 dòng (lớn nhất chay.py 104), hàm dài nhất ~25 dòng (<= 100), index.html chỉ khai báo, main.js chỉ nối (35 dòng, có try/catch chạy tuần tự), xuong-kiem co crates/xuong-vrm: 0 lỗi 0 cảnh báo. (5) Thử phá: 11 tệp biến đổi từ nguoi_gia, đối chứng gia_goc XONG dat; không-VRM LOI; thiếu leftLowerArm LOI; spec 0.0 LOI; hoán leftUpperArm/leftUpperLeg XONG truot (tu_the); tay nghỉ xoay 40 độ XONG truot (tu_the); IBM bằng 0 XONG truot (tu_the, bieu_cam, hoat_anh, ve); JOINTS_0 toàn 0 XONG truot (tu_the); POSITION có NaN XONG truot (tu_the, hoat_anh); ảnh 404 XONG truot (nap, bắt console.error); rác LOI; file cắt nửa LOI. Không đạt nhầm. Chưa kiểm: Blender/UniVRM/vrm-validator trong vòng này."""
+#
+# loi_chan = [
+#   "nguoi_phu: bậc thang/gãy khúc ở vai và khuỷu trong three-vrm (lệch tới 51,8 mm, p99 16,1 mm so với nguoi_k8; 209 cạnh gập > 20 độ so với 28): crates/xuong-vrm/src/tu_the_t.rs tinh_doi/xoay_cay (dời cứng cả cây con, xương phụ không nội suy). Chưa có tiêu chí số nên cần người điều phối quyết ngưỡng; trong lúc đó không coi là đạt.",
+#   "Biểu cảm trên người thật chưa kiểm được (file người thật không có biểu cảm); trang đang báo XONG truot cho cả nguoi_k8 và nguoi_phu (DO thu_vrm_so_loi=2).",
+# ]
+# loi_khong_chan = [
+#   "kiem/thu_vrm/kiem_tu_the.js:5 NGUONG_GOC_DO = 10 lỏng hơn tiêu chí XUAT-3.7 (tay <= 3 độ, từng đoạn <= 1 độ); kết quả hiện không đổi (2,7e-6 độ) nhưng nên đặt 3.",
+#   "kiem/thu_vrm/kiem_tu_the.js:44-47 góc tay/chân đo trên xương CHUẨN HOÁ (vị trí nút), không đo lưới; luoi.js/ve_khung.js không so lưới với xương nên 'bậc thang' không bị bắt (ve chỉ cần calls > 0, kiem_tu_the.js chỉ cần hộp bao hợp lý). Đề nghị thêm kiểm độ gập cạnh/góc nhị diện T so A hoặc so lưới tham chiếu.",
+#   "kiem/thu_vrm/kiem_hoat_anh.js:33-34 dat = không NaN và có dịch chuyển > 0, không so với lưới tham chiếu (golden); canh_bao_console (loi_bat.js) không bao giờ làm trượt.",
+#   "kiem/thu_vrm/chay.py:53 subprocess.run(timeout=240) không bắt TimeoutExpired: trình duyệt treo thì thoát bằng traceback, không in dòng DO.",
+#   "ghi_tep_vrm.rs không assert gì (đúng ý thiết kế), nên mọi kiểm nằm ở chay.py; DO thu_vrm_so_loi chưa có cổng trong kiem/cong/.",
+# ]
+# ghi_chu = [
+#   "Lời tác giả đã tự đo lại và đúng: 15/15 humanoid, tay 2,7e-6, chân 7,04, cao 1,7468 m, 0 NaN, DO thu_vrm_so_loi=2, nguoi_phu có bậc thang.",
+#   "Máy chủ riêng của người kiểm dùng cổng 8031 (ánh xạ /nhap/ tới thư mục nháp), đã tắt sau khi chạy; không đụng cổng 8010, viewer\\, .claude\\.",
+#   "Bản vòng 3 sao lưu ở scratchpad/kiem_thu_vrm/XUAT-3.8_truoc_three_vrm.toml.bak; vòng 3 giữ nguyên dưới dạng chú thích.",
+# ]
+#
+# [so_do]
+# cargo_test = "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.40s (tường 6,3 s)"
+# chay_py = "nguoi_gia XONG dat; nguoi_k8 XONG truot (bieu_cam); nguoi_phu XONG truot (bieu_cam); DO thu_vrm_so_loi=2; 18,2 s"
+# bac_thang_phu_vs_k8 = "max 51,82 mm; p99 16,12 mm; p50 0; 1158 đỉnh > 2 mm; 877 đỉnh > 5 mm (852 ở |x|>0,12)"
+# cat_4_xuong = "LBS file vs da đầy đủ: max 0,52 mm, p99 4,8e-5, 0 đỉnh > 2 mm (k8 max 0,136)"
+# xuong_phu_gop = "gộp xương phụ về tổ tiên chính vs đầy đủ: max 8,8e-5 mm"
+# canh_gap = "phu 209 cạnh > 20 độ, 94 > 40 độ, max 172 độ; k8 28 / 11 / 78 độ"
+# ty_le_canh = "phu min 0,043, 391 cạnh > 1,25; k8 min 0,53, 178 cạnh > 1,25"
+# thu_pha = "11 tệp hỏng: 11/11 bị bắt (5 LOI + 6 XONG truot); đối chứng gia_goc XONG dat"
+# xuong_kiem_co = "0 lỗi, 0 cảnh báo (crates/xuong-vrm)"
+# file_dai_nhat = "kiem/thu_vrm/chay.py 104 dòng; JS lớn nhất kiem_tu_the.js 61 dòng"
+# ham_dai_nhat = "main.js chay() ~21 dòng; ve_khung ~25 dòng"
+#
+# # ==== VONG 3 (giu lai nguyen van, dang chu thich) ====
+# # id = "XUAT-3.8"
+# # ket_luan = "dat"
+# # vong = 3
+# # ngay = "2026-12-11"
+# # nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# # file_muc = [
+# #   "crates/xuong-vrm/src/cat_xuong.rs (73 dòng)",
+# #   "crates/xuong-vrm/src/bo_vrm.rs (121 dòng)",
+# #   "crates/xuong-vrm/tests/cat_xuong.rs (105 dòng)",
+# #   "crates/xuong-vrm/tests/tu_the_t_nguoi.rs (123 dòng)",
+# #   "crates/xuong-vrm/tests/vrm_4_xuong_nguoi.rs (62 dòng)",
+# # ]
+# # chat_luong = """Cắt 4 xương/đỉnh gọn, đúng một đường (cat_da_vrm = cat_k của miền DA + thống kê từ chính kết quả cắt); số cảnh báo khớp số tự đếm độc lập đến từng đỉnh (77, 827) và từng phần trăm; file <= 121 dòng, 0 lỗi 0 cảnh báo cỡ. Rủi ro hiệu năng: bước cắt làm ghi người phụ từ ~16 ms lên ~300 ms (release), sát trần 400 ms khi máy tải."""
+# # lenh = [
+# #   "kiem_dot3/vrm_dc3/target/release/vrm_dc.exe 7 (crate nháp: BoXuatVrm::xuat nguoi_k8, nguoi_phu golden mới; kiem_byte; ghi out/*.vrm)",
+# #   "kiem_dot3/vrm_dc3/target/release/kiemvrm.exe out/<ca>.vrm --json",
+# #   "python kiem_dot3/kiem_vrm3.py (JOINTS_1?, Σw, LBS file vs golden đầy đủ mọi khung)",
+# #   "python kiem_dot3/cb.py (đếm đỉnh cắt + phần w bỏ theo tên xương)",
+# #   "python kiem_dot3/cb2.py (LBS file vs LBS da đã cắt từ file, trên khung gốc)",
+# #   "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh test --offline -p xuong-vrm --test tu_the_t_nguoi --test vrm_4_xuong_nguoi --test cat_xuong -- --nocapture",
+# #   "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh run --offline -p xuong-kiem -- cong --mien xuat --muc XUAT-3.8",
+# #   "target/debug/xuong-kiem.exe co crates/xuong-vrm",
+# # ]
+# # ly_do = """ĐẠT (vòng 3). Đổi so vòng 2: BoXuatVrm::xuat LUÔN cắt da còn 4 xương/đỉnh (xuong_da::cat_k::cat_k, Σw = 1) rồi mới ve_chu_t, ghi GLB với k = 4, in cảnh báo số đỉnh cắt. Tự đo bằng crate nháp kiem_dot3/vrm_dc3 (BoXuatVrm::xuat trên nguoi_k8, nguoi_phu golden MỚI) + Python độc lập đọc lại từ file .vrm:
+# # (1) File .vrm: thuộc tính primitive = JOINTS_0, NORMAL, POSITION, WEIGHTS_0 -> KHÔNG có JOINTS_1/WEIGHTS_1 (cả hai ca); cột J,W = (36030, 4). Σw mỗi đỉnh đọc từ file: min 0.999999955, max 1.000000045, |Σ-1| lớn nhất 4.47e-08 (≤ 1e-6) cả hai ca.
+# # (2) xuong_kiem_vrm::chay::kiem_byte và bin kiemvrm --json: nguoi_k8 2069072 byte, nguoi_phu 2195464 byte -> so_loi=0, so_canh_bao=0, mã thoát 0 (cổng nguoi_kiem_vrm: 0 ≤ 0 ĐẠT).
+# # (3) Đếm đỉnh cắt độc lập từ GLB golden k8 (w > 0 nhiều hơn 4 xương): nguoi_k8 77, nguoi_phu 827 đỉnh; phần trọng số bỏ đối chiếu theo TÊN xương giữa golden và .vrm: k8 lớn nhất 2.58 %, trung bình 0.70 %; phu lớn nhất 24.35 %, trung bình 1.46 %. Cảnh báo in ra: 'VRM chỉ chứa 4 xương/đỉnh: 77 đỉnh bị cắt, phần trọng số bỏ lớn nhất 2.58 %, trung bình 0.70 %' và '827 đỉnh bị cắt, ... 24.35 %, ... 1.46 %' -> ĐÚNG khớp số tự đếm; thêm cảnh báo 'bỏ qua k = 8 của người gọi'.
+# # (4) Lưới mọi 16 khung đọc từ .vrm (LBS Python tự viết, thời gian khung bằng nhau) so LBS da ĐẦY ĐỦ (golden GLB k8): nguoi_k8 lớn nhất 0.6303 mm (khung 12), nguoi_phu 1.3915 mm (khung 4) = số tác giả báo (0,63; 1,39) trùng 4 chữ số. So LBS của da ĐÃ CẮT (trọng số lấy từ .vrm, đặt lên khung gốc golden): 0.00023 mm cả hai ca (≤ 0,05); cổng nguoi_doc_lai (Rust) 0.00072817755 mm ≤ 0.05.
+# # (5) Thời gian ghi (BoXuatVrm::xuat gồm cat_k + ve_chu_t) bản RELEASE crate nháp: nguoi_k8 trung vị 38.6 ms (7 lần; 40.3 ms ở 12 lần), cổng nguoi_ghi_ms 43.2 ≤ 400; nguoi_phu trung vị 305.2 ms (nhỏ nhất 276.3, lớn nhất 356.6; lần 12 lượt: trung vị 360.7, 290.8-502.7 khi máy tải ~80 % do miền khác). Kế hoạch (07_xuat_kiem.md dòng 143) chỉ ghi 'ghi ≤400 ms', cổng chấm CA nguoi_k8 ('release, ca nguoi_k8'); ca phụ không có trần riêng nên không trượt, nhưng sát trần (xem loi_khong_chan). Debug test: nguoi_k8 640.6 ms, nguoi_phu 4634.1 ms (debug không thuộc cổng).
+# # (6) Cổng XUAT-3.8: 'Tổng 6 cổng: 6 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY' (mã thoát, ghi_ms 1.2, nguoi_doc_lai 0.00072817755, nguoi_kiem_vrm 0, nguoi_4_xuong, nguoi_ghi_ms 43.2). Test cat_xuong 4/4, tu_the_t_nguoi 3/3 hoạt động, vrm_4_xuong_nguoi 2/2 (vrm_cat_k4_lech_luoi_mm=0.6302; vrm_cat_k4_lech_luoi_phu_mm=1.3915; vrm_cat_k4_phan_cat_max=0.2435). xuong-kiem co crates/xuong-vrm: 0 lỗi, 0 cảnh báo (file lớn nhất 191 dòng; bo_vrm.rs 121, cat_xuong.rs 73).
+# # CHƯA KIỂM lại ở vòng 3: Blender nhập .vrm mới, three-vrm, UniVRM, vrm-validator (như vòng 2).
+# # Tóm tắt vòng 2 (dat): kiem-vrm 0 lỗi 5/5 file, khứ hồi 0.000239 mm, ghi người thật 11.6/15.9 ms release (khi chưa cắt 4 xương), Blender nhập OK."""
+# # loi_chan = []
+# # loi_khong_chan = [
+# #   "Hiệu năng cat_k: ghi nguoi_phu release trung vị 305-361 ms (276-503 ms dưới tải), sát trần 400 ms; trước khi cắt là 15.9 ms. Chi phí tuyến tính theo số hàng bị cắt (827 hàng ~ 300 ms trên 24 luồng, cat_k đa luồng tới 16) nhưng hằng số lớn (40 vòng x duyệt mọi tập con, trần 5000 tập, 256 mẫu Q kiểu Vec<Vec<f64>>); model có nhiều hàng > 4 xương sẽ chậm hơn nhiều. Kế hoạch chỉ chấm nguoi_k8 (43 ms).",
+# #   "HUONG_DAN_XUAT.md mục 7 (dòng 81) còn ghi số cũ 'k=4 tới 6,666 mm (ngoi_xom, bỏ 28,06 %); k=5 2,219 mm' - cat_k hiện tại đã đổi luật (đầu file cat_k.rs: k=4 2,59 mm, k=5 0,83 mm, k=6 0,18 mm trên 17 tư thế); số 0,63/1,39 mm đo trên hoạt ảnh đi bộ, không mâu thuẫn nhưng văn bản cần cập nhật + nêu cả hai.",
+# #   "Test tu_the_t_nguoi in nguoi_k8 và nguoi_phu giống hệt nhau đến 8 chữ số (hoat_anh_lech_mm=5.1013357e-4, vrm_doc_lai 7.2817755e-4): chấp nhận được vì cùng thân xương chính (tự đo cb2.py cũng ra 0.00023 mm cho cả hai), nhưng test không phân biệt được hai ca.",
+# # ]
+# # ghi_chu = [
+# #   "Crate nháp kiem_dot3/vrm_dc3 (target riêng trong nháp, --offline); .vrm ghi ở vrm_dc3/out.",
+# #   "Bản vòng 2 sao lưu ở kiem_dot3/XUAT-3.8_vong2.toml.bak.",
+# #   "Phán hiện tượng 6,666 mm vs 0,63-1,39 mm: không mâu thuẫn. 6,666 mm đo trên 17 tư thế TĨNH (đỉnh nhất ngoi_xom, gập sâu), bằng luật cắt cũ; 0,63/1,39 mm đo trên 16 khung đi bộ (khớp gập vừa phải) bằng cat_k mới; luật mới cho 2,59-2,78 mm trên chính 17 tư thế tĩnh.",
+# # ]
+# #
+# # [so_do]
+# # file_vrm = "không có JOINTS_1/WEIGHTS_1; cột J,W (36030, 4); k8 2069072 byte, phu 2195464 byte"
+# # tong_w = "min 0.999999955, max 1.000000045, |Σ-1| lớn nhất 4.47e-08 (cả hai ca)"
+# # kiem_vrm = "nguoi_k8 so_loi=0 so_canh_bao=0; nguoi_phu so_loi=0 so_canh_bao=0 (kiem_byte và kiemvrm --json, mã 0)"
+# # dinh_cat_tu_dem = "k8 77; phu 827 = số in trong cảnh báo"
+# # phan_w_bo = "k8 max 2.58 % tb 0.70 %; phu max 24.35 % tb 1.46 % (khớp cảnh báo)"
+# # lech_vs_da_day_du_mm = "k8 0.6303 (khung 12); phu 1.3915 (khung 4)"
+# # lech_vs_da_da_cat_mm = "0.00023 (Python độc lập, cả hai); 0.00072817755 (cổng Rust nguoi_doc_lai)"
+# # ghi_ms_release = "k8 trung vị 38.6 (cổng 43.2); phu trung vị 305.2 (276.3-356.6), lần 12 lượt 360.7 (290.8-502.7)"
+# # ghi_ms_debug = "k8 640.6; phu 4634.1 (debug, không thuộc cổng)"
+# # cong_xuat_3_8 = "Tổng 6 cổng: 6 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+# # xuong_kiem_co = "0 lỗi, 0 cảnh báo"
+#

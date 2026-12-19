@@ -1,0 +1,64 @@
+id = "DONG-4.2"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-tac/src/chay.rs (231 dong)", "crates/xuong-dong-tac/tests/chay.rs (131)"]
+file_kiem = "crates/xuong-dong-tac/tests/kiem_4_2.rs (~145 dong, cua agent kiem, giu lai)"
+chat_luong = "Kha-tot. Tai su dung khoi cua di bo (quy dao buoc, dat chan IK, than, tay), tham so chay ro rang (hang so DAP_GOT_CHAY, GOI_DAP, DAO_DONG...), tham so xau tra Err (11/11), 0 panic. Diem yeu: khoang tham so rut gon so voi ke hoach; gai 4,56 > 4 (nguong chung); bang gioi han khop bi vuot rat nhieu (co chan toi 37 deg) — 4.2 khong liet ke T-gioi-han trong tieu chuan rieng nhung nguong chung muc 5 co."
+lenh = [
+  "cargo test -p xuong-dong-tac --test kiem_4_2 -- --nocapture --test-threads=1   (diem ti qua xuong-dong-do::chim::{diem_ti, quy_dao}; pha bay, goc goi, doi xung, T-* do bang ham cua kiem hoac xuong-dong-do)",
+  "cargo test -p xuong-dong-tac --test chay   (cua tac gia)",
+]
+
+[so_do]
+test_tac_gia = "chay (xem tests/chay.rs)"
+test_kiem = "3/3 qua (kiem_4_2)"
+pha_bay = "DAT o fps cao: do bang cach dem khung hai chan CUNG roi dat (moi diem ti cao hon nguong), 3 bo (v, S) x bay 0,10/0,15/0,20/0,25, ngưỡng 0,1 mm va 1 mm: lech lon nhat 0.0161 (600 fps, F=320-342), 0.0196 (240 fps, F=128-138) — <= 0,02. O 30 fps (F = 16-18) luong tu hoa 1 khung = 0,056-0,0625 nen lech toi 0.0500: +-2 % KHONG do duoc o 30 fps (dung nhu tac gia noi, do o 600 fps)"
+toc_do = "DAT: meta va toc do thuc 2*S*fps/F trong [2.50, 5.00] m/s tren luoi 3x3x3x2 (v 2.5/3.5/5.0 x S 0.7/1.0/1.4 x bay 0.10/0.15/0.25 x tai_cho T/F): 54/54 sinh duoc"
+goi_dap = "DAT: goc goi luc dap 22.0 deg hang so (GOI_DAP) tren ca 54 clip — trong 15-30"
+t_truot_chim_lap = "DAT: luoi 54: khong ca nao vuot T-truot <= 1 mm, T-chim >= -0,5 mm, T-lap <= 1,5 (mac dinh: 0.0000 mm, -0.0000 mm, 1.000)"
+t_doi_xung = "DAT: tai_cho true, do tu viet (x -> -x, lech pha 0,5): luoi khong ca nao > 1 mm / 0,5 deg"
+gia_toc = "DAT: max 201.4 m/s^2 tren luoi (<= 250); mac dinh 91.5; gai lon nhat 4.56 (mac dinh 2.10)"
+luoi_khong_dat = "0 ca khong dat (cac tieu chuan liet ke cua muc)"
+ngoai_tieu_chuan = "KHONG LIET KE O DONG 4.2 nhung co o nguong chung muc 5: (a) gai <= 4: lon nhat 4.56 tren luoi (vuot); (b) T-gioi-han 0 khung vuot: 780 (clip, khung) vuot tren luoi, vuot lon nhat 37.09 deg (co chan gap mu + dui)"
+sai_buoc = "LECH KE HOACH: ke hoach 0,8-2,0; code kiem [0.7, 1.4] (Err ngoai khoang, vd sai_buoc 1.5, 2.0 -> ThamSoSai); 0.7, 0.8, 1.4 sinh duoc"
+ca_xau = "11 bo tham so xau (toc_do 9/1.0/NaN, sai_buoc 0,2/inf, ti_le_bay 0/0.9/NaN, fps 0/NaN/1e9): 11/11 Err, 0 panic; thieu Foot -> Err; thieu Toes -> Ok"
+file_dai_nhat = 231
+
+ly_do = "Dat moi tieu chuan LIET KE o dong 4.2 (pha bay +-2 % do o 600/240 fps, toc do 2,5-5, goi dap 22 deg, T-truot/chim/lap, T-doi-xung, gia toc 201 <= 250) tren luoi 54 clip + mac dinh; 0 ca khong dat. Ghi chu khong tu noi: (1) pha bay chi do duoc o fps cao; (2) khoang sai_buoc lech ke hoach (0,7-1,4 thay 0,8-2,0) can duoc xac nhan; (3) gai 4,56 > 4 va T-gioi-han co chan toi 37 deg thuoc nguong chung, khong thuoc tieu chuan rieng cua 4.2 — nen xet khi ap nguong chung."
+
+loi_chan = []
+loi_khong_chan = [
+  "chay.rs THAM_SO: sai_buoc [0.7, 1.4] thay vi 0,8-2,0 cua ke hoach — can nguoi dung/dieu phoi xac nhan pham vi.",
+  "gai 4.56 > 4 (nguong chung muc 5) o it nhat mot to hop luoi; gia toc tuyet doi 201 m/s^2 nen la chi so chu khong phai cu giat.",
+  "T-gioi-han: co chan vuot toi 37.09 deg va dui tren luoi (nguong chung: 0 khung vuot > 0,5 deg) — chay co chan duoi 25 deg vuot ngay ca o to hop mac dinh; khong thuoc tieu chuan 4.2 nhung nen giai quyet cung quyet dinh voi 3.1.",
+  "Pha bay o 30 fps lech toi 0.05 (luong tu hoa); neu he thong yeu cau do o fps clip thi khong dat duoc +-2 %.",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-tac --test kiem_4_2 -- --nocapture --test-threads=1
+(3.5, 1, 0.15) | 600: F=342 0.1462/0.1345 (-0.0038) | 240: F=138 0.1449/0.1304 (-0.0051) | 30: F=18 0.1111/0.1111 (-0.0389)
+loch pha bay lon nhat: 600 fps 0.0161, 240 fps 0.0196, 30 fps 0.0500 (tieu chuan +- 0,02)
+luoi 3x3x3x2: 54 sinh duoc, 0 Err; toc do 2.50-5.00 m/s; gia toc max 201.4 m/s^2; goi dap 22.0-22.0 deg; gai lon nhat 4.56; T-gioi-han: 780 (clip, khung) vuot, vuot lon nhat 37.09 deg; 0 ca khong dat
+mac dinh: F=18 toc_do 3.333 T-truot 0.0000 T-chim -0.0000 T-lap 1.000 gia toc 91.5 gai 2.10
+sai_buoc 0.7/0.8/1.4 Ok; 1.5/2.0 Err
+test result: ok. 3 passed
+"""
+
+[vong_2]
+ngay = "2026-12-11"
+tham_so_moi = "ti_le_sai (0,85-1,7 x dai chan, mac dinh 1,22): DAT — mac dinh meta sai_buoc 1.0010 m = 1.2200 x dai chan (0.82045 m); ti_le_sai 0.85 -> 0.697 m (F=12), 1.7 -> 1.395 m (F=24); 0.8, 1.8, NaN -> Err; sai_buoc met van nhan (khoang [0.694, 1.402] m = 0,85-1,7 x dai chan, thong bao loi ghi ro). Lech ke hoach 'sai_buoc 0,8-2,0' da duoc thay bang ti le theo dai chan (quyet dinh 2026-12-11)"
+ton = "TON (khong doi ket luan): co chan vuot gioi han (luoi 54 clip: 484 (clip, khung), max 27.09 deg o ca luoi; o mac dinh 4 khung, 5.06 deg), gai lon nhat 4.56 (> 4, nhung gia toc max 201 m/s^2)"
+lenh = "cargo test -p xuong-dong-tac --test kiem_4_2 (4/4, gom ti_le_sai_moi)"
+
+[vong_3]
+ngay = "2026-12-11"
+vong = 3
+nguoi_kiem = "agent kiem doc lap dot 5 (khong phai tac gia)"
+ket_luan = "dat"
+chat_luong = "Kha-tot, tot hon vong 1-2: mac dinh nay 0 khung vuot gioi han khop (got nhac 0,35c -> 0,10c), moi tieu chuan 4.2 con giu."
+file_kiem = "crates/xuong-dong-tac/tests/kiem_4_2.rs (158 -> ~230 dong: them mac_dinh_0_vuot_va_tieu_chuan_con_giu, luoi_ton_gioi_han_goc_xa)"
+lenh = "cargo test -p xuong-dong-tac --offline --test kiem_4_2 -- --nocapture --test-threads=1  => 6 passed"
+mac_dinh = "DAT: 0 khung vuot > 0,5 deg (T-gioi-han); co 2 muc nho vuot toi da 0.0889 deg (> 1e-4 nhung < 0,5, duoi nguong); trượt 0.0000 mm, chim -0.0000, lap 1.000, gia toc max 93.4 (<= 250), gai 0.732 (<= 4), doi xung 0.0000 mm / 0.0000 deg, goi dap 22.0 deg (15-30), toc do 3.337 m/s (2,5-5); pha bay mac dinh do o 600 fps 0.1453 (lech -0.0047), 240 fps 0.1449 (-0.0051) vs tham so 0,15 (<= 0,02)"
+luoi_54_cu = "DAT: luoi 54 clip (v 2,5/3,5/5 x sai 0,7/1,0/1,4 m x bay 0,10/0,15/0,25 x tai cho/tien): 0 ca khong dat cac tieu chuan liet ke; gia toc max 201.4; goi dap 22.0; gai lon nhat 1.55; pha bay 600 fps lech 0.0161, 240 fps 0.0196 (30 fps 0.0500: luong tu hoa); T-gioi-han van 384 (clip, khung) vuot, toi da 27.09 deg (vong 2: 484)"
+ton_goc_xa = "TON (khong tinh): luoi 90 clip (v 2,5/3,5/5 x ti_le_sai 0,85/1,0/1,22/1,45/1,7 x bay x tai cho/tien): 46 clip con vuot > 0,5 deg (540 khung tong), vuot lon nhat 26.73 deg; thap hon goc xa: v 2,5, sai 1,0 m (1,22 x chan), bay 0,10 -> 4 khung 3.73 deg; sai 1,19 m bay 0,10 -> 18 khung 14.05 deg. GOC XA sai 1,4 m, v 5 (F = 18): 14 khung vuot > 0,5 deg, vuot lon nhat 20.23 deg, o 2 xuong (chi so 13 va 36 — co chan hai ben)."

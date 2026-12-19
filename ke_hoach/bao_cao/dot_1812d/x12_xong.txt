@@ -1,0 +1,64 @@
+X12 — lõi "chia nhỏ cho TỆP XUẤT" (2026-12-18) — XONG
+
+TỆP
+- crates/xuong-app/src/ghep/chia_xuat.rs (101 dòng): ThongKeChia, chia_nhan_vat (chữ ký giữ nguyên), liệt kê nguồn, lap_bang mỗi nguồn một luồng.
+- crates/xuong-app/src/ghep/chia_xuat_rap.rs (141, mới; khai báo bằng #[path] trong chia_xuat.rs, không đụng mod.rs): ráp dinh/phap/uv/da/hinh/tam/nhom.
+- crates/xuong-app/src/ghep/chia_da.rs (67): noi_suy_da.
+- crates/xuong-app/src/ghep/chia_hinh.rs (73): noi_suy_hinh + delta_dinh_moi / BoNho (pub(crate), cho rap dùng lại).
+- Test mới: crates/xuong-app/tests/chia_da_hinh.rs (4 test), crates/xuong-app/tests/chia_xuat.rs (4 test + 1 #[ignore] Antonia).
+- Sao lưu khung cũ: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812d/crates/xuong-app/src/ghep/chia_{xuat,da,hinh}.rs
+
+ÁNH XẠ NGUỒN HIỂN THỊ ↔ NHÓM XUẤT
+- Hiển thị (chia_nho_canh::duoc_chia): GanDa lưới 0 + mọi lưới tầng Vai.
+- GanDa lưới 0 = PhanMat.luoi_theo: toàn bộ đỉnh thân, tam = tam[BoPhan::Da] (sau an_da khi mặc đồ).
+  Xuất: xuat_mat::chia đặt đúng p.tam[Da] thành nhóm LoaiBe::Da (rồi an_da lọc như hiển thị) ⇒ "mọi nhóm Da gộp một nguồn" khớp 1–1.
+- Lưới Vai hiển thị = mau_ao::tach_tang cắt mỗi món theo PhanAo (dải đỉnh + dải tam riêng); xuất: xuat_ao::kem_ao tạo MỘT nhóm Vai
+  cho đúng mỗi PhanAo đó (món không khớp màu: một nhóm cả món, hiển thị cũng một lưới cả món) ⇒ "mỗi nhóm Vai một nguồn" khớp 1–1.
+- Lát đỉnh mỗi nguồn = [chỉ số nhỏ nhất, lớn nhất + 1] mà tam giác của nguồn dùng (hiển thị dùng cả lưới). Chỉ khác khi có đỉnh
+  KHÔNG dùng nằm trước đỉnh nhỏ nhất và trùng vị trí (≤1e-5 m) với đỉnh có dùng (đổi đỉnh đại diện lúc hàn) — với da thì lát bắt đầu 0
+  như hiển thị; không gặp trên nhân vật thử lẫn Antonia.
+- KHÔNG khớp (nêu, không sửa): (a) thân từ tệp GLB (phan_tep): hiển thị chia phần 0 của tệp, còn xuất không qua xuat_mat::chia nên
+  nhóm theo vật liệu GLB gốc (loai lấy từ vật liệu) — nhóm nào Da/Vai thì chia. (b) Hiển thị chia trên vị trí ĐÃ GẮN DA ở tư thế đang xem
+  (+ trọng số nút gạt đang gửi), xuất chia trên nv.dinh nghỉ (sau phong_deu/nang): khác tư thế/biểu cảm thì số tam giác khác là đúng
+  theo thiết kế; ở tư thế nghỉ biểu cảm 0 thì trùng (xem số đo).
+
+THUẬT TOÁN
+- Mỗi nguồn: lap_bang(nv.dinh[lo..hi], tam dịch về 0, ts); bảng không chia thì bỏ. Không nguồn nào chia ⇒ nv.clone() (== nv).
+- Đỉnh mới nối cuối mảng theo thứ tự nguồn (da trước, rồi vải theo thứ tự nhom). Vị trí + pháp tuyến = dat_dinh (pháp tuyến chỉ khi
+  nv.phap Some); uv = noi_suy trung bình hai cha; đỉnh cũ chép nguyên từng bit.
+- Tam giác: đi lần lượt tam giác gốc, tam giác thuộc nguồn thay bằng các con (bang.goc liền nhau) ⇒ thứ tự nhóm/vật liệu giữ, khoảng
+  nhom.tam đếm lại bằng bảng "vị trí mới của tam giác gốc t" (đúng cả khi nhóm không theo thứ tự hay có khe).
+- Da: hợp xương hai cha × 0,5, cộng cùng xương, sắp giảm dần (hoà: xương nhỏ trước), cắt K = da.nhieu_nhat() của CẢ nhân vật gốc,
+  chuẩn hoá f64. Một cha rỗng ⇒ chép hàng kia; hai cha rỗng ⇒ rỗng.
+- Morph (cách B): mỗi nút gạt, mỗi nguồn mà nút gạt chạm (partition_point trên chi_so): dat_dinh(lát nghỉ + delta) − dat_dinh(lát nghỉ)
+  chỉ trên đỉnh mới, giữ |Δ|² > 1e-14. dat_dinh(nghỉ) tính MỘT lần mỗi nguồn (dùng chung với vị trí xuất). Phần đỉnh cũ chép nguyên;
+  đỉnh mới chỉ số > mọi chỉ số cũ ⇒ tăng ngặt. Nút gạt rỗng/toàn 0 giữ nguyên tên + thứ tự (không thêm phần tử).
+  Không giới hạn dat_dinh vào vùng con được: danh sách đóng băng (ds, tam_dong) là pub(crate) của xuong-chia (cấm sửa). Thay vào đó:
+  bỏ qua nguồn nút gạt không chạm, dùng lại bộ đệm (BoNho), chia nút gạt theo luồng (mỗi luồng một khúc liền, ghép đúng thứ tự ⇒ tất định).
+- Lỗi: kiem() đầu vào/đầu ra, quá u32 đỉnh, luồng lỗi ⇒ Err(String) tiếng Việt; không unwrap/expect trong mã.
+
+SỐ ĐO (profile thu, máy này; test antonia_thoi_gian, --ignored)
+- Antonia thân (36.030 đỉnh, 71.980 tam, 37 nút gạt), cả hàm chia_nhan_vat:
+    15°/2 lượt: đỉnh 36.030 → 69.474, tam 71.980 → 138.868, +47.073 phần tử morph: 68–73 ms (mục tiêu < 1,5 s). Ghi GLB 7,6 MB: 12 ms.
+    2°/2 lượt : đỉnh → 359.354, tam → 718.628, +315.670 phần tử morph: 294–312 ms. GLB 37,4 MB.
+- Antonia tệp GLB đọc lại (50.832 đỉnh, 88.396 tam): 15°/2: 85 ms; 2°/2: 320–416 ms.
+- Khớp hiển thị (2°/2, Antonia + đồ lót mặc định, tư thế nghỉ): da hiển thị sau chia = 735.972 − 98.139 (đồ lót, lap_bang như hiển thị)
+  = 637.833 == nhóm Da của nhân vật xuất sau chia 637.833 (trước 49.856). Có assert trong test #[ignore].
+- Nhân vật giả của app (NguonGhep::gia, ống 300 đỉnh): hiển thị (576, 9216) == xuất (576, 9216); đỉnh 300 → 4.656.
+- Nhân vật thử (thân Da|Mat|Da, 2 ống Vai, 1 ống Toc, 4 morph): đỉnh 345 → 3.708, tam 532 → 6.832; GLB 283.828 B, VRM 286.740 B,
+  đọc lại bằng xuong_glb::kieu::doc đúng số tam (đỉnh ≥, vì nhiều primitive chung accessor), xuất hai lần trùng từng byte.
+
+TEST (đã chạy)
+cargo test --offline -p xuong-app --profile thu --test chia_da_hinh --test chia_xuat -- --include-ignored
+  chia_da_hinh: test result: ok. 4 passed; 0 failed; 0 ignored
+  chia_xuat:    test result: ok. 5 passed; 0 failed; 0 ignored   (gồm antonia_thoi_gian)
+Phủ: X1 chia_da (Σw, giảm dần, ≤K, hai cha rỗng, đỉnh gốc bit nguyên, kiem, K không tăng, K=1), X1 chia_hinh (tăng ngặt, chỉ số gốc giữ,
+w=1 lệch ≤1e-6 m, rỗng/toàn 0, không NaN), X2 (i) không chia ⇒ ==, (ii) số đỉnh/tam/nhóm/bit nguyên/nhóm Mat,Toc nguyên văn,
+(iii) kín mép đo bằng ĐỘ DÀI biên đã hàn của Da và Vai không đổi (số cạnh biên tất nhiên tăng khi cạnh biên bị chia đôi nên không dùng
+số cạnh), (iv) tất định (nhân vật == và byte GLB/VRM trùng), (v) khớp ChiaCanh; xuất glb/vrm đọc lại.
+
+CHƯA CHẮC / ĐỂ Ý
+- VRM đọc lại bằng xuong_glb: không kiểm tên nút gạt (VRM ghi biểu cảm riêng); X3 kiểm bind biểu cảm theo tên bằng kiem-vrm.
+- Số tam giác 2°/2 lượt trên Antonia + đồ = ~735k ⇒ tệp ~40 MB; ngưỡng cảnh báo "(tệp nặng)" > 300.000 thuộc X3.
+- Antonia "37 nút gạt" (không phải 52) ở nhân vật tầng Dong/Xuong hiện tại.
+- Lát đỉnh min..max (xem ánh xạ) là khác biệt lý thuyết duy nhất với hiển thị ở cùng hình.

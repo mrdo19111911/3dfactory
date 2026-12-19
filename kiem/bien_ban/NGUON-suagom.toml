@@ -1,0 +1,29 @@
+id = "NGUON-suagom"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+pham_vi = "12 điểm sửa gom trong xuong-nguon + kiem_chot.py + 2 biên bản"
+lenh = [
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture → 87 passed; 0 failed; 4 ignored; không BỎ QUA (golden vẫn khớp)",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings → sạch",
+  "SP4_GOC=D:\\single-person-v4 python xuong/vang_py/kiem_chot.py → 102 file (chốt 84, CHỐT SAU 18), lệch nhóm chốt 0, lỗi dữ liệu bắt buộc 0/16, mã thoát 0 (đo bằng PYEXIT)",
+  "gọi thẳng kiem_trang_thai({'chot','', 'CHỐT SAU (x)','chốt'}) → báo LỖI cho 'chot' (thiếu dấu) và '' ; trả 2",
+  "quét: không todo!/unimplemented!; không file src > 300 dòng (lớn nhất may.rs 195); script đo hàm: không hàm > 100 dòng",
+]
+ly_do = "Cả 12 điểm có thật và đúng như mô tả, dữ liệu hợp lệ không đổi hành vi (golden toàn bộ qua, thanh_doi_xuong vẫn 358/385 và trùng vét cạn)."
+[diem]
+d1 = "ĐẠT doi_truc_vang.rs:lech() assert_eq độ dài; doi_truc_thu.rs nghich_gan_doi_va_khu_hoi kiểm ng' = ng·C4ᵀ từng xương, M_da' bất biến, khứ hồi đúng từng bit"
+d2 = "ĐẠT khung_luat_truc.rs:36-52 truc_gap kiểm hop_le (b<n, mảng đủ dài, cha<n) → (4,None); test khung_luat_vang.rs thu_truc_gap_ngoai_pham_vi (4 ca + 1 ca hợp lệ (3,X)). khung_luat.rs:57-63 dau_duoi chỉ thêm doc tiền đề, chữ ký không đổi"
+d3 = "ĐẠT da_csr.rs:45-67 tong=0/không hữu hạn hoặc tong_k=0 → hàng rỗng; test da_csr_vang.rs thu_hang_rong (K=0/4, hàng rỗng, toàn 0, Σ top-K = 0). GHI CHÚ: hàng toàn âm có Σ≠0 (vd -1,-1) vẫn được chuẩn hoá thành dương và giữ (khớp Python), chỉ hàng có Σ top-K = 0 mới rỗng — comment 'âm → rỗng' hơi rộng, không ảnh hưởng dữ liệu hợp lệ"
+d4 = "ĐẠT tham_so.rs:35-51 ghi: create_new khi ghi_de=false, AlreadyExists → DaCo; vẫn kiểm sớm exists() để giữ thứ tự lỗi"
+d5 = "ĐẠT gia_thu.rs gia_chay_may_hinh (lưới khác mặc định, tham_so đọc lại đúng, kéo Than_Cao đổi lưới, cộng chênh = tính lại ≤ 1e-12), gia_chay_dung (12 đỉnh, tên 6 xương, da ≤ 4 xương/đỉnh, cat > 0). Không còn return-sớm trong hai test; mo_vang vẫn có nhánh bỏ-qua khi không BAT_BUOC (đúng thiết kế golden)"
+d6 = "ĐẠT dung_buoc.rs:15-53 kiem_csr (con_tro không giảm, cuối ≤ số ô thật) cho k và d; k_chi_so < n_dinh; k_lech đủ J"
+d7 = "ĐẠT may_tinh.rs:50-55 debug_assert dùng .get(), thiếu thì return, không index trực tiếp"
+d8 = "ĐẠT may.rs:56 o_khop: pub(crate) OnceLock (không công khai ra ngoài crate); may_trait.rs:93 get_or_init; nv là Arc bất biến nên cache an toàn; thanh_doi_xuong Antonia in '358 / 385' và bằng vét cạn"
+d9 = "ĐẠT hinh_tu_thanh.rs:12-13,30 doc 'KHÔNG kẹp', bên dùng tự kẹp"
+d10 = "ĐẠT tu_the_doi.rs:26-27 tra xương bằng k.vi_tri(ten), tên lạ → TenLa; không còn chỉ số cứng"
+d11 = "ĐẠT NGUON-2.2.toml vong = 2, NGUON-7.1.toml vong = 3, cả hai ket_luan = dat"
+d12 = "ĐẠT kiem_chot.py kiem_trang_thai: ô trạng thái ngoài 'chốt'/'CHỐT SAU …' → in LỖI và đếm; chạy thật: mã thoát 0, 102 file"
+[nen_sua]
+ghi = ["Sửa comment da_csr.rs cho chính xác trường hợp trọng số âm (xem d3).", "Mọi đối chiếu 'không đổi hành vi' dựa vào bộ test + golden; không có bản cũ để so từng bit ngoài golden."]

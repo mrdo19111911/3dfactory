@@ -1,0 +1,47 @@
+id = "LOI-3.3+NGUON-6.1+NGUON-6.2 (so_vang.py)"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "xuong/vang_py/so_vang.py; 3 cổng trong kiem/cong/loi.toml, kiem/cong/nguon.toml"
+lenh = [
+  "python (phép thử riêng trong scratchpad/kiem_sovang/t.py, 2 npz x 10 biến thể)",
+  "cargo run -p xuong-kiem -- cong --mien loi --muc LOI-3.3",
+  "cargo run -p xuong-kiem -- cong --mien nguon --muc NGUON-6.1",
+  "cargo run -p xuong-kiem -- cong --mien nguon --muc NGUON-6.2",
+  "cargo run -p xuong-kiem -- cong --mien loi ; --mien nguon",
+]
+ly_do = "20/20 biến thể (toan.npz, trong_so.npz) cho mã thoát đúng: chỉ 'chỉ đổi ngay' thoát 0; 1 bit, f64->f32, reshape, bỏ/thêm/đổi thứ tự khoá, đổi trường khác trong _mo_ta, thiếu file, file hỏng (ngoại lệ -> 1), mảng chuỗi khác đều thoát 1; danh sách file rỗng thoát 2. Ba cổng ĐẠT; 22/22 ở cả hai miền; bản vàng không bị đụng (không npz nào mới hơn 2026-12-11)."
+chan = []
+nen_sua = [
+  "so_vang.py:35-36 pop 'ngay' cả hai bên rồi so: một bên có ngay, bên kia không có ngay vẫn ĐẠT (kiểm: _so_mo_ta trả None). Nên yêu cầu cả hai cùng có 'ngay' hoặc cùng không có.",
+  "so_vang.py:37 ja == jb: Python coi 1 == 1.0 == true nên _mo_ta lệch kiểu số/bool không bị phát hiện (kiểm: trả None). Mức thấp; có thể so json.dumps(sort_keys=True) của hai bên.",
+  "_mo_ta không so dtype (chỉ so nội dung JSON): thấp.",
+  "Cổng chỉ so file trong danh sách; file thừa trên đĩa không bị phát hiện (đúng thiết kế; danh sách 4/4/8 khớp CA/TEP của 3 script sinh, không bỏ sót file nào script sinh ra).",
+]
+ghi_chu = "Không sửa code/cổng/bản vàng. Các npz khác trong vang/nguon (mat_*, tham_so) do script khác sinh, ngoài phạm vi 3 cổng này."
+
+[bang_bien_the]
+cot = "bien_the | ky_vong | thuc_te"
+dong = [
+  "1 bit ra.* | 1 | 1", "f64->f32 | 1 | 1", "reshape | 1 | 1", "bo 1 khoa | 1 | 1", "them 1 khoa | 1 | 1",
+  "doi thu tu khoa | 1 | 1", "_mo_ta doi truong khac | 1 | 1", "thieu file moi | 1 | 1", "chi doi ngay | 0 | 0",
+  "danh sach file rong | khong dat | 2", "file hong | 1 | 1",
+]
+
+[so_do]
+tong_loi_3_3 = "Tổng 1 cổng: 1 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY (15,19 s)"
+tong_nguon_6_1 = "Tổng 1 cổng: 1 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY (17,45 s)"
+tong_nguon_6_2 = "Tổng 1 cổng: 1 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY (12,90 s)"
+tong_mien_loi = "Tổng 22 cổng: 22 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+tong_mien_nguon = "Tổng 22 cổng: 22 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+
+[vong_2]
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 2"
+bien_the = "11 biến thể x 2 npz (loi/toan, nguon/trong_so): 1-9 như vòng 1 đều đúng; 10 (bỏ ngay một bên, hai chiều) thoát 1; 11 (seed 1->1.0, 1->true, cả lồng sâu) thoát 1; đối chứng giữ nguyên thoát 0; --tu_thu QUA 8/8"
+so_mo_ta = "bản vá không nới: ngay chỉ bỏ ở gốc, lệch có/không ngay là trượt, JSON lỗi/không phải dict là trượt, không có except nuốt lỗi"
+tong_mien_loi = "Tổng 22 cổng: 22 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+tong_mien_nguon = "Tổng 22 cổng: 22 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+npz_sua_sau_2026_12_10 = 0

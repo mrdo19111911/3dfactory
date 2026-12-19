@@ -1,0 +1,34 @@
+id = "XUAT-2.5"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả) — subchat XUAT"
+lenh = [
+  "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh test --offline -p xuong-xuat --test phap_tuyen -- --nocapture  → 4 passed 1 ignored; 'đã chạy 11/11 ca'; tinh_f64 lệch golden ≤ 8.3e-16; đường f32 lệch 6.258e-4 (nguoi_k8, nguoi_phu), ≤ 1.18e-6 (gia), ≤ 5.9e-7 (ng_*); ‖n‖−1 ≤ 4.7e-8",
+  "bash cargo_xh.sh test --offline --release -p xuong-xuat --test phap_tuyen -- --ignored --nocapture  → DO phap_tuyen_ms=2.094 (36030 đỉnh, 71980 tam giác), ngưỡng test 20 ms",
+  "python scratchpad/kiem_xuat/kiem_skin_pt.py → numpy trên vao.dinh f64 = golden (0.0) 11/11; numpy trên vao.dinh ÉP f32 lệch golden 6.26e-4 (người thật, góc 0.0469°), 1.18e-6 (gia), ≤ 5.9e-7 (ng_*) — đúng bằng số của đường f32 Rust; NORMAL trong GLB Python lệch golden 2.98e-8",
+  "python scratchpad/kiem_xuat/so_pt.py (so file Rust xuất ra từ crate nháp) → Rust tinh (f32) vs numpy cùng đầu vào f32: 2.98e-8; Rust tinh_f64 vs golden: 6.3e-16; góc lớn nhất Rust f32 vs golden 0.0469°; 6728/36030 đỉnh lệch > 1e-6, 62 đỉnh > 1e-4",
+  "cargo test (crate nháp thu_rieng) k25_suy_bien_nan_dinh_le → ok: không ra NaN, mọi ‖n‖ = 1; tam diện tích 0 / lặp chỉ số / 2 tam ngược nhau triệt tiêu / đỉnh lẻ → (0,1,0); toạ độ f32::MAX không tràn (tính f64); tam giác 1e-9 m đúng hướng ở tinh_f64",
+]
+
+ly_do = "Xác nhận lời giải thích của tác giả: lệch 6.26e-4 chỉ do làm tròn đỉnh f64→f32 trước khi tính (numpy trên đỉnh f32 cho đúng 6.26e-4; người thật có tam giác diện tích ~1e-9 m² nên tích có hướng nhạy với làm tròn). Với CÙNG đầu vào (00_quy_uoc: so Python cùng đầu vào), Rust lệch Python ≤ 3e-8 (đường f32) và ≤ 1e-15 (tinh_f64) < 1e-6; ‖n‖ = 1 ± 5e-8. Không có ca suy biến nào ra NaN. 36k đỉnh 2.1 ms."
+ghi_chu = [
+  "Ngưỡng 1e-3 cho đường f32 so với golden f64 tương đương góc ≤ ~0.1° (√3·1e-3 rad = 0.099°); đo thật 0.047° — hợp lý về mắt thường, nhưng nó che được lỗi thuật toán nhỏ cỡ 1e-4..1e-3. Đề nghị (không chặn): thêm khoá golden 'ra.phap_tuyen_f32' (numpy trên vao.dinh ép f32) và assert đường tinh ≤ 1e-6 với khoá đó.",
+  "Hệ quả cho XUAT-2.6/2.11: NORMAL ghi từ NhanVat.dinh (f32) sẽ lệch NORMAL của GLB Python tới 6.3e-4 ở người thật; tiêu chuẩn so lưới/khứ hồi không đụng NORMAL nên không chặn.",
+  "Đỉnh NaN: một đỉnh NaN làm mọi đỉnh cùng tam giác thành (0,1,0) thay vì bỏ riêng tam giác đó (Python ra NaN). NhanVat::kiem đã chặn đỉnh NaN từ trước nên chấp nhận.",
+  "Ngưỡng đỉnh lẻ 1e-20 áp lên |Σ tích có hướng| (= 2× tổng diện tích có hướng), giống Python; hai tam giác ngược chiều cùng đỉnh triệt tiêu → (0,1,0), giống Python.",
+  "Tam giác chỉ số ngoài phạm vi bị bỏ qua im lặng (Python sẽ IndexError); việc báo lỗi thuộc NhanVat::kiem / luoi::dung (2.6).",
+  "Test tốc độ có ngưỡng 20 ms nhưng #[ignore] — cổng phải chạy bản release với --ignored.",
+]
+
+[so_do]
+ca_chay = 11
+lech_f64_max = 8.3e-16
+lech_f32_max_nguoi_that = 6.258e-4
+goc_f32_max_do = 0.0469
+lech_rust_f32_vs_numpy_cung_dau_vao_f32 = 2.98e-8
+nguong_07 = 1e-6
+nguong_test_duong_f32 = 1e-3
+nguong_test_duong_f32_do_toi_da = 0.0993
+chuan_hoa_lech_max = 4.7e-8
+toc_do_ms_36k_release = 2.094
+tam_dien_tich_min_nguoi_that_m2 = 1.26e-9

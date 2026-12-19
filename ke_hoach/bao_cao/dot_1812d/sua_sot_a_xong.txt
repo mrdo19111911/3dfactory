@@ -1,0 +1,7 @@
+Sửa-sót-A — xong, 4 việc đạt.
+1. tests/lenh.rs: thêm DatTach (chỉ số 19) + DatThamSo (18, bài cũ thiếu cả hai nên dem[] chỉ 18 ô); sinh n(20); khứ hồi/đảo/làm lại đạt (4 test).
+2. chia_xuat.rs 347→184 dòng; vua4_* + nguon_tham_chieu → tests/chia_xuat_vua4.rs (83 dòng); hàm chung (ong, nhan_vat_thu, nhieu_nguon, ts) → tests/chia_xuat_chung/mod.rs (mẫu #[path] như gd_7_chung). Phép kiểm không đổi; 5+2 test đạt.
+3. L8 ung_dung_chon.rs: bản sao máy quay gizmo chạy MayQuay::tu_dong với đúng đầu vào bộ vẽ (the_he, hop), chỉ ngay trước lệnh trong theo_lenh_cam (đúng thứ tự bộ vẽ; chạy mỗi khung làm hỏng gizmo_may_hien_tai vì máy thử không có da_thay) -> cờ tu_chinh hạ cùng máy thật. Chưa có test riêng (cần GPU/bộ vẽ); gizmo_may_hien_tai + chon_xuong chạy lại.
+4. D38: bộ đếm UngDungXuong::so_lan_mo. Tăng ở ung_dung_tep.rs::mo và ung_dung_mo.rs::doi_nguon (đường tạo mới/mở GLB/npz). may_tu_vua.rs bỏ phép đoán theo đường dẫn, thấy bộ đếm đổi -> BoTuChinh. tu_vua_khung.rs: h (lưu giữ cờ), i (mở khác dáng), thêm l (mở cùng dáng bỏ cờ), m (tạo mới khi chưa có đường dẫn bỏ cờ): 12 test đạt.
+LỆCH PHẠM VI (ghi rõ): thêm ĐÚNG 1 trường so_lan_mo + khởi tạo ở ung_dung.rs; thêm 1 dòng `self.so_lan_mo += 1;` ở ung_dung_mo.rs::doi_nguon (tệp ngoài danh sách; vì tạo mới nằm ở đó, không ở ung_dung_tep.rs). Đã sao lưu cả hai.
+CHƯA ĐẠT toàn crate: cargo check --tests còn lỗi ở tests/kiem_gd_1_1.rs:100 (match Lenh thiếu DatTach) — không phải tệp của tôi, chưa sửa.

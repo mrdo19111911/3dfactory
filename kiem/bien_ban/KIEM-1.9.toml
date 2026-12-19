@@ -1,0 +1,48 @@
+id = "KIEM-1.9"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (Opus), không phải tác giả"
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-kiem   (42 test qua; tests/cong.rs 8 qua)",
+  "xuong-kiem.exe cong --goc <scratch>/goc_gia   (TOML_CONG_GIA của tác giả)",
+  "xuong-kiem.exe cong --goc <scratch>/goc1 --mien thu   (18 cổng tự viết)",
+  "xuong-kiem.exe cong --goc <scratch>/goc1 --mien gio   (3 cổng quá giờ; tasklist trước/sau)",
+  "xuong-kiem.exe cong --goc <scratch>/goc1 --muc G-1 --json   (ca tái hiện lỗi vòng 1)",
+  "xuong-kiem.exe cong --goc <scratch>/goc1 --mien khong_co | --muc KIEM-9.9x | --mien khong_co --json",
+  "xuong-kiem.exe cong --goc <scratch>/rong   (kiem/cong trống) | --goc <scratch>/khong_ton_tai",
+  "xuong-kiem.exe cong --goc D:/single-person-v4/xuong --muc KIEM-1.9",
+  "xuong-kiem.exe cong --goc <scratch>/goc1 --muc T-1 | --muc T- --json",
+  "xuong-kiem.exe co crates/xuong-kiem",
+]
+ly_do = "Vòng 2 sửa đúng lỗi chặn vòng 1: ca tái hiện G-1 (in 'DO x=1' rồi ngủ 60 s, hạn 2 s) nay ra trang_thai \"loi_chay\", ghi_chu \"hết giờ (2 s), đã giết tiến trình\", mã thoát 1. Đủ tiêu chuẩn 07: 4 cổng giả in 3 ĐẠT 1 TRƯỢT, mã 1; hết giờ → LoiChay; JSON kết quả parse được. Cổng DO thoát mã ≠ 0 nay không đạt; bộ lọc không khớp/thư mục cổng trống → cảnh báo + mã 1. Không hồi quy: 17 cổng tự viết khác cho kết quả y như vòng 1."
+
+ghi_chu = [
+  "Vòng 1 (trượt): cổng doc = \"DO <ten>\" in số rồi treo bị giết khi hết giờ nhưng vẫn chấm ĐẠT, mã 0 (cong.rs danh_gia bỏ qua ma_thoat = None). Vòng 1 còn nêu: DO + thoát ≠ 0 vẫn ĐẠT; bộ lọc không khớp in 'Tổng 0 cổng' với mã 0.",
+  "Vòng 2: cong.rs 183 dòng + cong_chay.rs 84 dòng (nạp bằng #[path]); chay() ép LoiChay khi het_gio; danh_gia() nhánh DoSo: ma_thoat != Some(0) → LoiChay; bang::ma_thoat([]) = 1 kèm dòng cảnh báo.",
+  "Nguyên văn 18 cổng tự viết: 'Tổng 18 cổng: 9 ĐẠT, 4 TRƯỢT, 0 BỎ QUA, 5 LỖI CHẠY', mã 1. Khác vòng 1 duy nhất ở T-15 (in DO x=1 rồi exit 4): nay 'LỖI CHẠY: lệnh đo thoát mã 4 (không chấm đạt)' — đúng yêu cầu mới.",
+  "Nguyên văn quá giờ: 'Tổng 3 cổng: 0 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 3 LỖI CHẠY', mã 1, mỗi cổng ~2,3 s. tasklist trước/sau giống hệt (cmd 15352, 16016; python 6756, 2156 là của phiên khác) → không còn ping/python/cmd nào do lần chạy tạo ra, kể cả tiến trình cháu (G-3).",
+  "Nguyên văn lọc không khớp: stderr 'xuong-kiem: CẢNH BÁO: 0 cổng được chạy (có 21 cổng trong 2 file; lọc miền=Some(\"khong_co\"), mục=None)', stdout thêm 'CẢNH BÁO: 0 cổng được chạy (...) → không tính là đạt', mã 1. --json in '[]', mã 1. Thư mục cổng trống và không tồn tại: cùng cảnh báo, mã 1.",
+  "Thư mục cổng thật D:/single-person-v4/xuong/kiem/cong vẫn chưa có → nay báo cảnh báo + mã 1 (đúng); chưa chạy thử được trên cổng thật.",
+  "Còn lại (không chặn): NaN/inf vẫn ghi chú 'không thấy dòng DO n=<số>' dù dòng có mặt (dễ hiểu lầm); trạng thái LỖI CHẠY thì đúng.",
+  "Cỡ code: cong.rs 183, cong_chay.rs 84, bang.rs 110 dòng; hàm dài nhất in_bang 47 dòng; không unwrap/expect trong 3 file. 'xuong-kiem co crates/xuong-kiem': 0 lỗi, 1 cảnh báo (kieu.rs 263).",
+]
+
+[so_do]
+cargo_test_qua = 42
+cargo_test_truot = 0
+gia_4_cong = "3 ĐẠT, 1 TRƯỢT, mã thoát 1"
+tu_viet_cong = 18
+tu_viet_khop_ky_vong = 18
+G1_trang_thai = "loi_chay"
+G1_ma_thoat = 1
+qua_gio_cong = 3
+qua_gio_loi_chay_dung = 3
+qua_gio_giay_thuc = [2.33, 2.29, 2.27]
+tien_trinh_con_sot_lai = 0
+do_thoat_khac_0_trang_thai = "loi_chay"
+loc_khong_khop_ma_thoat = 1
+thu_muc_cong_trong_ma_thoat = 1
+json_parse_duoc = true
+loc_muc_T_tien_to_so_cong = 18
+loc_muc_T1_ma_thoat = 0

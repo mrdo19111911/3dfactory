@@ -1,0 +1,74 @@
+id = "MAT-3.1"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-10"
+tieu_chi = "ra 4 mảnh mắt (514+209 ×2), răng trên, răng dưới, lưỡi, lợi+túi miệng, da; tổng đỉnh = 36 030 (không mất/nhân đỉnh), bảng ánh xạ chỉ số ngược trùng 100 %"
+
+ly_do = """
+Vòng 2 có vật liệu thật (vang/mat/vat_lieu_mat.npz) nên điểm trượt duy nhất của vòng 1 (thiếu mảnh lợi+túi miệng) đã hết.
+Người kiểm tự xác minh file vật liệu bằng numpy: dinh_mat == CM/faces.npy, vi_tri_py == antonia_e.nen[0] (lệch 0),
+antonia_e.tam == tách tứ giác [0,1,2],[0,2,3] và == antonia_fk.vao.tam → tam giác t thuộc tứ giác t // 2.
+Nhận dạng ô (tự làm: hộp bao, khối liên thông, ô kề, trọng số):
+  ô 13 = răng — RẤT CHẮC: 32 khối × 125 đỉnh, chỉ kề ô 4, 100 % đỉnh có teeth ≥ 0,5; chia 2 cung 16 răng đối xứng, cung trên cao hơn.
+  ô 14 = lưỡi — RẤT CHẮC: 1 khối 585 đỉnh, 100 % tongue ≥ 0,5, sâu nhất (z tb 0,038), chỉ kề ô 4.
+  ô 4 = lợi + khoang miệng — CHẮC: 1 khối 5 266 đỉnh, cùng hộp với răng/lưỡi, sâu tới z = −0,006, kề răng 1 024, lưỡi 32, môi (ô 3) 40,
+        không kề da đầu trực tiếp; 96,8 % đỉnh mang trọng số teeth (lợi đi theo hàm).
+  ô 2 = khoé mắt trong — KHÁ CHẮC: 2 khối 65 đỉnh đối xứng x = ±0,026 (phía trong mắt ±0,034), ngang mắt, chỉ kề da đầu (ô 11), tên config là skin.
+Bin nháp của người kiểm (tự sắp tam giác theo loại bằng numpy argsort ổn định, dựng NhomLuoi, gọi tach()) cho: 9 mảnh; mỗi đỉnh/tam giác
+đúng một mảnh; khứ hồi 100 %; tổng 36 030 / 71 980, không nhân đỉnh; mắt 514/209 mỗi bên đúng bên; mỗi răng 125 đỉnh nằm trọn một mảnh,
+16 răng mỗi cung; lưỡi == toàn bộ đỉnh ô 14; lợi ⊂ ô 4; da 1 khối liên thông (2 đảo 3 đỉnh của vòng 1 đã hết).
+Luật đỉnh ranh (mắt > răng > lưỡi > lợi > da): tiêu chí không quy định đỉnh ranh thuộc đâu, chỉ đòi đủ mảnh, không mất/nhân đỉnh, khứ hồi 100 %.
+Đỉnh ranh chỉ có 3 kiểu (răng–lợi 1 024, lưỡi–lợi 32, môi–lợi 40) và luật giữ TRỌN răng/lưỡi (phần cứng, phần có xương riêng) → hợp tiêu chí, chấp nhận.
+2 391 tam giác nối (= 2 391 cạnh cắt) đều nằm đủ trong tam_noi, chủ cùng loại vật liệu với tam giác (lệch 0): 2 311 tam ô 4 → loi, 80 tam ô 3 (môi) → da.
+Đường lui không vật liệu cho đúng kết quả vòng 1 (trùng NGUỒN suy từng đỉnh). Tên nhóm mắt hỏng: lùi về dấu x và tách đúng; không phân được bên → trả lỗi.
+"""
+
+ghi_chu = [
+  "Mảnh loi: 7 189 tam thuần + 2 311 tam nối (24 % tam giác lợi) — tam nối trỏ đỉnh răng/lưỡi, nên muốn vẽ lợi thành primitive riêng ĐỘC LẬP phải nhân đỉnh ở bước xuất (tiêu chí cấm nhân ở bước tách, không cấm ở XUẤT). Nên nêu cho XEM/XUAT.",
+  "YÊU CẦU GỬI MIỀN NGUỒN (xác minh đúng): (1) xuong-nguon hiện chỉ có vật liệu SUY (doc_mat.rs: vat_lieu_suy = true, doc_mat_vl.rs::suy), chưa đọc vang/mat/vat_lieu_mat.npz; (2) NhomLuoi chỉ có một khoảng `tam: Range`, nên khi nạp phải sắp tam giác ỔN ĐỊNH theo loại vật liệu thành khoảng liền và giữ hoán vị (tam mới → tam gốc) để ánh xạ ngược; (3) bảng ô → LoaiBe hiện chỉ nằm trong test (tests/chung/mod.rs::loai_o: 0,1,7,8 → Mat; 4 → Loi; 13 → Rang; 14 → Luoi; còn lại Da). KHÔNG suy được từ tên: ô 4, 13, 14 cùng tên cm_antonia_mouth → NGUỒN phải cấp bảng theo CHỈ SỐ ô cho từng nhân vật.",
+  "Giác mạc/lòng trắng (ô 0/8) và đồng tử/mống (ô 7/1) vẫn gộp trong cầu/mống: đúng chữ tiêu chí (4 mảnh mắt); ô vật liệu riêng tra được qua tam giác. Ô 2 (khoé mắt) nằm trong da — liên quan Q16 (lưới mắt phụ tách riêng, ẩn mặc định) ở mục sau.",
+  "Test tác giả: tests/tach_vat_lieu.rs tự dựng đáp án bằng cùng luật ưu tiên (không độc lập hoàn toàn) nhưng có assert thật; XUONG_VANG_BAT_BUOC=1 thì thiếu golden làm test HỎNG (tests/chung::mo) — điểm qua-im-lặng của vòng 1 đã được xử lý khi bật biến này.",
+  "Clippy: 2 cảnh báo cùng một chỗ (chunks_exact trong tests/chung/mod.rs). Không ảnh hưởng.",
+  "Chia răng trên/dưới theo trọng số teeth.T/B: trên Antonia 2 000/2 000, 0 đỉnh bằng nhau; nhánh 'bằng nhau → theo y so tâm răng' chưa được dữ liệu thật chạm tới.",
+]
+
+lenh = [
+  "cd xuong && cargo test -p xuong-mat-tach -- --nocapture",
+  "cd xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-tach",
+  "PYTHONIOENCODING=utf-8 python <scratch>/kiem_mat31/vl2.py <scratch>/kiem_mat31/du      # kiểm file vật liệu + xuất tam_vl/hv/bd",
+  "<target>/release/kiem_mat31.exe <scratch>/kiem_mat31/du x        # không vật liệu (đường lui)",
+  "<target>/release/kiem_mat31.exe <scratch>/kiem_mat31/du vl       # có vật liệu thật",
+  "<target>/release/kiem_mat31.exe <scratch>/kiem_mat31/du hong ten_hong.txt   # tên nhóm eye.R hỏng",
+  "<target>/release/kiem_mat31.exe <scratch>/kiem_mat31/du phu      # đầu giả, lưới tự dựng, ca lỗi",
+  "PYTHONIOENCODING=utf-8 python <scratch>/kiem_mat31/so_vl.py <scratch>/kiem_mat31/du",
+  "PYTHONIOENCODING=utf-8 python <scratch>/kiem_mat31/rang.py <scratch>/kiem_mat31/du",
+  "cd xuong && cargo clippy -p xuong-mat-tach --all-targets",
+  "scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad ; target = D:/single-person-v4/xuong/target (CARGO_TARGET_DIR, --offline)",
+]
+
+[so_do]
+test_lib = "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+test_tach_that = "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s"
+test_tach_vat_lieu = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s"
+in_tac_gia = "lợi 4210 / 5266 đỉnh ô 4 (còn lại nằm trên ranh với răng/lưỡi) · tổng đỉnh 36030 / tam 71980 / tam nối 2391 / khối da 1"
+bat_buoc = "XUONG_VANG_BAT_BUOC=1: 12 + 3 + 1 passed, 0 failed"
+file_vat_lieu = "dinh_mat == faces.npy: True; max|vi_tri_py − nen[0]| = 0.0; max|vi_tri − antonia_fk.vao.dinh| = 0.0; antonia_e.tam == tách tứ giác: True; antonia_fk.vao.tam == antonia_e.tam: True; số mặt mỗi ô khớp so_mat_moi_vat_lieu"
+o_vat_lieu = "o0 128 mặt/162 đỉnh 2 khối kề{8}; o1 352/400 2 khối kề{7}; o2 104/130 2×65 x±0.026 kề{11}; o3 408/450 1 khối kề{4:40,11:44}; o4 4750/5266 1 khối z[−0.006,+0.072] kề{3:40,13:1024,14:32}; o13 3456/4000 32×125 kề{4}; o14 568/585 1 khối kề{4}"
+trong_so_theo_o = "o4 teeth≥.5 0.968 tongue≥.5 0.035; o13 teeth 1.000; o14 tongue 1.000 teeth 0.019; o2, o3: 0"
+rust_vat_lieu = "da 25789/51536/80 · cau_mat_L 514/1024/0 · cau_mat_R 514/1024/0 · mong_mat_L 209/384/0 · mong_mat_R 209/384/0 · rang_tren 2000/3456/0 · rang_duoi 2000/3456/0 · luoi 585/1136/0 · loi 4210/7189/2311 (đỉnh/tam thuần/tam nối); tach 4.1 ms; trùng lặp 0; tổng 36030/71980"
+khu_hoi = "100 %: (mảnh, cục bộ) duy nhất cho 36030 đỉnh, cục bộ = thứ hạng trong dinh_goc"
+dinh_ranh = "1096 đỉnh thuộc 2 loại: răng–lợi 1024 → răng; lưỡi–lợi 32 → lưỡi; da(môi)–lợi 40 → lợi; 34934 đỉnh thuần: loại Rust == loại vật liệu 100 %"
+tam_noi = "2391 (tự tính == Rust, trùng tập); theo ô→chủ: ô4→loi 2311, ô3→da 80; theo cặp mảnh: loi+rang_duoi 1117, loi+rang_tren 1115, loi+luoi 79, da+loi 80; chủ cùng loại vật liệu: lệch 0; cạnh cắt 2391"
+rang = "32 răng × 125 đỉnh, mỗi răng trọn 1 mảnh; rang_tren 16 răng y[1.5638–1.5811], rang_duoi 16 răng y[1.5587–1.5736], đối xứng ±x, cùng vị trí thì răng trên cao hơn"
+khoi_lien_thong = "da 1 khối 25789; loi 1 khối 4210; luoi 1 khối 585; rang_tren 16 khối; rang_duoi 16 khối"
+mat = "cau_mat_L 514 x̄ +0.0337, cau_mat_R 514 x̄ −0.0337, mong_mat_L 209 x̄ +0.0344, mong_mat_R 209 x̄ −0.0344"
+duong_lui = "không vật liệu: 8 mảnh như vòng 1 (da 25933 … luoi 576), tam nối 263; trùng NGUỒN suy từng đỉnh: True"
+ten_mat_hong = "eye.R kèm '\\r': tách ĐÚNG 514/514/209/209 (lùi về dấu x); 2 khối mắt cùng bên +x, nhóm 'MCH-eye' → Err(Khac(\"mắt: số khối bên trái 2 ≠ bên phải 0\"))"
+ca_phu = "dau_gia: da 1982 + cau_mat_L/R 86; lưới tự dựng: không nhóm → da 212; có nhóm → da 95, cau_mat_L/R 56, rang_duoi 5 (212/354, 5 nối); không tam Ok; 1 đỉnh Ok; nhóm trỏ ngoài → Err; trong_so lệch độ dài → Err('nhóm trọng số: trong_so (= số ô đỉnh)', can 2, co 1) — thông báo đã sửa đúng"
+luat_cung = "dòng: tach_dinh 180, tach 133, kieu 83, loc 60, tach_mat 54, xuong_phu 52, gia 13, lib 10; tests 82/68/93; không hàm nào > 50 dòng; 0 unsafe/todo!/unimplemented!; unwrap chỉ sau #[cfg(test)]; không số Antonia trong src/ (bảng ô vật liệu chỉ ở tests/chung)"
+crate_phu_thuoc = "chỉ chính xuong-mat-tach dùng nó (Grep crates/**/Cargo.toml + *.rs); clippy --all-targets: 0 lỗi"
+
+[vong_1]
+ket_luan = "truot"
+tom_tat = "Mã đạt (8 mảnh, 36030 đỉnh, khứ hồi 100 %, 263 tam nối bắt buộc vì da+răng+lưỡi một khối 34584 đỉnh), trượt chỉ vì thiếu mảnh lợi+túi miệng do chưa có material_index thật (chỉ có trong char.blend). Ghi chú vòng 1: tên nhóm mắt hỏng dồn 4 khối về bên L không báo lỗi; 2 đảo da 3 đỉnh giữa răng dưới (teeth.B 0,465–0,487); thông báo lỗi trong_so ghi sai; test qua im lặng khi thiếu golden. Vòng 2: cả 4 điểm đã xử lý."
+so_do = "da 25933 · cầu 514×2 · mống 209×2 · răng trên 4149 · răng dưới 3926 · lưỡi 576 · tam nối 263 · cạnh cắt 264"

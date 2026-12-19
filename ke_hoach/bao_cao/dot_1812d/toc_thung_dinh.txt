@@ -1,0 +1,42 @@
+TÓC THỦNG ĐỈNH (đốm da lộ xuyên tóc) - ĐIỀU TRA GỐC, 18/12, CHƯA SỬA mã sản phẩm
+KẾT LUẬN
+ GỐC: bước đặt tóc chỉ bảo đảm ĐỈNH tóc cách da >= 1 mm (day_va_do). Tam giác tóc dài 30-65 mm (lưới tóc thưa) mà da đầu
+ cong lồi (R ~ 85-90 mm): GIỮA tam giác võng xuống dưới mặt da (độ võng ~ L^2/8R = 1,5-6 mm > 1 mm) => da nhô lên qua tóc.
+ Bằng chứng: 0 % đỉnh tóc ở vùng đỉnh chìm < 1 mm (cả 69 kiểu), nhưng mẫu GIỮA tam giác: 20/69 kiểu có >= 3 % mẫu nằm DƯỚI da;
+ 11 kiểu có điểm da hở, ở 100 % (trung bình 80 %) điểm hở có tam giác tóc nằm ngay dưới da <= 5 mm, cạnh dài nhất của nó
+ trung bình 37 mm (braid01 33, ponytail01 35, short04 39, culturalibre_05 51, strawberry_cloud 65). Sửa thử trong test:
+ khe đẩy 3 mm hoặc CHIA cạnh > 10 mm => hết đốm (xem bảng cuối). Đây là lỗi của LỚP (mọi tóc lưới thưa), không riêng 2 kiểu.
+ H1 GIỮ (là gốc). H2 GIỮ MỘT PHẦN: trên chính đầu mẫu chỉ 6/67 kiểu có da hở (braid01 8,9 %, braided_rows 18,2 %, micky_afro 6,1 %,
+   lady_hippy 5,4 %, ...); ponytail01, short04, culturalibre_05, hazel đặt lên đầu mẫu thì SẠCH (0 %) => lỗi sinh ra khi đặt lên đầu
+   Antonia (đầu khác đầu mẫu vài mm), không phải tệp. braid01 hở cả hai nơi (tệp mỏng sẵn + võng).
+ H3 LOẠI: đốm có mép sạch, không nhiễu; Depth32Float ở ~0,5 m phân giải ~ 2 µm << 1 mm; các mẫu hở KHÔNG có tam giác tóc trên da.
+   (Chưa thử đổi bộ vẽ, chỉ suy ra từ số liệu.)  H4 LOẠI: mọi pipeline tóc cull_mode None (xuong-ve: ve_vl/ong_dan); mẫu hở
+   do "không giao" (10 kiểu) chứ không do chỉ có mặt sau.  H5 LOẠI: trong suốt (alpha < 0,5) chiếm <= 0,6 % mẫu, ở mọi kiểu.
+ curly01: LỆCH LÀ CỦA KIỂU GỐC. Trung bình x đỉnh tóc / bề rộng đầu = +233 ‰ trong khung đầu mẫu, +235 sau ma trận, +235 sau đẩy
+   (đẩy 20.004 đỉnh chỉ đổi <= 2 ‰). Hình thu nhỏ tác giả (ngoai/makehuman_toc/giai_nen/hair03/hair/o4saken_curly01/*.thumb) cũng là
+   một khối xoăn lệch sang một phía, đuôi dài rủ phía đó. Cùng loại lệch nặng của tệp gốc: adrienne_hair +209 ‰, bob02 +112, hazel -123.
+   (culturalibre_hair_01 đuôi lổm chổm: CHƯA điều tra; thumb tác giả cũng có đuôi lơ thơ nên nhiều khả năng là sợi lẻ + alpha.)
+PHÉP ĐO (crates/xuong-app/tests/thung_toc.rs, #[ignore]; số liệu _log/dot_1812g/thung_dinh/do*.tsv; phan_tich.py)
+ Chọn bắn tia (không vẽ ẩn 69 lần): ~540 tam giác da ở 40 mm trên đỉnh đầu, tia theo pháp tuyến da 150 mm + tia từ hướng máy ảnh
+ (0;0,35;1); "hở" = không tam giác tóc nào trên tia mà alpha ảnh tại uv >= 0,5 (đúng ngưỡng shader). Lưới 4 mm => 27 s cho 69 kiểu,
+ có tách nguyên nhân (không giao / trong suốt / dưới da). Cộng H1 trực tiếp: mẫu trong tam giác tóc (trọng tâm + 3 trung điểm) so với kc da.
+ (Lần đầu dùng tia 30 mm: sai, tóc phồng > 30 mm như culturalibre_18 bị tính hở; đã đổi 150 mm.)
+10 KIỂU TỆ NHẤT (% điểm da hở; xấu = max của đỉnh/trên/máy ảnh) | trên đầu mẫu
+ braid01 12,4 (trên 12,4) | 8,9 ; short04 10,1 (đỉnh) | 0 ; culturalibre_05 4,8 | 0 ; hazel_hair 3,9 | 0 ; ponytail01 3,9 | 0 ;
+ strawberry_cloud 2,3 | 1,5 ; bob02 1,6 | 0 ; cortu_short_messy 1,6 | 0 ; grinsegold_bun_blonde_braids 1,6 | 1,8 ; inverted_curly_bob 1,1 | 0
+ SẠCH (< 0,5 % mọi chỉ số): 54/69. Hở >= 1 %: 11; >= 3 %: 5; >= 5 %: 2.
+ẢNH CẬN (trên chếch trước, đầu Antonia, khe 1 mm = như app) _log/dot_1812g/thung_dinh/
+ mh_braid01_1mm.png, mh_ponytail01_1mm.png, mh_short04_1mm.png, mh_culturalibre_hair_05_1mm.png; cùng kiểu đuôi _3mm.png (hết đốm),
+ braid01/ponytail01 thêm _5mm.png, _dmmm.png (tóc thô đặt thẳng lên đầu mẫu: braid01 vẫn hở, ponytail01 sạch). curly01_thumb.png.
+ĐỀ XUẤT THEO LUẬT CHUNG (chưa làm; chờ agent chính)
+ (1) Trong dat_theo_dau_mau/can_vao_than, TRƯỚC day_va_do: chia cạnh tam giác tóc dài hơn ~6-10 mm ở vùng da (y >= đỉnh - 80 mm hoặc kc < 30 mm),
+     nội suy uv/pháp tuyến; rồi đẩy như cũ. Võng <= 10^2/(8*88) = 0,14 mm. Đo: hở >=1 %: 11 -> 3 (10 mm) / 2 (6 mm), >= 3 %: 5 -> 0.
+ (2) Hoặc/và tăng khe 1 -> 3 mm: >=1 %: 11 -> 1, >=3 %: 0; đánh đổi: tóc nổi khỏi da 3 mm (bẹp mũ hơi phồng, chân tóc hở bóng đổ),
+     khe 2 mm chưa đủ (8 kiểu còn). (1)+(2 mm): còn 2 kiểu, max 1,6 %.
+ (3) Cách tận gốc hơn (đắt): đẩy theo MẪU trong tam giác (xấp xỉ kc <0 => dời 3 đỉnh theo trọng số). Đánh đổi: dịch chuyển xa hơn, khó tất định.
+ Đánh đổi (1): thêm đỉnh/tam giác (curly01 120 k tam giác: chỉ chia vùng đỉnh nên ít); alpha-to-coverage/mipmap không đổi vì uv nội suy.
+CHƯA ĐO
+ Tia chỉ 2 hướng (pháp tuyến, máy ảnh phía trước); chưa quét góc khác. Vùng chỉ xét 40 mm dưới đỉnh đầu (không gồm mái/thái dương/gáy).
+ Chưa chụp ảnh SAU sửa (chia cạnh chỉ đo số, không vẽ); chưa thử độ lệch bộ vẽ thật; chưa điều tra đuôi culturalibre_01; chưa đo
+ hai kiểu cũ ngoài danh mục (đã gồm trong 69 nhưng lấy từ đường can_vao_than, không có cột "dm").
+ Lỗi quy trình: một lần chạy cargo khi tasklist báo 4 cargo.exe (của agent khác); sau đó luôn chờ <= 1.

@@ -1,0 +1,27 @@
+F4 (VỪA-C1 kịch bản 2 + NHẸ-C2/C3/C4) - ĐẠT. cargo check sạch; do_lot 4/4, do_lot_manh 10/10 (gồm manh_that_hai_bo) qua.
+TỆP: src/ghep/do_lot_manh.rs (thêm Huong::Duoi cuối enum, ho: [f32;4] = [trước,sau,bên,dưới], dt_duoi, ti_le_ho_duoi(),
+ ti_le_ho_bao_ve(); hằng đổi tên LOT_TRUOC_HO_TOI_DA → LOT_BAO_VE_HO_TOI_DA = 0,10, ngưỡng 0,5 không đổi); do_lot.rs không đụng.
+ tests/do_lot_manh.rs (+3 ca, đổi tên hằng, in thêm cột dưới); tests/do_lot.rs (mốc (b)); tests/dieu_tra_lot.rs (+test #[ignore] bang_manh_dang_1812d).
+ Sao lưu: giao_dien_sao_luu_2026-12-15/sua_1812d_tach2/.
+LUẬT: được bảo vệ = mặt +z trội (pháp tuyến·z > 0,5) + mặt −y trội (y < −0,5, sau khi loại trước/sau). Bên ±x, sau −z KHÔNG bảo vệ.
+ Ẩn cả mảnh = che > 0,5 VÀ (hở trước+dưới)/(diện tích trước+dưới) ≤ 0,10; không có phần được bảo vệ → 0 → ẩn như cũ.
+BẢNG (dáng gốc = Hông rộng 100, số y hệt; che = theo đỉnh)
+bộ/mảnh      che   hở_trước hở_dưới hở_bv  | hở cm² trước/dưới/bên/sau | quyết định | tam giác lót còn
+chiến 0      .461  .421     0       .408   | 220 / 0 / 37 / 132         | GIỮ (che≤.5) | 1787 (luật tam giác 1787)
+chiến 1      1.000 0        0       0      | 0 / 0 / 0 / 0              | ẨN           | 0
+công sở 0    .660  .084     0       .081   | 44 / 0 / 23 / 133          | ẨN           | 0   (luật tam giác 1158)
+công sở 1    .930  .007     .750    .127   | 3 / 66 / 2 / 0             | GIỮ (ĐỔI: trước ẨN) | 154
+Tổng lót còn: Đồ chiến 1787 (không đổi); Công sở 0 → 154.
+Công sở: mảnh 1 có đáy hở 66 cm² (75 % mặt dưới) nên nhiều khả năng là VÁY (quần dài sẽ che đáy); suy ra từ số đo, chưa đối chiếu
+ tên/tệp bộ đồ. Quyết định đổi: mảnh 1 ẨN → GIỮ (0,127 > 0,10); mảnh 0 vẫn ẨN (0,081, sát ngưỡng).
+QUÉT (kịch bản 3): Hông rộng 0/50/100, Ngực to 0/50/100 → KHÔNG mảnh nào lật GIỮ↔ẨN (cả 4 mảnh). Hở_bv mảnh 0 Công sở
+ 0,081 → 0,078 (Ngực to 100), còn xa ngưỡng hơn một chút; mảnh 1 luôn 0,127. Thanh "Cân nặng" không phải tên thanh của MayHinh
+ (không có "Weight"/"phinh" trong danh sách): CHƯA quét được qua đường này, cần quét bằng tầng giao diện nếu muốn. Chỉ báo số, không thêm chống lật.
+TEST MỚI (do_lot_manh.rs): (a) dải −y che 7/12, đáy hở > 10 % → không ẩn, = luật tam giác; (b) dải chỉ mặt bên: không có phần bảo vệ
+ → tỉ lệ 0 → ẩn; (c) trước kín, bên hở hết + sau hở nhiều (> 30 % diện tích) → VẪN ẨN (hành vi hiện tại, GHI RÕ chờ người dùng quyết).
+MỐC do_lot.rs phần (b) [NHẸ-C3]: đo riêng từng dáng (match theo (bộ, dáng)): do_chien 1787 → 1787 (cả hai dáng); bo_cong_so 0 → 154
+ (cả hai dáng). Phần (a) giữ nguyên cách chấm, nay có tác dụng với Công sở (còn 154 tam giác): qua, 0 đỉnh lót còn mà áo nằm ngay dưới.
+GHI NHẬN [NHẸ-C2]: thước vẫn lệch (che = theo ĐỈNH, hở = diện tích × tỉ lệ đỉnh không che); không đổi theo yêu cầu. Ví dụ Đồ chiến 0
+ che đỉnh 0,461 nhưng che theo diện tích 0,570 (báo cáo sua_lot_xong) → lưới không đều thì lệch.
+CHƯA CHẮC: không chụp ảnh nên chưa nhìn được lót mảnh 1 Công sở lộ/không lộ khi mặc; mảnh 0 vẫn để hở bên 23 + sau 133 cm² (chờ quyết).
+ `cargo check --tests` toàn crate đang lỗi ở tests/kiem_gd_1_1 (thiếu Lenh::DatTach): của agent khác, không đụng.

@@ -1,0 +1,16 @@
+CO_LOI_MOI (chua kiem lai: o D day tu ~22:43, cac cong chay sau do khong tin duoc)
+Test (profile thu, xong 22:38, o con chay duoc; log ghep_1612c/test_*.log, tong_test.txt)
+crate        qua  truot  bo
+xuong-app    329  2      42   (chi 2 bai cu: kich_ban::gd_8_1_kich_ban_tong_tang_gia, kiem_gd_8_1::anh_chuan_da_duyet...; kich_ban.rs:178, kiem_gd_8_1.rs:170)
+xuong-bang   167  0      1
+xuong-ve     268  0      3
+xuong-vai    152  0      66
+xuong-toc    51   0      7
+xuong-xuat   58   0      2
+xuong-glb    60   0      2
+Cong (ghep_1612c/ra_*, cong_*.log): chay 22:41-23:00, NGHI NGO do o day
+ gd   : GD-8.1 truot (cu); GD-3.2 dat->truot MOI (kiem_gd_3_2 xuong-bang, ma 101; test xuong-bang profile thu 22:35 lai qua => co the do o day, can chay lai); GD-1.0 truot->dat
+ vai  : VAI-2.7 dat->truot MOI (xuong-vai --test day_ao, release, ma 101; test thu qua => can chay lai). Cu van truot: VAI-2.6/3.5/3.6 (cong tong nhanh khong cho thay vi chay nhanh)
+ xem  : 24 cong, 0 truot. toc: 18/18 dat.
+ nhanh (dung giua chung, thieu miem mat? xem, xuat): da DA-1.9 DA-2.10 DA-4.2 DA-5.2 truot (DA-2.10/4.2/5.2 la da bo; DA-1.9 MOI), gd 3.2+8.1, vai 2.7.
+Chua lam: GD-2.3 --release, dong_bo.sh (o day).

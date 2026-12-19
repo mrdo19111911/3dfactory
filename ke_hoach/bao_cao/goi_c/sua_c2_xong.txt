@@ -1,0 +1,68 @@
+SỬA GOM C2 (bảng Công cụ) — 2026-12-18. Số mục theo review_c2.txt. Sửa một lượt rồi test một lượt; tất cả qua.
+
+[1] NẶNG — tên cổng / loai thoát khỏi thư mục ra
+  - crates/xuong-tien-trinh/src/mo_ta.rs:147-158 (doc_lenh): mọi cổng vào và ra phải qua `ten_hop_le` cho CẢ `ten` lẫn `loai`;
+    sai ⇒ MoTaSai "plugin `p`, lệnh `l`: cổng ra `<tên>` (loai `<loai>`): tên hoặc loai không hợp lệ (chỉ a-z, 0-9, _)".
+    Trùng tên cổng vẫn báo riêng "bị khai hai lần".
+  - Chặn lần hai: crates/xuong-app/src/cong_cu/luot.rs:61-87 `lap_yeu_cau` giờ trả Result; `ngay_trong(p, cha)` đòi
+    p.parent() == cha (thư mục làm việc trong `<ra>/_nhap`, tệp vào trong thư mục làm việc, tệp ra trong thư mục ra) và tên tệp
+    chỉ gồm a-z 0-9 _ . (không `..`). Sai ⇒ cong_cu.rs (bat_dau_cong_cu) trả lỗi vào `ket_qua.loi` + nhật ký, KHÔNG tạo luồng
+    ⇒ không xoá / tạo tệp nào, không chạy.
+  - Luật ký tự cuối cùng (tên cổng và loai): không rỗng, chỉ a-z, 0-9, `_` (đúng luật tên plugin/lệnh). Loai thật: glb json png bd mp4.
+  - Test: xuong-tien-trinh/tests/nap.rs:98 `ten_cong_va_loai_khong_thoat_khoi_thu_muc` (tên `x\..\..\y`, `../y`, `a/b`, `c:d`,
+    rỗng, chữ hoa ở cả vào và ra; loai `glb/../..`, `..`, `a\b`, `x:y`, rỗng ⇒ không nạp, lời báo nêu tên sai);
+    nap.rs:112 `bay_plugin_that_van_nap_duoc` (chỉ ĐỌC 7 plugins/*/plugin.toml bằng nap_plugin, không chạy exe);
+    xuong-app/tests/cong_cu.rs:93 `thu_muc_khong_co_va_plugin_hong` (6 plugin tên cổng/loai sai không nạp, tệp mồi
+    `<tạm>/moi.txt` ngoài thư mục ra còn nguyên "giu"); luot.rs test `chi_nhan_tep_ngay_trong_thu_muc` (lớp chặn thứ hai).
+
+[2] VỪA — Huỷ sau khi plugin đã thoát mã 0
+  - cong_cu.rs:142-144 (nhan_ket_qua_cong_cu): cờ huỷ của lượt đã bật ⇒ kq.huy = true, bỏ lưới ⇒ loi "đã huỷ", không nhật ký,
+    không doi_nguon. luot.rs:131: luồng nền không đọc GLB ra nếu cờ đã bật.
+  - Test: tests/cong_cu.rs:222 `huy_hoac_nhan_vat_doi_thi_luoi_ve_khong_thay`, ca "huy" (chờ có tệp ra + 1 s rồi mới Huỷ).
+
+[3] VỪA — kết quả về muộn thay nhầm nhân vật
+  - luot.rs: `Luot` thêm `du_an: DuAn` (bản chép lúc bấm Chạy, cong_cu.rs bat_dau_cong_cu) và `nguon_doi: bool`.
+  - cong_cu.rs:60 `CongCu::nguon_da_doi()` (để `pub` thay vì pub(crate) để test tích hợp gọi được; C1 gọi từ doi_nguon vẫn được).
+  - cong_cu.rs:153-159: có lưới về mà `l.nguon_doi || l.du_an != self.du_an` ⇒ không doi_nguon; van_ban mở đầu bằng
+    hằng `cong_cu::DA_DOI_NHAN_VAT` = "Nhân vật đã đổi trong lúc công cụ chạy nên không tự thay. Mở tệp kết quả bằng Mở tệp.";
+    tep vẫn liệt kê, loi = None. Lượt đã `take()` khỏi CongCu trước khi doi_nguon nên lời gọi nguon_da_doi bên trong vô hại.
+  - Test: cùng test trên, ca "nguon doi" (gọi nguon_da_doi), "du an doi" (DatThamSo trong lúc chạy ⇒ lịch sử còn 2 bước),
+    "doi chung" (không đổi gì ⇒ vẫn thay, lịch sử về 0).
+
+[4] VỪA — thoát app bỏ lại tiến trình con
+  - cong_cu.rs:67 `huy_va_cho(han)`: bật cờ + recv_timeout(han) để luồng nền kịp giết cây tiến trình; `Drop for CongCu` gọi với
+    HAN_HUY_KHI_THOAT = 3 s.
+  - Đường thoát: đóng cửa sổ thường (ung_dung_chay::chay_voi → xuong_ve::chay, cua_so.rs:120-135) run_app trả về rồi drop
+    Box<UngDungXuong> ⇒ Drop chạy. NHƯNG kich_ban_cua_so.rs:87-88 gọi `self.u.thoat()` rồi `std::process::exit` (không drop)
+    ⇒ thêm MỘT dòng đầu `thoat()` (ung_dung_thoat.rs:24) gọi `self.cong_cu.huy_va_cho(..)`; phủ cả hai đường.
+  - Test: tests/cong_cu.rs:260 `huy_bo_hoac_thoat_giet_tien_trinh_con` (plugin giả ghi nhịp 50 ms; ba cách: nút Huỷ, drop CongCu,
+    u.thoat(); mỗi cách < 4 s và tệp nhịp ngừng lớn sau 600 ms). Gộp luôn test cũ huy_va_bam_lan_hai_bi_bo_qua vào đây.
+
+NHẸ
+  - Trùng `ten`: cong_cu/nap.rs:30-36 giữ plugin đầu (xếp theo đường dẫn thư mục), plugin sau vào dòng lỗi gộp sẵn có
+    ("…: trùng tên plugin `x` đã nạp, bỏ qua"). Test: thu_muc_khong_co_va_plugin_hong (thư mục z_trung cùng ten "tot" bị bỏ,
+    đúng một dòng lỗi "không nạp được 8 plugin … trùng tên").
+  - nhan_cong_cu mỗi khung: bỏ `l.dung.clone()` (cấp phát mỗi khung khi đang chạy); tên lấy từ lượt sau khi nhận. Giữ so sánh
+    XemCongCu (không cấp phát; làm cờ "bẩn" cần theo dõi mọi chỗ dựng lại `xem` — không làm được gọn trong vài dòng).
+
+TEST (nguyên văn)
+  cargo test --offline --profile thu -p xuong-tien-trinh:
+    test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+    test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.19s
+    test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+    test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+    test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+    test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  cargo test --offline --profile thu -p xuong-app --test cong_cu:
+    test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.59s
+  cargo test --offline --profile thu -p xuong-app --lib:
+    test result: ok. 22 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.81s
+
+SỐ DÒNG: xuong-tien-trinh/src/mo_ta.rs 199; tests/nap.rs 172; xuong-app/src/cong_cu.rs 184; cong_cu/luot.rs 172;
+  cong_cu/nap.rs 56; tests/cong_cu.rs 297; ung_dung_thoat.rs 47. Hàm đều < 100 dòng.
+Sao lưu trước khi sửa: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_c4/.
+
+CẦN MAIN
+  - Dòng `self.cong_cu.nguon_da_doi();` đầu `doi_nguon` (ung_dung_mo.rs) do agent C1 thêm — chưa thấy trong tệp lúc tôi làm.
+    Khi chưa có, ca "mở tệp khác trong lúc chạy" chỉ được bắt nếu du_an khác (thường là khác); test [3] gọi thẳng nguon_da_doi.
+  - Chưa chạy toàn bộ xuong-app (theo luật; để lượt test chung).

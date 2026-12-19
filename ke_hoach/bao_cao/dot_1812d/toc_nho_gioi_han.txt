@@ -1,0 +1,15 @@
+KẾT LUẬN: đã giới hạn xong. Kho tóc thật chỉ giữ tối đa 3 kiểu DANH MỤC (lưới + ảnh giải mã); mọi bài liên quan qua.
+Đã đổi (crates/xuong-app/src/ghep/toc_that.rs, 223 -> 243 dòng; hàm `dung` thêm 3 dòng, vẫn < 100):
+- dòng ~87-90: hằng NHO_TOI_DA = 3 (chú thích: 16 MB/ảnh 2048², ~700 MB cả bộ).
+- trường `gan_day: Vec<String>` (mới nhất ở cuối) + khởi tạo trong `moi`; chú thích trường `tho` cập nhật.
+- hàm `nho_gan_day(id)`: đưa id về mới nhất; vượt trần thì bỏ cái cũ nhất khỏi `tho` + ghi buoc!("toc", "bỏ khỏi bộ nhớ kiểu tóc danh mục ..., còn giữ N kiểu danh mục").
+- `dung`: sau match, nếu kiểu thuộc danh mục (dm == true) thì gọi nho_gan_day. Kiểu cũ + kiểu sinh theo gói: không đổi.
+Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812g_nho_gioi_han/ (có thật).
+Test mới crates/xuong-app/tests/toc_nho_gioi_han.rs (#[ignore], cần glb_khop thật): 5 kiểu liên tiếp -> ảnh còn sống luôn <= 3,
+  2 kiểu đầu bị giải phóng (Weak.upgrade()=None, anh()=None); dựng lại 2 kiểu đó -> lưới trùng từng bit.
+Kết quả: --test toc_nho_gioi_han -- --ignored: 1 qua / 0 trượt. --lib: 54 qua, 0 trượt (1 ignored). toc_dau_mau_app: 1 qua.
+  toc_tep_app: 1 qua. ghep_toc_that: 1 qua (1 ignored, không chạy). toc_trung_bit -- --ignored: 1 qua (mốc còn nguyên).
+Đường giữ ảnh khác: KHÔNG có. canh.rs:66 chỉ giữ MỘT `anh_toc` (kiểu đang đội); toc_vai.rs:91 gán kq.du_lieu.toc_anh của
+  kết quả tầng hiện tại (kho tầng chỉ giữ kết quả mới nhất); ung_dung_ghep.rs:177,204 chỉ đọc. Không bảng nào giữ Arc<AnhToc> theo id.
+CHƯA kiểm: ca 3 (2 kiểu cũ không bị tính vào trần) chỉ qua suy luận mã (điều kiện dm == true) + toc_trung_bit không đổi, chưa có test riêng;
+  không đo RSS thật của app; ảnh bị bỏ nhưng còn nằm trong kết quả tầng hiện tại thì sống đến lần dựng kế (bình thường, chỉ 1 ảnh).

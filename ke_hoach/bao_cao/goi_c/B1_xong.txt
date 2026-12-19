@@ -1,0 +1,8 @@
+B1 — Bảng tham số + Chỉnh đèn + D28 — XONG 2026-12-18
+TỆP: src/tham_so.rs 101 (viết thật), src/goc_nhin.rs 113 (nút "Chỉnh đèn" + popup + BangThamSo riêng), src/ngoai_hinh_bang.rs 137 (D28, 1 chỗ + chú thích),
+  tests/tham_so.rs 204 (MỚI, 7 test), tests/ngoai_hinh.rs (+1 test D28). Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_c2/ (ngoai_hinh_bang.rs, ngoai_hinh.rs là bản gốc dựng lại bằng đảo sửa).
+SỐ LẺ: nguyen ⇒ 0; ngược lại b = buoc hoặc (max-min)/100, số lẻ = ceil(-log10 b) kẹp 0..4 (hàm công khai `so_le`). Giá trị mới: hàm công khai `gia_tri_moi(min,max,buoc,nguyen,v)`.
+TEST: `cargo test --offline -p xuong-bang --profile thu` ⇒ 40 bộ, 186 qua, 0 trượt, 1 bỏ qua (cộng mọi dòng "test result: ok."; gồm cả test của B2 nếu đã có).
+TEST CŨ SỬA: không sửa test cũ nào; chỉ THÊM test D28 `mau_toc_dung_bang_toc_long_may_van_bang_may` vào tests/ngoai_hinh.rs (chưa có test nào khẳng định hàng này dùng `may`).
+LỆCH §4: (1) id dùng `Id::unique(("tham_so", khoa))` thay `Id::new` (Id::new bị deprecated trong egui 0.38, các bảng khác đều dùng unique; vẫn ổn định theo khoá). (2) thêm hai hàm công khai `gia_tri_moi`, `so_le` trong xuong_bang::tham_so (để test trực tiếp). (3) thêm hàm riêng `hang` trong BangThamSo.
+CẦN MAIN: không có. Lưu ý: gia::bo_cuc() vẫn để tham_so rỗng nên ảnh/bố cục cũ không đổi; nút "Chỉnh đèn" ghi vào vi_tri.

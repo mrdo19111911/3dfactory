@@ -1,0 +1,287 @@
+KS-XUAT — khảo sát đưa "Chia nhỏ" vào tệp GLB / VRM + tự lập lại vùng chia (2026-12-18, chỉ đọc)
+Nhãn: [MÃ] đọc từ mã/tệp (có tệp:dòng). [ƯỚC] ước lượng của tôi. [ĐO CŨ] số lấy từ báo cáo cũ, chưa tự đo.
+Đường dẫn tính từ D:\single-person-v4\xuong. "ghep/" = crates/xuong-app/src/ghep/.
+
+MỤC LỤC: 1 Đường xuất | 2 xuong-chia cho gì / thiếu gì | 3 Cỡ | 4 Cổng và test | 5 Trạng thái Chia nhỏ
+         6 Tự lập lại | 7 Phiên khác | 8 Đề xuất (chữ ký, chia việc, test, điểm cần quyết)
+
+=====================================================================================================
+1. ĐƯỜNG XUẤT
+=====================================================================================================
+1.1 Nút → tệp
+- Nút "Xuất GLB…/Xuất VRM…": xuong-bang/src/thanh_tren.rs:37 và cai_dat.rs:12,64 → LenhXem::Xuat(DangXuat).
+  Không có hộp thoại tuỳ chọn xuất; chỉ có hộp "Lưu" của hệ điều hành (ung_dung_xuat_nen.rs:50-60, hop_thoai::hoi).
+- ung_dung_lenh.rs:79  LenhXem::Xuat(d) => self.bam_xuat(*d)
+- ung_dung_xuat_nen.rs:50 bam_xuat(&mut self, dang) có ba nhánh:
+  (a) app thật có hộp thoại: hoi(HopTep::Luu) -> xuat_nen_vao (ung_dung_xuat_nen.rs:90-95) -> xuat_tep_voi(&duong, nv, cd, &CachXuat{dang:Some(..), ..default}) (ghep/xuat.rs, cuối tệp)
+  (b) xuat_nen.bat: xuat_nen_bat_dau (ung_dung_xuat_nen.rs:76-87) -> xuat_tep_moi(&tm,&goc,dang.duoi(),nv,cd,&CachXuat::default()) (ghep/xuat_moi.rs:13)
+  (c) test / đồng bộ: xuat_dang (ung_dung_xuat.rs:57-80) -> xuat_tep_moi(..., &Default::default())
+- Cả ba lấy dữ liệu từ UngDungXuong::du_lieu_xuat_kem() (ung_dung_ghep.rs:103), "chỗ DUY NHẤT phóng" theo co_nguoi (ghep/xuat.rs: phong_deu).
+  chay_nen (ung_dung_xuat_nen.rs:100-125) gọi du_lieu_xuat_kem trên luồng giao diện rồi ném (Arc<NhanVat>, clip, lưu ý) sang luồng "xuong-xuat".
+  => việc nặng thêm vào phải nằm TRONG closure luồng nền, không nằm trong du_lieu_xuat_kem (sẽ chặn giao diện).
+- Cũng gọi du_lieu_xuat_kem: cong_cu.rs:110 (công cụ ngoài/plugin), xuat_cli.rs:69 (lệnh `xuong xuat`); cong_cu/luot.rs:194 dựng CachXuat riêng.
+  => KHÔNG đặt phép chia trong du_lieu_xuat_kem: plugin và CLI sẽ đổi theo.
+- xuat_byte_voi (ghep/xuat.rs): dựng GoiXuat{ten, nhan_vat, chuyen_dong, vat_lieu, anh, vrm, bieu_cam:None} rồi kho.theo_ten(dang).xuat(&goi,&tc).
+  tc = TuyChonXuat{so_xuong_moi_dinh: k nếu glb, else 0, ..default}. vat_lieu/anh do xuat_gop::vat_lieu_cho(nv) (ghep/xuat_gop.rs:55) dựng từ nv.nhom + ghi_chu.
+- Ghi tệp: ghi_tep_loai (tệp .tam rồi hard_link/rename), không đổi.
+
+1.2 "Nhân vật xuất" lắp từ đâu: du_lieu_xuat_goc (ung_dung_ghep.rs:116-175), thứ tự:
+  nv (kho Dong|Xuong .nhan_vat, TƯ THẾ NGHỈ, nút gạt chưa áp)
+  -> xuat_mat::chia (nhóm theo bộ phận da/môi/mắt/răng/móng; lông mi/mày/mu thành lưới phụ; thêm hinh cho sợi)
+  -> xuat_gop::gop_xuat (tóc/áo = LuoiPhu nối sau, mỗi lưới 1 nhóm)
+  -> kem_toc / xuat_ao::kem_ao
+  -> xuat_mat::an_da (bỏ TAM GIÁC da bị che, giữ nguyên đỉnh/pháp tuyến/hinh; xuat_mat.rs:68-77)
+  -> nang -> (du_lieu_xuat_kem) phong_deu.
+  => Lưới xuất là MỘT NhanVat đã gộp (thân 0..N, rồi sợi, rồi tóc/áo), DỰNG RIÊNG, không lấy từ lưới cảnh vẽ.
+     Cảnh vẽ dùng LuoiVe theo tầng (canh_luoi.rs), TƯ THẾ ĐANG XEM (đã tạo dáng + LBS). Xuất ở TƯ THẾ NGHỈ (nv.dinh) + nút gạt;
+     VRM thì ve_chu_t_lay dựng chữ T trên chính nv này (xuong-vrm/src/bo_vrm.rs:57).
+
+1.3 Thuộc tính mỗi đỉnh lúc xuất (NhanVat: xuong-kieu/src/luoi.rs:22-40; LuoiXuat: xuong-xuat/src/luoi.rs:68)
+- Vị trí: nv.dinh (f32, mét, hệ glTF). POSITION kèm min/max (luoi_ghi.rs:104).
+- Pháp tuyến: nv.phap nếu Some (xuat_mat::chia luôn đặt Some), không thì xuong_xuat::phap_tuyen::tinh (bo_glb.rs:96-99).
+- Tiếp tuyến: KHÔNG có. LuoiXuat.tiep_tuyen luôn None (luoi.rs:68); luoi_ghi.rs:112 chỉ ghi nếu Some.
+- UV: MỘT bộ (TEXCOORD_0) nv.uv: Option (luoi_ghi.rs:108). Không có TEXCOORD_1.
+- Màu đỉnh: không có (không COLOR_0); màu theo vật liệu (xuat_gop.rs:13-20).
+- Xương + trọng số: nv.da (CSR con_tro/xuong/trong_so, hàng giảm dần; xuong-kieu/src/da.rs:11). Ghi bảng N×K (K bội 4):
+    glb: K=0 -> "đủ dùng" = max(4, bội 4 >= số xương >0 nhiều nhất một đỉnh) (cat_da.rs:23-33), hoặc K của CachXuat.k. Khớp u8 (<=255 xương) hoặc u16 (cat_da.rs:44-50). Trọng số f32.
+    vrm: LUÔN K=4 (cắt theo luật miền DA, bo_vrm.rs:43-52, K_VRM trong cat_xuong.rs; da cắt song song rồi VÁ vào byte).
+    web: K=4 hoặc 8 (ghep/xuat.rs); giao diện không có nút "web".
+- Morph: nv.hinh = Vec<Hinh{ten, chi_so tăng ngặt, delta}> THƯA (xuong-kieu/src/luoi.rs:11-16). Mặc định CachGhiHinh::Thua: bỏ đỉnh delta đúng 0
+  (hinh.rs:15-22, NGUONG_BO_DINH=0.0), ghi bằng BoDem::them_thua (chỉ số thưa u8/u16/u32 tự chọn: xuong-glb/src/thua.rs:4).
+  Số lượng: [ĐO CŨ] 52 (ARKit) khi nguồn đủ; Antonia gốc "xuất ra 0 morph target"; nguoi_k8 có 2 morph (1.569/1.566 đỉnh) [ĐO CŨ].
+  Tên: ARKit 52 (xuong-vrm/src/bieu_cam_arkit.rs:10) + hình khác. targetNames ở mesh.extras (hinh.rs:90-92), mesh.weights=0.
+  VRM bind biểu cảm theo TÊN nên chỉ số target/đỉnh không ảnh hưởng (bieu_cam_arkit.rs:2).
+- Chỉ số tam giác: u16 nếu số đỉnh < 65.536, ngược lại u32 (luoi.rs:11-12,21-27); quyết theo số đỉnh CẢ lưới.
+- Tách primitive theo vật liệu: một primitive mỗi NhomLuoi (nv.nhom_hieu_luc(), luoi.rs:54-65; nhóm rỗng bỏ); mọi primitive CHUNG
+  thuộc tính đỉnh + skin + danh sách targets (luoi_ghi.rs:114-128). NhomLuoi = khoảng chỉ số TAM GIÁC liền nhau, không chồng (vat_lieu.rs:25-32).
+- gop_phu (phu.rs:44-86): đỉnh thân giữ 0..N, lưới phụ nối sau (da, uv nối theo), nhóm mới 1 nhóm/lưới. Lưới phụ không có morph riêng
+  (sợi mi/mày vào hinh của thân qua xuat_mat::them_hinh, xuat_mat.rs:99-116).
+
+=====================================================================================================
+2. xuong-chia CHO GÌ / THIẾU GÌ  (crates/xuong-chia/src/*.rs, 705 dòng)
+=====================================================================================================
+2.1 BangChia (kieu.rs:25-55)
+- Công khai: so_dinh_goc; cha: Vec<[u32;2]> (đỉnh mới k = so_dinh_goc+k nằm trên cạnh THẬT giữa hai đỉnh cha[k], cha < con); tam (đã chia);
+  goc: Vec<u32> (tam giác gốc sinh ra tam[i]).
+- Riêng: tam_goc, han (hàn theo vị trí, lượng tử 1e-5 m), tam_dong, ds/ds_dau/ds_cua (danh sách đóng băng pháp tuyến đặt đỉnh), luot.
+- Tiện ích: khong_chia, so_tam_goc, so_dinh, dung_cho(tam) (kieu.rs:57-70).
+- Thứ tự tam GIỮ thứ tự tam giác gốc, con đứng liền nhau (luot.rs:112-127; goc không giảm).
+  => dựng lại khoảng NhomLuoi.tam sau chia chỉ cần đếm, không phải sắp xếp.
+- Đỉnh mới đặt trên cạnh THẬT (chưa hàn): hai phía đường may UV mỗi phía có đỉnh mới riêng, hai bên trùng từng bit (dat.rs:39-45, luot.rs:60-85).
+  => UV ở đường may KHÔNG cần xử lý riêng: trung bình hai cha THẬT mỗi phía là đúng.
+2.2 noi_suy (kieu.rs:72-84): generic, gốc chép nguyên, đỉnh mới = tron(&ra[a], &ra[b]) theo thứ tự cha (cha có thể là đỉnh mới lượt trước).
+    Không cố định "tuyến tính": do closure của người gọi. App dùng (a+b)/2 cho uv (chia_nho_canh.rs:109).
+2.3 dat_dinh (dat.rs:56-77): vị trí + pháp tuyến tô bóng mọi đỉnh. Vị trí đặt theo từng lượt (dat_luot, dat.rs:30-53): Hermite trên cạnh mềm,
+    trung điểm thẳng trên cạnh biên/cứng (dat_mot, dat.rs:23-27). Vị trí KHÔNG phụ thuộc đối số `phap`
+    (phap chỉ để cho pháp tuyến đỉnh mới = chuan(pa+pb), dat.rs:72-75; đầu vào ngắn coi là 0, dat.rs:58-60)
+    => gọi với phap rỗng được khi chỉ cần vị trí.
+    Số đo [ĐO CŨ] (GIAO_DIEN.md bản 2.1 / CN1_xong.txt): 120.050 tam giác, 15°/2 lượt lap_bang 31,8 ms, dat_dinh 0,16 ms; 5°/2 lượt 89 ms, dat_dinh 6,41 ms.
+2.4 lap_bang (lap.rs:10-31): hàn đỉnh theo VỊ TRÍ trên TOÀN mảng vi_tri nhận vào (han_dinh), chạy tối đa ts.so_luot lượt.
+2.5 THIẾU cho xuất (đều là việc phía người dùng bảng; KHÔNG cần sửa BangChia):
+  (a) UV: noi_suy + trung bình hai cha là đủ (xem 2.1; chia bộ phận dịch uv.x*0.5+0.25 vẫn tuyến tính).
+  (b) Trọng số xương: THIẾU hàm. Đề xuất: hàng mới = (hàng a + hàng b)/2 theo HỢP xương (cộng trọng số cùng xương, nhân 0,5), sắp giảm dần,
+      GIỮ TỐI ĐA K_goc = số xương/đỉnh lớn nhất của da gốc (cat_da::k_du_dung, cat_da.rs:23-33) để K "đủ dùng" của TỆP không tăng
+      (hợp hai hàng có thể gấp đôi, K 8->12 làm tệp phình và đổi bố cục JOINTS), chuẩn hoá lại Σw=1.
+      Cả hai cha rỗng (da.rs:9 "đứng yên") -> con rỗng; một bên rỗng -> lấy hàng bên có. Dùng noi_suy<Hang>.
+  (c) Delta morph: THIẾU. Hai cách:
+      (A) delta đỉnh mới = (delta cha a + delta cha b)/2 (cha không có delta = 0). Rẻ, thưa tự nhiên, bỏ qua phần cong Hermite đổi theo hình đã morph.
+      (B) KHUYÊN: với mỗi morph: dinh' = dinh + delta; bang.dat_dinh(dinh', &[], ..); delta_moi[v] = vt'[v] - vt_nghi[v]; giữ |Δ|² > 1e-14
+          (đúng ngưỡng them_hinh, xuat_mat.rs:110). Giống tiền lệ them_hinh (dựng lại trên hình đã gạt) và giống cảnh vẽ (đỉnh cong trên hình đã tạo dáng).
+          Chi phí 52 × dat_dinh (0,16–6,4 ms) ≈ 10–330 ms ở luồng nền [ƯỚC]. Chính xác tại w=1; ở w giữa lệch bậc hai rất nhỏ (phần cong <= cạnh·sinθ/8).
+  (d) Tiếp tuyến: không cần (xuất không ghi TANGENT).
+  (e) Pháp tuyến xuất: đỉnh gốc GIỮ NGUYÊN nv.phap; đỉnh mới = chuan(pa+pb) từ dat_dinh (như cảnh vẽ). Không tính lại từ tam giác để đỉnh gốc trùng từng bit.
+  (f) Chọn nguồn chia: nhóm LoaiBe::Da và LoaiBe::Vai (xuong-kieu/src/vat_lieu.rs:9-22); KHÔNG Mat/Rang/Luoi/Loi/Toc/Khac. Khớp duoc_chia() (chia_nho_canh.rs:11-13).
+      Mỗi "nguồn" chia riêng: (i) mọi nhóm Da chung dải đỉnh thân; (ii) mỗi nhóm Vai (lưới phụ) một dải đỉnh riêng.
+      Truyền lap_bang vi_tri = lát đỉnh của nguồn, tam trừ v0 (rồi cộng lại cho cha) để han_dinh không hàn nhầm đỉnh áo với đỉnh da.
+      Đỉnh mới nối ở CUỐI mảng toàn cục theo thứ tự nguồn => chỉ số đỉnh gốc, morph, da, nhóm khác không đổi.
+  (g) Biên giữa nhóm chia và nhóm không chia (da ↔ môi/mắt/móng chung đỉnh): cạnh biên dùng trung điểm thẳng (GIAO_DIEN.md luật bản 2) => đỉnh mới
+      nằm đúng trên cạnh cũ, không hở khe; chỉ có khớp T (tô bóng). Giống cảnh vẽ hiện tại, không phải việc mới.
+
+=====================================================================================================
+3. ƯỚC LƯỢNG CỠ
+=====================================================================================================
+Đọc từ tệp/báo cáo: Antonia thân 36.030 đỉnh [ĐO CŨ]; nguoi_k8: 36.030 đỉnh, 71.980 tam, 2 morph [ĐO CŨ]; Antonia + Công sở: 145.784 tam, tệp 49 MB [ĐO CŨ];
+thân trần Antonia z_coi.glb 9.324.048 B, 135.692 tam [ĐO CŨ]. Số của anh: da ~66.772 tam; 15°/2 lượt ~343.000; 5° ~696.000.
+Byte/đỉnh (đọc từ mã luoi_ghi.rs, cat_da.rs): POSITION 12 + NORMAL 12 + TEXCOORD_0 8 + JOINTS (u8 x K) + WEIGHTS (f32 x K): K=4 -> 52 B; K=8 -> 72 B.
+Chỉ số: 6 B/tam (u16) hoặc 12 B/tam (u32, khi >= 65.536 đỉnh). Morph thưa: <= 16 B/phần tử (hinh.rs đầu tệp).
+[ƯỚC] Số đỉnh: lưới gần khép kín V ≈ T/2 (+~8 % đỉnh nhân đôi ở đường may UV). 66.772 -> 343.000 tam (x5,14) => đỉnh x~5,1, +~150.000.
+      696.000 tam (x10,4) => đỉnh x~10, +~330.000. Số thật = bang.so_dinh(); nên in ra thông báo.
+[ƯỚC] Tăng cỡ tệp KHÔNG tính morph (K=4..8): 15°/2 lượt: đỉnh +150k x 52–72 = 7,8–10,8 MB; chỉ số +3,3–3,7 MB  => ≈ +11–14,5 MB.
+      5°/2 lượt: đỉnh +330k x 52–72 = 17–24 MB; chỉ số +7,6–8 MB => ≈ +25–32 MB.
+[ƯỚC] Morph M=52, tỉ lệ đỉnh có delta f ≈ 4,3 % (1.566/36.030, đo nguoi_k8):
+   - THƯA (mặc định): mỗi morph +f x ΔV x 16 B ≈ 104 KB (15°) / 227 KB (5°) => x52 = +5,4 MB (15°) / +11,8 MB (5°). Vùng mặt cong hơn trung bình nên có thể cao 1,5–2x (chưa đo).
+   - ĐẶC (CachGhiHinh::Dac, không dùng mặc định): 12 B x (V+ΔV) x M ≈ 116 MB (15°) / 228 MB (5°). KHÔNG nên.
+   Tổng ≈ +16–20 MB (15°/2 lượt, thưa, 52 morph); ≈ +37–44 MB (5°). Tệp Antonia hiện ~9,4 MB.
+[ƯỚC] Thời gian: lap_bang da+vải ~20–50 ms; morph kiểu B <= 0,33 s; ghi bảng K + accessor x5 đỉnh: hiện ghi <= 300 ms với 36k đỉnh (XUAT-2.11 ghi_ms)
+      => ~1,0–1,5 s với ~190k đỉnh. Luồng nền nên không chặn giao diện.
+Giới hạn có sẵn: hinh.rs:103 chỉ lỗi nếu số đỉnh > u32; không thấy trần số đỉnh/cỡ tệp nào khác trong xuong-xuat, xuong-glb, xuong-vrm, xuong-kiem-vrm src.
+tam_toi_da = 1.500.000 của ThamSo (xuong-chia/src/kieu.rs:14,18) => tệp tối đa ~750k đỉnh ≈ 60–110 MB [ƯỚC].
+Ghi chú số cũ khó hiểu: báo cáo ghi tệp 6,87 MB "199.428 đỉnh, 52 morph" — nếu là đỉnh thì 199k x 52 B = 10,4 MB > 6,87 MB, nên có thể là tam giác; tôi không dùng số này.
+
+=====================================================================================================
+4. CỔNG VÀ TEST CỦA PHẦN XUẤT
+=====================================================================================================
+Cổng kiem/cong/xuat.toml (82 mục; đọc lệnh, không chạy):
+- XUAT-1.x xuong-glb (gia_gltf, dem, dong_goi, tach, vang_python, thua).
+- XUAT-2.1–2.13 xuong-xuat tests/{khung,cay_nut,skin,cat_da,phap_tuyen,luoi,hinh,hoat_anh,vat_lieu,khu_hoi,bo_glb,dang_ky,doi_ten}.rs.
+  XUAT-2.11 `bo_glb` so đáp án Python vang/xuat/*.glb/.npz (sha trong handoff: nguoi_k8.glb 23d2d8ae…, nguoi_phu.glb 7e37a768…) = cổng "trùng" của người thật.
+  XUAT-2.11 ghi_ms <= 300 ms người 36k đỉnh (kiem/cong/xuat.toml:143-148).
+- XUAT-3.x xuong-vrm (bo_vrm, tu_the_t…, ghi_ms <= 400 ms) + kiem/thu_vrm/chay.py.
+- XUAT-4.x xuong-kiem-vrm (qt_gltf, qt_humanoid, qt_meta, qt_bieu_cam, qt_lo_xo, bin_kiem_vrm).
+- XUAT-5.x xuong-xuat-web (K=4/8, <=1,5 s).
+- XUAT-6.1 hướng dẫn. XUAT-6.2: kiem/blender_nhap.py (nhập nguoi_k8.glb vào Blender 5.3, cao lệch <=1 mm, số xương/shape key/action khớp thống kê)
+  và "gltf_validator" (Khronos, 0 lỗi trên GLB/VRM đã xuất; kiem/thu_gltf/chay.py:18-19 FILE_CO_DINH = nguoi_k8, nguoi_phu, kiem/thu_vrm/ra/*.vrm).
+- XUAT-8.x đọc GLB -> NhanVat (doc, hong, vang, vat_lieu).
+Test xuong-app liên quan xuất (tên tệp; tôi chỉ mở vài): de_dung_xuat.rs (gói giả + 3 hình ARKit giả, GLB/VRM có tóc/áo/biểu cảm; 1 ca #[ignore] Antonia),
+  glb_xuat_lai.rs (#[ignore], Antonia: antonia_xuat_byte "bản gốc để so TỪNG BYTE trước/sau khi sửa"; mo_lai_xuat_lai so từng vật liệu: số tam, màu, băm ảnh),
+  xuat_mau_ao.rs (kiem_byte của kiem-vrm 0 lỗi), xuat_toc.rs, kiem_gd_xuat_nut.rs, kiem_gd_xuat_nen.rs, tac_gia_xuat*.rs, kiem_gd_7_6.rs.
+Không thấy cổng giới hạn số đỉnh / cỡ tệp (chỉ ghi_ms XUAT-2.11/3.8/5.5). Không có cổng "mở lại tệp rồi so ảnh dựng": "mở lại" chỉ so thống kê (glb_xuat_lai.rs tom_tat).
+
+YÊU CẦU "TẮT => TRÙNG TỪNG BYTE":
+- Cách ít rủi ro nhất: đường mới chỉ chạy khi Option<ThamSo> = Some; None => không đụng NhanVat, không đổi tham số bộ xuất, không thêm khoá ghi_chu.
+  Các cổng XUAT hiện có chạy bộ xuất không qua app, nên không bị ảnh hưởng và tự là cổng cho bộ xuất.
+- Test CẦN THÊM cho ca TẮT (app): TRƯỚC khi sửa, ghi sha256 của GLB và VRM xuất từ nhân vật giả (xuong_vrm::gia::nhan_vat_a + 3 hình ARKit giả như de_dung_xuat.rs:22-27, kèm phụ giả)
+  và từ nguồn gia của tests/chia_nho.rs:77; đặt hằng vào test. Sau khi sửa: (1) xuat_byte_voi/xuat_tep_moi với CachXuat::default() == hằng;
+  (2) bật Chia nhỏ rồi TẮT rồi xuất == hằng; (3) bật nhưng "không chia gì" (bảng khong_chia()) => byte == hằng (adapter trả nguyên nv).
+  Ca Antonia thật: glb_xuat_lai::antonia_xuat_byte (#[ignore]) lưu sha trước/sau.
+- Rủi ro lệch byte: thêm trường vào GoiXuat/NhanVat.ghi_chu khi tắt; đổi thứ tự bước; clone-đổi nv khi không chia.
+
+=====================================================================================================
+5. TRẠNG THÁI "CHIA NHỎ" HIỆN NẰM Ở ĐÂU
+=====================================================================================================
+- Lệnh: LenhXem::{ChiaNho(bool), ChiaNhoGoc(f32), ChiaNhoLuot(u8)} (xuong-bang/src/kieu.rs:105,107,109); Xem(_) không vào lịch sử, không lưu (lenh.rs:24,139-141).
+- Xử lý: ung_dung_lenh.rs:70-73: self.canh.chia.bat = b; self.canh.chia.ts.goc_do = clamp(CHIA_NHO_GOC); self.canh.chia.ts.so_luot = clamp(CHIA_NHO_LUOT).
+  Trường: DuLieuCanh.chia: ChiaCanh (canh.rs:47) với {bat, ts: ThamSo} (chia_nho_canh.rs:28-35); DuLieuCanh nằm trong UngDungXuong (self.canh).
+- Hiển thị: XemGocNhin.chia_nho: Option<ChiaNhoXem{goc_do,so_luot,so_tam}> (xuong-bang/src/kieu_xem.rs:33-47), điền ở ung_dung_xem.rs:67-68.
+- ĐƯỜNG ÍT ĐỤNG NHẤT để xuất theo trạng thái này: thêm vào CachXuat (ghep/xuat.rs:12-24) trường `chia: Option<ThamSo>` (None mặc định = như nay).
+  Ba chỗ đọc self.canh.chia và gán vào CachXuat TRƯỚC khi vào closure (ThamSo là Copy): xuat_nen_bat_dau (ung_dung_xuat_nen.rs:82-86), xuat_nen_vao (ung_dung_xuat_nen.rs:92),
+  xuat_dang (ung_dung_xuat.rs:63-64). Plugin (cong_cu/luot.rs:194), CLI và test giữ default => không đổi.
+  Chú ý: CachXuat đang derive Clone, Debug, PartialEq, Eq (ghep/xuat.rs:11); ThamSo chỉ PartialEq (f32) => bỏ Eq của CachXuat (hoặc lưu goc_do.to_bits()).
+  Chỉ 2 chỗ dựng literal CachXuat ({..} trong cong_cu/luot.rs:194 và ung_dung_xuat_nen.rs:92), cả hai dùng ..default() nên thêm trường không vỡ.
+- Ô riêng trong khu xuất? (không quyết). Hiện KHÔNG có hộp thoại tuỳ chọn xuất; "Cài đặt & xuất" (cai_dat.rs:40-72) chỉ có radio "Cách gắn da", ô "mô phỏng vải", 2 nút Xuất.
+  "Ô riêng" = thêm checkbox ở mục này (LenhXem mới + XemCaiDat mới + test dải 240 px tests/anh_sang.rs:50-65; 2–4 tệp xuong-bang).
+  Ưu của "theo trạng thái xem": 0 tệp xuong-bang; "thấy gì xuất nấy"; không thêm trạng thái thứ hai.
+  Nhược: bật Chia nhỏ chỉ để XEM cũng làm tệp nặng thêm ~11–40 MB; 5° cho ~700k tam giác dễ quá nặng cho VRM/runtime; không thể "xem chia, xuất không chia" (hiện đang có thể).
+  Ưu của "ô riêng mặc định TẮT": tệp chỉ to khi chủ ý; xem và xuất độc lập; ca TẮT chắc chắn hơn. Nhược: +1 trạng thái, +1 LenhXem, +1 trường XemCaiDat, test giao diện; dễ quên bật; tham số vẫn lấy từ popup "Chỉnh chia nhỏ".
+  Dung hoà: theo trạng thái xem + thông báo xuất ghi "chia nhỏ: A -> B tam giác" (thong_bao_xuat, ung_dung_xuat.rs ~dòng 76; kem_luu_y ung_dung_xuat_nen.rs:42-47).
+
+=====================================================================================================
+6. TỰ LẬP LẠI VÙNG CHIA
+=====================================================================================================
+6.1 Hình nguồn đổi vì gì (bảng cạnh tầng tang.rs:1-23; canh.rs; canh_luoi.rs:87-101):
+ | thay đổi                                   | tầng bẩn                    | vị trí lưới da/vải lên cảnh   | id lưới (IdLuoi)                                     |
+ | Thanh dáng người (DatThanh Than)           | Than->Xuong,Da,Toc,Vai,GanDa,Ve | ĐỔI (có thể nhiều)         | GIỮ (cùng tam+uv: cung_cau_truc -> chỉ ghi_dinh)     |
+ | Biểu cảm / thanh mặt / nút gạt (Mat)       | Mat->GanDa,Ve               | ĐỔI vùng mặt                  | GIỮ                                                  |
+ | Tư thế / chuyển động (ChonClip, DatGiay, XoayXuong, phát) | Dong->GanDa,Ve | ĐỔI toàn thân MỖI khung   | GIỮ                                                  |
+ | Mặc / cởi đồ (MacDo)                       | Vai->Ve (+ che da, canh.rs:163) | Vai: lưới mới; da: tam bị thay (doi_tam, canh_luoi.rs:76-82: bo + tai_luoi) | ĐỔI cả da lẫn vải => ChiaCanh lập lại (đúng) |
+ | Đổi tóc (ChonToc)                          | Toc                         | không dùng (không chia)       | —                                                    |
+ | Mở tệp / đổi nhân vật                      | tất cả                      |                               | ĐỔI                                                  |
+6.2 ChiaCanh::cap_nhat nhận biết (chia_nho_canh.rs:38-83): lần đầu bật (mem rỗng) · đổi ts (ts_cu, :47-50) · m.nguon != l.id (:61) · lưới thôi thuộc diện chia => lập lại.
+    Cùng id mà vị trí đổi => dat_lai (:124-135): so bản chép vi_tri với lưới (O(N)/khung, thoát sớm), đổi thì bang.dat_dinh + bv.ghi_dinh, GIỮ bảng.
+    Lý do thiết kế: bảng giữ để hình không nhảy khi phát chuyển động (GIAO_DIEN.md §2b).
+    Hệ quả đúng như anh nói: kéo thanh dáng nhiều/đổi biểu cảm lớn => id giữ => vùng chia vẫn theo hình CŨ lúc bật.
+6.3 ĐỀ XUẤT TIÊU CHÍ THEO LUẬT CHUNG
+  Luật: "vùng chia là hàm của HÌNH NGHỈ (dáng + mặt), không phải của tư thế".
+  (L1) Lập lại khi hình NGHỈ đổi. ChiaCanh nhớ dấu nghỉ = max(the_he của kết quả tầng Than, Mat) (KetQuaTang.the_he đã có, canh.rs:152; DoThiTang::ban_tu(Than/Mat), tang.rs:130).
+       Dấu đổi + không đang kéo + đã yên đủ khung => lập lại (lap_bang trên vị trí hiện tại). KHÔNG lập lại khi chỉ Dong đổi (phát clip): bảng giữ như nay.
+  (L2) Phòng hờ nguồn không có tầng Than/Mat riêng (nguồn giả, GLB mở sẵn): khi không phát clip, tại điểm yên: d = max_i |p_i - p_i(lập)| / (cạnh trung bình lúc lập);
+       lập lại khi d > 0,5. Đo O(N) ~ 0,05–0,3 ms/120k đỉnh [ƯỚC]. Ngưỡng là số của tôi, CHƯA đo.
+  (L3) Mặc/cởi: giữ như nay (id đổi).
+  Điểm đặt: DuLieuCanh::cap_nhat (canh.rs:133-189) thấy mọi kq (tang, the_he) => tính the_he_nghi ở đó (trường mới), truyền vào ChiaCanh::cap_nhat
+  (thêm đối số {nghi:u64, dang_keo:bool, dang_phat:bool}). Trong ChiaCanh: Mem thêm `nghi: u64`; nhánh `if let Some(m)` (chia_nho_canh.rs:66)
+  kiểm `m.nghi != nghi && yen` => `bo(m.take())` rồi lap(..) như nhánh "id đổi".
+6.4 Chi phí; tránh lập lại mỗi khung khi kéo thanh
+  - lap_bang [ĐO CŨ] 31,8 ms/120.050 tam (15°/2), 89 ms (5°); da+vải ~66.772 tam => 20–50 ms [ƯỚC]; thêm tai_luoi lưới con ~343k tam (vài chục ms [ƯỚC]).
+    Mỗi khung 16,6 ms => lập mỗi khung rớt ~3–5 khung (cổng trễ tests/tre.rs:71 là ví dụ nghiêm).
+  - Tránh: (1) debounce theo SỐ KHUNG: chỉ lập khi dấu nghỉ đã đứng yên >= 12 khung (~0,2 s), bộ đếm trong ChiaCanh (không dùng đồng hồ tường để test được);
+    (2) giữa lúc kéo vẫn dat_dinh theo bảng cũ (0,16–6 ms), hình không nhảy; (3) BatDauKeo/KetThucKeo (lenh.rs:24,139-141; chon.rs:81,115) chỉ là gizmo xương —
+    chưa kiểm thanh dáng có gửi tick liên tục không, nên dùng debounce theo khung làm chính; (4) lập ở luồng nền rồi thay khi xong: KHÔNG khuyên lượt này.
+  - Test: tests/chia_nho.rs có Khung::chay, Dem.tam/ghi để đếm số lần tai_luoi/ghi_dinh.
+
+=====================================================================================================
+7. PHIÊN KHÁC
+=====================================================================================================
+- Handoff C:/Users/Ryzen/.claude/handoffs/d-single-person-v4-xuong-xuat-kiem.md (cập nhật cuối 2026-12-14 23:50, CŨ 4 ngày). Luật miền: cấm xoá file; cấm --workspace/cargo clean;
+  cargo chỉ qua scratchpad/cargo_xh.sh với -p và --offline; cấm nới ngưỡng/mốc/cách chấm; cấm sửa crate/cổng/CHECKLIST miền khác; không ghi đè/build target\release\*.exe;
+  không sửa biên bản người kiểm; lệnh dựng xuong-vrm bị LOẠI khỏi dựng sẵn tới khi người dùng trả lời; đáp án vang/xuat sinh với TAY_NGOAI=9°, KHÔNG chạy sinh_xuat.py vào vang\ khi chưa sửa lỗ hổng KHOA.md.
+  => thêm module vào xuong-xuat / thêm cổng vào kiem/cong/xuat.toml phải qua điều phối/chủ miền (tôi không có phép); cổng mới KHÔNG được nới cổng cũ.
+- Việc dở của miền (không đụng việc này): lượt tầng nhanh chưa có lượt sạch mã 0; 10 cổng lỗi tầng cần đo lại; XUAT-6.2 (Blender) hay chờ RAM; chờ người dùng duyệt ảnh chuẩn, phép dựng xuong-vrm, xoá nháp, lỗ hổng KHOA.md.
+- Lỗi đã biết liên quan xuất (ke_hoach/bao_cao/kiem_1712d.txt:8,31; handoff_xuong.truoc_2026-12-17.md:236):
+  (1) "tệp qua Cởi hết to hơn 1,9 %": mở GLB Công sở, Cởi hết, xuất = 9.503.352 B so với thân trần xuất thẳng 9.324.048 B, cùng 135.692 tam, 10 vật liệu; chưa rõ nguyên nhân.
+      Nghi (chưa kiểm): an_da chỉ bỏ TAM GIÁC, đỉnh/da của đồ đã cởi vẫn nằm trong mảng (xuat_mat.rs:68-77).
+  (2) "r1g ít hơn 306 tam giác": mặc Công sở rồi xuất lại GLB 145.478 tam so với xuất thẳng 145.784; "có thể bỏ mặt bị che"; chưa rõ.
+  => cả hai cùng họ "đỉnh/tam giác bị che bởi an_da". Nếu Chia nhỏ chạy SAU an_da thì không chia tam giác đã bị bỏ (đúng ý) — nên chạy sau (mục 8.1). Cả hai lỗi này KHÔNG chặn việc đang làm, nhưng ca BẬT sẽ khuếch đại (đỉnh thừa x5).
+- TODOS.md (40 dòng): chỉ gói dữ liệu, chặng A/C; KHÔNG có mục nào về xuất hay Chia nhỏ.
+- Cần nhớ: đáp án vang/xuat là đáp án Python (XUAT-2.11) => ca TẮT phải còn nguyên; ghi_ms 300/400 ms chỉ áp cho người 36k đỉnh KHÔNG chia.
+
+=====================================================================================================
+8. ĐỀ XUẤT
+=====================================================================================================
+8.1 Vị trí trong đường xuất: chạy phép chia NGAY TRƯỚC xuat_byte_voi, trên nv cuối (sau an_da, nang, phong_deu), trong closure luồng nền, vì:
+   - không chậm luồng giao diện; plugin/CLI không đổi (không truyền ThamSo);
+   - thấy đúng tam giác sau an_da (không chia tam giác đã bị che) và nhóm đã chốt;
+   - đỉnh gốc (dinh, phap, uv, da, morph) bit nguyên; ve_chu_t của VRM sau đó dựng chữ T trên lưới đã chia, đỉnh mới có da nên được LBS cùng;
+   - canh_nho_nhat = 0,001 m tính theo mét thật của tệp (sau phong_deu); co_nguoi != 1 làm ngưỡng này lệch chút [ƯỚC, rất nhỏ].
+
+8.2 CHỮ KÝ MỚI
+ (A) crate xuong-xuat (thêm `xuong-chia = { path = "../xuong-chia" }`; không vòng vì xuong-chia chỉ phụ thuộc glam):
+   crates/xuong-xuat/src/chia_da.rs
+     /// Hàng da đỉnh mới = trung bình hai hàng cha theo hợp xương, sắp giảm dần, giữ tối đa `k_toi_da` xương, Σw=1.
+     pub fn noi_suy_da(bang: &xuong_chia::BangChia, da: &Da, k_toi_da: usize) -> Da;      // số hàng = bang.so_dinh()
+   crates/xuong-xuat/src/chia_hinh.rs
+     /// Morph của lưới đã chia: chỉ số gốc giữ, thêm chỉ số đỉnh mới (> so_dinh_goc), vẫn tăng ngặt. Cách B (dat_dinh trên hình đã gạt).
+     pub fn noi_suy_hinh(bang: &xuong_chia::BangChia, dinh_nghi: &[Vec3], h: &Hinh) -> Hinh;
+   crates/xuong-xuat/src/chia_nho.rs
+     #[derive(Clone, Copy, Debug, Default, PartialEq)]
+     pub struct ThongKeChia { pub dinh: (usize, usize), pub tam: (usize, usize), pub so_nguon: usize, pub so_nguon_chia: usize }
+     /// Chia nhỏ phần da (nhóm LoaiBe::Da) và vải (LoaiBe::Vai) của `nv`; mỗi nguồn (dải đỉnh) chia riêng như cảnh vẽ.
+     /// Không chia được gì => trả (nv.clone(), thống kê trước = sau), nội dung GIỐNG NGUYÊN.
+     pub fn chia_nhan_vat(nv: &NhanVat, ts: &xuong_chia::ThamSo) -> Result<(NhanVat, ThongKeChia), LoiXuat>;
+   Hành vi: (1) liệt kê nguồn từ nv.nhom_hieu_luc(): nhóm Da gộp một nguồn (dải đỉnh thân), mỗi nhóm Vai một nguồn (dải đỉnh riêng);
+            (2) lap_bang trên lát đỉnh + tam dịch; (3) ráp lại dinh/phap/uv/da/hinh/tam/nhom (khoảng tam đếm lại theo goc); (4) nv.kiem() cuối;
+            lỗi -> LoiXuat::DauVaoSai/QuaGioiHan (không thêm biến thể enum).
+ (B) crate xuong-app:
+   ghep/xuat.rs:  CachXuat { dang, cho_de, k, chia: Option<xuong_chia::ThamSo> }  (bỏ derive Eq; Default chia=None)
+                  pub fn xuat_byte_voi_chia(dang, nv, cd, them, k, chia: Option<&ThamSo>) -> Result<(KetQuaXuat, Option<ThongKeChia>), String>
+                  (chia Some -> nv' = chia_nhan_vat(nv,ts)?.0 rồi gọi xuat_byte_voi như cũ; xuat_byte_voi giữ nguyên chữ ký — 14 chỗ gọi).
+   ghep/xuat_moi.rs, xuat_tep_voi: truyền cach.chia.
+   ung_dung_xuat.rs, ung_dung_xuat_nen.rs: đọc self.canh.chia -> CachXuat.chia; thông báo thêm "chia nhỏ: A -> B tam giác".
+ (C) tự lập lại (xuong-app):
+   chia_nho_canh.rs: cap_nhat(..., bv, dh: &DauHieuNghi) với `pub(crate) struct DauHieuNghi { nghi: u64, dang_keo: bool, dang_phat: bool }`;
+                     Mem thêm `nghi: u64`; hằng CHIA_NHO_YEN_KHUNG: u32 = 12.
+   canh.rs: DuLieuCanh thêm `nghi_the_he: u64` = max the_he các kq có tang ∈ {Than, Mat}; truyền vào chia.cap_nhat.
+
+8.3 BẢNG CHIA VIỆC (không hai agent chung tệp)
+ | Agent | Tệp độc quyền | Phụ thuộc |
+ | X1 da + morph (hàm thuần) | xuong-xuat/src/chia_da.rs, chia_hinh.rs (mới); xuong-xuat/tests/chia_da.rs, chia_hinh.rs (mới) | chỉ BangChia (đã có); dữ liệu giả: bảng từ lap_bang trên ống/cầu nhỏ |
+ | X2 adapter nhân vật | xuong-xuat/src/chia_nho.rs (mới); xuong-xuat/src/lib.rs (+mod); xuong-xuat/Cargo.toml (+1 dòng); xuong-xuat/tests/chia_nho.rs (mới) | chữ ký X1 (agent chính tạo stub: noi_suy_da = hàng cha a; noi_suy_hinh = delta cha a) để chạy ngay |
+ | X3 nối app + xuất | xuong-app/src/ghep/xuat.rs, ghep/xuat_moi.rs, ung_dung_xuat.rs, ung_dung_xuat_nen.rs; xuong-app/Cargo.toml (+xuong-xuat đã có; đã có xuong-chia); xuong-app/tests/chia_nho_xuat.rs (mới) | chữ ký X2 (stub chia_nhan_vat trả nv.clone()); ghi sha đáy TRƯỚC khi sửa |
+ | X4 tự lập lại | xuong-app/src/chia_nho_canh.rs, canh.rs; xuong-app/tests/chia_nho_lap_lai.rs (mới) | độc lập X1–X3 (không chung tệp); X3 và X4 cùng crate nên cargo build tuần tự |
+ (Chỉ khi chọn "ô riêng": X5 xuong-bang/src/{kieu.rs,kieu_xem.rs,cai_dat.rs,gia.rs}, xuong-bang/tests; X3 cần thêm 1 nhánh ở ung_dung_lenh.rs — để lượt sau.)
+ Thứ tự: (0) agent chính: viết stub + hợp đồng 8.2, ghi sha đáy ca TẮT bằng mã hiện tại; (1) X1 || X2 || X3 || X4 cùng lượt; (2) ghép: thay stub bằng thật;
+         (3) MỘT lượt test: -p xuong-chia, -p xuong-xuat, -p xuong-vrm, -p xuong-app (theo handoff: -p, --offline, không --workspace); (4) MỘT lượt review; (5) gom sửa.
+         Hỏi chủ miền XUẤT trước khi thêm module/cổng vào xuong-xuat.
+
+8.4 TEST TIÊU CHÍ
+ X1 chia_da: Σw=1±1e-6 mọi đỉnh mới; hàng giảm dần; số xương/đỉnh <= k_toi_da; hai cha rỗng -> rỗng; đỉnh gốc bit nguyên; da.kiem(so_dinh, so_xuong) Ok;
+    K "đủ dùng" của da sau chia == K da gốc (cat_da::k_du_dung).
+ X1 chia_hinh: chỉ số tăng ngặt và < so_dinh; chỉ số gốc không đổi; tại w=1: |dinh_nghi_chia + delta_moi - dat_dinh(dinh_nghi + delta_goc)| <= 1e-6 m; morph toàn 0 -> rỗng; không NaN.
+ X2 chia_nho: (i) bảng không chia => nv trả về == nv (PartialEq); (ii) BẬT: số đỉnh = tổng bang.so_dinh() các nguồn, nv.kiem() Ok; đỉnh cũ bit nguyên (dinh, phap, uv, da);
+    nhóm: tổng khoảng tam == tam.len(), loai/vat_lieu bảo toàn, nhóm Toc/Mat/… nguyên văn; (iii) kín mép: số cạnh BIÊN (đã hàn) của nhóm Da không tăng;
+    (iv) tất định: hai lần xuất cùng sha; (v) khớp cảnh vẽ: số tam giác tệp xuất cho hình nghỉ == so_tam của ChiaCanh cùng ThamSo ở tư thế nghỉ, biểu cảm 0.
+ X3: (a) TẮT: sha GLB/VRM == hằng đáy (nhân vật giả; Antonia #[ignore]); bật rồi tắt == hằng; không-chia-gì == hằng.
+     (b) BẬT: mở lại bằng xuong_glb::doc_tep + kiem_byte (kiem-vrm 0 lỗi) (+ gltf-validator 0 lỗi: thêm 1 tệp vào kiem/thu_gltf FILE_CO_DINH = việc miền kiểm, cần phép);
+         số đỉnh/tam đọc lại == ThongKeChia; chỉ số u32 khi > 65.535 đỉnh; VRM: bieu_cam bind theo tên còn đủ; targetNames giữ thứ tự.
+     (c) thông báo xuất có "A -> B tam giác"; (d) chia chạy trong closure luồng nền (không trong du_lieu_xuat_kem); CLI/plugin sha không đổi.
+     (e) KHÔNG áp ghi_ms 300/400 ms cho ca BẬT; nếu cần, thêm cổng riêng (ngưỡng ước ~3 s, chờ đo).
+ X4: (a) đổi dáng nhiều (lệnh DatThanh Than lớn) => sau yên N khung số tam giác == lap_bang trực tiếp trên hình mới; (b) đang kéo (chuỗi DatThanh mỗi khung)
+     => số lần tai_luoi lưới con <= 1 + chuỗi/12; (c) chỉ phát clip => 0 lần lập lại, ghi_dinh vẫn mỗi khung; (d) mặc/cởi vẫn lập lại (test cũ
+     doi_id_nguon_mac_coi_bo_luoi_con_cu_va_lap_lai); (e) tắt => bỏ hết lưới con (test cũ tat_la_y_nhu_cu_khong_tai_gi); (f) không rò: lưới sống == số nguồn chia.
+ Mọi test hiện có của tests/chia_nho.rs (app) phải qua NGUYÊN, không sửa kỳ vọng.
+
+8.5 ĐIỂM CẦN NGƯỜI DÙNG QUYẾT (chỉ điểm thật sự đổi hành vi/cỡ tệp)
+ 1. Xuất theo trạng thái ô "Chia nhỏ" đang xem (không ô riêng), hay thêm ô "Xuất theo Chia nhỏ" riêng? KHUYÊN: theo trạng thái xem + thông báo "A -> B tam giác";
+    thêm ô riêng sau nếu bất tiện.
+ 2. VRM cũng nhận lưới đã chia, hay chỉ GLB? (343k tam giác nặng cho runtime VRM.) KHUYÊN: cả hai (cùng đường nv) + cảnh báo khi > ~300.000 tam giác.
+ 3. Morph đỉnh mới: cách B (đặt cong trên hình đã gạt, đúng tại w=1) hay A (trung bình delta cha)? KHUYÊN: B.
+ 4. Lập lại tự động: debounce yên >= 12 khung và (phòng hờ) d > 0,5 cạnh trung bình — chấp nhận số chưa đo? KHUYÊN: cứ làm, đo ở lượt test, chỉ báo nếu giật.

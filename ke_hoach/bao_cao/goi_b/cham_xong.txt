@@ -1,0 +1,68 @@
+B0-chấm: đếm tệp phải chạm cho T1 / T2 / T3 trên mã hiện tại (18/12) — CHỈ ĐỌC, không chạy cargo/exe
+Cách đếm: như khảo sát (tệp có mã đèn phải sửa; tách NGUỒN theo crate và TEST gãy biên dịch / đổi giá trị mong đợi). Dòng = dòng hiện tại.
+"Trước" = ước từ bảng khảo sát trong GIAO_DIEN.md (hợp đồng chỉ ghi tổng 23 tệp / 3 crate, không ghi riêng từng thay đổi); tôi suy lại cho từng T từ vị trí mã cũ ghi trong K_xong / V_xong.
+
+== T1: đổi màu / cường độ một đèn trong gói ==
+Nguồn:
+ 1. crates/xuong-anh-sang/goi_mac_dinh/anh_sang/<mã>/goi.toml (khoá `cuong_do`, `huong`; ví dụ mot_den/goi.toml dòng 9-11) — DỮ LIỆU.
+    (Màu: gói KHÔNG có khoá `mau`; tu_goi goi.rs:92 để `..Den::default()` nên mọi đèn gói trắng. Đổi MÀU qua gói = thêm khoá => đã là T2-cỡ nhỏ: goi.rs DenGoi:43 + doc:50 + tu_goi:92 = +1 tệp .rs. Chỉ đổi CƯỜNG ĐỘ/hướng thì đúng 1 tệp.)
+ Chỉnh lúc chạy: thanh trượt "Chỉnh đèn" ghi đè qua `[[tham_so]]` khoá "den.0.cuong_do" (xuong-goi/src/tham_so.rs đi theo đường khoá tổng quát) — 0 tệp mã.
+Test đổi giá trị mong đợi: xuong-app/tests/moc_b0.rs (MOC hash 3 gói; giàn giáo B0), xuong-anh-sang/tests/goi.rs:24-27 (mốc 1712f: cường độ 4/3, 1.0, 0.5 ...) nếu đổi chính gói nhúng deu/mot_den/hai_den. Đổi gói người dùng (thư mục gói ngoài): 0 test.
+Số: nguồn 1 tệp / 1 crate (xuong-anh-sang). Test: 1 (goi.rs) + 1 mốc B0 (app moc_b0).
+Trước → sau: 1 tệp (xuong-app/goi_mac_dinh/anh_sang/.../goi.toml) / 1 crate  →  1 tệp / 1 crate. KHÔNG ĐỔI (đối chứng, như dự kiến).
+Kết luận: ĐẠT (chắc chắn cao).
+
+== T2: thêm đèn rọi (vị trí, hướng, góc nón; đọc từ goi.toml; sáng đúng da/vải/tóc/mắt/nền) ==
+Thiết kế giả định (ít chạm nhất): giữ Den.diem + Den.huong; thêm `goc_non: Option<f32>` (+ độ mềm) vào Den; DenGpu cần thêm dữ liệu hướng + cos nón. Hai vec4 hiện đủ (vt = vị trí/hướng tới đèn + cờ, mau = màu + cờ bóng) nên PHẢI thêm chỗ. Đặt thêm dưới dạng mảng riêng `non: array<vec4,8>` CUỐI khối AnhSang (sau `moi`) để O_MOI và bước nhảy 8 f32/đèn KHÔNG đổi (nếu chèn vec4 thứ 3 vào DenGpu thì bước nhảy 12 làm gãy thêm kiem_xem_4_1.rs:87 và den.rs test).
+Nguồn trong crate xuong-anh-sang (5 tệp mã):
+ 1. src/den.rs — struct Den:11 (+trường), Default:23, SO_THUC:35 (+32 f32, cỡ bộ đệm CO_ANH_SANG tự theo), den_gpu:89 (trả thêm vec4 nón), dong_goi:112-128 (ghi mảng nón), kiểm khoảng/NaN cho góc; ghi chú: unit test cùng tệp dòng 173 viết `Den {…}` đủ trường không có `..Default` → gãy biên dịch nhưng nằm TRONG tệp đã đếm.
+ 2. src/goi.rs — DenGoi:43 (+`diem`, `goc_non` ...), doc:50-69 (kiểm khoảng, vd 0 < góc < 180, `diem` 3 số), tu_goi:92 (gán trường mới vào Den).
+ 3. src/den_kieu.wgsl — struct AnhSang:8-15 (+ `non: array<vec4<f32>, 8>` sau `moi`; DenGpu:3 giữ).
+ 4. src/den_ham.wgsl — tia_den:26-44 (nhân hệ số nón smoothstep vào t.e; dùng cho da, vải, mắt-vòng-lặp, tóc sợi, đơn, nền (qua khuech_tan:51-62)).
+ 5. src/den_toc.wgsl — den_toc:1-15: BẢN SAO riêng của tia_den cho tóc thẻ (toc.wgsl:96) => phải sửa cùng một phép nón lần thứ hai (trùng mã; ứng viên gộp ở B1).
+ (+ tuỳ chọn 6. goi_mac_dinh/anh_sang/<gói rọi>/goi.toml — gói mẫu có đèn rọi + đăng ký thêm 1 dòng vào MAC_DINH goi.rs:15 nếu nhúng; DỮ LIỆU, tệp 6.)
+Nguồn ngoài crate (xuong-ve):
+ 7. src/mat.wgsl:120-124 — "đốm sáng mắt": đọc thẳng `anh_sang.den[0]` (d0.vt, d0.mau), KHÔNG qua tia_den ⇒ không biết nón. Rọi ở đèn đầu: đốm vẫn hiện khi mắt nằm ngoài nón ⇒ sai. Phải sửa (dùng hệ số nón hoặc gọi tia_den(0u,…)). Đây là chỗ kéo crate thứ hai vào.
+Chỗ KHÔNG phải sửa (đã kiểm):
+ - Cỡ bộ đệm/số đèn: ve_vl.rs:118 dùng CO_ANH_SANG, :110/:128 dùng SO_THUC; min_binding_size None (ve_vl.rs:18, nen.rs:106) ⇒ tự theo. Không có cỡ/số đèn ghi cứng trong xuong-ve (chỉ `8` ghi cứng TRONG crate đèn: den_kieu.wgsl:12, den_ham.wgsl:14, den.rs:33).
+ - bong_sau.wgsl, bong.wgsl, gpu_da/*.wgsl: không khai lại DenGpu/AnhSang (grep). chung.wgsl:19 chỉ khai binding 1 theo kiểu AnhSang từ crate đèn.
+ - da.wgsl:134, vai.wgsl:54, toc_soi.wgsl:81 gọi tia_den; don.wgsl:6 và nen.wgsl:85 gọi khuech_tan ⇒ tự hưởng nón qua den_ham.wgsl.
+ - Nạp nóng: SHADER_NONG đã có den_* ; không đổi số tệp.
+ - Bóng đổ: den_bong den.rs:150-160 đã trả None cho đèn có `diem` ⇒ đèn rọi (bong=false) không cần sửa gì; chỉ khi muốn rọi ĐỔ BÓNG: den.rs (đã đếm) + xuong-ve/src/bong.rs:126 (khung_bong là chiếu song song, cần chiếu phối cảnh) + bong.wgsl (he_so_bong) + bong_sau.wgsl ⇒ +3 tệp, +1 crate (việc cỡ B1/B2, ngoài phạm vi T2 đã định "không đổ bóng").
+ - xuong-app: AnhSangCanh = Vec<Den> (goi.rs:80), canh.rs:270 chuyển `&anh_sang.den` nguyên xi ⇒ 0 tệp. goi/anh_sang.rs, goi/mod.rs, anh_sang.rs: 0 tệp.
+ - Giao diện (xuong-bang): thanh trượt "Chỉnh đèn" lấy từ `[[tham_so]]` trong gói (goc_nhin.rs:111-119, tham_so.rs của app :86-87) ⇒ tự theo, chỉ cần thêm khối [[tham_so]] vào goi.toml (khoá "den.1.goc_non" ...) — 0 tệp mã.
+Test:
+ - Đổi GIÁ TRỊ mong đợi: xuong-anh-sang/tests/goi.rs:68 (ca "khoá lạ diem" kỳ vọng LỖI, sau T2 `diem` hợp lệ ⇒ đổi); xuong-ve/tests/moc_b0.rs (băm văn bản WGSL ghép: den_kieu/den_ham/den_toc đổi ⇒ đổi cả 7 băm da/vai/toc_soi/toc_the/mat/don/nen, giàn giáo B0); xuong-app/tests/moc_b0.rs (SO_THUC đổi ⇒ cả 6 băm; giàn giáo B0).
+ - Gãy BIÊN DỊCH: 0 tệp ngoài crate (mọi `Den {…}` trong tests đã có `..Den::default()`, V đã sửa 21 tệp / 47 chỗ; grep xác nhận). Chỉ unit test den.rs:173 (cùng tệp đã đếm).
+ - Không gãy (đã soát): xuong-ve/tests/kiem_xem_4_1.rs:75-87 (chỉ số 8/12/16/+7 — giữ nhờ bố cục thêm mảng cuối), moi_truong.rs (dùng O_MOI), den.rs, bong.rs.
+Số: (a) nguồn: 5 tệp mã xuong-anh-sang (+1 dữ liệu goi.toml nếu có gói mẫu = 6) + 1 tệp xuong-ve (mat.wgsl) ⇒ 6–7 tệp / 2 crate. Nếu CHẤP NHẬN đốm sáng mắt bỏ qua nón: 5 tệp mã / 1 crate (6 với gói mẫu).
+        (b) test: 1 đổi giá trị thật (anh-sang/tests/goi.rs) + 2 mốc B0 (xuong-ve, xuong-app moc_b0.rs, đếm riêng); gãy biên dịch 0.
+Trước → sau: trước ≈ 7 tệp mã / 2 crate (xuong-ve: vat_lieu.rs [struct Den], den.rs, chung.wgsl, toc.wgsl, mat.wgsl; xuong-app: goi/anh_sang.rs [DenGoi/doc], anh_sang.rs [tu_goi]) + 1 dữ liệu; test gãy BIÊN DỊCH ≈ 21 tệp test của xuong-ve (47 chỗ `Den {…}` đủ trường) + den.rs unit. Sau ≈ 6–7 tệp / 2 crate (5 nếu bỏ mắt); test gãy biên dịch 0.
+KẾT LUẬN T2 (chấm theo "tô sáng đúng trên mắt" như yêu cầu): KHÔNG ĐẠT — 5 tệp mã trong crate đèn + mat.wgsl của xuong-ve ngoài crate (6 nếu thêm gói mẫu .toml) / 2 crate. Chỉ ĐẠT hẹp (5 tệp / 1 crate) nếu hạ yêu cầu: đốm sáng mắt không theo nón, và gói mẫu không đếm. Mức chắc chắn: vừa-cao về danh sách tệp (đã grep mọi chỗ dùng DenGpu/AnhSang/tia_den/den_toc/den[0]); vừa về "5 tệp" vì khó biết có tách được den_ham/den_toc không.
+Điều có thể làm số sai:
+ - Chọn bố cục: thêm vec4 thứ 3 vào DenGpu thay vì mảng riêng ⇒ +1 test gãy giá trị (kiem_xem_4_1.rs:87) nhưng số tệp nguồn không đổi.
+ - Đèn rọi cần bóng đổ ⇒ +bong.rs, bong.wgsl, bong_sau.wgsl (xuong-ve) ⇒ 8–9 tệp / 2 crate.
+ - mat.wgsl:121 là cái bẫy duy nhất đẩy sang xuong-ve; sửa MỘT LẦN trước (cho đốm mắt gọi tia_den(0u,…), đổi ảnh nên cần cổng ảnh chứ không còn "trùng byte") thì các thay đổi đèn sau chỉ còn 5 tệp trong crate đèn ⇒ ĐẠT. Gợi ý cho B1.
+ - den_toc.wgsl là bản sao của tia_den (trùng mã, 2 chỗ sửa cùng một phép): gộp thành một hàm dùng chung làm T2 còn 4 tệp mã.
+ - Có thể cần gọi chung `lib.rs` nếu thêm kiểu `pub` mới ngoài `pub use den::*` (không cần cho kịch bản trên).
+
+== T3: thêm một ô / thanh giao diện riêng cho đèn (ví dụ ô "Đèn rọi" trên dải Góc nhìn) ==
+Nguồn:
+ xuong-bang: 1. src/kieu_xem.rs:49-51 (trường mới trong XemGocNhin), 2. src/goc_nhin.rs:30/:54/:98-119 (vẽ ô, ghi vị trí), 3. src/kieu.rs:112 (biến thể LenhXem mới), 4. src/gia.rs:62 (dữ liệu giả `XemGocNhin {…}` đủ trường).
+ xuong-app: 5. src/ung_dung_lenh.rs:74 (nối LenhXem mới → hàm), 6. src/goi/anh_sang.rs:44-52 (hàm xử lý, đặt giá trị lên đèn/cảnh; hoặc ghép vào `ap`:29-42 để điền trường xem).
+ (+ nếu giá trị là tham số của chính đèn: xuong-anh-sang src/goi.rs hoặc den.rs; nếu chỉ là cờ hiển thị: không.)
+Test gãy BIÊN DỊCH: các tệp viết `XemGocNhin {…}` đủ trường: xuong-bang/tests/{anh_sang, chia_nho, tham_so}.rs, tests/kiem_gd_3_6/tro_giup.rs (4 tệp; mọi test chạm bảng "Góc nhìn" qua gia.rs thì đổi theo). Đổi giá trị: không đáng kể.
+Số: (a) nguồn 6 tệp / 2 crate (xuong-bang 4, xuong-app 2; +1 nếu chạm crate đèn). (b) test 4 gãy biên dịch.
+Trước → sau: 6 tệp / 2 crate (xuong-bang: goc_nhin, kieu, kieu_xem, gia; xuong-app: ung_dung_lenh, goi/anh_sang) → 6 tệp / 2 crate. KHÔNG ĐỔI (như biết trước; dời đèn không chạm tầng giao diện).
+Kết luận: KHÔNG ĐẠT (chắc chắn cao; ngoài phạm vi B0, việc cỡ B2).
+
+== Thời gian dựng lại khi sửa mã đèn ==
+- Đồ thị: xuong-anh-sang ← {xuong-ve, xuong-app}; xuong-ve ← xuong-app ← xuong-cli. xuong-anh-sang chỉ ~600 dòng (glam, serde, toml, xuong-goi — đều đã dịch).
+- Sửa src/den.rs hoặc goi.rs: dịch lại xuong-anh-sang (nhỏ, nhanh) rồi xuong-ve, xuong-app, xuong-cli. TRƯỚC khi dời: xuong-ve/src/den.rs ⇒ xuong-ve, app, cli. SAU: thêm 1 crate nhỏ phía trước, số crate phải dịch lại KHÔNG giảm (còn tăng 1 crate nhỏ). Cargo không cắt sớm khi dịch lại crate gốc đổi tệp mã ngay cả khi API công khai không đổi.
+- Sửa tệp .wgsl của xuong-anh-sang: vì nạp bằng include_str! ⇒ dịch lại xuong-anh-sang + xuong-ve + app + cli, như sửa chung.wgsl trước kia (trước: xuong-ve + app + cli). KHÁC: ở app đang chạy vẫn nạp nóng được nếu chép den_*.wgsl vào thư mục shader (V_xong: dựng lại đủ 12 tệp ~17 ms, không dịch lại).
+- Lợi ích thật của B0 nằm ở: (i) sửa thêm trường Den không còn làm gãy 21 tệp test của xuong-ve (đã `..Den::default()`), (ii) gói đèn đọc/kiểm khoảng/AnhSangCanh gom một chỗ, test thuần CPU của đèn (cargo test -p xuong-anh-sang) chạy không cần dịch xuong-ve/wgpu. Không phải ở tốc độ dịch.
+
+== Điều chưa chắc ==
+- Không chạy cargo: danh sách tệp là từ grep + đọc mã, chưa thử biên dịch phiên bản T2 thật.
+- "Trước" của T2/T3 là suy ra từ khảo sát, không có số đo riêng của lượt khảo sát.
+- Chuyện "DỮ LIỆU goi.toml có tính tệp nguồn không" thay đổi kết luận T2 chỉ khi bỏ cả mắt; mắt là yếu tố quyết định.

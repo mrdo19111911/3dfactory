@@ -1,0 +1,30 @@
+id = "KIEM-1.4"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-kiem/src/dap_an.rs (121 dòng)", "crates/xuong-kiem/src/dap_an_thu.rs (80 dòng, test)"]
+chat_luong = "Gọn (121 dòng, hàm dài nhất quet ~35 dòng), lib.rs chỉ khai báo, chỉ đọc mục _mo_ta.npy trong zip, mỗi file nguồn băm đúng một lần (HashMap nhớ), không unwrap/panic trên đầu vào ngoài (lỗi trả LoiKiem). Yếu nhẹ: mục tep_nguon thiếu sha256 bị bỏ qua im lặng; quét thật 157 ca mất ~10 s ở bản debug."
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-kiem --lib dap_an -- --nocapture",
+  "target/debug/xuong-kiem.exe vang-cu --goc D:/single-person-v4/xuong   (golden thật, chỉ đọc)",
+  "target/debug/xuong-kiem.exe vang-cu --goc <scratch>/kiem_dot/k14/xuong   (3 ca npz tự dựng bằng numpy, 3 file py: không đổi / sửa 1 byte a.py / khôi phục)",
+  "target/debug/xuong-kiem.exe co crates/xuong-kiem",
+]
+ly_do = "Tiêu chuẩn: sửa 1 byte file Python nguồn -> liệt kê đúng các ca bị ảnh hưởng; không đổi -> 0 ca. Tự dựng độc lập (không dùng test của tác giả): 3 ca (da/c1 dùng a.py+b.py, da/c2 dùng b.py, dong/c3 dùng a.py+c.py). Không đổi -> '0 ca cũ', mã 0. Sửa 1 byte a.py (x=1 -> x=2) -> liệt kê đúng da/c1 và dong/c3 (không có da/c2), '2 ca cũ', mã 1. Khôi phục -> '0 ca cũ', mã 0. Test của tác giả (3 qua) cũng khẳng định cùng việc + ca file nguồn mất ('mất'). Trên golden thật: 157 ca, 88 ca cũ, 165 file băm (nguồn bo_xuong/*.py đã đổi sau khi sinh golden, đúng kỳ vọng vì 2.2 đang đỏ); mã 1."
+loi_chan = []
+loi_khong_chan = [
+  "dap_an.rs doc_nguon: mục tep_nguon không có 'sha256=' bị bỏ qua im lặng (không báo, không đếm) - nếu golden chỉ ghi md5 thì không bao giờ phát hiện ca cũ.",
+  "Quét thật mất ~10 s (debug) vì băm 165 file; chấp nhận được nhưng không có mốc.",
+]
+ghi_chu = [
+  "Đường dẫn nguồn tuyệt đối trong _mo_ta (D:/single-person-v4/...) -> máy khác phải sinh lại golden; không phải lỗi của mục.",
+  "Test quet_vang_that_chi_doc chỉ in số, không assert số ca cũ (hợp lý vì phụ thuộc trạng thái nguồn).",
+]
+
+[so_do]
+cargo_test = "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 20 filtered out; finished in 10.01s"
+tu_dung_khong_doi = "0 ca cũ, exit=0"
+tu_dung_sua_1_byte = "da/c1 + dong/c3 (đổi a.py); 2 ca cũ, exit=1; da/c2 không bị liệt kê"
+tu_dung_khoi_phuc = "0 ca cũ, exit=0"
+vang_that = "DO vang_so_ca=157; DO vang_so_ca_cu=88; DO vang_so_tep_bam=165; DO vang_quet_giay=10.004"
+xuong_kiem_co = "0 lỗi, 0 cảnh báo (crates/xuong-kiem)"

@@ -1,0 +1,50 @@
+id = "NGUON-3.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && cargo check -p xuong-nguon",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "cargo test --release -p xuong-nguon --lib -- --ignored do_ --nocapture",
+  "python -X utf8 -I <scratchpad>/kiem_n21/n3/k_n3.py …   (lưới nghỉ = nền + Σ w·delta tự viết, so day_du và mau)",
+  "đọc may.rs, may_tinh.rs, may_thu.rs, may_vang.rs, gia_thu.rs; đối chiếu newcharmorph/may_numpy.py",
+]
+ly_do = "Mọi lệnh EXIT 0. Golden luoi_nghi 10/10 khoá: day_du/mau/max_abs lệch 0; tong gia 1,8e-15, antonia 3,68e-9 (ngưỡng 1e-9·N = 3,6e-5; lệch chỉ do thứ tự cộng 36 030 đỉnh, vì day_du và mau trùng tuyệt đối); chuan antonia 2,3e-12. Mỗi bộ dựng bằng MayHinh::moi + dat_kep(vao.bo.kep) + dat_tham_so. Phép thử cộng chênh là thật: dat_thanh/dat_meta đi đường gia tăng (cap_nhat trên phu[k]); so với máy MỚI dat_tham_so (tính từ đầu): gia 4 cấu hình 1,3e-15 – 2,4e-15, antonia 2,0e-15 / 3,6e-15. Thời gian release: dat_tham_so 3,06 ms (≤ 40), dat_thanh tb 0,0085 ms, max 0,122 ms (≤ 1)."
+loi = []
+ghi_chu = """
+Kết quả lệnh nguyên văn:
+- Test (15:29): `== ca vàng nguon/luoi_nghi (may.rs): 10/10 khoá đạt ==`; `gia kep=true kiểu=0: 1000 lần cộng chênh vs từ đầu lệch 2.442e-15` (kep=false kiểu=0 1.332e-15; kep=true kiểu=1 1.776e-15; kep=false kiểu=1 1.998e-15); `antonia kep=true: 1000 dat_thanh vs dat_tham_so lệch 1.998e-15`, kep=false 3.553e-15; `test result: ok. 59 passed; 0 failed; 3 ignored`.
+- Release: `do_may_antonia: dat_tham_so tốt nhất 3.06 ms (≤ 40); dat_thanh tb 0.0085 ms, max 0.122 ms (≤ 1); lệch 4.66e-15`, `test result: ok. 3 passed` EXIT=0. Số tác giả báo (2,78 ms; 0,0074/0,121 ms) cùng cỡ, khác do máy đang tải.
+- Numpy của người kiểm: gia 20 bộ đầy đủ lệch 0; antonia 4 bộ đầy đủ + 2000 đỉnh mẫu lệch 0.
+
+Phép thử '1000 lần ngẫu nhiên':
+- Gia tăng thật: dat_thanh chỉ cập nhật morph trong phu[k] khi vc[k] đổi; dat_meta tính lại vc rồi cập nhật hợp phu của các thanh đổi. Kết quả so với máy tạo mới qua dat_tham_so (dung_lai từ đầu), không tự so.
+- Phủ: kẹp T/F (cả hai); TO_HOP, TAT, DUONG, AM, meta (1/7 số lần) qua gia; giá trị vượt khoảng 50 % để kẹp có tác dụng; kiểu thân 0 và 1 qua kieu_mac_dinh.
+- KHÔNG phủ: đổi kiểu thân (dat_kieu) và bật/tắt kẹp (dat_kep) GIỮA chuỗi. Hai hàm này gọi dung_lai nên ít rủi ro. Antonia chỉ phủ DON, không meta.
+- Test thời gian chỉ chặn TRUNG BÌNH dat_thanh ≤ 1 ms; max (0,122 ms) chỉ in ra. Tiêu chí 01 viết 'dat_thanh ≤ 1 ms'; hiện max cũng dưới 1 ms. Đề nghị assert cả max (hoặc p99) để cổng tự bắt.
+
+(e) Khác Python — đánh giá có che lỗi không:
+- dat_thanh/dat_meta/dat_goc chỉ số ngoài khoảng → BỎ QUA IM LẶNG (Python IndexError). Có che lỗi lập trình của người gọi (UI gửi sai chỉ số thì lưới không đổi mà không ai biết). Chữ ký trait `MayHinhNguoi::dat_thanh` không có Result nên không trả lỗi được. Đề nghị (không chặn): `debug_assert!(k < len)` để bản debug/test bắt; hoặc thêm `thu_dat_thanh -> Result` cộng thêm.
+- CSR kho morph hỏng (con_tro vượt chi_so/delta, chỉ số đỉnh ngoài N): ô thiếu bị bỏ, như ô 0. Che lỗi dữ liệu; giống đề nghị ở NGUON-3.1: kiểm một lần trong doc_ncm.
+- `luoi_py` bỏ bước tư thế khi dat_tu_the lỗi (bộ xương hỏng hoặc thiếu đỉnh). Có che lỗi: người gọi nhận lưới không tư thế mà không biết. Đã có `thu_luoi_py -> Result` song song nên chấp nhận được. Đề nghị ghi rõ trong doc của trait/ứng dụng là phải dùng thu_luoi_py khi cần biết lỗi.
+- `MayHinh::moi` tính sẵn lưới nghỉ (dung_lai): ĐÚNG như Python (`__init__` gọi `_dung_lai`). Không che gì; Rust có ghi rõ trong doc.
+- dat_kieu ngoài khoảng → Err(TenLa) thay ValueError; tên lạ trong dat_tham_so → Err, trạng thái giữ nguyên (test loi_giu_trang_thai_va_kieu). Tốt.
+
+(d): chữ ký trùng nguon_interface.md (moi(Arc), dat_kep, dat_thanh(k, f64), dat_meta, dat_kieu → Result, dat_goc, dat_tham_so → Result, tham_so, luoi_nghi_py, luoi_nghi_py_ref, luoi_py, getter). Cộng thêm `thu_luoi_py → Result`: hợp lý.
+
+gia::thu: dòng `MayHinh::dat_tham_so trên ncm_gia(): CHẠY THẬT` → phần máy hình của NGUON-2.5 nay chạy thật. `gia_chay_dung` vẫn in 'BỎ QUA dung::tu_newcharmorph' vì NGUON-4.5 chưa làm. Chỉ ghi nhận.
+
+(f): may.rs 186, may_tinh.rs 133, may_thu.rs 122, may_vang.rs 89 dòng; hàm dài nhất dat_tham_so khoảng 25 dòng. Không unwrap/expect/panic ngoài test. Tên không dấu, chú thích có dấu, không thêm crate.
+"""
+
+[so_do]
+cargo = { check = "EXIT 0", test = "59 passed; 0 failed; 3 ignored; EXIT 0", clippy = "EXIT 0", release_do = "3 passed; EXIT 0" }
+khoa_dat = "10/10"
+lech_golden = { day_du = 0.0, mau = 0.0, max_abs = 0.0, tong_gia = 1.776e-15, tong_antonia = 3.682e-9, chuan_antonia = 2.274e-12 }
+cong_chenh_vs_tu_dau = { gia_max = 2.442e-15, antonia_kep = 1.998e-15, antonia_khong_kep = 3.553e-15, nguong = 1e-9 }
+thoi_gian_ms = { dat_tham_so = 3.06, dat_thanh_tb = 0.0085, dat_thanh_max = 0.122, nguong_dat_thanh = 1.0, nguong_dat_tham_so = 40.0 }
+doc_lap = { gia_day_du = 0.0, antonia_day_du_4_bo = 0.0, antonia_mau = 0.0 }
+gia_may_hinh_chay_that = true
+dong = { may = 186, may_tinh = 133, may_thu = 122, may_vang = 89 }

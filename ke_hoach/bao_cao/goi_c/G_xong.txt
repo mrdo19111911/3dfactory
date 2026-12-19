@@ -1,0 +1,45 @@
+G — chặng C §1 xuong-goi: XONG
+
+TỆP
+- crates/xuong-goi/src/tham_so.rs (MỚI, 184 dòng): ThamSo, KieuThamSo, THAM_SO_TOI_DA, GoiThamSo (pub(crate)), doc_goi, luật kiểm, impl Kho::tham_so / lay_voi.
+- crates/xuong-goi/src/kho.rs (193 → 207 dòng): Muc thêm `tham_so: Option<GoiThamSo>` + Muc::moi; 4 chỗ gọi doc → doc_goi(doc, ma, nd); thêm `pub(crate) fn muc(&self, ma) -> Option<(&T, Option<&GoiThamSo>)>`.
+- crates/xuong-goi/src/lib.rs (120 → 122): `mod tham_so;` + `pub use tham_so::{KieuThamSo, ThamSo, THAM_SO_TOI_DA};`
+- crates/xuong-goi/tests/tham_so.rs (MỚI, 251 dòng): 6 test.
+- Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_c/crates/xuong-goi/{src/kho.rs,src/lib.rs,tests/kho_luc_chay.rs}. Test cũ KHÔNG sửa dòng nào (cả chỗ gọi).
+
+CHỮ KÝ CÔNG KHAI (nguyên văn)
+#[derive(Clone, Debug, PartialEq)]
+pub struct ThamSo { pub khoa: String, pub ten: String, pub kieu: KieuThamSo, pub mac_dinh: f32 }
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum KieuThamSo { So { min: f32, max: f32, buoc: Option<f32>, nguyen: bool }, BatTat }
+pub const THAM_SO_TOI_DA: usize = 16;
+impl<T: Clone> Kho<T> {
+    pub fn tham_so(&self, ma: &str) -> &[ThamSo];
+    pub fn lay_voi(&self, ma: &str, gia_tri: &BTreeMap<String, f32>) -> Option<Result<T, String>>;
+}
+
+CÁCH KHO GIỮ PHẦN ĐỂ GHI ĐÈ
+- doc_goi: văn bản không chứa chữ "tham_so" → doc(ma, nguyên văn). Có chữ đó: parse toml::Table; parse lỗi HOẶC không có khoá gốc `tham_so` → doc(ma, nguyên văn) (lời báo y cũ). Có khoá: bỏ khỏi bảng, toml::to_string(bảng) → doc; rồi kiểm từng [[tham_so]].
+- Muc { du_lieu, tham_so: Option<GoiThamSo{bang: Table (đã bỏ tham_so), ds}>, tu_dia } — tạo trong CÙNG một lần đọc, thay cả hai cùng lúc; đọc hỏng thì Muc cũ (cả bản lẫn tham số) giữ nguyên.
+- lay_voi: duyệt ds (khoá không khai tự bị bỏ), bỏ số không hữu hạn, kẹp [min,max], nguyen → Value::Integer(round), bật-tắt v>=0.5; clone bảng chỉ khi có ít nhất một giá trị ghi đè; không có → Ok(lay().clone()); có → to_string + (self.doc)(ma, ..).
+- Kiểm min/max qua doc: thay giá trị tại khoa trong bảng, ghi chuỗi, trả giá trị cũ, gọi doc (không clone bảng).
+
+TEST: cargo test --offline -p xuong-goi --profile thu
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s   (lib)
+test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s  (tests/kho.rs; ignored = do_xem_lai_khong_doi có sẵn)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s   (tests/kho_luc_chay.rs)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s   (tests/tham_so.rs mới)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s   (doc-test)
+Không cảnh báo biên dịch.
+
+CHỖ LỆCH / TỰ CHỐT (không đổi chữ ký)
+- Test nạp nóng đặt ở tests/tham_so.rs (yêu cầu cho phép tệp mới).
+- Lời báo: biết khoa → "tham số `<khoa>`: …"; thiếu/không phải chuỗi khoa → "tham số thứ N: …"; trùng → "tham số `<khoa>`: trùng `khoa`"; quá mức → "quá 16 khối [[tham_so]] (đang N)"; `tham_so` không phải mảng bảng cũng là lỗi gói.
+- So sánh khoảng làm bằng f32 (min/max ép f32 trước; không hữu hạn sau khi ép f32 là lỗi), cùng kiểu với kẹp của lay_voi.
+- `nguyen` + min/max: chấp nhận số thực có giá trị nguyên (vd 1.0); 1.5 là lỗi.
+- Bật-tắt KHÔNG thử doc với giá trị đảo (§1 chỉ nói số).
+- lay_voi không làm tròn theo `buoc` (§1 không yêu cầu; §4 bảng lo).
+- Gói có `tham_so = []` (mảng rỗng): hợp lệ, tham_so() rỗng, T đi qua bảng đã ghi lại (vẫn trùng bit).
+- Lỗi của doc trong gói CÓ [[tham_so]] mang số dòng của văn bản đã ghi lại, không phải tệp gốc (tệp không khối thì y cũ).
+
+CẦN MAIN: không có. toml 0.8.23 của workspace đã ghi được bảng (toml_write có sẵn), không đổi Cargo.toml nào.

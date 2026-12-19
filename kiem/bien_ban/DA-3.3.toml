@@ -1,0 +1,20 @@
+id = "DA-3.3"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-do-da --no-fail-fast  (chạy từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot2 -- --nocapture"
+
+[so_do]
+test_kiem_doc_lap = "test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.35s (kiem_da_3_dot2.rs)"
+tep_kiem = "tests/kiem_dot2/the_tich.rs"
+vang_tat = "33 vùng V/V0 lệch tương đối lớn nhất 1.45e-7 (<= 1e-4)"
+tru_64 = "trụ kín/hở/1 nắp n=64: lệch đa giác <= 2e-5; lệch pi r2 h <= 0,5 %; trụ hở 2.352411e-3 vs pi r2 h 2.356194e-3 (-0,16 %)"
+cau_uv_64x32 = "4.171996e-3 vs 4/3 pi r3 4.188790e-3 (-0,40 %); nửa cầu hở = nửa cầu kín (lệch < 1e-4)"
+bat_bien = "xoay+dời 10 m: <1e-3; co giãn x s -> x s^3 <1e-5; đảo chiều: co_dau đổi dấu, the_tich_kin không đổi"
+nhieu_manh = "3 mảnh rời (2 ống hở + 1 trụ kín) = tổng từng mảnh <1e-4"
+file = "the_tich.rs 112 dòng, hàm dài nhất 22 dòng"
+
+ly_do = "Trùng đáp án <= 1e-4 (thực tế 1.5e-7); đáp số giải tích hộp/trụ/cầu đúng; mảnh hở có nắp = kín <= 0,5 %. Luật: file < 300 dòng, hàm < 100 dòng, không unsafe, không todo!/unimplemented! trong phần mục này: đạt. the_tich_than.rs (DA-3.4) còn TẠM, ngoài phạm vi mục này."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+]

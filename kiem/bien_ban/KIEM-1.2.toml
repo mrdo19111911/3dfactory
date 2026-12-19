@@ -1,0 +1,47 @@
+id = "KIEM-1.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (Opus), không phải tác giả"
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-kiem",
+  "xuong-kiem.exe co crates/xuong-kiem",
+  "xuong-kiem.exe cong --goc <scratch>/hong1..9  (9 file cổng hỏng tự viết)",
+  "xuong-kiem.exe (không tham số) / --help / lệnh lạ",
+]
+ly_do = "cargo test -p xuong-kiem xanh (39 test: 8 lib + 14 co_file + 5 cong + 8 do_hn + 4 khung). lib.rs chỉ //! + pub mod; main.rs chỉ gọi lenh::chay. kieu.rs = interface, gia.rs = dữ liệu giả (4 cổng 3 đạt/1 trượt, cổng hết giờ, 6 file Rust giả, 2 biên bản giả). Không có todo!/unimplemented!; chup/dap_an/bien_ban trả LoiKiem::ChuaLam. Đọc TOML cổng đúng định dạng 07 (id, mo_ta, lenh, doc, toi_da/toi_thieu, qua_gio_giay, thu_muc); TOML hỏng báo lỗi rõ, mã thoát 2."
+
+ghi_chu = [
+  "kieu.rs 263 dòng, cong.rs 227 dòng: > 200 (mục tiêu) nhưng ≤ 300 (trần) → chỉ cảnh báo, không chặn.",
+  "Cargo cảnh báo 'unused dependency xuong-anh, xuong-vang' (chưa dùng tới vì KIEM-1.4/1.6 chưa làm); nên giữ hoặc bỏ khi làm các mục đó.",
+  "Interface 07 (Mang, Nguong, KetQuaSo, CaDapAn, SoAnh) và '2 ca đáp án trong bộ nhớ' của gia không có ở đây: đúng theo KIEN_TRUC #5 (so mảng/golden chuyển sang xuong_vang), kieu.rs ghi rõ.",
+  "Lệnh cổng giả dùng 'cmd /C' → test chỉ chạy được trên Windows.",
+  "Thông báo lỗi TOML chỉ nêu tên file 'm.toml', không nêu đường dẫn đầy đủ (nhỏ).",
+  "Không có unwrap trên dữ liệu đầu vào trong src (chỉ expect trên hằng TOML giả trong gia.rs và unwrap trong #[cfg(test)]). Tên định danh không dấu, chú thích có dấu.",
+]
+
+[so_do]
+cargo_test_qua = 39
+cargo_test_truot = 0
+dong_lib_rs = 19
+dong_main_rs = 4
+dong_kieu_rs = 263
+dong_gia_rs = 143
+ham_dai_nhat_crate = 44
+co_crate_loi = 0
+co_crate_canh_bao = 2
+toml_hong_thu = 9
+toml_hong_bao_loi_ma_2 = 8
+toml_toi_da_so_nguyen_chap_nhan = 1
+
+[[so_do.toml_hong]]
+dau_vao = "lenh = [\"x\" (thiếu ])"
+ket_qua = "sai định dạng 'm.toml': TOML parse error at line 4, column 1; mã 2"
+[[so_do.toml_hong]]
+dau_vao = "thiếu doc"
+ket_qua = "TOML parse error (missing field); mã 2"
+[[so_do.toml_hong]]
+dau_vao = "doc = \"DO a b\""
+ket_qua = "cổng A: doc = \"DO a b\": cần \"ma_thoat\" hoặc \"DO <ten>\"; mã 2"
+[[so_do.toml_hong]]
+dau_vao = "doc = \"ma_thoat\" + toi_thieu = 1"
+ket_qua = "doc = \"ma_thoat\" không dùng toi_da/toi_thieu; mã 2"

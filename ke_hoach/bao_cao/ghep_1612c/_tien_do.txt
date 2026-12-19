@@ -1,0 +1,8 @@
+xuong-app exit=101 giay=119
+xuong-bang exit=0 giay=9
+xuong-ve exit=0 giay=97
+xuong-vai exit=0 giay=43
+xuong-toc exit=0 giay=30
+xuong-xuat exit=0 giay=24
+xuong-glb exit=0 giay=7
+XONG

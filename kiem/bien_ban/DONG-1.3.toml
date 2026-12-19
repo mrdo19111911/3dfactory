@@ -1,0 +1,58 @@
+id = "DONG-1.3"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = [
+  "crates/xuong-dong/src/xuong_don.rs (109 dong)",
+  "crates/xuong-dong/src/tay.rs (108 dong)",
+  "crates/xuong-dong/src/de_chan.rs (74 dong)",
+  "crates/xuong-dong/tests/xuong_don.rs (129), tay.rs (176), de_chan.rs (82)",
+]
+file_kiem = "crates/xuong-dong/tests/kiem_1_3.rs (294 dong, cua agent kiem, giu lai; 106 dong du lieu Python nhung trong file)"
+chat_luong = "Tot. Code ngan (3 file <= 109 dong, ham dai nhat ~25 dong), tach ro tang thuan f64 (q_don_thuan, dat_canh_tay_thuan, nam_tay_thuan, diem_de_thuan) va tang f32 ChuyenDong; khong todo!/panic!/unwrap trong src; Result<_, LoiDong> cho thieu xuong; hang so trung Python tung bit (goc_don/goc_lan lech 0). Test cua tac gia ro, co so golden o muc thuan f64 va qua f32."
+lenh = [
+  "md5sum bo_xuong/_dong_khop.py -> b0c0f3ec6c7283996b29c52ffb33b37a (khop de bai)",
+  "python (env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4) chay TRUC TIEP _dong_khop.goc_don/goc_lan/dat_canh_tay, _dong_tay.q_ha_tay/nam_tay, _dong_chan.mui_nghi/diem_de tren khung_nguoi_gia hat 0/1 (co ngon / khong ngon / thieu Shoulder+Toes), doi truc (x,y,z)->(x,z,-y), nhung so vao tests/kiem_1_3.rs",
+  "cargo test -p xuong-dong --test kiem_1_3 --test xuong_don --test tay --test de_chan -- --nocapture --test-threads=1",
+  "cargo test -p xuong-dong (dung o tests/khop.rs: 2 test cua DONG-1.2 do agent khac dang viet FAILED -- ngoai pham vi muc nay)",
+]
+
+[so_do]
+test_tac_gia = "xuong_don 4/4 qua + 2 ignored (cho Python chot); tay 4/4; de_chan 2/2"
+test_kiem = "7/7 qua (kiem_1_3)"
+goc_don_goc_lan_lech_python = 0.0                 # 13 cap (goc_nang, goc_nang_nghi), gom am, vuot tran, g<g0
+dat_canh_tay_vi_tri_the_gioi_m = 1.05e-7          # 64 ca: 4 khung x 2 ben x 8 q_tg (giơ 60/100/130/150/170 do + 3 ngau nhien) ; Shoulder?, UpperArm, LowerArm, Hand
+dat_canh_tay_xoay_the_gioi = 8.97e-8              # do lech xoay the gioi W*R0^T (C D C^T) cua Shoulder/UpperArm, khong phu thuoc roll
+huong_canh_tay_cuoi_do = 4.6e-6                   # tieu chuan 0,01 deg; so voi q_tg*d0, ca q_tg ngau nhien tu do
+q_ha_tay_lech_python = 9.1e-8                     # 8 do va 30 do, hai ben
+nam_tay_duoi_30_dot_ngon_m = 8.7e-8
+mui_nghi_diem_de_lech_python_m = 7.0e-9           # got/de/dau_ngon, 4 kieu khung; y = 0 chinh xac
+nhan_xet_nang_150 = "tay nang 150 deg: huong cuoi = q_tg trong 4.6e-6 deg (tac gia tu do 4.3e-6)"
+file_dai_nhat = 294
+
+ly_do = "Dat tieu chuan 'goc_don, q_ha_tay, nam_tay, diem_de lech Python < 1e-9 (thuan f64) va nang 150 deg +-0,01 deg'. Kiem doc lap: chay thang Python HIEN TAI (md5 b0c0f3ec) cho goc_don/goc_lan/dat_canh_tay/q_ha_tay/nam_tay/mui_nghi/diem_de roi so voi Rust qua khung_gia. Vi roll Rust (xorshift) khac numpy nen khong so quat cuc bo; chi so dai luong the gioi khong phu thuoc roll (vi tri dau/duoi xuong, do lech xoay the gioi, diem tiep dat): lech toi da 1e-7 (do khung f32), goc_don/goc_lan trung Python tung bit; huong canh tay cuoi dung q_tg trong 5e-6 do. Q identity -> cd khong doi; thieu UpperArm/LowerArm -> Err(ThieuXuong) va cd khong doi; q_tg NaN/0/khong chuan -> khong panic; nam_tay khung khong ngon khong doi. diem_de: thieu Foot -> Err, thieu Toes -> khong dau_ngon va de gan Foot. Luu y 'tinh f64 ep f32 o bien' dung: tang thuan nhan/tra f64, chi ep o khi ghi vao cd.xoay."
+
+loi_chan = []
+loi_khong_chan = [
+  "xuong_don.rs:111 dat_canh_tay: q_tg NaN hoac q rong (0,0,0,0) khong bi tu choi -- q_xoay chuan hoa (chia 0) roi ghi NaN vao cd.xoay, Ok(()). Khong panic; Python cung vay. De xuat: tra ThamSoSai neu q_tg khong huu han.",
+  "tay.rs:98-108 nam_tay: thieu LowerArm/Hand thi im lang khong lam gi (Python nem loi) -- da ghi trong doc; chu ky ham khong tra Result nen khong bao duoc cho noi goi.",
+  "tests/xuong_don.rs:32,53 (2 test vang_* `#[ignore = \"cho Python chot\"]`): tinh trang da biet, KHONG tinh la truot. Python da chot (md5 b0c0f3ec) nen can sinh lai vai_chot_sau.npz roi bo ignore; kiem_1_3.rs da phu 2 test do bang so Python hien tai (goc_don/goc_lan + dat_canh_tay co Shoulder).",
+  "Luu y chuyen giao: cargo test -p xuong-dong hien do o tests/khop.rs (bat_bien_phep_cung, qua_chi_thang_hai_phia_van_chinh_xac_va_muot) -- cua DONG-1.2, khong thuoc muc nay.",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong --test kiem_1_3 --test xuong_don --test tay --test de_chan -- --nocapture --test-threads=1
+de_chan: 2 passed; kiem_1_3: 7 passed
+  dat_canh_tay vs Python: vi tri 1.05029388297595e-7 m, xoay the gioi 8.973982906779199e-8, huong canh tay cuoi 4.597711793052988e-6 deg (64 ca)
+  mui_nghi/diem_de lech Python max = 6.9571727268069594e-9 m
+  goc_don/goc_lan lech Python max = 0e0
+  q_ha_tay lech Python max = 9.075635999666876e-8
+  nam_tay: duoi 30 dot ngon lech Python max = 8.70557873566824e-8 m
+tay: 4 passed; xuong_don: 4 passed, 2 ignored
+"""
+
+[sua_sau_kiem]
+ngay = "2026-12-11"
+da_het = "xuong_don.rs: q_tg NaN / (0,0,0,0) nay tra Err(ThamSoSai) va cd KHONG doi (kiem_1_3.rs::xuong_thieu_va_ca_xau da khoa bang assert matches!(Err(ThamSoSai)) + assert_eq cd)."
+con_lai = "tay.rs nam_tay van im lang khi thieu LowerArm/Hand (chu ky khong tra Result); 2 test vang_* vai van #[ignore] cho golden Python chot."
+kiem_lai = "7/7 kiem_1_3 xanh nguyen nguong (vi tri 1.05e-7 m, huong canh tay 4.6e-6 deg, ...): dau vao hop le cho ket qua nhu truoc."

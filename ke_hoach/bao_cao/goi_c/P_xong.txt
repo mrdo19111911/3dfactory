@@ -1,0 +1,7 @@
+P (§2 xuong-tien-trinh + xuong-cli) — XONG
+Tệp sửa (dòng): tien_trinh.rs 131, chay.rs 116, lib.rs 62, tim.rs 62 (mới, dời từ kho.rs), tests/huy.rs 78 (mới), xuong-cli/src/kho.rs 79. Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_c/.
+Chữ ký công khai: pub const DA_HUY: &str = "đã huỷ"; PluginTienTrinh::chay_huy(&self,&str,&YeuCau,&AtomicBool)->Result<KetQua,Loi>; pub use tim::tim_plugins (chữ ký đúng §2).
+Cách làm: tien_trinh::chay nhận thêm &AtomicBool, xét trong vòng try_wait 15 ms; cờ bật sẵn ⇒ không spawn; DauRa có thêm trường huy; ket_luan trả ChayLoi(DA_HUY) trước mọi nhánh khác. Plugin::chay = chay_huy với AtomicBool::new(false).
+xuong-cli: kho.rs có `pub use xuong_tien_trinh::tim_plugins;` nên ung_dung.rs gọi kho::tim_plugins không đổi. tuyet_doi GIỮ ở kho.rs (tim_viewer + 5 tệp khác dùng), tim.rs có bản riêng private. Test tim_plugins dời sang tim.rs; kho.rs còn test tim_viewer, kho_luon_co_gia. `use std::fs` của kho.rs chuyển vào mod test (hết dùng ở mã thường). CHƯA biên dịch xuong-cli (theo luật).
+Test (cargo test --offline -p xuong-tien-trinh --profile thu): unit 5 pass; chay 8 pass; huy 3 pass; nap 5 pass; the_cho 6 pass; doc 0. Dòng nguyên văn: "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.98s" (huy.rs). Không có warning.
+Lệch §2: không. CẦN MAIN: không (kiểm xuong-cli ở lượt test chung).

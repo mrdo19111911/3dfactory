@@ -1,0 +1,54 @@
+id = "LOI-3.3"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 2"
+lenh = [
+  "XUONG_VANG=<scratchpad>/v2/a python xuong/vang_py/sinh_loi.py   (cwd D:\\single-person-v4; env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4)",
+  "XUONG_VANG=<scratchpad>/v2/b python xuong/vang_py/sinh_loi.py   (lần 2, thư mục tạm khác)",
+  "md5sum <tạm a>/loi/* <tạm b>/loi/* xuong/vang/loi/*",
+  "python <scratchpad>/v2/fk.py xuong/vang/loi/gia_fk.npz xuong/vang/loi/antonia_fk.npz   (FK + LBS numpy thuần của người kiểm, chỉ từ vao.*)",
+  "python <scratchpad>/v2/prov.py   (băm lại mọi tep_nguon; chạy từng ca `sinh_loi.py --mot <ca>` qua runpy + audit hook 'open' rồi so sys.modules với tep_nguon; kiểm bo_xuong.phu/_phu_*/ghep không nạp; đối chiếu KHOA.md với shape/dtype thật)",
+]
+ly_do = "Đạt mọi tiêu chí. Hai lần sinh vào hai thư mục tạm cho 4 npz + KHOA.md trùng byte với nhau và với file thật (md5 giống hệt). Mỗi lần chạy 3,0–3,9 s, tổng 7,300 MB. `_mo_ta` có lenh, ngay (chỉ ngày), tep_nguon; băm lại 42 mục, tất cả khớp file hiện tại. Danh sách tep_nguon bằng đúng tập module bo_xuong/newcharmorph/vang_py đo được trong sys.modules, không thiếu module nào. Không nạp phu/_phu_*/ghep. Dữ liệu chỉ mở antonia_e.npz. FK/LBS người kiểm tự viết lệch tối đa 4,9e-15. KHOA.md: 74 cặp (file, khoá) khớp shape và dtype 100 %. Ba lỗi vòng 1 đã được sửa."
+loi = []
+ghi_chu = """
+- Chi tiết đo:
+  - Ở cả 4 ca, tep_nguon chứa đúng các module đo được trong sys.modules.
+  - Có hai mục được thêm có chủ ý, không phải lỗi:
+    - sinh_loi.py: chính script chạy, có trong mọi ca;
+    - bo_xuong/ghep.py: chỉ được băm vì file này định nghĩa đường dẫn nguồn mặc định, không được import. Đã kiểm ghep.nap_nguon(None) trỏ newcharmorph/du_lieu/antonia_e.npz.
+- Cách nhân nút gạt: ra.dinh của gia_fk khớp 6,7e-16 khi tính `float32(giá_trị)·delta` ở f32, đúng như KHOA.md mô tả. Nếu nhân ở f64 thì lệch 1,3e-9. Rust nên làm theo đúng mô tả f32 trong KHOA.md, vì so với ngưỡng 1e-9 thì cách nhân f64 vừa vượt ngưỡng.
+- Trùng byte chỉ được bảo đảm trong cùng ngày, vì `_mo_ta.ngay` là ngày chạy; KHOA.md đã ghi rõ điều này. Thư mục thật xuong/vang/loi không bị lần chạy kiểm ghi vào: mtime vẫn là 14:15.
+- Các file đều ≤ 125 dòng: sinh_loi.py 125, _sinh_loi_fk.py 120.
+"""
+
+[so_do]
+thoi_gian_that_s = [3.0, 3.9]
+so_file = 4
+tong_MB = 7.300
+md5_lan1_lan2_that_trung = true
+md5 = { toan = "6062614178f45f35d848f7e1db785070", da_cat = "cc80b23e4856e91dea8abd59c63ea2e7", gia_fk = "b11c6f12be5e0ae8d7f49ca519797c47", antonia_fk = "d0b36552f55ce901dbe2c0c6dd6ab9f9", KHOA_md = "84deae2f310d36729fe03deadfa0f154" }
+so_tep_nguon = { toan = 5, da_cat = 10, gia_fk = 9, antonia_fk = 18 }
+tep_nguon_lech_bam = 0
+module_nap_thieu_trong_mo_ta = 0
+phu_ghep_bi_import = false
+tep_du_lieu_mo = ["newcharmorph/du_lieu/antonia_e.npz"]
+fk_doc_lap_lech_max = { gia_the_gioi = 3.3e-16, gia_ma_tran_da = 6.7e-16, gia_dinh = 6.7e-16, gia_dinh_khong_hinh = 6.7e-16, gia_nghi_cuc_bo_t = 0.0, antonia_the_gioi = 3.7e-15, antonia_ma_tran_da = 4.9e-15, antonia_dinh = 1.6e-15, antonia_nghi_cuc_bo_t = 0.0 }
+gia_dinh_neu_nhan_f64 = 1.3e-9
+tong_trong_so_lech_max = { gia = 3.0e-8, antonia = 4.5e-8 }
+antonia_F_B_N = "5, 54, 36030"
+antonia_xuong_moi_dinh_max = 6
+KHOA_cap_doi_chieu = 74
+KHOA_sai_khac = 0
+numpy = "2.5.5"
+
+[vong_1]
+ket_luan = "truot"
+tom_tat = "Mảng golden đúng và trùng bit, nhưng truy nguồn hỏng."
+loi = [
+  "_mo_ta.tep_nguon của da_cat, gia_fk và antonia_fk ghi sha256 của chung.py cũ (d900d092…), không khớp file hiện tại.",
+  "tep_nguon thiếu các module thực sự được nạp: bo_xuong/__init__, _kieu_tep, kieu, và newcharmorph/{__init__, kho_tep, may_numpy, _may_numpy_hinh, kieu}.",
+  "Cách lách lenh → lenh_sinh và bỏ ngay làm _mo_ta đổi theo giờ chạy, nên hai lần chạy khác byte.",
+]
+da_sua_vong_2 = "Cả 3 lỗi đã được sửa. tep_nguon được lấy tự động từ sys.modules, mỗi ca chạy trong một tiến trình riêng. ngay chỉ ghi ngày và giữ lenh. Golden được sinh lại với chung.py hiện tại."

@@ -1,0 +1,20 @@
+id = "LOI-NGUON-bo-code-2026-12-14"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "Bỏ code thừa trong xuong-nguon/src/{doi_truc.rs,tu_the_ncm_vang.rs}"
+lenh = [
+  "cargo check -p xuong-nguon --all-targets",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon",
+  "cargo run -p xuong-kiem -- cong --mien loi; cong --mien nguon; bien-ban",
+]
+ket_luan_chi_tiet = """
+ĐẠT. Diff (bỏ CR) với sao lưu: doi_truc.rs chỉ bỏ huong_nguoc_d và huong_nguoc (mỗi hàm 3 dòng); tu_the_ncm_vang.rs chỉ bỏ bản phang lặp và thêm use crate::khung_luat::vang::phang. Không assert/ngưỡng/tên test/#[path]/#[ignore]/#[cfg] nào đổi. Thân phang hai bản y hệt: v.iter().flat_map(|p| p.to_array()).collect() (khác tên tham số ds/v, cùng kiểu &[DVec3] -> Vec<f64>; bản pub(crate) ở khung_luat_vang.rs:26). Grep huong_nguoc trong crates/, kiem/cong, vang_py: 0 kết quả.
+Số dòng (đếm theo split, tính cả dòng cuối rỗng): 143->137 và 112->109, khớp 142->136 và 111->108, tổng bỏ 9.
+mtime > 18:00 trong 5 crate miền: chỉ doc_mat_vang, doc_ncm_thu, tham_so_thu, thanh_vang, do_thoi_gian (đợt trước) + xuong-vang goc.rs, lib.rs + 2 file đợt này. Không file lạ.
+check --all-targets qua; clippy -D warnings sạch; test xuong-nguon 94 passed / 0 failed / 4 ignored, không BỎ QUA.
+Cổng: loi 22/22 ĐẠT (đọc từng dòng); nguon 22/22 ĐẠT (đọc từng dòng, gồm NGUON-6.1, 6.2, 6.3). bien-ban 346 đọc được, 0 file hỏng.
+Ghi chú ngoài phạm vi: cảnh báo cargo 'unused dependency xuong-vang' ở xuong-kiem/Cargo.toml:15 (không phải do đợt này, không ảnh hưởng kết quả).
+"""

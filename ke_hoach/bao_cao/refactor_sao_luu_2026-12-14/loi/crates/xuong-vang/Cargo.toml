@@ -1,0 +1,9 @@
+[package]
+name = "xuong-vang"
+version.workspace = true
+edition.workspace = true
+description = "Ca vàng: so kết quả Rust với đáp án (golden) do Python sinh — chỉ dùng làm dev-dependency"
+
+[dependencies]
+xuong-npz.workspace = true
+glam.workspace = true

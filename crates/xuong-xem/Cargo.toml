@@ -1,0 +1,27 @@
+[package]
+name = "xuong-xem"
+version = "0.1.0"
+edition = "2021"
+description = "Cửa sổ xem 3D của app xuong: gắn da bằng CPU, không giới hạn số xương mỗi đỉnh"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "xuong-xem"
+path = "src/main.rs"
+
+[dependencies]
+bytemuck = "1.25.2"
+egui = "0.38.0"
+egui-wgpu = "0.38.0"
+egui-winit = "0.38.0"
+glam = { version = "0.34.3", features = ["bytemuck"] }
+gltf = "1.4.1"
+pollster = "1.0.3"
+wgpu = "30"
+winit = "0.30.13"
+# Kiểu lõi dùng chung (Trs, Da, Hinh, HoatAnh, KenhXuong, TuThe) — KIEN_TRUC §6.
+xuong-kieu = { path = "../xuong-kieu" }
+# Bộ ghi PNG thật cho ảnh chụp (XUONG_XEM_CHUP=*.png).
+xuong-anh = { path = "../xuong-anh" }

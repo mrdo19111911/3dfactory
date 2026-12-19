@@ -1,0 +1,48 @@
+id = "NGUON-5.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "python -I <scratchpad>/kiem_n21/k_doi_truc.py D:/single-person-v4/xuong/vang/nguon   (numpy của người kiểm, không import bo_xuong; env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8)",
+  "python -I <scratchpad>/kiem_n21/k_goc_xoay.py D:/single-person-v4/xuong/vang/nguon k_doi_truc.py   (thêm xoay ngẫu nhiên ở xương gốc, golden không có ca này)",
+]
+ly_do = "Code đúng công thức: C = from_cols(X, −Z, Y) = [[1,0,0],[0,0,1],[0,−1,0]], det 1; điểm/hướng (x,z,−y); nghi' = C4·nghi; nghịch gắn ·C4ᵀ; quat thế giới (x,z,−y,w); ChuyenDong chỉ đổi tinh_tien của xương cha None, xoay/hình giữ. Golden tự nhất quán (numpy độc lập, lệch 0 ở mọi khoá đổi trục). Test Rust có so thật với bx_ky_vong.npz (không tự so): đỉnh 5.90e-8, nghi 4.77e-8, delta 0 (đúng từng bit), tinh_tien 3.26e-9, xoay 2.58e-8, FK 2.03e-7, LBS 3.67e-7 — dưới VI_TRI_M 2e-5. Có ca gốc lệch tâm; xoay khác đơn vị ở xương con, ở xương gốc người kiểm thử thêm (lệch 0)."
+loi = []
+ghi_chu = """
+Kết quả lệnh nguyên văn (lần chạy 15:09):
+- `bx: dinh 5.90e-8 nghi 4.77e-8 delta 0.00e0 tinh_tien 3.26e-9 xoay 2.58e-8 fk 2.03e-7 lbs 3.67e-7`
+- `test doi_truc::thu::{c_truc_chuan_det_mot, huong_co_ban, trung_chung_py, quat_trung_ma_tran, khu_hoi, lbs_giao_hoan, vang::vang_bx_ky_vong} ... ok`
+- `test result: ok. 9 passed; 0 failed; 0 ignored` ; clippy `Finished …` EXIT=0.
+
+Numpy độc lập (k_doi_truc.py), golden bx_* (gia: 4 xương, 300 đỉnh, 16 khung):
+- ra.nv.dinh vs C·dinh 0; ra.nv.khung.nghi vs C4·nghi 0; delta nút gạt 0; tam/cha/dai/da trùng.
+- ra.cd.xoay vs xoay vào 0 (giữ nguyên); tinh_tien gốc vs C·t 0; tinh_tien xương khác (cang_tay có t ≠ 0) giữ nguyên, lệch 0.
+- FK tự viết (cục bộ = nghỉ-so-với-cha ∘ xoay, t = t_nghỉ + tinh_tien) ở hệ glTF vs C4·FK hệ Python: 0; vs ra.fk.the_gioi 4.4e-16.
+- LBS tự viết (nút gạt cộng trước) vs ra.fk.dinh 1.3e-9 (nút gạt f32).
+- Gốc lệch tâm: đầu xương goc = (−0.1, 0, 1.2), ma trận nghỉ mọi xương có xoay ≠ I. Xoay chuyển động ≠ I ở cang_tay (tới 1.56 rad) và ban_tay (1.04 rad), NHƯNG ở xương gốc golden chỉ có xoay đơn vị.
+- Người kiểm thêm quat ngẫu nhiên ở xương gốc mọi khung: luật 'xoay giữ, chỉ tinh_tien gốc đổi' vẫn giao hoán, lệch 0.0.
+
+Chất lượng test:
+- vang_bx_ky_vong so thật với golden Python (đọc bx_nhan_vat/bx_chuyen_dong hệ Python → doi_truc → so bx_ky_vong). Không tự so.
+- Ngưỡng tự đặt chặt hơn xuong-vang: đổi trục ≤ 1e-6, FK/LBS ≤ 1e-5 (VI_TRI_M = 2e-5); delta = 0 tuyệt đối. Hợp lý: đổi trục chỉ hoán vị + đổi dấu, lệch chỉ do ép f32.
+- khu_hoi (1000 ca, f32 đúng từng bit), quat_trung_ma_tran (quat' ↔ C·R·Cᵀ), lbs_giao_hoan (tiêu chí 01 §5: LBS(đổi nv, đổi cd) = đổi(LBS) ≤ 1e-5, có xoay + tịnh tiến ở gốc) là test tính chất, Rust với Rust — đúng ý tiêu chí.
+
+Đề nghị (không chặn):
+- Hàm `lech()` ở doi_truc_vang.rs dùng zip nên KHÔNG bắt sai độ dài (Rust trả thiếu phần tử vẫn qua). Nên assert_eq độ dài trước khi so.
+- Test không dùng `xuong_vang::nap/BaoCao` (tự mở npz, không in bảng); nên chuyển sang xuong-vang để thống nhất cách báo 'BỎ QUA' và bảng kết quả.
+- Đường `nghich_gan` (·C4ᵀ) không có golden lẫn test (bx không có nghich_gan, người giả lõi cũng None). Công thức đúng về toán (nghịch của C4·M là M⁻¹·C4ᵀ); nên thêm một ca unit test.
+- Golden bx không có xoay ≠ I ở xương gốc; đã kiểm thay bằng numpy, có thể thêm vào sinh_nguon_khung.py lần sau.
+"""
+
+[so_do]
+rust_vs_golden = { dinh = 5.90e-8, nghi = 4.77e-8, delta = 0.0, tinh_tien = 3.26e-9, xoay = 2.58e-8, fk = 2.03e-7, lbs = 3.67e-7 }
+nguong_test = { doi_truc = 1e-6, fk_lbs = 1e-5, delta = 0.0 }
+numpy_doc_lap = { dinh = 0.0, nghi = 0.0, delta = 0.0, xoay_giu = 0.0, tt_goc = 0.0, tt_khac_giu = 0.0, fk_giao_hoan = 0.0, fk_vs_golden = 4.4e-16, lbs_vs_golden = 1.3e-9, fk_giao_hoan_goc_xoay_ngau_nhien = 0.0 }
+C_det = 1.0
+goc_lech_tam = [-0.1, 0.0, 1.2]
+xoay_cd_max_rad = { goc = 0.0, canh_tay = 0.0, cang_tay = 1.562, ban_tay = 1.041 }
+cargo_test = "test result: ok. 9 passed; 0 failed; EXIT 0"
+cargo_clippy = "EXIT 0"

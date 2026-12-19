@@ -1,0 +1,152 @@
+# Cổng miền NGUỒN (LOI-99.1). Chạy: `cargo run -p xuong-kiem -- cong --mien nguon` (cwd = xuong/).
+# Định dạng: crates/xuong-kiem/src/doc_toml.rs. Mỗi mục đúng 1 cổng (id = ID mục).
+# Chỉ khai mục đã có biên bản ĐẠT trong kiem/bien_ban/NGUON-*.toml.
+# NGUON-1.1, NGUON-1.2 (crate xuong-npz, miền LÕI theo 00_subchat.md) nằm trong loi.toml.
+# Mọi mục NGUON-2.x … 7.2 đã khai, kể cả NGUON-6.3 (golden bắt buộc cho xuong-npz + xuong-nguon, rồi bảng ms
+# tổng `tests/do_thoi_gian.rs`). Tiêu chí 6.3 không đòi đáp án Python cho mốc thân (NGUON-7.2 kiểm bằng luật).
+#
+# Ghi chú cách viết: như loi.toml — XUONG_VANG_BAT_BUOC=1 đặt qua `cmd /C "set ...&& ..."` vì `[[cong]]` chưa có
+# ô `env`; cổng đo thời gian chạy test `#[ignore] do_*` ở --release (test tự assert ngưỡng ms);
+# cổng Python sinh lại golden vào %TEMP%\xuong_cong_vang (không ghi đè xuong/vang/) rồi `fc /b` so byte với đĩa.
+
+[[cong]]
+id = "NGUON-2.1"
+mo_ta = "khung crate xuong-nguon: check + clippy -D warnings"
+lenh = ["cmd", "/C", "cargo check -p xuong-nguon && cargo clippy -p xuong-nguon --all-targets -- -D warnings"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "NGUON-2.2"
+mo_ta = "doc_ncm.rs: đếm antonia, lỗi định dạng; nạp antonia_e ≤ 300 ms (release)"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- doc_ncm:: && cargo test --release -p xuong-nguon --lib -- --ignored do_nap_antonia_e"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "NGUON-2.3"
+mo_ta = "tham_so.rs: 9 file json, khứ hồi, không ghi đè, golden tham_so"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- tham_so::thu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-2.4"
+mo_ta = "doc_bo_xuong.rs: golden bx_nhan_vat / bx_chuyen_dong bắt buộc"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- doc_bo_xuong::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-2.5"
+mo_ta = "gia.rs: NcmNhanVat giả qua MayHinh + dung, trùng golden từng bit"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- gia::thu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-3.1"
+mo_ta = "thanh.rs: golden trong_so bắt buộc (≤ 1e-12)"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- thanh::thu thanh::vang --skip hinh_tu_thanh"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-3.2"
+mo_ta = "may.rs: golden luoi_nghi bắt buộc; dat_thanh ≤ 1 ms, dat_tham_so ≤ 40 ms (release)"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- may::thu may::vang && cargo test --release -p xuong-nguon --lib -- --ignored do_may_antonia"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "NGUON-3.3"
+mo_ta = "khop.rs + tu_the_ncm.rs: golden tu_the bắt buộc; dat_tu_the ≤ 25 ms (release)"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- tu_the_ncm:: && cargo test --release -p xuong-nguon --lib -- --ignored do_tu_the_antonia"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "NGUON-3.4"
+mo_ta = "may_trait.rs: MayHinh qua dyn MayHinhNguoi, thanh_doi_xuong, golden Antonia"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- may_trait::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-4.1"
+mo_ta = "ten_vrm.rs: golden ten_vrm bắt buộc"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- ten_vrm::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-4.2"
+mo_ta = "khung_luat.rs: golden khung (thu_tu, dau/duoi) bắt buộc"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- khung_luat::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-4.3"
+mo_ta = "khung_truc.rs: golden khung (Antonia + 4 ca suy biến) bắt buộc"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- khung_truc::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-4.4"
+mo_ta = "da_csr.rs: golden da (K 0/4/8) bắt buộc"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- da_csr::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-4.5"
+mo_ta = "dung.rs: golden dung bắt buộc; dung Antonia ≤ 150 ms (release)"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- dung::thu dung::vang && cargo test --release -p xuong-nguon --lib -- --ignored do_dung_antonia"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "NGUON-4.6"
+mo_ta = "tu_the_doi.rs: lbs so dat_tu_the ≤ 2e-5 m, tên lạ → lỗi; golden tu_the_doi bắt buộc"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- tu_the_doi::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-5.1"
+mo_ta = "doi_truc.rs: C trực chuẩn, khứ hồi, LBS giao hoán; golden bx_ky_vong bắt buộc"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- doi_truc::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-5.2"
+mo_ta = "hinh_tu_thanh.rs: DON = Σ delta, DUONG/AM tách, TO_HOP → lỗi"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- hinh_tu_thanh::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-6.1"
+mo_ta = "sinh_nguon_hinh.py chạy lại vào %TEMP%; 4 npz khớp xuong/vang/nguon (so_vang.py: từng byte dữ liệu, bỏ trường ngay của _mo_ta)"
+lenh = ["cmd", "/C", 'set PYTHONIOENCODING=utf-8&& set OPENBLAS_NUM_THREADS=1&& set PYTHONPATH=%CD%&& set SP4_GOC=%CD%&& set XUONG_VANG=%TEMP%\xuong_cong_vang\nguon_61&& python xuong\vang_py\sinh_nguon_hinh.py && python xuong\vang_py\so_vang.py %TEMP%\xuong_cong_vang\nguon_61\nguon xuong\vang\nguon npz_tom_tat.npz trong_so.npz luoi_nghi.npz tu_the.npz']
+doc = "ma_thoat"
+qua_gio_giay = 300
+thu_muc = ".."
+
+[[cong]]
+id = "NGUON-6.2"
+mo_ta = "sinh_nguon_khung.py chạy lại vào %TEMP%; 8 npz khớp xuong/vang/nguon (so_vang.py: từng byte dữ liệu, bỏ trường ngay của _mo_ta)"
+lenh = ["cmd", "/C", 'set PYTHONIOENCODING=utf-8&& set OPENBLAS_NUM_THREADS=1&& set PYTHONPATH=%CD%&& set SP4_GOC=%CD%&& set XUONG_VANG=%TEMP%\xuong_cong_vang\nguon_62&& python xuong\vang_py\sinh_nguon_khung.py && python xuong\vang_py\so_vang.py %TEMP%\xuong_cong_vang\nguon_62\nguon xuong\vang\nguon ten_vrm.npz khung.npz da.npz dung.npz bx_nhan_vat.npz bx_chuyen_dong.npz bx_ky_vong.npz tu_the_doi.npz']
+doc = "ma_thoat"
+qua_gio_giay = 360
+thu_muc = ".."
+
+[[cong]]
+id = "NGUON-7.1"
+mo_ta = "doc_mat.rs: 33/93/48, golden mat_* bắt buộc, mỗi tam giác đúng 1 nhóm"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- doc_mat::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "NGUON-6.3"
+mo_ta = "golden bắt buộc xuong-npz + xuong-nguon; bảng ms tổng NGUỒN (release, mọi trần ms đạt)"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-npz -p xuong-nguon && cargo test --release -p xuong-npz -p xuong-nguon -- --ignored do_"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "NGUON-7.2"
+mo_ta = "moc_than.rs: 13 mốc thân trên da, đối xứng; eo/hông đúng giải phẫu (cắt lưới ngang) trên Antonia + thân tổng hợp"
+lenh = ["cmd", "/C", "set XUONG_VANG_BAT_BUOC=1&& cargo test -p xuong-nguon --lib -- moc_than::"]
+doc = "ma_thoat"

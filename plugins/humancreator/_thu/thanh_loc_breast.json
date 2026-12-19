@@ -1,0 +1,232 @@
+{
+ "dinh_dang": "humancreator.thanh",
+ "phien_ban": 1,
+ "du_lieu": "D:/single-person-v4/newcharmorph/du_lieu/antonia_e.npz",
+ "nhan_vat": "Antonia",
+ "loc": "breast",
+ "tong_so_thanh": 709,
+ "so_thanh": 27,
+ "so_nhom": 2,
+ "nhom": {
+  "Breast": 26,
+  "PBM-breasts-classic": 1
+ },
+ "thanh": [
+  {
+   "ten": "Breast big left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast big right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast big",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast diameter left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast diameter right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast diameter",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast droop left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast droop right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast droop",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast flat",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast hang adjust left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast hang adjust right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast hang adjust to bottom",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast hang adjust to top",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast hang forward",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast implant",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast lower move up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast move down left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast move down right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast move down",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast move to inside",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast move to outside",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast move up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast small",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast turn up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast upper move down",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "PBM-breasts-classic",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "PBM-breasts-classic",
+   "nguon": "charmorph"
+  }
+ ]
+}

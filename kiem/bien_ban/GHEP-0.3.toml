@@ -1,0 +1,56 @@
+id = "GHEP-0.3"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 2"
+lenh = [
+  "python xuong/vang_py/kiem_chot.py   (cwd D:\\single-person-v4, SP4_GOC=D:\\single-person-v4)",
+  "python <scratchpad>/v2/g03.py   (người kiểm tự đọc bảng: kiểm md5 + sha256 từng dòng; băm 27 mẫu ngẫu nhiên, seed 20261211, gồm 2 file antonia_*.npz, và băm lại sha256 toàn bộ 102 file; so glob bo_xuong/*.py cấp 1 và newcharmorph/{cấp 1, loi, nap} với bảng; nhóm CHỐT SAU; tep_nguon .py của 4 golden lõi; thử đột biến trên bản sao bảng trong thư mục tạm)",
+  "python -m pytest -q -p no:cacheprovider bo_xuong/tests   (OPENBLAS_NUM_THREADS=1 PYTHONPATH=D:/single-person-v4)",
+]
+ly_do = "Đạt. Cả 102/102 dòng đều có md5 và sha256. Bảng có 47 file bo_xuong/*.py cấp 1, đúng bằng số file thật, không thiếu không thừa (_phu_do.py đã có). newcharmorph có 21 + 7 + 7 file, đủ cả. Nhóm CHỐT SAU gồm đúng phu.py, 13 file _phu_* và ba file _dong_khop/_thu/_di. Băm lại toàn bộ bảng: chỉ có bo_xuong/_dong_khop.py lệch; file này thuộc nhóm CHỐT SAU, được sửa lúc 14:18:23, sau khi chốt, nên không tính là lỗi. Mọi file .py trong tep_nguon của 4 golden lõi (ngoài vang_py) có trong bảng với sha256 trùng. Thử đột biến trên bản sao bảng: sửa md5 thì LECH và in tên file; bỏ một dòng .py thì báo FILE MỚI và LECH. kiem_chot.py in OK, mã thoát 0. pytest qua 152/153; test hỏng duy nhất là test của _dong_khop.truc_ban_le, file CHỐT SAU đang được sửa (xem ghi_chu)."
+loi = []
+ghi_chu = """
+- Test pytest hỏng: test_dong_khuyu.py::test_truc_ban_le_tu_mat_phang_va_du_phong. Trục bản lề lệch 0,008 so với ngưỡng 1e-9.
+  - Test này gọi bo_xuong._dong_khop.truc_ban_le.
+  - _dong_khop.py thuộc nhóm CHỐT SAU và được sửa lúc 14:18:23, sau khi bảng chốt (kiem_chot cũng báo md5 đổi).
+  - Ở vòng 1, cùng bộ test này qua 153/153.
+  - Người kiểm không có bản _dong_khop.py tại thời điểm chốt để chạy lại, nên chưa chứng minh trực tiếp được bản đó qua test.
+  - Khuyến nghị: nhóm đang sửa _dong_khop phải làm test này qua lại trước khi chốt lại nhóm CHỐT SAU. Khi chốt lại thì cần chạy lại pytest bo_xuong.
+- kiem_chot chỉ dò "file mới" với .py trong vùng phủ. Nếu bỏ dòng newcharmorph/du_lieu/antonia_e.npz khỏi bảng thì kiem_chot vẫn in OK. Khuyến nghị: thêm danh sách dữ liệu bắt buộc (ít nhất antonia_d.npz, antonia_e.npz) để thiếu dòng nào thì LECH.
+- Sửa riêng sha256, giữ nguyên md5, cũng bị bắt: kiem_chot báo "ĐỔI sha256" và LECH.
+- Mẫu ngẫu nhiên khớp 26/27; mẫu không khớp duy nhất là _dong_khop.py (CHỐT SAU). Băm toàn bảng cho cùng kết quả.
+"""
+
+[so_do]
+kiem_chot_dong_cuoi = "OK"
+kiem_chot_ma_thoat = 0
+kiem_chot_so_file = 102
+kiem_chot_chot = 85
+kiem_chot_chot_sau = 17
+kiem_chot_lech_chot = 0
+kiem_chot_file_moi = 0
+kiem_chot_lech_chot_sau = 1
+dong_co_md5_va_sha256 = 102
+tong_dong_bang = 102
+mau_bam_tu_do = 27
+mau_bam_khop = 26
+mau_khong_khop = ["bo_xuong/_dong_khop.py (CHỐT SAU)"]
+toan_bang_lech_sha256 = ["bo_xuong/_dong_khop.py (CHỐT SAU)"]
+bo_xuong_cap1_thuc_te = 47
+bo_xuong_trong_bang = 47
+newcharmorph_py = { cap1 = 21, loi = 7, nap = 7, thieu = 0 }
+chot_sau_dung_nhom = true
+golden_loi_tep_py_ngoai_bang_hoac_lech = 0
+dot_bien = { sua_md5_dong_hoc = "LECH, in rõ file", sua_sha256_dong_tay = "LECH", bo_dong_gia_py = "FILE MỚI + LECH", bo_dong_phu_ve_py = "FILE MỚI + LECH", bo_dong_antonia_e_npz = "OK (không bắt)" }
+pytest_bo_xuong = "152 passed, 1 failed (test_dong_khuyu::test_truc_ban_le_tu_mat_phang_va_du_phong — _dong_khop.py CHỐT SAU đang sửa), 33 s"
+
+[vong_1]
+ket_luan = "truot"
+tom_tat = "Mẫu băm khớp 20/20 và pytest qua 153/153, nhưng bảng chưa đủ."
+loi = [
+  "Thiếu bo_xuong/_phu_do.py trong bảng §1 (bảng có 46 file, thực tế 47).",
+  "kiem_chot.py không phát hiện được file .py mới chưa vào bảng.",
+  "Chỉ 2/92 dòng có sha256.",
+]
+da_sua_vong_2 = "Cả 3 lỗi đã được sửa. Bảng có 47 file và _phu_do ở trạng thái CHỐT SAU. kiem_chot so glob vùng phủ và báo FILE MỚI là LECH. Cả 102 dòng có sha256. Nhóm CHỐT SAU được mở rộng thêm _dong_khop/_thu/_di."

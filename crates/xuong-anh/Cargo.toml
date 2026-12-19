@@ -1,0 +1,9 @@
+[package]
+name = "xuong-anh"
+version.workspace = true
+edition.workspace = true
+description = "Ảnh PNG/BMP/PPM đọc–ghi, so hai ảnh, mipmap CPU"
+
+[dependencies]
+xuong-kieu.workspace = true
+png = "0.18.1"

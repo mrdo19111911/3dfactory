@@ -1,0 +1,35 @@
+[package]
+name = "xuong-ve"
+version.workspace = true
+edition.workspace = true
+description = "Bộ vẽ tổng quát (wgpu): lưới, vật liệu, đèn, bóng, máy quay, chọn, gizmo — không biết nhân vật là gì"
+
+[dependencies]
+xuong-kieu.workspace = true
+xuong-anh = { path = "../xuong-anh" }
+bytemuck = "1.25.2"
+egui = "0.38.0"
+egui-wgpu = "0.38.0"
+egui-winit = "0.38.0"
+glam = { version = "0.34.3", features = ["bytemuck"] }
+pollster = "1.0.3"
+wgpu = "30"
+winit = "0.30.13"
+
+[features]
+# Gắn da bằng GPU compute (XEM-8.3), mã ở src/gpu_da/.
+gpu = []
+
+[dev-dependencies]
+# CHỈ cho `examples/so_cu.rs`: chụp lại 4 ảnh chuẩn XEM-1.1 bằng nhân vật của crate cũ.
+xuong-xem = { path = "../xuong-xem" }
+
+# Trùng tên `thu_ve` của xuong-xem sẽ ghi đè cùng target/debug/examples/thu_ve.exe → đặt tên khác.
+[[example]]
+name = "thu_canh"
+path = "examples/thu_ve.rs"
+
+# Đo khung/giây trong cửa sổ ẩn (XEM-8.1/8.4): cần luồng chính cho winit → không dùng bộ chạy test.
+[[test]]
+name = "do_khung"
+harness = false

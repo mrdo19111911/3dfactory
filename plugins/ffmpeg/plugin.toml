@@ -1,0 +1,15 @@
+ten = "ffmpeg"
+mo_ta = "ghép dãy ảnh anh_00001.png… (quay của xuong-ve, XEM-7.2) thành video bằng ffmpeg NGOÀI có sẵn trên máy (không tải về)"
+# XUONG_FFMPEG = đường dẫn ffmpeg; không đặt thì tìm `ffmpeg` trong PATH. Không có → lỗi "không chạy được".
+chuong_trinh = "${env:XUONG_FFMPEG|ffmpeg}"
+qua_gio_giay = 600
+
+[[lenh]]
+ten = "ghep"
+mo_ta = "dãy anh_%05d.png (từ 1, cùng thư mục với ảnh vào) → video mp4; cỡ lẻ được đệm lên chẵn. Cùng đối số với xuong_ve::quay_video::doi_so_ghep (-n: video ra đã có → lỗi, không ghi đè)"
+doi_so = ["-hide_banner", "-loglevel", "error", "-n", "-framerate", "${ts.fps}", "-start_number", "1", "-i", "${cha:vao.anh}/anh_%05d.png", "-c:v", "${ts.ma}", "-pix_fmt", "yuv420p", "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2", "${ra.video}"]
+vao = [{ ten = "anh", loai = "png" }]   # ảnh ĐẦU của dãy: .../anh_00001.png
+ra = [{ ten = "video", loai = "mp4" }]
+[lenh.tham_so]
+fps = "30"
+ma = "libx264"         # bản ffmpeg không có libx264 thì dùng "mpeg4"

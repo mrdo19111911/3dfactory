@@ -1,0 +1,202 @@
+{
+ "dung_cu": {
+  "lun": 0,
+  "lun_thay": 0,
+  "lun_pt": 0.0,
+  "lun_sau_mm": -3.7,
+  "dao": 404,
+  "cap": 2514,
+  "dao_pt": 16.07,
+  "gian_p99": 2.73
+ },
+ "dung_moi": {
+  "lun": 5,
+  "lun_thay": 3,
+  "lun_pt": 0.02,
+  "lun_sau_mm": 5.5,
+  "dao": 98,
+  "cap": 2514,
+  "dao_pt": 3.9,
+  "gian_p99": 1.74
+ },
+ "ngoi_cu": {
+  "lun": 569,
+  "lun_thay": 261,
+  "lun_pt": 2.82,
+  "lun_sau_mm": 66.0,
+  "dao": 500,
+  "cap": 2514,
+  "dao_pt": 19.89,
+  "gian_p99": 3.57
+ },
+ "ngoi_moi": {
+  "lun": 276,
+  "lun_thay": 107,
+  "lun_pt": 1.37,
+  "lun_sau_mm": 51.0,
+  "dao": 140,
+  "cap": 2514,
+  "dao_pt": 5.57,
+  "gian_p99": 2.3
+ },
+ "ngoi_moi_trong_so_goc": {
+  "lun": 887,
+  "lun_thay": 157,
+  "lun_pt": 4.4,
+  "lun_sau_mm": 73.1,
+  "dao": 397,
+  "cap": 2514,
+  "dao_pt": 15.79,
+  "gian_p99": 2.64
+ },
+ "squat_cu": {
+  "lun": 1456,
+  "lun_thay": 730,
+  "lun_pt": 7.23,
+  "lun_sau_mm": 66.6,
+  "dao": 524,
+  "cap": 2514,
+  "dao_pt": 20.84,
+  "gian_p99": 3.87
+ },
+ "squat_moi": {
+  "lun": 607,
+  "lun_thay": 197,
+  "lun_pt": 3.01,
+  "lun_sau_mm": 58.7,
+  "dao": 169,
+  "cap": 2514,
+  "dao_pt": 6.72,
+  "gian_p99": 2.54
+ },
+ "squat_moi_trong_so_goc": {
+  "lun": 932,
+  "lun_thay": 309,
+  "lun_pt": 4.63,
+  "lun_sau_mm": 45.6,
+  "dao": 438,
+  "cap": 2514,
+  "dao_pt": 17.42,
+  "gian_p99": 2.89
+ },
+ "A_cu": {
+  "lun": 0,
+  "lun_thay": 0,
+  "lun_pt": 0.0,
+  "lun_sau_mm": -3.7,
+  "dao": 404,
+  "cap": 2514,
+  "dao_pt": 16.07,
+  "gian_p99": 2.72
+ },
+ "A_moi": {
+  "lun": 5,
+  "lun_thay": 3,
+  "lun_pt": 0.02,
+  "lun_sau_mm": 5.5,
+  "dao": 98,
+  "cap": 2514,
+  "dao_pt": 3.9,
+  "gian_p99": 1.74
+ },
+ "A_moi_trong_so_goc": {
+  "lun": 5,
+  "lun_thay": 3,
+  "lun_pt": 0.02,
+  "lun_sau_mm": 5.5,
+  "dao": 98,
+  "cap": 2514,
+  "dao_pt": 3.9,
+  "gian_p99": 1.74
+ },
+ "cui_40_quay_70_cu": {
+  "lun": 0,
+  "lun_thay": 0,
+  "lun_pt": 0.0,
+  "lun_sau_mm": 0.7,
+  "dao": 404,
+  "cap": 2514,
+  "dao_pt": 16.07,
+  "gian_p99": 2.78
+ },
+ "cui_40_quay_70_moi": {
+  "lun": 5,
+  "lun_thay": 3,
+  "lun_pt": 0.02,
+  "lun_sau_mm": 5.5,
+  "dao": 98,
+  "cap": 2514,
+  "dao_pt": 3.9,
+  "gian_p99": 1.77
+ },
+ "cui_40_quay_70_moi_trong_so_goc": {
+  "lun": 24,
+  "lun_thay": 8,
+  "lun_pt": 0.12,
+  "lun_sau_mm": 5.5,
+  "dao": 98,
+  "cap": 2514,
+  "dao_pt": 3.9,
+  "gian_p99": 1.78
+ },
+ "mum2_cu": {
+  "lun": 0,
+  "lun_thay": 0,
+  "lun_pt": 0.0,
+  "lun_sau_mm": -5.0,
+  "dao": 417,
+  "cap": 2514,
+  "dao_pt": 16.59,
+  "gian_p99": 2.99
+ },
+ "mum2_moi": {
+  "lun": 5,
+  "lun_thay": 3,
+  "lun_pt": 0.02,
+  "lun_sau_mm": 5.5,
+  "dao": 102,
+  "cap": 2514,
+  "dao_pt": 4.06,
+  "gian_p99": 2.05
+ },
+ "chan_cu": {
+  "lun": 0,
+  "lun_thay": 0,
+  "lun_pt": 0.0,
+  "lun_sau_mm": -5.0,
+  "dao": 397,
+  "cap": 2514,
+  "dao_pt": 15.79,
+  "gian_p99": 2.72
+ },
+ "chan_moi": {
+  "lun": 5,
+  "lun_thay": 3,
+  "lun_pt": 0.02,
+  "lun_sau_mm": 5.5,
+  "dao": 97,
+  "cap": 2514,
+  "dao_pt": 3.86,
+  "gian_p99": 1.73
+ },
+ "eohong2_cu": {
+  "lun": 0,
+  "lun_thay": 0,
+  "lun_pt": 0.0,
+  "lun_sau_mm": -5.0,
+  "dao": 405,
+  "cap": 2514,
+  "dao_pt": 16.11,
+  "gian_p99": 2.73
+ },
+ "eohong2_moi": {
+  "lun": 5,
+  "lun_thay": 3,
+  "lun_pt": 0.02,
+  "lun_sau_mm": 5.5,
+  "dao": 99,
+  "cap": 2514,
+  "dao_pt": 3.94,
+  "gian_p99": 1.72
+ }
+}

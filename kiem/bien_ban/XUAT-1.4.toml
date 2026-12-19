@@ -1,0 +1,28 @@
+id = "XUAT-1.4"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập"
+lenh = [
+  "bash <scratchpad>/cargo_xh.sh test --offline -p xuong-glb -- --nocapture",
+  "python -I <scratchpad>/kiem_glb/tach_py.py xuong/vang/xuat   # bộ tách Python tự viết, 11 GLB golden",
+  "CARGO_TARGET_DIR=xuong/target bash <scratchpad>/cargo_xh.sh run --offline --manifest-path <scratchpad>/kiem_glb/pha/Cargo.toml -- <scratchpad>/kiem_glb   # fuzz tach ngoài crate",
+]
+ly_do = "tach.rs đạt: test vang_python tách cả 11 GLB Python trong xuong/vang/xuat (JSON parse được là object; byteLength = độ dài BIN; ghép lại trùng byte; crate gltf đọc Ok cả 11). Bộ tách Python độc lập cho cùng kết quả trên 11 file (header = cỡ, chunk căn 4, byteLength = chunk BIN, mọi byteOffset %4 = 0, min/max khớp; 0 lỗi). GLB hỏng → LoiGlb đúng loại: test có 11 ca (quá ngắn, sai magic, sai phiên bản, thừa/cụt byte, JSON/BIN không căn 4, JSON/BIN tràn, chunk 0 không JSON, chunk 1 không BIN) + JSON hỏng/không UTF-8 + chỉ có header. Đọc code mọi nhánh: mọi chỉ số mảng đã được chặn trước (len < 12, dau + 8 > len, checked_add + so cỡ), không unwrap, không phép trừ có thể tràn. Fuzz ngoài crate 86 828 đầu vào (cắt cụt mọi độ dài + đột biến byte của 3 GLB giả và ng_g1_k4_s4.glb): 0 panic, 8 loại lỗi đều xuất hiện."
+loi = []
+ghi_chu = [
+  "Test vang_python.rs hơi lỏng (đề nghị, không chặn): (1) thiếu thư mục/file thì in 'bỏ qua' và QUA — nên khẳng định số file = 11 khi thư mục tồn tại; (2) trường hợp 'JSON khác giá trị (lỗi!)' và lỗi của crate gltf chỉ println, không assert (tests/vang_python.rs:58-67). Hiện tại cả 11 file đều 'cùng giá trị' và 'gltf đọc Ok' nên không che lỗi thật.",
+  "Chunk thứ hai không phải BIN → SaiKieuChunk{chunk:1}; chunk lạ ở vị trí thứ 3 trở đi bị bỏ qua (đã thử JSON+BIN+chunk 0x12345678 → Ok, bin = [1,2,3,4]). Khớp luật glTF (chunk lạ chỉ được đứng sau hai chunk đầu).",
+  "Chunk BIN dài 0 (kiểu Python khi rỗng) → tach Ok với bin rỗng.",
+  "Fuzz: ok=8824, err=78004 (ChunkTran 13039, JsonHong 40800, KhongCan4 792, QuaNgan 48, SaiDoDai 9205, SaiKieuChunk 3982, SaiMagic 5175, SaiPhienBan 4963), panic=0.",
+  "Python _glb_dem.py không có hàm tách; đối chiếu với định dạng do BoDem.ghi của Python ghi ra.",
+  "tach.rs 71 dòng, tach_thu.rs 100, tests/vang_python.rs 71.",
+]
+
+[so_do]
+glb_python_tach_ok = 11
+glb_python_kiem_py_loi = 0
+ca_hong_trong_test = 14
+fuzz_dau_vao = 86828
+fuzz_panic = 0
+fuzz_loai_loi = 8
+dong_tach_rs = 71

@@ -1,0 +1,40 @@
+id = "LOI-NGUON-giayto"
+vong = 2
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập, vòng 2 (chỉ đọc, không chạy cargo); vòng 1 ngày 2026-12-12"
+ket_luan = "dat"
+ket_luan_vong_1 = "truot"
+ket_luan_chi_tiet = "Đạt. Vòng 1 (2026-12-12) nêu 4 lỗi chữ (trong đó 1 số đếm sai làm sản phẩm 3 trượt). Vòng 2 ngày 2026-12-14 kiểm lại: cả 4 chỗ đã sửa đủ (loi_nguon.md:137 ghi antonia_d có trong test/chú thích; 01_loi_nguon.md:7 ghi 'còn dùng cho vài golden và 3 test'; giay_phep_nguoi_k8.md:30-31 ghi 'không thấy dấu vết', không còn 'KHÔNG chạm'; loi_nguon_de_xuat_xoa.md:23 ghi 4 golden vang/loi và 18 golden vang/nguon, đếm lại đúng 4 và 18 file .npz). Thêm: thư mục 'net_mat' ở giay_phep_nguoi_k8.md dòng 15 đã đổi thành _net_mat_*.py. Ghi chú vòng 1 giữ lại bên dưới."
+pham_vi = "ke_hoach/01_loi_nguon.md (dòng 7, 177-178, 221, 281); bao_cao/loi_nguon.md mục 'Giấy tờ tồn'; bao_cao/giay_phep_nguoi_k8.md; bao_cao/loi_nguon_de_xuat_xoa.md"
+
+[san_pham_1_01_loi_nguon]
+ket_luan = "dat"
+a_nguon_4_3 = "Đúng: NGUON-4.3.toml h0 4.66e-15, h45 1.013e-4 (Python 1.0134e-4); KHOA_KHUNG.md:18-20 cùng ý. Câu '≤1e-6 ở hạ tay 0°; 45°: ~1,0e-4 m' khớp."
+b_antonia = "Đúng: d dùng cho golden hinh (trong_so/luoi_nghi/tu_the/npz_tom_tat; _sinh_nguon_hinh_*.py, thanh_vang.rs), test NGUON-1.2/2.2 (doc_ncm_thu.rs:124, tests/do_thoi_gian.rs:140, xuong-npz/tests/numpy_that.rs:56). e dùng cho dung/khung/mat/tu_the_doi/de_chan (dung_vang.rs, de_chan_vang.rs, TEP_MAC_DINH doc_ncm.rs:34, _sinh_nguon_khung_chung.py). Lưu ý nhỏ vòng 1: dòng 7 'chỉ còn cho vài golden' hơi nhẹ vì d còn ở 3 test; dòng 178 đã ghi đủ. (Vòng 2: dòng 7 đã sửa.)"
+c_nguon_mac_dinh = "Không còn chỗ nào trong ke_hoach/*.md (trừ bao_cao, CHECKLIST) gọi antonia_d là mặc định; chỉ dòng 209/211 nói test NGUON-1.2/2.2 đọc d (đúng)."
+
+[san_pham_1d_muc_giay_to_ton]
+ket_luan = "dat"
+loi_vong_1 = "bao_cao/loi_nguon.md:137 'không có antonia_d nào' SAI (antonia_d có trong xuong-nguon/src/doc_ncm.rs:5, doc_ncm_thu.rs:2,124-129, tests/do_thoi_gian.rs:140,144 và xuong-npz/tests/numpy_that.rs:51,56,69). Vòng 2: đã sửa thành 'antonia_d có xuất hiện trong test và chú thích'."
+
+[san_pham_2_giay_phep_nguoi_k8]
+ket_luan = "dat"
+bang_chung_that = "license.txt (Antonia) có câu CC-BY 3.0 Unported ở dòng ~65-66, điều kiện ghi công ở 28-32 và 103-106; config.yaml dòng 1,5: 'Antonia Polygon (CC-BY)', 'license: CC-BY 3.0', author Olaf Delgado-Friedrichs; _sinh_xuat_ca.py có nguoi_k8 (dòng 25, 61) nạp antonia_e.npz; antonia_e.da.json:39 có ghi_cong; vrm_meta.json authors=['bo_xuong'], licenseUrl vrm.dev; CharMorph/license.txt GPL ở đầu, AGPL cho MB-Lab ở 24-28; nguoi3d/INTERFACE.md:129 đúng; antonia_d.py:1-4 khớp."
+muc_do_chung_cu = "Vòng 1: 'MB-Lab: KHÔNG chạm' chỉ dựa trên grep tên; thư mục newcharmorph/net_mat không tồn tại (có các file _net_mat_*.py). Vòng 2: MB-Lab/Epic đã đổi thành 'không thấy dấu vết', dòng 15 đã đổi thành _net_mat_*.py."
+hai_cau_hoi = "Câu 2 (mo_rong_Antonia_mat.npz do ai tạo) đúng là chỗ thiếu bằng chứng. Câu 1 là quyết định ghi công, không phải thiếu bằng chứng; chấp nhận được."
+
+[san_pham_3_de_xuat_xoa]
+ket_luan = "dat"
+khong_xoa_gi = "Xác nhận: vang_py/__pycache__ còn 10 file; hai script nêu còn tồn tại; không thấy dấu hiệu xoá."
+loi_so_dem_vong_1 = "Mục B ghi '5 golden vang/loi/* và 21 golden vang/nguon/*'; thực tế .npz: vang/loi = 4, vang/nguon = 18. Vòng 2: đã sửa thành 4 và 18, đếm lại bằng ls khớp."
+mau_path = "5 mẫu (doc_ncm_thu, dung_vang, moc_than_thu, tu_the_doi_vang, de_chan_vang) đều có #[path] ở doc_ncm.rs:141, dung.rs:96, moc_than.rs:175, tu_the_doi.rs:54, de_chan.rs:203. Số '15 + 41 = 56' chưa đếm lại."
+mau_golden = "antonia_fk (xuong-kieu/tests/vang_fk.rs), bx_ky_vong (doc_bo_xuong*.rs), tu_the_doi (dung_vang.rs), npz_tom_tat (doc_ncm.rs, sinh_nguon_hinh.py) đều có nhắc."
+hai_script = "_sinh_dong_thu_moi.py và kiem_da_phu/guong2.py: không file nào nhắc ngoài chính chúng và báo cáo (grep 'guong2' trúng crates/xuong-pbd/src/uon.rs chỉ là 'nguong2', không liên quan). Báo cáo có ghi rõ miền DONG / DA-phu quyết, mức 'cần hỏi'. Đúng."
+dong_xoa_dang_dung = "Không thấy dòng nào đề xuất xoá mà đang được dùng. Bộ nháp scratchpad/ %TEMP% ngoài dự án không kiểm được (ngoài phạm vi)."
+
+[khong_kiem_duoc]
+muc = [
+  "Nội dung nháp ngoài dự án (scratchpad, %TEMP%\\xuong_cong_vang).",
+  "Số 15 + 41 file *_thu/_vang.rs và việc mỗi .pyc có .py nguồn (chỉ đếm 10 .pyc).",
+  "Quét 'guong2'/'_sinh_dong_thu_moi' trong toàn xuong/ bằng Grep bị quá thời gian; đã quét bằng grep qua crates, vang_py, kiem, ke_hoach.",
+]

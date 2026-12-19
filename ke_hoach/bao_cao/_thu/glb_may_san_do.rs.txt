@@ -1,0 +1,55 @@
+//! Đo nhận Antonia trong GLB xuất ra. Chạy ignored.
+use std::collections::HashSet;
+use std::time::Duration;
+use xuong_app::kieu::Lenh;
+use xuong_app::ung_dung::UngDungXuong;
+use xuong_bang::kieu::DangXuat;
+use xuong_kieu::kieu::{MayHinhNguoi, NhanVat, TuyChonDung};
+use xuong_nguon::kieu::MayHinh;
+use std::sync::Arc;
+
+fn khoa(t: &[u32; 3]) -> [u32; 3] {
+    let m = (0..3).min_by_key(|&k| t[k]).unwrap();
+    [t[m], t[(m + 1) % 3], t[(m + 2) % 3]]
+}
+
+#[test]
+#[ignore = "cần Antonia thật"]
+fn ten_thanh() {
+    let goc = xuong_app::ghep::goc_du_an();
+    let m = MayHinh::moi(Arc::new(xuong_nguon::doc_ncm::nap(&xuong_nguon::doc_ncm::tep_mac_dinh(&goc)).unwrap()));
+    let v: Vec<String> = m.thanh().iter().map(|t| t.ten.clone()).filter(|t| { let l = t.to_lowercase(); l.contains("ng") || l.contains("eo") || l.contains("breast") || l.contains("waist") || l.contains("chest") }).collect();
+    println!("THANH {v:?}  tong {}", m.thanh().len());
+}
+
+fn doi(u: &mut UngDungXuong, l: &[Lenh]) {
+    u.xu_ly(l);
+    assert!(u.cho_tinh_xong(Duration::from_secs(900)));
+}
+
+#[test]
+#[ignore = "cần Antonia thật"]
+fn do_thu_tu() {
+    let goc = xuong_app::ghep::goc_du_an();
+    let a0 = MayHinh::moi(Arc::new(xuong_nguon::doc_ncm::nap(&xuong_nguon::doc_ncm::tep_mac_dinh(&goc)).unwrap())).dung_nhan_vat(&TuyChonDung::default()).unwrap();
+    let tap: HashSet<[u32; 3]> = a0.tam.iter().map(khoa).collect();
+    for (ten, toc, mac, nguc) in [("tran", false, vec![], false), ("toc", true, vec![], false), ("toc_nguc", true, vec![], true), ("cs", false, vec!["bo_cong_so"], false), ("chien", true, vec!["do_chien"], true)] {
+        let n = xuong_app::ghep::nguon_tu_tep(&xuong_nguon::doc_ncm::tep_mac_dinh(&goc)).unwrap();
+        let mut u = UngDungXuong::moi_ghep(n, None);
+        u.thu_muc_xuat = Some(std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("gms_do").join(ten));
+        doi(&mut u, &[]);
+        if toc { let id = u.xem.chon_toc.kieu[0].id.clone(); doi(&mut u, &[Lenh::ChonToc { cu: None, moi: Some(id) }]); }
+        if nguc { doi(&mut u, &[Lenh::DatThanh { tang: xuong_app::kieu::TangId::Than, ten: "Ngực".into(), cu: None, moi: Some(0.8) }]); }
+        for id in mac { doi(&mut u, &[Lenh::MacDo { id: id.into(), mac: true }]); }
+        let tep = u.xuat_dang(DangXuat::Glb).unwrap();
+        let g: NhanVat = xuong_glb::kieu::doc_tep(&tep).unwrap().nhan_vat;
+        let n = a0.dinh.len();
+        let thap: Vec<&[u32; 3]> = g.tam.iter().filter(|t| t.iter().all(|&i| (i as usize) < n)).collect();
+        let dung = thap.iter().filter(|t| tap.contains(&khoa(t))).count();
+        let gs: HashSet<[u32; 3]> = g.tam.iter().map(khoa).collect();
+        let phu = a0.tam.iter().filter(|t| gs.contains(&khoa(t))).count();
+        let dinh_dung: HashSet<u32> = g.tam.iter().filter(|t| tap.contains(&khoa(t))).flatten().copied().collect();
+        let lech = (0..n.min(g.dinh.len())).map(|i| a0.dinh[i].distance(g.dinh[i])).fold(0.0, f32::max);
+        println!("KQ {ten}: G dinh {} tam {}; thap {} dung {dung}; phu A {phu}/{} ; dinh khop {}/{n}; lech vi tri max {:.2} mm", g.dinh.len(), g.tam.len(), thap.len(), a0.tam.len(), dinh_dung.len(), lech * 1e3);
+    }
+}

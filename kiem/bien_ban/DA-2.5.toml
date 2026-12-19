@@ -1,0 +1,23 @@
+id = "DA-2.5"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-phu --no-fail-fast  (từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-phu --test kiem_da_2_dot3 -- --nocapture --test-threads=2; release: cargo test -p xuong-phu --release --test kiem_da_2_dot3 -- --nocapture --test-threads=1; đáp án Python-ép-f32: PYTHONIOENCODING=utf-8 python xuong/crates/xuong-phu/tests/kiem_dot3/sinh_f32.py (từ D:\\single-person-v4)"
+
+ly_do = "Chuỗi Rust (xoắn → bản lề → khớp cầu) trên vao.* của golden: ghi (phần, bán kính, rộng, hình) lệch ≤ 6.6e-9; bảng K Antonia 4 bản lề trùng golden từng ô ngoại trừ 1 ô (forearm.R φ=60° ψ=225°: −0.09708 vs −0.09709) — giá trị chưa làm tròn của Rust −9708.4975 (×1e5) cách biên làm tròn 2.5e-9, tức lật làm tròn do sai số số học, không phải sai thuật toán; vs Python ép f32 cùng 1 ô như vậy. Đỉnh sau nướng+LBS khuỷu 45/70/90/120/140 và gối 120: lớn nhất 4.34e-7 m (tiêu chuẩn 1e-5 m). Điểm (c): bảng K bản lề đo TRƯỚC khớp cầu — code Python (phu.them_sua_khop gọi them_sua_khop(..., khop_cau=False) rồi them_khop_cau) và Rust (them_chuoi từng loại) cùng thứ tự; số đo: bang_tho trên nhân vật trước cầu trùng bảng đã ghi 0.0, trên nhân vật sau cầu lệch 6.0e-5 → thứ tự có tác dụng và Rust đúng. Luật: file src < 300 dòng (lớn nhất can.rs 238), hàm < 100 dòng (lớn nhất khop_cau::them_khop_cau 72), không unsafe/todo!/unimplemented!/panic!/unwrap/expect trong src các mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "Tiêu chuẩn 'bang_k ≤ 1e-6' và 'trọng số ≤ 1e-6' chưa đạt từng chữ so golden f64 (1e-5 ở 1 ô, 2.6e-6 ở da) nhưng kiểm cùng-đầu-vào Python-f32 cho lệch 0: người điều phối nên chính thức hoá ngưỡng (hoặc sinh golden từ đầu vào f32).",
+  "tests/ban_le.rs nới da 5e-6 trong khi số đo 2.6e-6 — nên siết 3e-6 hoặc thêm kiểm 'lệch 0 vs Python-f32' như tests/kiem_dot3.",
+  "k_toi_da của chuỗi mặc định (Xoan/BanLe/KhopCau.k_toi_da) cắt ở MỌI bước, Python chỉ cắt ở bước cuối (them_khop_cau); mặc định None nên chưa ảnh hưởng — khi dùng k_toi_da phải cắt cuối chuỗi.",
+]
+
+[so_do]
+test_ca_crate = "tests\\ban_le 4 passed, can 5 passed, chuoi 3 passed, ghi_chu 3 passed, gia 7 passed, khop_cau 5 passed, kiem_da_2_1 3 passed, kiem_da_2_dot3 17 passed, kieu 5 passed, luat 3 passed, trong_so 4 passed, xoan 4 passed (mọi dòng `test result: ok. N passed; 0 failed; 0 ignored; 0 measured; 0 filtered out`; hai test cũ kieu/ghi_chu đã được sửa song song, nay qua)"
+test_kiem_doc_lap = "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.91s (kiem_da_2_dot3.rs, debug)"
+ghi = "he_so/ban_kinh/rong/hinh vs golden lệch 6.6e-9 (Antonia), ≤ 2.7e-9 ống/háng, 1.9e-8 vai"
+bang_k_antonia = "forearm.L, shin.L, shin.R: 0 ô lệch; forearm.R: 1 ô lệch 1e-5 (biên làm tròn, thô cách biên 2.5e-9); vs Python ép f32 cũng đúng 1 ô đó"
+da = "cả chuỗi vs golden 2.62e-6 (Antonia), 1.73e-6 (vai), 6.6e-7 (ống/háng); vs Python ép f32: 0e0"
+dinh_khuyu_goi = "45/70/90/120/140 + gối 120: ≤ 4.34e-7 m"
+thu_tu_do_k = "trước-cầu 0.0, sau-cầu 6.047e-5"
+tep_kiem = "tests/kiem_da_2_dot3.rs + tests/kiem_dot3/{mod.rs,chay.rs,t_a.rs,t_b.rs,sinh_f32.py,f32chain.npz} (agent kiểm đợt 3; không sửa file nào khác)"

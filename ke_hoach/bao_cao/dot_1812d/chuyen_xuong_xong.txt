@@ -1,0 +1,49 @@
+T-3 SINH LẠI XƯƠNG: crate mới crates/xuong-chuyen-xuong (18/12). Chỉ tạo tệp trong crate này + tệp này; không sửa tệp nào khác.
+KẾT LUẬN: đạt (a)(b)(d)(e), đạt ngưỡng khoảng cách (c) và tốc độ; tiêu chí "chân trái nghe chân phải = 0" TRƯỢT do chính nhân vật gốc (chép không sinh thêm).
+
+CHỮ KÝ (lib.rs re-export):
+  pub fn sinh_lai_xuong(cu: &NhanVat, moi: &NhanVat) -> Result<(NhanVat, BaoCaoChuyen), LoiChuyen>
+  pub struct BaoCaoChuyen { so_dinh, lech_p99_mm, lech_max_mm, so_dinh_xa, ms }   (đúng hợp đồng)
+  pub enum LoiChuyen { CuKhongXuong, CuKhongDa, CuKhongMat, MoiRong, SaiKieu(String) }  (Display + Error, chữ tiếng Việt)
+  phụ (chẩn đoán): pub fn diem_bam(cu, moi) -> Option<(Vec<Trung>, usize)>; pub mod luoi_o (LuoiO, Trung); pub const BAN_KINH_TIM = 0.01 m
+Mã mẫu cho app (Cargo: xuong-chuyen-xuong = { path = "../xuong-chuyen-xuong" }):
+  let cu = nhan_vat_hien_tai_o_hinh_nghi();                        // NhanVat có khung + da (+ hinh)
+  let moi = xuong_glb::kieu::doc_tep(&tep_ket_qua)?.nhan_vat;     // lưới công cụ, 0 xương
+  match xuong_chuyen_xuong::sinh_lai_xuong(&cu, &moi) {
+      Ok((nv, bc)) => { buoc!(..., "chép xương p99 {} max {} xa {} {} ms", bc.lech_p99_mm, bc.lech_max_mm, bc.so_dinh_xa, bc.ms);
+                        if bc.lech_p99_mm > 1.0 { /* dòng trạng thái T-4 */ } dung_nhan_vat(nv) }
+      Err(e) => bao_loi(e.to_string()),   // "nhân vật gốc không có bảng gắn da để chép"…
+  }
+Kết quả: tên/đỉnh/tam/uv/phap/nhom/ghi_chu của moi giữ nguyên; khung = cu.khung (cả nghich_gan, ten_vrm); da CSR; hinh thưa cùng tên, cùng thứ tự.
+
+TỆP (dòng): Cargo.toml 13; src/lib.rs 11; src/kieu.rs 46; src/chuyen.rs 108; src/tron.rs 74; src/luoi_o.rs 163; src/tam_giac.rs 52;
+  tests/gia.rs 184 (a,b,d,e); tests/cap_that.rs 182 (c,e trên cặp thật, #[ignore]). Phụ thuộc: xuong-kieu, glam; dev: xuong-glb (path).
+
+THUẬT TOÁN + LÝ DO
+- KcHop KHÔNG dùng được: nó hàn đỉnh + vá lỗ (đổi chỉ số tam giác), chỉ trả điểm, không trả tam giác/toạ độ trọng tâm, không lọc được.
+- Viết lưới ô đều (CSR, ô ≈ cỡ hộp bao tam giác trung bình, ≤ 4 triệu ô). Đỉnh mới nằm sát mặt cũ nên chỉ duyệt vành ô 0–1; dừng
+  khi vành kế chắc chắn xa hơn kết quả đang có ((r−1)·h). Dựng O(T), mỗi truy vấn O(vài chục tam giác).
+- Lọc cùng phía: tích (pháp mặt cũ theo chiều quấn) · (pháp đỉnh mới = Σ tích có hướng tam giác kề) > 0, bán kính 1 cm; không có ⇒ điểm
+  gần nhất bất kỳ, đếm so_dinh_xa. Pháp đỉnh tính từ lưới (không dùng NORMAL trong tệp) để cùng quy ước với pháp mặt cũ.
+- Điểm gần nhất + toạ độ trọng tâm: Ericson §5.1.5. Da: Σ bary·hàng 3 đỉnh, gộp theo xương, giữ K = cu.da.nhieu_nhat() (cặp thật K=6)
+  xương nặng nhất (hoà: chỉ số nhỏ trước), chuẩn hoá f64. Nút gạt: rải độ dời ra mảng dày tạm, nội suy, ghi lại THƯA (bỏ đỉnh = 0).
+- Nhiều phần lưới: tìm trên MỌI tam giác của cu, bỏ qua nhom/LoaiBe (lọc pháp tuyến đã chặn bám nhầm mắt/răng/khe).
+- Song song: std::thread::scope chia khối đỉnh liền nhau (workspace không có rayon); mỗi đỉnh tính độc lập ⇒ trùng từng bit.
+
+SỐ ĐO (c) cặp thật (doc_tep đọc: cũ 58 481 đỉnh / 98 292 tam / 54 xương; mới 62 605 đỉnh / 92 685 tam; brief ghi 52 607/59 399 là số khác cách đếm)
+  Báo cáo chép: lech_p99 0,0009 mm, lech_max 0,456 mm, so_dinh_xa 60, 82–86 ms (profile thu, ngưỡng ≤ 1000 ms: ĐẠT).
+  tư thế                    p50 mm   p99 mm   max mm   xa
+  vai + khuỷu (70°, 90°…)   0,0000   0,0000   0,072    60
+  hông + gối (80°, −90°…)   0,0000   0,0000   0,072    60
+  cổ 45° + đầu 60° + lưng   0,0000   0,0000   0,072    60
+  như trên + mọi nút gạt=1  0,0000   0,0000   0,091    60
+  10 đỉnh tệ nhất: đều ở mặt (x≈−0,04, y≈1,64), xương trội mới = cũ = head, lệch nghỉ ≈ lệch tư thế (0,05–0,07 mm: chính công cụ dời đỉnh).
+  60 đỉnh "xa": quanh mắt trái (x≈0,04 y≈1,655 z≈0,06), cos(pháp mới, pháp mặt cũ trùng chỗ) ≈ −1 ⇒ công cụ (fix_normals) LẬT chiều mảnh
+  này; dự phòng gần-nhất-bất-kỳ bám đúng chỗ (lệch 0 mm).
+  Chân: trái 5 / 4 813 đỉnh, phải 10 / 4 809 đỉnh có trọng số chân bên kia > 0 (0,00003–0,0042). Nhân vật GỐC cũng có: 5 và 11 đỉnh, cùng
+  vị trí, cùng giá trị (mông/bẹn). Mọi đỉnh mới: chéo ≤ chéo lớn nhất của tam giác bám (không sinh thêm) — kiểm trong bài c_cap_that.
+CARGO: `cargo test --offline --profile thu -p xuong-chuyen-xuong`: 5 qua, 0 trượt, 2 bỏ qua, 0 cảnh báo.
+  `… --test cap_that -- --ignored`: c_cap_that_dat_tu_the_va_chan_trai_phai QUA; c_chan_trai_phai_tuyet_doi TRƯỢT (5, 10) ≠ (0, 0) như trên.
+GIỚI HẠN / CHƯA KIỂM: chưa đấu vào app (T-4); chưa thử lưới bị công cụ dời xa > 1 cm hoặc làm mịn mạnh; mảnh bị lật chiều + nằm sát khe hẹp
+  thì dự phòng có thể bám nhầm (cặp thật không gặp); hàng da rỗng ở cũ bị coi như đóng góp 0; người cần quyết: giữ tiêu chí chân "= 0"
+  (phải sửa da gốc) hay đổi thành "không sinh thêm".

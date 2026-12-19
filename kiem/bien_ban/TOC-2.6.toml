@@ -1,0 +1,30 @@
+# ===== VÒNG 1 (2026-12-11, người kiểm độc lập, không phải tác giả) =====
+id = "TOC-2.6"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-lo-xo   (39 passed, 0 failed, 1 ignored; gồm tests/buoc.rs, buoc_toc_do.rs, va_cham_chong.rs)",
+  "cargo run --release --offline -- 26   (crate nháp C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\279084766631\\scratchpad\\kiem_dot_3\\lx; cây 5 chuỗi × 8 khớp, đốt 5–30 mm, collider chồng 2 cầu + 2 viên nang, gốc rung 10 Hz biên 0,2 m ba trục, 3 hạt giống 0x2600..0x2602; băm FNV-1a toàn bộ hien/truoc f64 + mt f32 + quaternion)",
+]
+ly_do = "ĐẠT. (1) 10⁴ bước × 3 hạt giống × 40 khớp = 1,2·10⁶ khớp-bước: mọi hien/truoc/mt/quaternion hữu hạn (không NaN/Inf), vận tốc hạt max 29,3 / 30,9 / 32,3 m/s (< 50), dem.khong_huu_han = 0, bo_qua = 0 (bat_kha 11 767 / 6 990 / 4 589 chỉ vì cảnh thử cố ý đặt gốc trong collider). (2) Lặp lại từng bit: chạy hai lần mỗi hạt giống, băm trùng ở cả 3. (3) 30/60/144 fps (qua DongHo, gốc rung theo chỉ số bước, 3000 bước): băm trùng bit với 60 fps ở cả 30, 60 và 144 fps; thêm lịch khung KHÔNG đều (dt ngẫu nhiên 2–45 ms, đồng hồ giữ dư) cũng trùng bit. (4) Tốc độ release (chỉ buoc(), không tính FK; 3000 bước): 40 khớp + 4 collider 0,0109 ms/bước; 320 khớp (40 chuỗi × 8) + 12 collider 0,107 ms/bước (tác giả báo 0,174–0,181 ms cho cấu hình của họ; ngưỡng TOC-2.7 là 0,2 ms)."
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: buoc.rs 143, tests/buoc.rs 174, tests/buoc_toc_do.rs 121; hàm dài nhất MotKhop::chay 34 dòng, khoi_tao_chuoi ~25; không todo!/unimplemented!/HashMap; buoc() không cấp phát; lib.rs chỉ khai báo mod; mọi file ≤ 209 dòng."
+ghi_chu = """
+- Tốc độ đo trên máy này, bản release, chuỗi tuần tự; không tính FK (the_gioi) và cập nhật collider thế giới của nơi gọi.
+- KHÔNG CHẶN: vận tốc đỉnh 32 m/s ở cảnh thử khắc nghiệt (gốc rung 12,6 m/s mỗi trục + va chạm bất khả), dưới 50 nhưng không dư nhiều; nếu thêm trọng lực lớn/collider nhanh nên kẹp vận tốc.
+- KHÔNG CHẶN: tim_ngoai.rs 209 dòng (> mốc ~200, < 300).
+"""
+
+[so_do]
+test_tac_gia = "xuong-lo-xo: 39 passed; 0 failed; 1 ignored"
+tu_do_so_hat_giong = 3
+tu_do_so_buoc_moi_hat_giong = 10000
+tu_do_huu_han = true
+tu_do_van_toc_max_m_s = "29.34 / 30.93 / 32.26"
+tu_do_lap_lai_bit = true
+tu_do_fps_30_60_144_trung_bit = true
+tu_do_khung_khong_deu_trung_bit = true
+tu_do_ms_buoc_40_khop_4_collider = 0.0109
+tu_do_ms_buoc_320_khop_12_collider = 0.107

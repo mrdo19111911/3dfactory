@@ -1,0 +1,18 @@
+DO THOI GIAN DUNG LAI (profile thu, xuong-app bin, --timings, sccache tat khi do)
+0a. Lam am (sccache bat): Finished 3.62s, khong con gi phai dung.
+0b. Tat sccache (RUSTC_WRAPPER=""): Finished 0.68s, KHONG co dong Compiling -> tat sccache khong lam dung lai ca cay. Cach do hop le.
+
+lan do | tong giay | crate bi dich lai (giay)                          | xuong-app lib | xuong-app bin/ghep
+app    | 21.00 | xuong-app 15.76                                       | 15.76 | 4.69
+toc    | 34.94 | xuong-app 22.31, xuong-vai 19.64, xuong-toc 3.71      | 22.31 | 4.01
+bang   | 33.51 | xuong-app 19.03, xuong-bang 9.21, xuong-ve 8.82       | 19.03 | 4.30
+ve     | 27.52 | xuong-app 20.59, xuong-ve 6.55                        | 20.59 | 3.28
+app2   | 32.22 | xuong-app 25.62                                       | 25.62 | 5.64
+
+Phan co dinh (xuong-app lib + bin) / tong tuong: app 97%, toc 75%, bang 70%, ve 87%, app2 97%.
+(Cac crate dich song song nen tong tuong < tong cac duoc; phan tram tinh tren thoi gian tuong.)
+Ghi chu: sua xuong-toc keo theo dich lai xuong-vai (19.64s, phu thuoc toc); sua xuong-bang keo theo xuong-ve.
+Dao dong cua san: app 21.00s vs app2 32.22s (chenh ~11s, ~50%).
+Tinh trang may: truoc moi lan do `tasklist | grep -ci cargo.exe` = 0 (khong co cargo khac).
+Bat thuong: khong co loi, khong co canh bao hien trong loc, khong het gio. UNIT_DATA doc duoc; khong co rmeta_time.
+Tep: ke_hoach/bao_cao/_log/do_dung_lai/{app,toc,bang,ve,app2}.{log,html}

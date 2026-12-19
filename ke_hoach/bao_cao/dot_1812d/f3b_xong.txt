@@ -1,0 +1,18 @@
+F3b — VỪA-A1 + NHẸ-A2 + NHẸ-A5 (Tách tất định) — 2026-12-18. cargo check sạch; test: tach_mat_muon 3 đạt (+1 ignored), chia_nho_lap_lai 6/6, chia_nho 6/6, lib 37/37.
+XÁC NHẬN VỪA-A1 (đọc mã): LỖI CÓ THẬT. mat_nguon::dung_hinh_nen thay nv.dinh bằng lưới đã gỡ cặp môi khi luồng nền xong (~10 s); co_mat_moi → danh_dau_tang(Than)
+  → GanDa tính lại; canh_luoi::dua_len cùng cấu trúc → GIỮ id, chỉ ghi_dinh → ChiaCanh không tự lập lại; dau_nghi không đổi → bảng giữ trên hình môi cũ.
+Sửa:
+- chia_nho_canh.rs (200 dòng): thêm trường `mat_moi: u32` + `pub fn co_mat_moi()`; dat_dau_hieu trộn bộ đếm vào d.nghi (chỉ khi nghi != 0, nên Tách tắt
+  không tốn gì; đếm 0 → nghi không đổi từng bit). Bảng lập lại đúng một lần: nghi đổi → chốt thế hệ GanDa chờ → hoãn tới khi hình mới lên → yên 12 khung → lập.
+- ung_dung_vo.rs: gọi `self.canh.chia.co_mat_moi()` cùng chỗ danh_dau_tang(Than). chia_nho_dau.rs KHÔNG đổi (không cần).
+- NHẸ-A2: dat_dau_hieu: ngoài sự kiện thì `cho = cho.min(d.cho)` (GanDa lỗi → d.cho=0 → thôi chờ). 1 dòng.
+Test mới tests/tach_mat_muon.rs (246 dòng): GanDa giả qua cổng, có cờ lech (lưới 0 gợn sóng = hình môi đổi), loi (lỗi một lần), mo.
+ (a) mặt về muộn: bấm Tách, bật lech + co_mat_moi + danh_dau Than → bảng == phiên có lech từ đầu, ≠ bảng trước, tải thêm lưới và sau 60 khung không lập lại.
+ (b) mở dự án có sẵn tach: khung đầu có hình đã ở nhánh Tách (cảnh vẽ chia.vat); yên → bảng == bảng khi bấm Tách.
+ (c) GanDa lỗi một lần (LoiApp::Tang) sau khi Than/Da đã về: hoan() = false (không kẹt); thanh 3.5 → bảng == đối chứng.
+ (d) #[ignore] Antonia thật: mở sẵn Tách vs bấm Tách sau 80 s, so so_tam (xem kết quả ở cuối nếu đã chạy).
+Chưa chắc / lệch:
+- (a) tiêm bằng gọi `chia.co_mat_moi()` tay + cờ lech: MAT_MOI là static riêng của mat_nguon.rs (chỉ đọc) nên không bật giả được; việc nối trong khung chỉ phủ bởi bài (d).
+- (c) không phân biệt được mã có/không có sửa A2: bỏ `min` bài vẫn đạt (lỗi GanDa kéo Da/Vai bẩn → d.hoan chốt lại cho = 0). Sửa A2 là phòng thủ cho lúc chỉ GanDa lỗi.
+- Sao lưu: giao_dien_sao_luu_2026-12-15/sua_1812d_tach2/.
+(d) ĐÃ CHẠY --ignored: ĐẠT (241 s). Antonia thật: mở sẵn Tách (56680 → 2.004.288 tam giác) == bấm Tách sau khi mặt về (cùng số). Đây là so số tam giác, không so nội dung bảng.

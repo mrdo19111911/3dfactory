@@ -1,0 +1,48 @@
+TÓC T-A (D45, 2026-12-18) — KẾT LUẬN: ĐÃ ÁP, NHƯNG CỔNG TOC-3.6 TRƯỢT vì 1 ngoại lệ không chứng minh được bằng KcHop. Cần quyết.
+
+Tệp đã sửa (sao lưu: giao_dien_sao_luu_2026-12-15/sua_1812d_toc_ta/; xu_ly.rs gốc lấy từ toc_thu/xu_ly.D43_goc.rs, md5 khớp bản D43):
+ * crates/xuong-toc/src/day_nhanh/xu_ly.rs = toc_thu/xu_ly.T-A.rs (152 dòng): hàm trong_than + 4 dòng. Vị trí giữ lại còn trong
+   một phần đẩy → đẩy ngay (lech = muon).
+ * crates/xuong-toc/tests/day_toc_that.rs (252 dòng): chay() tách ngoại lệ D45: nhả > 3 mm hoặc đổi dấu → dựng lại vị trí giữ theo
+   luật hãm D43, kiểm bằng KcHop thân khung đó (kc < 0); không chứng minh được → trượt. In số ngoại lệ; ngưỡng 3 mm, 0 xuyên giữ nguyên.
+ * kiem/cong/toc.toml: chỉ mo_ta của TOC-3.6. * crates/xuong-app/tests/toc_xuyen_than.rs: chỉ chữ lý do #[ignore] (176 đỉnh).
+
+KẾT QUẢ
+ * cargo test -p xuong-toc --no-fail-fast: 59 qua / 1 TRƯỢT / 8 bỏ qua. Bài trượt: that_6_tu_the_tieu_chi_app (dòng 189,
+   assert "ngoại lệ D45 mà vị trí giữ lại KHÔNG nằm trong thân"). Số: tóc white 9 ngoại lệ, 1 không chứng minh được; đuôi ngựa
+   1 ngoại lệ, 0. Ngoài ngoại lệ: nhả max 3,00 mm/khung (qua), đổi dấu 1 (chính ca không chứng minh được). Xuyên đầu/cổ/vai 0.
+ * Ca trượt (in tạm rồi gỡ): |δ(t−1)| = 0,7 mm, δ(t) = 71,1 mm NGƯỢC hướng. Luật hãm cho vị trí giữ = điểm lò xo (δ cũ < 3 mm
+   thu về 0). KcHop: điểm đó NGOÀI da 0,43 mm (< khe tối thiểu 1 mm). Bộ đẩy (đi bộ trên phần đẩy) lại đo nó sâu ~70 mm nên
+   đẩy 71 mm sang mặt khác. Đây là lỗi bám nhầm mặt của bộ đẩy (có cả khi bỏ giới hạn: "không giới hạn" cũng 78,98 mm), không do
+   T-A. Bài chấm làm đúng việc được giao: không chứng minh được thì trượt. KHÔNG nới.
+ * toc_xuyen_than (140 ca): TỔNG 176 (D43 639), sâu nhất 38,6 mm, 7 ca > 10 mm. Còn xuyên: đuôi ngựa Chạy 62/38,6;
+   dai_thang Chạy 75/23,6, Đi bộ 15/24,2, cúi 12/6,3; dai_song Chạy 1/5,2, cúi 7/9,7; ngang_cam Chạy 2/9,0; mai_ngang cúi
+   2/20,7; white 0, bui_cao 0. Vẫn #[ignore], vẫn trượt (176 ≠ 0).
+ * toc_trung_bit (--include-ignored): QUA, không đổi mốc.
+
+CẦN QUYẾT (chọn 1): (a) chấp nhận ngoại lệ khi vị trí giữ cách da < khe tối thiểu 1 mm (KcHop kc < TOI), tức đổi lời cổng thêm
+ "hoặc sát da hơn khe 1 mm"; (b) giữ lời cổng, sửa riêng lỗi bám nhầm mặt của bộ đẩy (đỉnh ngoài da 0,43 mm bị đo sâu 70 mm);
+ (c) T-A chỉ coi là "trong thân" khi chính phép đo đầy đủ đồng ý (tốn thêm). Chưa làm gì trong 3 hướng này.
+Log: ke_hoach/bao_cao/dot_1812d/toc_thu/ta_toc.log, ta_xuyen.log, ta_trung_bit.log.
+
+LƯỢT 2 (2026-12-18, làm (b), lời cổng giữ nguyên) — xu_ly.rs = toc_thu/xu_ly.l2_mep.rs (169 dòng, +17 dòng so với T-A).
+ * Gốc lỗi: các phần đẩy là lưới HỞ (phần 0 đầu/cổ/vai bị cắt khỏi tay). Đỉnh sát da tay (ngoài thân 0,43 mm) nằm ngoài vết
+   cắt của phần 0: đi bộ kẹt ở mép (−106 mm) → tìm lại bằng cây → tam giác gần nhất THẬT (70,9 mm, khớp khoảng cách nhỏ nhất)
+   nhưng điểm gần nhất nằm ở ĐỈNH trên CẠNH BIÊN; dấu lấy theo pháp tuyến mặt → "sâu 70,9 mm" (< SAU_MAX 80) → đẩy 71 mm.
+   Không phải bám nhầm mặt; gợi ý "so kc nhanh với kc thật" không bắt được (hai số bằng nhau). Lỗi nằm ở DẤU.
+ * Sửa (luật chung): ngoai_mep(): kc âm mà điểm gần nhất nằm trên cạnh biên (cạnh không có tam giác kề) → điểm ở ngoài vết cắt,
+   không tính là trong phần đó. do_day trả thêm cờ mep → xử lý như "tay_sau" (tìm lại; vẫn mép thì không đẩy, cận = |kc|).
+   trong_than (T-A) dùng cùng luật. Không ngưỡng mới.
+ * Test mới tests/day_ngoai_mep.rs (91 dòng): tóc trắng, A → cui_40_quay_70, đỉnh 2416 khung 30. Trước sửa: ngoài thân
+   17,47 mm mà bị đẩy 78,98 mm → TRƯỢT; sau sửa: không bị đẩy → QUA. Bài quét mọi đỉnh để #[ignore] (xem "còn lại").
+ * -p xuong-toc --no-fail-fast: 61 qua / 0 trượt / 10 bỏ qua (8 cũ + 1 bài quét mới + 1 của tests/dieu_tra_chan_toc.rs, tệp
+   agent khác). that_6: ngoại lệ D45 2 (tóc trắng), không chứng minh được 0; nhả ngoài ngoại lệ 3,00 mm; đổi dấu 0; xuyên 0.
+ * Đẩy ms/khung (tb/p99/max, profile thu, cùng bài): 0,604/1,215/1,864 (D43 0,614; T-A 0,622).
+ * toc_xuyen_than: TỔNG 170 (T-A 176), sâu nhất 38,6, 8 ca > 10 mm (T-A 7). MỚI: tóc trắng Chạy 1 đỉnh 11,1 mm (T-A 0) —
+   có thể là điểm thật sự xuyên ngay ngoài vết cắt mà phần kề không bắt. Lý do #[ignore] trong toc_xuyen_than.rs vẫn ghi
+   176 (tệp không thuộc lượt này, chưa sửa).
+ * toc_trung_bit (--include-ignored): QUA, không đổi mốc.
+ * CÒN LẠI (chưa sửa): bài quét mọi đỉnh trượt: đỉnh ngoài thân 3,8–13 mm cạnh cổ/vai bị phần 0 đo "sau một mặt trong" ~13 mm
+   (điểm gần nhất KHÔNG ở cạnh biên, mặt bám là mặt gần nhất của phần 0) → đẩy ~14 mm thẳng ra. Cùng gốc: phần 0 hở nên "sau
+   mặt" ≠ "trong thân". Sửa tận gốc cần phần kín hoặc dấu theo số vòng (winding) — lớn hơn 60 dòng, chưa làm.
+ * Log: toc_thu/l2_mep_truoc2.log, l2_toc.log, l2_xuyen.log, l2_trung_bit.log. Sao lưu: sua_1812d_toc_ta/luot2/.

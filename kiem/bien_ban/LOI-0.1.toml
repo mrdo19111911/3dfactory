@@ -1,0 +1,29 @@
+id = "LOI-0.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo metadata --no-deps --format-version 1  (chạy từ D:\\single-person-v4\\xuong)",
+  "cargo tree -p xuong-npz -e normal",
+  "cargo tree -p xuong-npz -e normal -f \"{p} {f}\"",
+  "cargo tree -p xuong-vang -e normal --prefix none",
+  "grep zip/flate2 trong crates/*/Cargo.toml",
+]
+
+ly_do = "Cargo.toml gốc có members = [\"crates/*\"]; cargo metadata --no-deps chạy được (rc=0) và liệt kê đúng 41/41 thư mục trong crates/ (không thiếu, không thừa). [workspace.dependencies] hợp lệ: cargo đọc được, mọi lệnh cargo chạy; zip 9.9.0 khai default-features = false, chỉ features = [\"deflate-flate2\"]; flate2 chỉ rust_backend. cargo tree -p xuong-npz -e normal chỉ có các crate nằm trong danh sách người dùng đã cho phép (21 crate + zip), không crate nào ngoài danh sách; tính năng zip được bật chỉ có deflate-flate2 (+ _deflate-any nội bộ). Không crate nào khác khai zip/flate2."
+loi = []
+ghi_chu = "(1) Cargo in cảnh báo manifest 'unused workspace dependency `xuong-nguon`' ở mọi lệnh (chưa crate nào dùng xuong-nguon vì NGUON-2.1 mới là khung). Chỉ là cảnh báo, không làm hỏng build/clippy -D warnings; sẽ tự hết khi có crate dùng xuong-nguon, hoặc tạm bỏ dòng đó. (2) 01_loi_nguon.md dòng LOI-0.1 còn liệt kê png, gltf, egui, wgpu, winit, bytemuck, pollster trong [workspace.dependencies] — Cargo.toml gốc chưa có; CHECKLIST (thắng) chỉ yêu cầu cargo metadata thấy mọi crate nên không tính là trượt. Nên cập nhật tài liệu hoặc thêm khi miền XEM/XUAT cần. (3) Ghi chú trong 01_loi_nguon.md §8 nói features = [\"deflate\"]; thực tế dùng deflate-flate2 + flate2 rust_backend (đúng phạm vi người dùng cho phép)."
+
+[so_do]
+members = "[\"crates/*\"]"
+so_thu_muc_crates = 41
+so_goi_cargo_metadata = 41
+so_workspace_members = 41
+thu_muc_thieu_trong_metadata = []
+goi_thua_ngoai_crates = []
+crate_ngoai_xuong_npz = ["flate2 1.1.11", "crc32fast 1.5.6", "cfg-if 1.0.5", "miniz_oxide 0.9.1", "adler2 2.0.1", "simd-adler32 0.3.10", "zip 9.9.0", "constant_time_eq 0.6.2", "getrandom 0.4.4", "indexmap 2.14.2", "equivalent 1.0.3", "hashbrown 0.17.2", "memchr 2.8.4", "typed-path 0.13.0", "windows-sys 0.61.2", "windows-link 0.2.1", "zeroize 1.9.2", "zeroize_derive 1.5.0", "proc-macro2 1.0.107", "quote 1.0.47", "syn 2.0.119", "unicode-ident 1.0.27"]
+crate_ngoai_danh_sach_cho_phep = []
+tinh_nang_zip = "_deflate-any, deflate-flate2 (_deflate-any là tính năng nội bộ do deflate-flate2 bật); default-features = false"
+tinh_nang_flate2 = "any_impl, miniz_oxide, rust_backend"
+crate_khac_dung_zip_flate2 = "không (chỉ crates/xuong-npz/Cargo.toml, dạng workspace = true)"

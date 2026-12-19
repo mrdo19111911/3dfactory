@@ -1,0 +1,60 @@
+CHIA-NỔ xong (crate xuong-chia). Sao lưu: giao_dien_sao_luu_2026-12-15/sua_1812d_no/. Chữ ký công khai không đổi.
+
+NGUYÊN NHÂN GỐC (H5, đúng hơn: "xanh lây"): luot.rs cho con chia 4 của tam giác xanh KẾ THỪA cờ xanh, còn luật đóng kín
+"xanh có ≥1 cạnh dấu ⇒ dấu cả 3" chạy dây chuyền qua mọi tam giác xanh nối nhau. Hệ quả: vùng xanh (dải nửa chia 2
+quanh vùng gieo + mọi hậu duệ của nó) bị chia 4 TOÀN BỘ mỗi lượt chỉ cần một cạnh bị chạm, dải xanh mới lại sinh ở vòng
+ngoài ⇒ ×4 mỗi lượt. Chứng cứ (đo từng lượt, tests/no_chan_doan.rs, da 5 mm/15°): số gieo mỗi lượt 2208,144,47,36,27,33,28,22
+nhưng số tam giác bị chia 4 KHÔNG phải gieo 858,245,356,1088,4363,17569,70481,281837 (≈×4/lượt, ~99% có cạnh < X);
+lượt 9 = 1.194.649 (trần). Áo 5/15: gieo lượt 6 = 22, chia 4 do đóng kín = 316.985.
+ H1 (đỉnh cong làm kề bị gập): có thật nhưng nhỏ — sau sửa vẫn còn "bò" chậm ~20–60 gieo/lượt (một nửa là nửa xanh), tự tắt.
+ H2 (xanh dẹt giữ cạnh dài, pháp tuyến nhiễu): có — gieo lượt ≥3 phần lớn là xanh / con của xanh; nhưng không phải nguồn nổ.
+ H3 (kề cạnh cứng/mép): không — da lượt ≥4 không gieo nào kề cạnh cứng/mép.
+ H4 (đo cạnh sai): không — 0 tam giác gieo có cạnh dài nhất < X ở mọi lượt; tam giác < X bị chia đều do đóng kín.
+ Ngoài ra: "còn vượt" ở áo khi đo lại là lỗi PHÉP ĐO: `so_do_tach` hàn lại theo vị trí lượng tử 1e-5, áo gốc đã có 566 đỉnh
+ gần trùng (< 0,02 mm) không hàn; đỉnh giữa của chúng hàn/không hàn khác bảng của lap_bang (2/2, 18/19, 40/49 tam giác còn
+ vượt chạm đỉnh như vậy). Da không có (0).
+
+CÁCH SỬA (1 dòng, bỏ bớt cơ chế): src/luot.rs `xanh = n == 1 || (n == 0 && xanh_cu)` (cũ: `n == 1 || xanh_cu`): con chia 4
+của tam giác xanh KHÔNG còn xanh. Luật "xanh có cạnh dấu ⇒ chia 4" vẫn chặn chia đôi lặp (góc thoái hoá) như cũ.
+Vẫn là "đệ quy đo lại" đúng ý người dùng (con còn vượt cả hai ngưỡng thì tách tiếp); không dùng cách "mức từ lưới gốc"
+vì nó không bảo đảm B1 khi đo lại. Với so_luot ≤ 2 kết quả Y TỪNG BIT (lượt 1 chưa có xanh; cờ chỉ khác từ lượt 3).
+
+TEST MỚI tests/no_bat_bien.rs (3 test, lưới tấm gấp nếp / u lồi / cầu u, 6 ca, so_luot 40): B1 không chạm trần + đo lại
+còn vượt = 0; B2 mỗi lượt: mọi gieo có cạnh ≥ X, số tam giác bị tách mà không phải gieo ≤ 8 × số gieo, dừng ⇒ 0 gieo;
+B3 thêm ≤ 4 × T (T = số tam giác thêm nếu tách đều 4 mọi tam giác vượt ban đầu tới khi cạnh < X); B4 tất định, không cạnh ≥3
+/ quấn lặp, kín giữ kín, không lật chiều, goc đúng + không giảm, ngưỡng không ai vượt ⇒ bảng đồng nhất. Mã cũ: TRƯỢT
+(tấm gấp nếp 10°/0,01: 648 → 1.349.836; lượt 3 đóng kín 2203 > 8×163). Mã mới: qua.
+tests/no_chan_doan.rs (3 test #[ignore], đọc lưới thật ghi bởi XUONG_GHI_LUOI): từng lượt, tổng hợp, còn-vượt-vì-hàn.
+Cả crate: 0 trượt, 4 bỏ qua (do_gio + 3 chẩn đoán). cargo check -p xuong-app --tests: OK.
+MỐC TEST CŨ: không mốc nào đổi. Chỉ số in ra (không assert) đổi ở ca 12 lượt: so_do_tach c: trụ 15°/0,02 115.678→8.086,
+trụ 5°/0,005 98.624→68.504, trụ 8°/0,01 59.000→23.776, sóng 5°/0,005 9.306→8.500, sóng 8°/0,01 3.131→3.070;
+f tấm gấp 6.815→4.050. Ca ≤ 3 lượt (t3, t10, t5…) y nguyên.
+
+BẢNG TRƯỚC / SAU (Antonia thật, so_luot 12, profile thu; lượt = lượt thực chạy, 12 = chưa hội tụ ở trần lượt)
+lưới| ngưỡng  | trước | vượt  | SAU cũ    lượt còn  trần ms  | SAU mới   lượt còn    trần  ms
+da  | 5mm,15° | 49856 |  2208 | 1.194.649  8   11  true 447 |    65.081  12     0   false  104
+da  | 2mm, 5° | 49856 | 38901 |   809.836  6   82  true 510 |   450.654  12    39   false  828 (cần 19 lượt: 452.002, còn 0)
+da  | 1mm, 2° | 49856 | 48331 |   746.481  2 306k  true 297 |   746.481   2  306k   true   330 (hợp lệ: cần ~12 triệu)
+da  |10mm,15° | 49856 |   517 |   901.212  9    1  true 362 |    53.622  10     0   false   63
+da  | 5mm,30° | 49856 |   212 |    51.507  3    0 false  31 |    51.507   3     0   false   22
+áo0 | 5mm,15° |  6824 |  1559 | 1.475.869  6    7  true 568 |    59.668   7    2*   false   44
+áo0 | 2mm, 5° |  6824 |  3954 |   948.616  5  242  true 374 |   307.320  12   49*   false  434 (40 lượt: hội tụ lượt 12)
+áo0 | 1mm, 2° |  6824 |  6001 | 1.352.361  5 2391  true 671 |  1.117.981 12  402*   false 2012
+áo0 |10mm,15° |  6824 |  1019 |    56.930  6    0 false  31 |    18.212   6     0   false   12
+áo0 | 5mm,30° |  6824 |  1142 |   417.247  5   42  true 123 |    47.177   8   19*   false   36
+(* phần lớn là lỗi phép đo do hàn lượng tử, xem trên; lap_bang tự dừng vì nội bộ không còn gieo.)
+B3 đo: thêm / T (tách đều vùng vượt tới cạnh < X): da 1,06 / 0,13 / 1,93 / 1,81; áo 3,01 / 0,71 / 0,44 / 3,53 / 3,30 ⇒ c ≤ 3,6.
+Theo diện tích (phủ bằng tam giác đều cạnh X/2) thì áo ra c = 15–46 vì tam giác vượt của áo là tam giác dẹt (cạnh dài,
+diện tích nhỏ) — chia trung điểm buộc ≥ (L/X)² mảnh bất kể diện tích, nên dùng T làm mẫu số.
+
+ĐỀ XUẤT (chưa sửa ở app): cạnh 2–50 mm, mặc định 5; góc 5–45°, mặc định 15. Lý do: 5/15 nhẹ (da 65k, 104 ms; áo 60k, 44 ms);
+1 mm hay 2° trên da cần cỡ 12 triệu tam giác (chạm trần chắc chắn) và áo 1/2 mất 2 s. 2 mm/5° ra 300–450k, 0,4–0,8 s
+(nặng nhưng không trần). Đồng thời nên nâng TACH_LUOT_TOI_DA 12 → 24: da 2/5 cần 19 lượt mới hết; lượt dư không tốn gì
+(vòng lặp tự dừng khi lượt không thêm gì).
+
+CHƯA CHẮC: (1) vẫn có "bò" chậm do đỉnh cong làm tam giác xanh kề bị gập (H1/H2) — hội tụ nhưng có ca cần >12 lượt; áo
+có 34k/53k tam giác thêm nằm trên tam giác gốc ban đầu KHÔNG vượt (đo lại vượt thật). (2) Đóng kín có lúc chạm tới 3–4
+vòng quanh gieo (phân cấp đỏ–xanh chuẩn), không phải "đúng một vành"; test chỉ chặn theo tỉ lệ ≤ 8 × gieo/lượt (thực đo ≤ ~6).
+(3) Đo lại bằng so_do_tach trên lưới con lệch với lap_bang ở đỉnh gần trùng (áo) — nếu app hiện "còn vượt" sau khi tách
+thì sẽ thấy vài chục; muốn khớp phải cho so_do_tach dùng hàn của bảng (chưa làm, ngoài phạm vi).
+Tệp: crates/xuong-chia/src/luot.rs; tests/no_bat_bien.rs, tests/no_chan_doan.rs (mới); crates/xuong-app/tests/tach_thoi_gian.rs.

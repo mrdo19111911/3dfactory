@@ -1,0 +1,6 @@
+du_lieu: D:/single-person-v4/newcharmorph/du_lieu/antonia_e.npz (nhân vật Antonia, 709 thanh)
+so_dinh: 36030
+so_mat: 71980 (tam giác)
+chieu_cao_m: 1.7468
+thanh_da_ap: 0
+da_ghi: D:/single-person-v4/xuong/luong/ra/nguoi/nguoi.glb (1.73 MB)

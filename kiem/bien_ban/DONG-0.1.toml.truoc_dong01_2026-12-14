@@ -1,0 +1,159 @@
+id = "DONG-0.1"
+ket_luan = "truot"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "python xuong/vang_py/sinh_dong.py --kiem   (cwd D:\\single-person-v4; OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4)",
+  "python <scratchpad>/kiem_dong01/kiem.py      (nạp 21 npz, đối chiếu KHOA.md, NaN/Inf, FK tự viết, gọi trực tiếp hàm gốc bo_xuong, kiểm hệ trục)",
+  "python <scratchpad>/kiem_dong01/tat_dinh.py  (XUONG_VANG=<scratchpad>/kiem_dong01/vang_tam; gọi sinh_dong.sinh() cho 8 ca không chot_sau, so bit với golden thật)",
+  "python -m pytest -q -p no:cacheprovider bo_xuong/tests/test_dong_tac.py test_dong_tac_thu.py test_dong_tac_xoay.py test_dong_di_chan.py test_dong_khuyu.py",
+  "ast: đếm dòng file + độ dài hàm của xuong/vang_py/sinh_dong.py, _sinh_dong_*.py; grep nạp model thật / mạng",
+]
+ly_do = "Có 21 npz (≥ 12), đủ mọi nhóm của tiêu chuẩn: khung giả hạt 0/1, có/không ngón, thiếu Toes+Shoulder; di_bo 3 bộ tham số × tai_cho T/F (+h1_ngon, h0_thieu, từng bước); tho; thu_bien_do; mẫu đơn vị ik_hai_doan 1000 ca, quy_dao_buoc lưới u 1000 điểm (+u ngoài khoảng), noi_muot, truc_ban_le/quay_toi_goc (khop_chot_sau), goc_don (vai_chot_sau), ban_chan_tu_mui (chan), hàm _dong_xoay (xoay). Mỗi npz ghi ngày + sha256 + md5 của 11 file nguồn (dong_tac.py, 8 file _dong_*.py, kieu.py, dong_hoc.py). Khoá vao.*/ra.*/_mo_ta đúng định dạng; 1288 khoá ở cả 21 file trùng KHOA.md về tên/shape/dtype (0 thiếu, 0 thừa, 0 sai). FK tự viết khớp the_gioi.dau/duoi/xoay ≤ 2,4e-15 trên 4 clip. Gọi lại hàm gốc bo_xuong với đầu vào đã lưu (đổi glTF→Python bằng C ngược) cho lệch 0 tuyệt đối. Đổi trục đúng chung.C. Sinh lại 8 ca không chot_sau vào thư mục tạm: trùng bit 100%. Script < 200 dòng/file, hàm < 100 dòng, chỉ dùng khung giả. pytest động tác hiện XANH (49 passed). Một điểm lệch tiêu chuẩn (a): tho_h0_ngon/tho_h0_thieu bị --kiem báo CU vì bo_xuong/dong_tac.py bị sửa lúc 14:22, sau khi sinh (14:16). Tuy vậy, chạy lại bằng mã hiện tại cho dữ liệu trùng bit, nên chỉ băm trong _mo_ta là cũ. Phải sinh lại cùng đợt chot_sau."
+loi = [
+  "[không chặn] tho_h0_ngon, tho_h0_thieu: --kiem báo 'CU — dong_tac.py'. dong_tac.py (mtime 2026-12-10 14:22:17, cùng giờ với _dong_di.py/_dong_thu.py do agent khác sửa) đổi sau khi sinh (14:16:56). Chạy lại dong_tac.tho với mã hiện tại cho dữ liệu trùng bit (xoay/tinh_tien lệch 0), sinh lại vào thư mục tạm cũng trùng 33/33 mảng. Nghĩa là chỉ băm nguồn trong _mo_ta đã cũ, dữ liệu vẫn đúng. Theo đúng chữ của tiêu chuẩn (a) thì tho chưa 'MOI'; cần chạy `--chi tho` một lần (pytest đang xanh nên làm được ngay).",
+  "[ghi chú kế hoạch] 03_chuyen_dong.md DONG-0.3 ghi 'khung giả 54 xương (+30 ngón)'. Số đúng theo _dong_gia.khung_nguoi_gia: 23 xương khi không có ngón (dat + 6 trục giữa + 2×8 bên), 53 khi có ngón (23 + 30), 19 với ca thiếu Toes+Shoulder. Tác giả báo 53/23 là đúng; con số 54 trong kế hoạch sai.",
+]
+ghi_chu = """
+- (a) Băm nguồn của nhóm không _chot_sau: khung_gia, xoay, ik_hai_doan, buoc, chan, tay = MOI. Các file đã đổi (_dong_di, _dong_khop, _dong_thu, dong_tac) không nằm trong phụ thuộc của nhóm này. tho_* = CU chỉ vì dong_tac.py (xem loi[0]).
+- (b) Tự lần theo lời gọi trong nguồn Python, không dựa vào _mo_ta. Không npz bản chốt nào gọi _dong_khop.py/_dong_thu.py:
+  khung → _dong_gia (dong_hoc, kieu); xoay/ik → _dong_xoay; buoc/chan → _dong_chan (chỉ import dong_hoc, _dong_xoay); tay → _dong_tay (dong_hoc, _dong_xoay);
+  tho → dong_tac.tho chỉ gọi can, xoay_the_gioi, q_truc (_dong_xoay), dau_ben (_dong_tay), chuyen_dong_nghi (kieu).
+  dong_tac có import _dong_di/_dong_thu, nhưng chỉ lúc nạp module; tho không gọi hàm nào của chúng.
+  Ngược lại, di_bo → _dong_di import dat_canh_tay, q_xoan_ve, quay_toi_goc, truc_ban_le từ _dong_khop; thu_bien_do = _dong_thu; khop/vai dùng thẳng _dong_khop. Gắn nhãn _chot_sau cho các nhóm này là đúng.
+  Các module sinh _sinh_dong_{xoay,ik,chan,tay,khung(ca_khung)} chỉ import _dong_xoay/_dong_chan/_dong_tay/kieu/_dong_gia.
+- (c) Hệ trục: chung.C = [[1,0,0],[0,0,1],[0,-1,0]] (script kiểm assert trùng). Với cả 5 khung, khung_gia ra.<k>.nghi = C4·ra.<k>.py.nghi, lệch 0. Mọi xương left* có x ≥ +0,02 (h0_thieu: ≥ +0,09), right* có x ≤ −0,02. head.y = 1,54 > hips.y = 0,93, y_min = 0 (đứng y lên). Đuôi bàn chân trước cổ chân +0,13 theo z (mặt +z). TRUOC/TRAI/LEN glTF lưu trong xoay.npz = (0,0,1)/(1,0,0)/(0,1,0). Mọi ca ik: vao.goc·C = vao.py.goc, lệch 0.
+- NaN có chủ đích (KHOA.md có ghi): xoay ra.truc_gap.truc (20 ca Python ném ValueError, có cờ la_loi, khớp 200/200), chan ra.h0_thieu.*.diem_de.diem (thiếu Toes → không có dau_ngon, co=False). Ngoài hai chỗ này không có NaN/Inf.
+- Không nạp model thật, không dùng mạng. Script DONG chỉ import doi_truc_cd từ _sinh_loi_fk. Hàm có tu_newcharmorph trong _sinh_loi_fk.py thuộc miền LOI và DONG không gọi tới. Số dòng: sinh_dong 100, _sinh_dong_chung 152 (dài nhất), _sinh_dong_khoa 143, _sinh_dong_khop 122; các file khác ≤ 100. Hàm dài nhất: ca_khop 44 dòng.
+- Thư mục dự án không bị ghi: xuong/vang/dong vẫn có 21 npz + KHOA.md. Bản sinh lại để thử tất định nằm ở scratchpad.
+"""
+ket_qua_kiem = """
+buoc: MOI (file không dùng đã đổi: _dong_di.py, _dong_khop.py, _dong_thu.py, dong_tac.py)  [sinh 2026-12-10T14:16:53]
+chan: MOI (file không dùng đã đổi: _dong_di.py, _dong_khop.py, _dong_thu.py, dong_tac.py)  [sinh 2026-12-10T14:16:54]
+di_bo_h0_thieu_chot_sau (tam): CU — _dong_di.py, _dong_khop.py, dong_tac.py (file không dùng đã đổi: _dong_thu.py)  [sinh 2026-12-10T14:16:56]
+di_bo_h1_ngon_chot_sau (tam): CU — _dong_di.py, _dong_khop.py, dong_tac.py (file không dùng đã đổi: _dong_thu.py)  [sinh 2026-12-10T14:16:56]
+di_bo_p1_tai_cho_chot_sau (tam): CU — _dong_di.py, _dong_khop.py, dong_tac.py (file không dùng đã đổi: _dong_thu.py)  [sinh 2026-12-10T14:16:56]
+di_bo_p1_tien_chot_sau (tam): CU — _dong_di.py, _dong_khop.py, dong_tac.py (file không dùng đã đổi: _dong_thu.py)  [sinh 2026-12-10T14:16:56]
+di_bo_p2_tai_cho_chot_sau (tam): CU — _dong_di.py, _dong_khop.py, dong_tac.py (file không dùng đã đổi: _dong_thu.py)  [sinh 2026-12-10T14:16:56]
+di_bo_p2_tien_chot_sau (tam): CU — _dong_di.py, _dong_khop.py, dong_tac.py (file không dùng đã đổi: _dong_thu.py)  [sinh 2026-12-10T14:16:56]
+di_bo_p3_tai_cho_chot_sau (tam): CU — _dong_di.py, _dong_khop.py, dong_tac.py (file không dùng đã đổi: _dong_thu.py)  [sinh 2026-12-10T14:16:56]
+di_bo_p3_tien_chot_sau (tam): CU — _dong_di.py, _dong_khop.py, dong_tac.py (file không dùng đã đổi: _dong_thu.py)  [sinh 2026-12-10T14:16:56]
+di_bo_tung_buoc_chot_sau (tam): CU — _dong_di.py, _dong_khop.py, dong_tac.py (file không dùng đã đổi: _dong_thu.py)  [sinh 2026-12-10T14:16:55]
+ik_hai_doan: MOI (file không dùng đã đổi: _dong_di.py, _dong_khop.py, _dong_thu.py, dong_tac.py)  [sinh 2026-12-10T14:16:53]
+khop_chot_sau (tam): CU — _dong_khop.py, _dong_thu.py (file không dùng đã đổi: _dong_di.py, dong_tac.py)  [sinh 2026-12-10T14:16:55]
+khung_gia: MOI (file không dùng đã đổi: _dong_di.py, _dong_khop.py, _dong_thu.py, dong_tac.py)  [sinh 2026-12-10T14:16:53]
+tay: MOI (file không dùng đã đổi: _dong_di.py, _dong_khop.py, _dong_thu.py, dong_tac.py)  [sinh 2026-12-10T14:16:54]
+tho_h0_ngon: CU — dong_tac.py (file không dùng đã đổi: _dong_di.py, _dong_khop.py, _dong_thu.py)  [sinh 2026-12-10T14:16:56]
+tho_h0_thieu: CU — dong_tac.py (file không dùng đã đổi: _dong_di.py, _dong_khop.py, _dong_thu.py)  [sinh 2026-12-10T14:16:56]
+thu_bien_do_h0_ngon_chot_sau (tam): CU — _dong_khop.py, _dong_thu.py, dong_tac.py (file không dùng đã đổi: _dong_di.py)  [sinh 2026-12-10T14:16:56]
+thu_bien_do_h0_thieu_chot_sau (tam): CU — _dong_khop.py, _dong_thu.py, dong_tac.py (file không dùng đã đổi: _dong_di.py)  [sinh 2026-12-10T14:16:57]
+vai_chot_sau (tam): CU — _dong_khop.py (file không dùng đã đổi: _dong_di.py, _dong_thu.py, dong_tac.py)  [sinh 2026-12-10T14:16:55]
+xoay: MOI (file không dùng đã đổi: _dong_di.py, _dong_khop.py, _dong_thu.py, dong_tac.py)  [sinh 2026-12-10T14:16:53]
+--- theo file nguồn ---
+dong_tac.py: CU (băm khác bản ghi trong 21 npz)
+_dong_chan.py: MOI
+_dong_di.py: CU (băm khác bản ghi trong 21 npz)
+_dong_gia.py: MOI
+_dong_khop.py: CU (băm khác bản ghi trong 21 npz)
+_dong_tay.py: MOI
+_dong_thu.py: CU (băm khác bản ghi trong 21 npz)
+_dong_ve.py: MOI
+_dong_xoay.py: MOI
+kieu.py: MOI
+dong_hoc.py: MOI
+6/21 npz MOI
+(mã thoát 1)
+"""
+ket_qua_pytest = "49 passed in 11.10s"
+ket_qua_tat_dinh = """
+khung_gia: khoa 89 vs 89, lech khoa [], mang khac bit []
+xoay: khoa 172 vs 172, lech khoa [], mang khac bit []
+ik_hai_doan: khoa 21 vs 21, lech khoa [], mang khac bit []
+buoc: khoa 96 vs 96, lech khoa [], mang khac bit []
+chan: khoa 201 vs 201, lech khoa [], mang khac bit []
+tay: khoa 96 vs 96, lech khoa [], mang khac bit []
+tho_h0_ngon: khoa 33 vs 33, lech khoa [], mang khac bit []
+tho_h0_thieu: khoa 33 vs 33, lech khoa [], mang khac bit []
+"""
+luu_y = [
+  "Phải sinh lại khi _dong_khop.py/_dong_thu.py chốt (`python xuong/vang_py/sinh_dong.py --chi chot_sau`): khop_chot_sau, vai_chot_sau, di_bo_tung_buoc_chot_sau, di_bo_p1_tai_cho_chot_sau, di_bo_p1_tien_chot_sau, di_bo_p2_tai_cho_chot_sau, di_bo_p2_tien_chot_sau, di_bo_p3_tai_cho_chot_sau, di_bo_p3_tien_chot_sau, di_bo_h1_ngon_chot_sau, di_bo_h0_thieu_chot_sau, thu_bien_do_h0_ngon_chot_sau, thu_bien_do_h0_thieu_chot_sau (13 file).",
+  "Cũng phải sinh lại tho_h0_ngon, tho_h0_thieu (`--chi tho`) chỉ để làm mới băm dong_tac.py. Dữ liệu hiện vẫn trùng bit với mã hiện tại.",
+  "Khi chốt, nên đổi tên bỏ hậu tố _chot_sau, hoặc ghi rõ trong KHOA.md rằng bản chốt vẫn giữ tên cũ, để bộ Rust trỏ đúng file. KHOA.md được viết lại sau mỗi lần sinh.",
+  "Sau khi sinh lại, `--kiem` phải ra 21/21 MOI. Nếu dong_tac.py/_dong_di.py còn đổi tiếp thì phải sinh lại các clip phụ thuộc.",
+]
+
+[so_do]
+so_npz = 21
+so_npz_chot = 8
+so_npz_chot_sau = 13
+tong_khoa_vao_ra = 1288
+khoa_lech_khoa_md = 0
+so_tep_nguon_bam = 11
+kiem_moi = 6
+kiem_cu = 15
+lech_fk_tu_viet_max = 2.44e-15
+lech_ik_hai_doan_200_ca = 0.0
+lech_quy_dao_buoc_16000_diem = 0.0
+lech_noi_muot = 0.0
+lech_dong_xoay_ham = 0.0
+lech_ban_chan_tu_mui_720_khung = 0.0
+lech_dong_tay = 0.0
+lech_tho_chay_lai_ma_hien_tai = 0.0
+lech_doi_truc_C4 = 0.0
+mang_khac_bit_khi_sinh_lai = 0
+pytest_dong = "49 passed"
+so_xuong_khung_gia_co_ngon = 53
+so_xuong_khung_gia_khong_ngon = 23
+so_xuong_khung_gia_thieu = 19
+dong_file_dai_nhat = 152
+dong_ham_dai_nhat = 44
+
+[kiem_lai_2026_12_13]
+ngay = "2026-12-13"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia), vong kiem lai theo CHU tieu chuan"
+ket_luan = "truot"
+ly_do = "Ket luan 'dat' ngay 2026-12-10 doi thanh 'truot' theo CHU tieu chuan: (1) 'sinh lai khi sha256 doi' CHUA lam - 15/27 npz co bam nguon cu (bo_xuong/dong_tac.py, _dong_di.py, _dong_khop.py, _dong_thu.py doi sau khi sinh); (2) 'pytest bo_xuong/tests xanh truoc khi sinh' HIEN do: test_dong_khuyu.py::test_that_da_khuyu_va_khoang_ho_tay_hong, ho = -0.002482820029341351 (can > 0.005); sinh_dong.py tu choi sinh khi pytest do ('DUNG: pytest dong tac do'). Cac ve con lai (>= 12 npz, du nhom, ghi ngay + sha256, doi truc bang hang C) dat."
+lenh = [
+  "PYTHONIOENCODING=utf-8 python xuong/vang_py/sinh_dong.py --kiem (cwd D:/single-person-v4) -> '12/27 npz MOI', ma thoat 1",
+  "python -m pytest -q -p no:cacheprovider bo_xuong/tests/test_dong_tac.py test_dong_tac_thu.py test_dong_tac_xoay.py test_dong_di_chan.py test_dong_khuyu.py -> 1 failed, 38 passed",
+  "kiem bvh_* khong bi noi: ban sao npz trong scratchpad voi bam 1 tep nguon bi doi -> bvh_nho_xyz bao CU, xoay (nhom bo_xuong) khong bi anh huong",
+]
+so_npz = 27
+moi = 12
+cu = 15
+moi_ten = "buoc, chan, ik_hai_doan, khung_gia, tay, xoay (6 nhom chot, khong phu thuoc file doi); thu_bien_do_h0_ngon_moi, thu_bien_do_h0_thieu_moi (2); bvh_nguoi_yxz, bvh_nguoi_zxy, bvh_nho_xyz, bvh_zlen_zyx (4, nguon rieng .bvh + 2 script, bam khop)"
+cu_ten = "13 nhom *_chot_sau (khop, vai, di_bo_tung_buoc, di_bo_p1/p2/p3 x tai_cho/tien, di_bo_h1_ngon, di_bo_h0_thieu, thu_bien_do_h0_ngon, thu_bien_do_h0_thieu; deu danh dau (tam)) + 2 nhom tho (tho_h0_ngon, tho_h0_thieu; chi cu bam dong_tac.py)"
+pytest_do = "test_dong_khuyu.py::test_that_da_khuyu_va_khoang_ho_tay_hong: assert ho > 0.005 -> ho = -0.002482820029341351 (cang/ban tay xuyen da than ~2,5 mm)"
+cong_0_1 = "TRUOT ma thoat 1 (sinh_dong.py --kiem)."
+phan_xu_cong = "Cong KHONG chat hon tieu chuan: --kiem chinh la ve 'sinh lai khi sha256 doi'. Tieu chuan khong mien tru cho npz '(tam)' hay '*_chot_sau'; cach coi chung 'khong chan' o bien ban 12-10 la noi long chu, nay bo. Cong truot la loi THAT cua tieu chuan chua dat; nguyen nhan goc thuoc mien bo_xuong (khong phai loi code DONG), nhung muc 0.1 la cua DONG nen van TRUOT cho den khi sinh lai."
+ai_chan = "Chan truc tiep: bo_xuong (mien LOI/GHEP) - test khuyu do (hinh hoc khuyu/luoi than hoac doi nguong 0.005 la quyet dinh cua mien do). DONG khong sua bo_xuong."
+cac_buoc_de_xanh = [
+  "1. Mien bo_xuong lam test_dong_khuyu xanh (khong nho nguong de ep).",
+  "2. pytest bo_xuong/tests (5 file dong_*) xanh toan bo.",
+  "3. Cap nhat md5 moi vao dong.md / khop.rs / 03_chuyen_dong.md DONG-1.2 neu _dong_khop.py doi; port lai Rust neu can.",
+  "4. Sinh ra thu muc moi bang XUONG_VANG=<thu_muc_moi> python xuong/vang_py/sinh_dong.py --chi chot_sau roi --chi tho; so bit 8 ca khong chot_sau; nguoi co quyen thay the.",
+  "5. --kiem ra 27/27 MOI; chay lai cong 0.1, 1.2 (bo #[ignore]).",
+]
+dong_tu_lam_duoc = "Chua sinh golden duoc (pytest do). Da lam duoc: sua phep kiem 4 npz bvh_* (8 -> 12/27 MOI, khong noi: nguon doi that van bao CU); dong bo chu cong/bien ban cho khop 12/27; chuan bi lenh sinh ra thu muc moi."
+
+[kiem_lai_2026_12_14]
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia), tu do lai bang script rieng, khong dung script tac gia"
+ket_luan = "dat"
+nguyen_nhan = "Ngay 2026-12-10 _tay trong _dong_di.py doi sang q_gap(lech=0): cang tay + ban tay xuyen da than o 8 do (ho = -2,483 mm), test_dong_khuyu do, nen golden *_chot_sau khong sinh lai duoc."
+quyet_dinh = "TAY_NGOAI 8 -> 9 do (bo_xuong/_dong_di.py dong 32; Rust xuong-dong-tac/src/di_bo/tay.rs dong 14) theo loi cho phep cua nguoi dung do phien dieu phoi chuyen: nguyen van 'dong y, sua di' va 'okie, accepted, please keep going'. Chi doi hang so + chu thich; test_dong_khuyu.py khong bi sua (nguong ho > 0.005 con nguyen)."
+ho_mm = "-2,483 (8 do) -> +7,837 (9 do), do lai bang script rieng theo dung cach test do"
+pytest = "bo_xuong/tests 211 passed, 0 do"
+kiem_bam = "sinh_dong.py --kiem: ma thoat 0, 27/27 npz MOI"
+diff_15_file = "9 di_bo_*_chot_sau: do 9 do, CHI phan tay (canh_tay/cang_tay/ban_tay/ngon, 36 xuong; chan, than, dau, xuong don giu bit); ep 8 do bang ma moi tai lap ban cu den 1,8e-15. 4 *_chot_sau (khop, vai, thu_bien_do_h0_ngon/thieu) + 2 tho_*: KHONG do 9 do; ma moi ep 8 do trung bit mang so voi golden hien tai (khop doi cau truc khoa +99/-43 va vai lech 0,52 vi _dong_khop.py/_dong_thu.py doi 12-10 14:52, sau khi golden cu sinh 14:16). tho_*: mang so giong het, chi _mo_ta doi."
+giu_bit = "12 npz giu nguyen sha256: buoc, chan, ik_hai_doan, khung_gia, tay, xoay, 4 bvh_*, 2 thu_bien_do_*_moi"
+dong_cu_theo_file_nguon = "Dong 'CU theo file nguon' cua --kiem chi la thong tin (npz do khong phu thuoc file do theo PHU_THUOC); sinh lai 21 ca o 9 do trong thu muc nhap cho mang so trung tuyet doi golden hien co, nen khong che file cu that."
+sao_luu = "xuong/vang/dong/_truoc_dong01_2026-12-14 (34 file, du, trung ten cap 1; sha khop sha_truoc.txt), _dong_di.py.truoc_dong01_2026-12-14, tay.rs.truoc_dong01_2026-12-14"
+cong_mien = "cong mien luot 2: 40 DAT, 0 TRUOT (cong_mien_2.log); cong 0.1 chay lai: DAT ma 0"
+ve_tieu_chuan = "(1) sinh lai khi sha256 doi: DAT (27/27 MOI). (2) pytest bo_xuong/tests xanh truoc khi sinh: DAT (211/0, sinh_dong.py tu chay pytest dong tac truoc khi sinh). (3) cac ve con lai (>= 12 npz, du nhom, ghi ngay + sha256, doi truc bang hang C): DAT, khong doi."
+ton = [
+  "4 test #[ignore] 'cho Python chot' (khop::so_golden_chinh_thuc, xuong_don 2 test, thu_bien_do) chua go; ba test dau chay --ignored deu qua.",
+  "2 dap an Da + 4 file dap an Xuat do mien do tu sinh lai.",
+  "Chua co test nao doc thu_bien_do_*_chot_sau ngoai gioi_han_bang.rs/kiem_1_4.rs (bao 0 khung vuot).",
+  "dong.toml dong chu thich 11 ghi 'truoc do truot 8/27' - thuc te ngay 12-13 la 15/27 CU (12 MOI).",
+]

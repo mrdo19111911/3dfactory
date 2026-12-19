@@ -1,0 +1,18 @@
+[package]
+name = "xuong-mat-song"
+version.workspace = true
+edition.workspace = true
+description = "Miền MẶT: nhìn theo, chớp, liếc, âm vị → viseme, đồng phát âm"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-mat = { path = "../xuong-mat" }
+
+[dev-dependencies]
+# Test MAT-8.3 trên mặt phim thật (9 nguồn qua BoTron): dựng vùng, khớp L3, hình sửa, đo khe/lật (chỉ test).
+xuong-vang.workspace = true
+xuong-mat-hinh = { path = "../xuong-mat-hinh" }
+xuong-mat-khop = { path = "../xuong-mat-khop" }
+xuong-mat-vung = { path = "../xuong-mat-vung" }
+xuong-mat-xuong = { path = "../xuong-mat-xuong" }

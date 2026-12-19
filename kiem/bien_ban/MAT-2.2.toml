@@ -1,0 +1,40 @@
+id = "MAT-2.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+
+[so_do]
+cargo_test = "test result: ok. 14 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.98s"
+tac_gia_in_ra = "đầu giả 1326 đỉnh: lệch trực chuẩn max 1.19e-7; bất biến quay 37° (5 trục + tịnh tiến): lệch max 1.17e-7 m; khứ hồi 6.98e-10 m"
+# Đo độc lập: delta ngẫu nhiên 1–10 mm mọi đỉnh, 6 trục quay ngẫu nhiên 37° + tịnh tiến.
+dau_gia_crate = "trực chuẩn 8.94e-8, det min 0.9999999, NaN 0; khứ hồi 1.86e-9 m; quay: delta khung lệch max 2.21e-7 m; t lệch 1.53e-5"
+ico5_nhieu_r9cm = "trực chuẩn 8.94e-8, det min 0.9999998; quay (+ tịnh tiến y=1.55): 3.32e-7 m"
+mang_phang_co_bien = "trực chuẩn 5.96e-8; quay: 2.03e-7 m"
+cube_sphere_15k_r9cm_y1_6 = "trực chuẩn 8.94e-8, det min 0.9999998; quay: 1.09e-6 m (delta tới 1 cm; tương đối 1.1e-4) — xem ghi chú"
+suy_bien = "đỉnh cô lập, đỉnh trùng vị trí, tam giác thẳng hàng, tam giác trùng đỉnh: trực chuẩn 0, det 1, NaN 0"
+dau_vao_xau = "khung_tu_phap với pháp NaN/0/thiếu, lưới rỗng, Ke rỗng: không panic, không NaN"
+doi_thu_tu_dinh = "n giữ nguyên (lệch 0); t đổi ở 1326/2562 đỉnh ico4"
+so_dong = "khung_dinh 81, khung_dinh_thu 83; hàm dài nhất khung_mot 25 dòng"
+check_mat_xuong_khop_vung = "Finished (cả 3 crate biên dịch)"
+
+ly_do = """
+Trực chuẩn: lệch max 8.9e-8 (< 1e-5) trên đầu giả và 3 lưới riêng, mọi khung thuận tay phải (det ≥ 0.9999998), không NaN kể cả
+đỉnh cô lập / trùng vị trí / tam giác suy biến / pháp NaN. Bất biến quay 37°: đầu giả của crate 2.2e-7 m (< 1e-6) với 6 trục
+ngẫu nhiên + tịnh tiến; ico nhiễu 3.3e-7, mảng phẳng 2.0e-7. Tiếp tuyến lệch tối đa 1.5e-4 rad, không có lần nào nhảy láng giềng
+(ngưỡng CHIEU_TOI_THIEU không gây gián đoạn trên các lưới thử). Khứ hồi 1.9e-9 m. Lỗi độ dài/chỉ số trả Err, không panic.
+Luật cứng đạt (file < 200 dòng, hàm < 100, không todo!/unimplemented!/unsafe, không thêm phụ thuộc, không định nghĩa lại kiểu lõi).
+"""
+
+ghi_chu = [
+  "Cube-sphere 15k r=9 cm đặt ở y≈1.6 m với delta tới 1 cm: lệch 1.09e-6 m, nhỉnh hơn 1e-6. Nguyên nhân là độ chính xác f32 của toạ độ đầu vào (ulp ~1.2e-7 ở 1.6 m so với cạnh ~3 mm → hướng t lệch ~1.5e-4 rad), không phải thuật toán; với delta cỡ 4 mm như đầu giả thì < 1e-6. Không tính trượt; nếu muốn chặt hơn có thể tính khung trên toạ độ trừ tâm lưới.",
+  "Đỉnh cô lập (không tam giác): pháp tuyến cố định +y và t = any_orthonormal_vector → KHÔNG quay theo lưới; delta khung ở đỉnh đó không bất biến quay. Không ảnh hưởng lưới thật (đỉnh nào cũng thuộc tam giác).",
+  "Tiếp tuyến lấy theo láng giềng chỉ số nhỏ nhất → delta khung phụ thuộc thứ tự đỉnh (đổi thứ tự: t đổi ở ~50 % đỉnh). Delta khung chỉ dùng được với đúng topology/thứ tự lúc nướng; không bắt buộc bất biến.",
+  "Mã đo độc lập: C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat21/src/khung.rs",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-hinh",
+  "cargo test -p xuong-mat-hinh --release -- --nocapture",
+  "cargo check -p xuong-mat-xuong ; cargo check -p xuong-mat-khop ; cargo check -p xuong-mat-vung",
+  "cd <scratch>/kiem_mat21 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline",
+  "D:/single-person-v4/xuong/target/release/kiem_mat21.exe kd",
+]

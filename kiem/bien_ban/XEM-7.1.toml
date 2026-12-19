@@ -1,0 +1,23 @@
+id = "XEM-7.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-ve/tests/kiem_xem_7_1.rs (~125 dòng)."
+chat_luong = "Tốt. chup_lon.rs 60 dòng, hàm dài nhất 23 dòng, dùng lại ve_ngoai (một đường vẽ duy nhất) + xuong_anh::png; lỗi không để lại tệp (cỡ sai trả Err trước khi tạo file); lib.rs chỉ khai báo/pub use. Cổng xem.toml chạy debug nên KHÔNG chứng minh ngưỡng 1 s (test tự chỉ chấm thời gian ở --release)."
+ly_do = """
+PNG 3840x2160: đúng cỡ (IHDR đọc tự lập từ byte 16..24 = 3840x2160, và giải mã bằng xuong_anh khớp), 1 183 749 byte, alpha 255 toàn ảnh, không trống (>20 màu ở lưới điểm thưa). So với ve_ngoai cùng cỡ/cùng máy/cùng dt: lệch 0,0000 % (0 điểm trong 8 294 400), ngưỡng kênh 0. Thời gian chụp_png (vẽ + đọc về + mã hoá + ghi file) 7 lần ở --release sau 1 lần khởi động: 376, 401, 405, 429, 436, 462, 545 ms — lần chậm nhất 545 ms ≤ 1000 ms (ngưỡng áp cho từng lần, không chỉ trung bình).
+Ca biên: 1x1, 3x7, 641x359, 3841x2161 đều trùng ve_ngoai 0 điểm và đọc lại PNG trùng từng byte; cỡ 0, u32::MAX, 2^20 → Err và KHÔNG tạo tệp; thư mục đích không có, đường dẫn rỗng, đích là thư mục → Err (không panic); tên Unicode + khoảng trắng ghi được; ghi đè tệp cũ ra tệp cỡ mới đúng; sau mọi ca xấu wgpu 0 lỗi và ve_ngoai vẫn vẽ. la_png nhận đúng .png/.PNG/.PnG, loại a.png.bmp, "png", ".png". ghi_png ảnh dl sai độ dài → Err không panic.
+"""
+lenh = [
+  "cargo test --release -p xuong-ve --offline --test kiem_xem_7_1 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong; log kiem/anh_moi/kiem_dot4/log/xem71.txt)",
+  "  test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.18s",
+]
+ghi_chu = """
+- Chưa kiểm đường chup_bo_ve (chụp từ vòng cửa sổ qua XUONG_XEM_CHUP) vì cần cửa sổ; chỉ kiểm đường không cửa sổ chup_png.
+- Ảnh/tệp thử: xuong/kiem/anh_moi/kiem_dot4/kiem_7_1_*.png (không xoá).
+"""
+
+[so_do]
+lech_vs_ve_ngoai_pct = 0.0
+ms_4k_7_lan_release = [376, 401, 405, 429, 436, 462, 545]
+png_byte = 1183749

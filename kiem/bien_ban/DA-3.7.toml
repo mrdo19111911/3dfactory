@@ -1,0 +1,19 @@
+id = "DA-3.7"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-do-da --no-fail-fast  (chạy từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot2 -- --nocapture"
+
+[so_do]
+test_kiem_doc_lap = "test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.35s (kiem_da_3_dot2.rs)"
+tep_kiem = "tests/kiem_dot2/bvh_xuyen.rs"
+bvh_vs_vet_can = "12 lưới ngẫu nhiên (kiểu thường, toạ độ lưới 0,1 chạm biên, dẹt, thoái hoá; 4 lưới >= 2048 tam giác chạy đường song song): danh sách cặp trùng vét cạn tự viết 100 %, đã sắp, i<j"
+tat_dinh = "dựng 2 lần: cây bằng nhau; cap_chong_loc trùng lọc sau"
+bien = "rỗng, 60 tam giác giống hệt (1770 cặp), đỉnh NaN: trùng vét cạn, không panic"
+file = "bvh.rs 212 dòng (> 200 mục tiêu, < 300), hàm dài nhất 37 dòng"
+
+ly_do = "Trùng vét cạn 100 % trên 12 lưới (yêu cầu 10). Luật: file < 300 dòng, hàm < 100 dòng, không unsafe, không todo!/unimplemented! trong phần mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "bvh.rs 212 dòng vượt mục tiêu 200 của quy ước (chưa vượt trần 300).",
+]

@@ -1,0 +1,11 @@
+[package]
+name = "xuong-anh-sang"
+version.workspace = true
+edition.workspace = true
+description = "Ánh sáng thuần CPU: Den, đóng gói uniform AnhSang, đọc gói đèn, đoạn WGSL của đèn — không biết wgpu/egui"
+
+[dependencies]
+glam = { workspace = true }
+serde = { workspace = true }
+toml = { workspace = true }
+xuong-goi = { workspace = true }

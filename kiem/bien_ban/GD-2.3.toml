@@ -1,0 +1,22 @@
+id = "GD-2.3"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Test của tôi: crates/xuong-app/tests/kiem_gd_2_3.rs (3 test, ~190 dòng). CHỈ phần tầng giả. Phần 'người thật, p95 trên 100 lần kéo: núm mặt ≤ 33 ms, đổi tóc ≤ 100 ms, thanh thân: lưới ≤ 50 ms + khung xương/CoR ≤ 3,5 s' CHƯA KIỂM (chờ GD-7.1/7.3/7.4/7.5 tầng thật)."
+chat_luong = "Tốt. tre.rs 167 dòng: bộ đệm vòng cố định (không cấp phát mỗi khung), phân vị nearest-rank đúng, log nối dòng; đo bằng thế hệ + kênh nên không nhầm lệnh."
+ly_do = """
+Đạt (tầng giả): (a) phân vị nearest-rank đúng trên mẫu 1..100 ms (p50 50, p95 95, p99 99, p100 100, q=0 → 1); q NaN/âm/>1/∞ → vẫn trong [1,100], không panic; chưa có mẫu → None; thế hệ không tăng bị bỏ, hiện thế hệ chưa bắt đầu → 0 mẫu; đồng hồ đi lùi → 0 ms (không âm/NaN); hàng chờ lệnh đầy (768 lệnh) giữ 256 cái mới, sức chứa không phình; vòng mẫu sau 1524 mẫu chỉ giữ 1024 mẫu MỚI nhất (cũ nhất = 501 ms); ghi_log tạo thư mục thiếu, nối 2 dòng, số khớp API. (b) ĐO KHỚP ĐỒNG HỒ NGOÀI: 18 lần (thân/mặt/tóc × 6, tầng giả ngủ 15 ms) — trễ do app đo ≡ trễ đo bằng Instant ngoài (lệch lớn nhất 0,0 ms; luôn ≤ thời gian thật); trễ trung bình thân 128,7 ms > mặt 105,4 ≈ tóc 104,8 (chuỗi tầng ngắn hơn đúng như GD-2.1). (c) kéo liên tục 1500 lệnh (tầng giả 5 ms): hàng chờ ≤ 256, tổng 1500 mẫu, còn chờ 0 sau khi thả, sức chứa (1024, 256) không đổi.
+Ngưỡng 33/100/50 ms: tầng giả không có ý nghĩa ngưỡng; test tác giả tre.rs đã đo p50 33,5 / p99 50,6 ms (bản tối ưu, lượt test 1).
+"""
+lenh = [
+  "cargo test --offline -p xuong-app --test kiem_gd_2_3 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.60s   (lần chạy đầy đủ; sau khi sửa tên thư mục thử, chạy lại riêng test phan_vi: ok. 1 passed)",
+]
+ghi_chu = """
+- Lần chạy đầu 1 test đỏ do LỖI TEST của tôi (tên thư mục 'con' là tên thiết bị Windows) — đã sửa thành 'thu_muc_con'.
+"""
+
+[so_do]
+do_app_vs_dong_ho_ngoai_lech_ms = 0.0
+tre_than_mat_toc_ms_tb = "128,7 / 105,4 / 104,8 (tầng giả 15 ms)"
+keo_1500_lenh_con_cho = 0

@@ -1,0 +1,78 @@
+TẤT ĐỊNH CHIA NHỎ (sua_1812d) — 2026-12-18
+================================================
+KẾT LUẬN: KHÔNG SỬA trong phạm vi được giao. Chia nhỏ (xuong-chia + chia_nho_canh.rs) TẤT ĐỊNH:
+cùng hình vào -> cùng bảng. Con số khác nhau vì HÌNH VÀO lap_bang khác nhau: mí mắt của lưới da
+(GanDa lưới 0, id=26, 36.030 đỉnh) không ở cùng một trạng thái lúc bấm Chia nhỏ. Lệch pháp tuyến
+KHÔNG phải nguyên nhân (không đụng vị trí đỉnh; chỉ làm kịch bản bấm Chia nhỏ muộn hơn ~2 s).
+
+NGUYÊN NHÂN GỐC (hai đường, cùng gốc là chớp mắt tự nhiên)
+1) Lỗi thật: crates/xuong-app/src/ung_dung_mat_song.rs:80-83 (buoc_mat_song) chỉ gửi trọng số chớp
+   mới khi lệch > NGUONG = 0,01 so với lần gửi trước (dòng 14). Đoạn mở mắt là smoothstep, về 0 rất
+   chậm, nên khung cuối của một lần chớp thường chỉ lệch < 0,01 với lần gửi trước -> KHÔNG gửi số 0
+   -> mí kẹt ở trọng số dư 0 < w <= 0,01 tới lần chớp sau. Tắt "Chớp mắt tự nhiên" cũng không gỡ:
+   moi = 0, cu = w dư, |0 - w| <= 0,01 -> không đánh dấu Mat bẩn, lưới da giữ nguyên hình kẹt
+   (phu_mat_song dòng 89 cũng không ghi đè nữa, nhưng không ai tính lại Mat).
+   Mí kẹt hay không phụ thuộc pha lấy mẫu khung (thời gian khung dao động) -> không tất định giữa
+   các lần chạy. Mô phỏng (Python, ThamSoChop::MAC_DINH dong 0,06 / mo 0,09, 55 khung/s, dt ±20 %):
+   27,8 % lần chớp để lại mí kẹt, dư tối đa 0,00997.
+2) Chuyển động hợp lệ (khi chớp đang BẬT): lịch chớp tất định theo giờ từ khung đầu (chu kỳ 4 s, seed
+   cố định). Ô 3 có lần chớp quanh ~12,9-13,0 s. Kịch bản "Lệch trước" bấm Chia nhỏ ở ~13,0 s -> rơi
+   đúng lúc đang chớp; kịch bản "chỉ Chia nhỏ" bấm ở ~10,8 s -> ngoài lần chớp. Bảng lập trên hình
+   mí đang nhắm dở; các khung sau chỉ dat_dinh theo bảng cũ (đúng hợp đồng).
+   => đây là sự trùng giờ, không phải Lệch làm khác dữ liệu.
+
+BẰNG CHỨNG (target/thu/xuong-app.exe có dòng in tạm FNV-1a của vi_tri ngay trước lap_bang, chạy ẩn;
+kịch bản + log ở _log/k1812d/: kb_l = Lệch rồi Chia (chớp bật), kb_c = Chia rồi Lệch, kb_l5 = tắt chớp
+rồi Lệch rồi Chia, kb_c5 = tắt chớp rồi Chia)
+- Hình da lúc nghỉ: fnv_vt=5c58b937d9a5452b. MỌI lần lap_bang nhận hình này đều ra 342.959
+  (89361+11040+64051+8723+94118+27718+47948), 6 lưới áo có băm vào giống hệt nhau ở mọi lần chạy.
+  => cùng hình vào thì cùng ra (đầu ra không khác khi đầu vào như nhau).
+- Lần ra số khác: băm da khác 5c58...:
+    l5_2  0881f15e4d5b80e5 -> 343.009 (da ra 89411)   l5_3  9799691569086fc6 -> 342.981
+    l5_16 d4decbdbe80f7003 -> 342.981                  l_2   d147d15f1f4bd28c -> 342.981
+  Mí kẹt nhưng số không đổi: l5_6 1b49..., l5_8 40bc..., c_23 d9bf..., l_12 5bef... (342.959).
+- l5_16, l5_6, l5_8: chuỗi băm da (dòng "da") chạy qua một lần chớp ở 7,8-10,7 s rồi DỪNG ở hình
+  khác 5c58 TRƯỚC khi bấm tắt chớp / Lệch / Chia; sau đó không còn đổi tới lúc lap (hết 5 s).
+  -> trạng thái sai có từ trước khi bấm Lệch, Lệch không thể gây ra.
+- l_2, l_12 (chớp bật): lap ở ~12,9 s trên hình khác nghỉ, rồi 6-7 lần dat_dinh đưa da về 5c58
+  = đang giữa một lần chớp.
+- Thống kê của tôi: l5 3/8 kẹt, c5 0/11 kẹt, c 1/4 kẹt (số vẫn 342.959). Chênh l5/c5 (và 11/11 của
+  k1812c) tôi cho là ngẫu nhiên (Fisher p ~ 0,05) vì hai kịch bản giống hệt nhau tới lúc kẹt.
+
+ĐÃ LOẠI TRỪ
+(a) bộ đệm khác / lưới của Lệch: lap nhận LuoiDaTai của DuLieuCanh.luoi; lpt chỉ đọc (chia.thay).
+(b) id đổi giữa chừng: mỗi lần chạy đúng 7 lần lap (1/lưới), không lập lại.
+(c) đếm bảng cũ+mới: so_tam = tổng 'ra' của đúng 7 bảng ở mọi log.
+(d) song song / băm: xuong-chia không luồng, không HashMap (han.rs sắp xếp); BangKe dùng HashMap
+    nhưng id cấp theo thứ tự chèn -> tất định.
+(e) dữ liệu chưa khởi tạo: không thấy; cùng vào cùng ra.
+
+CÁCH SỬA ĐỀ XUẤT (NGOÀI các tệp được phép sửa -> CHƯA làm, cần người giao quyết)
+ung_dung_mat_song.rs, buoc_mat_song: coi "về đúng 0" là đổi đủ lớn, ví dụ
+-        if moi.iter().zip(cu.iter()).any(|(a, b)| (a.1 - b.1).abs() > NGUONG) {
++        if moi.iter().zip(cu.iter()).any(|(a, b)| (a.1 - b.1).abs() > NGUONG || (a.1 == 0.0) != (b.1 == 0.0)) {
+(gửi khung đầu về 0 của mỗi lần chớp, và cũng gửi khi tắt chớp lúc đang dư). Test đề xuất: hàm thuần
+tách ngưỡng ra (hoặc test trong tests/ với đồng hồ giả) — lấy mẫu dang_chop qua một lần chớp ở nhiều pha
+khung, khẳng định trọng số đã gửi cuối cùng = 0. Kể cả khi sửa, đường (2) vẫn còn: bấm Chia nhỏ đúng
+lúc đang chớp thì bảng lập trên mí nhắm dở (hợp lệ theo hợp đồng "lập trên hình hiện tại"); nếu muốn
+bảng không phụ thuộc lúc bấm thì phải lập trên hình không có chớp — đó là đổi hợp đồng, cần quyết.
+
+TỆP ĐÃ ĐỘNG
+- crates/xuong-app/src/chia_nho_canh.rs: thêm dòng in tạm (TAM_CHAN_DOAN) rồi chép lại nguyên bản
+  từ ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812d/ (grep TAM_CHAN_DOAN = 0; exe thu đã dựng
+  lại, grep "CHAN_DOAN_CHIA" trong exe = 0). Mã nguồn không đổi so với trước phiên.
+- Không thêm test (lỗi nằm ở tệp không được sửa; test tái hiện sẽ trượt mà không sửa được).
+- Mới: _log/k1812d/ (chay.sh, kb_*.txt, run_*.log).
+
+KẾT QUẢ TEST (mã nguồn như cũ)
+- cargo test -p xuong-app --test chia_nho:        test result: ok. 6 passed; 0 failed; 0 ignored
+- cargo test -p xuong-app --test lech_phap_tuyen: test result: ok. 7 passed; 0 failed; 1 ignored
+- cargo test -p xuong-app --test do_may_canh:     test result: ok. 5 passed; 0 failed; 0 ignored
+- cargo test -p xuong-app --lib:                  test result: ok. 35 passed; 0 failed; 1 ignored
+- cargo check -p xuong-app --tests: 0 cảnh báo
+- xuong-chia không đụng -> không chạy lại.
+
+CÒN CHƯA CHẮC
+- Vì sao "chỉ Chia nhỏ" ít gặp mí kẹt hơn (0/11 của tôi, 11/11 của k1812c) dù trạng thái kẹt quyết
+  định trước lúc bấm: tôi coi là ngẫu nhiên do mẫu nhỏ; chưa chạy đủ nhiều để khẳng định.
+- Chưa đo xác nhận trên exe đã sửa mat_song (chưa sửa).

@@ -1,0 +1,47 @@
+id = "NGUON-4.3"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && cargo check -p xuong-nguon",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "python <scratchpad>/kiem_n21/n4/k_n4.py D:/single-person-v4/xuong/vang/nguon   (luật trục 1–4 + chọn dấu + khung_xuong_tu_dau_duoi viết lại bằng numpy, chạy trên ra.antonia_h<h>.dau/duoi và vao.suy_bien.*)",
+  "đọc khung_truc.rs, khung_luat_truc.rs, khung_truc_vang.rs; đối chiếu bo_xuong/_tu_ncm_khung.py, bo_xuong/dong_hoc.py::khung_xuong_tu_dau_duoi",
+]
+ly_do = "Mọi lệnh EXIT 0. Test golden: Antonia 10/10 khoá (nghi, dai, luat, dau_z, x_gap × h0/h45), suy biến 20/20 khoá (4 ca × 5), tất cả lệch 0 (ngưỡng 1e-9; luat/dau_z bằng tuyệt đối; x_gap NaN ↔ None, có kiểm độ dài). Numpy của người kiểm cũng lệch 0: luật 1/2/3/4 = 14/10/29/1, đảo Z 7 (cả h0 và h45); đối xứng X h0 4,66e-15, h45 1,013e-4 — trùng số tác giả báo. Mức 1,013e-4 có sẵn trong chính golden Python."
+loi = []
+ghi_chu = """
+Kết quả lệnh nguyên văn (15:18): `== ca vàng nguon/khung dung_nghi Antonia: 10/10 khoá đạt ==`, `== ca vàng nguon/khung dung_nghi suy biến: 20/20 khoá đạt ==`, `h0: luật 1/2/3/4 = 14/10/29/1, đảo Z 7`, `h0: đối xứng X trái vs −G·X phải lệch 4.663e-15`, `h45: luật 1/2/3/4 = 14/10/29/1, đảo Z 7`, `h45: đối xứng X trái vs −G·X phải lệch 1.013e-4`, `test khung_truc::vang::{vang_antonia, vang_suy_bien, thu_loi_va_truc_phu_trung} ... ok`, `test result: ok. 32 passed; 0 failed; 1 ignored`.
+
+Tiêu chí đối xứng: 01_loi_nguon.md ghi '≤ 1e-6' không kèm điều kiện. Tác giả chặn h0 ≤ 1e-6 và h45 ≤ 2e-4. Người kiểm đo trên golden Python (và bằng numpy tự viết): h45 = 1,0134e-4. Đây là lỗi của dữ liệu đầu vào (hạ tay bằng LBS nguồn không gương tuyệt đối), không phải của Rust; biên bản NGUON-6.2 đã ghi. KHÔNG đánh trượt. Đề nghị điều phối sửa câu tiêu chí NGUON-4.3 trong 01 và CHECKLIST thành 'đối xứng ≤ 1e-6 ở hạ tay 0°; ở 45° chỉ cần bằng Python'.
+
+Đối chiếu Python từng nhánh:
+- Luật 1: ứng viên y_cha×y_b (khi |đầu_b − đuôi_cha| < SAT) và y_b×y_con (đúng một con nối tiếp); lấy cái dài nhất, bằng nhau giữ cái trước (Python max cũng giữ cái đầu); ngưỡng ≥ SIN_GAP.
+- Luật 2: ≥ 2 anh em có y·y ≥ 0,7; lấy gần nhất, bằng nhau giữ cái đầu như Python min.
+- Luật 3: bỏ_dọc(X cha).
+- Luật 4: Z = TRUOC, dau_z = 0.
+- chon_dau: ngưỡng ±1e-6 và luật ngả lên giống.
+- khung_tu_dau_duoi_d trùng dong_hoc.khung_xuong_tu_dau_duoi, kể cả nhánh trục phụ trùng: |y.x| < 0,9 → X, ngược lại Z.
+- Rust thêm: NaN hoặc dài < 1e-9 → lỗi; cha ≥ b → lỗi; dau/duoi sai độ dài → SaiCo. Python không có các kiểm này, thêm vào là tốt.
+- Suy biến (người kiểm đo): thang luật [4,3,3,3]; song_song [4,3,2,2,2,3] (2 xương đảo Z); khong_cha [4,4,4,4]; truc_trung [1,1,3,4,4]. Đủ cả 4 luật và nhánh dự phòng.
+
+(d): `khung_tu_dau_duoi_d`, `dung_nghi` giữ chữ ký. Cộng thêm `dung_nghi_chi_tiet -> (KhungNghi, Vec<LuatTruc>)` và `dung_nghi` gọi qua nó. Hợp lý: giải đúng điểm thiếu tôi đã nêu ở NGUON-2.1 (khoá gỡ lỗi luat/x_gap/dau_z không có đường ra). `LuatTruc` để ở `khung_luat`, không xuất qua `kieu`; chấp nhận được vì chỉ dùng để gỡ lỗi.
+
+(f): khung_truc.rs 84 dòng, khung_truc_vang.rs 90. Không unwrap/expect ngoài test; chỉ mục nghi[p] an toàn vì đã kiểm p < b. Tên không dấu, chú thích có dấu, không thêm crate.
+
+Đề nghị (không chặn):
+- `truc_gap` là `pub` và chỉ mục thẳng dau/duoi/y[cha[b]]. Gọi trực tiếp với mảng lệch độ dài hoặc cha ngoài phạm vi sẽ panic. Nên ghi tiền điều kiện trong doc, hoặc để `pub(crate)` nếu không ai ngoài crate cần.
+- Lỗi 'xương dài 0' và 'cha sau con' đang dùng KhongHoTro (xem NGUON-4.4).
+"""
+
+[so_do]
+cargo = { check = "EXIT 0", test = "32 passed; 0 failed; 1 ignored; EXIT 0", clippy = "EXIT 0" }
+khoa_dat = { antonia = "10/10", suy_bien = "20/20" }
+lech_golden_max = 0.0
+luat_1234 = [14, 10, 29, 1]
+dao_Z = 7
+doi_xung_X = { h0 = 4.663e-15, h45 = 1.013e-4, chan_h0 = 1e-6, chan_h45 = 2e-4, python_h45 = 1.0134e-4 }
+doc_lap = { h0_nghi = 0.0, h45_nghi = 0.0, luat_sai = 0, dau_z_sai = 0, suy_bien_sai = 0 }
+dong = { khung_truc = 84, khung_truc_vang = 90 }

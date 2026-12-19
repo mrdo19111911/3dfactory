@@ -1,0 +1,13 @@
+[package]
+name = "xuong-pbd"
+version.workspace = true
+edition.workspace = true
+description = "Vải XPBD thuần toán: kéo, uốn (Müller 2007), ghim, va chạm qua TruongKc, số đo, bước Gauss–Seidel"
+
+[dependencies]
+xuong-kieu.workspace = true
+xuong-va-cham = { path = "../xuong-va-cham" }
+
+[[bench]]
+name = "pbd"
+harness = false

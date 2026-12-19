@@ -1,0 +1,33 @@
+id = "TOC-0.3"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-toc",
+  "chuong trinh do tam ngoai crate (scratchpad/do_toc): so dai, dinh moi dai, lech chan toi mat cau",
+]
+
+[so_do]
+test_result_gia = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+so_dai = 30
+so_dinh_moi_dai_min = 16   # 2 cot x >= 8 hang
+tong_dinh = 592
+tong_tam_giac = 532
+chan_lech_mat_cau_max_m = 5.2e-8   # yeu cau < 1e-3
+lap_lai_bit = true
+file_dai_nhat_dong = 139   # src/gia.rs
+hashmap_todo_unimplemented = 0
+phu_thuoc = ["xuong-kieu", "xuong-va-cham", "xuong-lo-xo"]
+
+[ly_do]
+text = """
+gia.rs: 30 dai, moi dai >= 8 hang (16 dinh), chan nam tren mat cau r = 9 cm (lech max 5.2e-8 m tu do lai).
+kieu.rs co LuoiToc, CumToc, CauHinhToc, KetQuaToc (+ ThamSoLoXoToc, ThanToc, XuatLoXo). Du module muc 2:
+nguon_toc, chan_toc, cum_soi, dung_chuoi, da_toc, va_cham_toc, xuat_lo_xo (+ dung_toc ghep). lib.rs chi //! + pub mod.
+"""
+
+[ghi_chu]
+text = """
+`dung_toc` nhan `ThanToc` thay `ThanMac` (vai o tang tren) - xuong-vai nen pub use/From ThanToc.
+`XUONG_VA_CHAM` la `[TenVrm; 7]` con `suy_tu_khung` nhan `&[&str]` -> TOC-3.6 phai doi sang ten VRM chuoi.
+Test chan_toc co 1 test #[ignore] (cua TOC-3.2, khong thuoc muc nay).
+"""

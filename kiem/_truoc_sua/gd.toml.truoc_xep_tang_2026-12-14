@@ -1,0 +1,227 @@
+# Cổng miền GD — giao diện (XEM-99.1). Chạy: `cargo run -p xuong-kiem --offline -- cong --mien gd` (cwd = xuong/).
+# Định dạng: crates/xuong-kiem/src/doc_toml.rs. Mỗi mục GD-* trong ke_hoach/06_xem_giao_dien.md (bảng mục 5)
+# có đúng 1 cổng (id = ID mục).
+#
+# Ghi chú cách viết (như xem.toml):
+# - Lệnh cargo: --offline, chỉ `-p <crate>`, bản debug; không --workspace, không --release. Chỉ chạy file test của mục.
+# - KHÔNG mở cửa sổ: `cargo run -p xuong-bang --example bang` (GD-1.0) và app có cửa sổ không chạy ở cổng; chỉ kiểm
+#   biên dịch (`cargo check --all-targets`). Test bảng chạy egui không cửa sổ (RawInput).
+# - Mục CHƯA làm: lệnh dự kiến = test tác giả (nếu đã có) + `--test kiem_gd_<x>_<y>` (kiểm độc lập, chưa có) →
+#   cargo báo "no test target" → cổng TRƯỢT cho tới khi mục xong. Định dạng [[cong]] không có trạng thái "bỏ qua".
+# - GD-5.1 chạy test của cả xuong-app và xuong-bang; "quét 100 mẫu ≤ 50 ms" ghi đo ở --release trong
+#   tests/thu_vien.rs — cổng chạy debug (luật cổng XEM/GD), test tự quyết ngưỡng theo bản dựng.
+# - Chỉ chạy được trên Windows (cmd /C).
+
+# ---------- Mục đã xong ----------
+
+[[cong]]
+id = "GD-0.1"
+mo_ta = "bảng egui 5 mục (crate cũ xuong-xem) + phông có dấu, chạy bảng không cửa sổ: --test bang, bang_ve"
+lenh = ["cargo", "test", "-p", "xuong-xem", "--offline", "--test", "bang", "--test", "bang_ve"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-0.2"
+mo_ta = "nạp lại nóng, file hỏng giữ bản cũ (crate cũ): --test ung_dung (không mở cửa sổ)"
+lenh = ["cargo", "test", "-p", "xuong-xem", "--offline", "--test", "ung_dung"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-1.0"
+mo_ta = "khung xuong-bang + xuong-app: check --all-targets 0 lỗi; khung + kiểm độc lập hai crate. Mở `example bang` (cửa sổ) KHÔNG chạy ở cổng"
+# KIEM-4.2: tầng nhanh: đo 4.1 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 0-11%)
+lenh = ["cmd", "/C", "cargo check -p xuong-bang -p xuong-app --offline --all-targets && cargo test -p xuong-bang --offline --test khung --test kiem_gd_1_0 && cargo test -p xuong-app --offline --lib --test khung --test kiem_gd_1_0"]
+doc = "ma_thoat"
+qua_gio_giay = 1500
+
+[[cong]]
+id = "GD-1.1"
+mo_ta = "DuAn + ap(lenh) → lệnh đảo: 10 000 lệnh khứ hồi == (lenh + kiem_gd_1_1 + kiem_gd_1_1_v2)"
+tang = "cham"  # KIEM-4.2: đo 11 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_gd.json 2026-12-12, máy bận
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "lenh", "--test", "kiem_gd_1_1", "--test", "kiem_gd_1_1_v2"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-1.2"
+mo_ta = "hoàn tác/làm lại, gộp một lần kéo, giới hạn 500 bước (lich_su + kiem_gd_1_2 + kiem_gd_1_2_b)"
+tang = "cham"  # KIEM-4.2: đo 13 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_gd.json 2026-12-12, máy bận
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "lich_su", "--test", "kiem_gd_1_2", "--test", "kiem_gd_1_2_b"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-2.1"
+mo_ta = "đồ thị tầng + cờ bẩn: đổi núm mặt chỉ tính tầng Mat (tang + kiem_gd_2_1)"
+# KIEM-4.2: về tầng nhanh 2026-12-14: số đo SẠCH lớn nhất 9.8 s < 10 s (do_lai_2026-12-13.json); số 10-25 s cũ là số bẩn lúc máy bận
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "tang", "--test", "kiem_gd_2_1"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-2.2"
+mo_ta = "luồng nền, huỷ theo thế hệ; khung UI ≤ 20 ms p99, chỉ hiện kết quả cuối (tho + kiem_gd_2_2)"
+tang = "cham"  # KIEM-4.2: đo 14 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_gd.json 2026-12-12, máy bận
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "tho", "--test", "kiem_gd_2_2"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-3.1"
+mo_ta = "4 bảng cũ phát Lenh; 'Về 0' phát đúng 1 XoayXuong (bang_cu + bang_rong + kiem_gd_3_1)"
+lenh = ["cargo", "test", "-p", "xuong-bang", "--offline", "--test", "bang_cu", "--test", "bang_rong", "--test", "kiem_gd_3_1"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-3.2"
+mo_ta = "bảng tạo thân: kéo 'Chiều cao' → BatDauKeo, ≥1 DatThanh, KetThucKeo; 60 thanh ≤ 2 ms (tao_than + kiem_gd_3_2)"
+tang = "cham"  # KIEM-4.2: đo 12 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_gd.json 2026-12-12, máy bận
+lenh = ["cargo", "test", "-p", "xuong-bang", "--offline", "--test", "tao_than", "--test", "kiem_gd_3_2"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-4.1"
+mo_ta = "lưu/mở .xuong.json: khứ hồi ==, tệp hỏng báo rõ, tắt ngang khi ghi (tep + kiem_gd_4_1 + kiem_gd_4_1_b)"
+tang = "cham"  # KIEM-4.2: đo 16.4 s (dat) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 1-8%)
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "tep", "--test", "kiem_gd_4_1", "--test", "kiem_gd_4_1_b", "--test", "kiem_gd_cai_dat"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+# ---------- Mục CHƯA làm: lệnh dự kiến, TRƯỢT cho tới khi có test kiểm độc lập ----------
+
+[[cong]]
+id = "GD-2.3"
+mo_ta = "CHƯA: đo trễ thanh trượt → hình (tre.rs) — p95/100 lần: núm mặt ≤ 33 ms, đổi tóc ≤ 100 ms, thân ≤ 50 ms"
+tang = "cham"  # KIEM-4.2: đo 24 s (trượt) >= 10 s; nguồn kiem/so_do_tang/mien_gd.json 2026-12-12, máy bận
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "kiem_gd_2_3"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-3.3"
+mo_ta = "CHƯA: bảng mặt 52 núm ARKit; lọc 'jaw' chỉ còn hàng chứa 'jaw' (tao_mat đã có; chờ kiem_gd_3_3)"
+tang = "cham"  # KIEM-4.2: đo 14 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_gd.json 2026-12-12, máy bận
+lenh = ["cargo", "test", "-p", "xuong-bang", "--offline", "--test", "tao_mat", "--test", "kiem_gd_3_3"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-3.4"
+mo_ta = "CHƯA: chọn tóc/đồ — bấm ô 3 → ChonToc đúng id; 2 món cùng lớp → cảnh báo (chon_toc_do đã có; chờ kiem_gd_3_4)"
+lenh = ["cargo", "test", "-p", "xuong-bang", "--offline", "--test", "chon_toc_do", "--test", "kiem_gd_3_4"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-3.5"
+mo_ta = "CHƯA: chuyển động + dòng thời gian — kéo 50 % → DatGiay(dai/2 ± 1 khung); Space → Phat (chuyen_dong đã có; chờ kiem_gd_3_5)"
+tang = "cham"  # KIEM-4.2: đo 27.6 s (dat) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 5-7%)
+lenh = ["cargo", "test", "-p", "xuong-bang", "--offline", "--test", "chuyen_dong", "--test", "kiem_gd_3_5"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-3.6"
+mo_ta = "CHƯA: bố cục chung + bảng lỗi — không panic; vùng 3D ≥ 50 % ở 1280×800 (bo_cuc đã có; chờ kiem_gd_3_6)"
+tang = "cham"  # KIEM-4.2: đo 24.2 s (dat) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 2-8%)
+lenh = ["cargo", "test", "-p", "xuong-bang", "--offline", "--test", "bo_cuc", "--test", "kiem_gd_3_6", "--test", "kiem_gd_cai_dat_nut"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-4.2"
+mo_ta = "CHƯA: nâng phiên bản + tự lưu 60 s ± 1 s (nang_cap, tu_luu đã có; chờ kiem_gd_4_2)"
+tang = "cham"  # KIEM-4.2: đo 11 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_gd.json 2026-12-12, máy bận
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "nang_cap", "--test", "tu_luu", "--test", "kiem_gd_4_2"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-5.1"
+mo_ta = "CHƯA: thư viện mẫu — quét 100 mẫu ≤ 50 ms, mẫu hỏng bỏ + nhật ký, áp mẫu = 1 bước (thu_vien hai crate đã có; chờ kiem_gd_5_1)"
+tang = "cham"  # KIEM-4.2: đo 13.5 s (dat) >= 10 s; đo sạch 2026-12-14 (0-0 tiến trình cargo/rustc, CPU nền 16-4%)
+lenh = ["cmd", "/C", "cargo test -p xuong-app --offline --test thu_vien --test kiem_gd_5_1 && cargo test -p xuong-bang --offline --test thu_vien"]
+doc = "ma_thoat"
+qua_gio_giay = 1500
+
+[[cong]]
+id = "GD-6.1"
+mo_ta = "CHƯA: không sập — tầng giả panic 100 lần: app chạy, 100 dòng nhật ký, UI ≤ 20 ms (loi đã có; chờ kiem_gd_6_1)"
+tang = "cham"  # KIEM-4.2: đo 17.1 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 88-100%)
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "loi", "--test", "kiem_gd_6_1"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-7.1"
+mo_ta = "CHƯA: ghép thân + khung + canh — mở mẫu mặc định ≤ 3 s; app_mac_dinh.png ≤ 0,5 % (ảnh ngoài màn hình)"
+tang = "cham"  # KIEM-4.2: đo 12.3 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 74-73%)
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "kiem_gd_7_1"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-7.2"
+mo_ta = "CHƯA: chọn xương bằng chuột + gizmo trong app — 20/20 vị trí; kéo gizmo = 1 bước; --test ung_dung cũ qua"
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "kiem_gd_7_2"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-7.3"
+mo_ta = "CHƯA: ghép tầng da — khuỷu 120° ảnh chuẩn ≤ 0,5 %; đổi cách gắn = 1 lệnh; UI ≤ 20 ms"
+tang = "cham"  # KIEM-4.2: đo 19.1 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 97-99%)
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "kiem_gd_7_3"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-7.4"
+mo_ta = "CHƯA: ghép tầng mặt — 52 núm trong bảng; kéo núm ≤ 33 ms; mặt cười ≤ 0,5 %"
+tang = "cham"  # KIEM-4.2: đo 13.6 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 71-99%)
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "kiem_gd_7_4"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-7.5"
+mo_ta = "CHƯA: ghép tóc + vải — đổi tóc ≤ 100 ms; 0 đỉnh xuyên thân (VAI-2.8); bật/tắt mô phỏng = 1 lệnh"
+tang = "cham"  # KIEM-4.2: đo 13.6 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 100-86%)
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "kiem_gd_7_5"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-7.6"
+mo_ta = "CHƯA: ghép động tác + nút xuất — tư thế = DONG ≤ 1e-6; xuất glb/vrm: kiem-vrm 0 lỗi"
+tang = "cham"  # KIEM-4.2: đo 39.0 s (dat) >= 10 s; đo sạch 2026-12-14 (0-0 tiến trình cargo/rustc, CPU nền 13-8%)
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "kiem_gd_7_6", "--test", "kiem_gd_dot8_sua", "--test", "kiem_gd_xuat_nut", "--test", "kiem_gd_xuat_nen"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-8.1"
+mo_ta = "ĐẠT 2026-12-12: kịch bản tổng không cửa sổ (kich_ban + kiem_gd_8_1, kèm kiem_gd_7_1 tầng thân thật + kiem_gd_7_5 tóc/vải thật) — DuAn cuối == mong đợi; ảnh ≤ 0,5 % so ảnh chuẩn đã duyệt; ≤ 20 s. Ảnh chuẩn kiem/anh_chuan/gd/gd_8_1_kich_ban_gia.bmp đã được người dùng duyệt 2026-12-12"
+tang = "cham"  # KIEM-4.2: đo 22.9 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 88-88%)
+lenh = ["cargo", "test", "-p", "xuong-app", "--offline", "--test", "kich_ban", "--test", "kiem_gd_8_1", "--test", "kiem_gd_7_1", "--test", "kiem_gd_7_5"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-9.1"
+mo_ta = "CHƯA: CLI `xuong xuat --dang …` + `xuong kiem …` — người giả → GLB đọc được; `xuong kiem cong --muc LOI-1.1` chạy"
+lenh = ["cargo", "test", "-p", "xuong-cli", "--offline", "--test", "kiem_gd_9_1"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "GD-9.2"
+mo_ta = "CHƯA: plugin nội bộ khung_rs.nguoi — luồng nguoi_khung ra GLB, kiem-vrm 0 lỗi; plugin Python khung vẫn chạy"
+tang = "cham"  # KIEM-4.2: đo 19.7 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 99-72%)
+lenh = ["cargo", "test", "-p", "xuong-cli", "--offline", "--test", "kiem_gd_9_2"]
+doc = "ma_thoat"
+qua_gio_giay = 1200

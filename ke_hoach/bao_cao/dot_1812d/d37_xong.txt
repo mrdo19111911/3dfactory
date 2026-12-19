@@ -1,0 +1,32 @@
+D37 - an ca manh ao trong khi bi che > 50 %  (CHUA XONG ve muc tieu: do_chien khong het dai lo; (a) cua bai cu truot do 18 dinh)
+
+THAY DOI
+- src/ghep/do_lot_manh.rs (MOI, 109 dong): NGUONG_CHE=0.5, GAN_NOI=5 mm; chia_manh (han dinh 0,1 mm + hop-tim + luoi bam 5 mm, O(N)); loc (giu tam giac theo luat manh).
+- src/ghep/do_lot.rs (244->257): `#[path="do_lot_manh.rs"] pub mod manh;`, Goc.manh (nhan tren vi tri nghi, tinh 1 lan), mat_na goi manh::loc, DoLot::thong_ke_manh().
+- tests/do_lot_manh.rs (MOI, 127 dong): 3 bai gia (60%/40%/khong che; day cham <=5 mm di theo than, day xa rieng; khong che = giu nguyen) + manh_that_hai_bo (#[ignore], can du lieu that; chay bang --include-ignored).
+- tests/do_lot.rs: chi (b) cua khong_lot_ra_sau_ao. Sao luu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812d/.
+
+DO TREN DU LIEU THAT (dang goc; hong_rong_100 cho cung ket qua)
+- Lop lot: 2 thanh phan lien thong sau han dinh -> 2 manh (gop day <= 5 mm khong doi gi: day KHONG roi, da lien thong voi bra/panties). Manh 0 = 3272 dinh/3736 tam; manh 1 = 2602 dinh/3088 tam.
+- do_chien: manh0 che 1510/3272 = 0,461 (giu luat cu); manh1 che 1,000 (bi an). Tam giac: luat cu 2179 -> luat manh 2179 (KHONG DOI). 
+- bo_cong_so: manh0 che 0,660; manh1 che 0,930 -> ca hai bi an: luat cu 1548 -> luat manh 0 (mac_do tra None, het lot).
+- Khong do cu: ms mat na ~19 ms (do_chien), ~18 ms (bo_cong_so); khong co so truoc de so, thuat toan them chi O(N) tren 6.8k tam giac, tinh 1 lan/tap mon ngoai.
+
+PHAN (b) CU (nguyen van)
+            // so tam giac con lai truoc khi them khoang lui (do 2026-12-16, dang goc): vung ao ho phai con gan du
+            let truoc = if id == "do_chien" { 2083 } else { 1492 };
+            if l.tam.len() * 10 < truoc * 9 {
+                loi.push(format!("{id} {ten_dang}: lot bi bo qua nhieu {} (truoc khi lui {truoc})", l.tam.len()));
+            }
+MOI (thay bang 1 dong chu thich; dieu kien theo luat nam trong tests/do_lot_manh.rs::manh_that_hai_bo: manh >0,5 => 0 tam giac; con lai == tong tam_luat_cu cac manh <=0,5)
+            // (b) so tam giac con lai: kiem theo luat manh trong tests/do_lot_manh.rs (manh che > 50 % thi con 0)
+Ngoai ra do bo_cong_so nay het luoi, `.expect("con luoi")` doi thanh let-else in dong thong bao roi `continue` (he qua cua luat moi, khong noi nguong nao).
+
+KET QUA TEST
+- do_lot_manh: test result: ok. 4 passed; 0 failed (ke ca --include-ignored).
+- do_lot: 3 passed; 1 failed. khong_lot_ra_sau_ao truot o phan (a): "do_chien goc/hong_rong_100: 18 dinh lot con lai ma ao nam ngay duoi". Phan (b) khong con la nguyen nhan.
+
+DIEU CHUA CHAC / CAN NGUOI DUNG QUYET
+1. Luat 50 % KHONG het dai lo o do_chien: manh 0 (che 46,1 % < 50 %) giu nguyen, dai lung tren van lo. Khong tu ha nguong; neu muon an thi nguong phai <= 0,46 (se anh huong cac bo khac). Bo cong so thi an het (ca bra va panties, ke ca phan quan lot).
+2. (a) = 18 dinh: do_chien cho DUNG tap tam giac cua luat cu (2179 = luat cu), nen 18 dinh nay khong do thay doi cua toi; co ve ao do_chien doi (truoc do 1787 tam giac, nay 2179) lam tia che hut 18 dinh. Chua dieu tra them.
+3. Hai manh = bra + panties (khong phai bra + day): day da dinh lien voi bra, nen khoang cach 5 mm khong co tac dung tren du lieu nay; manh "bra" gom ca day, ti le che 0,46 tinh tren ca day + cup + dai lung.

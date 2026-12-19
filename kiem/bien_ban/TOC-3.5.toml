@@ -1,0 +1,24 @@
+id = "TOC-3.5"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo build --release --offline --bin toc31 / toc31b / toc345 (crate nháp scratchpad\\kiem_dot_4; thân A thật antonia_e qua xuong-nguon, 2 tóc thật chỉ đọc qua xuong-glb; không đọc GLB khác)",
+  "đường ống đủ (chan_dau::kc_chan → chan_va_do_sau → chia_cum → tom_cum → dung_chuoi → da_toc) trên 2 tóc thật đã căn + đẩy, thân A thật; 3 cách chia cụm (so_cum = 0 / 48 / 7) × so_dot = 1 / 4 / 8 = 9 cấu hình mỗi tóc; kiểm dung_toc cho cùng kết quả bước tay",
+]
+ly_do = """ĐẠT. Trên tóc thật (2 tệp) × 9 cấu hình mỗi tóc, thân A thật (Head ở y ≈ 1,6 m, 54 xương thân): (1) tổng trọng số: lệch 1 max 4,47e-8 (<= 1e-5); (2) số xương/đỉnh max 3 (<= 3; ca so_dot = 1 chỉ 2); (3) tư thế nghỉ: LBS f32 (lbs_dinh với ma_tran_da của khung gộp) lệch gốc max 3,66e-7 m (< 1e-6 m) ở cả 18 cấu hình; tính lại độc lập bằng f64 từ ma trận thế giới: max 7,9e-8 m. (4) Da::kiem được gọi lại qua dung_toc: da của dung_toc trùng bit với da của đường ống tay ở 18/18 cấu hình (trọng số, chỉ số xương)."""
+ghi_chu = """
+- Dư địa: sai số f32 tư thế nghỉ ~3,6e-7 m so với ngưỡng 1e-6 m (khoảng 2,8 lần) ở độ cao đầu y ≈ 1,6 m của thân thật; nếu thân đặt xa gốc toạ độ hơn thì có thể vượt.
+- Tính lại bằng f64 từ chính ma trận thế giới của khung gộp: 5e-8 – 8e-8 m.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: da_toc.rs 110 dòng; hàm dài nhất da_toc ~35; không todo!/unimplemented!/HashMap."
+
+[so_do]
+so_cau_hinh = 18
+lech_tong_max = 4.47e-8
+so_xuong_moi_dinh_max = 3
+nghi_lech_f32_max_m = 3.66e-7
+nghi_lech_f64_max_m = 7.9e-8
+khop_dung_toc = true

@@ -1,0 +1,22 @@
+id = "DONG-3.2"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-tac/src/tho.rs (77 dong)", "crates/xuong-dong-tac/tests/tho.rs"]
+file_kiem = "crates/xuong-dong-tac/tests/kiem_3_2.rs (68 dong, cua agent kiem, giu lai; 2 dong du lieu Python)"
+chat_luong = "Tot. Port ngan gon, giu cong thuc Python (hit nhanh hon tho, spine/chest/upperChest ngua ra sau, co+dau bu de mat nhin thang, xuong don nho vai va canh tay bu), xuong tuy chon thieu van tho duoc, tham so xau tra ThamSoSai, thieu bat buoc tra ThieuXuong."
+lenh = ["python (env nhu cac muc truoc) chay TRUC TIEP bo_xuong.dong_tac.tho(khung_nguoi_gia hat 0 co ngon) chu_ky 4/30 fps va 2,5/24 fps: vi tri the gioi 11 khop moi 5 khung, meta chu_ky", "cargo test -p xuong-dong-tac --test kiem_3_2 -- --nocapture --test-threads=1", "cargo test -p xuong-dong-tac --test tho"]
+
+[so_do]
+test_kiem = "2/2 qua (kiem_3_2)"
+g_golden = "DAT: vi tri 11 khop lech Python 3.8e-8 m (2 bo chu ky/fps); meta chu_ky khop 1e-12; so khung 120 / 60, lap kin"
+t_lap = "DAT: 1.019 (<= 1,5)"
+huong_nhin_dau = "DAT: lech nghi lon nhat 0.0000 deg (<= 0,2) — co + dau bu chinh xac"
+gia_toc = "DAT: max 0.1204 m/s^2 (<= 2)"
+ca_xau = "chu_ky 0, am, NaN, fps 0, inf, chu_ky 1e12 -> ThamSoSai; thieu Chest -> ThieuXuong; thieu UpperChest/Shoulder van tho; chu_ky 0,01 -> toi thieu 4 khung"
+file_dai_nhat = 77
+
+ly_do = "Dat moi tieu chuan: lech Python 4e-8 m, T-lap 1.02, huong nhin dau lech 0 deg, gia toc 0.12 m/s^2."
+
+loi_chan = []
+loi_khong_chan = []

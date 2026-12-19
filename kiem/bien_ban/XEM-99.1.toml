@@ -1,0 +1,312 @@
+id = "XEM-99.1"
+vong = 10
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 13 (không phải tác giả). Log: kiem/anh_moi/kiem_dot13/cong_xem.log"
+chat_luong = "Tốt: cổng xem 32/32 ở lần chạy đầu, XEM-8.1 đã đạt theo cách đo min 5 lượt (người dùng quyết)."
+ly_do = "--mien xem: 32 ĐẠT, 0 TRƯỢT (XEM-8.1 ĐẠT, đổi từ TRƯỢT nhờ cách đo mới 'min 5 lượt', ngưỡng 10 % không đổi; không chạy riêng, máy 0 tiến trình cargo sau khi chạy). Không chạy lại --mien gd (không đổi)."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --goc D:/single-person-v4/xuong --mien xem",
+  "xuong-kiem bien-ban",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "XEM-8.1 lúc máy bận vẫn trượt (xem biên bản XEM-8.1 vòng 4).",
+]
+
+[so_do]
+xem = "32/32"
+gd = "27/27 (đợt 12, không chạy lại)"
+
+[vong_9]
+id = "XEM-99.1"
+vong = 9
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 12 (không phải tác giả). Dữ liệu GIẢ. Log/tệp thử: kiem/anh_moi/kiem_dot12/"
+chat_luong = "Cổng xem 31/32 và gd 27/27; chỉ XEM-8.1 (đang đổi cách đo) trượt, chỉ ghi nhận."
+ly_do = "--mien gd: 26 ĐẠT, 1 TRƯỢT lần đầu (GD-2.3, máy tải); GD-2.3 chạy riêng ĐẠT 17,1 s → 27/27 (khoá liên kết xuong-app.exe của đợt 11 đã hết). --mien xem: 31 ĐẠT, 1 TRƯỢT = XEM-8.1 (mã 101, 1,0 s; test đang được đổi cách đo, chưa chấm lại, không sửa, không cập nhật biên bản XEM-8.1). Cổng XEM-4.1, XEM-5.1, XEM-5.3 nay chạy thêm --test den / vl_toc_soi / vl_vai (chỉ thêm --test): ĐẠT 8,3 s / 91,5 s / 10,0 s."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --goc D:/single-person-v4/xuong --mien gd",
+  "target/debug/xuong-kiem.exe cong --goc D:/single-person-v4/xuong --muc GD-2.3",
+  "target/debug/xuong-kiem.exe cong --goc D:/single-person-v4/xuong --mien xem",
+  "xuong-kiem bien-ban",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "XEM-8.1 chờ đổi cách đo.",
+]
+
+[vong_9.so_do]
+xem = "31/32 (chỉ XEM-8.1 trượt, đang đổi cách đo)"
+gd = "27/27 (GD-2.3 đạt khi chạy riêng, do máy tải)"
+
+[vong_8]
+id = "XEM-99.1"
+vong = 8
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 11 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot11/"
+chat_luong = "Cổng xem 30/32 ở lần đầu, XEM-6.1 chạy lại ĐẠT (do máy tải); chỉ XEM-8.1 (đo hiệu năng) trượt ở cả hai lần. HUONG_DAN đoạn biến chụp nay khớp code."
+ly_do = "--mien xem: 30 ĐẠT, 2 TRƯỢT (XEM-6.1, XEM-8.1, mã 101). XEM-6.1 chạy riêng ĐẠT 18,9 s; XEM-8.1 chạy riêng vẫn TRƯỢT 3,6 s (cổng hiệu năng, máy đang chạy nhiều phiên cargo, không nới ngưỡng). --mien gd: 10 ĐẠT, 17 TRƯỢT do khoá liên kết target\\debug\\xuong-app.exe (xem GD-7.6), chưa phải lỗi code. HUONG_DAN.md dòng 65-67: .png (PNG thật), .bmp, .ppm, đuôi khác cảnh báo + .bmp cạnh; chụp khung 60 rồi chạy tiếp khi không hẹn thoát — khớp xuong-xem/ve/chup.rs và dong_ho.rs; xuong-app.exe --help hết '[tệp.glb]'. Không tệp .rs/.wgsl nào quá 300 dòng trong xuong-xem, xuong-ve, xuong-bang, xuong-app, xuong-anh, xuong-cli."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xem",
+  "target/debug/xuong-kiem.exe cong --mien gd",
+  "xuong-kiem bien-ban"
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "HUONG_DAN.md:65 ví dụ chạy target\\release\\xuong-xem.exe vẫn là bản cũ (10/12), dòng sau đã nói phải build lại."
+]
+
+[vong_8.so_do]
+xem = "30/32 (6.1 đạt khi chạy lại)"
+gd = "10/27 do khoá liên kết"
+
+
+[vong_7]
+vong = 7
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 10 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot10/"
+chat_luong = "Hai tệp cổng parse được; cổng xem 31/32, gd 27/27. Bốn test kiểm đợt 9 nay đã vào cổng. HUONG_DAN câu XUONG_XEM_CHUP chưa đúng hoàn toàn."
+ly_do = "xuong-kiem cong --mien xem: 31/32 ĐẠT; XEM-8.1 trượt (cặp 4: vẽ lệch 11,7 %, cặp 5: ghi GPU 10,7 % và vẽ 35,1 %; máy đang chạy nhiều phiên cargo khác, ngưỡng không đổi). --mien gd: 27/27 ĐẠT. Thêm vào cổng: GD-3.6 kiem_gd_cai_dat_nut (xuong-bang, đúng crate), GD-7.6 kiem_gd_xuat_nut + kiem_gd_xuat_nen, XEM-5.1 kiem_xem_5_1_ma, XEM-1.1 kiem_xem_chup_tat_dinh. xuong-kiem bien-ban không có tệp hỏng. Không tệp .rs/.wgsl nào quá 300 dòng trong 5 crate. HUONG_DAN.md:67 nói XUONG_XEM_CHUP nhận .png: đúng với bộ vẽ mới xuong-ve, SAI với xuong-xem.exe (ví dụ dòng 65): chạy thật XUONG_XEM_CHUP=c.png ra tệp bắt đầu bằng BM (BMP); crates/xuong-xem/src/ve/chup.rs:94-95 chỉ phân biệt .ppm."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xem",
+  "target/debug/xuong-kiem.exe cong --mien gd",
+  "target/debug/xuong-kiem.exe cong --muc XEM-8.1 (trượt lại)",
+]
+loi_chan = []
+loi_khong_chan = [
+  "crates/xuong-xem/src/ve/chup.rs:94-95: XUONG_XEM_CHUP=*.png ghi BMP vào tệp .png (xuong-xem.exe). test kiem_xem_chup_tat_dinh chỉ so hai lần chạy với nhau nên không bắt; HUONG_DAN.md:67 cần sửa hoặc code phải ghi PNG.",
+]
+ghi_chu = [
+  "Ngưỡng thời gian nhiều mục chỉ chấm ở bản release, cổng chạy debug (xem RA_SOAT.md lỗ hổng 1).",
+]
+
+[vong_7.so_do]
+cong_xem = "31/32 DAT"
+cong_gd = "27/27 DAT"
+
+[vong_6]
+id = "XEM-99.1"
+vong = 6
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 9 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot9/ Cổng chạy với XUONG_FFMPEG=D:\\single-person-v4\\xuong\\ngoai\\ffmpeg\\ffmpeg-master-latest-win64-gpl\\bin\\ffmpeg.exe XUONG_CAN_FFMPEG=1."
+chat_luong = "Cổng chạy đúng và tin được; xem 31/32 (XEM-8.1 đã biết), gd 27/27."
+ly_do = "cong --mien xem: 'Tổng 32 cổng: 31 ĐẠT, 1 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY' — trượt XEM-8.1 (mã 101; chạy lại riêng vẫn trượt; test kiem_xem_8_1 đọc log kiem_dot5/log/do.txt, không thuộc đợt này, đã biết). XEM-5.1 ĐẠT 27,78 s; XEM-4.2/4.3/7.1/7.2/7.3/8.3 ĐẠT. cong --mien gd: 'Tổng 27 cổng: 27 ĐẠT, 0 TRƯỢT' — GD-9.1 ĐẠT 6,82 s, GD-9.2 ĐẠT 2,79 s (trước đó TRƯỢT vì chưa có test kiểm), GD-7.4 ĐẠT 7,96 s, GD-7.5/7.6 ĐẠT. Test chup tất định xuong-xem (mới, crates/xuong-xem/tests/kiem_xem_chup_tat_dinh.rs, debug exe, cửa sổ ẩn): cùng bộ biến GOC/AN_BANG/DT/GIAY/CO/CHUP/THOAT_SAU hai lần → BMP và PNG trùng từng byte; đổi GIAY 0,25 → 0,9 trên GLB có hoạt ảnh → ảnh khác; biến sai (GOC lạ/rỗng, CO 0x0/-5x10/abc/99999x99999/320, DT -1/0/1/0/abc, GIAY -3/NaN/1e999) → thoát mã 0 trong 1,2-11 s, 0 panic, mỗi ca có dòng 'CẢNH BÁO XUONG_XEM_<biến> … bỏ qua biến này'; THOAT_SAU sai (xyz, 0k, -5, k) → cảnh báo, tiến trình tiếp tục chạy (đúng tài liệu; test giết tiến trình của mình sau 8 s); CHUP tới ổ không có → mã 1. Không chạm target/release. File cổng chưa gồm các test kiểm mới (kiem_gd_cai_dat_nut, kiem_gd_xuat_nut, kiem_xem_chup_tat_dinh, kiem_xem_5_1_ma): nên thêm."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xem",
+  "target/debug/xuong-kiem.exe cong --mien gd",
+  "target/debug/xuong-kiem.exe cong --muc XEM-8.1 → TRƯỢT mã 101",
+  "cargo test -p xuong-xem --offline --test kiem_xem_chup_tat_dinh",
+]
+loi_chan = [
+]
+loi_khong_chan = [
+  "XEM-8.1 TRƯỢT (đã biết).",
+]
+ghi_chu = [
+]
+
+[vong_6.so_do]
+xem = "31/32 ĐẠT"
+gd = "27/27 ĐẠT"
+kiem_xem_chup_tat_dinh = "2 passed (82 s)"
+
+[vong_5]
+id = "XEM-99.1"
+vong = 5
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot8/ Cổng chạy với XUONG_FFMPEG=D:\\single-person-v4\\xuong\\ngoai\\ffmpeg\\ffmpeg-master-latest-win64-gpl\\bin\\ffmpeg.exe XUONG_CAN_FFMPEG=1 (KHÔNG đặt XUONG_FFPROBE)."
+chat_luong = "Cổng chạy đúng; GD-7.4 đỏ một lần trong lượt gd do máy tải (p95 kéo núm trong debug), chạy lại riêng cổng và test 4 lần đều xanh."
+ly_do = "cong --mien xem: 'Tổng 32 cổng: 31 ĐẠT, 1 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY' — trượt: XEM-8.1 (đã biết: cửa sổ/vsync, không thuộc đợt này; mã thoát 101). XEM-4.2, 4.3 (nay chạy cả --test bong / --test nen), 5.1, 7.2, 7.3, 8.3 ĐẠT. Ảnh chuẩn 4.2/4.3 trùng từng byte bản đã duyệt. cong --mien gd: 'Tổng 27 cổng: 24 ĐẠT, 3 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY' — trượt: GD-7.4 (đỏ giả do tải: chạy lại `--muc GD-7.4` ĐẠT 1,88 s; test riêng 4/4 lần qua), GD-9.1, GD-9.2 (chờ miền Xuất/KIEM, đã biết). Sau chạy lại: GD 25 ĐẠT, 2 TRƯỢT (9.1, 9.2). GD-7.1, 7.5, 7.6, 8.1 nay ĐẠT ở cổng. Biên bản GD-8.1 do người khác giữ (cổng ĐẠT 17,87 s). GD-2.3 (đỏ ở máy tác giả): ĐẠT ở cổng (23,97 s) và 4/4 lần chạy riêng lẻ (trễ 118–209 ms mỗi kênh trên tầng giả ở debug): không liên quan thay đổi interface (tre.rs không đọc cai_dat) — nhiễu máy tải. Lưu ý: cổng gd.toml chưa gồm --test kiem_gd_cai_dat và --test kiem_gd_dot8_sua (phép thử mới của người kiểm): cổng GD-4.1/7.x nên thêm."
+lenh = [
+  "XUONG_FFMPEG=D:\\single-person-v4\\xuong\\ngoai\\ffmpeg\\ffmpeg-master-latest-win64-gpl\\bin\\ffmpeg.exe XUONG_CAN_FFMPEG=1 (KHÔNG đặt XUONG_FFPROBE) target/debug/xuong-kiem.exe cong --mien xem",
+  "  Tổng 32 cổng: 31 ĐẠT, 1 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY",
+  "target/debug/xuong-kiem.exe cong --mien gd",
+  "  Tổng 27 cổng: 24 ĐẠT, 3 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY (GD-7.4 đỏ giả do tải → chạy lại ĐẠT)",
+  "target/debug/xuong-kiem.exe cong --muc GD-7.4 → ĐẠT 1.88",
+]
+loi_chan = []
+loi_khong_chan = [
+  "gd.toml chưa chạy kiem_gd_cai_dat / kiem_gd_dot8_sua / kiem_xem_5_1_nhap_nhay (phép thử mới đợt 8): nếu muốn cổng giữ chúng, thêm --test vào GD-4.1, GD-7.5/7.6 và XEM-5.1 (cổng hiện chỉ chạy test cũ).",
+]
+ghi_chu = [
+  "Log: kiem/anh_moi/kiem_dot8/cong_xem.log, cong_gd.log.",
+]
+
+[vong_5.so_do]
+xem = "31/32"
+gd = "24/27 lượt đầu; 25/27 sau chạy lại GD-7.4"
+
+[vong_4]
+id = "XEM-99.1"
+vong = 4
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 7 (không phải tác giả). Dữ liệu GIẢ (MayNguoiGia/MayNguoiCoDinh, KhoTocGia, KhoVaiGia, người giả VRM) — không nạp người thật. Cổng chạy với XUONG_FFMPEG, XUONG_FFPROBE (ngoai/ffmpeg/.../bin), XUONG_CAN_FFMPEG=1. Log: kiem/anh_moi/kiem_dot7/log/cong_xem.log, cong_gd.log.
+
+"""
+chat_luong = """
+Cổng chạy đúng; lượt gd đầu bị 3 cổng đỏ giả do máy tải (nhiều cargo của phiên khác cùng lúc), chạy lại đúng từng cổng thì đạt.
+
+"""
+ly_do = """
+cong --mien xem: 'Tổng 32 cổng: 30 ĐẠT, 2 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY' — trượt: XEM-8.1 (đã biết, vsync), XEM-8.3 (test kiểm độc lập kiem_xem_8_3: lỗi xương vượt chỉ số). XEM-5.1, XEM-7.2, XEM-7.3 nay ĐẠT (có đủ 3 biến ffmpeg; XEM-4.2/4.3 đạt ở cổng nhưng test so ảnh chuẩn bong.rs/nen.rs ngoài cổng đang đỏ — xem biên bản XEM-4.2/4.3).
+cong --mien gd lượt 1: 'Tổng 27 cổng: 18 ĐẠT, 9 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY' (GD-2.2, GD-3.1, GD-3.2 đỏ giả do máy tải; chạy lại riêng từng cổng: 'GD-2.2 ĐẠT 21,08 s', 'GD-3.1 ĐẠT 4,72 s', 'GD-3.2 ĐẠT 12,76 s') → sau chạy lại: 21 ĐẠT, 6 TRƯỢT: GD-7.1, 7.5, 7.6 (lỗi vừa thật, biên bản vòng 1), GD-8.1 (chờ 7.1/7.5 + ảnh chuẩn), GD-9.1, 9.2 (chờ miền Xuất/KIEM). GD-7.3, GD-7.4 ĐẠT.
+
+"""
+lenh = [
+  "XUONG_FFMPEG=… XUONG_FFPROBE=… XUONG_CAN_FFMPEG=1 target/debug/xuong-kiem.exe cong --mien xem",
+  "  Tổng 32 cổng: 30 ĐẠT, 2 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY",
+  "target/debug/xuong-kiem.exe cong --mien gd",
+  "  Tổng 27 cổng: 18 ĐẠT, 9 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY   (3 cổng GD-2.2/3.1/3.2 đỏ giả do tải; chạy lại: 3 ĐẠT → 21/27)",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "Vòng cũ giữ trong [vong_3] trở xuống.",
+]
+
+[vong_4.so_do]
+xem = """
+30/32
+
+"""
+gd = """
+21/27 sau chạy lại (18/27 lượt đầu)
+
+"""
+
+[vong_3]
+id = "XEM-99.1"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = """
+agent kiểm độc lập đợt 6 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot6_ve_{a,b,c}.rs, xuong-app/tests/kiem_dot6_app.rs, xuong-bang/tests/kiem_dot6_bang.rs. Ảnh/log: kiem/anh_moi/kiem_dot6/.
+
+"""
+chat_luong = """
+Cổng chạy đúng.
+
+"""
+ly_do = """
+cong --mien xem (log kiem/anh_moi/kiem_dot6/log/cong_xem.log): 'Tổng 32 cổng: 28 ĐẠT, 4 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY'; trượt đúng danh sách đã biết: XEM-5.1, 7.3, 8.1, 8.3 (mã thoát 101). Cũng chạy cong --mien gd: 'Tổng 27 cổng: 18 ĐẠT, 9 TRƯỢT' (7.1, 7.3–7.6, 8.1, 9.1, 9.2 đúng quy ước + GD-2.3 chập chờn do máy tải nhiều cargo cùng lúc).
+
+"""
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xem",
+  "  Tổng 32 cổng: 28 ĐẠT, 4 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY",
+  "target/debug/xuong-kiem.exe cong --mien gd",
+  "  Tổng 27 cổng: 18 ĐẠT, 9 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY",
+]
+ghi_chu = "Vòng cũ giữ trong [vong_2] trở xuống. Cổng đợt 6: xem 28/32 đạt, gd 18/27 đạt."
+
+[vong_3.so_do]
+xem = "28/32"
+gd = "18/27"
+
+[vong_2]
+id = "XEM-99.1"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Chạy lại target/debug/xuong-kiem.exe cong --mien xem và --mien gd SAU KHI viết xong các kiem_<id>.rs của lượt 5 (log: kiem/anh_moi/kiem_dot5/log_cong_xem.txt, log_cong_gd.txt)."
+chat_luong = "Tốt (không đổi so với vòng 1): mỗi mục 1 cổng, quy ước 'chưa làm → trượt' rõ ràng."
+ly_do = """
+Cả hai miền chạy hết, 0 'LỖI CHẠY', 0 'BỎ QUA'. XEM: 32 cổng, 28 ĐẠT, 4 TRƯỢT = XEM-5.1 (tuỳ chọn, chưa làm), XEM-7.3 (máy thiếu ffmpeg/ffprobe), XEM-8.1 (đúng: biên bản vòng 2 = truot, ms vẽ vsync lệch 11,7–35 % khi máy tải), XEM-8.3 (chưa làm) — đều ĐÚNG quy ước. So lượt test 1: 21 → 28 ĐẠT (nay có kiem_xem_3_3/4_1/4_2/4_3/5_2/5_3/5_4; XEM-6.2 đã hết trượt nhờ ghim ảnh chuẩn). GD: 27 cổng, 19 ĐẠT, 8 TRƯỢT = GD-7.1, 7.3, 7.4, 7.5, 7.6, 9.1, 9.2 (chưa làm/chờ miền khác — đúng) và GD-2.3 (TRƯỢT MỘT LẦN ở 13,45 s mã 101 khi máy đang tải, chạy lại riêng `xuong-kiem cong --muc GD-2.3` → ĐẠT 9,65 s, chạy test 4 lần liền đều ok; nghi test thử phụ thuộc thời gian thật — tôi đã đổi vòng chờ cuối của kiem_gd_2_3.rs sang hạn 20 s theo đồng hồ). So lượt test 1: 18 → 19 ĐẠT (+GD-7.2; GD-2.3 tính ĐẠT sau chạy lại → 20).
+Không cổng nào của mục biên bản 'dat' trượt kéo dài. Một cổng ĐẠT mà biên bản TRƯỢT: GD-8.1 (cổng chỉ chạy --test kich_ban của tác giả; mục trượt vì chờ GD-7.1/7.5 + ảnh chuẩn chưa duyệt).
+
+"""
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xem   (cwd D:\\single-person-v4\\xuong)",
+  "  Tổng 32 cổng: 28 ĐẠT, 4 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY",
+  "target/debug/xuong-kiem.exe cong --mien gd",
+  "  Tổng 27 cổng: 19 ĐẠT, 8 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY",
+  "target/debug/xuong-kiem.exe cong --muc GD-2.3   → GD-2.3 | gd | - | mã thoát 0 | ĐẠT | 9.65   (Tổng 1 cổng: 1 ĐẠT, 0 TRƯỢT)",
+]
+ghi_chu = """
+- Đề nghị bổ sung vào cổng (không tự sửa): XEM-2.1 + `--test kiem_xem_2_1_v2 --test kiem_xem_2_1_v3`; XEM-5.2 + `--test kiem_nhom_anh_vl`; XEM-6.2 + `--test kiem_xem_6_2_v2`; GD-2.3 mô tả bỏ chữ 'CHƯA'; GD-3.4 + `--test kiem_gd_3_4_v2`; GD-3.5 + `--test kiem_gd_3_5_v2`; GD-4.2 + `--test kiem_gd_4_2_v2`; GD-8.1 + `--test kiem_gd_8_1` (hoặc đổi mô tả: cổng này chỉ chứng minh tầng giả).
+- exe xuong-kiem cũ hơn test nhưng mã nguồn src không mới hơn exe → dùng được.
+
+"""
+
+[vong_2.so_do]
+xem_dat = 28
+xem_truot = 4
+gd_dat = 19
+gd_truot = 8
+gd_2_3_chay_lai = "ĐẠT"
+
+[[vong_2.loi]]
+muc = "nhe"
+file = "crates/xuong-app/tests/kiem_gd_2_3.rs (vòng chờ cuối) / kiem/cong/gd.toml GD-2.3"
+mo_ta = "Cổng GD-2.3 trượt thoáng qua một lần (mã 101, 13,45 s) khi máy tải; không tái hiện sau đó. Nguyên nhân nghi: vòng chờ 400 × 2 ms quá ngắn khi máy chậm (đã nới theo thời gian thật, không nới ngưỡng trễ)."
+tai_hien = "target/debug/xuong-kiem.exe cong --mien gd (lần chạy lúc 6–11 tiến trình cargo khác đang chạy)"
+
+[vong_1]
+id = "XEM-99.1"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). Công cụ của tôi: kiem/anh_moi/kiem_dot4/kiem_cong.py (đối chiếu bảng mục 5 ↔ cổng ↔ file test có thật) + chạy thật target/debug/xuong-kiem.exe."
+chat_luong = "Cấu trúc cổng tốt: mỗi ID có đúng 1 cổng (trừ XEM-0.4 thêm ngoài bảng, có chủ ý), ghi chú đầu tệp nêu rõ quy ước (mục chưa làm cố ý TRƯỢT vì thiếu --test kiem_*). Hai tệp xem.toml 11,3 KB và gd.toml 9,4 KB, đều parse được (xuong-kiem chạy hết cả hai)."
+ly_do = """
+Đạt: (a) 58/58 ID XEM-*/GD-* trong bảng mục 5 có ≥ 1 cổng (id khớp; 59 cổng — dư XEM-0.4); không ID nào thiếu cổng, không ID nào có > 1 cổng; (b) 95 tham chiếu `--test <tên>`: mọi mục ĐÃ XONG đều trỏ tới file test CÓ THẬT trong crates/<crate>/tests/ (XEM-8.1 trước thiếu kiem_xem_8_1 — tôi đã viết; GD-8.1 nay có tests/kich_ban.rs); 18 tham chiếu còn thiếu đều thuộc mục CHƯA làm (XEM-3.3, 4.1, 4.2, 4.3, 5.1, 5.2, 5.3, 5.4, 8.3; GD-2.3, 7.1..7.6, 9.1, 9.2) đúng quy ước 'trượt tới khi có test'; (c) tệp được `dir/findstr` tham chiếu đều tồn tại (ke_hoach/CHECKLIST.md, plugins/ffmpeg/plugin.toml, kiem/cong/{xem,gd}.toml).
+Số chạy thật (xuong-kiem, cwd xuong/, tuần tự, bản debug). Lần 1 (16:59-17:08) bị nhiễu vì xuong-ve đang không biên dịch được do agent khác sửa giữa chừng (nhiều mã thoát 101 trong 2 s) → bỏ. Lần 2 (17:08-17:20, mã sạch): `--mien xem`: Tổng 32 cổng: 19 ĐẠT, 13 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY. `--mien gd`: Tổng 27 cổng: 18 ĐẠT, 9 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY. Chạy riêng lại 3 cổng nghi vấn (--muc): XEM-2.1 ĐẠT (lần 2 trượt chỉ vì biên dịch dở lúc đó), XEM-1.4 TRƯỢT, XEM-6.2 TRƯỢT.
+13 TRƯỢT của xem = 9 mục chưa làm (đúng quy ước: XEM-3.3, 4.1, 4.2, 4.3, 5.1, 5.2, 5.3, 5.4, 8.3) + XEM-8.1 (số đo lệch > 10 %, đúng sự thật, khớp biên bản) + XEM-6.2 (ảnh chuẩn lệch 64,69 % sau khi nền/sàn đổi, khớp biên bản) + XEM-1.4 (test cũ ve_canh_gpu đòi nền [223,230,234] nhưng nền nay [165,174,188] do nen.wgsl đổi 17:15) + XEM-2.1 (nhiễu biên dịch, chạy lại ĐẠT). 9 TRƯỢT của gd đều là mục chưa làm (GD-2.3, 7.1..7.6, 9.1, 9.2).
+TRƯỢT vì hai điểm: (1) 'mục đã có biên bản dat mà cổng trượt = lỗi': XEM-1.4 có biên bản dat nhưng cổng TRƯỢT (nguyên nhân ngoài mục: shader nền đổi, test cũ ve_canh_gpu.rs:50 hết đúng); (2) cổng XEM-7.3 ĐẠT trong khi biên bản XEM-7.3 'truot' (thiếu ffmpeg): lệnh cổng chỉ `dir /b plugins\\ffmpeg\\plugin.toml` nên cổng không kiểm tiêu chí nào của mục → cổng báo đạt giả.
+
+"""
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xem   → Tổng 32 cổng: 19 ĐẠT, 13 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY   (log kiem/anh_moi/kiem_dot4/log/cong_xem2.txt)",
+  "target/debug/xuong-kiem.exe cong --mien gd    → Tổng 27 cổng: 18 ĐẠT, 9 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY   (log kiem/anh_moi/kiem_dot4/log/cong_gd2.txt)",
+  "target/debug/xuong-kiem.exe cong --muc XEM-2.1 → ĐẠT ; --muc XEM-1.4 → TRƯỢT ; --muc XEM-6.2 → TRƯỢT",
+  "python kiem/anh_moi/kiem_dot4/kiem_cong.py → so ID trong bang muc 5: 58 ; so cong: 59 ; ID khong co cong: [] ; id co >1 cong: []",
+]
+ghi_chu = """
+- Cổng chạy ở BẢN DEBUG (luật cổng XEM/GD) nên ĐẠT của XEM-7.1 và GD-5.1 KHÔNG chứng minh ngưỡng thời gian (4K ≤ 1 s, quét 100 mẫu ≤ 50 ms); ngưỡng chỉ được chấm ở --release trong biên bản từng mục (đã chấm: dat).
+- mo_ta còn cũ trong xem.toml: XEM-2.1 ('biên bản TRƯỢT' — nay vòng 2 là dat), XEM-6.2/7.1/7.2/8.1/8.4 còn ghi 'CHƯA' dù test đã có. Cổng XEM-2.1 chưa gồm --test kiem_xem_2_1_v2; cổng XEM-8.1 đọc log đo đã lưu (kiem/anh_moi/kiem_dot4/log/do.txt) nên chỉ đổi khi chạy lại chay_do.sh.
+- Chưa có dòng/cổng cho 'GD-7.0' (vỏ ứng dụng) vì không có trong bảng mục 5.
+- Thời gian chạy cổng lần sạch: xem ≈ 5 phút, gd ≈ 4 phút (XEM-7.1 ≈ 100 s debug, GD-5.1 ≈ 50 s).
+
+"""
+
+[vong_1.so_do]
+so_id_bang = 58
+so_cong = 59
+id_thieu_cong = 0
+xem_dat_truot = [
+  19,
+  13,
+]
+gd_dat_truot = [
+  18,
+  9,
+]
+cong_trot_nhung_bien_ban_dat = [
+  "XEM-1.4",
+]
+cong_dat_nhung_bien_ban_truot = [
+  "XEM-7.3",
+]
+
+[[vong_1.loi]]
+muc = "vua"
+file = "kiem/cong/xem.toml:XEM-7.3"
+mo_ta = "Cổng XEM-7.3 chỉ chạy `dir /b plugins\\ffmpeg\\plugin.toml` → ĐẠT dù tiêu chí (60 ảnh → mp4 60 khung) chưa xác nhận được vì máy không có ffmpeg. Cổng đạt giả."
+tai_hien = "target/debug/xuong-kiem.exe cong --muc XEM-7.3 → ĐẠT (so với biên bản XEM-7.3.toml: truot)"
+
+[[vong_1.loi]]
+muc = "vua"
+file = "crates/xuong-ve/tests/ve_canh_gpu.rs:50"
+mo_ta = "Test cũ đòi nền trời góc trên trái = [223,230,234]±1; nền hiện tại [165,174,188] (sau khi nen.wgsl/tiep_xuc.wgsl đổi) → test đỏ → cổng XEM-1.4 TRƯỢT dù biên bản XEM-1.4 là dat. Thay đổi do agent đèn/shader, cần cập nhật test hoặc hoàn lại nền."
+tai_hien = "cargo test -p xuong-ve --offline --test ve_canh_gpu → panicked at ve_canh_gpu.rs:50:5: nền [165, 174, 188]"

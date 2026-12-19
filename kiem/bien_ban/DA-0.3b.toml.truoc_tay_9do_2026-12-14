@@ -1,0 +1,43 @@
+id = "DA-0.3b"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["xuong/vang_py/so_da_goc.py (103 dòng)", "xuong/vang_py/sinh_bang_goc_moi.py", "xuong/vang/da/do_da_goc_2026-12-11.json", "xuong/vang/da/do_soi_da_goc.json", "xuong/vang/da/do_soi_da_goc_cu_2026-12-11.json", "xuong/vang/da/do_tong.json"]
+chat_luong = "Cổng so bảng trung thực: bảng mới phủ đủ 1101/1101 ô lá của do_tong.json (không khớp vì rỗng); mã thoát = tổng bit nhóm, tự phá 5 ca đều ra mã đúng; ngưỡng so (_sinh_da_do_so.py, max(1e-3, nửa đơn vị làm tròn)) không đổi (file ngày 2026-12-10 14:16, trước quyết định). Lưu ý bản chất: bảng mới sinh từ chính do_tong.json hiện tại nên là cổng chống thoái lui (so với chính nó), không còn là đối chứng độc lập với SOI_DA; đối chứng độc lập với SOI_DA chỉ còn qua --bang bảng cũ (mã 12)."
+lenh = [
+  "sha256sum xuong/vang/da/do_soi_da_goc.json do_soi_da_goc_cu_2026-12-11.json do_da_goc_2026-12-11.json do_tong.json",
+  "OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC='D:\\single-person-v4' python xuong/vang_py/so_da_goc.py   -> mã 0",
+  "(cùng env) python xuong/vang_py/so_da_goc.py --bang xuong/vang/da/do_soi_da_goc.json   -> mã 12",
+  "(cùng env) python xuong/vang_py/kiem_da_0_3/thu_thieu_tu_the.py   -> 7 ca [đạt] + THU_OK",
+  "python tự viết: đếm lá số do_tong.json vs bảng mới vs bảng cũ (cùng BO_QUA như so_da_goc)",
+  "so_da_goc.py --bang <bản sao trong kiem_dot3\\b_*.json> (sửa V khong_phu, sửa V co_phu, xoá khuyu/gap_90, sửa V dibo_f15)",
+  "python tự viết: sha256 mọi 48 file trong nguon.sha256_nguon của bảng mới vs file hiện tại",
+]
+ly_do = """ĐẠT (vòng 2). Tiêu chuẩn: bản chép trùng bảng cũ; so_da_goc mặc định mã 0; --bang cũ mã 12; thu_thieu 7/7; bảng mới phủ đủ; tự phá ra LECH; ngưỡng không nới; sha nguồn đúng.
+(1) sha256 do_soi_da_goc.json = do_soi_da_goc_cu_2026-12-11.json = 917ad327f51531faae360be1f207e803b52a5a78ed7437808238b9c58f10ea88 (trùng; cùng cỡ 42472 byte, file cũ ngày 2026-12-10, bản chép 2026-12-11).
+(2) so_da_goc.py mặc định (bảng mới): khong_phu 486/486, co_phu 485/485, dong_tac_doi 130/130 ô đạt, 0 ô thiếu, lệch V lớn nhất 0.00e+00, tư thế thiếu/thừa 0 -> 'KET_QUA_SO_GOC KHOP nhom_lech=- ma=0', mã thoát 0. (3) --bang bảng cũ: khong_phu 408/408 (V 4.99e-04), co_phu 140/407, dong_tac_doi 61/122 -> 'LECH nhom_lech=co_phu,dong_tac_doi ma=12', mã thoát 12 (đúng như vòng 1). (4) thu_thieu_tu_the.py: 7 ca đạt + THU_OK.
+(5) Phủ: tự đếm lá số (bỏ anh, lech_K4_mm, lech_phu_mm, phu, luat_sua, luat_xoan) do_tong.json["tu_the"] = 1101; bảng mới = 1101 (khuyu 11 tư thế x 65 = 715, khop 8 tư thế: 47/47/47/39/47/53/53/53 = 386), bảng cũ = 937; cùng tập tư thế (11+8) với bảng cũ; 486+485+130 = 1101. Bảng mới không rỗng, không thiếu nhóm.
+(6) Tự phá trên bản sao (kiem_dot3): sửa +0.01 V của khuyu/nghi/left_tat -> mã 2 (khong_phu); sửa +0.01 V vung/hang/phu_K4 của khop/dui_90 -> mã 4 (co_phu); sửa +0.01 V khuyu/dibo_f15/left_tat -> mã 8 (dong_tac_doi); xoá tư thế khuyu/gap_90 -> mã 16 (THIEU_TU_THE). (Một ca ban đầu sửa 'goc/left' +0.01 vẫn mã 0 vì ngưỡng ô đó là 0,05 - đúng thiết kế, không phải lỗ hổng.)
+(7) Ngưỡng: _sinh_da_do_so.py (_NGUONG, 1e-3 + 1e-9) không đổi so vòng 1, mtime 2026-12-10 14:16; so_da_goc.py chỉ đổi đường dẫn mặc định và mô tả; BIT 2/4/8/16 giữ nguyên.
+(8) nguon.sha256_nguon: kiểm cả 48/48 file bo_xuong/... bằng sha256 hiện tại: 0 file khác, 0 thiếu; sha256_do_tong bd88002a... = sha256 do_tong.json hiện tại.
+SO VỚI BẢNG CŨ: khong_dat có chủ ý (mã 12: co_phu 140/407, dong_tac_doi 61/122), theo quyết định điều phối 2026-12-11 (dữ liệu nguồn đổi có chủ ý: xương phụ 174, động tác đi bộ). Phần này KHÔNG che: --bang bảng cũ vẫn trả mã 12.
+Tóm tắt vòng 1 (truot): cùng số đo mã 12 so bảng cũ; chờ quyết định chốt lại bảng gốc hoặc ghi tồn; quyết định nay đã có."""
+loi_chan = []
+loi_khong_chan = [
+  "Bảng mới sinh từ chính do_tong.json: nếu do_tong.json sai nhưng ổn định thì cổng vẫn KHOP; chỉ phát hiện thoái lui chứ không chứng minh đúng (đối chứng độc lập đã có ở DA-0.3 tái lập trùng bit và các mục đo hình học khác).",
+  "91 lá số thô của SOI_DA không có đối chiếu (lech_K4_mm, biến thể phu đủ trọng số...) - ghi từ vòng 1 của DA-0.3, không đổi.",
+]
+ghi_chu = [
+  "Mã bit: 2 khong_phu, 4 co_phu, 8 dong_tac_doi, 16 thiếu/thừa tư thế, 1 lỗi chạy.",
+  "Bản vòng 1 sao lưu ở scratchpad kiem_dot3\\DA-0.3b_vong1.toml.bak.",
+]
+
+[so_do]
+ban_chep_cu = "sha256 trùng 917ad327...ea88 (bảng cũ = bản chép)"
+so_voi_bang_moi = "khong_phu 486/486, co_phu 485/485, dong_tac_doi 130/130, thiếu/thừa 0, KET_QUA_SO_GOC KHOP ma=0"
+so_voi_bang_cu = "khong_phu 408/408, co_phu 140/407, dong_tac_doi 61/122, KET_QUA_SO_GOC LECH nhom_lech=co_phu,dong_tac_doi ma=12 (khong_dat có chủ ý, quyết định điều phối 2026-12-11)"
+thu_thieu_tu_the = "7/7 đạt, THU_OK"
+phu_o = "do_tong 1101 lá; bảng mới 1101; bảng cũ 937"
+tu_pha = "sửa V khong_phu -> 2; co_phu -> 4; dong_tac_doi -> 8; xoá tư thế -> 16"
+nguon_sha256 = "48/48 file khớp, sha256_do_tong khớp"

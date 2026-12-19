@@ -1,0 +1,16 @@
+id = "LOI-2.4"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = ["cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-kieu -- --nocapture", "cd D:\\single-person-v4\\xuong && cargo test -p xuong-kieu"]
+ly_do = "nhan_vat_gia/chuyen_dong_gia trùng vao.* golden (lệch 0); MayNguoiGia đổi đúng đỉnh giữa cẳng tay."
+loi = []
+ghi_chu = "Không có."
+
+[so_do]
+cargo_test = "unittests: test result: ok. 65 passed; 0 failed; 1 ignored | vang_da 1 passed | vang_fk 3 passed, 1 ignored | vang_toan 1 passed | doc-tests 0"
+clippy = "EXIT 0, không cảnh báo của crate (chỉ cảnh báo manifest gốc: unused workspace dependency xuong-nguon)"
+vang_gia = "loi/gia_fk (gia.rs) 17/17 khoá đạt, mọi lệch = 0: vao.dinh, tam, khung.ten/cha/nghi/dai/vrm, da.con_tro/xuong/trong_so, hinh.phinh chi_so/delta, cd.xoay/tinh_tien/fps/hinh (ngưỡng 1e-6)"
+may_nguoi_gia = "gia::thu::may_nguoi_gia_phinh_doi_dung_dinh_giua_cang_tay: dat_thanh('phinh',1) đổi đúng 72 đỉnh = chi_so nút gạt, tất cả 0,30 < x < 0,55 và phình ra; kẹp 5 → 1"
+khac = "may_nguoi_gia_dai_tay_va_dung_nhan_vat ok (dai_tay đổi khung, hạ tay 90°, NaN → lỗi)"

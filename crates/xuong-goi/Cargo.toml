@@ -1,0 +1,11 @@
+[package]
+name = "xuong-goi"
+version.workspace = true
+edition.workspace = true
+description = "Kho gói dữ liệu nạp nóng: tìm thư mục, đọc goi.toml, dò thay đổi, giữ bản tốt gần nhất, gom lỗi"
+
+# Kho không biết định dạng tệp: mỗi loại gói đưa vào một hàm đọc. `serde` + `toml` chỉ cho luật đọc chung
+# (`doc_toml`, `kiem_ten`) mà mọi hàm đọc dùng.
+[dependencies]
+serde = { workspace = true }
+toml = { workspace = true }

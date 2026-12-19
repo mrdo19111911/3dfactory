@@ -1,0 +1,49 @@
+# ===== DA-1.8 vòng 2 (2026-12-10, người kiểm độc lập) =====
+vong = 2
+id = "DA-1.8"
+ket_luan = "dat"
+ket_luan_chi_tiet = "ĐẠT. Chạy lại test so_sanh release --ignored: 164 dòng bảng; 157 dòng trùng ký tự với SO_SANH_GAN_DA.md, 7 dòng khác chỉ ở dòng tiêu đề (cột 'ms/khung (khoảng)') và cột thời gian ms/khung, chuẩn bị ms (±10 %, 6 dòng); mọi cột xác định (lật, xuyên, nếp, giãn, bẹp, V, r, lồi/lõm, cạnh, lệch T/P, ô đạt, toàn cục trượt N/P) trùng. Ba lỗi 'nên sửa' vòng 1 đã hết: (1) ngưỡng w cắt 3 % → 5 % đã in lại, cột 'toàn cục trượt P' chỉ còn lech_trai_phai_mm, câu 'w cắt 3,94 % nay đạt P' đúng; (2) đoạn 'Vì sao CoR lệch trái/phải ở vai' ghi trọng số 0,24/0,08 vs 0,30/0,03; (3) cột ms/khung đọc là 'khoảng', ghi ±10 %. Có thêm dòng 'Cách đọc tiêu chí chọn' (đang chờ người dùng xác nhận). Gom code: xuyen::cap_loc dùng chung cho cap_tu_xuyen_f64 và tam_cham; chung_cong::nap_nv dùng chung cho antonia() và ba_dang/dang.rs (kiem_dot4/mod.rs còn bản nạp riêng, của người kiểm)."
+ngay = "2026-12-10"
+tong_ket = "cargo test -p xuong-phu --no-fail-fast: 18 nhóm, 81 passed, 0 failed (gồm 4 test kiểm mới). -p xuong-da --no-fail-fast: 16 nhóm, 66 passed, 0 failed, 15 ignored. -p xuong-do-da: bản debug quá chậm (cong.rs > 25 phút) nên dừng; chạy bản --release --no-fail-fast: 30 nhóm, 136 passed, 0 failed, 34 ignored (test nặng chạy riêng bằng --ignored như ghi ở lenh)."
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-do-da --release --test so_sanh -- --ignored --nocapture --test-threads=1 (1 passed, 17,5 s) rồi so từng dòng bảng với .md bằng script",
+]
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: src/so_sanh.rs 119, so_sanh/bang.rs 86, tests/so_sanh.rs 92, SO_SANH_GAN_DA.md 263, xuyen.rs 142 (cap_loc 18 dòng). Không file > 300; hàm dài nhất 18."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "SO_SANH_GAN_DA.md mục (2) còn viết 'DA-2.10 chưa làm' — nay DA-2.10 đã có (ngón bật làm nắm tay đạt P 10/30); nên cập nhật khuyến nghị DQS ở ngón.",
+]
+
+# ===== DA-1.8 vòng 1 (giữ nguyên nội dung; các khoá cấp cao gom vào bảng [vong_1]) =====
+[vong_1]
+vong = 1
+id = "DA-1.8"
+ket_luan = "dat_co_ghi_chu"
+ket_luan_chi_tiet = "ĐẠT có ghi chú: chạy lại test Antonia release --ignored, bảng in ra trùng bảng trong SO_SANH_GAN_DA.md ở mọi số xác định (164 dòng bảng; chỉ 6 dòng tóm tắt khác: cột ms/khung, chuẩn bị ms do thời gian đo và cột 'toàn cục trượt P' do ngưỡng w cắt nới 3 % → 5 %). Ba cách đo qua CÙNG cổng, cùng k = 6, cùng dữ liệu. Kết luận trong .md đúng với bảng. CoR nghi lỗi: KHÔNG (xem dưới)."
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-do-da --release --test so_sanh -- --ignored --nocapture --test-threads=1  (1 passed, 18 s) rồi so từng dòng bảng với .md bằng script",
+  "cargo test -p xuong-do-da --release --test kiem_da_1_8 -- --ignored --nocapture --test-threads=1  (a_ong_van_va_gap, b_antonia_doi_xung: 2 passed)",
+  "cargo test -p xuong-do-da --no-fail-fast (mọi dòng ok, 0 failed)",
+]
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: src/so_sanh.rs 119, src/so_sanh/bang.rs 86, tests/so_sanh.rs 92, SO_SANH_GAN_DA.md 251, tests/kiem_da_1_8.rs 112 (mới, người kiểm); lib.rs 23 chỉ mod. Không file > 300; hàm dài nhất 18 dòng (bang_tom_tat, test in bảng); kiem_da_1_8 hàm dài nhất 47. Hàm làm nhiều việc: không. Trùng lặp: tests/so_sanh.rs::gan_theo và kiem_da_1_8::gan_theo gần giống (test, không chặn)."
+
+[vong_1_so_do]
+doi_chieu_bang = "Từng dòng bảng (164 dòng bắt đầu bằng '|'): 158 dòng trùng ký tự. 6 dòng khác = bảng tóm tắt: (a) cột ms/khung & chuẩn bị ms (đo thời gian: LBS+phụ 0,356→0,358; DQS+phụ 1,389→1,535; CoR+phụ 0,958/148→1,021/159; LBS 0,314→0,330; DQS 1,308→1,362; CoR 0,822/132→0,884/130); (b) cột 'toàn cục trượt P' của ba cách +phụ: .md ghi 'lech_trai_phai_mm, cat_k_w_max', số mới chỉ 'lech_trai_phai_mm' vì người dùng nới ngưỡng w cắt 3 %→5 % (3,94 % nay đạt). Mọi số đếm (lật, xuyên, nếp, giãn, bẹp, V, r, lồi/lõm, cạnh, lệch T/P, ô đạt) trùng."
+cung_cong_cung_k_cung_du_lieu = "so_sanh_cach gọi cong::chay_cong_k(nv, tao, phu, CapCong::N và P, ch) với CÙNG CauHinhCong (k = NEN_K = 6) cho mọi cách; tao_gan được dựng trên nhân vật đã cắt k (cat_nhan_vat) nên LBS/DQS/CoR nhận cùng da cắt, cùng lưới, cùng 17 tư thế, cùng ngưỡng/nền. Chỉ khác bộ gắn. Hai nhóm dữ liệu: +phụ (174 xương, them_chuoi) và không phụ (54 xương) đều chạy 3 cách. Thời gian: gan 1 luồng cho cả ba (CoR tính tâm đa luồng ở bước chuẩn bị, rồi so_luong = 1). Ghi chú .md đúng: 'đạt N' của DQS/CoR nghĩa là không tệ hơn LBS+phụ, nên so sánh công bằng là cột P."
+kiem_ket_luan_md = "Kiểm lại các khẳng định: P đạt nhiều ô nhất LBS thuần 16/67 nhưng trượt toàn cục |V thân| 7,6 %; trong nhóm không trượt thể tích LBS+phụ 14, DQS+phụ 10, CoR+phụ 9 (đúng bảng); head/neck LBS 4/4, 3/4 vs DQS 1/4, 1/4 (đúng); tổng lật 1024→658, xuyên 5727→4608, nếp 1461→1216, |V thân| 1,09 %→0,46 % (đúng); nắm tay DQS V 0,488→0,701, lật 717→370, giãn>2 123→470 (đúng); CoR không phụ lật 3000, háng 367, ngồi xổm 854, lồi +14,5, lệch T/P 6,06 (đúng); gối 120° +phụ lật/xuyên 0, nếp 49→10, lõm khuỷu 140° −16,8→−1,0 (đúng). Một lựa chọn cần người dùng cân nhắc: tiêu chí đề 'đạt P nhiều ô nhất' nếu đọc thẳng thì LBS thuần (16) > LBS+phụ (14); .md loại LBS thuần vì trượt thể tích thân (hợp lý nhưng là diễn giải của tác giả)."
+cor_nghi_loi = "KHÔNG (không thấy lỗi triển khai; chưa chứng minh tuyệt đối). (1) Ống giả 4 xương (gia::nhan_vat_gia(16,41)) vặn cẳng tay+bàn tay quanh trục x qua khớp: bán kính nhỏ nhất của 96 đỉnh trộn: vặn 180°: LBS 0,0050 m (sụp 'kẹo gói'), DQS 0,0400, CoR 0,0400 (nghỉ 0,0400); vặn 90°: LBS 0,0285, DQS 0,0400, CoR 0,0400 → CoR gọn/giữ thể tích hơn LBS đúng lý thuyết. test ba_cach_tren_ong_gia của tác giả cũng cho V(CoR) ≥ V(LBS) ở gập 90°/140°. (2) Antonia không phụ: lệch T/P CoR theo tư thế (mm, LBS ≈ 0,01–0,05): khuỷu_45 0,024; khuỷu_90 0,069; khuỷu_140 0,232; gối 0,102; háng 0,107; cổ 0,143; ngồi xổm 0,183; vặn cẳng tay 0,309; vai_90 1,443; vai_150 6,060. Chỉ vai vượt. Truy nguyên vai_150: cặp đỉnh 27860 (phải) ↔ 31826 (trái), lưới nghỉ đối xứng 0,009 mm, nhưng TRỌNG SỐ của Antonia không đối xứng: bên phải upper_arm 0,68 / shoulder 0,24 / spine.003 0,08, bên trái 0,68 / 0,30 / 0,03. LBS ít nhạy (0,038 mm) còn CoR dùng tâm xoay phụ thuộc trọng số: tâm hai bên cách nhau (−0,165 vs +0,179 → gương lệch ~14 mm) → khuếch đại thành 6,06 mm. Vậy lệch T/P của CoR là khuếch đại bất đối xứng trọng số vai của dữ liệu, không phải CoR sai; tâm xoay của đỉnh 100 % một xương (vd ngực) có thể lệch gương tới 112 mm nhưng vô hại (một xương: kết quả = ma trận xương). Chưa kết luận: có sửa được bằng đối xứng hoá trọng số vai hay không (không thuộc phạm vi kiểm)."
+
+[vong_1_loi]
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "SO_SANH_GAN_DA.md còn: cột 'toàn cục trượt P' ghi cat_k_w_max (3 %) và câu 'w cắt k = 6 (3,94 % > 3 %)' — cũ sau khi nới 5 %. Nên in lại bảng.",
+  "Dòng .md 'lệch T/P 6,06 mm tức tâm xoay hai bên không đối xứng, cần soi cor_tam' — nên ghi nguyên nhân đã truy ra: trọng số vai không đối xứng (0,24 vs 0,30; 0,08 vs 0,03).",
+  "Cột ms/khung dao động ±10 % giữa các lần chạy; .md nên ghi 'khoảng'.",
+]

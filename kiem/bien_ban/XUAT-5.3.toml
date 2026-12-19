@@ -1,0 +1,30 @@
+id = "XUAT-5.3"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-xuat-web/src/go_xuong_mat.rs (156 dòng)", "crates/xuong-xuat-web/tests/go_xuong_mat.rs (140 dòng)"]
+chat_luong = "156 dòng, hàm dài nhất go() ~47 dòng; thuật toán một lượt cha-trước-con O(số xương + số ô da) (mảng 'gan' = xương giữ gần nhất); gộp ô trùng bằng f64 rồi sắp giảm dần; không unwrap/panic trong mã chạy thật; kiểm đầu vào (chỉ số ngoài khung, gỡ gốc không có tổ tiên giữ, da/nghich_gan hỏng, bảng không song ánh). Dò ô trùng trong don_da bằng tìm tuyến tính trong hàng (hàng thường <=8 ô) - chấp nhận được. Test có ca chuỗi (con_ham Chinh dưới ham bị gỡ, mat_sau Mat dưới con_ham) để chứng minh dồn về tổ tiên GẦN NHẤT chứ không phải luôn về xương đầu."
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-xuat-web -- --nocapture --test-threads=1",
+  "đọc go_xuong_mat.rs và tests/go_xuong_mat.rs",
+  "target/debug/xuong-kiem.exe co crates/xuong-xuat-web",
+]
+ly_do = "Tiêu chuẩn: trọng số dồn về tổ tiên còn giữ; tư thế nghỉ lệch 0; số xương <= thân + phụ + 4. (1) Dồn trọng số: kiem_don tự tính trọng số cũ cộng theo bảng dồn so với hàng mới, assert <=1e-6 cho cả ca gia và ca chuỗi; đo thật 2.98e-8 (gia) - đạt; moi.kiem() (Σw=1±1e-5) gọi ở cả hai ca; hàng mới giảm dần được assert. (2) Tư thế nghỉ lệch 0: đo nghi_lech_m=1.1944189e-7 m và nghi_chuoi_lech_m=1.1944189e-7 m (assert <=1e-6); chuyển động sau ap_bang lệch lưới 2.3888379e-7 m (gia), 1.2129762e-7 m (chuỗi) so với trước khi gỡ (assert <=1e-5) -> đạt, kể cả ca nghich_gan (IBM) giữ đúng ma trận. (3) Số xương: gia sau gỡ = 2 = SO_XUONG_THAN (assert_eq), 2 <= 2+4 -> đạt; Jaw (VRM) bị bỏ, Head giữ chỉ số 1 (assert). (4) loi_dau_vao assert DauVaoSai cho gỡ gốc, chỉ số 99, bảng ngắn, bảng không song ánh (2 kiểu). cargo test -p xuong-xuat-web: go_xuong_mat 3 passed. Chưa kiểm: người thật có xương mặt (không có trong dữ liệu trên máy: nguoi_k8/nguoi_phu không có xương lớp Mat/biểu cảm), nên vế 'thân + phụ + 4' chỉ kiểm trên gia."
+loi_chan = []
+loi_khong_chan = [
+  "ap_bang bỏ hẳn kênh xương mặt trong chuyển động (hoạt ảnh biểu cảm bằng xương mặt không qua BieuCamXuong sẽ mất trên bản web) - chấp nhận theo tiêu chuẩn.",
+  "Vế 'số xương <= thân+phụ+4' mới chứng minh trên đầu giả; nên thêm kiểm trên người thật có xương mặt khi MAT có dữ liệu.",
+]
+ghi_chu = [
+  "Chưa kiểm: người thật có xương mặt (không có trên máy).",
+]
+
+[so_do]
+cargo_test_go_xuong_mat = "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+don_trong_so_lech = "2.9802322387695313e-8 (gia); chuỗi: assert <=1e-6, đạt"
+nghi_lech_m = "1.1944189e-7 (gia); nghi_chuoi_lech_m 1.1944189e-7"
+chuyen_dong_lech_m = "2.3888379e-7 (gia); chuoi_chuyen_dong_lech_m 1.2129762e-7"
+so_xuong_sau_go = "2 (= thân 2; giới hạn thân+phụ+4 = 6)"
+xuong_kiem_co = "0 lỗi, 1 cảnh báo (tests/rut_khoa.rs 239 dòng - không thuộc mục này)"
+file_dai_nhat = "src/go_xuong_mat.rs 156 dòng"
+ham_dai_nhat = "go_xuong_mat::go ~47 dòng"

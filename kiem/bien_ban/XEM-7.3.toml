@@ -1,0 +1,178 @@
+id = "XEM-7.3"
+vong = 4
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 11 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot11/"
+chat_luong = "ffmpeg tự tìm được không cần biến môi trường."
+ly_do = "KHÔNG đặt XUONG_FFMPEG/FFPROBE/CAN_FFMPEG/GOC; chạy từ D:\\: xuong-kiem cong --muc XEM-7.3 → ĐẠT 48,1 s; --muc XEM-7.2 → ĐẠT 36,3 s; cargo test --test kiem_xem_7_3 -- --nocapture từ D:\\ → 8 passed, log có đường ffmpeg thật D:\\single-person-v4\\xuong\\ngoai\\ffmpeg\\ffmpeg-master-latest-win64-gpl\\bin\\ffmpeg.exe (không 'bỏ qua'). Trong cổng --mien xem: XEM-7.2 ĐẠT, XEM-7.3 ĐẠT."
+lenh = [
+  "cd D:\\ ; xuong-kiem.exe cong --goc D:/single-person-v4/xuong --muc XEM-7.3 / XEM-7.2"
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = []
+
+[so_do]
+cong = "dat khong bien moi truong"
+
+[vong_3]
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot8/"
+chat_luong = "ffprobe nay suy ra từ thư mục của ffmpeg (XUONG_FFMPEG), không cần đặt XUONG_FFPROBE; dãy ảnh thủng báo đúng ảnh thiếu."
+ly_do = "Chỉ đặt XUONG_FFMPEG=D:\\single-person-v4\\xuong\\ngoai\\ffmpeg\\ffmpeg-master-latest-win64-gpl\\bin\\ffmpeg.exe XUONG_CAN_FFMPEG=1 (KHÔNG đặt XUONG_FFPROBE): quay.rs 7 qua (có 'ffmpeg: mp4 60 khung'), kiem_xem_7_3 8 qua (tim_ffprobe() = ...\\\\bin\\\\ffprobe.exe cạnh ffmpeg; ffprobe đọc mp4: h264 320×200 yuv420p 30/1 fps, duration 2.000000, nb_read_frames 60), quay_thung 1 qua (dãy 1..20,22..40 → Err 'dãy ảnh thủng — thiếu anh_00021.png (có 39 ảnh, lớn nhất anh_00040.png)'), kiem_xem_7_2 6 qua. Không chép/sửa/xoá gì trong ngoai/ffmpeg/. Cổng XEM-7.2/7.3: xem tổng cổng."
+lenh = [
+  "XUONG_FFMPEG=D:\\single-person-v4\\xuong\\ngoai\\ffmpeg\\ffmpeg-master-latest-win64-gpl\\bin\\ffmpeg.exe XUONG_CAN_FFMPEG=1 (KHÔNG đặt XUONG_FFPROBE): cargo test -p xuong-ve --offline --test quay / kiem_xem_7_3 / quay_thung / kiem_xem_7_2",
+  "  quay 7 passed; kiem_xem_7_3 8 passed; quay_thung 1 passed; kiem_xem_7_2 6 passed",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = []
+
+[vong_3.so_do]
+ffprobe_mp4 = "h264 320x200 yuv420p 30/1 2.000000 nb_read_frames=60"
+day_thung = "Err nêu anh_00021.png"
+
+[vong_2]
+id = "XEM-7.3"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 7 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_xem_7_3.rs (8 test). Video/ảnh thử: kiem/anh_moi/kiem_dot7/xem_7_3/ (tên có hậu tố thời điểm, không ghi đè).
+
+"""
+chat_luong = """
+Tốt: quay_video.rs gọn, đối số ffmpeg đúng, kiểm anh_00001.png và đích có sẵn TRƯỚC khi gọi ffmpeg. Thiếu: không suy ffprobe từ thư mục của XUONG_FFMPEG; không phát hiện dãy ảnh thủng.
+
+"""
+ly_do = """
+ĐẠT khi đặt đủ XUONG_FFMPEG + XUONG_FFPROBE + XUONG_CAN_FFMPEG=1 (ffmpeg BtbN win64-gpl thật, libx264): 60 ảnh 320×200 ghép ở 30 fps → ffprobe: codec h264, 320×200, yuv420p, r_frame_rate 30/1, duration 2.000000 s, nb_read_frames = 60, dem_khung = 60. Ảnh cỡ lẻ 321×201 → 322×202 (pad chẵn), 10 khung, 24/1. Tệp đích có sẵn → Err 'đã có — không ghi đè', byte cũ nguyên vẹn; ghép thành công rồi ghép lần hai cùng đích → Err và byte không đổi. ffmpeg thiếu → Err 'không tìm thấy ffmpeg (… XUONG_FFMPEG …)'; XUONG_FFMPEG trỏ chỗ không có/tệp văn bản → Err 'không chạy được', dãy ảnh còn nguyên, không tạo video. Đường dẫn có dấu + khoảng trắng chạy được (12 khung). Thư mục đích chưa có → Err, không tạo gì. fps 0/−5/NaN/∞ → Err; 29,97 → r_frame_rate 2997/100, 0,5 → 1/2, 120 → 120/1 đều đủ 20 khung (fps 1e9 ra Ok r_frame_rate 1001000/1 — vô nghĩa nhưng không hỏng). Cổng: cong --mien xem → XEM-7.2, XEM-7.3 ĐẠT (có đủ 3 biến). LỖI MỨC VỪA ghi nhận: chỉ đặt XUONG_FFMPEG (không XUONG_FFPROBE) → tim_ffprobe() = None dù ffprobe.exe nằm cùng thư mục → test quay + cổng XEM-7.2/7.3 đỏ (tái hiện lượt test 3); nên suy ffprobe từ thư mục của XUONG_FFMPEG.
+
+"""
+lenh = [
+  "XUONG_FFMPEG=...\\ffmpeg.exe XUONG_FFPROBE=...\\ffprobe.exe XUONG_CAN_FFMPEG=1 cargo test -p xuong-ve --offline --test kiem_xem_7_3 -- --nocapture --test-threads=1",
+  "  test result: FAILED. 7 passed; 1 failed (day_anh_thung_co_bao_hay_cat_cut — lỗi nhẹ, xem loi)",
+  "XUONG_FFMPEG=... (KHÔNG đặt XUONG_FFPROBE) cargo test -p xuong-ve --offline --test kiem_xem_7_3 suy_ffprobe -- --nocapture",
+  "  panicked: ffprobe có cạnh ffmpeg nhưng tim_ffprobe() = None  (lỗi vừa tái hiện)",
+  "XUONG_FFMPEG=... (không FFPROBE) cargo test -p xuong-ve --offline --test quay --test kiem_xem_7_2",
+  "  kiem_xem_7_2 ok. 6 passed; quay: FAILED (quay_60_anh_trung_chup_don_va_ghep_video: thiếu ffprobe None)",
+  "target/debug/xuong-kiem.exe cong --mien xem (đủ 3 biến) → XEM-7.2 ĐẠT, XEM-7.3 ĐẠT",
+]
+loi_chan = []
+loi_khong_chan = [
+  "Mức vừa: tim_ffprobe không suy từ XUONG_FFMPEG (crates/xuong-ve/src/quay_video.rs:25-27).",
+]
+ghi_chu = [
+  "Dãy ảnh thủng (1..20, 22..40): ghep_video trả Ok nhưng mp4 chỉ 20/39 khung (ffmpeg dừng ở chỗ thủng) — cắt cụt lặng lẽ (nhẹ).",
+  "Kiểm quay_video.rs đã nêu ở vòng 1: plugin.toml dùng -y còn quay_video dùng -n (nhẹ, còn nguyên).",
+]
+
+[vong_2.so_do]
+mp4_60_anh = """
+h264 320x200 yuv420p 30/1 2.000000 s, 60 khung
+
+"""
+le_321x201 = """
+322x202, 10 khung
+
+"""
+ghi_de = """
+Err, byte cũ nguyên
+
+"""
+cong_xem_7_2_7_3 = """
+ĐẠT (đủ 3 biến)
+
+"""
+
+[[vong_2.loi]]
+muc = """
+vua
+
+"""
+file = """
+crates/xuong-ve/src/quay_video.rs:25-27 (tim_ffprobe)
+
+"""
+mo_ta = """
+tim_ffprobe chỉ xét XUONG_FFPROBE rồi PATH; chỉ đặt XUONG_FFMPEG (ffprobe.exe cùng thư mục bin) thì trả None → test quay và cổng XEM-7.2/7.3 đỏ ('thiếu ffprobe None'). Nên suy <thư mục của XUONG_FFMPEG>/ffprobe[.exe] khi XUONG_FFPROBE vắng.
+
+"""
+tai_hien = """
+đặt XUONG_FFMPEG, bỏ XUONG_FFPROBE: cargo test -p xuong-ve --offline --test kiem_xem_7_3 suy_ffprobe -- --nocapture
+
+"""
+
+[[vong_2.loi]]
+muc = """
+nhe
+
+"""
+file = """
+crates/xuong-ve/src/quay_video.rs:74-84 (ghep_video_bang)
+
+"""
+mo_ta = """
+Không kiểm dãy ảnh liên tục: thiếu một ảnh giữa dãy → ffmpeg dừng, ghép Ok nhưng video cụt (20/39 khung) không báo.
+
+"""
+tai_hien = """
+cargo test -p xuong-ve --offline --test kiem_xem_7_3 day_anh_thung -- --nocapture (cần 3 biến ffmpeg)
+
+"""
+
+[vong_1]
+id = "XEM-7.3"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-ve/tests/kiem_xem_7_2.rs (hai test XEM-7.3: xem_7_3_khong_ffmpeg_bao_loi_ro_va_giu_day_anh, xem_7_3_bo_doc_ffprobe_bang_tep_cmd_gia, + plugin_toml_va_doi_so_khop_nhau)."
+chat_luong = "Tốt. quay_video.rs 85 dòng, hàm dài nhất 15; tìm ffmpeg qua XUONG_FFMPEG rồi PATH; kiểm anh_00001.png và video ra chưa có TRƯỚC khi gọi ffmpeg; không tải gì; lib.rs chỉ khai báo. Không dùng được kết luận 'dat' vì không thể xác nhận tiêu chí mp4."
+ly_do = """
+TRƯỢT vì THIẾU FFMPEG TRÊN MÁY (where ffmpeg → không có; tim_ffmpeg() = None; ffprobe cũng không): tiêu chí 'cho 60 ảnh → mp4 60 khung (ffprobe đếm), không có ffmpeg → báo rõ, dãy ảnh vẫn còn' chỉ xác nhận được NHÁNH BÁO LỖI, không xác nhận được nhánh mp4 60 khung. Không tự nới tiêu chí.
+Đã kiểm được: (a) không có ffmpeg → Err 'không tìm thấy ffmpeg (thêm vào PATH hoặc đặt XUONG_FFMPEG=...) — dãy ảnh vẫn còn ở <thư mục>', video không được tạo, ảnh anh_00001.png còn nguyên; (b) tim_chuong_trinh: biến trỏ tệp không có / trỏ thư mục / PATH rỗng / không có PATH → None; (c) 'ffmpeg' là tệp không chạy được → Err 'không chạy được …', không tạo video; thư mục thiếu anh_00001.png → Err nêu anh_00001.png; video ra đã có → Err 'không ghi đè', nội dung cũ giữ nguyên; (d) doi_so_ghep chứa mẫu anh_%05d.png, -framerate 24, -start_number 1, pad chẵn, -n; (e) bộ đọc ffprobe dem_khung: ffprobe giả (tệp .cmd) in '60,' → Ok(60); '0' → Ok(0); 'N/A' → Err 'không phải số khung'; không in gì → Err; thoát mã 3 + stderr → Err kèm stderr; tệp không có → Err. Nhánh mp4 thật CHƯA kiểm.
+
+"""
+lenh = [
+  "cmd: where ffmpeg ; where ffprobe → INFO: Could not find files for the given pattern(s).",
+  "cargo test -p xuong-ve --offline --test kiem_xem_7_2 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.75s",
+]
+ghi_chu = """
+- Để chuyển 'dat': cài ffmpeg (hoặc đặt XUONG_FFMPEG/XUONG_FFPROBE) rồi chạy test quay_60_anh_trung_chup_don_va_ghep_video trong tests/quay.rs của tác giả (đã có nhánh có-ffmpeg: ghep_video + dem_khung = 60) hoặc viết thêm ca thật; hiện nhánh đó in 'BỎ QUA nhánh có ffmpeg'.
+- Cổng xem.toml XEM-7.3 chỉ chạy `dir /b plugins\\ffmpeg\\plugin.toml` (kiểm tệp có mặt), KHÔNG chạy test nào của mục → cổng ĐẠT dù tiêu chí chưa xác nhận: nên đổi lệnh cổng sang `cargo test -p xuong-ve --test quay --test kiem_xem_7_2` hoặc để cổng trượt tới khi có ffmpeg.
+- Plugin plugin.toml dùng '-y' (ghi đè video ra) trong khi xuong_ve::quay_video dùng '-n' (không ghi đè), mặc dù doc quay_video nói 'cùng đối số' → lệch nhỏ (nhẹ).
+
+"""
+
+[vong_1.so_do]
+ffmpeg_tren_may = false
+ffprobe_tren_may = false
+nhanh_bao_loi = "đạt"
+nhanh_mp4_60_khung = "chưa kiểm được (thiếu ffmpeg)"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "plugins/ffmpeg/plugin.toml:11"
+mo_ta = "Đối số plugin có '-y' (ghi đè) còn quay_video::doi_so_ghep có '-n' (không ghi đè), trong khi doc quay_video.rs:3 nói 'cùng đối số với lệnh ghep của plugin'. Hai đường cho hành vi khác nhau khi video ra đã có."
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_xem_7_2 plugin_toml -- --nocapture → '[7.3] plugin: -y = true, -n = false (quay_video dùng -n)'"
+
+[vong_5]
+vong = 5
+ket_luan = "dat"
+ngay = "2026-12-14"
+nguoi_kiem = "agent chẩn đoán thất thường đợt 15 (không sửa src, không sửa test, không nới ngưỡng). Log: kiem/anh_moi/kiem_dot15/xem_7_3_lan_1..5.log và xem_7_3_bien_1..5.log"
+chat_luong = "Không tái hiện được lúc trượt trong 10 lần chạy; không thấy lỗi thật trong quay_video.rs."
+ly_do = "Cổng đúng lệnh (xuong-kiem cong --mien xem --muc XEM-7.3, XUONG_XEM_AN_CUA_SO=1): 5/5 ĐẠT, mỗi lần 31-32 s, lúc đó có 0-7 tiến trình cargo/ffmpeg khác (của agent khác). Thêm 5 biến thể cargo test -p xuong-ve --offline (XUONG_CAN_FFMPEG=1): test-threads=1, đảo thứ tự test kiem_xem_7_2/quay, test-threads=16, chạy lặp: 5/5 đạt (quay 7 passed, 32-38 s; kiem_xem_7_2 6 passed, ~2 s). Tổng 10/10 đạt, 0 trượt. Thời gian ~31-38 s gần hết ở test quay_60_anh... (bản debug: quay 60 ảnh + 60 lần chụp đơn so từng byte + ffmpeg)."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --goc D:/single-person-v4/xuong --mien xem --muc XEM-7.3  (x5)",
+  "cargo test -p xuong-ve --offline --test quay --test kiem_xem_7_2 (-- --test-threads=1 | đảo thứ tự | --test quay -- --test-threads=16 | --test quay -- --test-threads=1)",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "Tỉ lệ đạt/trượt trong đợt này: 10/0. Thất thường chưa tái hiện; nghi vấn còn mở (chưa có chứng cứ): hạn 1200 s của cổng khi máy bận nặng, tranh GPU adapter chung với test khác chạy cùng lúc, trần NgoaiMan 8 toàn tiến trình.",
+  "Nếu trượt lại: giữ nguyên log của lần trượt (dòng 'panicked'/'FAILED') để phân loại.",
+]

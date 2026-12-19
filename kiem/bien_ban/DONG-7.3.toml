@@ -1,0 +1,26 @@
+id = "DONG-7.3"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-do/src/doi_xung.rs (64 dong)", "src/gioi_han_do.rs (19)", "src/sai_so_ik.rs (21)", "tests tuong ung"]
+file_kiem = "crates/xuong-dong-do/tests/kiem_7_3.rs (143 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot. Dinh nghia ro (khop trai vs phan chieu x -> -x khop phai lech pha, tru dich chu ky khi di toi), NaN/inf tra NaN (khong PASS clip hong), gioi_han_do ban chat dung kiem_chuyen_dong cua 1.4, sai_so_ik khong panic."
+lenh = ["cargo test -p xuong-dong-do --test kiem_7_3 -- --nocapture --test-threads=1", "cargo test -p xuong-dong-do (xanh)"]
+
+[so_do]
+test_kiem = "4/4 qua (kiem_7_3)"
+doi_xung_gia = "DAT: clip tay/chan vung quanh truc x doi xung tuyet doi (2 khung gia): 1.7e-5 mm, 1.5e-6 deg (nhieu f32) ~ 0"
+lech_5mm = "DAT: doi tay phai 5 mm theo x, y, z: do 5.00001 / 5.00001 / 5.00001 mm (tieu chuan 5 +- 0,01)"
+lech_huong_2_do = "DAT: xoay them tay phai 2 deg quanh z: do 2.00000 deg"
+pha_nua_va_di_toi = "DAT: lech_pha 0,5 tai cho 1.8e-5 mm; do nham lech_pha 0 -> 856 mm (phan biet duoc); di toi Q = 0,8 (tai_cho false, quang_duong_chu_ky) 4e-5 mm"
+gioi_han_do = "DAT: luot khuyu LowerArm vuot 10 / 2 / 7 deg o khung 3 / 5 / 6: ds_vuot tra dung (khung, leftLowerArm, 9.9999999 / 1.99999966 / 7.00000007); do_gioi_han(8 deg) = (1 khung, 10.000 deg); (0,5 deg) = 3 khung; (10,5) = (0, 0); nguong NaN = 0; NaN trong clip bao vuot"
+sai_so_ik = "DAT: dich dung 0 (<1e-12); dich lech 5 mm o 1 khung, 2 mm cac khung khac -> 5.000000 mm; dich ngan / chi so xuong ngoai / dich NaN -> NaN; 0 khung -> 0"
+ca_xau = "clip rong, khong lap, NaN, lech_pha NaN, khung rong: khong panic; clip NaN -> NaN (khong PASS)"
+file_dai_nhat = 143
+
+ly_do = "Dat moi tieu chuan: clip doi xung gia -> 0, lech 5 mm -> 5.00001 (+-0,01), vuot gioi han 10 deg -> bao dung xuong, khung, do (9.9999999). Them: lech huong 2 deg, pha 0,5 va di toi, ngưỡng, ca xau."
+
+loi_chan = []
+loi_khong_chan = [
+  "do_doi_xung chi dung xuong co du hai ben; xuong giua (Spine, Hips...) khong tinh — dung doc nhung khong bat clip lech o than.",
+]

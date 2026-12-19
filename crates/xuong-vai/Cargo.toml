@@ -1,0 +1,17 @@
+[package]
+name = "xuong-vai"
+version.workspace = true
+edition.workspace = true
+description = "Quần áo: kho đồ, vừa dáng, chuyển trọng số, chống lộ da, mảnh rộng XPBD, váy → lò xo VRM"
+
+[dependencies]
+xuong-kieu.workspace = true
+xuong-va-cham = { path = "../xuong-va-cham" }
+xuong-pbd = { path = "../xuong-pbd" }
+xuong-toc = { path = "../xuong-toc" }
+serde_json.workspace = true
+
+[dev-dependencies]
+# VAI-3.4 trên THÂN A THẬT (antonia_e) + bộ 6 tư thế DA-3.13 — cùng nguồn với test tóc TOC-3.6.
+xuong-nguon.workspace = true
+xuong-do-da = { path = "../xuong-do-da" }

@@ -1,0 +1,115 @@
+id = "DA-phu-python"
+
+# ===== VÒNG 2 (mới nhất) — bảng `vong_2` viết bằng khoá chấm để nằm ở ĐẦU file mà TOML vẫn hợp lệ
+#       (bảng [..] đặt trước khoá gốc của vòng 1 sẽ nuốt mất chúng). Vòng 1 giữ nguyên bên dưới.
+vong_2.ket_luan = "dat"   # ĐƯỢC CHÉP 6 file vào bo_xuong, kèm điều kiện sửa ngưỡng test_dong_vai[90] (miền DONG)
+vong_2.ngay = "2026-12-10"
+vong_2.lenh = [
+  "bản kiểm: xuong/_thu/da/kiem_phu_v2/goi/bo_xuong = bo_xuong thật hiện tại + 6 file đổi (md5 dưới); bo_xuong thật không đụng",
+  "pytest: (cd xuong/_thu/da/kiem_phu_v2/goi) PYTHONPATH='<goi>;D:/single-person-v4' python -m pytest -q -p no:cacheprovider bo_xuong/tests",
+  "đo: KIEM_RA=<kiem_phu_v2/sau|truoc> python xuong/vang_py/kiem_da_phu/{chay,luat,di_bo,vai}.py (sau = bản kiểm, trước = bo_xuong thật)",
+  "python xuong/vang_py/kiem_da_phu/lat_tap.py (tập tam giác lật đi bộ LBS ⊇ mới); bien_guong.py (ca biên); so_sanh.py; anh.py",
+]
+vong_2.so_do.pytest_ban_kiem = "2 failed, 215 passed in 30.83s"
+vong_2.so_do.pytest_ban_that_cung_luc = "1 failed, 210 passed in 31.27s"
+vong_2.so_do.hong_chung_ca_hai = "test_dong_khuyu.py::test_that_da_khuyu_va_khoang_ho_tay_hong (miền DONG, có sẵn ở bản thật)"
+vong_2.so_do.hong_chi_ban_kiem = "test_dong_vai.py::test_that_vai_gio_tay[90.0]: V phải 0,9951 ≥ V không chia 0,9763 + 0,02 hụt 0,0012 (bản không chia cũng tốt lên) — ngưỡng test cũ, không phải hỏng da"
+vong_2.so_do.lech_guong_vai_90_mm = "2.557 -> 0.048 (k0 = k4)"
+vong_2.so_do.lech_guong_vai_150_mm = "k0 4.299 -> 0.039; k4 4.299 -> 0.090 (vẫn > 0,05)"
+vong_2.so_do.di_bo_lat_trai_phai = "trước 3–4 / 0, sau 3–4 / 0; tập lật trái của bản mới ⊆ tập lật trái LBS thuần ở MỌI khung (4 tam giác 34890, 34991, 35948, 35949)"
+vong_2.so_do.vai_V_trai_phai = "90°: 0,954/0,888 -> 0,954/0,936; 150°: 0,870/0,751 -> 0,872/0,819"
+vong_2.so_do.vai_go_trai_phai_mm = "90°: 3,0/0,5 -> 3,0/2,9; 150°: 6,2/2,0 -> 6,3/6,3 (phải phồng lên bằng trái, không vượt trái)"
+vong_2.so_do.vai_150_phai_lat = "8 -> 12 (LBS thuần phải 27, bản cũ 17); giãn>2 phải 22 -> 37 (trái 59)"
+vong_2.so_do.V_than_vai_pct = "90°: 0,00 -> +0,08; 150°: −0,04 -> +0,09"
+vong_2.so_do.khop_khac = "khuỷu 45–140, gối 60–140, háng 45/90 hai bên, k0 và k4: mọi số trùng trước (khác ≤ 0,1 mm gồ, gối 60 gương 0,03 -> 0,01)"
+vong_2.so_do.nghi_lech_m = 5.72e-8
+vong_2.so_do.tat_dinh = true
+vong_2.so_do.so_xuong = 174
+vong_2.so_do.them_sua_khop_giay = "2,03–2,15 (máy đang chạy song song bản trước: 1,97–2,12)"
+vong_2.so_do.file_dai_nhat = "_phu_can.py 133 dòng; hàm dài nhất ≤ 42"
+vong_2.md5."phu.py" = "22024f1882c8253569d0d5a19fb08caa"
+vong_2.md5."_phu_can.py" = "c4f08b3ecc53b0f3dd0a3b503394a2f6"
+vong_2.md5."_phu_guong.py" = "14d90d9ab8104ea684488df5257696b4"
+vong_2.md5."_phu_khop.py" = "3457cb376f1da2e9bd964dca2288c2a7"
+vong_2.md5."_phu_vong.py" = "4fefb27223c59e6f866033cb6458ea8a"
+vong_2.md5."tests/test_phu_guong.py" = "b6d40aa34fbe88ce9fd78dc5e8ade47e"
+vong_2.ly_do = "md5 6 file trùng lời khai. Luật mới là luật chung: ghép cặp qua ten_vrm (left/right), kiểm hai xương là ảnh gương (đầu ≤ 5 % độ dài, hướng ≤ 0,05); cặp gương dùng chung bán kính (trung bình) và chung bảng K (mỗi ô max hai bên, đổi ψ qua gương). Ca biên chạy đúng: chỉ một bên → đo riêng; dời tay phải 5 cm → không ghép, đo riêng; không ten_vrm → không thêm xương sửa, không lỗi. Đo lại bằng thước vòng 1: lệch gương vai 2,56/4,30 → 0,048/0,039 mm (k0), mọi khớp khác không đổi, số đã đạt không xấu đi. Ảnh vòng 2 (bên trái) giống vòng 1: khuỷu/gối/vai sạch, háng còn dải lật mảnh ở mép trong bẹn."
+vong_2.ghi_chu = [
+  "Điều kiện chép: chép 6 file làm test_dong_vai.py::test_that_vai_gio_tay[90.0] hỏng (biên 0,02 hụt 0,0012) — miền DONG cần sửa ngưỡng test (vd so với bên trái thay vì biên cố định); người kiểm không sửa.",
+  "Vai 150° cắt 4: lệch gương 0,090 mm > cổng 0,05 (k0 0,039 đạt) — phần còn lại do cắt 4 ô trên da nguồn lệch.",
+  "Vai 150° bên PHẢI xấu đi theo nghĩa phồng thêm: lật 8 → 12 (vẫn < LBS 27), giãn>2 22 → 37, gồ 2,0 → 6,3 mm (= bên trái, trong trần K 0,15) — cái giá của 'K lấy max hai bên'.",
+  "Lật đi bộ trái/phải vẫn 3–4 / 0: KHÔNG bằng nhau, nhưng đã chứng minh là tập con của lật LBS thuần (da/lưới nguồn lệch) — không do xương phụ.",
+  "Hồi quy vòng 1 KHÔNG đổi: khuỷu 140° V 0,885 / 27 xuyên; gối 140° 62 xuyên / 2 lật; háng 45° 2/1; háng 90° 51/89; vai 150° giãn>2 trái 59.",
+  "_phu_vong.py bản mới có kết thúc dòng CRLF (các file khác LF) — chỉ là kiểu, không ảnh hưởng.",
+  "Chia 1/3 xương đòn: lệch gương 3,59 / 7,53 mm KHÔNG đổi vì có sẵn ở LBS thuần (da nguồn xương đòn lệch) — không thuộc xương phụ.",
+]
+vong_2.bao_cao = "xuong/ke_hoach/bao_cao/da_kiem_phu_python.md (mục Vòng 2)"
+
+# ===== VÒNG 1
+ket_luan = "dat"   # GIỮ kèm ghi chú
+ngay = "2026-12-10"
+lenh = [
+  "python -m pytest -q -p no:cacheprovider bo_xuong/tests  (từ D:\\single-person-v4; OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4)",
+  "python xuong/vang_py/kiem_da_phu/tu_kiem.py   # tự kiểm thước: trụ hở/kín lệch đáp số ≤ 1e-15",
+  "python xuong/vang_py/kiem_da_phu/chay.py      # 11 tư thế × LBS/cũ/mới × k0/k4 → _thu/da/kiem_phu/so_do.json",
+  "python xuong/vang_py/kiem_da_phu/luat.py      # luật, tất định, thời gian, nghỉ",
+  "python xuong/vang_py/kiem_da_phu/di_bo.py     # lật theo bên khi đi bộ",
+  "python xuong/vang_py/kiem_da_phu/guong.py; python xuong/vang_py/kiem_da_phu/guong3.py --bd   # nguồn lệch trái/phải",
+  "python xuong/vang_py/kiem_da_phu/vai.py       # vai chia/không chia đòn, bật/tắt phụ",
+  "python xuong/vang_py/kiem_da_phu/anh.py       # ảnh",
+]
+
+ly_do = "Đo lại độc lập bằng thước tự viết (tự kiểm trên trụ kín/hở): mọi lời khai số của tác giả ở khuỷu 120, gối 120, háng 90, vai 150 khớp. Luật đúng như khai (3 vòng × 4 múi, k/4, ±2r, kẹp ±0,15·r, 174 xương). Code tất định trùng bit, đối xứng gương đúng bit, không ghi cứng theo model, file ≤ 158 dòng, hàm ≤ 41 dòng."
+ghi_chu = [
+  "Hồi quy 1 (vừa): vai khuếch đại lệch trái/phải của dữ liệu: lệch gương 2,56 mm (vai 90) / 4,30 mm (vai 150), LBS 0,05 — vượt cổng 0,05 mm.",
+  "Hồi quy 2: khuỷu 140° V 0,885 < bản cũ 0,909; còn 27 cặp xuyên.",
+  "Hồi quy 3: gối 140° xuyên 62 > LBS 56; lật 2.",
+  "Hồi quy 4: háng 45° lật 2 / xuyên 1 (cũ 0/0); háng 90° vẫn lật 51 / xuyên 89.",
+  "Hồi quy 5: vai 150° giãn>2 = 60 (LBS 31); K chạm trần 0,15 ở cả 8 khớp nên thể tích lớn vẫn hụt.",
+  "Lật 3–4 tam giác sau nách TRÁI khi đi bộ: nguyên nhân là DỮ LIỆU nguồn (lưới vai lệch gương tới 6,3 mm, 368 đỉnh/bên không cặp; trọng số lệch tới 0,32) → ban_kinh vai L 48,4 / R 50,5 mm. Code đối xứng đúng bit (soi gương cả nhân vật lệch 0,0 mm).",
+  "Đề xuất sửa (chưa sửa): bo_xuong/_phu_khop.py:94 `ban_kinh = float((r * nhuong).sum() / nhuong.sum())` nhạy với dữ liệu — đo bán kính bền hơn (trung vị r của đỉnh thuần chi trong lát |t| < 0,1·L) hoặc dùng chung bán kính hai bên khi cả hai bên có luật; sau sửa đo lại lệch gương vai ≤ 0,05 mm và lật đi bộ trái = phải.",
+]
+bao_cao = "xuong/ke_hoach/bao_cao/da_kiem_phu_python.md"
+
+[so_do]
+pytest = "153 passed in 27.69s"
+so_xuong = 174                      # 54 chính + 24 xoắn + 96 sửa (8 khớp × 3 vòng × 4 múi)
+phan_vong = [0.25, 0.5, 0.75]
+rong_tren_r = 2.0
+K_max = 0.15                        # chạm trần ở cả 8 khớp
+tat_dinh_trung_bit = true
+nghi_lech_m = 6.3e-8                # LBS thuần 6,6e-8 (giới hạn float32)
+guong_ca_nhan_vat_lech_mm = 0.0     # soi gương cả nhân vật → biến dạng trùng gương
+khuyu_120_go_mm = "9.6 -> 5.2"
+khuyu_120_V = "0.923 -> 0.928"
+khuyu_120_lat_xuyen = "48/79 -> 0/0"
+goi_120_V = "0.912 -> 0.966"
+goi_120_go_mm = "18.9 -> 8.4"
+hang_90_V_than_pct = "+1.34 -> +0.01"
+hang_90_day_mm = "53.1 -> 40.1"
+hang_90_lat_xuyen = "87/122 -> 51/89"
+vai_150_V = "0.771 -> 0.870"
+vai_150_canh_max = "7.88 -> 4.79"
+lech_guong_vai_mm = "vai 90: 2.56, vai 150: 4.30 (LBS 0.05)"
+di_bo_lat_trai_phai = "mới 3–4 / 0 mỗi khung; LBS 20–24 / 13–19"
+them_sua_khop_giay = [1.65, 1.74, 1.65]
+
+[md5]
+"phu.py" = "ec498b7e73743b4ec653d9948f3e82a2"
+"_phu_can.py" = "90cf6b223d712542a46e431b83c7b6b7"
+"_phu_da.py" = "ed0201565bd1d559c99c1145bf4f335f"
+"_phu_do.py" = "05539a5e53df4293a3366cf92c85d71c"
+"_phu_khop.py" = "887c485775c71266705f62e1f200eb44"
+"_phu_khop_do.py" = "80fff2a754537eb94560511c05f61f1f"
+"_phu_khop_gia.py" = "164a6e8f5a96d79e0f3b3822dd38578b"
+"_phu_luat.py" = "b2973f93cc87833d9b44f150e6eb120e"
+"_phu_nuong.py" = "fa636478452e70f7f41b5c15b9b02ea0"
+"_phu_ong.py" = "ce8bb81ffb746affff37ec2b3daed83a"
+"_phu_tim_he_so.py" = "a2b4d295159031c7344ecd98bfe73450"
+"_phu_tu_the.py" = "3d394e2257c24768e522e3196db84f81"
+"_phu_ve.py" = "b080ec6979132c49dbdfb454b3a26a8b"
+"_phu_vong.py" = "a91d308d57a73d1591690c3281bf420d"
+"tests/test_phu_that.py" = "16d2f6acac7aea1d72658c1f6459c78d"
+"tests/test_phu.py" = "56b827f3171e78d259c46eaf64115290"
+"tests/test_phu_khop.py" = "fab820d402ef0e08140965b0068b773b"
+bam_ket_qua_da_khung_meta = "3cd0eb385a8804e3aa7effe49eff5c7e"

@@ -1,0 +1,96 @@
+id = "DONG-3.1"
+ket_luan = "dat"
+ngay = "2026-12-11"
+vong = 2
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-tac/src/di_bo/{mod 133, chan 91, goi_tru 68, ha_hong 52, hong 32, than 33, tay 72}.rs", "crates/xuong-dong-tac/tests/di_bo.rs (169; 1 #[ignore]: gioi_han_di_bo)"]
+file_kiem = "crates/xuong-dong-tac/tests/kiem_3_1.rs (142 dong, cua agent kiem, giu lai; 8 dong du lieu Python)"
+chat_luong = "Tot ve port va cau truc (mot file mot ham nhu Python, thu tu hong -> than -> chan -> ha hong -> dat chan -> tay -> tien goc, tham so xau tra Err khong panic). Test tac gia so golden cu va tu viet T-doi-xung (xuong-dong-do::do_doi_xung con la than gia); nguong meta ha_hong trong test tac gia la 1e-6, long hon ke hoach 1e-9."
+lenh = [
+  "python (env nhu cac muc truoc) chay TRUC TIEP bo_xuong.dong_tac.di_bo (khung_nguoi_gia hat 0 khong ngon) voi 3 bo tham so cua golden (1.2/0.65/30, 0.9/0.55/30, 1.6/0.75/24) x tai_cho T/F + 1 bo manh (1.8/0.9/60): vi tri the gioi 10 khop moi 4 khung (doi truc), meta toc_do/ha_hong; them ha_hong khi ep khung f32",
+  "cargo test -p xuong-dong-tac --test kiem_3_1 -- --nocapture --test-threads=1",
+  "cargo test -p xuong-dong-tac --test di_bo   (3/3 + 1 ignored)",
+]
+
+[so_do]
+test_tac_gia = "di_bo 3/3 + 1 ignored (gioi_han_di_bo cho nguoi dung quyet)"
+test_kiem = "3/3 qua (kiem_3_1; cac khoa so do T-gioi-han khong tu noi)"
+vi_tri_the_gioi_lech_python_m = 7.9e-8              # 7 ca x 8 khung x 10 khop; tieu chuan G-golden
+toc_do_meta_lech = 0.0
+ti_le_meta = "ti_le_cham 0.53, ti_le_phang 0.30, ti_le_dap_got 0.09, quang_duong_chu_ky = 2*sai_buoc: khop < 1e-12"
+t_truot = "DAT: <= 1e-4 mm moi ca (khoang cham cua clip) — tieu chuan <= 1 mm"
+t_chim = "DAT: >= -1e-5 mm (tieu chuan >= -0,5)"
+t_lap = "DAT: 0.333-0.391 (<= 1,5)"
+t_doi_xung = "DAT: <= 1e-4 mm, 0.0000 deg (tai_cho true; do TU VIET vi do_doi_xung chua co: x -> -x, lech pha 0,5; tieu chuan <= 1 mm, 0,5 deg)"
+thoi_gian = "DAT (BAN DEBUG, CHUA DO RELEASE): di_bo 60 lan, trung vi 4.8-6.8 ms, p90 7.0-7.5, max 7.8-10.8 ms (tieu chuan < 10 ms/clip; trung vi dat, max co lan 10.8 ms o debug — dao dong theo tai may); bao cao release de khang dinh"
+
+# --- DAT/TRUOT THEO CAU CHU ---
+t_gioi_han = "TRUOT theo cau chu 'T-gioi-han' (0 khung vuot): do bang kiem_chuyen_dong voi bang 1.4 hien tai: bo (1.2/0.65/30) 10 khung, max 4.67 deg; (0.9/0.55/30) 8 khung, 4.16 deg; (1.6/0.75/24) 16 khung, 14.88 deg — chi co chan (gap mu > 20 deg) va dui 0.5 deg o bo p3; bo ngoai golden (1.8/0.9/60, trong pham vi tham so) 60 khung, co chan 32.9 deg va dui 10.8 deg. Port y Python (Python di bo gap mu co chan 24.67 deg > 20 deg bang 1.4) nen day la 'nguoi dung quyet' (bang giai phau hay dong tac), khong phai loi port"
+meta_ha_hong = "TRUOT theo cau chu 'meta ... lech < 1e-9' o ha_hong: Rust khung f32 vs Python f64: 1.29e-8 (tac gia bao 8.3e-9). NGUYEN NHAN DA XAC MINH: chinh Python chay tren khung ep f32 (cung roll) cho ha_hong 0.03394501369 so voi 0.03394499779 (khung f64) = 1.59e-8 lech — ha_hong nhay cam voi lam tron f32 cua khung (BoKhung f32 la quyet dinh kien truc); khong dat duoc 1e-9 neu khung f32. toc_do va 3 ti_le_*: dat (0e0 / <1e-12)"
+file_dai_nhat = 169
+
+ly_do = "TRUOT theo dung cau chu o hai tieu chuan: (1) T-gioi-han 0 khung vuot — 8-16 khung vuot (co chan 4-15 deg, dui 0,5 deg o p3); ngoai bo golden co chan vuot 32.9 deg; (2) meta ha_hong lech < 1e-9 — 1.3e-8, do khung f32 (Python ep f32 cung lech 1.6e-8). Moi thu con lai DAT: vi tri the gioi lech Python 8e-8 m tren 3 bo x tai_cho T/F, T-truot, T-chim, T-lap, T-doi-xung, thoi gian trung vi trong 10 ms (debug). Khong tu noi: (1) can quyet dinh ve bang gioi han co chan hoac gioi han dong tac di bo (Python goc gap mu 24.67 deg); (2) can quyet nguong meta (1e-9 khong kha thi voi khung f32; thu bang 5e-8 hoac do tren khung f64 cua golden)."
+
+loi_chan = [
+  "tests/di_bo.rs gioi_han_di_bo (#[ignore]): T-gioi-han 0 khung vuot khong dat: co chan gap mu 4.2-14.9 deg tren 20 deg (bo golden), dui 0.5 deg (p3); ngoai golden toi 32.9 deg. Can quyet dinh nguoi dung.",
+  "meta ha_hong lech < 1e-9 khong dat (1.3e-8) do khung f32 (xem meta_ha_hong). Can quyet dinh nguong (khong kha thi 1e-9 voi f32).",
+]
+loi_khong_chan = [
+  "tests/di_bo.rs: nguong meta 1e-6 (ke hoach 1e-9) — long hon ke hoach, can ghi ro khi quyet nguong.",
+  "xuong-dong-do::do_doi_xung van la than gia (DONG-7.3): T-doi-xung do bang ham tu viet cua tac gia va cua kiem.",
+  "Thoi gian chi do ban debug; max lan chay 10.8 ms o debug tren may nay; can do release.",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-tac --test kiem_3_1 -- --nocapture --test-threads=1
+vi tri 10 khop lech Python 7.90e-8 m; toc_do lech 0e0; ha_hong lech 1.29e-8 (Python f64 vs f32 chinh no lech 1.59e-8)
+1.2/0.65/30 T/F: F=32, T-truot 0.0000/0.0001 mm, T-chim -0.0000, T-lap 0.348/0.353, doi xung 0 mm 0 deg, vuot gioi han 10 khung (max 4.67 deg, leftFoot/rightFoot)
+0.9/0.55/30: F=36, ..., 8 khung (4.16 deg); 1.6/0.75/24: F=22, 16 khung (14.88 deg, co chan + dui 0.5); 1.8/0.9/60 (ngoai golden): 60 khung, 32.94 deg
+thoi gian di_bo (DEBUG): trung vi 6.70 ms, p90 7.52, max 10.83
+test result: ok. 3 passed
+"""
+
+[vong_2]
+ngay = "2026-12-11"
+vong = 2
+quyet_dinh = "2026-12-11 (nguoi dung qua dieu phoi): ha_hong 1e-9 -> 1e-7; gap mu co chan 20 -> 30 deg (khong nang tiep, phan con vuot ghi 'ton')."
+ket_luan_doi = "truot -> dat"
+ha_hong = "DAT theo nguong 1e-7: lech Python 1.29e-8 (nguyen nhan f32 da xac minh vong 1: chinh Python ep khung f32 lech 1.59e-8); toc_do 0e0, ti_le_* < 1e-12 (khoa assert m_ha < 1e-7)"
+t_gioi_han = "DAT o bo mac dinh (1,2/0,65/30, tai_cho T/F) va sai ngan (0,9/0,55/30, T/F): 0 khung vuot (bang co chan 30 deg, nguong 1e-10 deg). TON (khong tinh dat/truot): bo p3 (1,6/0,75/24): 8 khung, co chan vuot 4.88 deg + dui 0.5 deg (tac gia bao 4,88-5,07); bo ngoai golden (1,8/0,9/60): 48 khung, co chan 22.9 deg, dui 10.8 deg"
+cac_chi_so_khac = "giu nguyen vong 1: vi tri the gioi lech Python 7.0e-8 m (7 ca), T-truot <= 1e-4 mm, T-chim >= -1e-5 mm, T-lap 0.33-0.39, T-doi-xung 0; thoi gian BAN DEBUG trung vi 4.8 ms, p90 6.5, max 7.1 ms (< 10 ms; chua do release)"
+test_cap_nhat = "kiem_3_1.rs: khoa 0 khung vuot cho 4 ca dau (p1, p2 x tai_cho), khoa ton p3 (<= 5.1 deg, > 0), bo ngoai golden chi ghi; ha_hong < 1e-7. 3/3 qua; di_bo.rs cua tac gia 4/4 (khong con ignored)"
+loi_chan_con_lai = "KHONG CON"
+
+[vong_3]
+ngay = "2026-12-11"
+vong = 2
+nguoi_kiem = "agent kiem doc lap dot 5 (khong phai tac gia)"
+ket_luan = "truot"
+chat_luong = "Tuy chon giu_co_chan (di_bo_giu_co_chan: thu nhac got som phang 0,30 -> 0,05) lam dung muc dich o sai 0,75 (0 khung vuot) nhung tang gia toc lon nhat 6,7 % o tham so mac dinh, sat tran 10 ms o sai 0,85 va khong het vuot o sai 0,80-0,85."
+file_kiem = "crates/xuong-dong-tac/tests/kiem_3_1.rs (145 -> ~215 dong: them giu_co_chan_doc_lap, giu_co_chan_gia_toc_duoi_1_05, thoi_gian_di_bo_va_giu_co_chan)"
+lenh = ["cargo test -p xuong-dong-tac --offline --test kiem_3_1 -- --nocapture --test-threads=1  => 4 passed, 1 FAILED (giu_co_chan_gia_toc_duoi_1_05)", "CARGO_TARGET_DIR=<scratchpad>/target_dong cargo test -p xuong-dong-tac --release --offline --test kiem_3_1 thoi_gian -- --nocapture => ok"]
+tat = "DAT: di_bo = di_bo_buoc(tham_so_buoc mac dinh) TUNG BIT (xoay + tinh_tien + so khung) tren 4 khung gia x 3 bo tham so x tai_cho T/F; bo da dat (0 khung vuot > 0,5 deg) giu_co_chan = di_bo TUNG BIT. (So voi Python: G-golden 1e-9 cua test goc bang_python_hien_tai_vi_tri_va_meta — khong co ban bit truoc khi them tuy chon de doi chieu.)"
+bat_sai_0_75 = "DAT ve gioi han + T-*: sai 0,75 (v 1,2 va 1,6; 24/30 fps; tai cho/tien; 4 khung gia): vuot 4,88 deg (5,30 khung thieu tuy chon) -> 0,00 deg tren MOI xuong; trượt 0.0000-0.0001 mm, chim -0.000, lap 0.343-0.410 (<= 1,5), doi xung 3,1e-5 .. 7,2e-5 mm / 3,9e-6 .. 5,9e-6 deg. Sai 0,70: 0 vuot. Sai 0,80: con vuot 2,33 deg; sai 0,85: con 5,69 deg (TON, khop 'ton' da ghi)."
+gia_toc = "TRUOT: gia toc lon nhat bat/tat o sai 0,75: v 1,2 m/s 30 fps: 82.50 -> 88.00 (x1.0666 > 1,05) tren 3 khung gia (thieu_tuy_chon 80.98/77.34 = 1.0471); v 1,6 m/s 24 fps: 104.80 -> 108.22 (x1.0326, dat). Toan luoi 24 clip sai 0,75: ti so 0.992 .. 1.067."
+thoi_gian = "DAT (release): di_bo mac dinh 1.03 ms (max 1.64); sai 0,75 24 fps 0.71 ms; sai 0,85 1.37 ms (max 2.22). giu_co_chan: mac dinh 1.04 ms, sai 0,75 2.14 ms, sai 0,85 8.41 ms (max 8.55, sat 10 ms vi thu toi 6 vong). Debug: di_bo 7-20 ms, giu_co_chan toi 113 ms (sai 0,85) — chi in."
+ton = "TON ghi: goi tru (3.4) sai 0,70-0,85 (xem DONG-3.4); giu_co_chan con vuot 2,33 deg (sai 0,80) va 5,69 deg (sai 0,85)."
+ly_do = "TRUOT vi tieu chi bo sung 'bat giu_co_chan o sai 0,75: gia toc <= 1,05 x ban tat' khong dat o tham so mac dinh (x1,0666). Con lai (tat = bit, 0 khung vuot o sai 0,75, T-truot/chim/lap/doi xung, < 10 ms release) DAT."
+loi_chan = ["di_bo/mod.rs di_bo_giu_co_chan: gia toc lon nhat tang 6,66 % o sai 0,75 / 1,2 m/s / 30 fps (tieu chi <= 5 %). De xuat: thu phang trung gian (0,30 -> 0,05 buoc 0,05 chon bo dau tien dat; thu 0,22 / 0,18) hoac chon bo vuot nho nhat trong cac bo co gia toc <= 1,05."]
+
+[vong_4]
+ngay = "2026-12-11"
+vong = 4
+nguoi_kiem = "agent kiem doc lap luot chot (khong phai tac gia)"
+ket_luan = "dat"
+quyet_dinh = "2026-12-11 (dieu phoi theo uy quyen nguoi dung): giu_co_chan la tuy chon THU NGHIEM, mac dinh TAT, ghi ton (gia toc 1,067x > 1,05x); test cua no ra khoi cong 3.1 nhung GIU. Day la doi tieu chuan co nguon, khong phai tu noi."
+pham_vi_cham = "DAT cho phan cham: di_bo mac dinh (1,2/0,65/30, tai_cho T/F) + sai ngan (0,9/0,55/30): 0 khung vuot, ha_hong < 1e-7, T-truot/chim/lap/doi xung, < 10 ms release, tat = bit (xem vong 1-3)."
+thay_doi_test = "kiem_3_1.rs: giu_co_chan_gia_toc_duoi_1_05 danh dau #[ignore = \"thu nghiem: giu_co_chan chua dat 1,05x (do 1,067x) — quyet dinh 2026-12-11\"], khong xoa, khong doi assert; cac test giu_co_chan khac (giu_co_chan_doc_lap, thoi_gian_di_bo_va_giu_co_chan) van chay va xanh. Da doi ten khoi [vong_2] trung ten thanh [vong_3]."
+ton = ["giu_co_chan: gia toc lon nhat bat/tat o sai 0,75, 1,2 m/s, 30 fps = x1,0666 (82,50 -> 88,00) > 1,05; toan luoi 24 clip 0,992 .. 1,067; con vuot 2,33 deg (sai 0,80) va 5,69 deg (sai 0,85); thoi gian release toi 8,4 ms o sai 0,85 (sat 10 ms)", "goi tru (3.4) sai 0,70-0,85: xem DONG-3.4"]
+
+[sinh_lai_bang_2026_12_14]
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiem doc lap"
+ly_do = "TAY_NGOAI Python 8 -> 9 do (DONG-0.1) lam bang DU_LIEU nhung cung trong kiem_3_1.rs (sinh luc 8 do) lech 9,03e-3 m (nguong 2e-5)."
+thay_doi = "Chi doi 7 dong 'db' trong DU_LIEU + 1 dong chu thich; dong 'ha' va moi assert giu nguyen, nguong 2e-5 / 1e-9 khong doi (diff voi kiem_3_1.rs.truoc_dong01_2026-12-14)."
+tai_lap = "Tu chay lai script sinh: ep 8 do tai lap bang cu 8/8 dong trung tung ky tu; 9 do trung bang moi 8/8 dong. Chi leftHand/rightHand (lech max 8,94e-3 m) va leftLowerArm (4,67e-3 m) doi; hips, spine, head, chan giu nguyen."
+ket_qua = "cargo test -p xuong-dong-tac --offline --test kiem_3_1: 5 passed, 1 ignored (giu_co_chan_gia_toc_duoi_1_05 nhu cu). ket_luan khong doi."

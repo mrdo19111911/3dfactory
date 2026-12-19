@@ -1,0 +1,24 @@
+id = "DA-1.5"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = "cargo test -p xuong-da --no-fail-fast (từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-da --test kiem_da_1_dot4 -- --nocapture; cargo test -p xuong-da --release --test kiem_da_1_dot4 -- --ignored --nocapture --test-threads=1"
+
+[ket_qua_nguyen_van]
+tac_gia_tat_ca = "xuong-da --no-fail-fast: 13 dòng test result, 59 qua, 0 trượt, 7 bỏ qua (ignored = đo tốc độ release/đo nặng); cor_nhanh.rs: test result: ok. 2 passed; 0 failed; 1 ignored; ... finished in 4.06s"
+kiem_debug = "test result: ok. 7 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 12.28s (kiem_da_1_dot4.rs)"
+kiem_release = "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 18.58s"
+
+[so_do]
+trung_tho_bit = "a1: 7 lưới (ống 2/3 xương, ống cứng, 4 lưới ngẫu nhiên 400–2500 đỉnh, nhiều hạt) × 6 số luồng (0,1,2,3,7,16) + σ=0,05: 0 đỉnh khác BIT bản thô cor_tam::tinh_tam (cả co_tam)"
+mau_antonia = "release: Antonia 54 xương mẫu 243 đỉnh trộn (bước 61, offset 3 — khác offset tác giả) và Antonia 174 xương mẫu 257 đỉnh: 0 khác bit bản thô tam_mot_dinh. KHÔNG chạy thô cả 36 030 đỉnh (O(N·T) quá chậm) — trùng toàn lưới chỉ được chứng minh qua lý lẽ (tam giác không chung cặp xương đóng góp đúng 0,0) + mẫu + 7 lưới nhỏ đầy đủ"
+toc_do_release = "Antonia 54: 8 luồng 0,318 s, 1 luồng 1,346 s; Antonia 174: 8 luồng 0,211 s, 1 luồng 1,110 s (≤ 3 s, dư 9–14 lần); 8 luồng == 1 luồng từng bit"
+tuan_thu = "cor_nhanh.rs 118 dòng, hàm dài nhất ~30 dòng; không unsafe, không todo!/unimplemented!"
+
+ly_do = "Trùng bản thô từng bit (đòi ≤ 1e-6 m) trên mọi lưới nhỏ đầy đủ và mẫu Antonia; Antonia ≤ 3 s với dư lớn; đa luồng tất định. Lý lẽ loại tam giác không chung cặp xương đúng toán học (đóng góp 0,0 vào tử/mẫu)."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "Chưa có phép so bản thô CẢ 36 030 đỉnh của Antonia (chỉ mẫu ~250 đỉnh) — nên có một bản kiểm toàn lưới chạy nền một lần (release, vài phút) hoặc mẫu dày hơn.",
+  "chia_chay của tinh_tam_nhanh không có ngưỡng 'đỉnh/luồng' như so_luong_hieu_luc (lưới rất nhỏ vẫn tạo luồng) — vô hại về đúng nhưng thừa luồng.",
+]

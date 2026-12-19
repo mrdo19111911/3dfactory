@@ -1,0 +1,5 @@
+[package]
+name = "xuong-nhat-ky"
+version.workspace = true
+edition.workspace = true
+description = "Nhật ký từng bước của app (log ra tệp, mặc định bật; XUONG_NHAT_KY=0 để tắt)"

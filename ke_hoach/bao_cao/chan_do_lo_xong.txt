@@ -1,0 +1,12 @@
+DAT (mục 1 và 2 xong; còn một chỗ chưa kiểm được: bộ công sở trên thân GLB thật)
+Đã sửa:
+- xuong-app/src/ghep/vai_that.rs: thêm hàm chan_manh_loai (sau mac_tu_tep). mac_tu_tep giờ đọc danh sách mảnh bị loại (kết quả thứ 2 của mac_nghi_co_da); có BẤT KỲ mảnh nào bị loại thì trả Err "Bộ <tên> không vừa thân này nên không mặc.". Mọi đường cũ (thân GLB, Antonia thiếu do_mac) đều đi qua mac_tu_tep nên chỉ một chỗ sửa. Đường mới (đồ may sẵn) không đổi. Luật chung, không theo tên bộ.
+- toc_vai.rs: KHÔNG cần sửa. Err sẵn có đã vào `ghi_chu` (dòng "<id>: <lỗi>"), món về chưa mặc, app không sập.
+- xuong-bang/src/quan_ao.rs: bỏ dòng "Mặc áo mất vài giây." (không có test/ảnh nào nhắc).
+Test (--profile thu, --offline): xuong-bang qua hết; xuong-app --lib qua hết (7). Test mới bo_bi_loai_manh_thi_khong_mac (dữ liệu giả: có mảnh bị loại -> Err đúng câu; không mảnh nào -> Ok). Tests tích hợp xuong-app qua hết.
+Đường lùi Antonia thiếu do_mac: đã đo bằng test ignored duong_lui_antonia_khong_do_mac (--ignored --nocapture): Đồ chiến Ok 9173 đỉnh, Công sở Ok 20051 đỉnh, không có dòng "BỘ CHƯA MẶC ĐỦ" -> luật mới KHÔNG chặn trường hợp này.
+Chưa chắc:
+- Bộ công sở trên thân GLB: không dựng được thân GLB trong test (doc_ncm::nap chỉ đọc npz), nên chưa tự đo. Cách xem: mở thân GLB, mặc Công sở, tìm log "BỘ CHƯA MẶC ĐỦ"; nếu không có dòng đó thì vẫn mặc như cũ. Đồ chiến trên GLB theo báo cáo cũ có mảnh bị loại nên sẽ bị chặn.
+- Khi bị chặn, Err không được nhớ lại: mỗi lần dựng lại cảnh sẽ mặc thử lại (vài giây) rồi báo lỗi lại.
+- Không chụp ảnh, không chạy app.
+Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/chan_do_lo/

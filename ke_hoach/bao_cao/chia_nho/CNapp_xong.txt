@@ -1,0 +1,41 @@
+CN-app — nối Chia nhỏ vào tầng hiển thị của xuong-app — XONG (2026-12-18)
+
+TỆP (số dòng)
+  crates/xuong-app/src/chia_nho_canh.rs  125 (MỚI: ChiaCanh, duoc_chia, cap_nhat, thay, so_tam)
+  crates/xuong-app/src/canh.rs           298 (trường `chia`, gọi chia.cap_nhat trước lpt, lpt nhận nguồn qua chia.thay, canh() chọn lpt > chia > vat)
+  crates/xuong-app/src/lib.rs             72 (+ `pub mod chia_nho_canh;`)
+  crates/xuong-app/src/ung_dung_lenh.rs  205 (3 nhánh ChiaNho / ChiaNhoGoc (bỏ số không hữu hạn, kẹp CHIA_NHO_GOC) / ChiaNhoLuot (kẹp CHIA_NHO_LUOT))
+  crates/xuong-app/src/ung_dung_xem.rs    90 (goc_nhin.chia_nho = bat.then(ChiaNhoXem{goc_do, so_luot, so_tam}))
+  crates/xuong-app/src/lech_phap_tuyen.rs 48 (BangKe, Tinh = `pub use xuong_chia::lech::{BangKe, Tinh}`; chữ ký khớp, bỏ bản chép + HashMap/Vec3/SUY_BIEN)
+  crates/xuong-app/tests/chia_nho.rs     161 (MỚI)
+  Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/chia_nho/crates/xuong-app/src/ (có thêm một bản chép thừa ở .../chia_nho/src/ do lần cp đầu chạy sai thư mục; không xoá)
+
+NHẬN BIẾT LƯỚI DA / VẢI
+  chia_nho_canh.rs:11-13 `duoc_chia(t, i) = t == Vai || (t == GanDa && i == 0)`; canh.rs:276 ghép (tầng, chỉ số lưới) theo đúng thứ tự
+  `dung_lai` (TANG_HIEN → luoi[t] → enumerate), zip với `vat`. Không theo tên / vật liệu.
+
+LẬP LẠI BẢNG / CHỈ GHI ĐỈNH (chia_nho_canh.rs:40-74)
+  - tắt: trả về ngay; khung đầu sau khi tắt (ts_cu = Some) bo mọi lưới con, xoá mem + vat. Không duyệt nguồn.
+  - lập lại TẤT CẢ: vừa bật hoặc ts khác ts lúc lập (so cả ThamSo).
+  - lập lại một lưới: id nguồn đổi (dua_len/doi_tam cấp id mới khi cấu trúc đổi), hoặc vừa từ ẩn sang hiện. Lưới ẩn chưa có bảng thì không lập.
+  - cùng id, vị trí khác bản chép ⇒ dat_dinh vào bộ đệm sẵn có của lưới con + bv.ghi_dinh(id, 0, cả lưới con); bảng giữ nguyên.
+  - khong_chia() ⇒ không tải lưới con, vat dùng id nguồn.
+  - vat = v.clone() với luoi đổi sang id con, dựng lại mỗi khung khi bật (vật liệu/hien/ma_chon theo vat thường).
+
+TEST (tests/chia_nho.rs, dữ liệu giả NguonGhep::gia, ngưỡng 2°): không #[ignore]
+  tat_la_y_nhu_cu_khong_tai_gi (a); bat_doi_nguong_tat_lai (b, c: lượt 2→1 và ngưỡng 2→3°, lưới con cũ bị bo; d);
+  bat_cung_lech_phap_tuyen_to_luoi_da_chia (e, và tắt Chia nhỏ ⇒ lpt tô lại lưới gốc); doi_hinh_cung_cau_truc_chi_ghi_dinh (f, thanh "phinh").
+  chia_nho:         test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+  lech_phap_tuyen:  test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+  do_may_canh:      test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+  --lib:            test result: ok. 28 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.81s
+  cargo check --tests: sạch, không cảnh báo mới.
+
+CHƯA KIỂM ĐƯỢC
+  - Nhân vật thật (Antonia) + tầng Vai thật: chưa chạy; thời gian lap_bang khi bật / đổi tham số (CN1 đo 32–89 ms cho 120k tam giác) rơi vào MỘT khung, có thể giật một lần.
+  - tests/tre.rs, toàn bộ bộ test app: không chạy (ngoài phạm vi lệnh được giao).
+
+CẦN MAIN
+  - Khi đang phát chuyển động, lưới con được ghi CẢ lưới mỗi khung (ghi_dinh từ 0), không chỉ đoạn đổi.
+  - Pháp tuyến nguồn đổi mà vị trí không đổi thì lưới con không cập nhật (so vị trí theo hợp đồng).
+  - Bảng chia đóng băng theo hình lúc lập: sau khi đổi thân nhiều (cùng id) vùng chia không đổi theo; muốn lập lại thì bật/tắt hoặc đổi tham số.

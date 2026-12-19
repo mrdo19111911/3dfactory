@@ -1,0 +1,34 @@
+id = "LOI-3.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "python xuong/vang_py/chung.py --tu_thu   (cwd D:\\single-person-v4, env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4)",
+  "python <scratchpad>/k32/thu32.py   (thử nghiệm riêng của người kiểm, ghi vào thư mục tạm qua tham số goc=, không đụng xuong/vang/)",
+  "python -c ast: đếm dòng file + dòng mỗi hàm của chung.py",
+]
+ly_do = "Mọi tiêu chí của mục đạt: --tu_thu in OK (mã thoát 0); đổi trục đúng, det C = 1; quat đổi trục ≡ C·R·Cᵀ (lệch 0 trên 1000 quat); ghi 2 lần cùng dữ liệu → mọi mảng vao./ra. trùng từng bit; mo_ta_chuan ghi sha256 đúng; từ chối dtype xấu; file 199 dòng, hàm dài nhất 33 dòng."
+loi = []
+ghi_chu = """
+1) Trùng bit CẢ FILE chỉ khi người gọi tự đặt `lenh` và `ngay` cố định trong mo_ta. Nếu để ghi_vang tự điền thì file khác nhau duy nhất ở mục zip `_mo_ta.npy` (ngày giờ tới giây); mảng vẫn trùng bit, dấu thời gian zip cố định 1980-01-01 nên không gây lệch. mo_ta_chuan luôn ghi `ngay` = giờ hiện tại → muốn trùng bit cả file thì người gọi phải ghi đè `ngay`.
+2) doi_truc_diem((0,0,1)) trả (0, 1, -0.0): bằng về giá trị nhưng bit của số 0 có dấu âm. Không ảnh hưởng so sánh số, chỉ đáng nhớ nếu có ai so bit.
+3) longdouble được nhận: trên Windows nó chỉ 8 byte (= float64) nên vô hại. NaN không bị từ chối (tiêu chí không yêu cầu).
+4) Tên khoá lạ, tên miền/ca lạ (chữ hoa, khoảng trắng, '../') đều bị từ chối.
+"""
+
+[so_do]
+tu_thu = "OK, mã thoát 0"
+so_dong_file = 199
+ham_dai_nhat_dong = 33
+doi_truc_0_tru1_0 = "(0, 0, 1)"
+doi_truc_0_0_1 = "(0, 1, -0.0)"
+det_C = 1.0
+quat_lech_max_CRCt_1000_mau = 0.0
+hai_lan_mo_ta_tu_dien_sha_trung = false
+hai_lan_mo_ta_tu_dien_mang_trung_bit = true
+hai_lan_mo_ta_tu_dien_cho_lech = "chỉ mục zip _mo_ta.npy (trường ngay)"
+hai_lan_lenh_ngay_co_dinh_cach_3s_sha_trung = true
+mo_ta_chuan_sha256_dung = true
+mo_ta_chuan_giu_nguyen_sau_ghi_doc = true
+tu_choi = ["big-endian", "object", "float16", "complex", "bytes", "uint64 tràn int64", "datetime64", "void", "struct", "tên khoá 'A-B', '', '.a', 'a..b'", "miền/ca 'T', 'a b', '../x'"]
+khong_tu_choi = ["longdouble (8 byte trên Windows = float64)", "NaN"]

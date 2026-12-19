@@ -1,0 +1,31 @@
+ten = "hullyeah"
+mo_ta = "dọn lưới: hàn, vá kín, chia lại lưới, giảm mặt, trải UV, nướng ảnh da, khối va chạm"
+chuong_trinh = "${env:XUONG_SRC|C:/Users/Ryzen/src}/hullyeah/target/release/hullyeah.exe"
+qua_gio_giay = 300
+
+[[lenh]]
+ten = "don"
+mo_ta = "chạy một chuỗi lệnh Hullyeah trên lưới vào (vd `weld() | fill_holes() | decimate(tris=5000)`), xuất GLB"
+doi_so = ["eval", "--in", "${vao.mesh}", "-e", "${ts.code}", "${ts.chat}", "--glb", "${ra.mesh}"]
+vao = [{ ten = "mesh", loai = "glb" }]
+ra = [{ ten = "mesh", loai = "glb" }]
+[lenh.tham_so]
+code = "weld() | fix_normals()"
+chat = "--no-strict"
+
+[[lenh]]
+ten = "soi"
+mo_ta = "báo cáo lưới dạng JSON: số đỉnh, mặt, kín/hở, cạnh biên, phần, vật liệu, thể tích"
+doi_so = ["inspect", "--json", "${vao.mesh}"]
+vao = [{ ten = "mesh", loai = "glb" }]
+ra = [{ ten = "bao_cao", loai = "json" }]
+van_ban_ra = "bao_cao"
+
+[[lenh]]
+ten = "anh"
+mo_ta = "ảnh chẩn đoán 4 khung (lưới, khối va chạm, mặt trước, UV)"
+doi_so = ["eval", "--in", "${vao.mesh}", "-e", "${ts.code}", "--no-strict", "--render", "${ra.anh}"]
+vao = [{ ten = "mesh", loai = "glb" }]
+ra = [{ ten = "anh", loai = "png" }]
+[lenh.tham_so]
+code = "weld()"

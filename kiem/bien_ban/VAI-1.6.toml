@@ -1,0 +1,26 @@
+id = "VAI-1.6"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (fork D, không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-pbd --test va_cham_vai   (5 passed, 66,14 s)",
+  "cargo run -q --release -- 16   (crate nháp scratchpad/kiem_dot_ke/d; vòng mô phỏng tự viết vì buoc.rs còn là khung: du_doan → λ=0 → [giai_keo, giai_uon, va_cham]×vong → cap_nhat_van_toc, dt = 1/60/buoc_con, trọng lực + tắt dần 0,1)",
+]
+ly_do = "Tự dựng tấm 21×21 (0,4 m, w từ dung_dem, mật độ 0,2) rơi 600 khung × 4 bước con × 8 vòng lên cầu r = 0,12 (rơi 0,3 m; rơi 1 m v0 = −3 m/s; ma sát 0 và 1,5), và lên viên nang nghiêng r = 0,08: min(kc − day) đo sau MỖI bước con (2 400 lần) = −1,2e-8 m (cầu), −2,0e-8 (viên nang) ≥ −1 mm (ngưỡng −1e-3), 0 bước vi phạm, 0 NaN; ma sát 1,5: tấm nằm yên trên đỉnh cầu (|v| = 0,007, y max 0,125). Ma sát đo trên mặt phẳng nghiêng β (hạt đơn, 2 s, dt = 1/60, 1/240, 1/1000): tan β ≤ 0,9 μ (μ = 0,3; 0,6; 1,0) → đứng yên tuyệt đối (a = 0, dịch 0,00000); tan β = 1,1 μ và 2 μ → trượt với gia tốc 0,2703–4,4182 m/s², so Coulomb g(sin β − μ cos β): lệch ≤ 3,3 % ở dt = 1/60, ≤ 1,4 % ở 1/240, ≤ 0,8 % ở 1/1000 (đúng chiều, sai số bậc 1 theo dt); μ = 0: a = 3,79 so g sin β = 3,82. Đỉnh w = 0 không đổi, đỉnh ngoài vật không đổi bit."
+ghi_chu = """
+- Không có lỗi chặn của VAI-1.6. Điểm cần chú ý cho VAI-1.8 (buoc.rs còn là khung, chưa kiểm): với buoc_con = 1, vong = 1 (và vong = 2, buoc_con = 1) mem = 0 có va chạm + uốn, tấm RƠI LÊN cầu phát nổ (|v|, giãn ~1e15 sau 600 khung, không NaN); tắt uốn thì không nổ (giãn 0,95, v 9,8 m/s); rơi tự do không va chạm không nổ; buoc_con = 4, vong = 8 ổn định. Va chạm đúng chiều không vi phạm vẫn giữ (kc ≥ day vẫn đúng ngay cả lúc nổ), nên không ảnh hưởng tiêu chí 1.6; VAI-1.8 nên kẹp/ổn định uốn ở dt lớn.
+- Ma sát kẹp theo độ xuyên nên phụ thuộc dt (lệch 3 % gia tốc ở dt = 1/60); chấp nhận được.
+- wc -l src: dung.rs 185, uon.rs 140, so_do.rs 63, va_cham_vai.rs 75, kieu.rs 137, lib.rs 13 (chỉ pub mod). Không file > 300; hàm dài nhất giai_uon ~37 dòng, do_vai ~40. Không todo!/unimplemented!; không HashMap/HashSet (chỉ nhắc trong chú thích); sắp xếp xác định, lặp lại từng bit. Không che NaN (suy biến trả false/0, không ghi x).
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l src: dung.rs 185, uon.rs 140, so_do.rs 63, va_cham_vai.rs 75, kieu.rs 137, lib.rs 13 (chỉ pub mod). Không file > 300; hàm dài nhất giai_uon ~37 dòng, do_vai ~40. Không todo!/unimplemented!; không HashMap/HashSet (chỉ nhắc trong chú thích); sắp xếp xác định, lặp lại từng bit. Không che NaN (suy biến trả false/0, không ghi x)."
+
+[so_do]
+cau_min_kc_tru_day_m = -1.211e-8
+vien_nang_min_kc_tru_day_m = -1.956e-8
+buoc_vi_pham_1mm = 0
+ma_sat_dung_yen_tan_beta_0_9mu = "a = 0 ở mọi mu, dt"
+ma_sat_lech_coulomb_max_dt_1_60 = 0.033
+ma_sat_lech_coulomb_max_dt_1_240 = 0.014
+no_khi_buoc_con_1_vong_1 = true

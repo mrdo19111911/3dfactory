@@ -1,0 +1,14 @@
+[package]
+name = "xuong-mat-xuong"
+version.workspace = true
+edition.workspace = true
+description = "Miền MẶT: 83 xương rigify + lớp xương phim 150–200, trọng số, cắt 8"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-mat = { path = "../xuong-mat" }
+xuong-mat-hinh = { path = "../xuong-mat-hinh" }
+
+[dev-dependencies]
+xuong-vang.workspace = true

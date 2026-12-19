@@ -1,0 +1,27 @@
+id = "VAI-1.4"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (fork D, không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-pbd   (cwd D:\\single-person-v4\\xuong; uon 9 passed, uon_ngau_nhien 3 passed, các test khác ok)",
+  "cargo run -q --release -- 14   (crate nháp scratchpad/kiem_dot_ke/d; splitmix64 seed 0xFEEDBEEF; hình học dựng bằng phép quay Rodrigues f64, KHÔNG dùng công thức của uon.rs)",
+]
+ly_do = "(1) Dấu: 20 000 bộ bốn đỉnh dựng tay với φ biết trước t ∈ (−3,1; 3,1) (d quay quanh cạnh chung, φ > 0 khi d về phía pháp tuyến tam giác 1), cạnh/đỉnh c, d tuỳ ý, thêm phép quay + tịnh tiến ngẫu nhiên: sai dấu 0, max|φ − t| = 5,9e-7 rad. (2) Gradient: 5 000 ca, sai phân hữu hạn trung tâm f64 (h = 1e-6) của φ độc lập: sai tuyệt đối max 1,33e-6, tương đối (|g| ≥ 1) 1,2e-6; tổng ∇ trên 4 đỉnh max 5,4e-7 (bảo toàn động lượng). (3) Hội tụ: giai_uon mem = 0 trên tam_gap(φ0) (φ0 ∈ {π/2, −π/2, 3,0}, goc0 ∈ {0, 0,7, −0,7, 2,5}; cả w = 1 lẫn a,b ghim w = 0): sau 50 vòng |φ − goc0| = 0,0000° ở cả 24 ca (tiêu chí < 1°), không NaN. (4) Tấm phẳng tuyệt đối (tam_phang, φ = 0 từng bit) với goc0 = ±0,4, ±1,2: sau 1 lần giải φ = ±0,395 / ±1,081 (cùng dấu goc0, đúng chiều, không đứng yên không về phẳng), sau 31 lần đạt đúng goc0 (6 chữ số); 2 000 tấm phẳng xoay ngẫu nhiên + goc0 ngẫu nhiên ∈ ±2,5 rad, 80 vòng: 0 ca không về goc0 (>1e-3 rad). (5) Suy biến (c = a; c trên đường a–b; a = b; có NaN; mọi toạ độ 1e-30): trả false, không ghi x, 0 NaN mới, λ giữ 0; c = d (gập kín) vẫn giải bình thường, không NaN."
+ghi_chu = """
+- Không có lỗi chặn.
+- Gradient sai phân f32 → sai số ~1e-6 (đủ cho XPBD).
+- wc -l src: dung.rs 185, uon.rs 140, so_do.rs 63, va_cham_vai.rs 75, kieu.rs 137, lib.rs 13 (chỉ pub mod). Không file > 300; hàm dài nhất giai_uon ~37 dòng, do_vai ~40. Không todo!/unimplemented!; không HashMap/HashSet (chỉ nhắc trong chú thích); sắp xếp xác định, lặp lại từng bit. Không che NaN (suy biến trả false/0, không ghi x).
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l src: dung.rs 185, uon.rs 140, so_do.rs 63, va_cham_vai.rs 75, kieu.rs 137, lib.rs 13 (chỉ pub mod). Không file > 300; hàm dài nhất giai_uon ~37 dòng, do_vai ~40. Không todo!/unimplemented!; không HashMap/HashSet (chỉ nhắc trong chú thích); sắp xếp xác định, lặp lại từng bit. Không che NaN (suy biến trả false/0, không ghi x)."
+
+[so_do]
+sai_dau = 0
+max_lech_phi_rad = 5.921e-7
+fd_so_ca = 5000
+fd_sai_tuyet_doi_max = 1.334e-6
+fd_tong_grad_max = 5.365e-7
+hoi_tu_24_ca_sau_50_vong_do = 0.0
+phang_tuyet_doi_xoay_khong_hoi_tu = "0/2000"
+suy_bien_nan_moi = 0

@@ -1,0 +1,62 @@
+id = "DONG-5.2"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = [
+  "crates/xuong-dong-tron/src/tron.rs (235 dong: tren muc tieu 200, duoi tran 300; ham dai nhat tron() ~45 dong)",
+  "crates/xuong-dong-tron/tests/tron.rs (139), tests/chung_tron/mod.rs (tien ich chung, nap clip di golden)",
+]
+file_kiem = "crates/xuong-dong-tron/tests/kiem_5_2.rs (198 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot. Quyet dinh thiet ke ghi ro dau file (chuan hoa trong so, clip goc, dong bo pha, dich chu ky, f64 trong -> f32 ra); clip hong bi `hop_le` loai nen khong panic; duong tat tung bit khi con 1 clip. Test tac gia bao phu 4 ca, ca 'di + chay + bam_san' #[ignore]. Khong todo!/panic!/unwrap trong src."
+lenh = [
+  "cargo test -p xuong-dong-tron --test kiem_5_2 -- --nocapture --test-threads=1",
+  "cargo test -p xuong-dong-tron   (tat ca xanh: tron 4 + 1 ignored, chuyen_tiep 3 + 2 ignored, kiem_5_1 6, kiem_5_2 5, kiem_5_3 4, kiem_5_4 7, lop 6, noi_suy 8, ...)",
+]
+
+[so_do]
+test_tac_gia = "4/4 qua + 1 ignored (di_chay_w_nua_bam_san_truot_va_lap)"
+test_kiem = "5/5 qua (kiem_5_2)"
+
+# --- PHAN DAT (do duoc) ---
+w_0_1 = "DAT: w = 1/0 (va 3/0, NaN, am, inf, tong 0 -> chia deu) tra clip goc TUNG BIT, dong bo pha bat/tat, hai clip khac fps/lap; w = 1e-12 lech clip goc 0e0 (tieu chuan <= 1e-9)"
+slerp_giai_tich = "DAT: 2 clip cung truc, khac truc (slerp tu viet f64), 3 clip cung truc (tong co trong so): lech lon nhat 3.0e-8; tinh tien/nut gat = tong co trong so"
+dong_bo_pha = "DAT: F' = round(T*fps) (lap) / +1 (khong lap) dung; ket qua trung noi suy tuyen tinh goc TU VIET theo pha p tren hai clip 30 va 40 khung: lech 2.5e-8"
+t_truot_t_lap_p1_p3 = "DAT: P1+P3 w=0,5 dong bo pha (30 khung): T-truot 2.2178 mm (<= 3), T-lap 0.365 (<= 1,5). Khong dong bo pha: 119.97 mm / 4.365 (xau, dung ky vong). Meta quang_duong_chu_ky = trung binh co trong so"
+t_truot_t_lap_p1_p2 = "DAT: P1+P2: 0.9589 mm / 0.390 (dong bo); 162.46 mm / 3.783 (khong dong bo)"
+ca_xau = "DAT: xoay/tinh tien ngan, kenh hinh ngan, 0 khung, fps 0/NaN/inf, 0 xuong, it xuong hon, xoay NaN, meta rac (lech_pha 1e300, quang_duong nan), danh sach rong / w toan 0 / toan NaN: 0 to hop PANIC (11 clip hong x 2 che do x 2 vi tri); clip hong bi bo, ket qua = clip tot con lai tung bit"
+
+# --- PHAN CHUA DO DUOC ---
+chua_do_duoc = "CHUA DO DUOC (phu thuoc muc khac, KHONG tinh truot): ve 'di 1,2 + chay 3,0 o w = 0,5 roi bam_san: T-truot <= 3 mm, T-lap'. (a) chua co clip chay 3,0 m/s (DONG-4.2; tac gia tam dung P3), (b) xuong-dong-ik/src/bam_san.rs la than gia ('GIA: muc DONG-2.6 se dien', khong sua cd). Test #[ignore] tests/tron.rs:129. Do duoc truoc bam_san: P1+P3 w = 0,5 da <= 3 mm (2.22 mm) nen day khong phai la phan 'bam_san se sua chan'; nhung 'sau bam_san' phai do lai khi 2.6 co that. KHONG nen danh DONG-5.2 'xong' o CHECKLIST cho toi khi do xong phan nay hoac dieu phoi chap nhan pham vi."
+file_dai_nhat = 235
+
+ly_do = "Dat moi phan do duoc cua tieu chuan 'w = 0/1 -> y clip goc (<= 1e-9); di 1,2 + chay 3,0 o w = 0,5 roi bam_san: T-truot <= 3 mm, T-lap': w = 0/1 tung bit; slerp giai tich 3e-8; dong bo pha khop noi suy tu viet 2.5e-8; T-truot 2.2 mm va T-lap 0.365 tren cap di P1+P3 (thay cho chay), 0.96 mm/0.39 tren P1+P2; ca xau khong panic. Phan 'chay + bam_san' chua do duoc vi DONG-4.2 va DONG-2.6 chua co: khong phai truot, khong phai dat."
+
+loi_chan = []
+loi_khong_chan = [
+  "tron.rs: tiep tuc 235 dong (> 200 muc tieu, < 300 tran); co the tach phan ViTri/xoay_tai/tinh_tien_tai (dung chung voi chuyen_tiep.rs) ra file rieng neu can.",
+  "tests/tron.rs:129 ca #[ignore] 'di_chay_w_nua_bam_san_truot_va_lap' dung P3 thay clip chay (TODO DONG-4.2); khi co clip chay that nho doi va bo ignore.",
+  "tron.rs dich_chu_ky_xuong (dong 52-65): ngưỡng 0,5*|d| de nhan biet xuong goc di toi la heuristic; clip di toi khong khai tai_cho/quang_duong_chu_ky (meta thieu) se khong duoc dich chu ky -> tron tinh tien o moi lap co the giat. Cac bo sinh dong tac nen luon ghi hai meta do (cung loi voi DONG-7.2).",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-tron --test kiem_5_2 -- --nocapture --test-threads=1
+w = 1e-12: lech clip goc 0e0
+slerp giai tich (2 clip cung truc, khac truc, 3 clip): lech lon nhat 2.96e-8
+dong bo pha (30 khung + 40 khung): lech noi suy tu viet 2.53e-8
+P1+P3 w=0,5 dong bo pha = true: 30 khung, T-truot 2.2178 mm, T-lap 0.365
+P1+P3 ... false: 32 khung, 119.9662 mm, 4.365; P1+P2 true: 34 khung 0.9589 mm 0.390; false 162.4629 mm 3.783
+TONG ca panic: 0
+test result: ok. 5 passed; 0 failed
+"""
+
+[vong_2]
+ngay = "2026-12-11"
+bam_san_that = "DONG-2.6 da co bam_san that. cargo test -p xuong-dong-tron -- --ignored: di_chay_w_nua_bam_san_truot_va_lap chay duoc: trượt 0.445 mm (<= 3), T-lap 0.365 (<= 1,5) — NHUNG test van dung di P3 (24 fps) thay clip chay (TODO(DONG-4.2) trong tests/tron.rs:132), KHONG phai 'di 1,2 + chay 3,0'. DONG-4.2 (chay.rs) nay da co."
+chua_du = "CHUA DU de ket luan phan 'di 1,2 + chay 3,0 o w = 0,5 roi bam_san': can test dung clip chay that (xuong_dong_tac::chay) va di bo 1,2 (xuong_dong_tac::di_bo). xuong-dong-tron khong co dev-dependency xuong-dong-tac (va xuong-dong-tac khong co xuong-dong-tron), nen agent kiem KHONG the viet test do khong sua Cargo.toml (bi cam). De xuat: tac gia them dev-dependency `xuong-dong-tac = { path = \"../xuong-dong-tac\" }` vao crates/xuong-dong-tron/Cargo.toml (kiem tra khong tao vong phu thuoc: xuong-dong-tac hien chi phu thuoc xuong-dong, xuong-dong-ik) roi doi test, hoac cho phep kiem them dependency."
+ket_luan_giu = "dat (phan do duoc); phan 'di + chay + bam_san' van CHUA DO DUOC vi test chua dung clip chay that"
+
+[vong_3]
+ngay = "2026-12-11"
+bo_sinh_that = "DONG-5.2 nay dung bo sinh THAT: tests/tron.rs::di_chay_w_nua_bam_san_truot_va_lap (khong con ignore) dung xuong_dong_tac::{DiBo, Chay} (dev-dependency xuong-dong-tac da them; khong tao vong phu thuoc: xuong-dong-tac khong phu thuoc xuong-dong-tron)."
+tu_do_lai = "DAT: kiem_5_2.rs::di_1_2_cong_chay_3_0_bo_sinh_that_roi_bam_san: di 1,2 (32 khung) + chay 3,0 (20 khung) o w = 0,5, dong bo pha (26 khung), bam_san: trước bam_san trượt 9.158 mm, T-lap 0.516; SAU: trượt 0.828 mm (khoang bam_san) / 0.389 mm (do lai khoang tu do), T-lap 0.509, chim -0.000 mm — T-truot <= 3 mm, T-lap <= 1,5. Ca ben canh: w 0,2 / 0,8 dong bo: 0.693 / 0.612 mm, T-lap 0.383 / 0.892; tai_cho true/false cho cung ket qua. KHONG dong bo pha: tai_cho false 2.045 mm nhung T-lap 25.0 (> 1,5): dong bo pha la bat buoc"
+ket_luan_giu = "dat — phan 'di 1,2 + chay 3,0 + bam_san' nay DO DUOC va DAT (xoa muc chua_do_duoc cua vong_2)"

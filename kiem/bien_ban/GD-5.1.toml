@@ -1,0 +1,49 @@
+id = "GD-5.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-app/tests/kiem_gd_5_1.rs (~330 dòng; 8 test). Phần ảnh nhỏ chụp bằng ve_ngoai (thu_vien_anh.rs) chỉ kiểm bằng test tác giả (tests/thu_vien.rs, qua), không có test riêng của tôi."
+chat_luong = "Tốt. xuong-app/src/thu_vien.rs 183 dòng (hàm dài nhất 30), thu_vien_anh.rs 82 (13), xuong-bang/src/thu_vien.rs 150 (28); lib.rs chỉ khai báo. Quét tối ưu: mỗi thư mục con đọc danh sách MỘT lần, không giải mã ảnh, bộ đệm chữ dùng lại, tệp > 1 MiB bỏ không đọc; ghi mẫu nguyên tử. Bảng chỉ phát Lenh::ApMau (không đọc đĩa). Một số ca biên về tên tệp còn thô (xem lỗi), không ảnh hưởng tiêu chí."
+ly_do = """
+Quét 100 mẫu (20/loại, mỗi mẫu 60 thân + 52 mặt, kèm ảnh .png cạnh) ở --release: 30 lần nhỏ nhất 9,64 / giữa 10,06 / lớn nhất 13,82 ms, lần đầu 10,74 ms (≤ 50 ms mọi lần); 100 mẫu cùng một thư mục 12,57 ms; 1000 mẫu 113 ms (tuyến tính). Mẫu hỏng bị bỏ + ghi nhật ký: 10 kiểu hỏng (cụt nửa, nhị phân 0..255, UTF-16, rỗng, 'null', số 1e999, lồng 100 000 tầng '[', sai kiểu khoá, phiên bản 999, + BOM UTF-8 — BOM được CHẤP NHẬN) → đọc được đúng mẫu tốt + BOM, 9 lỗi = 9 dòng nhật ký, mỗi dòng nêu tên tệp, không panic/tràn ngăn xếp. Áp mẫu: 25 mẫu liên tiếp mỗi mẫu ≤ 1 bước, hoàn tác đủ → DuAn == gốc, hết bước → false; áp lại đúng mẫu vừa áp không thêm bước; mẫu 'không tóc' / 'không clip' xoá tóc/clip và hoàn tác đúng; mẫu tóc/động tác không đụng đồ; áp trong BatDauKeo..KetThucKeo gộp vào bước kéo (hoàn tác 1 lần). Bảng: bấm ô mẫu đầu thẻ Thân → đúng 1 Lenh::ApMau (moi = nội dung mẫu, cu = phần hiện tại), qua LichSu = 1 bước, hoàn tác về đúng dự án; danh sách rỗng và 100 mẫu vẽ không panic.
+Ca xấu: gốc không có / là tệp / thư mục loại là tệp / thiếu một nửa loại → rỗng hoặc chỉ mẫu có, 0 lỗi, không panic; luu_mau vào đường dẫn không tạo được hoặc loại '../thoat' → Err. Tên Unicode/khoảng trắng/emoji/dấu chấm đọc đúng, id duy nhất; luu_mau 3 mẫu tên Unicode khác nhau (và 30 mẫu cùng tên 'Áo') → đúng số tệp khác nhau, không ghi đè mẫu cũ, 2 mẫu trùng tên hiển thị đều còn. Tên thiết bị Windows (CON/nul/aux/com1/LPT1/prn), tên 300 ký tự → Err (không treo — chạy trong luồng có hạn 20 s, không panic, không rác tệp tạm). Tệp bị khoá (mở share_mode(0)): 9/10 mẫu đọc được, 1 lỗi ghi nhật ký có tên tệp; thả khoá → đọc được lại.
+"""
+lenh = [
+  "cargo test --release -p xuong-app --offline --test kiem_gd_5_1 --test kiem_gd_7_0 --no-fail-fast -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong; log kiem/anh_moi/kiem_dot4/log/app_rel.txt)",
+  "  tests\\kiem_gd_5_1.rs  (release)  test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 42.75s",
+  "cargo test -p xuong-app --offline --test kiem_gd_5_1 --test thu_vien ...   (debug; log app_dbg2.txt)",
+  "  tests\\kiem_gd_5_1.rs  (debug)    test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 42.45s",
+  "  tests\\thu_vien.rs     (debug)    test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s",
+  "cargo test -p xuong-bang --offline --test thu_vien   (log bang_tv.txt)",
+  "  test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+]
+ghi_chu = """
+- 42 s của test là do ca 'tệp khoá' + 1000 mẫu + 30 mẫu cùng tên và ghi tệp thật nhiều; không liên quan ngưỡng 50 ms.
+- Cổng gd.toml GD-5.1 chạy debug: không chứng minh ngưỡng 50 ms (test tự bỏ ngưỡng ở debug); ngưỡng chỉ được chấm ở --release (số ở trên).
+- Tệp thử: xuong/kiem/anh_moi/kiem_dot4/gd51_<nano>_*/ (không xoá).
+"""
+
+[so_do]
+quet_100_release_ms_min_giua_max = [9.64, 10.06, 13.82]
+quet_100_mot_thu_muc_ms = 12.57
+quet_1000_ms = 113.2
+mau_hong_vao_nhat_ky = "9 lỗi / 9 dòng"
+ap_mau_so_buoc = 1
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/thu_vien.rs:154"
+mo_ta = "ten_tep không tránh tên thiết bị Windows: luu_mau(.., 'CON'/'nul'/'aux'/'com1'/'LPT1'/'prn') trả Err kèm thông báo hệ điều hành khó hiểu ('The handle is invalid', 'Incorrect function', 'Cannot create a file when that file already exists'); tên 300 ký tự trả Err 'filename syntax is incorrect' (không cắt ngắn). Không treo, không để rác. Nên thêm hậu tố cho tên thiết bị và cắt tên ~100 ký tự."
+tai_hien = "cargo test -p xuong-app --offline --test kiem_gd_5_1 ten_thiet_bi -- --nocapture"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/thu_vien.rs:69"
+mo_ta = "strip_suffix('.json') phân biệt hoa/thường: tệp 'HOA.JSON' (người dùng chép từ nơi khác, Windows không phân biệt) bị bỏ qua lặng lẽ, không dòng nhật ký. Tệp có tên không phải UTF-8 (dòng 68) cũng bị bỏ lặng lẽ."
+tai_hien = "cargo test -p xuong-app --offline --test kiem_gd_5_1 ten_la_unicode -- --nocapture → 'HOA.JSON (đuôi hoa) BỊ BỎ QUA'"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/thu_vien.rs:93"
+mo_ta = "Một tệp mẫu bị khoá làm lần quét 10 mẫu mất 211 ms (release) so với ~10 ms bình thường (gồm ghi nhật ký). Nếu có vài tệp bị khoá trong 100 mẫu, ngưỡng 50 ms có thể bị vượt; không thuộc tiêu chí vì tiêu chí là ca bình thường."
+tai_hien = "cargo test --release -p xuong-app --offline --test kiem_gd_5_1 tep_bi_khoa -- --nocapture → '1 tệp bị khoá: quét 9 mẫu, 1 lỗi, 211.0 ms'"

@@ -1,0 +1,46 @@
+TEST-2 dot 1812d (log: _log/dot_1812d/test_2/*.log, chay.sh). Lệnh y như lượt 1 (cargo test --offline --profile thu --no-fail-fast -p <crate>).
+TRƯỢT: 1 (xuong-app kiem_dot6_app). Mọi tệp test đều biên dịch được. Tải máy cao nhưng không bài thời gian nào trượt.
+crate          | nền lượt 1 | nay (qua/trượt/bỏ qua)
+xuong-chia     | 16/0/1     | 24/0/4   (+8 qua, +3 bỏ qua)
+xuong-bang     | 197/0/1    | 205/0/1  (+8)
+xuong-ve       | 282/0/3    | 283/0/3  (+1)
+xuong-toc      | 60/0/8     | 60/0/8
+xuong-anh-sang | 5/0/0      | 5/0/0
+xuong-cli      | 70/0/0     | 70/0/0
+xuong-app      | 471/2/87   | 512/1/91 (+41 qua; trượt cũ do_lot QUA nay; tre QUA nay)
+GD-8.1 (kich_ban, kiem_gd_8_1, kiem_gd_7_1, kiem_gd_7_5, --nocapture): 17/0/0 (nền 17/0/0); lệch ảnh 0 (không có dòng lệch trong log gd81.log).
+
+BÀI TRƯỢT
+1) kiem_dot6_app::nut_goc_nhin_gizmo_theo_may_moi (tests/kiem_dot6_app.rs:94)
+   assert (r - 80.0).abs() <= 2.0 -> "Vừa khung: bán kính 82.9 px" (mong đợi 80,0 ± 2,0; thực 82,9). Chạy lại riêng 1 lần: trượt y hệt 82,9
+   (xác định, KHÔNG do tải máy). Các góc Trước/Bên/Sau đều 80,0 px, nắm 7/7; chỉ góc "Vừa khung" lệch.
+   Nhận định: thuộc "tự vừa khung" (gizmo theo máy quay sau khi Vừa khung, nút "Vừa khung" đổi khung/máy quay). Lượt 1 chưa trượt bài này.
+   => Hồi quy mới của đợt, cần agent sửa phần tự vừa khung (hoặc xem bài có còn đúng với cách vừa khung mới).
+BÀI CHẬP CHỜN: tre::keo_thanh_200_khung_tang_gia_3ms QUA ở lượt đầy đủ (không phải chạy lại).
+do_lot::khong_lot_ra_sau_ao QUA (lượt 1 trượt).
+
+#[ignore] MỚI (--ignored --nocapture)
+- tach_thoi_gian::do_thoi_gian_tach_antonia: QUA (37 s). Bảng:
+  lưới   | ngưỡng     | tam trước | vượt  | tam sau | lượt | còn vượt | so_do_tach ms | lap_bang ms | chạm trần
+  da     |  5mm, 15°  |  49856 |  2208 |   65081 | 12 |      0 | 14.6 |  114.1 | false
+  da     |  2mm,  5°  |  49856 | 38901 |  452002 | 19 |      0 | 14.3 | 1448.0 | false
+  da     |  1mm,  2°  |  49856 | 48331 |  746481 |  2 | 306280 | 14.0 |  334.9 | true
+  da     | 10mm, 15°  |  49856 |   517 |   53622 | 10 |      0 | 14.2 |   64.6 | false
+  da     |  5mm, 30°  |  49856 |   212 |   51507 |  3 |      0 | 17.5 |   26.7 | false
+  áo0    |  5mm, 15°  |   6824 |  1559 |   59668 |  7 |      2 |  1.8 |   44.2 | false
+  áo0    |  2mm,  5°  |   6824 |  3954 |  307320 | 12 |     49 |  1.7 |  476.8 | false
+  áo0    |  1mm,  2°  |   6824 |  6001 | 1118001 | 13 |    399 |  1.6 | 2696.2 | false
+  áo0    | 10mm, 15°  |   6824 |  1019 |   18212 |  6 |      0 |  1.6 |   12.8 | false
+  áo0    |  5mm, 30°  |   6824 |  1142 |   47177 |  8 |     19 |  1.5 |   43.0 | false
+- tach_mat_muon::d_antonia_that_mat_ve_muon_bang_bang_bam_sau: QUA (241 s; 3 bài khác của tệp bị lọc vì không #[ignore]).
+  [THAT] mở sẵn Tách: (56680, 819614); bấm Tách sau khi mặt về: (56680, 819614) -> giống nhau.
+- toc_xuyen_than::toc_khong_xuyen_than_khi_cu_dong: TRƯỢT (được phép; assert tests/toc_xuyen_than.rs:184 "đỉnh tóc sâu > 3 mm trong thân").
+  Tổng đỉnh xuyên ≈ 640 trên 6 kiểu tóc (sinh_dai_thang 165, sinh_mai_ngang 147, sinh_ngang_cam 126, voluminous_long_ponytail 90,
+  sinh_dai_song 89, white_hair 22, sinh_bui_cao ~0), toàn ở tư thế chạy (chay#0..#3). Sâu nhất 58,2 mm (sinh_mai_ngang, chay#3, gần shoulder.L).
+
+CẢNH BÁO BIÊN DỊCH: chỉ 1 đã biết (xuong-bang tests/kiem_gd_3_5.rs:63:13 biến không cần mut). Cảnh báo mới: 0.
+
+TỆP .rs > 300 DÒNG (chia/bang/app src+tests, ghep, toc/day_nhanh):
+  crates/xuong-app/tests/do_lot.rs = 305
+  crates/xuong-app/tests/mat_mi.rs = 309
+  (lượt 1 báo "không có"; hai tệp này vượt luật cỡ tệp 300 dòng)

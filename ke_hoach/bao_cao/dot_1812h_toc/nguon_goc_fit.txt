@@ -1,0 +1,58 @@
+NGUON GOC FIT TOC/DO (CharMorph + MakeHuman). Don vi base.obj = dm (y -8.45..8.50). Ma CharMorph goc: D:\single-person-v4\nhan_vat_A\charmorph\tai\CharMorph\lib\ (goi la CM/). newcharmorph/ chi la ban viet lai.
+== 1. CharMorph
+1a. Binding (CM/lib/fit_calc.py). Mac dinh SOFT (CM/assets.py:75-78), 3 buoc, tat ca la "dinh tai san -> dinh nhan vat":
+  - kd (fit_calc:170-183): 16 dinh nhan vat gan nhat (kd.find_n, n=16); w = (1 - d/dmax)/max(d,1e-30). Neu d<1e-15 thi w=1e30 (trung dinh).
+  - direct (186-201): BVH find_nearest_range ban kinh 0.75*d_min; moi mat gan lay trong so trong-tam-giac (poly_3d_calc) * (1-fd/bdist)/fd, lay max.
+  - reverse (203-221, goi tu 346): moi dinh nhan vat trong revset tim mat tai san gan nhat trong dthresh=min(maxdist,0.125) (dist_thresh=0.125, :28);
+    cong w = baryc*(1-fd/dthresh)/fd cho 3 dinh mat tai san (chi neu dist_asset[vi]>fd).
+  - Bo trong so < max/32 (:48-63), CHUAN HOA tong =1 (:66-71). Bien dang HARD (230-267): BVH diem gan nhat+baryc*1/d, roi kd range 1.5d, toi da 24.
+  - Tuong ung: ban kinh la theo khoang cach tuong doi (maxdist cua 16 gan nhat), khong co hang so mm; chi nguong 0.125 (don vi mesh) cho buoc reverse.
+1b. Vi tri moi = vi tri cu + Σ w_i * delta_i (fitting.py:376-377: verts = binding.fit(diff) + afd.geom.verts; fit_calc.py:40-45 numpy.add.reduceat).
+  delta = dinh nhan vat da morph - dinh nhan vat co so (morpher_cores.py:107 get_diff). CHI CONG DO DOI, KHONG xoay/co theo khung cuc bo.
+  Dieu kien: tai san phai dat dung tren than "co so" (basis) truoc; sau do morph than keo tai san theo. Co "fold" (fit_calc:358-361, charlib:332) = luoi
+  trung gian + morph rieng cho tai san (wmorph) neu tai san khong khop than co so.
+1c. Toc CharMorph = HE HAT Blender (particle hair_keys), khong phai dai bang. hair.py:27-49 doc co_local tung khoa (bo khoa goc);
+  hair.py:100-110 HairData.get_morphed: result[1:] = binding.fit(diff) + data; binding tinh bang calc_binding_hair (fit_calc:366-367 = CUNG bo SOFT
+  nhung KHONG co buoc reverse) cho tung diem soi len luoi nhan vat. Khoa goc giu nguyen (hair.py:89) roi connect_hair (96) de goc bam da. Khi co xuong:
+  diff lay tu luoi da pose (hair.py:148-169). Tat modifier SHRINKWRAP khi fit (hair.py:180).
+1d. Chong xuyen: KHONG day ra tu dong. Chi co (i) mat na an da duoi do: fitting.py:85-128 calculate_mask: dinh nhan vat cach tai san <1 mm
+  (find_nearest 0.001) hoac bi 26 tia ban tu hop bao bi chan >=1 tia boi tai san (it nhat 2 tia khong chan thi bo), co thu hep 1 vong (63-70);
+  gan MASK modifier dao nhom (131-142); mac dinh COMB (assets.py:88). (ii) Soft doc ghi "co the xuyen nhieu hon" (assets.py:79).
+== 2. MakeHuman .mhclo
+2a. Dong verts 9 so (mhclo.py:48-57, 66-67): P = w1*B[i]+w2*B[j]+w3*B[k] + (d1*sx, d2*sy, d3*sz), B = base.obj (than ca nhan). Dong 1 so = copy dinh i.
+  x_scale a b D: sx = |B[a].x - B[b].x| / D (mhclo.py:63-64; D = khoang cach trong than tac gia). Tuc sx = (khoang cach hien tai)/(khoang cach luc tao). Truc thieu -> 1.
+  long01: x_scale 5399-11998 (be rong dau/than), z_scale 962-5320 (chieu sau), y_scale 791-881 (chieu cao) - xem long01.mhclo:24-26.
+  Doc xac nhan: https://static.makehumancommunity.org/oldsite/documentation/file_formats_and_extensions.html (offset duoc nhan he so theo x/y/z_scale; chua noi ro truc-nao-dong-nao, mapping x,y,z la suy ra tu mhclo.py).
+  Doc tham khao: https://static.makehumancommunity.org/assets/creatingassets/makeclothes/introduction.html
+  Vi sao di theo than: vi tri = noi suy trong tam giac than + offset co theo khoang cach => doi than thi tam giac dich, offset gian theo ti le.
+  CUNG MOT co che voi CharMorph (bam vao dinh than), nhung MakeHuman ngoai suy (|w| sum toi 7.6, long01) nen nhom "cung" be ra khi than doi (mhclo_cung.py:1-6).
+2b. Toc dai gan vao DINH NAO (script _log/dot_1812h/toc_dat/dem_tham_chieu.py, y<6.15 = duoi cam; joint-neck y=5.89):
+  long01 (system_toc, 3239 dinh): 68.8% co >=1 neo y<6.15; 60.7% ca 3 neo y<6.15; neo y[0,4)=33.3% (nguc/lung), [4,5)=8.1%, [5,6.15)=23.7% (vai/co), >=6.15 chi 34.9%.
+    Toc dai den y=0.94 (p5 1.26) trong khi neo thap nhat y=2.01 => cai duoi duoc ngoai suy/offset ra khoi vai-lung.
+  ponytail01: 28.4% (neo thap nhat y=4.47); bob01: 2.1%; short02: 0%. Toc ngan chi bam dau.
+  => Toc dai bam NGUC/LUNG/VAI cua than mau, nen khi dau-than khac hinh no keo theo than, khong theo dau. Muon xoay theo dau: tach nhom theo y neo.
+2c. Phan phuong phap cua ban: mhclo_cung.py (than tac gia, hoi quy 3 neo) la cach da ra; moc_dau_mau.py da xuat: y_cat_co, hop_dau, cam, dinh, tam_dau,
+  tam mat (helper/joint-l/r-eye), helper-hair (dai giua tran, mep p02) -> ghi JSON <ra.json> (khong chay lai).
+== 3. models/E4/wrap (D:\single-person-v4\models\E4\wrap)
+  Khong co README; dau/ gom luoi.py (topo tu giac, ke dinh), canh_clone.py, lam_muot.py, test_*.py; xoa_giao/giao_tam_giac.py (Moller, numba).
+  canh_clone.py: umeyama(P,Q)->(s,R,t) dong dang; icp cat tia (cKDTree); affine_nhe (ICP affine, gioi han co gian +-8%); tron_hai (LBS 2 khop dau/than);
+  phong_so. lam_muot.py: taubin; bien_dang = tim truong dich tron nhat min||L^2 U||^2 + w||U[ci]-D||^2 (biharmonic, rang buoc mem, splu); go_gap.
+  Phu thuoc: scipy (cKDTree, sparse, splu) trong dau/*; numba trong xoa_giao. May nay CHI numpy+PIL => KHONG chay duoc nguyen ban.
+  KHONG co RBF, khong co mốc. Dung duoc y tuong: ICP affine + bien_dang (truong dich tron) de boc dau base.obj len Antonia, nhung phai viet lai
+  khong scipy (numpy.linalg.solve cho RBF vai tram mốc nhanh hon splu tren 19k dinh).
+== 4. base.obj (hm08, 19158 dinh, dm) nhom joint (script joint_base.py cung thu muc):
+  joint-pelvis (0,.727,.145); spine-4 (0,1.187,-.096); spine-3 (0,1.867,.149); spine-2 (0,2.797,.259); spine-1 (0,4.329,-.071)
+  joint-l-clavicle (.266,5.191,.694); joint-l-shoulder (1.677,5.246,.146) (r: x doi dau); joint-neck (0,5.890,.068)
+  joint-jaw (0,6.191,1.425); joint-head (0,6.975,.161); joint-head-2 (dinh dau 0,8.404,.082); joint-l-eye (.308,7.284,1.245) (r: -.308); eye-target (.317,7.295,1.618)
+  Ung VRM: Hips~pelvis, Spine~spine-4/3, Chest~spine-2, UpperChest~spine-1, Neck~joint-neck, Head~joint-head, LeftShoulder~clavicle, LeftUpperArm~shoulder, mat~joint-l/r-eye.
+  (Dinh hm08 co nhom khac: helper-hair, helper-l/r-eye. Tam tinh trung binh dinh nhom, khong phai khop thuc.)
+== 5. Nganh (tim mang)
+  - Wrap/lattice/RBF warp (Faceform Wrap + lattice): https://3dscanstore.com/blog/Realtime-Hair-Transfer
+  - Fit tung mesh toc voi khoang cach co dinh cach da, khong shrinkwrap (shrinkwrap lam dep toc, dinh mai vao mat): https://superhivemarket.com/products/hairfit/docs , https://superhivemarket.com/products/radhair-fit/docs
+  - Maya/Houdini Transfer Groom (khac topo): https://help.autodesk.com/cloudhelp/2022/ENU/Maya-CharEffEnvBuild/files/GUID-0F5E5E1D-2C1A-4B16-A402-76F9EAA3FB03.htm , https://www.sidefx.com/tutorials/hair-transfer/
+  - Hoc thuat: RBF 2D/harmonic don goc toc: https://arxiv.org/html/2507.12168v2 ; Pixar wig refit: https://graphics.pixar.com/library/InsideOut2WigRefit/paper.pdf
+== CHUA KIEM
+  - Mapping chinh xac x/y/z_scale -> d1/d2/d3 trong MakeHuman goc (chi co mhclo.py cua xuong; tai lieu chinh thuc khong noi ro; chua doc proxy.py MakeHuman).
+  - Toc ngan CharMorph chay thuc te co dung 'fold' khong; chua doc fold.npz.
+  - "neo y thap" chua phan biet nhom co / vai / lung bang ten nhom base.obj (moi dem theo y).
+  - E4/wrap chua chay thu; chua do chat luong tren Antonia.

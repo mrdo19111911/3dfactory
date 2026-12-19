@@ -1,0 +1,13 @@
+# Đều: chỉ ánh sáng môi trường, không đèn hướng nào → không bóng đổ.
+ten = "Đều"
+thu_tu = 1
+moi_truong = 1.0
+
+# Tham số tự vẽ: thanh trượt trong app chỉnh các khoá trên (giá trị chỉnh lưu ở dự án, không ghi vào tệp này).
+
+[[tham_so]]
+khoa = "moi_truong"
+ten = "Độ sáng"
+min = 0.0
+max = 2.0
+buoc = 0.05

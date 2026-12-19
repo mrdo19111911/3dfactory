@@ -1,0 +1,32 @@
+id = "TOC-0.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-lo-xo",
+  "chuong trinh do tam ngoai crate (scratchpad/do_toc): cha truoc con, do dai dot",
+]
+
+[so_do]
+test_result_gia = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+test_result_khac = ["do_dai: ok. 3 passed", "verlet: ok. 5 passed"]
+so_khop = 10
+so_xuong_khung_gia = 11   # goc + 10 hat
+cha_truoc_con = true
+lech_do_dai_dot_max_m = 1.86e-8   # dot 5 cm
+file_dai_nhat_dong = 112   # src/gia.rs
+hashmap_todo_unimplemented = 0
+phu_thuoc = ["xuong-kieu", "xuong-va-cham"]
+
+[ly_do]
+text = """
+kieu.rs pub use KhopLoXo/ChuoiLoXo tu xuong-kieu, dinh nghia TrangThaiLoXo, DongHo (+ NghiKhop, DT_CHUAN).
+Du module: verlet, do_dai, va_cham_khop, xoay, dong_ho, buoc. Test gia dung chuoi 10 hat, cha truoc con,
+moi dot dung 5 cm, duoi khop j = dau khop j+1. lib.rs chi //! + pub mod.
+"""
+
+[ghi_chu]
+text = """
+`buoc::buoc` them tham so `mt: &mut [Mat4]` so voi ke hoach (ghi ro trong doc) - TOC-2.6 va noi goi phai theo.
+gia.rs dung FK tam `nghi_cuc_bo_gia`/`the_gioi_gia` vi luc viet loi con todo!; nay xuong-kieu da xong,
+nen chuyen sang ban loi de tranh hai FK lech nhau.
+"""

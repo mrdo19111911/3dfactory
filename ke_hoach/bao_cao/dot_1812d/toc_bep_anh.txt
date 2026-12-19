@@ -1,0 +1,34 @@
+TÓC BẸP — ẢNH ĐỐI CHIẾU (bản target/release/xuong-app-1812e.exe, cửa sổ ẩn ngoài màn hình, 1280x1900)
+KẾT LUẬN: lỗi trong ảnh người dùng tái hiện ĐÚNG ở kiểu sinh_dai_thang + Chân tóc +40: chân tóc lùi cao, thái dương trần, trán rộng.
+Ở mức 0 hầu hết kiểu nhìn bình thường; ở +40 MỌI kiểu đều lộ trán/thái dương (lỗi nằm ở thanh Chân tóc, không riêng kiểu nào).
+Lưu ý: ảnh nhìn "bẹp đỉnh" chủ yếu do góc trước + tóc bị nâng; ở góc bên đỉnh vẫn tròn (xem hạn chế).
+
+BẢO VỆ TỰ LƯU: tiến trình thử đặt USERPROFILE=HOME=_log/dot_1812f/toc_bep/nha_thu (tu_luu.rs đọc USERPROFILE trước) và giữ
+LOCALAPPDATA/APPDATA thật (không thì cache shader NVIDIA dựng lại, app treo >6 phút; đã tự kill tiến trình thử 27996 đó).
+Trước: 20 tệp ~/.xuong/tu_luu, chép dự phòng cp -n vào tu_luu_sao_luu/ (20 tệp). Sau: tệp thật của người dùng
+KHÔNG mất nhờ tôi (0 tệp thiếu trong bản sao); 4 tệp cũ nhất bị đẩy khỏi thư mục thật bởi CHÍNH app 44904 của người dùng
+(tự lưu mỗi phút, tối đa 20) — đã có trong tu_luu_sao_luu/. du_an/: không đổi. Danh sách: tu_luu_truoc.txt / tu_luu_sau.txt.
+
+KIỂU TÓC (7): sinh_dai_thang, sinh_dai_song, sinh_bui_cao, sinh_mai_ngang, sinh_ngang_cam (sinh mã) + 2 kiểu nạp tệp
+GLB: "Tóc trắng xoã lệch" (mot_ben), "Tóc đuôi ngựa dài" (duoi_ngua). Mỗi kiểu 4 ảnh: m0/m40 × trước/bên.
+Mỗi lần chạy: Bộ công sở trước ảnh, không Cởi hết.
+
+BẢNG (nhận xét thật từ ảnh cắt đầu cat_<kiểu>.png: trên = trước m0 | m40, dưới = bên m0 | m40)
+dai_thang  m0 trước: ngôi giữa, tóc phủ trán 1 phần, chân tóc ~ngang đỉnh lông mày+, thái dương có tóc, không lộ da đầu. OK
+dai_thang  m40 trước: chân tóc lùi ~1/3 trán, trán + thái dương trần, tóc mỏng ở đỉnh. GIỐNG ẢNH NGƯỜI DÙNG NHẤT
+dai_thang  bên m0/m40: đỉnh tròn, dày; m40 mép trước tóc lùi, hở thái dương (mép gãy góc nhẹ). Tay che một phần
+dai_song   m0 trước: có miếng da hở nhỏ ngay ngôi, còn lại ổn. m40 trước: trán rộng, thái dương trần. Bên: tròn; m40 hở thái dương
+bui_cao    m0 trước: ôm sát trán, ổn. m40 trước: trán cao hơn, thái dương hơi trần. Bên: búi + đỉnh tròn, ổn cả hai (có mép tóc sau tai rõ)
+mai_ngang  m0 trước: mái ngang che trán, ổn. m40 trước: MẤT mái, trán trần hết, đỉnh mỏng. Bên m40: mép trước gãy bậc, hở
+ngang_cam  m0 trước: ngôi lệch, tóc phủ thái dương, ổn. m40 trước: trán/thái dương trần. Bên: tròn
+mot_ben    (GLB) m0 trước: phủ kín đỉnh, ổn. m40 trước: trán trần rõ, tóc dày vẫn bao đầu. Bên m40: thấy mép tóc rời trán
+duoi_ngua  (GLB) m0 trước: phủ kín. m40: trán/thái dương trần. Bên: đỉnh cao tròn, ổn
+
+KIỂU BẸP NGAY Ở MỨC 0: không thấy kiểu nào bẹp rõ ở m0 (nhỏ: dai_song có mảng da ở ngôi; dai_thang chân tóc hơi cao).
+ẢNH TIÊU BIỂU (mở bằng Read), thư mục D:\single-person-v4\xuong\_log\dot_1812f\toc_bep\:
+ 1. cat_dai_thang.png   2. cat_mai_ngang.png   3. cat_dai_song.png   4. cat_ngang_cam.png   5. cat_mot_ben.png
+ + gốc: dai_thang_m40_truoc.png (1280x1900 toàn màn hình, dai_thang_m0_truoc.png để so)
+
+CHƯA CHỤP / HẠN CHẾ: (a) góc bên bị cánh tay giơ che mặt và một phần chân tóc; không thấy nút xoay hay lại gần đầu nên
+đỉnh đầu khi nhìn từ trên/độ dày lớp tóc sát da chỉ ước theo hình bên; "không rõ" độ mỏng thật. (b) Góc Sau chưa chụp (không yêu cầu).
+(c) Không chụp mức -20/+20. Tập lệnh: chay.sh, kb_*.txt, log run_kb_*.log (cùng thư mục).

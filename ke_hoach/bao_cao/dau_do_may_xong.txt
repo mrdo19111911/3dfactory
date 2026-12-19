@@ -1,0 +1,45 @@
+DAT (7/7 mục; còn 1 test cũ mâu thuẫn với áo mới, cần người quyết — xem TEST)
+Exe: target/release/xuong-app-may.exe (01:09 17/12; mã không đổi từ lúc dựng). Ảnh: kiem/anh_moi/giao_dien_2026-12-15/dot6/do_may/ ; log: thư mục con _thu/ (viết tắt T/).
+
+MỤC TIÊU
+1. Lên người sạch: ĐẠT. Đứng giống cột phải ảnh mẫu; ngồi, đi, Chân dài 100 %, Hông 100 % không rách, không lộ chân trần. (Tôi tự so bằng mắt, không có số.)
+2. Đổi cùng khung: ĐẠT. Dữ liệu thật, 150 khung kéo Chân dài: 12 dáng (Công sở), 8 dáng (Đồ chiến), khung nào thân đổi thì áo và giày cũng đổi. Log T/test_that2.log.
+3. Không giật: ĐẠT. Kéo Công sở + tóc, đo xen kẽ cùng máy, khung dài nhất mỗi 2 giây:
+     bản 1612e: p95 42 ms, 3/3 lượt có khung 42–43 ms. Bản mới: p95 25 ms qua 7 lượt; từng lượt 39, 25, 17, 22, 17, 17, 25.
+     Một lượt (lượt đầu) vẫn có 1 khung 39 ms, lúc đó không có tính áo; chưa rõ vì sao.
+     Không tóc: p95 45 -> 21 ms. Mặc Công sở 2,2 -> 0,3–0,4 giây; mặc Đồ chiến 4,5 -> 0,2–0,3 giây.
+     RAM đỉnh giảm: Công sở 524–526 -> 445–446 MB; Công sở + tóc 527–529 -> 429–462 MB; Đồ chiến 387–399 -> 349–350 MB. Log T/giat_tong.txt, T/giat_7luot.txt.
+4. Ẩn da và móng: ĐẠT. Còn lại / đủ: Công sở da 41226/49856, móng 1760/1760 (găng hở ngón); Đồ chiến da 35308/49856, móng 1200/1760; mặc cả hai da 30658, móng 1200. Cởi hết trả đủ. Test soát TỪNG khung: da, móng, áo luôn đổi cùng nhau.
+5. Áo đung đưa: ĐẠT, không phải sửa xuat.py hay .gan. Xem 18 thời điểm (ngồi và đi bộ, trước và sau) không thấy lỗ da. Chỉ dựng lại sau khi thả thanh.
+     Lỗi có sẵn vẫn còn: quần đen lòi qua áo khoác đỏ khi cúi và khi bước. So với 1612e lúc ngồi thì nhẹ hơn nhiều (so_cu_moi_ao_dung_dua.png).
+6. Xuất tệp: ĐẠT. Đáy 0,00 mm ở cả GLB và VRM, hai bộ, dáng gốc và Chân dài 100 % (bản cũ Công sở -14,23 mm). Số tam giác da/móng đúng bằng phần còn vẽ. kiem-vrm 0 lỗi 0 cảnh báo. Ảnh vải trùng từng byte với tệp cũ (16/16, 9/9). Clip đi bộ chạy đúng, đọc bằng Blender. Trong clip đế Công sở lún sâu nhất 8,8 mm lúc đạp mũi chân.
+7. Đường lùi: ĐẠT. Công sở thiếu tệp và Đồ chiến có .gan hỏng đều lùi về cách cũ, có báo trong log, không sập. Hai dự án cũ (ao_congso, ao_chien) mở được, dùng đồ mới. Thân mở từ GLB mặc được bằng cách cũ, log mặc đồ trùng hệt 1612e.
+     CẢNH BÁO (có sẵn): thân từ GLB + Đồ chiến thì áo rách, tất bị loại, thân LỘ ra vì không có đồ lót. Nên chặn hoặc sửa trước khi cho dùng.
+
+TEST (lượt 2, profile thu; T/test_*2.log)
+- xuong-vai 156/0, xuong-ve 268/0, xuong-xuat 58/0, xuong-app 333 qua / 3 trượt.
+- 2 trượt sẵn: kich_ban gd_8_1, kiem_gd_8_1 anh_chuan.
+- 1 trượt MỚI: do_lot.rs khong_lot_ra_sau_ao, "lót bị bỏ quá nhiều": Đồ chiến 1787 (mốc 2083), Công sở 1312 (mốc 1492), ngưỡng 90 %. Mốc đo với áo cũ bị méo; áo mới ôm kín hơn nên che thêm lót. Không báo lót lòi ra ngoài áo. Tôi KHÔNG đổi test. Cần quyết: đo lại mốc theo áo mới hay không.
+- Test mới: tests/do_may_canh.rs (chạy thường), tests/do_may_that.rs (3 bài dữ liệu thật, --ignored, 3/3 qua). Các bài --ignored khác về đồ đều qua.
+
+TỆP ĐÃ SỬA (sao lưu: giao_dien_sao_luu_2026-12-15/do_may/). Mọi tệp <= 279 dòng, hàm <= 72 dòng.
+- xuong-vai: src/kieu.rs, src/do_may.rs, tests/do_may.rs
+- xuong-app/src: canh, canh_luoi, kieu_ghep, ung_dung_gui, ung_dung_ao_song, ung_dung_ghep; ghep/{vai_that, vai_glb, toc_vai, mat_mi, xuat_mat, do_lot}
+- Ngoài danh sách giữ, sửa tối thiểu: ghep/mod.rs (1 dòng), ghep/xuat.rs (hàm nang, +8 dòng)
+- Test cũ chỉ đổi kiểu dữ liệu (.into()): tests/mau_ao.rs, tests/xuat_mau_ao.rs
+- Khác kế hoạch: khi xuất, nâng người theo đáy thật của phần còn vẽ, không theo de_giay (theo de_giay lệch 2,23 mm). Vì vậy CheDa không có trường de_giay.
+
+ẢNH ĐÁNG XEM: dung_congso_1truoc.png, dung_chien_1truoc.png, chan100_congso_1truoc.png, can_gang_chien_1.png, so_cu_moi_ao_dung_dua.png, xuat_glb_doc_bang_blender.png
+
+MÃ THÀNH THỪA (chỉ liệt kê, CHƯA xoá; vẫn cần cho mục 7)
+- 33 tệp (4.582 dòng) của xuong-vai/src chỉ mac_nghi / theo_dang dùng, cùng 54 tệp test (danh sách: nghien_cuu/do_theo_than_goc/KET_QUA.md)
+- vai_that.rs: nap, mac_tu_tep, KcNho, con_dung, mac_goc
+
+CHƯA CHẮC
+- Công sở: vài chấm màu da rất nhỏ ở nếp giữa các ngón găng; vạt áo khoác trước bị đùi hất lên khi bước.
+- Đồ chiến nay 12 mảnh, cách cũ 13.
+- Phần lớn ảnh 3 mặt chụp bằng bản thử trước bản cuối; sau đó chỉ đổi phần xuất tệp và test. Ảnh đứng của bản cuối (T/duan_*.png) trông giống.
+
+CẦN NGƯỜI DÙNG CHO PHÉP XOÁ
+- Ảnh trái luật "mặc đủ đồ", tôi lỡ chụp khi thử mục 7: T/glb_chien_1truoc.png, glb_chien_2ben.png, glb_chien_3sau.png, L_glb7.png. Thêm T/_thu/glb_congso_mo.png, glb_chien_mo.png: chưa mở xem, là thân trước khi mặc đồ.
+- Nháp: cả thư mục _thu/ (405 MB). Riêng _thu/goc_thieu/ chứa liên kết cứng tới dữ liệu thật: KHÔNG ghi vào các tệp trong đó.

@@ -1,0 +1,50 @@
+A3 — BẢNG MÀU ĐỌC TỪ GÓI: XONG (2026-12-17)
+
+TỆP TẠO MỚI
+- crates/xuong-app/goi_mac_dinh/mau/{da,mat,may,moi,mong,nguc,toc,do_lot}/goi.toml — 8 gói, đúng tên/RGB/thứ tự 8 hằng cũ.
+- crates/xuong-app/tests/goi_mau.rs — 5 test (mốc 1712f, lỗi, 3 ca lúc chạy).
+
+TỆP SỬA (sao lưu ở ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_a/, cp -n: tệp đã có bản sao lưu cũ hơn thì giữ bản cũ)
+- xuong-app: src/goi/mau.rs (viết lại), src/ung_dung_xem.rs (+2 dòng), tests/chup_mat.rs.
+- xuong-bang: src/ngoai_hinh.rs, ngoai_hinh_bang.rs, chon_toc.rs, do_lot.rs, kieu_xem.rs, gia.rs, tao_than.rs (1 dòng),
+  bo_cuc.rs (1 dòng), vung_da.rs (chỉ chú thích); tests/mau_rgb.rs, ngoai_hinh.rs, mau_toc.rs.
+
+KIỂU MỚI VÀ ĐƯỜNG ĐI
+- xuong_bang::ngoai_hinh::BangMau { da, mat, may, moi, mong, nguc, toc, do_lot: Vec<OMau> }, OMau = (String, [f32;3]),
+  SO_O_TOI_DA = 24. Nằm trong trạng thái xem: XemTaoThan.bang_mau: Arc<BangMau> (Default = mọi bảng rỗng).
+- Đường đi: tệp gói → goi::mau::doc → Kho<GoiMau> → ap() dựng goi.mau.chup: Arc<BangMau> → dong_bo_xem() mỗi khung gán
+  Arc::clone vào xem.tao_than.bang_mau → ngoai_hinh_bang::ve(.., &xem.bang_mau, ..) (6 hàng), chon_toc.ve_mau(.., &bang_mau.toc, ..),
+  do_lot::ve đọc xem.tao_than.bang_mau.do_lot. Không đụng các nơi thay cả khối `xem`.
+- Bảng chọn ở phần Màu sắc: 8 ô một dòng (24 ô = 3 dòng); màu tóc, đồ lót vốn dùng horizontal_wrapped. KHOA_MAU (ViTri đồ lót)
+  mở rộng thành 24 khoá lot_mau_0..23. Bảng rỗng (chỉ khi app chưa gán) → ô màu không mở được bảng chọn, như hàng Răng.
+- gia::bang_mau() = danh sách giả đúng 8 bảng hôm nay; gia::tao_than() có sẵn bảng này.
+
+HẰNG MẶC ĐỊNH CÓ TÊN (không phụ thuộc gói)
+- ngoai_hinh.rs: DA_MAC_DINH (=DA_SAN[1]), MAT_MAC_DINH (=MAT_SAN[0]), LONG_MAY_MAC_DINH (=MAY_SAN[1]),
+  TOC_MAC_DINH (=TOC_SAN[1], màu khởi đầu của "Tự chọn…" khi tóc theo màu gốc).
+- do_lot.rs: MAU_LOT_MAC_DINH (=MAU_SAN[0]).
+- Đã gỡ DA_SAN, MAT_SAN, MAY_SAN, MOI_SAN, MONG_SAN, NGUC_SAN, TOC_SAN, MAU_SAN và kiểu MauSan.
+
+HÀM ĐỌC (goi/mau.rs): mã ngoài 8 mã → lỗi; 0 hoặc >24 ô; khoá lạ (deny_unknown_fields); tên 1–40 ký tự (mau[i]: …);
+rgb đọc Vec<f32>, đúng 3 số hữu hạn 0..1 (khoá mau[i].rgb); gói da: ô ngoài trong_vung_da → cả gói lỗi. Lỗi một dòng.
+
+TEST
+- cargo test --offline -p xuong-bang --profile thu: 172 qua, 0 trượt, 1 bỏ qua (có sẵn).
+- cargo check --offline -p xuong-app --profile thu --tests: sạch, không cảnh báo mới.
+- cargo test --offline -p xuong-app --profile thu --lib --test goi_mau --test goi_luc_chay --test goi_anh_sang --test ngoai_hinh
+  --test mau_toc: lib 20 qua (1 bỏ qua, có danh_sach_nhung_khop_thu_muc), goi_mau 5, goi_luc_chay 5, goi_anh_sang 3, ngoai_hinh 4,
+  mau_toc 2 — 0 trượt.
+- mac_dinh_trung_moc_1712f: 8 gói nhúng, danh sách giả của gia.rs và 5 hằng mặc định trùng mốc chép tay từng bit (to_bits).
+- Cảnh báo `mut` thừa ở xuong-bang/tests/kiem_gd_3_5.rs có từ trước, không phải tệp của A3.
+
+CHỈ SỬA CHO BIÊN DỊCH, CHƯA CHẠY
+- xuong-app/tests/chup_mat.rs (chụp ảnh, --ignored): nay lấy màu mắt/da/móng từ TrangThai::nhung().chup (gói nhúng), cùng chỉ số
+  như cũ (mat[i], da[i], mong[1]) → cùng giá trị.
+
+HIỂN THỊ KHÁC HÔM NAY
+- Không có khi dùng gói mặc định. Giữ nguyên chủ ý cũ: hàng "Màu tóc" ở phần Màu sắc (ngoai_hinh_bang.rs) vẫn dùng bảng lông mày
+  (gói `may`), và khi tóc theo kiểu tóc thì ô màu hiện LONG_MAY_MAC_DINH (như MAY_SAN[1] cũ). Có thể là lỗi cũ (nên dùng gói
+  `toc`?) — cần người dùng quyết; chưa đổi.
+
+CHƯA LÀM / CHƯA KIỂM
+- Chưa chạy toàn bộ test xuong-app, chưa chạy kịch bản/ảnh (đúng luật). Chưa kiểm bằng mắt bảng 24 ô (chỉ test logic).

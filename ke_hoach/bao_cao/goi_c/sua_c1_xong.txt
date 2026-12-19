@@ -1,0 +1,52 @@
+SỬA GOM C1 — xong, 2026-12-18. Sao lưu trước khi sửa: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_c4/ (9 tệp).
+
+[1]+[3] doi_nguon (crates/xuong-app/src/ung_dung_mo.rs:76-98):
+  - :76 `self.cong_cu.nguon_da_doi();` (đầu hàm, hàm do C2 thêm).
+  - :77 gán `self.du_an = take(&mut n.du_an)` TRƯỚC `noi_goi` ⇒ `toc::chep` chép tóc theo ghi đè của dự án MỚI; bỏ
+    `let du_an`/`self.du_an = du_an` cũ.
+  - :98 `self.tham_so_nguon_moi()` trước `gui_tho`. Hàm mới goi/tham_so.rs:119: đặt lại `da_ap` (tham_so = của dự án mới,
+    toc/den = rỗng), `anh_sang::ap` (đèn theo dự án mới), rồi `nhip_tham_so` ⇒ đổ lại ngay cả hai bảng.
+  - Mở dự án (`UngDungXuong::mo`) không dựng lại `xem` nên không mất thanh; có test.
+  Test: tham_so_goi.rs `doi_nguon_va_mo_du_an_giu_thanh_ap_ghi_de_moi` (ngay sau doi_nguon, chưa nhịp nào: 4+3 thanh,
+  ghi đè cũ không áp cho tóc lẫn đèn; nguồn mới có ghi đè ⇒ áp ngay; mở tệp A, B, B, A ⇒ thanh đủ, giá trị đúng).
+
+[2] Hiệu năng khi kéo:
+  - goi/tham_so.rs:39 `cua_loai` (dải khoá "<loai>/…", không cấp phát); `nhip_tham_so` (:94) so riêng "toc" và "anh_sang",
+    chỉ gọi `toc::ap` / `anh_sang::ap` của loại có đổi.
+  - goi/toc.rs:27 cache `da_ghi_de` (mã → (ghi đè đã dùng, bản kết quả)); `chep` (:62) gói có ghi đè không đổi ⇒ dùng lại,
+    không `lay_voi`; cache xoá khi kho đổi (`nhip`, :56). So `kieu` bằng khoá ĐỌC; danh mục ảnh chỉ dựng lại khi (mã, tên)
+    khác `xem.chon_toc.kieu` (:87); khoá ghi chỉ cho `mem::replace` (:91), vec cũ huỷ sau khi nhả khoá.
+  - `ghi_de` nay nhận `rieng` (= cua_goi); `cua_goi` trả rỗng ngay khi bảng rỗng ⇒ không ghi đè: đúng đường `lay` cũ.
+  Test: `keo_den_khong_ap_lai_toc_va_nguoc_lai` (dấu quan sát trong DsGoi còn nguyên khi kéo đèn; mất khi kéo tóc; đèn
+  đặt tay còn nguyên khi kéo tóc); các test cũ (chinh_toc_hoan_tac_lam_lai, nap_nong_…, goi_toc…) vẫn qua.
+
+[5] crates/xuong-bang/src/tham_so.rs:29-33 nấc tính bằng f64; :86-92 giá trị mới cách mac_dinh ≤ buoc/1000 (không buoc:
+  bằng đúng) ⇒ `moi: None`; phát khi `moi != gia_tri` (không phát lệnh rỗng None→None); :99-100 ô bật-tắt về mặc định ⇒ None.
+  Ghi chú: riêng f64 vẫn chưa cho đúng bit -1.35 ở ca y_ngon (nấc f64 -1.34999996 làm tròn f32 thành -1.3499999); luật
+  1/1000 buoc lo phần "hết in đậm".
+  Test: xuong-bang/tests/tham_so.rs `keo_ve_mac_dinh_phat_none`; `bat_tat_phat_1_hoac_0` sửa kỳ vọng (bật lại = mặc định ⇒ None).
+
+[6] crates/xuong-goi/src/tham_so.rs:62-63,72 `chi_so`: đoạn có số 0 đầu thừa không phải chỉ số ⇒ "không dẫn tới".
+  Test: `chi_so_co_so_0_dau_thua_la_loi` (song.00, song.01, den.00.cuong_do; song.0 vẫn được).
+
+[9] crates/xuong-goi/src/tham_so.rs:165-178 `impl ThamSo { pub fn kep(&self, v: f32) -> Option<f32> }`; `lay_voi` (:192)
+  và app `xem_cua` (goi/tham_so.rs:66) cùng dùng; bỏ `kep` riêng + test `kep_nhu_kho` của app. Test: `tham_so_kep`.
+
+[11] Test thêm: 3 test app ở trên + `kho_lay_trung_ham_doc_tung_bit` (8 gói nhúng: `Kho::lay` == hàm đọc gọi thẳng, so
+  bit f32 của gói đèn, Debug khứ hồi cho gói tóc); xuong-goi `chu_tham_so_khong_phai_khoa_goc_di_duong_nguyen_van`
+  (chú thích / chuỗi ⇒ dữ liệu y như, không tham số; bảng con có `tham_so`, lỗi hàm đọc, lỗi cú pháp ⇒ lời báo y như hàm
+  đọc kể cả số dòng); goi/tham_so.rs test đơn vị thêm phần `cua_loai`.
+
+test result (nguyên văn):
+  xuong-goi:  ok. 0 passed (lib) | ok. 12 passed; 0 failed; 1 ignored (kho) | ok. 9 passed (kho_luc_chay) | ok. 9 passed (tham_so) | ok. 0 passed (doc)
+  xuong-bang --test tham_so: test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+  xuong-app --lib: test result: ok. 22 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out
+  anh_sang: ok. 3 passed | goi_anh_sang: ok. 3 passed | goi_do: ok. 4 passed; 2 ignored | goi_luc_chay: ok. 8 passed
+  goi_mau: ok. 5 passed | goi_toc: ok. 5 passed; 1 ignored | tham_so_goi: ok. 10 passed; 0 failed
+
+Số dòng: xuong-goi/src/tham_so.rs 205; xuong-goi/tests/tham_so.rs 286; xuong-bang/src/tham_so.rs 110;
+xuong-bang/tests/tham_so.rs 216; xuong-app/src/goi/tham_so.rs 154; goi/toc.rs 104; goi/anh_sang.rs 127 (một dòng gọi
+ghi_de); ung_dung_mo.rs 144; tests/tham_so_goi.rs 298. Không đụng ghep/toc_that.rs.
+
+CẦN MAIN: không. (Ghi chú: lần biên dịch đầu lỗi ở cong_cu.rs:148 của C2, chờ 60 s thì hết.)
+Không sửa [4] [7] [8] [10].

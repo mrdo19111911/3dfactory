@@ -1,0 +1,84 @@
+TÓC BẸP / CHÂN TÓC CAO / THÁI DƯƠNG TRẦN — ĐIỀU TRA GỐC (18/12, chỉ đo, KHÔNG sửa mã sản phẩm)
+Đo: crates/xuong-toc/tests/dieu_tra_toc_bep.rs (#[ignore], chỉ in số; 12 s). Thân A mặc định (antonia_e, ThamSo::default).
+Đầu: cao (cằm→đỉnh) 232,5 mm; đường chân tóc giải phẫu ở giữa trán (CHAN_TOC 0° = 0,80) = −46,5 mm dưới đỉnh.
+Bản tự lưu của người dùng: toc = sinh_dai_thang, tham số mặc định, toc_nang_mm = +40 ⇒ ảnh = dòng "dai_thang +40" dưới đây.
+
+1. KẾT LUẬN
+TC1 "đỉnh đầu bẹp": LỖI THIẾT KẾ CỦA BỘ SINH, có sẵn ở m = 0, ở 4/5 kiểu sinh (ngang_cam, mai_ngang, dai_thang, dai_song).
+  - Mắt xích 1: sinh_soi.rs:164 — bề dày lớp của MỖI lọn tăng theo ĐỘ DÀI TỪ CHÂN: 1,5 mm ở chân → r.day sau 70 mm;
+    sinh_soi.rs:148 lọn bắt đầu cách da 1,5 mm; sinh_the.rs:14 mũ chân tóc cách da 1,5 mm.
+  - Mắt xích 2: ở đỉnh đầu không có lọn nào "đi qua", chỉ có CHÂN lọn: rẽ ngôi đẩy lọn sang ngang ngay (sinh_soi.rs:100–102).
+    Đếm đỉnh trong nón 25°: dai_thang = mũ 399 + thẻ hàng 0: 94, hàng 1: 9, hàng ≥ 2: 0 (ngang_cam 94/44/11, dai_song 82/38/7).
+  - Số: bề dày ĐỊNH ở đỉnh (sinh_soi.rs:73, phong × (0,55…1,05) + 2,5 mm) = 8,0–13,0 mm (dai_thang); đo được mặt ngoài tóc
+    − da theo tia p50 = 2,3 mm (p10 1,4). Ảnh chiếu trước: đỉnh tóc − đỉnh sọ ở x = 0 là +0 mm, còn ở x = ±32 là +10 mm,
+    x = ±64: +24…26 mm ⇒ hai bên dày (lọn đã đi > 70 mm), đỉnh chỉ 1,5 mm ⇒ bóng tóc phẳng ngang ở đỉnh, lõm ở đường ngôi.
+  - Bằng chứng quyết định: tăng "Độ phồng" (phong) KHÔNG cứu được đỉnh mà còn làm tệ hơn: dai_thang phong 0,010 → 0,030 →
+    0,050: đỉnh p50 2,3 → 2,6 → 3,5 mm; bóng ở x=0 vẫn +0, ở x = ±64 tăng +24 → +32…40 → +54 mm ⇒ chữ V, đỉnh càng "bẹp".
+  - Ai chọn: bước dốc 70 mm là chú thích sẵn trong sinh_soi.rs:162 (không có tài liệu lý do). Đây là lỗi thiết kế, không phải
+    do chặng sau: day_va_do (toc_that.rs:132) chỉ dời 15 đỉnh (p50 1,9 mm), số đo đỉnh trước/sau trùng nhau.
+TC2 "chân tóc lùi rất cao": DO THANH "Chân tóc" = +40 (thiết kế C-4), KHÔNG có ở m = 0 với kiểu sinh.
+  - m = 0: mép tóc trán (cột |x| = 16–20 mm) dai_thang −55,8 mm dưới đỉnh (tỉ lệ 0,760) = THẤP hơn đường giải phẫu 9 mm.
+    Mọi kiểu sinh ở m = 0: −46…−57 mm (0,75–0,79), mai_ngang (mái) −95. ⇒ ở 0 không lùi.
+  - m = +40: dai_thang −30,8 mm (0,867) = CAO hơn đường giải phẫu 15,7 mm; tóc lùi 25 mm (nang_chan.rs:50, w_cao < 1 ở trên).
+  - Gốc vì sao người dùng để +40: một số m DUY NHẤT cho mọi kiểu, mà mép trán tự nhiên của các kiểu lệch nhau 40–55 mm:
+    tóc tệp white −99,8 (0,570), ponytail −84,3 (0,637) vốn thấp (lý do thanh ra đời); +40 đúng cho ponytail (−46,3 ≈ giải
+    phẫu) nhưng đẩy kiểu sinh lên quá 16–20 mm. Đổi kiểu tóc thì m giữ nguyên ⇒ "đa phần" kiểu sinh đều lùi cao.
+TC3 "thái dương / trên tai trần, rèm thẳng đứng": PHẦN Ở m = 0 LÀ THIẾT KẾ, PHẦN NẶNG LÀ DO +40.
+  - m = 0: hàng tỉ lệ 0,72 (−65 mm), tóc phủ da từ x = 56 mm (sọ tới x = 76): đúng bảng CHAN_TOC sinh_dau.rs:10
+    (42°: 0,75; 56°: 0,66 ⇒ thái dương lõm) + luật "không rơi vào mặt" sinh_soi.rs:107–109 bẻ lọn trước sang ngang → rèm.
+  - m = +40: mép trong rèm ở hàng 0,72 lùi ra x = 68 (rèm chỉ còn 8 mm trước sọ); hàng 0,80: từ x = 4 (m=0) thành x = 60;
+    da trần cao nhất ở cột x = ±48: −64 → −37 mm. Gốc: w_pv = 1 tới 60°, về 0 ở 120° (nang_chan.rs:43) ⇒ cả thái dương
+    và trên tai (φ 45–100°) cũng bị kéo lên, không chỉ mép trán (hợp đồng C-4 chọn, GIAO_DIEN_CHAN_TOC.md).
+
+2. BẢNG (hình nghỉ cuối = sau nang_va_day; đỉnh = mặt ngoài−da p50 mm; bóng = đỉnh tóc − đỉnh sọ ở x=0 / x=±32;
+   trán = mép tóc |x|=16–20 mm so đỉnh (tỉ lệ); r.72 / r.80 = x mép trong tóc ở hàng 0,72 / 0,80 (sọ tới 76 / 68))
+ kiểu        m    đỉnh  bóng      trán           r.72 r.80
+ ngang_cam   0    5,3   +6/+4…16  −57,3 (0,753)  56   0
+             +20  5,7   =         −39,8 (0,829)  64   52
+             +40  6,2   =         −30,8 (0,867)  68   60      −20: −75,3 (0,676), 0, 0
+ mai_ngang   0    2,3   0/+10     −94,8 (mái)    0    0       +40: 3,0, −54,8, 68, 0
+ dai_thang   0    2,3   0/+10     −55,8 (0,760)  56   4
+             +20  2,7   =         −39,8 (0,829)  64   48
+             +40  2,9   =         −30,8 (0,867)  68   60      −20: 2,3, −74,3 (0,680), 4, 0
+ dai_song    0    2,7   +4/+6…16  −52,3 (0,775)  52   0       +40: 3,9, −28,8 (0,876), 68, 60
+ bui_cao     0    21,3  +48 (búi) −47,8 (0,794)  60   0       +40: −26,3 (0,887), 68, 60
+ white(tệp)  0    15,7  +14/+16…22 −99,8 (0,570) 0    0       +40: −59,8 (0,743), 28, 0
+ ponytail    0    13,6  +14/+16…18 −84,3 (0,637) 0    0       +40: −46,3 (0,801), 72, 0
+ Độ dời từng chặng (dai_thang): day_va_do 15 đỉnh p50 1,9 max 3,0 | nang_chan_toc +40: 12 806 đỉnh p50 18,5 max 40
+ | đẩy sau đó 6 đỉnh p50 0,2 max 1,5. Kiểu sinh: sinh → day_va_do không đổi số đo đỉnh/trán/thái dương nào.
+ Tệp: can_vao_than (căn + đẩy) cho đỉnh 13,6–15,7 mm ⇒ không bẹp. m=−20 đo bằng mã HIỆN TẠI (không phải bản 1812e).
+
+3. ỨNG VIÊN
+ (a) ĐÚNG, cụ thể hơn: không phải "độ phồng chỉ áp phần dưới" theo độ cao, mà áp theo ĐỘ DÀI TỪ CHÂN (dốc 70 mm); đỉnh đầu
+     chỉ chứa chân lọn nên luôn 1,5–2,3 mm, với mọi giá trị phong.
+ (b) LOẠI: kiểu sinh không qua bước khớp khung (mọc thẳng trên đầu, toc_that.rs:131); day_va_do dời ≤ 45 đỉnh, số đo
+     đỉnh trùng trước/sau. Kiểu tệp sau can_vao_than dày 13,6–15,7 mm. Đẩy khỏi da sau dịch (+20/+40) chỉ 6–50 đỉnh.
+ (c) ĐÚNG cho TC2/TC3 (không cho TC1): +40 đẩy mép trán lên 25 mm và cả mép thái dương (w_pv tới 120°). Đỉnh đầu gần như
+     không đổi (2,3 → 2,9 mm). Không thấy đỉnh "dồn về đỉnh": đỉnh p50 chỉ tăng 0,6 mm.
+ (d) LOẠI phần chính: hình học đã phẳng (đỉnh 2,3 mm, bóng +0 mm), không cần lỗi vẽ để giải thích. Cạnh lưới không cắt
+     vào sọ: 0,0% trung điểm cạnh vùng đầu nằm trong da (kc min +0,4 mm), cạnh dọc thẻ p50 12–15, p90 23–33 mm.
+     "Gãy góc đa giác" = bóng tạo bởi mũ 1,5 mm + chân thẻ rộng 21 mm, 3 cột (chưa đo ảnh vẽ).
+
+4. HƯỚNG SỬA TẬN GỐC (chưa cài)
+ S1 (TC1, xuong-toc/src/sinh_soi.rs di/moc_mot + sinh_the.rs mu): bề dày lớp theo VỊ TRÍ TRÊN DA ĐẦU chứ không theo độ dài
+    lọn: chân lọn dựng lên ngay (dốc ~10–15 mm thay vì 70, hướng đầu thêm pháp tuyến), và mũ chân tóc nâng theo cùng
+    hàm H(vị trí) = phong × hồ sơ (đỉnh lớn nhất, giảm về mép chân tóc) để không lộ khe giữa mũ và thẻ. Luật chung, mọi kiểu.
+    Đánh đổi: đổi hình mọi kiểu sinh (ảnh nhỏ anh_toc/*.png, mốc từng bit toc_trung_bit phải làm lại); chân lọn nổi có thể
+    lộ khe xuyên thấu ở đường ngôi; tóc ôm sát kiểu "bết" không còn dựng được (cần phong = 0 cho ra đúng 1,5 mm như cũ).
+    Tiêu chí: m = 0, mọi kiểu sinh không búi: đỉnh p50 ≥ 0,6 × bề dày ĐỊNH ở đỉnh (dai_thang ≥ 5 mm) và tăng theo phong;
+    bóng đỉnh tóc − đỉnh sọ ở x = 0 ≥ 0,7 × giá trị ở x = ±32 (hết lõm); 0 đỉnh trong da; trán/thái dương ±2 mm so hiện tại.
+ S2 (TC2, nang_chan.rs + ghep/toc_vai.rs + chỗ lưu dự án): thanh "Chân tóc" tính TỪ mép trán đo được của chính kiểu đang
+    chọn về đường giải phẫu (0 = mép tóc nằm đúng CHAN_TOC cho MỌI kiểu: tự khớp, rồi m là lệch thêm), hoặc lưu m theo
+    từng kiểu. Đánh đổi: giá trị +40 đã lưu đổi nghĩa (cần quy đổi khi mở tệp cũ); tốn một lượt đo mép (rẻ, O(đỉnh)).
+    Tiêu chí: m = 0 ⇒ mép trán (|x|=16–20) trong ±5 mm quanh −46,5 mm cho cả 7 kiểu; m = +40 không vượt giải phẫu quá 40.
+ S3 (TC3, nang_chan.rs:43): trọng số phương vị chỉ cho mép trán: 1 tới ~30°, về 0 ở ~60° (hoặc dời theo pháp tuyến đường
+    chân tóc trên mặt da), để thái dương / trên tai đứng yên. Đánh đổi: lệch hợp đồng C-4 (người dùng duyệt); mép trán và
+    thái dương có thể lệch bậc ở 30–60° ⇒ kiểm bằng do_nang_chan_luoi (0 tam giác lật). Phần thái dương lõm ở m = 0 là
+    bảng CHAN_TOC (sinh_dau.rs:10) + bẻ lọn khỏi mặt (sinh_soi.rs:107): đổi hay không là việc người dùng chọn.
+    Tiêu chí: m = +40, hàng 0,72 mép trong rèm ≤ 60 mm (m = 0 đang 56), hàng 0,80 không đổi so m = 0.
+
+5. CHƯA ĐO / CHƯA CHẮC
+ - Đo trên thân A MẶC ĐỊNH, không nạp tham số thân trong bản tự lưu của người dùng; co_nguoi (mm × co_nguoi) chưa xét.
+ - Không chụp ảnh / không đo phần vẽ: ảnh sợi (alpha), mũ có mép "tan dần" có thể làm mép trán NHÌN cao hơn mép hình học.
+ - Tóc đung đưa (chỉ khi có clip) và bộ đẩy theo khung không đo; ảnh người dùng là tư thế nghỉ.
+ - "Đa giác" ở mép trên: suy từ hình học (mũ 96 cột × 14 hàng, thẻ 3 cột rộng 21 mm), chưa đo trên ảnh.

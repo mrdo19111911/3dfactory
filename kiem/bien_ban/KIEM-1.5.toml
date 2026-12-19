@@ -1,0 +1,51 @@
+id = "KIEM-1.5"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập"
+lenh = [
+  'bash "/c/Users/Ryzen/AppData/Local/Temp/claude/s/607002077361/scratchpad/cargo_xh.sh" test --offline -p xuong-anh',
+  'bash ".../scratchpad/cargo_xh.sh" build --offline --release --manifest-path "C:/Users/Ryzen/AppData/Local/Temp/claude/s/607002077361/scratchpad/kiem_anh/thu_png/Cargo.toml" --target-dir D:/single-person-v4/xuong/target  (crate nháp NGOÀI crate, phụ thuộc đường dẫn xuong-anh, bộ cấp phát đếm byte)',
+  'python -I C:/Users/Ryzen/AppData/Local/Temp/claude/s/607002077361/scratchpad/kiem_anh/tao_mau.py  (Pillow 13.0.0 + numpy tạo PNG gian/hợp lệ + tổng kiểm kỳ vọng)',
+  'D:/single-person-v4/xuong/target/release/thu-png-kiem.exe bom_100000.png mau2/g_*.png mau2/h_*.png',
+  'python -I C:/Users/Ryzen/AppData/Local/Temp/claude/s/607002077361/scratchpad/kiem_anh/kiem.py  (vòng 1; so.rs, mip.rs, gia.rs không đổi từ 14:17 nên số vẫn dùng được)',
+]
+ly_do = "Lỗi chặn vòng 1 đã sửa đúng: doc_png kiểm cỡ khai (trần 2^28 điểm + tỉ lệ nén 1032:1 theo cỡ tệp) TRƯỚC khi cấp phát; đo bằng crate nháp: PNG 65 byte khai 100000², 16385², 4000² đều Err trong ≤ 0,1 ms, cấp phát đỉnh ≈ 150 KB. Không từ chối nhầm 8 ảnh hợp lệ do Pillow tạo (RGBA một màu 4096² tỉ lệ raw/tệp 907:1, RGB 896:1, 1 bit một màu 8192² 1022:1 — sát trần 1032 mà vẫn qua, bảng màu, bảng màu + tRNS, xám 16 bit) — tổng kiểm trùng Pillow. Hai lỗi nhỏ đã sửa. 23/23 test qua, file ≤ 181 dòng. Còn một điểm nên cải thiện (không chặn, xem ghi_chu): tệp gian có khối đệm vẫn buộc cấp phát tới trần 1 GiB."
+loi = []
+ghi_chu = [
+  "VÒNG 1 (trượt): [CHẶN] png.rs cấp phát vec![0; output_buffer_size] theo cỡ khai IHDR, PNG 65 byte khai 100000² → 37,3 GiB; [NHỎ] DinhDang ở tep.rs thay vì kieu.rs; [NHỎ] so_ppm cắt số > 10 chữ số rồi đọc phần dư thành số kế. Cả ba đã sửa ở vòng 2 (png.rs:41-65,74; kieu.rs:45-49 + tep.rs:9-10 pub use; bmp.rs:146-152).",
+  "KHUYẾN NGHỊ (không chặn): kiểm tỉ lệ nén dùng CỠ CẢ TỆP và raw_bytes TRƯỚC biến đổi, nên tệp gian có khối phụ đệm vẫn qua: g_dem_16384_p1.png (40 110 byte, bảng màu 1 bit + tRNS 16384², tEXt 40 KB, IDAT rỗng) → Err sau 0,2 ms nhưng đã cấp phát 1 073 741 824 byte (1 GiB, = trần); g_dem_16384_rgba.png (1,05 MB) cũng 1 GiB. Đây là trần có ghi rõ (TRAN_DIEM_PNG, ngang mức giới hạn của Pillow/image-rs) nên không chặn. Muốn chặt hơn: so với TỔNG độ dài các khối IDAT thay vì cỡ tệp, và/hoặc so output_buffer_size (sau mở rộng, ×32 cho 1 bit → RGBA) với tổng IDAT × 1032.",
+  "Ảnh hợp lệ qua doc_png (release): 1bit 4096² nhiễu 51 ms; bảng màu 4096² 84 ms; bảng màu một màu + tRNS 4096² 67 ms; 1 bit một màu 8192² (8 216 byte) 191 ms, đỉnh 336 MB; RGB một màu 4096² 61 ms; RGBA một màu 4096² (74 006 byte) 69 ms; RGBA 16384×16 1,4 ms; xám 16 bit 200×300 0,5 ms. Tổng kiểm Σ dl[i]·(i mod 65521 + 1) trùng Pillow ở 7/7 ảnh 8 bit; xám 16 bit trùng phép lấy byte cao (STRIP_16) chứ không làm tròn — chấp nhận, Pillow thì kẹp ≥255.",
+  "IHDR cỡ 0×0 và 0×5 → Err 'Invalid image dimensions' từ crate png, 0 ms.",
+  "Chưa thử PNG interlace bằng tệp ngoài (Pillow không ghi được interlace); đọc code: crate png gỡ interlace trong next_frame, raw_bytes tính theo ảnh đã gỡ nên kiểm tỉ lệ vẫn an toàn (dòng xen kẽ luôn ≥ số byte ảnh đã gỡ).",
+  "Đối chiếu đặc tả vòng 1 vẫn giữ: PNG normalize_to_color8 (bảng màu/tRNS/xám bit thấp/16 bit), BMP dưới-lên/trên-xuống, đệm 4 byte, BGR, BI_BITFIELDS offset 54, PPM maxval 1..=255 — nay có thêm test doc_mau.rs (BMP trên-xuống, PPM có chú thích, maxval 15 và 1, PNG 2048² một màu).",
+  "so_anh tính tỉ lệ lệch trên RGBA, PSNR chỉ RGB: ảnh chỉ khác alpha → PSNR ∞, tỉ lệ > 0 (đúng như tài liệu so.rs).",
+  "Lệch tài liệu: 06_xem_giao_dien.md:97-98 còn ghi SoAnh{phan_tram_lech: f32, psnr: f32} và Result<_, String>; cần sửa tài liệu 06, không phải crate.",
+  "Tệp nháp: C:/Users/Ryzen/AppData/Local/Temp/claude/s/607002077361/scratchpad/kiem_anh/ (thu_png/, mau2/, tao_mau.py, thu_png.log, test2.log, kiem.py, kiem_py.log). Bản build crate nháp nằm ở D:/single-person-v4/xuong/target/release/thu-png-kiem.exe.",
+]
+
+[so_do]
+test_result = [
+  "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s  (lib)",
+  "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.74s  (doc_mau)",
+  "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s  (hong)",
+  "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.22s  (khu_hoi)",
+  "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s  (mip_thu)",
+  "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s  (so_thu)",
+  "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s  (doctest)",
+]
+tong_test = 23
+png_gian = [
+  "bom_100000.png (65 B): ERR vượt trần 268435456 điểm; 0,1 ms; đỉnh 150 726 B",
+  "g_16385.png (65 B): ERR 268468225 điểm vượt trần; 0,0 ms; đỉnh 150 726 B",
+  "g_4000.png (65 B): ERR cần 64 004 000 B giải nén, vượt tỉ lệ 1032:1; 0,0 ms; đỉnh 150 808 B",
+  "g_0x0.png / g_0x5.png: ERR Invalid image dimensions; 0,0 ms; đỉnh 19 576 B",
+  "g_dem_16384_p1.png (40 110 B, đệm tEXt): ERR thiếu dữ liệu IDAT; 0,2 ms; đỉnh 1 073 998 142 B (khuyến nghị)",
+  "g_dem_16384_rgba.png (1 050 079 B, đệm tEXt): ERR thiếu dữ liệu IDAT; 2,4 ms; đỉnh 1 077 039 751 B (khuyến nghị)",
+]
+png_hop_le_trung_pillow = "8/8 (7 ảnh 8 bit trùng Pillow; xám 16 bit trùng byte cao)"
+tieu_chi_1_so_anh = "dat (1/851 chính xác; 1,000000 %; ∞; ngưỡng 8/0,5 %/35 dB)"
+tieu_chi_2_khu_hoi = "dat (PNG, BMP32 2048² trùng byte; Pillow đọc BMP24/32/PPM kiểu crate trùng)"
+tieu_chi_3_mip = "dat (số mức đúng; 1×1 lệch trung bình ≤ 0,43/255)"
+tieu_chi_4_tep_hong = "dat (cỡ khai gian → Err ≤ 0,1 ms, không cấp phát lớn; trần còn lại 1 GiB có ghi rõ)"
+tieu_chi_5_luat_module = "dat (DinhDang trong kieu.rs; file lớn nhất bmp.rs 181 dòng, hàm dài nhất < 50 dòng; phụ thuộc xuong-kieu + png)"

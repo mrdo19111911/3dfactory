@@ -1,0 +1,97 @@
+id = "DONG-5.3"
+ket_luan = "dat"
+ngay = "2026-12-11"
+vong = 4
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = [
+  "crates/xuong-dong-tron/src/chuyen_tiep.rs (207 dong; chuyen_tiep() 75 dong, < 100)",
+  "crates/xuong-dong-tron/tests/chuyen_tiep.rs (135), tests/chung_tron/mod.rs",
+]
+file_kiem = "crates/xuong-dong-tron/tests/kiem_5_3.rs (220 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot ve thuat toan (smootherstep C2; quan tinh da thuc bac 5 khop x0, v0, a0, C2 tai moi; doc dau file day du, dung phep xoay/dich goc ngang), khong panic voi 0 khung/fps xau/NaN/khac so xuong/tai-dai cuc doan (0 to hop). Diem yeu: bo do gia toc cua tac gia dung ca con lac 'vo hai' (tai=0,25 s lam hai clip trung vi tri va van toc nen khong co sai lech de xoa), nen ca con lac khong chung minh gi; khong co gioi han tren cho `tai_giay` (cap phat so_khung = tai*fps)."
+lenh = [
+  "cargo test -p xuong-dong-tron --test kiem_5_3 -- --nocapture --test-threads=1   (FK + sai phan bac 2 TU VIET: |p[f+1] - 2p[f] + p[f-1]|*fps^2 tren dau 21 xuong, KHONG dung xuong-dong-do)",
+  "cargo test -p xuong-dong-tron --test chuyen_tiep -- --nocapture --test-threads=1   (so doi chieu so cua tac gia)",
+  "cargo test -p xuong-dong-tron   (tat ca xanh, 2 #[ignore] cua chuyen_tiep: nghi_di CHUA DAT va bam_san)",
+]
+
+[so_do]
+test_tac_gia = "chuyen_tiep 3/3 + 2 ignored (gia_toc_tai_moi_noi_nghi_di CHUA DAT; nghi_di_nghi_bam_san_truot cho 2.6)"
+test_kiem = "4/4 qua (kiem_5_3; cac assert khoa dung so do thuc: dai>=0,3 dat, dai 0,1 vuot 1,5, can duoi dai 0,1 > 1,5)"
+cau_chu = "'tron cheo va quan tinh 0,1-0,5 s: gia toc tai moi <= 1,5 x max cua hai clip; nghi->di->nghi: T-truot <= 3 mm sau bam_san'"
+
+# --- PHAN DAT ---
+di_den_di = "DAT: P1->P2 tai cho (cung pha) va P1->P3 tien, hai kieu x dai 0,1/0,2/0,3/0,5: ti so xau nhat 1,30 (cua so ca doan chuyen) — <= 1,5. Rieng 'tai moi' (+-1 khung quanh bat dau va ket thuc cua so): <= 1,30"
+truoc_sau_cua_so = "DAT: truoc moi khung cua a TUNG BIT; tai moi khop a 4e-16; sau cua so khop b (xoay) va tinh tien (tru goc ngang) 0e0; so khung = floor((tai + (Fb-1)/fps_b)*fps) + 1"
+ca_xau = "DAT: 0 panic tren moi to hop (11 clip hong x 2 kieu x 8 cap (tai,dai) cuc doan x 3 vi tri hong); clip hong thay bang ban sao clip kia"
+
+# --- PHAN TRUOT THAT ---
+nghi_den_di_va_nguoc = "TRUOT THAT theo dung cau chu (khong gioi han cap clip): do cua so ca doan chuyen, nghi->di P1 / di P1->nghi, Tron cheo / Quan tinh, dai 0,1 / 0,2 / 0,3 / 0,5: nghi->di 3.74, 1.85, 1.08, 0.82 / 3.73, 1.50, 0.68, 0.86; di->nghi 3.71, 1.60, 1.15, 0.98 / 3.48, 1.42, 0.81, 0.38 (x max hai clip = 53.66 m/s^2). Rieng hai moi +-1 khung: nghi->di 3.74, 1.39, 0.81, 0.41 / 3.73, 1.50, 0.66, 0.39; di->nghi 3.71, 1.60, 1.06, 0.97 / 3.48, 1.42, 0.62, 0.23. => VUOT 1,5 o dai 0,1 (ca hai kieu, ca hai chieu, ca hai cach do) va o dai 0,2 voi Tron cheo (1.85 / 1.60) — tieu chuan 'dai 0,1-0,5' khong dat"
+can_duoi_vat_ly = "KIEM LAP LUAN 4*delta/T^2: dung CHO DAI 0,1, KHONG chung minh cho 0,2. Tu dan: ra = b + x, x(T) = 0 => |x0 + v0*T| <= M*T^2/2 (M = gia toc toi da cua do lech) => gia toc ra >= M - |b''|. Voi x0, v0 thuc cua nghi -> di P1 (b doi ngang cho khop goc): can duoi nghiem ngat = [1.54, 0.27, 0.07, 0.00] x max hai clip cho dai [0,1; 0,2; 0,3; 0,5] -> o dai 0,1 can duoi > 1,5 (bat kha cho MOI thuat toan lien tuc vi tri + van toc o moi); o dai 0,2 can duoi chi 0,27 va 4*delta/T^2 = 0,89x (< 1,5) trong khi do thuc 1,42-1,85 => thuat toan hien tai chua toi uu o 0,2 s, KHONG phai gioi han vat ly. 4*delta/T^2 o dai 0,1 = 3,56x khop do 3,5-3,7"
+bo_do_con_lac_cua_tac_gia = "tests/chuyen_tiep.rs: ca 'con lac -> lech pha 90 do' (tai = 0,25 s, pha 1,5708) lien tuc tuyet doi (a(0,25 s) = b(0) = 0,5 rad, van toc cung) nen khong co gi de xoa — khong chung minh gi; khi tai = 0,5 s (nhay vi tri) ti so cua so la 12,65 (dai 0,1) ... 1,41 (dai 0,5) — cung la gioi han vat ly nhu nghi<->di"
+
+# --- CHUA DO DUOC ---
+chua_do_duoc = "CHUA DO DUOC (phu thuoc DONG-2.6): 'nghi -> di -> nghi: T-truot <= 3 mm sau bam_san' — bam_san (xuong-dong-ik/src/bam_san.rs) van la than gia ('GIA: muc DONG-2.6 se dien'); test #[ignore] tests/chuyen_tiep.rs:123."
+file_dai_nhat = 207
+
+ly_do = "TRUOT theo dung cau chu: 'gia toc tai moi <= 1,5 x max cua hai clip' voi dai 0,1-0,5 khong dat khi hai clip khac tu the nhieu (nghi <-> di): 3,5-3,7x o dai 0,1; 1,4-1,85x o dai 0,2. Khong tu noi: can quyet dinh dieu phoi/nguoi dung ve pham vi (vd chi ap cho clip lien tuc/cung pha, hoac dai >= 0,3 cho nghi<->di, hoac doi nguong theo 4*delta/T^2). Ket qua chi tiet: o dai 0,1 la BAT KHA vat ly (can duoi > 1,5 cho moi thuat toan); o dai 0,2 thuat toan co the cai thien (can duoi 0,27-0,9 so voi do 1,4-1,85); dai >= 0,3 DAT; di -> di DAT moi dai. Phan 'nghi -> di -> nghi ... sau bam_san' chua do duoc."
+
+loi_chan = [
+  "chuyen_tiep.rs (ca hai kieu): tieu chuan gia toc <= 1,5x cho dai 0,1-0,5 khong dat cho cap clip nghi<->di (3,5-3,7x o dai 0,1 — bat kha vat ly; 1,4-1,85x o dai 0,2 — chua toi uu). tests/chuyen_tiep.rs:93-102 (#[ignore = 'CHUA DAT']). Can quyet dinh pham vi tieu chuan.",
+]
+loi_khong_chan = [
+  "tests/chuyen_tiep.rs ca con lac (tai = 0,25 s) vo hai: hai clip trung vi tri va van toc tai moi. De bao phu that: dung pha lech khong cung vi tri (se thay ti so lon, khong phai bug).",
+  "chuyen_tiep.rs: tai_giay khong bi gioi han tren — so_khung = floor(tai*fps)+...; tai = 1e9 s se xin ~3e10 khung x B xuong (het bo nho, abort khong bat duoc). Da thu tai = 1e3 s ok. De xuat kep tai <= thoi luong clip a (hoac tra loi).",
+  "tests/chuyen_tiep.rs:93-102 gia_toc_tai_moi_noi_nghi_di dang #[ignore = 'CHUA DAT'] — la test khong chay; khi quyet xong tieu chuan nen doi thanh assert theo pham vi moi.",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-tron --test kiem_5_3 -- --nocapture --test-threads=1
+di P1->P2 tai cho / P1->P3 tien: ti so xau nhat (cua so, hai kieu, dai 0,1-0,5) = 1.30
+nghi -> di P1 TronCheo  max hai clip 53.66 | 0.1: cua so 3.74x moi 3.74x | 0.2: 1.85x/1.39x | 0.3: 1.08x/0.81x | 0.5: 0.82x/0.41x
+nghi -> di P1 QuanTinh                      | 0.1: 3.73x | 0.2: 1.50x | 0.3: 0.68x | 0.5: 0.86x
+di P1 -> nghi TronCheo                      | 0.1: 3.71x | 0.2: 1.60x | 0.3: 1.15x | 0.5: 0.98x
+di P1 -> nghi QuanTinh                      | 0.1: 3.48x | 0.2: 1.42x | 0.3: 0.81x | 0.5: 0.38x
+  dai 0.1: 4*delta/T^2 = 190.9 m/s^2 = 3.56x; 0.2: 0.89x; 0.3: 0.40x; 0.5: 0.14x
+can duoi nghiem ngat (x0 + v0 T): [1.54, 0.27, 0.07, 0.00] cho dai [0.1, 0.2, 0.3, 0.5]
+TronCheo/QuanTinh: khop a tai moi <= 4.4e-16; sau cua so khop b 0e0 (26 khung)
+ca panic: [] ; test result: ok. 4 passed
+"""
+
+[vong_2]
+ngay = "2026-12-11"
+vong = 2
+thay_doi_cua_tac_gia = "quan tinh: do lech tat dan khop vi tri + van toc (bang-bang, C1) thay da thuc bac 5; tron cheo: gia toc hinh thang r = clamp(1/(fps*dai), 0,1; 0,5); kep tai <= thoi luong a (toi da 64 vong), dai <= thoi luong b; chuyen_tiep.rs 217 dong"
+dat = "DAT (tu do lai): di->di xau nhat 1,24 (hai kieu, dai 0,1-0,5, cua so va moi); nghi<->di dai 0,2: nghi->di TronCheo 1,30 / QuanTinh 1,32 (moi 1,29); di->nghi TronCheo 1,33 / QuanTinh 1,16 — tat ca <= 1,5; dai >= 0,3 cung <= 1,5; truoc moi a tung bit, sau cua so b 0e0; ca xau 0 panic (gom tai/dai cuc doan)"
+con_truot = "CHI CON dai 0,1 s nghi<->di (ca hai kieu, ca hai chieu): TronCheo 2,80 / 2,75; QuanTinh 3,34 / 3,02 (x max hai clip 53,66 m/s^2). Can duoi nghiem ngat tu dan (x(T) = 0, x'(0) = v0 that) = 1,54 > 1,5 => BAT KHA vat ly cho moi thuat toan lien tuc vi tri + van toc; 4*delta/T^2 = 3,56x. Thuat toan dang cach can duoi 1,8-2,2x. Tieu chuan van ghi 'dai 0,1-0,5 s' cho moi cap => theo cau chu van TRUOT; phan con truot chi la dai 0,1 s nghi<->di, cho nguoi dung quyet pham vi (vd dai >= 0,2 s cho cap tu the khac xa)."
+kiem_doan_doi_toc_mot_khung = "CO CHE gia toc that cua TRON CHEO (r = 1 khung ra). (a) Giai tich: a = nghi, b = tu the tinh lech 0,5 rad: gia toc goc THAT = theta*|w''|/T^2 voi |w''| = 1/(r(1-r)); clip 30 fps do duoc chi 50% o dai 0,1/0,2/0,3 (112,5/45,0/28,1 so voi that 225,0/90,0/56,2 rad/s^2), 88% o dai 0,5; gia toc that = 1,12 / 1,80 / 2,53 / 2,78 lan bang-bang toi uu (r = 1/2). (b) Dung cung chuyen tiep o 120/240 fps (clip giai tich): tron cheo dai 0,2 gia toc dinh gap 2,51 lan so voi 30 fps; quan tinh <= 1,33 lan (dai >= 0,2). => muc dat o 30 fps cua TRON CHEO mot phan la hieu ung lay mau (dat theo thuoc do sai phan bac 2 tai 30 fps cua 7.2); quan tinh (bang-bang) it bi che. Khong tinh la loi chan vi tieu chuan do tai fps clip (30). De xuat: r co dinh theo dai (khong theo fps) hoac coi ket qua 'dat' cua tron cheo la phu thuoc fps."
+chua_do_duoc = "van nhu vong 1: nghi->di->nghi sau bam_san (cho DONG-2.6)"
+
+[vong_4]
+ngay = "2026-12-11"
+vong = 4
+ket_luan_doi = "truot -> dat (theo cau chu moi 2026-12-11: xin 0,1-0,5 s, code tu nang dai toi thieu theo luat chung bang giay, <= 1,5x tren dai THUC PHAT o fps cua clip, them ca 120 fps)"
+thay_doi_cua_tac_gia = "dai_toi_thieu (BUOC_DO = 1/30 s, HE_SO_DAI = 0,34, HE_SO_VAN_TOC = 1, TRAN_DAI = 1 s, DOAN_CHUAN = 0,4 m), doan doi toc tron cheo r = TI_LE_DOI_TOC = 1/6 co dinh theo thoi gian; meta KHOA_CHUYEN_TIEP = 'chuyen_tiep' JSON {tai_giay, dai_xin, dai_giay, kieu}; meta_ra gop meta a/b (khoa trung khac gia tri -> sau.<khoa>); chuyen_tiep.rs 300 dong (cham tran)"
+dat_30fps = "DAT (do tai dai thuc phat, cua so [moi-1, moi+dai thuc+1] va rieng hai moi): di->di 0,65-1,24x; nghi->di xin 0,1/0,2 nang len 0,208 s: TronCheo 1,13x, QuanTinh 1,23x; di->nghi nang len 0,203 s: TronCheo 1,33x, QuanTinh 1,14x; dai 0,3/0,5 <= 1,10x. Xau nhat 1,33x (<= 1,5)"
+dat_120fps_va_bat_bien_fps = "DAT: nghi -> song giai tich 30/120/240 fps SINH THAT (khong doi_fps): dai thuc 0,657 s o ca ba fps; gia toc dinh tuyet doi tron cheo 21.8 / 22.3 / 22.4 m/s^2 (240/30 = 1,03), quan tinh 13.3 / 12.5 / 13.3; ti so so voi clip dich o 120/240 fps: tron cheo 1,42 (<= 1,5), quan tinh 0,79-0,84. Vong 2 (r = 1 khung theo fps) che gia toc 2,5x o fps cao — NAY HET (r co dinh 1/6 theo thoi gian)"
+mau_so_phong_doi_fps = "XAC NHAN diem ban nhac: clip 120/240 fps dung bang doi_fps tu 30 fps cho gia toc max 4,00x / 8,01x (214.8 / 429.7 vs 53.7 m/s^2 cua di P1 30 fps) do noi suy tuyen tinh don gia toc o cac nut 30 fps => ti so cot 120 fps neu dung mau so doi_fps bi phong (thap gia 4-8 lan). Do cua kiem dung clip sinh that (mau so on dinh, 15,7 m/s^2 o moi fps) nen KHONG bi phong; do bang gia toc tuyet doi cung ket luan on dinh theo fps"
+luat_khong_ghi_cung_clip = "DAT cho cap DONG: 96 chuyen tiep tu dung (khop xoay ngau nhien hai song, tinh tien goc, 30/60/120 fps sinh that, 8 cap x 2 kieu x xin 0,1/0,3) — cap dong 0 vuot 1,5x, xau nhat 1,4964x (fps 120, quan tinh, xin 0,1, thuc 0,377 s) sat nguong (luat khop thuc nghiem c = 0,34 trong khoang hep 0,331-0,349 nen it du dia). Cap TINH (hai tu the gan nhu dung yen, max gia toc hai clip ~ 0,8 m/s^2): 26 ca vuot 2,3-5,2x do dai thuc bi chan TRAN_DAI = 1 s (va (F_b - 1)/fps_b) — tieu chuan suy bien khi mau so ~ 0, khong tinh la loi"
+meta = "DAT: giu meta a, them khoa chi co o b, khoa trung khac gia tri -> sau.<khoa>; bo quang_duong_chu_ky, lech_pha (ca sau.); meta 'chuyen_tiep' = {\"tai_giay\":0.5,\"dai_xin\":0.3,\"dai_giay\":0.3,\"kieu\":\"TronCheo\"}; tai 99 -> kep 64 s (VONG_TOI_DA 64 vong x 1 s); dai_xin 0 duoc ghi dung 0"
+truoc_sau_cua_so = "DAT: truoc moi khung a TUNG BIT; sau cua so (dai thuc 0,3) khop b 0e0; so khung dung"
+nghi_di_nghi_bam_san = "DAT (bam_san THAT cua DONG-2.6): nghi -> di P1 -> nghi, dai 0,3: TronCheo trượt 0.061 -> 0.041 mm (khoang tu do) / 0.003 mm (khoang theo pha cua di P1); QuanTinh 1.615 -> 0.126 / 0.003 mm; chim -0.000 mm (<= 3 mm)"
+ca_xau = "DAT: 0/1/2 khung, fps 0/NaN, it xuong, xoay ngan, NaN, hinh ngan x tai/dai cuc doan (0, am, NaN, 1e3, inf, 1e-9) x a/b/ca hai hong x hai kieu, ca dai_toi_thieu: 0 panic"
+loi_chan_con_lai = "KHONG CON loi chan (dai 0,1 s nghi<->di nay duoc nang len ~0,2 s theo quyet dinh va dat <= 1,5x)"
+loi_khong_chan = "(1) chuyen_tiep.rs 300 dong (cham tran 300). (2) luat c = 0,34 khop thuc nghiem tren golden di + nghi (ghi trong doc: khoang hep 0,331-0,349) nen cap tu dung dong o fps 120 sat 1,50x — nen xet them cap khac khi doi golden. (3) Cap hai tu the TINH khong dat do tran dai 1 s (tieu chuan suy bien). (4) tests/chuyen_tiep.rs khong con con lac 'vo hai' — can doi neu van con (khong ket luan)."
+lenh = "cargo test -p xuong-dong-tron --test kiem_5_3 -- --nocapture --test-threads=1 (6/6); cargo test -p xuong-dong-tron (toan crate xanh; ignored: 1 ca tron.rs di_chay...)"
+
+[ghi_chu_vong_4b]
+ngay = "2026-12-11"
+du_dia_1_4 = "Yeu cau du dia <= 1,4x KHONG lam duoc (tac gia: ha he so c khong giam ca xau nhat 1,4964x), giu c = 0,34. Kiem xac nhan: ca xau nhat do duoc 1,4964x (fps 120, quan tinh, xin 0,1, dai thuc 0,377 s) nam trong nguong 1,5x nhung chi du 0,36 %; khong doi ket_luan (dat)."
+
+[vong_5]
+ngay = "2026-12-11"
+vong = 5
+nguoi_kiem = "agent kiem doc lap dot 5 (khong phai tac gia)"
+ket_luan = "dat"
+ghi_chu = "Noi bo 1,4 x da bo; chap nhan ca xau nhat 1,4964 x <= 1,5 (quyet dinh 2026-12-11, nguoi dung uy quyen quyet o phien DONG). RUI RO: sat nguong (du dia 0,36 %): 96 cap tu dung 30/60/120 fps, luat dai c = 0,34 khop thuc nghiem trong khoang hep 0,331-0,349; doi golden di/nghi hoac them cap khac co the vuot 1,5 x. Khong tinh la loi chan."
+file_kiem = "crates/xuong-dong-tron/tests/kiem_5_3.rs: bo ham mx khong dung (het canh bao); cargo test -p xuong-dong-tron --offline --test kiem_5_3 => 6 passed, 0 canh bao"

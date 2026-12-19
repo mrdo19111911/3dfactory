@@ -1,0 +1,39 @@
+id = "XUAT-3.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), không đọc code xuong-kiem-vrm"
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-vrm   (trong D:\\single-person-v4\\xuong)",
+  "bash cargo_xh.sh check --offline --all-targets -p xuong-vrm",
+  "bash cargo_xh.sh clippy --offline --all-targets -p xuong-vrm -p xuong-xuat-web",
+  "target/debug/xuong-kiem.exe co crates/xuong-vrm",
+  "bash cargo_xh.sh test --offline --manifest-path <scratchpad>/kiem_khung/Cargo.toml --target-dir D:/single-person-v4/xuong/target -- --nocapture --test-threads=1   (crate nháp của người kiểm)",
+]
+ly_do = "cargo test -p xuong-vrm qua 7/7 với khung giả 55 xương VRM (+2 xương tóc). lib.rs chỉ //! + 9 pub mod. kieu.rs chỉ re-export kiểu của xuong_xuat::kieu / xuong_kieu::kieu, kiểu riêng (KieuNguoiDau, ChuThichNguoiDau, MoRongVrm, LechChuT) không trùng kiểu đã có. Không todo!/unimplemented!/panic! trong src (chỉ .expect trong gia.rs với dữ liệu cố định). Mọi thân giả có Result trả đúng mã mục. Người kiểm tự viết bảng cha–con VRM 1.0 theo đặc tả (không dùng cha_chuan): 0 lệch; tư thế T: tay ngang ±x lệch 0°, mặt +z lệch 0°; tư thế A: upperArm→hand hạ đúng 50,0000° hai bên; NhanVat::kiem, Da::kiem, ChuyenDong::kiem đều Ok trên cả bản T và A. Box<dyn BoXuat> gọi được, không panic (kể cả goi.vrm = None)."
+
+ghi_chu = [
+  "Interface đủ cho 3.2–3.8, không cần sửa kieu.rs/lib.rs/Cargo.toml. Những chỗ dưới đây chỉ là THÊM/rủi ro, không chặn:",
+  "3.6/3.8: ThemVrm (xuong_xuat::kieu_vrm) không có trường firstPerson; ChuThichNguoiDau là kiểu TẠM trong xuong-vrm, mo_rong_vrm không nhận chú thích → bo_vrm phải tự mặc định (nút lưới, 'auto'). Muốn cấu hình được thì THÊM trường vào ThemVrm (chủ: XUAT-2.1), rồi đổi ChuThichNguoiDau thành re-export.",
+  "3.8: BoXuatVrm phải dựa vào BoXuatGlb (XUAT-2.11, còn thân giả) → xuong_glb::tach → sửa JSON → GlbTho::dong_goi; chỉ số nút lưới phải suy ra từ JSON (bố cục bo_glb: nút cuối). Có đủ hàm công khai để làm, không cần đổi interface.",
+  "3.4: chỉ bind nút gạt theo tên (BieuCamVrm.hinh). GoiXuat.bieu_cam (biểu cảm bằng xương mặt) không dùng được trực tiếp trong VRM; nếu sau này cần nướng xương→nút gạt cho VRM thì phải phụ thuộc thêm (nuong_mat đang ở xuong-xuat-web) → đổi Cargo.toml; nằm ngoài tiêu chuẩn 3.4 hiện tại.",
+  "3.6: nhin_mac_dinh mô tả lech_dau = trung điểm mắt − đầu head ở hệ THẾ GIỚI; đặc tả VRM 1.0 coi offsetFromHeadBone là theo hệ cục bộ của nút head — tác giả 3.6 cần xử lý khi head có xoay nghỉ.",
+  "Thân giả không phải Result: humanoid::thieu_bat_buoc trả Vec rỗng (nghĩa là 'đủ') và nhin_mac_dinh trả hằng — chấp nhận cho khung, nhưng 3.2/3.6 phải thay.",
+  "Cargo.toml: dev-dependency gltf ghi '1.4.1' trực tiếp thay vì .workspace (đã có trong Cargo.lock, build offline được).",
+  "Tư thế A của gia chỉ hạ upperArm/lowerArm/hand/ngón quanh đầu upperArm; vai không hạ — đúng mô tả trong gia.rs.",
+]
+
+[so_do]
+cargo_test = "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+cargo_check_canh_bao_cua_crate = 0
+clippy_canh_bao_cua_crate = 0
+xuong_kiem_co = "0 lỗi, 0 cảnh báo"
+crate_nhap = "test result: ok. 4 passed; 0 failed (vrm_gia_hop_le, vrm_than_gia_khong_panic, web_gia_hop_le, web_than_gia_khong_panic)"
+so_ten_vrm = 55
+so_xuong_khung_gia = 57
+cha_con_sai_so_voi_dac_ta_vrm1 = 0
+tay_ngang_tu_the_T_do = 0.0
+ha_tay_tu_the_A_do = 50.0
+mat_lech_truc_z_do = 0.0
+file_dai_nhat = "src/gia.rs 194 dòng"
+ham_dai_nhat = "gia::nhan_vat_tren ~26 dòng"
+than_gia_ma_muc = "3.2 humanoid, 3.3 meta_json, 3.4 bieu_cam_json, 3.5 lo_xo_json, 3.6 nhin_json+nguoi_dau_json, 3.7 ve_chu_t+do_lech_chu_t, 3.8 BoXuatVrm::xuat+mo_rong_vrm → đều Err(ChuaLam(<đúng ID>))"

@@ -1,0 +1,17 @@
+Đợt 2 checklist (Bậc 4), 2026-12-17: thêm 7 mục, tất cả "chưa", nguồn de_xuat_checklist_charmorph_2026-12-16.md (không sửa).
+Mã | Tên | Phụ thuộc | Ghi chú
+DA-7.1 | Nguồn ảnh da CC0/CC-BY, ngoai/<ten>/ + NGUON.md + sha256 | - | cấm MB-Lab, cấm tệp Epic
+DA-7.2 | Shader da dùng ảnh, giữ nút gạt + RGB chỉnh màu (dải da người thật) | DA-7.1 | tắt = như cũ bit-by-bit
+DA-7.3 | Kho vật liệu da | DA-7.2 | >= 6 vật liệu + ảnh nhỏ
+ (cả 3: chỉ da vùng thường; KHÔNG quầng vú, bộ phận sinh dục, lông vùng kín; chế độ người lớn mặc định tắt)
+GD-11.1 | KHẢO SÁT phạm vi công cụ soạn nhân vật kiểu cmedit (có UI trong app) | - | liệt kê phương pháp, đề xuất tách mục con, hỏi người dùng; không tách sẵn 14 mục
+XUAT-9.5 | Finalize: bake morph + corrective-smooth khi xuất | XUAT-3.8 | có ích ngay với 1 nhân vật
+NGUON-9.1 | Combo morph 2^n (hình sửa theo tổ hợp thanh) | NGUON-1.2 | có ích ngay với 1 nhân vật
+NGUON-9.2 | Alt topology | NGUON-1.2 | gần như cần nhân vật 2 (đã hoãn)
+Quyết định nhân vật 2 ("Chưa, để sau"): muc.txt KHÔNG có trạng thái hoãn (chỉ chưa/đang/xong…/chặn/trượt/bỏ), nên ghi vào ke_hoach/CAU_HOI.md,
+mục mới cuối tệp "Đã trả lời (Bậc 4, 2026-12-17)". Không tạo mục "chưa" cho nhân vật 2.
+Sao lưu: cong_cu/muc.txt.truoc_dot2_2026-12-17; bao_cao/giao_dien_sao_luu_2026-12-15/CHECKLIST.truoc_dot2.md; ke_hoach/CAU_HOI.md.truoc_dot2_2026-12-17.
+Đã chạy dot.py + viet.py (CHECKLIST.md sinh lại, 7 mã mới có mặt).
+dong_bo.sh trước: rc=0; xong 324 | chờ kiểm 0 | đang 0 | chưa 17 | bỏ 18 | tổng 359.
+dong_bo.sh sau:   rc=0; xong 324 | chờ kiểm 0 | đang 0 | chưa 24 | bỏ 18 | tổng 366.
+Không chạy cargo; không sửa mã, kiem/cong/*.toml, biên bản; không xoá tệp.

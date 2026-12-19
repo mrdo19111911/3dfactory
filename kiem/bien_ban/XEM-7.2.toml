@@ -1,0 +1,30 @@
+id = "XEM-7.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-ve/tests/kiem_xem_7_2.rs (~230 dòng; chung với XEM-7.3 nhánh báo lỗi)."
+chat_luong = "Tốt. quay.rs 124 dòng, hàm dài nhất 18; quay_ghi.rs 100 dòng (hàng đợi có giới hạn, create_new → không bao giờ ghi đè); kiểm tham số trước khi tạo thư mục; dt cộng dồn đúng từng bit nhờ moc_giay; lib.rs chỉ khai báo. Hơi vướng: cỡ ảnh không hợp lệ ((0,0)) thì thư mục đích đã bị tạo (rỗng) trước khi vẽ khung đầu báo lỗi (nhẹ)."
+ly_do = """
+2 s x 30 fps vào thư mục lồng chưa tồn tại (a/b): đúng 60 file, tên anh_00001..anh_00060 liên tục, không file thừa, mỗi ảnh đúng cỡ 160x100. Ảnh k trùng ảnh chụp đơn (ve_ngoai chung, ứng dụng mới, MỘT bước dt = k/30) từng byte cho CẢ 60 ảnh: tổng lệch 0 điểm; 60 ảnh đều khác nhau (cảnh động thật). Không ghi đè: chạy lại vào cùng thư mục → Err 'không ghi đè', 60 tệp cũ giữ nguyên byte; yêu cầu 90 khung vào thư mục đã có 60 → Err và anh_00061 không được tạo; yêu cầu 30 khung → Err; trùng ở ảnh CUỐI (anh_00010 của dãy 10) → Err, không ảnh nào được ghi; tệp ngoài dãy (anh_00011, ghi_chu.txt) không cản và không bị đụng.
+Tham số xấu (không panic, Err, không tạo thư mục): fps 0/âm/NaN/∞, giây 0/âm/NaN/∞, fps×giây quá nhỏ (1e-3x1e-3), quá lớn (1e5x10; 99 999x1,5). Biên hợp lệ: 1 x 0,5 s → 1 khung; 29,97 x 1 → 30; 1 x 0,49 → Err. phan_tich_quay từ chối '', ';;', 'a;b;c', 'd;30', NaN, inf, 0, tên rỗng; nhận đường dẫn Unicode. dt cộng dồn khớp từng bit moc_giay ở fps 24/30/59,94/60 qua 3000 bước. Đường dẫn hỏng: đích là tệp, đích dưới một tệp, tên cấm trên Windows (co?hai*ky:tu) → Err; sau tất cả ca xấu bộ vẽ chung vẫn quay được 3 ảnh.
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_xem_7_2 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong; log kiem/anh_moi/kiem_dot4/log/xem62_84.txt)",
+  "  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.75s",
+]
+ghi_chu = """
+- Cổng xem.toml XEM-7.2 chạy `--test quay --test kiem_xem_7_2` (đúng).
+- Thư mục thử: xuong/kiem/anh_moi/kiem_dot4/quay_<nano>_*/ (không xoá).
+- Không kiểm đường quay trong vòng cửa sổ (XUONG_XEM_QUAY, quay_cua_so.rs) vì cần cửa sổ.
+"""
+
+[so_do]
+so_file = 60
+lech_so_voi_chup_don_diem = 0
+anh_khac_nhau = 60
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/quay.rs:108"
+mo_ta = "chuan_bi_thu_muc tạo thư mục đích TRƯỚC khi biết cỡ ảnh hợp lệ; quay(.., co = (0,0)) trả Err nhưng để lại thư mục rỗng."
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_xem_7_2 tham_so_xau (đoạn 'co0': 0 ảnh nhưng thư mục tồn tại)"

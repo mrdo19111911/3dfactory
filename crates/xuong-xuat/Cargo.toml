@@ -1,0 +1,21 @@
+[package]
+name = "xuong-xuat"
+version.workspace = true
+edition.workspace = true
+description = "Trait BoXuat + bộ xuất glb"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-glb = { path = "../xuong-glb" }
+xuong-anh = { path = "../xuong-anh" }
+# XUAT-2.4: luật cắt k của miền DA (đường VRM k = 4). Không vòng: xuong-da chỉ phụ thuộc xuong-kieu, glam.
+xuong-da = { path = "../xuong-da" }
+serde_json.workspace = true
+
+[dev-dependencies]
+xuong-vang.workspace = true
+gltf = "1.4.1"
+# XUAT-2.4: đo sai số cắt k = 6 → 4/5 trên Antonia + xương phụ mặc định #14 (chỉ test).
+xuong-phu = { path = "../xuong-phu" }
+xuong-do-da = { path = "../xuong-do-da" }

@@ -1,0 +1,73 @@
+MO_DUOC
+(exe kiểm: target/release/xuong-app-1712.exe, dựng 02:14 17/12, SHA-256 96858eeabb135c593b74a315a8b8fd5b309279002a9f054c57f7f9bf4b65e3d3, đã đối chiếu khớp với kiem_1712_cong.txt. Không thấy lỗi người dùng dễ gặp mà 1612e không có. Tôi không sửa mã, không chạy cargo/test; chỉ chạy exe ẩn.)
+Thư mục: kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712/ (ảnh gốc *.png, ảnh ghép mont/ và sheet/, log log/, kịch bản *.kb.txt, số đo do/)
+
+A. ẢNH (đã xem hết; 3 mặt ghép lại cho dễ xem)
+1. Công sở và Đồ chiến, đứng/ngồi/đi bộ, trước/bên/sau, có và không tóc (mont/e_*): áo đủ, giày đủ, không thủng da, không sót mảng da dưới áo. Đồ chiến: lỗ rách trên quần tất là thiết kế; ngón găng và giày đủ. Công sở ngồi nhìn trước: có một mảng đen giữa hai đùi dưới vạt áo khoác (mont/e_congso_ngoi_notoc.png), nhẹ.
+2. Áo đung đưa với Công sở (sheet/dd_notoc.png, dd_song.png; ngồi + đi bộ; sau/bên/trước, bật bằng nút "Áo đung đưa" + Phát): không thấy lỗ da hay quần đen lòi qua áo khoác từ sau và bên. Có một khung lạ: ngay lúc clip Ngồi quay lại đầu vòng (0,12 s), vạt áo khoác văng sang trái khoảng 30 cm (dd_ngoi_song_3sau_b.png), khung kế tiếp trở lại bình thường. Tóc cũng bay theo. Chưa so với 1612e.
+3. Chân dài 100 %, Hông rộng 100 %, Eo+Hông 200 %, Chiều cao 150/175/220 cm, cả hai bộ (mont/cd100_*, h100_*, ehv_*, sheet/cao.png): áo, vạt, giày theo thân, không rách. Ghi chú: Chân dài/Hông/Eo đặt bằng dự án (số "100 %" và "200 %" lấy từ vuot_muc/du_an của lần trước), chỉ Chiều cao kéo bằng thanh thật.
+4. Tóc: mỗi bộ có hai kiểu (Dài gợn sóng nâu, Tóc trắng xoã lệch) × đứng/ngồi/đi bộ × 3 mặt: không xuyên áo. Đổi màu da R thấp/cao, mắt xanh lá, tóc xanh dương với từng bộ (sheet/mau_*): đổi đúng, da tay/mặt cùng màu, áo không đổi. Nhắm mắt, há miệng ổn.
+5. Bảng Quần áo (a5_bang_quan_ao_mac.png, a5_bang_quan_ao.png): dòng "Mặc áo mất vài giây." đã hết, chỉ còn Đồ chiến / Bộ công sở / Cởi hết / Đồ lót.
+
+B. BẤM NHANH (log 0 dòng lỗi, thoát 0, không kẹt, không sập)
+- Mặc rồi Cởi hết ngay (Công sở và Đồ chiến), đổi bộ ngay 6 lần liên tiếp, mặc rồi kéo Chân dài 1→0→1 ngay, Hoàn tác 1-2 lần, đổi bộ lúc đang đi bộ, đổi bộ khi bật Áo đung đưa: kết quả cuối luôn đúng bộ được chọn cuối, không sót áo cũ.
+- Cởi ra: da hiện lại đủ, đồ lót mặc sẵn, không lỗ (b1_dibo_coi*, b2_*coi_ngay*, b6_dd_coi).
+- Làm lại: app KHÔNG có nút "Làm lại" (kich_ban báo không thấy), nên không kiểm được; Hoàn tác thì chạy đúng (mặc rồi Hoàn tác → còn đồ lót; kéo cao 220→150→Hoàn tác → về 220, áo theo).
+- Lưu ý kịch bản: bấm "Áo đung đưa" sát sau khi mặc phải chờ ~1 s vì ô này chỉ hiện khi áo đã dựng xong (kịch bản của tôi, không phải lỗi).
+
+C. DỰ ÁN CŨ: demo_2026-12-14/vong2/du_an/ao_congso và ao_chien mở được, hiện đúng bộ cũ (c_*_a1/a3). Bấm Lưu rồi mở lại: ảnh trùng từng điểm ảnh (một chỗ 26×5 điểm ở đầu là chớp mắt); tệp lưu chỉ thêm các trường mặc định (ngoai_hinh, co_nguoi, do_lot), do_mac/clip/thanh giữ nguyên.
+
+D. THÂN MỞ TỪ GLB (do_may/_thu/nguoi_lot.glb; chỉ dùng LOG và chữ trạng thái; không chụp thân trần hay thân bị từ chối)
+- Đồ chiến: BỊ TỪ CHỐI. Log "BỘ CHƯA MẶC ĐỦ [do_chien]: loại 1 mảnh (stocking), mất 2543/9173 đỉnh". Thanh trên (đọc chữ qua danh sách nút lúc lỗi): "⚠ Không mặc được bộ đồ này: do_chien: Bộ Đồ chiến không vừa thân này nên không mặc." và "Báo lỗi (2)". Hơi xấu: còn chữ "do_chien:" thô.
+- Nút món: trên màn hình vẫn có nút "Đồ chiến" và "Cởi hết" (nghĩa là dự án vẫn ghi đang chọn Đồ chiến dù chưa mặc được). Có sáng hay không tôi KHÔNG kiểm được vì không chụp ảnh.
+- Thử mặc lại: đúng 2 lần, lần 1 lúc ~4 s sau khi bấm, lần 2 sau lần 1 khoảng 12 s (Báo lỗi (2)); rồi 60 s tiếp theo không thử nữa. Lúc đó fps vẫn 62, không giật. Nghĩa là không thử liên tục.
+- Công sở: mặc được, không có "BỘ CHƯA MẶC ĐỦ", không có lỗi. Chụp 3 mặt sau khi mặc xong (sheet/d3.png): áo ngực và áo khoác BỊ RÁCH NÁT, giày ổn. Tức là cho phép mặc nhưng nhìn xấu. Chưa so với 1612e (tôi không chạy 1612e trên thân GLB).
+
+E. XUẤT (có tóc, mỗi bộ một lần: ra/x_glb_*.glb, x_vrm_*.vrm; tóc Dài gợn sóng)
+- kiem-vrm: cả hai VRM 0 lỗi 0 cảnh báo. GLB Công sở 49,7 MB, VRM 47,6 MB; GLB Đồ chiến 13,5 MB, VRM 11,7 MB.
+- Đế: y thấp nhất cả người 0,00 mm ở cả 4 tệp. Số tam giác da/móng: Công sở 41226/1760, Đồ chiến 35308/1200 (khớp báo cáo do_may).
+- Ảnh vải: Công sở 17 ảnh, Đồ chiến 10 ảnh, mảnh có ảnh đều có "ảnh co". Tôi chưa so từng byte với 1612e và chưa mở bằng Blender/three.js.
+
+F. TỐC ĐỘ (3 lượt xen kẽ, máy yên: sau nha_cay_1712.txt 02:54, không cargo/rustc; do/tong_all.txt, do/log_*, do/mau_*)
+| Ca | 1612e | 1712 |
+| Khung dài nhất p95 (ms), Công sở không tóc, mặc (D) | 34 | 18 |
+| Khung dài nhất p95, Công sở + tóc, mặc + kéo thanh (C) | 45 | 20 |
+| Khung dài nhất p95, Đồ chiến mặc (E) | 18 | 18 |
+| Khung dài nhất p95, kéo thanh không tóc (A) / có tóc (B) | 18 / 18 | 18 / 18 |
+| Khung dài nhất p95, đi bộ (W) | 17 | 18 |
+| Khung dài nhất p95, Công sở + Áo đung đưa đi bộ (F) | 160 | 18 |
+| Thời gian mặc xong (s): Công sở / Đồ chiến / Công sở+tóc lúc mặc | 2,2-2,3 / 4,6 / 0,1→0,7 | 0,3-0,4 / 0,2 / 0,1→0,4 |
+| RAM đỉnh (MB): không đồ A / tóc B / Công sở C / Công sở D / Đồ chiến E / đi bộ W / F | 349 / 353 / 528 / 517 / 392 / 354 / 516 | 349 / 353 / 439 / 381 / 350 / 354 / 373 |
+| Đi bộ CPU ms/khung p50 (W) | 3,99 | 4,00 |
+| Đi bộ + Áo đung đưa CPU ms/khung p50 (F) | 8,41 | 3,29 |
+| Mở app tới lúc thấy thân (s) | 1,19-1,61 | 1,19-1,52 |
+| fps p50 / thấp nhất | 60 / 56,5 (ca F), 59,4 (ca C) | 60 / 60 |
+Tóm lại 1712 tốt hơn hoặc bằng 1612e ở mọi ca, không ca nào tệ hơn. Khung dài nhất p95 là của khung dài nhất mỗi 2 giây.
+
+LỖI CÒN LẠI (nặng trước)
+1. Thân GLB + Công sở: cho mặc nhưng áo rách nát (sheet/d3.png). Người dùng mở GLB rồi mặc Công sở sẽ thấy. Nên chặn giống Đồ chiến hoặc báo.
+2. Thân GLB + Đồ chiến: bị từ chối đúng, nhưng chữ có "do_chien:" thô; nút vẫn ghi đã chọn (Cởi hết hiện); app thử lại 1 lần sau ~12 s và báo lỗi 2 lần (Báo lỗi (2)).
+3. Áo đung đưa + clip Ngồi: khi clip quay lại đầu vòng, vạt áo khoác văng sang bên 1 khung (dd_ngoi_song_3sau_b.png). Nhẹ. Lúc đang cúi, vạt trước còn tách đôi.
+4. Không có nút Làm lại (nên redo chưa kiểm được).
+5. Công sở ngồi: mảng đen giữa hai đùi nhìn từ trước (nhẹ).
+
+CHƯA LÀM / CHƯA CHẮC
+- Không chạy test crate nào, không mở GLB/VRM bằng Blender/three.js, không so byte ảnh vải với 1612e.
+- Không kiểm nút món có sáng hay không sau khi bị từ chối (cần ảnh, bị cấm).
+- Thanh Chân dài/Hông/Eo ở 100 %/200 % đặt bằng dự án, không kéo bằng chuột.
+- Chưa so Áo đung đưa với 1612e bằng ảnh cùng khung (chỉ có số đo ở F).
+
+3 ẢNH ĐẸP NHẤT ĐÁNG GỬI NGƯỜI DÙNG (tất cả mặc đủ đồ)
+1. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712/mont/e_congso_dibo_song.png (Công sở đi bộ có tóc, trước/bên/sau)
+2. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712/mont/e_chien_dibo_trang.png (Đồ chiến đi bộ, tóc trắng, trước/bên/sau)
+3. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712/mont/cd100_congso.png (Công sở, Chân dài 100 %, vừa vặn)
+
+
+ĐÍNH CHÍNH 17/12 03:30 (agent chính tự đo lại): hai dòng ca F ("Áo đung đưa") ở bảng trên SAI. Kịch bản F bấm ô quá sớm: ô còn mờ "đang chuẩn bị…" nên bản 1712 chạy với áo ĐỨNG YÊN (log_F_new_*: "LOI dòng 8 … không thấy Áo đung đưa").
+Đo lại bằng F5.kb.txt (chờ 5 s, ô bấm được ở cả 6 lượt), 3 lượt xen kẽ, log do/log_F5_*:
+| Công sở + Áo đung đưa, đi bộ | 1612e | 1712 |
+| app ms/khung | 7,2-7,4 | 10,9-11,5 |
+| trong đó mô phỏng áo (ao_song) | 4,9-5,1 | 8,8-9,2 |
+| khung dài nhất mỗi 2 s | 17 ms | 17-20 ms |
+| khung/giây | 60 | 60 |
+=> 1712 NẶNG hơn 1612e khoảng 4 ms/khung khi bật áo đung đưa (tắt thì bằng nhau), vẫn giữ 60 khung/giây trên máy này.

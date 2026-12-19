@@ -1,0 +1,33 @@
+id = "VAI-0.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-pbd",
+  "wc -l crates/xuong-pbd/src/*.rs crates/xuong-pbd/tests/*.rs crates/xuong-pbd/Cargo.toml",
+  "grep -rn 'todo!|unimplemented!|HashMap|HashSet' crates/xuong-pbd",
+  "python (dem doc lap): tai tao cong thuc luoi_vuong 20 o, dem canh (min,max) va canh co dung 2 tam giac",
+]
+
+[so_do]
+test_qua = 5
+test_truot = 0
+so_file_src = 11
+dong_file_lon_nhat = 103          # src/gia.rs (tests/gia.rs 102, src/kieu.rs 100)
+ham_dai_nhat_uoc = 25             # gia::luoi_vuong ~22 dong, buoc::buoc ~12
+dai_so_dinh = 441
+dai_so_tam_giac = 800
+dai_so_canh_dem_doc_lap = 1240    # = 2*20*21 + 20*20
+dai_so_cap_ke_dem_doc_lap = 1160  # = 1240 - 4*20 canh bien
+todo_unimplemented = 0
+hashmap = 0                       # chi xuat hien trong chu thich; test dung BTreeMap
+phu_thuoc = ["xuong-kieu", "xuong-va-cham"]
+
+ly_do = "cargo test -p xuong-pbd xanh (5/5 o tests/gia.rs). Moi file < 200 dong, ham < 100 dong. lib.rs chi //! + pub mod. kieu.rs du Vai, RangBuocKeo, RangBuocUon, Ghim, ThamSoVai, SoDoVai dung truong nhu muc 3 05_toc_vai.md. gia.rs co dai 21x21 dinh 20x20 cm (dem doc lap: 1240 canh, 1160 cap ke, dien tich 0.04 m2), chuoi_hat, tam_gap_90 (goc nhi dien pi/2, tam_phang = pi), them luoi_5k, CauGiai, KhongVat. Du 9 module muc 2 voi chu ky cong khai; dung::dung va buoc::buoc khop chu ky muc 3. Khong todo!/unimplemented!; than gia tra gia tri an toan. Phu thuoc chi xuong-kieu, xuong-va-cham."
+
+ghi_chu = """
+- do.rs doi ten thanh so_do.rs vi `do` la tu khoa Rust (da ghi trong //! cua so_do.rs) -> CHAP NHAN; bang muc 5 dong VAI-1.7 van ghi do.rs, tests/do.rs: can sua ke hoach thanh so_do.rs, tests/so_do.rs.
+- Quy uoc goc nhi dien (phang = pi, gap vuong = pi/2) va thu tu canh/cap ke xac dinh da chot trong kieu.rs/dung.rs: VAI-1.1, VAI-1.4 phai theo dung.
+- Diem yeu interface: lambda moi rang buoc khong nam trong Vai -> buoc::buoc phai tu cap phat moi khung (chap nhan duoc); he so ma sat la hang MA_SAT = 0.3, khong co trong ThamSoVai -> VAI-3.x muon chinh ma sat theo vat lieu se phai doi kieu (lib/kieu thuoc chu muc khung).
+- va_cham_vai chi nhan &dyn TruongKc; VaChamTheGioi da impl TruongKc trong xuong-va-cham (the_gioi.rs:81) nen dung duoc truc tiep.
+- Test khung_goi_duoc_khong_nan chi chung minh chu ky goi duoc; cac than gia (dung tra w=0, khong rang buoc) se phai thay o VAI-1.x.
+"""

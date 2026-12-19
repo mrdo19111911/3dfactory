@@ -1,0 +1,23 @@
+id = "XUAT-4.5"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiem doc lap"
+lenh = [
+  "bash <scratchpad>/cargo_xh.sh test --offline -p xuong-kiem-vrm",
+  "CARGO_TARGET_DIR=D:/single-person-v4/xuong/target bash <scratchpad>/cargo_xh.sh run --offline --manifest-path <scratchpad>/kiem_vrm/pha/Cargo.toml   # 51 ca phá riêng + fuzz tất định",
+  "python -I <scratchpad>/kiem_vrm/dung_glb.py <scratchpad>/kiem_vrm/glb; xuong/target/debug/kiem-vrm.exe <glb> [--json]   # 8 GLB dựng bằng Python thuần",
+]
+ly_do = "Đủ 4 quy tắc của 07: joints là node (LX_JOINT_KHONG_PHAI_NODE, kể cả joints rỗng/không phải mảng), hitRadius ≥ 0 (LX_HIT_RADIUS_AM), colliderGroups chỉ số hợp lệ (LX_COLLIDER_GROUP_SAI cho springs[], LX_COLLIDER_SAI cho colliderGroups[].colliders ≥1), một node không ở 2 chuỗi (LX_NODE_HAI_CHUOI); thêm specVersion, stiffness/gravityPower ≥0, dragForce ∈ [0,1], gravityDir vec3, collider node/shape đúng một sphere|capsule, radius ≥0, center. Khớp trường bắt buộc của VRMC_springBone-1.0 (specVersion; collider.node+shape; colliderGroup.colliders; spring.joints; joint.node). tests/qt_lo_xo.rs: test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s. 11 ca phá riêng đúng mã: node 'abc'; node 18 (= số nút); dragForce 1.5; hitRadius là chuỗi; colliderGroups [1]; colliders [-1]; toc_2 ở chuỗi thứ 2; shape có cả sphere và capsule; capsule radius -0.1; center 1000; bỏ cả extension → 0 lỗi. GLB Python có hitRadius -1 → đúng 1 lỗi LX_HIT_RADIUS_AM, --json parse được."
+ghi_chu = [
+  "Chưa phủ (ngoài tiêu chuẩn 07): joints của một spring phải nối tiếp cha–con trên cây nút — đảo [toc_2, toc_1] vẫn 0 lỗi; center nên là tổ tiên của các joint — chưa kiểm.",
+  "Chưa phủ: có extensions.VRMC_springBone mà extensionsUsed không khai 'VRMC_springBone' → 0 lỗi (GLB Python py_lx).",
+  "File 194 dòng, đạt mục tiêu < 200.",
+]
+
+[so_do]
+test_qt_lo_xo_qua = 13
+ca_pha_rieng = 12
+ca_pha_rieng_dung_ma = 11
+ca_pha_rieng_lo_hong_ghi_chu = 1
+dong_qt_lo_xo = 194
+fuzz_panic = 0

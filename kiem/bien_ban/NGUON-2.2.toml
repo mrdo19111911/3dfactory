@@ -1,0 +1,64 @@
+id = "NGUON-2.2"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "xuong/crates/xuong-nguon/src/doc_ncm.rs (215 dòng) + doc_ncm_thu.rs; kiểu kieu_ncm.rs."
+lenh = [
+  "python <scratchpad>/k71v2/kiem_n2.py   (numpy đọc thẳng newcharmorph/du_lieu/antonia_{d,e}.npz: đếm, dtype, bất biến)",
+  "cargo check -p xuong-nguon   (cwd D:\\single-person-v4\\xuong)",
+  "XUONG_VANG_BAT_BUOC=1 SP4_GOC=D:\\single-person-v4 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings   (lần 1 không biên dịch vì thanh.rs:185 của agent khác thiếu thanh_thu.rs → chờ, lần 2 mã 0)",
+  "SP4_GOC=D:\\single-person-v4 cargo test --release -p xuong-nguon --lib -- --ignored do_nap --nocapture",
+]
+ly_do = "Đạt. numpy độc lập: antonia_d 385 thanh / 385 morph / 36 030 đỉnh / 71 980 tam / 54 xương / 250 khớp; antonia_e 709 thanh / 709 morph / 2 235 879 delta — trùng số Rust in ra (test dem_antonia so bằng tuyệt đối). Sai dinh_dang → DinhDang, sai/thiếu phien_ban → PhienBan, thiếu khoá → ThieuKhoa (test khu_hoi_gia_va_loi). Nạp antonia_e bản release: tốt nhất 54,6 ms / 5 lần (tiêu chí ≤ 300 ms; KIEN_TRUC §8: đo tốc độ ở --release); debug khi chạy cả bộ test: antonia_d 183,3 ms, antonia_e 302,5 ms. Chữ ký công khai (DINH_DANG, PHIEN_BAN, TEP_MAC_DINH, tep_mac_dinh, nap, tu_npz, doc_truong) khớp nguon_interface.md; test 32 qua / 1 ignored; clippy sạch; không thêm crate."
+loi = []
+de_nghi_khong_chan = [
+  "Không kiểm tính nhất quán bên trong sau khi đọc: kho.con_tro (M+1, cuối = nnz), kho.chi_so/tam/k_chi_so < n_dinh, độ dài thanh.* = K, loai/tr_con_tro = M, xuong.* cùng B/J, kieu_mac_dinh < L. Npz hỏng kiểu đó qua được nap() rồi làm PANIC ở nơi dùng (MayHinh, doc_mat::khop_mat chỉ số thẳng). Nên thêm NcmNhanVat::kiem() → LoiNguon và gọi cuối doc_truong.",
+  "kho.n_dinh âm → `as usize` thành số rất lớn → `l * n` tràn (panic ở debug, sai ở release). Nên dùng usize::try_from + checked_mul.",
+  "tam, k_lech, bo_ba_f32 dùng as_chunks::<3>() — độ dài không chia hết cho 3 bị cắt IM LẶNG (bo_ba_f32 chỉ kiểm hinh cuối = 3). `x as i8` (thanh.loai) và `x as i32` (cha/khop_*) cắt im lặng nếu ngoài miền.",
+  "Kiểm giá trị đọc từ file thật chỉ ở mức ĐẾM; giá trị từng trường so với Python chỉ được kiểm qua golden ca gia (vao.gia.nv.*, gia_thu). Nên thêm test so vài mảng antonia_d với golden npz_tom_tat/luoi_nghi.",
+  "do_nap_antonia_e chỉ in, không assert ≤ 300 ms.",
+  "(g, ghi nhận) doc_mat_vang.rs nay có thể dùng doc_ncm::nap thật thay vì tự dựng NcmNhanVat.",
+]
+ghi_chu = """
+- Cả hai antonia npz không nén (stored), 41 khoá; mọi thanh.loai = 0 (DON); meta 0; 1 kiểu 'Default'.
+- Lỗi biên dịch trong lúc kiểm (không tính cho mục này): thanh.rs:185 thiếu thanh_thu.rs (agent khác đang viết).
+- Khứ hồi ncm_gia() là Rust ghi → Rust đọc (npz_bytes), không phải file Python; file Python ghi được kiểm qua golden gia (2.5) và đếm Antonia.
+"""
+
+[so_do]
+antonia_d = { thanh = 385, morph = 385, n_dinh = 36030, tam = 71980, xuong = 54, khop = 250, delta = 1296846 }
+antonia_e = { thanh = 709, morph = 709, n_dinh = 36030, delta = 2235879 }
+nap_antonia_e_release_ms = 54.6
+nap_debug_ms = { antonia_d = 183.3, antonia_e = 302.5 }
+cargo_test = { qua = 32, truot = 0, bo_qua = 1 }
+clippy_ma_thoat = 0
+dong = { doc_ncm = 215, doc_ncm_thu = 148 }
+
+[vong_2]
+ngay = "2026-12-10"
+ket_luan = "dat"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 2 — gia cố"
+pham_vi = "doc_ncm.rs (142 dòng) + doc_ncm_doc.rs (112) + doc_ncm_kiem.rs (106) + doc_ncm_kiem_thu.rs (96); doc_bo_xuong.rs (141) + doc_bo_xuong_tep.rs (71)."
+lenh = [
+  "cargo check -p xuong-nguon",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "cargo test --release -p xuong-nguon --lib -- --ignored do_nap --nocapture",
+]
+ly_do = "Đạt; các đề nghị vòng 1 đã làm thật. (1) Kiểm nhất quán gọi ở cuối doc_truong (kiem::kiem): CSR kho/thanh.tr/meta/xuong.k/xuong.d (M+1, [0]=0, không giảm, cuối = nnz), độ dài bảng, chỉ số trong miền (kho.chi_so, tam, k_chi_so < n_dinh; tr_thanh, meta.thanh < số thanh; d_xuong, cha < B; khop_dau/duoi < J; loai ∈ [-1,4)), bat[i] = M, kieu_mac_dinh < L. (2) Mọi ép kiểu qua try_from (nguyen/mot/u32) — n_dinh = -1 → lỗi; n_dinh = i64::MAX → checked_mul trong tach_hang báo lỗi; i64 1<<40 vào xuong.cha → lỗi i32. (3) as_chunks chỉ dùng sau chia_ba (không chia hết 3 → SaiCo). (4) 27 ca hỏng trong doc_ncm_kiem_thu.rs (4 test) đều trả Err LoiNguon có nhắc tên khoá, không panic — chạy qua. (5) do_nap_antonia_e có assert ≤ 300 ms. Đếm Antonia vẫn đúng: antonia_d (385, 385, 36030, 71980, 54, 250), antonia_e 709 thanh; bx 24/24 khoá đạt; chữ ký công khai không đổi so nguon_interface.md."
+loi = []
+de_nghi_khong_chan = [
+  "Giá trị từng trường của file Python thật vẫn chỉ kiểm qua golden ca gia + đếm Antonia (đề nghị (4) vòng 1 chưa làm) — không chặn.",
+]
+
+[vong_2.so_do]
+antonia_d = { thanh = 385, morph = 385, n_dinh = 36030, tam = 71980, xuong = 54, khop = 250 }
+antonia_e_thanh = 709
+nap_antonia_e_release_ms = 53.8
+nap_debug_ms = { antonia_d = 233.5, antonia_e = 371.1 }
+ca_hong_tra_loi = 27
+bx_khoa_dat = "24/24"
+cargo_test_xuong_nguon = { qua = 59, truot = 0, bo_qua = 3 }
+clippy_ma_thoat = 0

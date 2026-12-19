@@ -1,0 +1,18 @@
+[package]
+name = "xuong-dong-nhap"
+version.workspace = true
+edition.workspace = true
+description = "Nhập chuyển động (miền DONG): đọc/ghi BVH, bảng tên xương → VRM, gán sang khung VRM, hậu xử lý"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-dong = { path = "../xuong-dong" }
+xuong-dong-ik = { path = "../xuong-dong-ik" }
+
+[dev-dependencies]
+xuong-vang.workspace = true
+xuong-npz.workspace = true
+xuong-dong-do = { path = "../xuong-dong-do" }
+# DONG-8.2 fbx_that: gắn FBX thật lên khung thật A (crate nội bộ, không kéo crate ngoài mới).
+xuong-nguon = { path = "../xuong-nguon" }

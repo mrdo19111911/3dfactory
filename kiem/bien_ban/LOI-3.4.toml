@@ -1,0 +1,18 @@
+id = "LOI-3.4"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = ["cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-kieu -- --nocapture", "python -B <scratchpad>\\kiem_np.py (numpy độc lập, chỉ đọc golden + bo_xuong)"]
+ly_do = "Lệnh cổng qua, bảng BaoCao in ra cho 4 ca; test golden so thật với đáp án Python; ngưỡng nới ở vang_toan có cơ sở đo lại được."
+loi = []
+ghi_chu = "vang_gia_fk/antonia_fk dùng `else { return }` không in 'BỎ QUA' (vang_toan/vang_da có in) — nên thống nhất. tests/vang_fk.rs 216 dòng (> 200). Đề nghị sửa câu tiêu chí LOI-1.2 như biên bản LOI-1.2."
+
+[so_do]
+cargo_test_bat_buoc = "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-kieu: unittests 65 passed 1 ignored; vang_da 1 passed; vang_fk 3 passed 1 ignored; vang_toan 1 passed; EXIT 0"
+bang_loi_toan = "truc_goc.q 3.499e-7; ma_tran_q[sạch] 1.148e-7 rad; ma_tran_q[nhiễu]/(10σ+1e-6) 0.2078; q_sach[nhiễu]/(10σ+1e-6) 0.3459; khung glTF vs công thức f64 trên f32 2.776e-17; khung/(1e-6+4·chặn) 0.1351 (thô 3.079e-6, 3/200 > 1e-6); khung hệ Python vs f64 0; khung_loi 0 — 9/9 đạt"
+bang_loi_da_cat = "13/13 đạt; chi_so 0; trong_so 0; cat k4 1.987e-8, k8 9.934e-9, k0 0"
+bang_loi_gia_fk = "9/9 đạt; the_gioi 1.686e-7 m / 2.663e-7 rad; ma_tran_da 3.998e-7 m / 1.630e-7 rad; dinh 3.771e-7 m; + bảng gia.rs 17/17 lệch 0"
+bang_loi_antonia_fk = "8/8 đạt; nghi_cuc_bo.t 1.019e-7; the_gioi 3.858e-7 m / 4.907e-7 rad; ma_tran_da 8.165e-7 m / 6.344e-7 rad; dinh 6.476e-7 m rms 1.447e-7"
+chat_luong_test = "vang_fk.rs dựng NhanVat/ChuyenDong từ vao.* (không dùng gia.rs) rồi so ra.* — numpy độc lập xác nhận ra.* = FK/LBS của vao.* tới 1e-15; vang_da.rs so cat_k với ra.k*.* của Python; vang_toan.rs so hàm Rust với ra.* (2 tầng cho khung, 10σ cho ca nhiễu — đã thẩm định, chính đáng); không test nào tự so với chính nó"
+bat_buoc = "nap() trả Err(ThieuFile) khi XUONG_VANG_BAT_BUOC=1 và thiếu file; test unwrap() → trượt; đủ 4 file loi/*.npz"

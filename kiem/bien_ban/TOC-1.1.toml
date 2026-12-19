@@ -1,0 +1,26 @@
+id = "TOC-1.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-va-cham --test cau --test vien_nang --test the_gioi -- --nocapture   (cwd D:\\single-person-v4\\xuong)",
+  "cargo run -q   (crate nháp kiem_toc1 ở scratchpad, [workspace] riêng, CARGO_TARGET_DIR riêng; bộ sinh splitmix64 seed 0xC0FFEE_1234_ABCD, khác xorshift/SEED của tác giả; đo lại bằng f64)",
+]
+ly_do = "Test tác giả: 3 passed. Tự đo 10⁵ điểm (bán kính 1 mm…0,3 m, tâm cách gốc tới 2 m, r_hat 0…3 cm, 2% ca r_hat = 0, có điểm trùng tâm và lệch tâm 1e-30): min(|p'−c| − r − r_hat) tính f64 = −1,04e-7 ≥ −1e-6; 87 292 điểm ngoài, 0 điểm đổi bit; 0 NaN. kc_cau khớp |p−c|−r (f64) lệch ≤ 7,6e-8, pháp tuyến đơn vị (lệch |n| ≤ 1,4e-7), TruongKc for Cau trùng kc_cau. File cau.rs 40 dòng, hàm ngắn, không todo!/unimplemented!/unwrap."
+ghi_chu = """
+- Test tác giả đo |q−c| bằng f32, không dùng f64; bản đo f64 độc lập vẫn đạt nên không chặn.
+- Biên an toàn chỉ ~1e-7 m (làm tròn f32 khi tâm cách gốc ~2 m). TOC-2.4 dùng ngưỡng 1e-5, VAI-1.6 dùng 1 mm, nên còn dư. Nếu nhân vật đặt xa gốc (> ~20 m) thì sai số f32 tăng tỉ lệ thuận.
+- Điểm trùng tâm bị đẩy theo +Y cố định: hướng tuỳ ý nhưng xác định từng bit.
+"""
+
+[so_do]
+test_tac_gia = "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+tac_gia_lech_min = -1.4901161e-7
+tu_do_so_diem = 100000
+tu_do_lech_min_f64 = -1.0372951758652604e-7
+tu_do_so_diem_ngoai = 87292
+tu_do_doi_bit = 0
+tu_do_nan = 0
+tu_do_lech_kc_max = 7.637524668258067e-8
+tu_do_lech_do_dai_phap_tuyen = 1.409456924506003e-7
+so_dong_cau_rs = 40

@@ -1,0 +1,33 @@
+id = "TOC-3.3"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-toc --test cum_soi   (7 passed, 1 ignored)",
+  "cargo test -p xuong-toc --release --test cum_soi -- --ignored --nocapture   (50k: so_cum=0 0,9 ms; 100 cụm 78,4 ms; 2500 cụm 1,0 ms; tấm 50k, 200 cụm 24,6 ms)",
+  "cargo run --release --bin c   (crate nháp kiem_c; splitmix64 seed 0x3C3C)",
+]
+ly_do = "Đã đọc cum_soi.rs (141), cum_kmeans.rs (88), cum_tach.rs (69). Tự dựng 300 cấu hình × 30 dải (2–7 cột, 8–47 hàng, thẳng/xiên/uốn/thuôn, đường chéo ngẫu nhiên; nửa số cấu hình đặt các dải SÁT NHAU cách 1 mm, không chung đỉnh), chân = đỉnh cao nhất mỗi dải, độ sâu từ chan_va_do_sau: thanh_phan đúng 300/300, chia_cum so_cum = 0 đúng 300/300, so_cum = 30 đúng 300/300 (phân hoạch trùng đúng dải thật 100 %), tom_cum cho 30 cụm đều có chân 300/300. Gộp 60 thành phần → 30: đúng 30 cụm và mỗi dải trọn một cụm 40/40; 30 → 7: 40/40; tách 10 → 30: đúng 30 cụm 40/40; 5 → 5, 30 → 1, 3 → 1000 (kẹp theo số chân/đỉnh) đúng 40/40; lặp lại bit (hai lần gọi, băm nhãn) 40/40 mỗi tổ hợp; 5 lần gọi liên tiếp trên 50 400 đỉnh trùng bit. Tốc độ (release O3, 50 400 đỉnh, 30 dải × 280 hàng): so_cum = 0 0,6 ms, 30 0,6 ms, gộp 30→8 1,0 ms, tách 30→90 17,2 ms; test tác giả tấm liền 50k tách 200 cụm 24,6 ms, 100 cụm 78,4 ms — đều < 200 ms."
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: cum_soi.rs 141, cum_kmeans.rs 88, cum_tach.rs 69, tests/cum_soi.rs 177; hàm dài nhất ~40 dòng; không todo!/unimplemented!/HashMap; k-means xorshift seed cố định, cộng f64 theo thứ tự chỉ số; lib.rs chỉ khai báo mod."
+ghi_chu = """
+- Một dải liền có ít đỉnh chân hơn so_cum không tách đủ so_cum cụm (m = 1 → k = 30 với dải 2–7 cột: ra ít hơn 30 cụm) — theo thiết kế (không vượt số đỉnh chân), chỉ nên biết khi TOC-3.4 dựa vào so_cum.
+- Tách (m < k) cắt dải theo vị trí chân: không kiểm chất lượng hình học của cụm (chỉ kiểm đúng số cụm, đúng bit).
+"""
+
+[so_do]
+test_tac_gia = "cum_soi: 7 passed; 0 failed; 1 ignored (release --ignored: 1 passed)"
+tu_do_so_cau_hinh_30_dai = 300
+tu_do_thanh_phan_dung = 300
+tu_do_so_cum_0_dung = 300
+tu_do_so_cum_30_dung = 300
+tu_do_gop_60_ve_30_dung_va_tron = "40/40"
+tu_do_tach_10_len_30_dung_k = "40/40"
+tu_do_lap_bit = true
+tu_do_50k_dinh = 50400
+tu_do_ms_so_cum_0 = 0.6
+tu_do_ms_so_cum_30 = 0.6
+tu_do_ms_gop_30_ve_8 = 1.0
+tu_do_ms_tach_30_len_90 = 17.2
+tac_gia_ms_50k_100_cum = 78.4

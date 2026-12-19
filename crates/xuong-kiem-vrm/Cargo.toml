@@ -1,0 +1,19 @@
+[package]
+name = "xuong-kiem-vrm"
+version.workspace = true
+edition.workspace = true
+description = "Bộ kiểm VRM 1.0 tự viết theo đặc tả, độc lập bộ ghi"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "kiem-vrm"
+path = "src/main.rs"
+
+[dependencies]
+serde_json.workspace = true
+
+[dev-dependencies]
+# Chỉ test `gia_thu` dùng để đối chiếu: crate gltf đọc được mẫu đúng (bộ kiểm không phụ thuộc gltf).
+gltf = "1.4.1"

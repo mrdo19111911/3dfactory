@@ -1,0 +1,13 @@
+SUA 3 DIEM XUONG-VE (chang A)
+Muc 1: test chua_dung_xong_tra_false doi ten thanh dung_san_roi_cho_xong_dung_lai_duoc (tests/dung_lai_shader.rs); bo phep doi Ok(false) lan dau, giu vong cho toi Ok(true) va cac phep kiem sau.
+Muc 2: grep toan crates/ (ke ca tests, examples; khong co benches): KHONG noi nao ngoai xuong-ve/src dung. Tat ca -> pub(crate):
+ ghep_wgsl_nguon (bang_vl, nen), BoNen::{dung_lai,thay_ong}, BoVatLieu::{san_xong,dung_lai,thay_ong}, OngVlMoi (struct; bo dong `pub use nong::OngVlMoi` vi thanh import thua), tep_vl.
+ (xuong-app chi goi BoVe::dung_lai_shader - trait, khong dung cac thu tren.)
+Muc 3: CO TU TRUOC, khong sua.
+ - Chang A chi doi ngoai_man.rs:132 va vong.rs:92: dua &mut self.bv thay &mut self.bv.kho; BoVe cho BoVeGpu chuyen thang sang kho (canh_ve_bove.rs). Dem/ghi "vua dung"/thu hoi o ngoai_man_chung.rs (khong bi chang A sua; ban sao luu cung khong co file do trong thu muc goi_a vi chua bi dong) khong doi.
+ - Nguyen nhan: ve_ngoai dung kho tinh chung (ngoai_man_chung.rs:67-68 CHUNG Mutex), khoa theo DIA CHI ung dung, toi da 8 (dong 7), thu hoi LFU (dong 51-53). Cac test cung tep kiem_dot6_ve_b.rs chay song song trong 1 tien trinh: muoi_hai_ung_dung_khong_err_vinh_vien (dong 72, 12 ung dung x 8 vong) + 6c (dong 136, 2 ung dung nong + 14 nguoi) xen ke -> vuot 8; kho 'nong' cua 6c co the bi thu hoi khi test khac day dau dung cao hon. Dia chi Box bi tai dung giua cac test cung lam kho lan.
+ - Chay 10 lan cargo test --test kiem_dot6_ve_b: 10 qua / 0 truot (chi tiet sua_3_chay10.txt). Khong tai hien duoc, khop voi race phu thuoc lich luong.
+ - De xuat gon nhat (chua lam): serial hoa cac test dung ve_ngoai trong tep (Mutex tinh trong tests/kiem_chung hoac #[serial]-kieu khoa chung), hoac tang SO_KHO_VE_NGOAI_TOI_DA trong test khong kha thi (hang const) -> chon khoa tinh.
+Kiem: cargo test --offline -p xuong-ve --profile thu --no-fail-fast: 277 qua / 0 truot (lan dau co 1 truot tests/kho_anh - test do thoi gian tai_4096_duoi_150ms/mip_4096, trung luc cargo khac chay; chay lai rieng + toan bo deu qua, khong lien quan).
+cargo check --offline -p xuong-app --profile thu --tests: Finished, khong canh bao.
+Sao luu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_a_sua/

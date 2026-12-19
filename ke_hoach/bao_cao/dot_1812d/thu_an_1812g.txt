@@ -1,0 +1,32 @@
+THỬ ẨN xuong-app-1812g.exe (24.370.688 B, dựng 20:53) — 18/12. Cửa sổ ẩn, ngoài màn hình; USERPROFILE/HOME riêng mỗi lượt (nha_<tên>); LOCALAPPDATA/APPDATA thật.
+Kịch bản, log, ảnh, script: _log/dot_1812g/thu_an/ (chay.sh, kb_*.txt, run_*.log, nha_*/.xuong/nhat_ky/, mem_b.csv, xuat/). Mọi lượt: bấm Bộ công sở trước ảnh đầu; không Cởi hết; không Thay nhân vật.
+Cỡ màn giả 1280x2600 (lượt D: 1280x3600, xem mục D).
+
+KẾT LUẬN
+A. ĐẠT — mở mặc định 0 dòng lỗi, nhật ký tự bật, tóc trắng có mặt (a_trang.png). Bảng Tóc: nhật ký "danh mục tóc tệp …danh_muc.toml: 67 kiểu, ẩn 5 mã"; lưới trên màn có "Tóc trắng xoã lệch", "Tóc đuôi ngựa dài" + 67 kiểu mh_*; kịch bản không có lệnh liệt kê nên "5 sinh_* không còn" chỉ chứng minh gián tiếp (ẩn 5 mã; ảnh a_trang.png không có ô sinh_*).
+B. ĐẠT một phần — 11 kiểu mh_* + 2 kiểu cũ đều đội được, 0 lỗi kịch bản; mọi dòng "đặt tóc" đường = đầu mẫu. NHƯNG nhiều kiểu có lỗi hình (xem B chi tiết). Tờ: _log/dot_1812g/thu_an/to_toc.png
+C. ĐẠT — bộ nhớ ổn định, giới hạn 3 kiểu hoạt động (8 dòng "bỏ khỏi bộ nhớ kiểu tóc danh mục … còn giữ 3 kiểu").
+D. ĐẠT — mức Chân tóc theo kiểu, Hoàn tác, Làm lại đều đúng (có lưu ý UI).
+E. ĐẠT — GLB và VRM xuất được, validator 0 lỗi (GLB).
+F. ĐẠT một phần — tên 3Dfactory + biểu tượng 64x64 có trong nhật ký; không đọc được tiêu đề cửa sổ (cửa sổ ẩn: MainWindowTitle rỗng, handle 0) → không kiểm bằng tiêu đề thật; app không có tiến trình con nào (CIM, pid 43452).
+G. ĐẠT — mọi lượt rc=0 (trừ 2 lượt tôi tự hỏng kịch bản, xem cuối), thoát đúng hạn (lượt B 41 s < 400; D 13 s; E 17/16 s); tasklist sau cùng chỉ còn xuong-app-1812f.exe pid 25920.
+
+B. CHI TIẾT (ảnh góc Trước, cắt đầu+vai; tờ 5x3, nhãn id trên từng ô)
+ Dòng "đặt tóc": long01 đẩy 663 đỉnh (xa nhất 40,8 mm) 39 ms; short01 45 đỉnh (5,3) 30 ms; cortu_straight_bangs 157 (33,1) 23 ms; katherine 674 (20,7) 45 ms; culturalibre_01 316 (75,7) 42 ms; culturalibre_18 1237 (70,5) 73 ms; o4saken_curly01 20004 (69,5) 781 ms; punkduck_long2 359 (73,3) 40 ms; ponytail01 97 (4,6) 42 ms; 50s_updo 154 (5,7) 33 ms; braid01 207 (17,6) 56 ms. (co 0,1066 mọi kiểu mh_*; ma trận 19–23 ms.)
+ Pha Toc (dựng): long01 333 ms; short01 328; cortu 126; katherine 194; cult_01 350; cult_18 223; curly 1160 (122.901 đỉnh); punkduck 189; ponytail 360; updo 178; braid 420. Kiểu cũ: đuôi ngựa dài 410 ms ("đường = cũ", 21.273 đỉnh), trắng 252 ms.
+ Nhìn tờ ảnh:
+ - Ngồi đúng trên đầu, sạch: short01 (ngắn gọn, thái dương ok), cortu_straight_bangs, katherine, culturalibre_18, 50s_updo (búi lệch, trán rộng), 2 kiểu cũ (đuôi ngựa dài, trắng) y như lượt trước.
+ - Mái che tới đâu: cortu_straight_bangs, katherine, culturalibre_18, punkduck_long2, braid01 đều che xuống tận mắt / trên mắt (cortu và katherine che hẳn mắt); long01 và culturalibre_01 rẽ ngôi, trán lộ; short01, ponytail01, updo lộ trán.
+ - LỖI thấy: (1) mh_long01 có mảng vàng-xanh nhạt ở đỉnh đầu (hình như màu da đầu / lớp nền lộ ra, lạ so với màu nâu của tóc). (2) mh_ponytail01 (nhìn từ trước): đỉnh đầu có 2–3 đốm da lộ (thủng), tóc ôm sát như tóc ngắn. (3) mh_braid01: đốm da lộ trên đỉnh đầu (thủng nhìn rõ), tóc đen bóng che mắt trái. (4) mh_punkduck_alpha7_long2: có lớp lưới mảnh trong suốt dạng "khung dây" nổi trên đỉnh và quanh tóc (viền lưới thấy được), mái che mắt trái. (5) mh_o4saken_curly01: tóc xoăn lệch hẳn sang trái, phủ nửa mặt, mép răng cưa; cả lọn trải ra ngoài vai trái (có thể là kiểu gốc tóc lệch, không chắc). (6) mh_culturalibre_hair_01: mép dưới ngực trái lổm chổm / vài mảng thủng nhỏ ở đuôi tóc. (7) katherine: vùng mờ trắng nhạt (mảng lưới nhạt) cạnh ngực trái.
+ - Không thấy: tóc đặt lệch khỏi đầu hay chìm vào đầu ở kiểu nào ngoài các mục trên.
+
+C. BỘ NHỚ (mem_b.csv, pid 20944, lượt B, mẫu mỗi 2 s, 20 mẫu): lúc vừa mở xong (t=4,1 s) WS 240,6 MB / Private 390,7 MB; t=6,1 s WS 390,2 / Priv 830,5; đỉnh WS 413,3 MB (t=38,4 s), đỉnh Private 852,2 MB (t=30,3 s); cuối (t=42,5 s) WS 393,9 / Priv 826,6. Không thấy tăng dần theo số kiểu (dao động 370–413 MB WS). Kiểu xoăn 122.901 đỉnh không tạo đỉnh riêng rõ ràng (t≈22 s WS 383 MB → 413 MB lúc ~26 s).
+ Dòng bỏ kiểu (theo thứ tự): long01, short01, cortu_straight_bangs, katherine, culturalibre_01, culturalibre_18, o4saken_curly01, punkduck_long2 — mỗi dòng "còn giữ 3 kiểu danh mục".
+
+D. Chân tóc theo kiểu (nha_d nhật ký): Đội long01 (Chân tóc 0 → 0) → "DatNangToc 0 → 20" → pha Toc "chân tóc 20 mm: 111,5 ms" → đổi short01: "đổi kiểu tóc long01 → short01, Chân tóc 20 → 0 mm" → đặt −10 → pha "chân tóc -10 mm" → đổi lại long01: "Chân tóc -10 → 20 mm" (đúng, nhớ mức riêng) → Hoàn tác: "toc: mh_long01 → mh_short01; toc_nang_mm: 20.0 → -10.0" (trả cả kiểu lẫn mức) → pha "chân tóc -10 mm" → Làm lại: "toc: mh_short01 → mh_long01; toc_nang_mm -10.0 → 20.0" → pha "chân tóc 20 mm".
+ LƯU Ý UI: thanh "Chân tóc" nằm DƯỚI toàn bộ lưới 67 ô; ở màn 1900 và 2600 điểm cao kịch bản không thấy (đang có: []), phải dùng 3600 mới thấy. Người dùng thật phải kéo cuộn xuống rất xa mới thấy thanh → có thể khó tìm. Chưa kiểm bằng tay thật.
+
+E. XUẤT (kiểu mh_elvs_french_braid_variation "Bím Pháp", Bộ công sở; 72.181 đỉnh, 54 xương): xuat/bim_phap.glb 50.046.976 B (266 ms), xuat/bim_phap.vrm 48.614.764 B (703 ms). Python: 1 mesh "Antonia" 15 primitive, 55 node, 1 skin, 17 ảnh/17 texture; có chất liệu "toc" (primitive toc có, dùng chung bộ đỉnh 72.181); VRM có VRMC_vrm. gltf_validator (ngoai/gltf-validator): GLB 0 lỗi, 4 cảnh báo (UNUSED_OBJECT TEXCOORD_0 primitive 5 và 9; thiếu tangent), 2 thông tin. VRM cũng 0 lỗi (grep Errors). Không xem ảnh tóc trong tệp xuất bằng mắt.
+
+CHƯA KIỂM: tiêu đề cửa sổ thật `3Dfactory` (cửa sổ ẩn, chỉ có dòng nhật ký); không liệt kê được toàn bộ bảng Tóc (kịch bản không có lệnh); 56 kiểu mh_* còn lại không đội; góc Bên/Sau của tóc không chụp; ảnh trong tệp GLB/VRM xuất không mở bằng trình xem; chỉ 1 mẫu bộ nhớ ở lượt B (lượt riêng cho từng kiểu thì không); mức chân tóc +40/−20 trên kiểu mh_* không chụp ảnh (chỉ đo pha Toc).
+LẠ: lượt B có lần dựng lại tóc long01 lần 2 sau "mặt 52 núm dựng xong" (do tầng Mat nhận lại; bình thường, 40 ms). Kịch bản kb_b lần đầu ở màn 1900 lỗi vì "Ngắn nam gọn" nằm ngoài khung nhìn (lưới không cuộn bằng lệnh cuon); đổi cỡ màn 2600. Hai lượt thử thăm dò (p, f lần đầu) và d lần đầu ở cỡ nhỏ có LOI do tôi chọn cỡ màn thấp; đã chạy lại. Mọi tiến trình do tôi mở đã thoát (rc=0); không đụng pid 25920.

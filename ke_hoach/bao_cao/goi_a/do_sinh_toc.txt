@@ -1,0 +1,15 @@
+ĐO THỜI GIAN `sinh` (profile thu, đầu thân A thật, lần chạy thứ hai sau một lần khởi động)
+  Lệnh: cargo test --offline -p xuong-toc --profile thu --test sinh_kieu -- --ignored --nocapture
+  320 x 28 (sinh_dai_song, lớn nhất hôm nay): 60,5 ms; 36.158 đỉnh; 47.296 tam giác
+  1000 x 40 (góc trên khoảng cho phép):       170,5 ms; 155.108 đỉnh; 202.496 tam giác
+  Lưu ý: 155 nghìn đỉnh vượt ngưỡng n < 40.000 của test cũ (ngưỡng đó áp cho 5 kiểu mặc định, không đổi).
+
+LUỒNG CHẠY `sinh`: LUỒNG THỢ NỀN, không phải luồng giao diện.
+  Chuỗi gọi: toc_that.rs:110 (KhoTocThat::dung gọi sinh) <- toc_vai.rs:71 (TangToc::tinh gọi kho.dung)
+  <- tang.rs:202 (tinh_mot) <- tho.rs:220/247-252 (tinh_do trong chay_rieng).
+  - tho.rs:30: RIENG = [Toc, Vai]; tho.rs:70-73: mỗi tầng RIENG chạy ở luồng riêng tên "xuong-tho-tang-Toc".
+  - tho.rs:195-198: luồng thợ chính chỉ chuyển việc (s.send) cho luồng riêng, không tự tính tầng tóc.
+  - Giao diện chỉ gọi Tho::gui_the_he (ung_dung_gui.rs:53) và nhận kết quả; Tho::moi ở ung_dung.rs:128 / ung_dung_mo.rs:83.
+  - DoThiTang::chay (đồng bộ, cũng dùng tinh_mot) chỉ thấy trong test/ghep, không thấy đường UI nào gọi (đã grep).
+  Kết luận: 170 ms ở góc trên không làm đứng giao diện; chỉ làm tóc ra trễ. Việc lấy số liệu kiểu từ kho phải
+  đưa vào được luồng này (KhoTocThat là Send, nằm trong Box<dyn KhoToc>).

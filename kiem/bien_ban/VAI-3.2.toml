@@ -1,0 +1,114 @@
+id = "VAI-3.2"
+ket_luan = "dat"
+vong = 4
+ngay = "2026-12-14"
+nguoi_kiem = "agent chẩn đoán cổng (đo lại sạch, không đổi ngưỡng, không sửa mã)"
+lenh = [
+  "cargo test --offline -p xuong-vai --release --test proxy --test proxy_ca_kiem -- --include-ignored (nguyên lệnh cổng, 1 lệnh; 3 lần tuần tự + 1 lần --nocapture; log _thu/vai/vong_cuoi/cong_3_2_*.log)",
+]
+ly_do = """ĐẠT ỔN ĐỊNH trong 4/4 lần đo (mã 0; proxy 5 test + proxy_ca_kiem 6 test; tải cargo/rustc/link lúc đo 2 do chính tôi mở). Không tái hiện được mã 101. Số liên quan ngưỡng thời gian (assert < 5 s): bộ 531 600 tam giác 2.40 s; 'bộ lớn nhiều hình' 821 202 tam giác 4.25 s (ngưỡng 5 s, biên chỉ ~15 %, đây là chỗ nhạy tải duy nhất: khi máy bận 1 trong 2 test thời gian sẽ vượt). Phần lệch nghỉ luôn ≤ 0.0003 mm (< 1 mm). Mã src không đổi từ 12-12. Kết luận: đạt ổn định khi máy rảnh; nếu trượt ở lần đo kia thì khả năng cao là dựng proxy 821k tam giác > 5 s do tải (không có log trượt để xác nhận). Không đổi ngưỡng."""
+chat_luong = "dat"
+
+[so_do]
+lan = ["dat", "dat", "dat", "dat"]
+bo_531k_s = 2.40
+bo_821k_nhieu_hinh_s = 4.25
+nguong_s = 5.0
+
+# ===== VÒNG TRƯỚC (giữ làm chú thích) =====
+# id = "VAI-3.2"
+# ket_luan = "dat"
+# vong = 3
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+# lenh = [
+#   "kiem_dot_6: cargo run --release --bin vai32 — danh sách bộ lấy QUA xuong_vai::nap_kho::KhoThuMuc::mo(quan_ao, DocGlb giả) (không đọc thư mục, không đụng bộ loại cứng); mỗi GLB đọc bằng xuong_glb::kieu::doc_tep; mỗi nhóm hiệu lực + cả bộ → Manh → thu_dung_proxy(≤5000) → ap_proxy(proxy.dinh) so đỉnh gốc; cộng thử chuyển động cứng (xoay 0,9 rad + dời) so q·x gốc",
+#   "tests tác giả proxy, proxy_ca_kiem (qua cổng VAI-3.2: 15,9 s, ĐẠT; lượt test: proxy 531k tam giác 2,55 s < 5 s, ca kiểm 4,39 s) — không chạy lại",
+# ]
+# glb = [
+#   "ada_wong_mau_xanh__vay_xanh.glb", "ada_wong_xanh_tim__vay_xanh_tim_kinh.glb", "capheny__kimono.glb", "dolia__ren.glb",
+#   "dolia__yu_tien_ca.glb", "dong_the__vai.glb", "dyadia__ao_cang_cua.glb", "evita__giap_ao_choang.glb", "gloria__bo_cong_so.glb",
+#   "hayley__harley_cong_so.glb", "mai__ao_thun_kinh.glb", "mint__ao_khoac_beo.glb", "quiet__do_chien.glb", "realistic_1__ao_quan_tam.glb",
+#   "sci_fi_girl__vay_giay.glb", "sci_fi_girl_than_moi__ao_quan_nen.glb", "sinestrea__vay_xanh_mu.glb", "tifa__suon_xam.glb",
+#   "tifa_piss__bikini_tim_dep.glb", "topless_heels__giay_cao_got_quan_lot.glb", "vay_den__vay_den_boot.glb", "women_in_jeans__jean_ao_len.glb",
+# ]
+# glb_thieu = ["mai_shiranui__bo_do_mai.glb (có trong nap_kho, tệp không có trên đĩa)"]
+# ly_do = """ĐẠT. nap_kho trả 23 mục (23 GLB khác nhau, 4 bộ bị loại cứng, không đọc); 22 tệp có trên đĩa (mai_shiranui__bo_do_mai.glb thiếu) — liệt kê ở trường glb. Số '24 GLB' của vòng trước sai (và '21' của mã tác giả cũng không khớp: đo ra 22 tệp đọc được, trong đó 3 bộ 'girl' đã được phép). Trên 22 GLB: 131 mảnh/nhóm (tách theo nhóm hiệu lực + cả bộ), 131/131 dựng được proxy, 0 lỗi, 0 'kẹt' (so_manh_bo = 0 trên toàn kho thật; các ca kẹt cũ là lưới tổng hợp / mảnh đã được proxy bỏ vụn xử lý), proxy ≤ 5000 đỉnh ở mọi ca. Lưới đẹp bám proxy lệch nghỉ: max 0,0070 mm (ada_wong_xanh_tim vay_xanh_tim_kinh), phần còn lại ≤ 0,0005 mm; 0/131 ≥ 1 mm. Proxy chuyển động cứng (xoay 0,9 rad quanh trục lệch + dời 0,2/−0,4/0,7 m): lưới đẹp lệch max 0,0141 mm < 1 mm trên cả 131 ca (vòng trước 8,56 mm ở dyadia ao_cang_cua → đã sửa). Dựng bộ 531k tam giác < 5 s: lấy từ lượt test của tác giả (2,55 s) vì bộ 531k thật (japanese_school_uniform) thuộc diện CẤM — tôi không đọc."""
+# chat_luong = "dat"
+# chat_luong_so_lieu = "nháp ngoài dự án; 131 manh; dùng loader xuong_glb (có skin), khác bộ đọc tối giản của tests/chung_vua."
+# 
+# [so_do]
+# glb_nap_kho = 23
+# glb_doc_duoc = 22
+# manh_do = 131
+# manh_loi = 0
+# manh_bo = 0
+# lech_nghi_max_mm = 0.0070
+# chuyen_dong_cung_lech_max_mm = 0.0141
+# so_ca_lech_tu_1mm = 0
+# 
+# # ==== VONG CU (giu lai, khong phan tich) ====
+# # id = "VAI-3.2"
+# # ket_luan = "dat"
+# # vong = 2
+# # ngay = "2026-12-11"
+# # nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# # lenh = [
+# #   "cargo test --offline -p xuong-vai --release (mọi test không ignore: xanh, gồm proxy 4, proxy_ca_kiem 5)",
+# #   "scratchpad kiem_v31: cargo run --release --offline -- 32 (lưới tự dựng như vòng 1: váy sóng, cầu kín, ống kín nắp, lưới nhiễu bất đối xứng, có lỗ, đỉnh trùng, suy biến + mồ côi, hai ống cách 1 mm, bộ 758k tam giác nhiều hình, ống 600×444)",
+# #   "scratchpad kiem_dot_5: cargo run --release --bin vai32real: 24 GLB THẬT trong quan_ao/ (chỉ đọc qua xuong-glb; loại cứng huyen*, japanese_school_uniform*, *girl*, topless*) → 130 mảnh (mỗi nhóm vật liệu + cả bộ), thu_dung_proxy(≤5000), lệch nghỉ = max |ap_proxy(proxy, proxy.dinh) − đỉnh gốc|; thêm thử bám: tịnh tiến+xoay cứng proxy rồi so lưới đẹp, và xoắn mượt 0,35 rad/m",
+# #   "scratchpad kiem_dot_5: cargo run --release --bin vai33 (váy dày 6144 đỉnh qua proxy, xem VAI-3.3)",
+# # ]
+# # ly_do = """ĐẠT theo chữ (số đo), KÈM lỗi chất lượng mã (hàm 103 dòng) và hai khoảng trống thật. (1) Dữ liệu THẬT (130 mảnh/nhóm từ 24 GLB trong kho): 128 mảnh dựng được proxy, mọi proxy ≤ 5000 đỉnh (max 5000), lệch nghỉ max 0,0005 mm (< 1 mm), 0 mảnh lệch ≥ 1 mm. Thời gian: bộ 'e4__do_lot' 959 916 đỉnh / 319 972 tam giác 3,28 s; ống tổng hợp 600×444 (531 600 tam giác) trung vị 7 lần 2,04 s; mọi mảnh còn lại < 2 s => < 5 s. (2) Lưới tổng hợp đã nêu ở vòng 1: váy sóng, cầu kín, ống kín nắp, hai ống cách 1 mm, đỉnh trùng/tam giác rời, proxy rất thô (60, 200 đỉnh): lệch ≤ 0,0002 mm, lặp lại bit; lỗi vòng 1 (tấm nhiễu góc 4–6 mm, có lỗ 9,4 mm, tam giác rời 12,8 mm, bộ nhiều hình 13,4 mm, mồ côi lệch 5694 mm) NAY không còn là sai số âm thầm: các ca đó hoặc lệch ≤ 0,0002 mm (tam giác rời, hai ống) hoặc trả Err có lý do (đỉnh mồ côi; 'giản lược kẹt ở N đỉnh > 4844'). (3) Phần KHÔNG đạt/khoảng trống: (a) proxy trả Err 'kẹt' (không dựng được ≤ 5k) với 2/130 mảnh thật (ada_wong_xanh_tim CA_BO 8479 đỉnh; ancient_chinese_shoes nhóm 2 5364 đỉnh) và 4 lưới tổng hợp không đều (lưới nhiễu bất đối xứng 70k tam giác kẹt ở 10 986 đỉnh; bộ 758k kẹt ở 23 488; lưới phẳng 360k kẹt ở 56 327) — không vi phạm chữ (không có proxy > 5k) nhưng lưới nhiễu nhiều mảnh rời/biên rời không có proxy; (b) lưới đẹp bám proxy khi proxy CHUYỂN ĐỘNG cứng: 5/6 bộ thử sai ≤ 0,01 mm (đúng đồng biến), riêng dyadia__ao_cang_cua sai 8,56 mm (431 đỉnh xấp xỉ 'xap_xi'): đường lùi không đồng biến cứng; xoắn mượt 0,35 rad/m sai max 0,44–23,5 mm (p99 0,12–8,2 mm) — chữ tiêu chí chỉ đòi lệch NGHỈ nên không chấm, nhưng ảnh hưởng VAI-3.3/3.5. (4) Mức chất lượng mã: gian_canh.rs::thu_gop dài 103 dòng (126–228) > 100 → chat_luong = truot theo luật hàm ≤ 100."""
+# # ghi_chu = """
+# # - LỖI CHẤT LƯỢNG (chặn theo luật hàm > 100): xuong-vai/src/gian_canh.rs fn thu_gop 103 dòng; cần tách.
+# # - Proxy mà váy dày 6144 đỉnh đi qua: lưới 5000 đỉnh dựng được (lệch nghỉ ~0) NHƯNG mô phỏng qua nó giãn 23 % lúc lắng và 63–66 % lúc đi (đo của tôi, xem VAI-3.3) — lỗi nặng cho VAI-3.3/3.5, không thuộc chữ VAI-3.2.
+# # - Khoảng trống: kho thật không có mảnh nào tới 531k tam giác trong MỘT mảnh (lớn nhất 320k, là bộ e4); mốc 531k đo bằng ống tổng hợp.
+# # - Lưới nhiễu nhiều mảnh rời: Err 'kẹt' là lỗi báo rõ nhưng người dùng phải xử lý trước khi có proxy.
+# # """
+# # chat_luong = "truot"
+# # chat_luong_so_lieu = "wc -l: gian_canh.rs 243, lam_deu.rs 174, proxy.rs ~100 (không file > 300); HÀM VƯỢT: gian_canh.rs::thu_gop 103 dòng; tests/nap_kho.rs::json_hong_hoac_thieu_truong_tra_loi 119 dòng (test, mục khác); không todo!/unimplemented!; lib.rs chỉ khai báo."
+# #
+# # [so_do]
+# # manh_that = 130
+# # manh_that_dung_duoc_proxy = 128
+# # manh_that_loi_ket = 2
+# # proxy_dinh_max = 5000
+# # lech_nghi_max_mm_that = 0.0005
+# # lech_nghi_so_manh_ge_1mm = 0
+# # t_ong_531k_s = 2.04
+# # t_bo_e4_320k_tam_giac_s = 3.28
+# # bam_cung_dyadia_sai_mm = 8.56
+# # bam_cung_5_bo_con_lai_sai_max_mm = 0.0097
+# # luoi_tong_hop_ket_5k = 4
+# #
+# # # ===== VÒNG TRƯỚC (giữ làm chú thích) =====
+# # # # ===== VÒNG 1 (2026-12-11, người kiểm độc lập, không phải tác giả) =====
+# # # id = "VAI-3.2"
+# # # ket_luan = "truot"
+# # # vong = 1
+# # # ngay = "2026-12-11"
+# # # nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# # # lenh = [
+# # #   "cargo test --offline -p xuong-vai --test proxy   (4 passed, 0 failed, 1 ignored)",
+# # #   "cargo run --release --offline -- 32  và  -- d   (crate nháp C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\279084766631\\scratchpad\\kiem_v31; lưới tự dựng: váy lượn sóng, cầu kín, ống kín có nắp, lưới nhiễu không đều/bất đối xứng, có lỗ, tam giác rời, suy biến + đỉnh mồ côi/trùng, hai ống đồng tâm cách 1 mm, bộ ≥531k tam giác gộp nhiều hình; lệch nghỉ tự tính = |ap_proxy(proxy,proxy.dinh) − đỉnh gốc| max)",
+# # # ]
+# # # ly_do = "TRƯỢT: tiêu chí 'lưới đẹp bám proxy lệch nghỉ < 1 mm' không giữ trên lưới không phải ống trơn. Đạt: proxy ≤ 5000 đỉnh ở mọi ca (3837–4783 đỉnh); lặp lại bit ở mọi ca; ống/váy sóng/cầu/ống kín nắp/ống 531k của tác giả/hai ống cách 1 mm/proxy rất thô (60, 200 đỉnh): lệch ≤ 0,0003 mm, xấp xỉ 0; thời gian dựng release (trung vị 7 lần): ống 600×444 (531 600 tam giác) 0,88 s; lưới phẳng bất đối xứng 360k tg 0,54 s; bộ 758 600 tam giác gồm cầu + ống kín nắp + lưới lệch + váy sóng 1,28 s (đều < 5 s). Trượt: (1) lưới tấm hở có lưới nhiễu (đỉnh lệch ±40% ô, đường chéo ngẫu nhiên): 150×100 phẳng → 1 đỉnh lệch 5,41 mm (xap_xi=1); có sóng 0,05 → 2 đỉnh 5,06 mm; chia bất đối xứng 15 đỉnh 4,90 mm; 300×200 → 5,78 mm; 220×160 bất đối xứng → 5,52 mm; 300×250 → 4,30 mm. Đã định vị: các đỉnh lệch luôn trùng số xap_xi và là GÓC của tấm (chỉ số i=0,j=ny / i=nx,j=0): proxy gộp đỉnh biên làm cụt góc, đỉnh góc rơi ngoài proxy, Newton không hội tụ, lùi về 'điểm gần nhất + cao dọc pháp tuyến' mất vài mm. (2) Có lỗ (xoá 6% tam giác): 9,44 mm, 95 đỉnh xấp xỉ. (3) Tam giác rời (đỉnh trùng, 72 000 đỉnh): 12,8 mm, 1031 xấp xỉ. (4) Bộ 758 600 tam giác nhiều hình: 13,4 mm, 7 xấp xỉ. (5) Lưới có tam giác suy biến + đỉnh mồ côi + đỉnh trùng: không báo lỗi, lệch tới 5694 mm (đỉnh mồ côi cách xa không bám lại được; thu_dung_proxy trả Ok, không cảnh báo). Chỉ cần một đỉnh góc/biên sai 5 mm là hỏng tiêu chí; áo choàng/khăn/váy có góc nhọn là ca thật."
+# # # chat_luong = "dat"
+# # # chat_luong_so_lieu = "wc -l: proxy.rs 163, bam_proxy.rs 78, ke_tam.rs 95, tests/proxy.rs 81; hàm dài nhất gian_luoc ~60 dòng; không todo!/unimplemented!/HashMap thật; lib.rs chỉ khai báo mod."
+# # # ghi_chu = """
+# # # - Cách sửa gợi ý: ở đường lùi (không hội tụ) lưu độ lệch dạng vector trong khung cục bộ của tam giác gần nhất (bary ngoài [0,1] + cao) để dựng lại đúng ở tư thế nghỉ; hoặc kẹp thêm đỉnh góc biên vào proxy. Thêm test lưới tấm hở có góc + có lỗ.
+# # # - KHÔNG CHẶN: đỉnh mồ côi/suy biến không bị báo lỗi (thu_dung_proxy nên trả Err hoặc loại).
+# # # - KHÔNG CHẶN: các số tốc độ đo trên máy này, một luồng.
+# # # """
+# # #
+# # # [so_do]
+# # # test_tac_gia = "proxy: 4 passed; 1 ignored"
+# # # tu_do_proxy_max_dinh = 4783
+# # # tu_do_lech_ong_tron_max_mm = 0.0003
+# # # tu_do_lech_tam_nhieu_goc_mm = "4.30–5.78"
+# # # tu_do_lech_co_lo_mm = 9.44
+# # # tu_do_lech_bo_nhieu_hinh_mm = 13.4
+# # # tu_do_t_ong_531k_s = 0.88
+# # # tu_do_t_bo_758k_s = 1.28
+# # # tu_do_lap_lai_bit = true

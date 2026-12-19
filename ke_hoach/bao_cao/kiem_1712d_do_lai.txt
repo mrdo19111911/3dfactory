@@ -1,0 +1,30 @@
+KIEM 1712d - DO LAI (2026-12-17)  [VAI-2.7, F5, RAM ca D]
+Nhap/log: kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712d/_thu/do_lai/ (chosan.log, vai_*.log, log_*/mau_*.tsv, tong_do_lai.txt, loop2.log)
+
+TAI MAY LUC DO (KHONG DAT "may ranh")
+- Cho 40 phut (14:18-14:59), 28 lan doc: wmic CPU 2-100 %, thuong 40-90 % (OneDrive/explorer/msedge/Zalo/ChatGPT cua nguoi dung; khong co cargo/rustc/xuong-*). Chua bao gio < 15 % 3 lan lien. QUA GIO nen do luon.
+- VAI lan 1: CPU 100 % luc bat dau; lan 2: 100 % (xuong 37 % sau); lan 3: 48 % (34 % sau).
+- App: CPU truoc moi luot 15-93 %; CPU ngoai app trung binh (do.py) 3,2-14,2 %.
+
+1. VAI-2.7 (cargo test -p xuong-vai --release --test day_ao, 3 lan, ngưỡng < 1 ms)
+ Lan | p95 5 lan (ms)                         | p95 (trung vi 5 lan) | ket qua
+ 1   | 2,028 2,920 3,046 3,108 3,113 (max 70) | 3,046 (may 100 %)    | FAIL (test do)
+ 2   | 1,026 0,945 0,964 0,928 0,948          | 0,948                | ok
+ 3   | 0,951 0,917 0,997 0,896 0,920          | 0,920                | ok
+ Trung vi khung 0,75-0,91 ms. Bang chung: bam d521721c8bd05711 giong moi lan (ket qua khong doi).
+ KET LUAN: 2/3 lan DAT (0,92-0,95, sat nguong, du tren 0,9), lan 1 KHONG_DAT chi khi CPU may 100 %. Tong the: KHONG_DAT on dinh khi may ban; DAT khi tai < 50 %. Chua chung minh duoc tren may ranh that. Ma khong doi (day_nhanh.rs giu nguyen 1712c->d), nen khong phai hoi quy cua 1712d.
+
+2. F5 (Cong so+Ao dung dua di bo) - 3 luot xen ke, cargo=0 luc do (tong_do_lai.txt)
+ | 1712c | 1712d
+ CPU ms/khung p50 (p95) | 9,27 (14,53) | 9,23 (9,62)
+ Khung dai nhat moi luot (ms) | 90 / 28 / 24 | 18 / 18 / 20
+ khung/s thap nhat | 52,8 | 60,0
+ CPU ngoai app trung binh moi luot | 14,2 / 3,4 / 5,3 | 3,2 / 4,2 / 3,7
+ RAM dinh MB | 406/371/380 | 373/408/373
+ KET LUAN F5: khung dai nhat 1712d = 20 ms toi da <= 35 ms: DAT (ca 3 luot; spike 180 ms lan truoc KHONG tai lap). 1712c o day moi co 90 ms (luot 1, CPU ngoai 14 %). CPU p50 bang nhau (9,2).
+
+3. RAM dinh ca D (Cong so khong toc, mac xong)
+ 1712c: 376 / 382 / 381 MB ; 1712d: 380 / 382 / 376 MB. Mac xong 0,3-0,4 s ca hai. Dai nhat 18-21 ms.
+ KET LUAN: RAM D KHONG tang that. Con 511 MB lan truoc la nhieu do may ban (D hien 376-382, khong lech 1712c).
+
+Ghi chu: do.py van chay cua so ngoai man hinh (XUONG_XEM_NGOAI_MAN_HINH=1, khong AN_CUA_SO, giong 3 lan truoc de so duoc); khong co cua so nhin thay. Khong ghi de exe. Khong tat tien trinh nao ngoai app do.py mo.

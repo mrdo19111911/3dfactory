@@ -1,0 +1,128 @@
+id = "DONG-0.3"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-dong -p xuong-dong-ik -p xuong-dong-tac -p xuong-dong-tron -p xuong-dong-nhap -p xuong-dong-do --test gia --test khung",
+  "cargo test -p xuong-dong-do --test kiem_0_3            (test doc lap cua nguoi kiem)",
+  "cargo test -p xuong-dong-nhap --test kiem_0_3_bvh      (test doc lap cua nguoi kiem)",
+  "wc -l xuong-dong*/src/gia.rs xuong-dong*/tests/gia.rs; awk dem do dai ham trong gia.rs",
+  "doc doi chieu bo_xuong/_dong_gia.py, bo_xuong/dong_hoc.py::khung_xuong_tu_dau_duoi, xuong/vang_py/chung.py::C",
+]
+
+ly_do = "Tieu chuan pass (da dieu chinh 53/23 xuong) dat het. cargo test gia+khung 6 crate xanh 28/28, golden nap that (khong bo qua). Test doc lap cua nguoi kiem xanh 9/9: khung gia trung golden ca 5 ca (ten, cha, ten_vrm, dau/duoi f64 < 1e-9, f32 <= 1e-6, truc Y), doi xung <= 1e-12, bo xuong noi to tien dung nhu thuat toan Python (tinh lai doc lap), doi hat chi doi roll; clip truot 30 mm, chim 5 mm, gai 1 khung, doi xung 0/5 mm, con lac khop giai tich, KhoangCham hop le; 7 BVH hop le doc Ok, 5 BVH hong Err BvhHong dung dong. Doc code: doi truc (x,y,z)->(x,z,-y) dung C cua chung.py; truc phu du phong +X/+Y glTF = (1,0,0)/(0,0,1) Python; X = YxZ nhu dong_hoc.py; cha None->0 (dat), dat cha -1 nhu Python."
+
+luu_y = """
+1. File > 200 dong (duoi tran cung 300): xuong-dong/src/gia.rs 256 dong, xuong-dong-nhap/src/gia.rs 220 dong (phan lon la chuoi BVH hang). Nen tach (vd. xuong-dong: bang hang Python sang gia_bang.rs; nhap: BVH hong sang gia_hong.rs) truoc khi muc nao them vao.
+2. Ke hoach 03_chuyen_dong.md dong DONG-0.3 ghi '54 xuong' — SAI, Python cho 53 (co ngon) / 23 (khong ngon); nen sua ke hoach.
+3. Roll ngau nhien bang xorshift/splitmix, KHONG tai tao numpy default_rng (KHOA.md da ghi: can so cuc bo thi nap nghi tu golden — khung_tu_nghi lam viec nay). So sanh golden vi vay chi tren dau/duoi/truc Y/the gioi, dung nhu G-golden.
+4. Quy uoc so dong BVH: bvh_doc coi BVH la dinh dang theo DONG (CHANNELS va moi khung MOTION ket thuc o cuoi dong). Ca 'thieu_ten_kenh' (CHANNELS 3 chi 2 ten o dong 9) neu dem tu lien tuc thi 'tu sai dau tien' la 'End' o dong 10; gia ghi 9, bvh_doc bao 9, kiem_6_1.rs ('thieu cot khung 1' -> 19) cung theo quy uoc dong — hai muc 0.3 va 6.1 THONG NHAT. Nen ghi ro trong ke hoach: 'thieu gia tri o cuoi dong -> bao dong do'.
+5. Ca h0_thieu cua golden chi bo 4 xuong (Toes, Shoulder hai ben), khong bo Neck; xuong-dong-tac/gia.rs 'thieu_tuy_chon' bo them Neck (dung mo ta ke hoach) — khong co golden cho ca co Neck, nhung test bo_xuong_noi_to_tien cua nguoi kiem da phu (Head -> upperChest).
+6. Clip con lac cua xuong-dong-tron/gia.rs chi boc con_lac_gia (leftUpperArm, A=0,5, f=1 Hz); nguoi kiem do truc tiep con_lac_gia, tron co test rieng clip_con_lac_dung_nghiem.
+7. gia.rs cua xuong-dong dung glam truc tiep (DVec4, Quat, Vec3) — nhu luu y o DONG-0.2.
+8. xuong-dong/src/de_chan.rs::diem_de van la than gia (DONG-1.3) nen nguoi kiem do diem tì bang diem gan cung vao Foot (dau/duoi Foot, duoi Foot ha san, duoi Toes) thay vi diem_de.
+9. Canh bao workspace 'unused workspace dependency xuong-nguon' khong lien quan DONG.
+"""
+
+file_kiem = ["xuong/crates/xuong-dong-do/tests/kiem_0_3.rs (264 dong)", "xuong/crates/xuong-dong-nhap/tests/kiem_0_3_bvh.rs (76 dong)"]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong -p xuong-dong-ik -p xuong-dong-tac -p xuong-dong-tron -p xuong-dong-nhap -p xuong-dong-do --test gia --test khung
+warning: unused workspace dependency `xuong-nguon`
+warning: workspace (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.73s
+     Running tests\\gia.rs (xuong-dong)
+test bo_xuong_noi_len_to_tien ... ok
+test so_xuong_dung_python ... ok
+test doi_xung_qua_x ... ok
+test con_lac_khop_nghiem_giai_tich ... ok
+test doi_hat_chi_doi_roll ... ok
+test nap_khung_golden ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\\khung.rs (xuong-dong)
+test ham_gia_khong_panic ... ok
+test khung_gia_va_bo_sinh_gia_chay ... ok
+test result: ok. 2 passed; 0 failed
+     Running tests\\gia.rs (xuong-dong-do)
+test nghi_khong_cham ... ok
+test chim_dung_5_mm_va_gai_mot_khung ... ok
+test truot_dung_30_mm ... ok
+test doi_xung_va_ban_lech_5_mm ... ok
+test result: ok. 4 passed; 0 failed
+     Running tests\\khung.rs (xuong-dong-do)
+test do_tat_ca_chay ... ok
+test result: ok. 1 passed; 0 failed
+     Running tests\\gia.rs (xuong-dong-ik)
+test ca_hai_doan_dung_loai ... ok
+test dich_co_chan ... ok
+test result: ok. 2 passed; 0 failed
+     Running tests\\khung.rs (xuong-dong-ik)
+test tay_nhin_bam_san_chay ... ok
+test ik_va_chan_chay ... ok
+test result: ok. 2 passed; 0 failed
+     Running tests\\gia.rs (xuong-dong-nhap)
+test bvh_hong_dung_dong ... ok
+test bvh_hop_le_tu_nhat_quan ... ok
+test result: ok. 2 passed; 0 failed
+     Running tests\\khung.rs (xuong-dong-nhap)
+test bvh_khu_hoi_chay ... ok
+test ten_gan_sau_nhap_chay ... ok
+test result: ok. 2 passed; 0 failed
+     Running tests\\gia.rs (xuong-dong-tac)
+test thieu_bat_buoc ... ok
+test cac_khung_dung_so_xuong ... ok
+test result: ok. 2 passed; 0 failed
+     Running tests\\khung.rs (xuong-dong-tac)
+test tham_so_ngoai_khoang_bao_loi ... ok
+test moi_dong_tac_chay_tren_khung_gia ... ok
+test result: ok. 2 passed; 0 failed
+     Running tests\\gia.rs (xuong-dong-tron)
+test clip_con_lac_dung_nghiem ... ok
+test result: ok. 1 passed; 0 failed
+     Running tests\\khung.rs (xuong-dong-tron)
+test dong_thoi_gian_chay ... ok
+test noi_suy_tron_lop_chay ... ok
+test result: ok. 2 passed; 0 failed
+(tong 28 passed, 0 failed; khong co dong 'BO QUA: thieu golden'; lan chay dau bien dich ~vai phut, khong loi bien dich o trong_tam.rs)
+
+$ cargo test -p xuong-dong-do --test kiem_0_3 -p xuong-dong-nhap --test kiem_0_3_bvh
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.08s
+     Running tests\\kiem_0_3.rs (xuong-dong-do)
+test gai_dung_mot_khung ... ok
+test bo_xuong_noi_to_tien ... ok
+test con_lac_giai_tich ... ok
+test doi_xung_va_doi_hat ... ok
+test truot_30mm_va_chim_5mm ... ok
+test doi_xung_lech_0_va_5mm ... ok
+test golden_5_ca ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\\kiem_0_3_bvh.rs (xuong-dong-nhap)
+test moi_bvh_hong_err_dung_dong ... ok
+test moi_bvh_hop_le_doc_ok_va_khop_dem ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+"""
+
+[so_do]
+test_cua_tac_gia_qua = 28          # gia+khung cua 6 crate: dong 6+2, do 4+1, ik 2+2, nhap 2+2, tac 2+2, tron 1+2
+test_cua_tac_gia_truot = 0
+golden_bo_qua = 0                  # khung_gia.npz co mat (137909 byte), khong dong 'BO QUA'
+test_kiem_qua = 9                  # kiem_0_3.rs 7/7, kiem_0_3_bvh.rs 2/2
+test_kiem_truot = 0
+so_xuong_python = { co_ngon = 53, khong_ngon = 23, h0_thieu = 19 }   # 1 dat + 6 truc giua + 2x8 + 2x15 ngon; ke hoach ghi 54 la SAI
+golden_ca = ["h0_ngon", "h1_ngon", "h0_khong", "h1_khong", "h0_thieu"]   # hat/co_ngon/bo doc tu vao.<ca>.*
+dau_duoi_f64_lech_golden = "< 1e-9 m (ca 5 ca)"
+dau_duoi_f32_lech_golden = "<= 1e-6 m (ca 5 ca x 3 hat moi ca)"
+truc_Y_nghi_golden_vs_dau_duoi = "< 1e-9"
+doi_xung_f64 = "<= 1e-12 (trai<->phai qua x=0; truc giua x=0, tru goc 'dat' co tinh nghieng nhu Python)"
+bo_xuong_to_tien = "5 bo x co/khong ngon: cha moi = to tien gan nhat con lai, tinh lai doc lap tu khung du — trung 100%"
+doi_hat = "hat 1,2,77,12345,u64::MAX: dau/duoi <= 1e-7 so hat 0, > 1/2 so xuong doi roll, khung truc chuan phai"
+truot = "diem ban chan trai (dau/duoi Foot, duoi Foot ha san, duoi Toes) doi dung TRUOC*30mm*(f-tu)/(n-1) +-0,01 mm trong khoang cham; tong 30 mm +-0,01 mm; chan phai yen <= 2e-6"
+chim = "moi diem ban chan hai ben doi dung (0,-5mm,0) +-0,01 mm moi khung"
+gai = "dung 1 khung bat thuong (n/2); gia toc dinh = 2*50mm*900 = 90 m/s2"
+doi_xung_clip = "ban doi xung lech 0 (<=1e-5 m), ban lech 5 mm do dung 5,000 mm (+-0,01 mm)"
+con_lac = "y.y0 = cos(A sin(2pi f t)), y.z0 = sin(...) <= 1e-5 (dau co dau), 2 khung x 2 bo (A,f); xuong khong phai con chau dung yen"
+khoang_cham = "moi KhoangCham: tu <= den < so_khung"
+bvh_hop_le = 7                     # nho, yxz, 6kenh_moi_khop, tab, goc_3kenh, chan, crlf — doc_bvh Ok, khop dem doc lap
+bvh_hong = 5                       # doc_bvh Err BvhHong dung dong gia ghi (ca LF va CRLF)
+bvh_dong_loi = { thieu_ngoac = 6, so_hong = 20, thieu_gia_tri = 19, thieu_ten_kenh = 9, kenh_la = 9 }
+dong_file = { "xuong-dong/src/gia.rs" = 256, "xuong-dong-nhap/src/gia.rs" = 220, "xuong-dong-do/src/gia.rs" = 107, "xuong-dong-ik/src/gia.rs" = 35, "xuong-dong-tron/src/gia.rs" = 31, "xuong-dong-tac/src/gia.rs" = 25, "xuong-dong/tests/gia.rs" = 139, "xuong-dong-do/tests/gia.rs" = 100 }
+ham_dai_nhat = "xuong-dong/src/gia.rs::ds_than_ben 53 dong (< 100)"

@@ -1,0 +1,4 @@
+DUNG xuong-app 1712c: bat dau 09:04:46, xong 09:08:31 ngay 2026-12-17 (3m41s). Chep luc 09:08:35
+Tep: target/release/xuong-app-1712c.exe
+Kich thuoc: 21944320 byte
+SHA-256: 15b75f40de56f3ef5c5eddfffbe97ddb773e85f8d9ed7b47dc417b159778d444

@@ -1,0 +1,40 @@
+id = "NGUON-5.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "xuong/crates/xuong-nguon/src/hinh_tu_thanh.rs (103 dòng), hinh_tu_thanh_thu.rs (116)"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "python <scratchpad>/kiem_dot/k_dot.py   (kiem_52_34_72: Σ delta theo thanh bằng numpy trên antonia_d.npz)",
+]
+ly_do = "Mọi lệnh EXIT 0. Antonia: 385 thanh → 385 Hinh, Σ delta lệch 0,00e0 (≤ 1e-7) so vét cạn, và tính chất máy hình doi_truc(lưới(max) − lưới(min)) = (max − min)·Hinh lệch 1,11e-16 (≤ 1e-6) trên cả 385 thanh — phép so với MayHinh là đường tính khác (cộng chênh), không tự so. gia: DON/DUONG/AM lệch máy hình 0; tên 'Don_rong', 'Than_Cao+', 'Than_Cao−' (U+2212); TO_HOP 'Mat_A'/'Mat_B' → KhongHoTro có tên morph; tên lạ → TenLa; chỉ số đỉnh ≥ N → ChiSoNgoai; kiểu thân 2 dùng bản riêng. Numpy độc lập: tổng số ô khác 0 (f32, glTF) 1 291 240 = đúng số Rust in ra."
+ket_qua_lenh = """
+- `antonia: 385 Hinh, 1291240 ô; Σ delta lệch 0.00e0 (≤ 1e-7); máy hình lệch 1.11e-16 (≤ 1e-6)`
+- `gia: lệch máy hình DON 0.00e0, DUONG 0.00e0, AM 0.00e0`
+- test gia_don_duong_am, gia_loi_ro, antonia_moi_thanh: ok; `81 passed; 0 failed; 4 ignored`; clippy EXIT=0.
+"""
+doi_chieu_rieng = """
+kiem_dot/k_dot.py (numpy, antonia_d.npz): loại morph {DON: 385}, mỗi morph đúng 1 trục, bật 385/385 ở kiểu mặc định, 385/385 thanh có ≥ 1 morph.
+Với mỗi thanh: np.add.at Σ delta (f64) các morph DON trục k, đổi trục (x,z,−y), ép f32, đếm ô ≠ 0: tổng 1 291 240 — trùng số ô Rust (so_o).
+Kết luận: '385 thanh → 385 Hinh' đúng vì Antonia toàn DON; nhánh DUONG/AM/TO_HOP chỉ được thử trên nhân vật giả.
+"""
+chan = []
+nen_sua = [
+  "tong_vet_can trong test dùng cùng định nghĩa 'trục đầu = k' như BangTruc::phu — với DON là đúng, nhưng phép thử độc lập thật sự cho DUONG/AM là phép so máy hình trên gia (12 đỉnh). Nên thêm một nhân vật thật có DUONG/AM (vd. antonia_e 709 thanh nếu có) vào test tính chất.",
+  "Hinh của thanh 'không có morph bật' là Hinh rỗng cùng tên — hợp lý, nên ghi trong doc của XUAT/MAT để bên dùng không tưởng là lỗi.",
+  "Hinh dùng trọng số = giá trị thanh (DON w = x), không áp kẹp; bên dùng (XUAT/MAT) phải tự kẹp theo nho_nhat/lon_nhat — nên ghi rõ trong doc của hinh().",
+]
+ghi_chu = """
+- Công thức đối chiếu thanh.rs: DON w = x, DUONG w = max(x,0), AM w = max(−x,0); tr_dau chỉ dùng cho TO_HOP → Σ delta không nhân tr_dau là đúng.
+- cong_morph gộp chỉ số trùng bằng BTreeMap (chỉ số tăng ngặt), bỏ ô có delta f32 = 0 sau đổi trục. Không unwrap/panic; CSR hỏng → SaiCo.
+- Dòng ≤ 300, hàm dài nhất hinh_mot 31 dòng. Hậu tố là hằng công khai HAU_TO_DUONG/HAU_TO_AM.
+"""
+
+[so_do]
+cargo = { test = "81 passed; 0 failed; 4 ignored; EXIT 0", clippy = "EXIT 0" }
+antonia = { so_hinh = 385, so_o = 1291240, lech_tong_delta = 0.0, lech_may_hinh = 1.11e-16 }
+gia_lech_may_hinh = { don = 0.0, duong = 0.0, am = 0.0 }
+doc_lap = { so_o_numpy = 1291240, loai_morph_antonia = "DON 385/385" }
+dong = { hinh_tu_thanh = 103, thu = 116 }

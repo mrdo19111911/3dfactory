@@ -1,0 +1,703 @@
+id = "KIEM-4.2"
+ket_luan = "truot"
+vong = 13
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 13 (không phải tác giả lượt day-du sau refactor); tự đọc json thô 5 thư mục kiem/ra_tong/20261214_day_du_sau_refactor{,_xuat,_vai,_toc,_xem} (+110520, 170339/1800_xem/1804_xuat để so), kiem/cong/*.toml (tầng), tong_hop_2026-12-14g, do_lai_*; tự quét .rs theo luật co_file.rs; tự chạy --khung, pytest 6 tệp, bien-ban; KHÔNG gõ cargo, KHÔNG chạy cổng/--tang/do_cong.py"
+file_muc = ["kiem/ra_tong/20261214_day_du_sau_refactor (7 mien_*.json: da dong gd kiem loi mat nguon; KHÔNG có tong.json)", "kiem/ra_tong/20261214_day_du_sau_refactor_xuat, _vai, _toc, _xem (mỗi thư mục 1 mien_*.json + tong.json)", "kiem/ra_tong/20261214_110520 (so khoá (id, ten)), 20261214_170339 + 1800_xem + 1804_xuat (so giây)", "kiem/cong/*.toml (tang), kiem/so_do_tang/tong_hop_2026-12-14g.json, do_lai_*.json", "crates/xuong-kiem/src/co_file.rs, co_tach.rs, tests/co_file.rs (luật KIEM-1.8)"]
+chat_luong = "Số tác giả KHỚP json thô: 380 khoá (id, ten) = đúng 380 khoá lượt 11:05 và 380 cổng trong kiem/cong/*.toml (0 thiếu, 0 thừa, 0 trùng; mỗi miền xuất hiện ở đúng một thư mục); 373 đạt, 7 trượt = DA-2.9, DA-2.10, DA-4.2, DA-5.2, VAI-2.6, VAI-3.5, VAI-3.6 (cùng 7 đỏ của 11:05 và 17:03); 4 LỖI TẦNG; tổng giây cổng 3197,6 s; 'tang' trong json = 'tang' toml ở cả 380 cổng. Lượt là GHÉP 2 nửa (5 thư mục), không phải một lần chạy liền: nửa 1 bị ngắt, không có tong.json (không biết dựng sẵn/mã thoát nửa 1)."
+lenh = [
+  "<nháp>/refactor_xk_1214/kiem_toan_du_an/gop_doc_lap.py: gộp 5 thư mục, so 110520 + toml, đạt/đỏ, lỗi tầng theo tang toml, giây miền so 17:03",
+  "<nháp>/refactor_xk_1214/kiem_toan_du_an/phu_doc_lap.py: tong_hop_g/do_lai cho cổng 8–12 s, đỏ các lượt cũ, lịch sử DA-4.1/DA-99.1/DONG-99.1",
+  "<nháp>/refactor_xk_1214/kiem_toan_du_an/quet_rs.py: quét .rs theo luật co_file.rs/co_tach.rs (bản Python)",
+  "python kiem/cong_tong.py --khung -> mã 0",
+  "python -m pytest -q -p no:cacheprovider kiem/test_cong_tong.py kiem/test_cong_tong_loi.py kiem/test_cong_tong_lot.py kiem/test_cong_tong_sua.py kiem/test_do_cong.py kiem/test_vai_tro.py",
+  "target/debug/xuong-kiem.exe bien-ban + tomllib sau khi ghi",
+]
+ly_do = """TRƯỢT theo tiêu chuẩn (tầng nhanh chạy thật mã 0 trong <= 900 s VÀ lượt --tang day-du đạt): lượt --tang day-du toàn dự án sau refactor có 7 cổng đỏ (kỳ vọng, đã biết) + 4 lỗi tầng; vẫn chưa có lượt tầng nhanh sạch mã 0.
+LƯỢT (2 nửa, 5 thư mục). Nửa 1: kiem/ra_tong/20261214_day_du_sau_refactor, 7 miền (da 44, dong 40, gd 27, kiem 19, loi 22, mat 44, nguon 22 = 218 cổng), mien_*.json ghi 20:03:58 -> 20:29:10, bị app ngắt sau miền nguon: KHÔNG có tong.json (không có giờ tường, dựng sẵn, mã thoát). Nửa 2 (chạy nốt từng miền, mỗi thư mục có tong.json): _xuat 22:52:47–22:54:58 tường 130,27 s, dựng sẵn 4,55 s (XUAT-2.11 không dựng được, 3 lệnh xuong-vrm bị loại), 81 cổng; _vai 22:55:06–23:05:05 599,78 s, dựng 0,91 s, 25 cổng; _toc 23:05:12–23:09:12 240,02 s, dựng 1,58 s, 24 cổng; _xem 23:09:18–23:15:29 371,25 s, dựng 3,73 s, 32 cổng. Nửa 2: tường 1341,3 s, dựng sẵn 10,77 s, dung_san_loi rỗng ở cả 4. Không mien_*.json nào là bản ghi lỗi (không có json 183 byte / 0xC0000142).
+GỘP (người kiểm tự đếm): 380 cổng, 373 đạt, 7 trượt, 0 lỗi chạy. ĐỎ: DA-2.9 mã 101 69,2 s; DA-2.10 do_duoc nam_tay_o_p_thieu = 11 (ngưỡng <= 0) 2,7 s; DA-4.2 mã 101 0,2 s (lệnh '--test sinh' nhưng crates/xuong-hinh-sua/tests KHÔNG có sinh.rs: cổng không đo 28/67, là lỗi lệnh có từ 2026-12-13, stderr lượt 20261213_221444 'no test target named sinh'); DA-5.2 do_duoc ty_le_o_p = 47,76 (ngưỡng >= 90) 2,5 s; VAI-2.6 mã 101 59,8 s; VAI-3.5 mã 101 66,7 s; VAI-3.6 mã 101 66,0 s. Cùng 7 khoá đỏ ở 11:05 và 17:03.
+LỖI TẦNG (luật TANG_CONG: nhanh chạy >= 10 s / chậm chạy < 10 s; tang đọc từ kiem/cong/*.toml): KIEM-1.4 nhanh 10,24 (tong_hop_g 9,90); MAT-8.4 nhanh 10,40 (9,49); MAT-9.2 nhanh 10,13 (9,29); XEM-6.1 chậm 9,94 (12,7 — số SẠCH 2026-12-13, trước opt-level 3 + dựng sẵn, 2-2 cargo, CPU 99-90 %). Theo luật KHÔNG xếp lại tầng từ lượt chạy thật; cần đo lại sạch bằng do_cong.py lúc máy rảnh.
+GIÂY THEO MIỀN (nay | 17:03 gộp | 11:05): da 358,5 | 369,0 | 411,8; dong 779,1 | 785,1 | 785,7; gd 193,9 | 173,7 | 196,6; kiem 49,7 | 49,2 | 60,5; loi 16,7 | 15,8 | 17,8; mat 427,9 | 418,9 | 3763,0; nguon 43,0 | 42,1 | 45,8; toc 238,1 | 238,2 | 239,5; vai 598,6 | 609,5 | 642,6; xem 367,1 | 360,3 | 387,2; xuat 125,1 | 136,5 | 129,6; TỔNG 3197,6 | 3198,4 | 6679,9. Không miền nào bất thường so 17:03 (lệch lớn nhất gd +20,2 s = +12 %, rải nhiều cổng 2–3 s; cổng lệch nhất DONG-8.2 13,0 -> 16,6 s); refactor không làm chậm/nhanh rõ.
+KIEM-1.8 trong lượt: ca đạt 3,28 s; giay đạt 1,28 s, do_duoc quet_giay 0,296 (<= 2). Người kiểm tự quét (luật co_file.rs): 2103 tệp .rs, 248.156 dòng, 0 tệp > 300, 2 hàm > 100 (ham_that 106 dòng ở crates/xuong-mat-vung/tests/ham_that.rs:122 và _kiem20_tam.rs:125, có từ 2026-12-12/13, trước refactor). Test KIEM-1.8 KHÔNG khẳng định cây thật 0 lỗi nên vẫn đạt khi có 2 hàm này."""
+loi_chan = [
+  "7 cổng đỏ (đã biết, kỳ vọng): DA-2.9, DA-2.10, DA-4.2, DA-5.2, VAI-2.6, VAI-3.5, VAI-3.6.",
+  "4 lỗi tầng: KIEM-1.4 10,24; MAT-8.4 10,40; MAT-9.2 10,13 (nhanh >= 10 s); XEM-6.1 9,94 (chậm < 10 s).",
+  "Chưa có lượt tầng nhanh sạch mã 0; lượt day-du này ghép 2 nửa, nửa 1 không có tong.json.",
+]
+loi_khong_chan = [
+  "DA-4.2: lệnh cổng '--test sinh' trỏ tới đích test không tồn tại -> đỏ vì cargo từ chối (0,2 s), không phải vì số đo 28/67; cũng là 1 lỗi dựng sẵn mỗi lượt. Thuộc miền Da quyết (sửa lệnh cần phép).",
+  "XEM-6.1 và GD-2.3 (tầng chậm) chỉ có số sạch 2026-12-13 (trước opt-level 3 + dựng sẵn; CPU nền 99-90 % / 86-80 %); lượt này 9,94 / 10,79 s, 11:05 11,86 / 10,96 s -> cần đo lại sạch.",
+  "Nửa 1 không có tong.json: không biết giờ dựng sẵn, lỗi dựng sẵn và mã thoát của 7 miền đầu.",
+]
+ghi_chu = [
+  "Không gõ cargo, không chạy cổng/--tang/do_cong.py. Không sửa toml cổng, tầng, tong_hop, do_lai, TANG_CONG.md, mã kiem/*.py, test, crate.",
+  "Bản trước khi sửa biên bản: <nháp>/refactor_xk_1214/kiem_toan_du_an/truoc/KIEM-4.2.toml. Vòng 12 chuyển nguyên văn vào [vong12] + [vong12.so_do].",
+  "Trần 900 s và ranh 10 s không đổi; không vùng đệm.",
+]
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[so_do]
+day_du_luot = "2 nửa / 5 thư mục: 20261214_day_du_sau_refactor (7 miền, 218 cổng, 20:03–20:29, không tong.json) + _xuat 130,27 s (81) + _vai 599,78 s (25) + _toc 240,02 s (24) + _xem 371,25 s (32); 380 cổng; 373 đạt / 7 đỏ kỳ vọng; giây cổng 3197,6 (17:03: 3198,4; 11:05: 6679,9); dựng sẵn nửa 2 10,77 s"
+loi_tang = "4: KIEM-1.4 10,24 | MAT-8.4 10,40 | MAT-9.2 10,13 (nhanh >= 10) ; XEM-6.1 9,94 (chậm < 10)"
+sat_ranh_8_12 = "lượt | tong_hop_g: DONG-3.1 9,54|9,21; GD-2.2 8,56|8,39; GD-2.3 (chậm) 10,79|22,4 (12-13); GD-3.2 8,36|6,64; GD-3.3 9,67|7,65; GD-9.1 8,98|8,5; KIEM-1.4 10,24|9,90; KIEM-2.2 8,44|9,32; KIEM-3.2 8,85|8,8; MAT-7.1 9,25|8,37; MAT-8.3 (chậm) 11,64|10,67; MAT-8.4 10,40|9,49; MAT-9.2 10,13|9,29; NGUON-6.1 8,04|7,3; NGUON-6.2 9,82|8,6; TOC-2.4 (chậm) 11,24|11,19; XEM-2.1 9,76|8,24; XEM-2.3 8,88|7,54; XEM-6.1 (chậm) 9,94|12,7 (12-13); XUAT-3.8/thu_vrm_so_loi (chậm) 11,73|11,86; XUAT-8.1/hong_json 8,54|8,2"
+kiem_1_8 = "ca dat 3,28 s; giay dat 1,28 s, quet_giay 0,296"
+quet_rs = "2103 tệp, 248.156 dòng, 0 tệp > 300, 2 hàm > 100 (ham_that 106, xuong-mat-vung/tests, có trước refactor)"
+khung = "mã 0, tong_khung_loi=0, 332 nhanh / 48 chậm, 0 chưa có số"
+pytest = "6 tệp (test_cong_tong, _loi, _lot, _sua, test_do_cong, test_vai_tro) -> 127 passed in 114,90 s, mã 0 (chạy ~23:25, cwd xuong/)"
+
+[vong12]
+# ==== VÒNG 12 (top-level cũ, nguyên văn) ====
+id = "KIEM-4.2"
+ket_luan = "truot"
+vong = 12
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 12 (không phải tác giả lượt day-du 17:03 / đo g / thu hẹp KIEM-1.8 / lượt tầng nhanh 18:18); tự đọc json thô kiem/ra_tong/20261214_170339 + 1800_xem + 1804_xuat + 181810 (+103344, 163217 để so), do_lai_2026-12-14g/h, tong_hop_2026-12-14g, giờ sửa tệp crates/ target/ %TEMP%; tự chạy --khung, pytest 6 tệp, bien-ban; KHÔNG gõ cargo, KHÔNG chạy cổng/do_cong.py/--tang, KHÔNG đo tốc độ (lệnh điều phối: 6 miền đang refactor)"
+file_muc = ["kiem/ra_tong/20261214_181810 (tong.json + 11 mien_*.json)", "kiem/ra_tong/20261214_170339 + 20261214_1800_xem + 20261214_1804_xuat (lượt day-du gộp)", "kiem/ra_tong/20261214_103344, 20261214_163217 (so)", "kiem/so_do_tang/do_lai_2026-12-14g.json, do_lai_2026-12-14h.json, tong_hop_2026-12-14g.json", "kiem/cong/xuat.toml (XUAT-6.2 gọi cau_hinh/chay_an_toan.py --gb 4 --min-free 0.7 --max-proc 3)", "cau_hinh/chay_an_toan.py (chờ RAM/khoá/số blender trước khi mở log)", "xuong/target/cong_xuat_6_2_blender.log (giờ sửa)", "<nháp>/sua_quet_1214/luot_nhanh.out (đầu ra tác giả lượt 18:18)"]
+chat_luong = "Số tác giả KHỚP json thô ở cả hai lượt. Lượt day-du 17:03 gộp xem/xuat chạy lại: 380 cổng, 373 đạt, 7 đỏ kỳ vọng, 3 lỗi tầng (chậm < 10 s) -> đo g -> 3 cổng về nhanh (332/48). Lượt --tang nhanh 18:18 TRƯỢT TRẦN 900 s, 253/332 cổng, 3 đỏ Da, 10 lỗi tầng, mã 1 — lượt không sạch. Nguyên nhân chính của trượt trần có bằng chứng gián tiếp: XUAT-6.2 (Blender qua chay_an_toan.py) KHÔNG khởi động Blender trong lượt (đang chờ RAM/khoá/suất Blender)."
+lenh = [
+  "<nháp>/kiem_thu_hep_1214/so_luot.py: đếm 181810, so cổng chung với 103344 và 163217 theo miền",
+  "gộp 170339 + 1800_xem + 1804_xuat bằng script nội tuyến: 380 khoá, trạng thái, lỗi tầng",
+  "liệt kê tệp sửa 18:10–18:34 trong crates/, Cargo.*, kiem/cong, ke_hoach/bao_cao; tệp sửa 18:18:10–18:33:12 trong target/ (45071 tệp, trừ doc/incremental); tệp sửa 18:28–18:34 trong xuong/ và %TEMP%",
+  "Get-CimInstance Win32_Process (chỉ đọc, ~18:46): ComfyUI python F:/ComfyUI/main.py tạo 18:10:38",
+  "python -I kiem/cong_tong.py --khung -> mã 0",
+  "python -m pytest -q -p no:cacheprovider test_cong_tong.py test_cong_tong_loi.py test_cong_tong_lot.py test_cong_tong_sua.py test_do_cong.py test_vai_tro.py (trong kiem/)",
+  "target/debug/xuong-kiem.exe bien-ban + tomllib sau khi ghi",
+]
+ly_do = """TRƯỢT theo tiêu chuẩn (tầng nhanh chạy thật mã 0 trong <= 900 s VÀ lượt --tang day-du đạt). Lượt tầng nhanh mới nhất (18:18) trượt trần; lượt day-du (17:03 + chạy lại) mã 1 (7 đỏ kỳ vọng + 3 lỗi tầng).
+LƯỢT --tang day-du 17:03:39–17:54:43 (kiem/ra_tong/20261214_170339): tường 3064,05 s, dựng sẵn 21,7 s, 267/380 cổng; mien_xem.json và mien_xuat.json là bản ghi lỗi (tinh_trang 'loi', ma_thoat 3221225794 = 0xC0000142, xem đang ở XEM-7.3 sau 337,3 s, xuat ở XUAT-1.1 sau 0 s) — trùng lúc app khởi động lại ~17:54. Chạy lại: 20261214_1800_xem (32 cổng, tường 362,87 s, dựng sẵn 1,99 s) và 20261214_1804_xuat (81 cổng, tường 140,37 s, dựng sẵn 3,15 s). GỘP (người kiểm tự đếm): 380 khoá, 373 đạt, 7 không đạt = DA-2.9, DA-2.10, DA-4.2, DA-5.2, VAI-2.6, VAI-3.5, VAI-3.6 (đúng 7 đỏ của 11:05, kỳ vọng); tổng giây cổng 3198,4 s; 3 LỖI TẦNG (chậm chạy < 10 s): KIEM-1.4 9,76; XEM-2.1 8,07; XEM-2.3 7,28; 0 cổng nhanh >= 10 s. Đo sạch g (18:06:37–18:10:05, 15/15 sach, 0-0 cargo/rustc): KIEM-1.4 12,23/9,87/9,90 -> 9,90; XEM-2.1 10,43/8,24/8,12 -> 8,24; XEM-2.3 8,97/7,54/7,42 -> 7,54; KIEM-2.2 10,54/9,32/9,25 -> 9,32; KIEM-1.8 ca 25,28/4,74/4,76 -> 4,74. tong_hop_2026-12-14g khớp trung vị (KIEM-1.4 9,9014; KIEM-2.2 9,3246; XEM-2.1 8,2370; XEM-2.3 7,5434). Theo luật: 3 cổng chậm -> nhanh => 332 nhanh / 48 chậm (--khung đọc lại: 332/48). KIEM-1.4 trung vị 9,90 sát ranh, không vùng đệm.
+LƯỢT --tang nhanh 18:18:10–18:33:10 (kiem/ra_tong/20261214_181810; người chạy: tác giả thu hẹp KIEM-1.8): tong.json giay_tuong 900,32, tran 900, bi_dung_vi_tran true, so_cong 253, dựng sẵn 32,64 s (1 lỗi xuong-hinh-sua --test sinh mã 101; 2 không dựng được LOI-3.5, XUAT-2.11; 3 lệnh xuong-vrm bị loại). Theo miền (người kiểm đếm): da 38, dong 33, gd 22, kiem 19, loi 22, mat 37, nguon 22, toc 18, vai 18, xem 24 = 253 (10 miền xong); xuat: {'tinh_trang': 'qua_gio', 'giay': 283.0, 'cong_dang_chay': 'XUAT-6.2', 'cong_xong_truoc': 65} -> 14 cổng xuat không có kết quả (332 - 253 = 79 = cả miền xuat vì json xuat không lưu 65 cổng đã xong). 250 đạt, 3 trượt: DA-2.10, DA-4.2, DA-5.2. 10 LỖI TẦNG (nhanh >= 10 s; lượt | tong_hop_g): GD-9.1 11,39 | 8,5; KIEM-2.2 10,98 | 9,32; KIEM-1.4 10,94 | 9,90; DONG-3.1 10,42 | 9,21; KIEM-3.2 10,36 | 8,8; MAT-8.4 10,34 | 9,49; MAT-9.2 10,27 | 9,29; NGUON-6.2 10,24 | 8,6; GD-3.3 10,16 | 7,65; XEM-2.1 10,02 | 8,24. Mã thoát 1 (luot_nhanh.out: 'TRƯỢT TRẦN', 'DO tong_khung_loi=10', 'DO tong_cong_khong_dat=3', 'DO tong_dung_san_loi=1'; tong.json không có trường mã). TRẦN ÉP ĐÚNG LUẬT: dừng ở 900 s, in cổng đang chạy (XUAT-6.2) và số cổng đã xong (65); tổng domain 70+64+102+57+17+90+47+30+28+80+283 = 868 s + dựng sẵn 32,6 = 900,6.
+VÌ SAO CHẬM: (1) Miền XUAT là chính: 65 cổng đầu xuat mất 65,8 s ở 16:32 và 71,6 s ở 18:04 (chạy lại), nhưng xuat ở 18:18 đã chạy 283 s mà chưa qua XUAT-6.2. Mốc tệp tạm: xuat bắt đầu 18:28:27; doc_dac_py/*.glb 18:28:48–50 (~21 s, nhịp bình thường); kiem_vrm_bin_2868 18:29:34 (~67 s); sau đó KHÔNG có tệp nào của xuat tới 18:33:10. XUAT-6.2 chạy cau_hinh/chay_an_toan.py --gb 4 --min-free 0.7 --max-proc 3: script chỉ mở/ghi log SAU khi lấy được khoá TAM/chay_an_toan.lock và RAM trống >= 4,7 GB và số blender.exe < 3 (kiểm lại mỗi 5 s, chờ tối đa 3600 s). xuong/target/cong_xuat_6_2_blender.log vẫn mang giờ 18:05:44 (lượt chạy lại xuat) => trong lượt 18:18 Blender KHÔNG được mở; thư mục TAM (C:/Users/Ryzen/AppData/Local/Temp/single-person-v4) sửa 18:33:04 (tạo/xoá khoá trong vòng chờ). Suy ra XUAT-6.2 đứng CHỜ ~3,5 phút (RAM thiếu, khoá do tiến trình khác giữ, hoặc >= 3 Blender) — điều kiện nào thì KHÔNG còn số để biết (không ghi lại RAM/số Blender lúc đó). Đáng chú ý: ComfyUI (F:/ComfyUI/main.py, ngoài dự án) khởi động 18:10:38, lúc ~18:46 chiếm 3,06 GB; RAM trống lúc ~18:46 là 8,2/31,9 GB — chỉ là ứng viên, không chứng minh. (2) 10 miền còn lại chậm ĐỀU ~5–25 %: tổng giây cổng chung 3 lượt (103344 / 163217 / 181810): da 57,0/59,8/63,7; dong 38,4/49,0/53,3; gd 18,5/29,8/32,9; loi 12,5/14,8/16,7; mat 27,6/15,0/17,3; nguon 40,4/41,3/46,9; toc 20,7/21,4/23,3; vai 19,3/18,8/20,8; xem 40,5/51,0/55,1; trung vị tỉ lệ từng cổng 18:18/16:32 1,05–1,25 mọi miền => tải nền chung (không một cổng riêng). (3) KHÔNG có biên dịch/sửa mã xen vào: 0 tệp trong target/ sửa 18:18:10–18:33:12 ngoài 2 .d + 7 .svg của cổng dong; tệp nguồn crates/ đầu tiên của refactor sửa 18:33:36 (sao lưu refactor 18:33:14; Cargo.lock 18:33:55) — SAU lượt; trong lượt chỉ có 3 tệp .md kế hoạch refactor (18:23:58, 18:28:30, 18:31:42) và b.bmp/ra.bmp do KIEM-1.6 ghi (18:22:58). Không kết luận gì hơn.
+10 LỖI TẦNG — KHÔNG đủ cơ sở xếp lại: luật xếp tầng chỉ theo đo sạch (do_lai mới nhất khớp tong_hop); cả 10 cổng có trung vị sạch 7,65–9,90 s < 10 s; lượt 18:18 là lượt chậm đều (tải nền) nên 10,0–11,4 s không phải số sạch. 4 cổng có số tong_hop cũ không qua dựng sẵn/opt 3 (GD-9.1 8,5 'SẠCH 2026-12-14'; KIEM-3.2 8,8; NGUON-6.2 8,6) hoặc sát ranh (KIEM-1.4 9,90; KIEM-2.2 9,32; MAT-8.4 9,49; MAT-9.2 9,29; DONG-3.1 9,21) => cần đo lại sạch bằng do_cong.py lúc máy rảnh SAU refactor: cả 10 cổng (ưu tiên KIEM-1.4, MAT-8.4, KIEM-2.2, MAT-9.2, DONG-3.1, GD-9.1)."""
+loi_chan = [
+  "Lượt --tang nhanh 18:18 TRƯỢT TRẦN 900 s (xuat quá giờ ở XUAT-6.2, 253/332 cổng có kết quả); 3 cổng đỏ Da; 10 lỗi tầng; 1 lỗi dựng sẵn; mã 1. Chưa có lượt tầng nhanh sạch nào mã 0.",
+  "Lượt --tang day-du (17:03 + chạy lại xem/xuat) mã 1: 7 cổng đỏ kỳ vọng (DA-2.9, DA-2.10, DA-4.2, DA-5.2, VAI-2.6, VAI-3.5, VAI-3.6) + 3 lỗi tầng (đã xử lý bằng đo g -> 332/48, nhưng chưa có lượt day-du sau đó).",
+  "Miền Da: DA-2.10, DA-4.2 (cũng là lỗi dựng sẵn xuong-hinh-sua --test sinh), DA-5.2 (và DA-2.9 ở tầng chậm).",
+]
+loi_khong_chan = [
+  "XUAT-6.2 phụ thuộc điều kiện máy (RAM >= 4,7 GB trống, < 3 Blender, khoá chung chay_an_toan.lock) nên có thể đứng chờ tới hạn — tiến trình ngoài dự án (ComfyUI) hay phiên Blender khác có thể làm trượt trần. Ghi để điều phối biết; người kiểm KHÔNG đề xuất đổi lệnh/hạn cổng.",
+  "Trình cổng không lưu kết quả 65 cổng xuat đã xong khi miền quá giờ (mien_xuat.json chỉ có tóm tắt) => không biết giây từng cổng xuat của lượt.",
+  "KIEM-1.4 trung vị sạch 9,90 s sát ranh (lần đầu 12,23 s) — vừa về nhanh 18:10 đã là lỗi tầng ở lượt 18:18 (10,94 s).",
+  "Các cổng gd/kiem để lại thư mục tạm trong %TEMP% (kiem9_cli_*, kiem9_luong_*, kiem_gd_8_1 *, xuong_kiem_* 18:22–18:23): chỉ ghi để biết.",
+  "3 lệnh dựng sẵn -p xuong-vrm vẫn bị loại chờ phép người dùng.",
+]
+ghi_chu = [
+  "Không gõ cargo, không chạy cổng/--tang/do_cong.py, không đo tốc độ. Không sửa toml cổng, tầng, tong_hop, do_lai, TANG_CONG.md, mã kiem/*.py, test, crate.",
+  "Bản trước khi sửa biên bản: <nháp>/kiem_thu_hep_1214/truoc/KIEM-4.2.toml. Vòng 11 chuyển nguyên văn vào [vong11] + [vong11.so_do].",
+  "Trần 900 s và ranh 10 s không đổi; không vùng đệm.",
+  "Còn: Da (DA-2.10/4.2/5.2); lượt tầng nhanh SẠCH chưa có; lượt --tang day-du mới sau refactor (điều phối sẽ gọi); đo lại sạch 10 cổng lỗi tầng sau refactor.",
+]
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[vong12.so_do]
+day_du_luot = "17:03:39–17:54:43, 3064,05 s tường, 267/380 (xem/xuat lỗi 0xC0000142 lúc app khởi động lại) + chạy lại xem 362,87 s (32) + xuat 140,37 s (81) = 380 cổng; 373 đạt / 7 đỏ kỳ vọng; giây cổng 3198,4; 3 lỗi tầng KIEM-1.4 9,76 / XEM-2.1 8,07 / XEM-2.3 7,28"
+do_g = "18:06:37–18:10:05, 15/15 sach: KIEM-1.4 -> 9,90; XEM-2.1 -> 8,24; XEM-2.3 -> 7,54; KIEM-2.2 -> 9,32; KIEM-1.8 ca -> 4,74 (trung vị); 3 cổng chậm -> nhanh"
+tang = "332 nhanh / 48 chậm (trước 329 / 51); tong_hop_2026-12-14g"
+nhanh_luot = "18:18:10–18:33:10, 900,32 s tường, TRƯỢT TRẦN; dựng sẵn 32,64 s; 253/332 cổng (xuat quá giờ ở XUAT-6.2 sau 283 s, 65 cổng xong); 250 đạt, 3 đỏ Da; 10 lỗi tầng; mã 1; kiem/ra_tong/20261214_181810"
+giay_mien_18_18 = "da 70; dong 64; gd 102; kiem 57; loi 17; mat 90; nguon 47; toc 30; vai 28; xem 80; xuat 283 (quá giờ) — tuần tự"
+xuat_65_cong_dau = "16:32 65,8 s; 18:04 71,6 s; 18:18 > 283 s chưa xong XUAT-6.2"
+loi_tang_18_18 = "GD-9.1 11,39; KIEM-2.2 10,98; KIEM-1.4 10,94; DONG-3.1 10,42; KIEM-3.2 10,36; MAT-8.4 10,34; MAT-9.2 10,27; NGUON-6.2 10,24; GD-3.3 10,16; XEM-2.1 10,02 (tong_hop_g: 8,5; 9,32; 9,90; 9,21; 8,8; 9,49; 9,29; 8,6; 7,65; 8,24)"
+khung = "mã 0, tong_khung_loi=0, 332 nhanh / 48 chậm, 0 chưa có số"
+pytest = "6 tệp (test_cong_tong, _loi, _lot, _sua, test_do_cong, test_vai_tro = 22+29+18+16+3+39) -> 127 passed in 211,26 s (18:44:56; máy đang bận refactor, không phải số đo), mã 0; '88 + 48' của tác giả = 4 test_cong_tong* + test_do_cong (88) và test_vai_tro + test_duyet_cung (39 + 9): đã gồm đủ 127 + 9 của test_duyet_cung"
+
+[vong11]
+# ==== VÒNG 11 (top-level cũ, nguyên văn) ====
+id = "KIEM-4.2"
+ket_luan = "truot"
+vong = 11
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 11 (không phải tác giả đợt xếp lại tầng cách A 15:03–16:44); tự đọc json thô do_lai_2026-12-14f/tong_hop_2026-12-14f/kiem/cong/*.toml/9 bản sao lưu/ra_tong 20261214_163217 + 103344 + 110520; tự chạy --khung, pytest, thí nghiệm 5+5 lần KIEM-1.8/KIEM-2.2 bằng target/debug/xuong-kiem.exe cong (không gõ cargo); KHÔNG chạy --tang nhanh/day-du, KHÔNG chạy do_cong.py"
+file_muc = ["kiem/so_do_tang/do_lai_2026-12-14f.json (201 bản ghi)", "kiem/so_do_tang/tong_hop_2026-12-14f.json (+ 14d để so)", "kiem/cong/{da,dong,gd,kiem,mat,toc,vai,xem,xuat}.toml + kiem/_truoc_sua/<miền>.toml.truoc_xep_tang_2026-12-14", "kiem/ra_tong/20261214_163217 (tong.json + 11 mien_*.json); 20261214_103344, 20261214_110520, 095615, 084122 (so)", "kiem/cong_tong.py, cong_tong_do.py, cong_tong_tang.py, do_cong.py (luật)", "target/debug|release/build/xuong-kiem/*/ (giờ sửa artefact)", "<nháp>/xep_tang_1214/v2/do_vong.log, nhanh_truoc.txt, nhanh_ma.txt (nhật ký tác giả)"]
+chat_luong = "Việc xếp tầng ĐÚNG luật và số tác giả KHỚP dữ liệu thô: do_lai_14f 201 bản ghi = 67 mục x 3 lần (lan 1,2,3), 79 cổng, mọi bản ghi sach=true, tiến trình 0-0, rc 0, 0 quá giờ, đủ trường (cong_tong_do._sach/_du_truong); tong_hop_14f = 14d + đúng 79 số (giây = phần tử len//2 sau sắp, trạng thái xấu nhất; 0 lệch), 0 khoá thêm/mất; tầng toml khớp ranh 10 s ở CẢ 380 cổng (0 lệch); tự đếm 329 nhanh / 51 chậm; 9 toml chỉ khác sao lưu ở dòng tang + chú thích (49 dòng, tomllib: 40 cổng cham->nhanh, 0 khoá khác đổi); --khung mã 0; pytest 127 passed. Lượt tầng nhanh 16:32 KHỚP json thô (329 cổng, 326 đạt, 3 trượt Da, 654,93 s, 2 lỗi tầng) nhưng mã 1."
+lenh = [
+  "<nháp>/kiem_xep_tang_1214/soat.py: đối chiếu do_lai_14f <-> tong_hop_14f <-> toml (380 cổng) + loi_do_goc cho 51 cổng chậm",
+  "<nháp>/kiem_xep_tang_1214/diff_toml.py: diff dòng + tomllib 9 toml với kiem/_truoc_sua/*.truoc_xep_tang_2026-12-14 (và v2/truoc: cùng sha)",
+  "python -I kiem/cong_tong.py --khung (16:47:24) -> mã 0, tong_khung_loi=0, 329 nhanh / 51 chậm, chưa có số 0, thiếu 99.1 = 0",
+  "python -m pytest -q -p no:cacheprovider kiem/test_cong_tong.py kiem/test_cong_tong_loi.py kiem/test_vai_tro.py kiem/test_cong_tong_lot.py kiem/test_do_cong.py kiem/test_cong_tong_sua.py (16:47:28–16:49:21) -> 127 passed in 112.96s",
+  "<nháp>/kiem_xep_tang_1214/luot.py: đếm lượt 163217, so từng cổng với 103344/110520/095615/084122",
+  "<nháp>/kiem_xep_tang_1214/thu5.py 16:54:23–16:56:10: target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-1.8 --json x5 rồi --muc KIEM-2.2 --json x5, trước mỗi lần 0 cargo/rustc + bộ đếm \\Processor(_Total) 3 mẫu <= 25 %; đầu ra đủ ở <nháp>/kiem_xep_tang_1214/thu5/",
+  "chạy thẳng tệp test debug co_file-65ec2bcd33e68843.exe quet_that --nocapture x2 (16:56, không qua cargo)",
+  "target/debug/xuong-kiem.exe bien-ban + tomllib sau khi ghi",
+]
+ly_do = """TRƯỢT theo tiêu chuẩn (tầng nhanh chạy thật mã 0 trong <= 900 s VÀ lượt --tang day-du đạt). Lượt tầng nhanh 16:32 sau xếp lại tầng ra mã 1; chưa có lượt day-du sau xếp tầng.
+XẾP LẠI TẦNG CÁCH A (sau release opt-level s -> 3, người dùng duyệt qua điều phối): soát độc lập KHỚP (xem chat_luong). Cổng sát ranh (3 lần, trung vị): DONG-3.1 9,17/9,39/9,21 -> 9,21 nhanh; GD-2.2 8,59/8,38/8,39 -> 8,39; GD-3.3 9,37/7,58/7,65 -> 7,65; KIEM-2.2 8,78/8,57/8,35 -> 8,57; MAT-7.1 8,48/8,37/8,15 -> 8,37; MAT-8.4 9,70/9,46/9,49 -> 9,49; MAT-9.2 9,76/9,25/9,29 -> 9,29 (đều nhanh); MAT-8.3 10,76/10,67/10,60 -> 10,67 chậm; XUAT-3.8/thu_vrm_so_loi 11,31/11,93/11,86 -> 11,86 chậm. XEM-1.4 có một lần 10,30 (6,98/5,12/10,30, trung vị 6,98 -> nhanh, đúng luật trung vị).
+CPU: cpu_truoc/cpu_sau (WMI LoadPercentage) trong do_lai_14f lên tới 99/100 % (30/201 bản ghi cpu_truoc > 25) nhưng luật mã KHÔNG dùng CPU: _sach chỉ xét sach (bool) + tien_trinh_truoc/sau <= 2. Đổi cách đo CPU giữa chừng không làm bản ghi nào 'không sạch' theo mã. Nhật ký tác giả do_vong.log: 201 lần kiểm trước lệnh, cpu% (WMI ở 14 lệnh đầu, bộ đếm hiệu năng từ lệnh 15) tối đa 25, cargo/rustc 0, 5 lần chờ 2 phút.
+TẦNG CHẬM 51 CỔNG: mọi cổng có bản ghi đo gốc sạch khớp (loi_do_goc rỗng) và đều chạy >= 10 s trong lượt day-du 11:05 (sau dựng sẵn; ngắn nhất XEM-2.3 10,2, KIEM-1.4 10,7, GD-2.3 11,0). 6 cổng chậm trượt biết trước (DA-2.9 91,3 s; VAI-1.8 38,8; VAI-2.6 66,2; VAI-3.5 62,6; VAI-3.6 62,3; XEM-7.3 29,4 theo tong_hop) đều >= 10 s thật ở cả do_lai lẫn lượt 11:05 (79,7/39,5/71,0/68,7/67,3/30,5 s) -> không có cổng trượt nào bị 'giấu' bằng tầng chậm. 43/51 cổng chậm CHƯA đo lại sau opt 3 (số từ do_lai 12-13/14/14b/14c, vd DONG-7.2 399,1; VAI-3.3 274,0; TOC-1.5 98,8; DONG-8.2 12,1; TOC-2.4 11,2): hợp lệ theo luật (bản ghi sạch mới nhất của cổng khớp tong_hop <= 0,1 s); chỉ 8 cổng (7 cổng mat + XUAT-3.8/thu_vrm_so_loi) có số 14f.
+LƯỢT TẦNG NHANH 16:32:17–16:43:12 (tác giả, kiem/ra_tong/20261214_163217): tường 654,93 s (< 900), dựng sẵn 28,66 s (68 lệnh; 1 lỗi cũ 'cargo test -p xuong-hinh-sua --release --no-run --test sinh' mã 101; 2 không dựng được LOI-3.5, XUAT-2.11; 3 lệnh xuong-vrm bị loại); 329 cổng = đúng 329 khoá tầng nhanh toml; tổng giây cổng 622,35 + dựng sẵn 28,66 = 651,0 <= 654,93. 326 đạt; 3 trượt: DA-2.10 (do_duoc 11, ngưỡng <= 0), DA-4.2 (mã 101, không có test sinh), DA-5.2 (47,76, ngưỡng >= 90). 2 LỖI TẦNG (nguyên văn): 'cổng tầng nhanh KIEM-1.8 (miền kiem): lượt này chạy 22.9612 s >= ngưỡng 10 s → phải là tang = \"cham\"' và 'cổng tầng nhanh KIEM-2.2 (miền kiem): lượt này chạy 10.4361 s >= ngưỡng 10 s'. Mã thoát 1 (nguồn: <nháp>/xep_tang_1214/v2/nhanh_ma.txt 'ma=1'; tong.json không có trường mã) = 3 cổng đỏ + 2 lỗi tầng + 1 lỗi dựng sẵn (ba nguồn độc lập). So 10:33 (289 cổng): đổi trạng thái đúng 1: VAI-2.7 truot -> dat; 40 cổng mới vào tầng nhanh (170,97 s).
+2 LỖI TẦNG — nguyên nhân: KHÔNG do biên dịch. Tệp test debug co_file-65ec2bcd33e68843.exe dựng 10:33:11 và không đổi; không thư mục fingerprint/out nào trong target/debug/build và target/release/build có giờ sửa sau ~14:2x (lần dựng sau đổi opt-level 14:13–14:2x); dựng sẵn của lượt có 'cargo test --offline -p xuong-kiem --no-run ... --test co_file ...' (debug). Thí nghiệm sạch 16:54–16:56 (0 cargo, CPU 4–12 %): KIEM-1.8 5/5 đạt, ca 3,50/3,40/3,47/3,41/3,41 s, giay 1,88/1,86/1,84/1,84/1,85 s (quet_giay 0,308); KIEM-2.2 5/5 đạt 8,64/8,77/8,47/8,43/8,59 s. Tệp test chạy thẳng: làm ấm 0,87 + quét 0,85 + gom_ham (duyệt cả xuong-dong-nhap/cong_cu 27.506 tệp venv) = 3,2 s. Lượt 16:32 ca 22,96 s = 6,7 lần mức rảnh; ca trong các lượt: 08:41 4,20; 09:56 4,63; 10:33 3,82; 11:05 10,35; 16:32 22,96. Giả thuyết còn lại (chưa chứng minh): IO/bộ nhớ đệm tệp lạnh hoặc tải lạ đúng lúc 16:36:37–16:37:00 (cổng hoàn toàn IO: 3 lượt duyệt ~29,7 nghìn mục); trình cổng không lưu stdout cổng đạt nên không có DO quet_lam_am_giay của lượt. KIEM-2.2 (Python sinh_xuat.py, không cargo) 10,44 s = +21 % so mức rảnh 8,6 s: sát ranh, dư ~1,4 s.
+VÌ SAO 289 CỔNG CHUNG CHẬM ĐI 397,6 -> 451,4 s (+53,7): lượt 10:33 là lượt NHANH BẤT THƯỜNG, không phải 16:32 chậm bất thường. Bỏ miền mat và KIEM-1.8, 266 cổng: 08:41 399,7; 09:56 400,3; 10:33 364,2; 11:05 429,2; 16:32 410,5 s. Đã chậm hơn 10:33 ở lượt 11:05 (TRƯỚC khi đổi Cargo.toml lúc 14:13) -> loại giả thuyết 'cargo kiểm fingerprint lại sau đổi Cargo.toml'. Phân rã +53,7: KIEM-1.8/ca +19,1; mat -12,7 (--release); còn lại +47,3 trải đều (199 cổng tăng, 90 giảm; tăng >0,5 s chỉ 26 cổng); theo loại lệnh: cargo test debug 175 cổng +58,5; cargo test release 71 cổng -10,2; python 23 cổng +4,6. Top tăng: KIEM-1.8/ca +19,14; XUAT-6.2 +4,12; GD-1.0 +3,00; GD-3.1 +2,86; DA-4.1 +2,15 — các cổng này ở 11:05 cũng đã ở mức 16:32 (vd GD-1.0 6,70; GD-3.1 5,36). Kết luận: dao động giữa các lượt (máy/IO), không quy được cho opt-level; không đủ bằng chứng hơn."""
+loi_chan = [
+  "Lượt tầng nhanh 16:32 mã 1: 3 cổng đỏ miền Da (DA-2.10, DA-4.2, DA-5.2).",
+  "2 LỖI TẦNG: KIEM-1.8/ca 22,96 s và KIEM-2.2 10,44 s (tầng nhanh >= 10 s); đo riêng sạch 5/5 đều < 10 s (3,4–3,5 s; 8,4–8,8 s). Cần điều phối chọn cách xử lý.",
+  "1 LỖI DỰNG SẴN (xuong-hinh-sua --test sinh; cùng gốc DA-4.2, miền Da).",
+  "Chưa có lượt --tang day-du sau xếp lại tầng (51 cổng chậm, 6 trượt biết trước: DA-2.9, VAI-1.8, VAI-2.6, VAI-3.5, VAI-3.6, XEM-7.3 theo tong_hop).",
+]
+loi_khong_chan = [
+  "Cổng sát ranh dễ nhấp nháy ở lượt thật: nhanh DONG-3.1 9,2; MAT-8.4 9,5; MAT-9.2 9,3; KIEM-2.2 8,6; GD-2.2 8,4; MAT-7.1 8,4 (lượt 16:32 đã có 14 cổng nhanh >= 8 s); chậm chưa đo lại XEM-2.3 (10,2 ở 11:05), KIEM-1.4 10,7, GD-2.3 11,0, TOC-2.4 11,4 -> lượt day-du kế có thể ra loi_cham_chay.",
+  "tong_hop ghi VAI-1.8, XEM-7.3 'truot' (do_lai 14b) dù lượt 11:05 cả hai đạt: đúng luật (trạng thái lấy từ do_lai mới nhất), chỉ ghi để biết.",
+  "target/release/xuong-kiem.exe sửa 14:15:47 (lần dựng release sau đổi opt-level, thuộc đợt opt 3 điều phối duyệt) — ghi để đối chiếu cấm 'ghi đè target/release/*.exe'.",
+  "3 lệnh dựng sẵn -p xuong-vrm vẫn bị loại chờ phép người dùng.",
+]
+ghi_chu = [
+  "Không gõ cargo, không chạy --tang nhanh/day-du, không chạy do_cong.py (không tạo bản ghi đo). Không sửa toml cổng, tong_hop, do_lai, TANG_CONG.md, mã kiem/*.py, test, crate.",
+  "Bản trước khi sửa biên bản: <nháp>/kiem_xep_tang_1214/truoc/KIEM-4.2.toml. Vòng 10 chuyển nguyên văn vào [vong10] + [vong10.so_do].",
+  "Trần 900 s và ranh 10 s không đổi; không vùng đệm.",
+]
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[vong11.so_do]
+nhanh_luot = "654,93 s tường (16:32:17–16:43:12) < 900; dựng sẵn 68 lệnh 28,66 s (1 lỗi, 2 không dựng được, 3 bị loại); 329 cổng; 326 đạt, 3 trượt (DA-2.10, DA-4.2, DA-5.2); 2 LỖI TẦNG (KIEM-1.8/ca 22,96; KIEM-2.2 10,44); mã 1; kiem/ra_tong/20261214_163217"
+tang = "329 nhanh / 51 chậm (trước 289 / 91); 40 cổng chậm -> nhanh, 0 nhanh -> chậm; tong_hop_2026-12-14f; do_lai_2026-12-14f 201/201 sạch"
+khung = "mã 0, tong_khung_loi=0, 329 nhanh / 51 chậm, 0 chưa có số"
+pytest = "127 passed (112,96 s)"
+kiem_1_8_5_lan = "ca 3,50/3,40/3,47/3,41/3,41 s; giay 1,88/1,86/1,84/1,84/1,85 s; 5/5 đạt; 0 cargo; CPU <= 12 %"
+kiem_2_2_5_lan = "8,64/8,77/8,47/8,43/8,59 s; 5/5 đạt; 0 cargo; CPU <= 12 %"
+cong_chung_289 = "397,64 (10:33) -> 451,38 (16:32) s; bỏ mat + KIEM-1.8 (266 cổng): 399,7 (08:41) / 400,3 (09:56) / 364,2 (10:33) / 429,2 (11:05) / 410,5 (16:32)"
+giay_theo_mien_chung = "da 57,0->59,8; dong 38,4->49,0; gd 18,5->29,8; kiem 31,2->52,9; loi 12,5->14,8; mat 27,6->15,0; nguon 40,4->41,3; toc 20,7->21,4; vai 19,3->18,8; xem 40,5->51,0; xuat 91,5->97,7"
+day_du = "chưa có lượt nào sau xếp tầng (lượt duy nhất 11:05 trước xếp tầng)"
+
+[vong10]
+# ==== VÒNG 10 (top-level cũ, nguyên văn) ====
+id = "KIEM-4.2"
+ket_luan = "truot"
+vong = 10
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 10 (không phải tác giả lượt day-du 11:05); tự đọc json thô kiem/ra_tong/20261214_110520 (tong.json + 11 mien_*.json) và đầu ra tác giả <nháp>/day_du_1214/, tự đếm lại, đối chiếu ID toml <-> json, tong_hop_2026-12-14d + do_lai_*; KHÔNG gõ cargo, KHÔNG chạy cổng (điều phối cấm gọi cargo từ ~13:10 vì miền Mặt đang đo tốc độ), KHÔNG chạy lại --tang nhanh/day-du"
+file_muc = ["kiem/ra_tong/20261214_110520 (tong.json + 11 mien_*.json)", "kiem/ra_tong/20261214_103344/tong.json (so dựng sẵn)", "<nháp>/day_du_1214/day_du.out, chay_lai.txt, o.json (đầu ra tác giả; mã thoát)", "kiem/so_do_tang/tong_hop_2026-12-14d.json + do_lai_*.json", "kiem/cong/*.toml (ID, tầng, qua_gio_giay)", "kiem/cong_tong.py, cong_tong_do.py (luật mã thoát, loi_cham_chay, loi_nhanh_chay)"]
+chat_luong = "Số tác giả khai KHỚP json thô: 380 cổng (289 nhanh + 91 chậm) = đúng 380 khoá (miền, id, ten) trong kiem/cong/*.toml, 0 thiếu, 0 thừa, 0 lệch tầng; 373 đạt / 7 trượt / 0 quá giờ / 0 lỗi chạy; tổng giây cổng 6679,92 + dựng sẵn 242,55 = 6922,5 <= 6927,4 s tường; 26 LỖI TẦNG; mã thoát 1 (chỉ day_du.out 'MA_THOAT=1' ghi; tong.json không có trường mã)."
+lenh = [
+  "đọc tong.json + 11 mien_*.json của 20261214_110520 bằng <nháp>/kiem_day_du_1214/dem.py (đếm theo tầng/miền/trạng thái, nguyên văn cổng trượt, cổng nhanh >= 10 s, cổng chậm < 10 s)",
+  "đối chiếu khoá (miền, id, ten) kiem/cong/*.toml <-> json bằng tomllib; so 26 cổng lỗi tầng với tong_hop_2026-12-14d + bản ghi do_lai mới nhất (cong_tong_do.doc_do_lai)",
+  "Get-CimInstance Win32_Process 13:08–13:12: 2 cargo + phoi_that.exe của phiên miền Mặt (toi_uu_b/chay.ps1 'truoc', 13:01:13–13:12:36, 682,7 s)",
+  "target/debug/xuong-kiem.exe bien-ban + tomllib sau khi ghi",
+]
+ly_do = """TRƯỢT theo tiêu chuẩn (tầng nhanh chạy thật mã 0 trong <= 900 s VÀ lượt --tang day-du đạt). Lượt day-du ĐẦU TIÊN có, nhưng mã 1.
+LƯỢT --tang day-du (tác giả, 11:05:19–13:00:47, kiem/ra_tong/20261214_110520, exe target/release/xuong-kiem.exe 12-12 21:30): 380 cổng (289 nhanh + 91 chậm), 6927,4 s tường (không trần ở tầng này), dựng sẵn 74 lệnh 242,55 s. 373 đạt, 7 trượt, 0 quá giờ, 0 lỗi chạy. Theo miền đạt/tổng: da 40/44, dong 40/40, gd 27/27, kiem 19/19, loi 22/22, mat 44/44 (3763 s), nguon 22/22, toc 24/24, vai 22/25, xem 32/32, xuat 81/81.
+7 CỔNG ĐỎ (nguyên văn json): DA-2.9 (chậm, 79,7 s) mã 101 'mặc định #14 trên Antonia phải đạt N 67/67 (nền v5)' left 57 right 67; DA-2.10 (nhanh) 'DO nam_tay_o_p_thieu=11' (<= 0); DA-4.2 (nhanh) mã 101 'error: no test target named `sinh` in `xuong-hinh-sua` package'; DA-5.2 (nhanh) 'DO ty_le_o_p=47.76' (90 <=); VAI-2.6 (chậm, 71,0 s) mã 101 'da lộ 0.1553 % / 0.0944 % / 0.1435 % ≥ 0.05 %' (mai__ao_thun_kinh, realistic_1__ao_quan_tam, women_in_jeans__jean_ao_len); VAI-3.5 và VAI-3.6 (chậm, 68,7 / 67,3 s, cùng test ba_bo) 'bộ trượt: vay_xanh_mu giãn/vượt 109.11 % > 5, do_chien 48.72 % > 5, bo_cong_so 1 đỉnh xuyên + 3409.32 % > 5'. Cả 7 đã biết trước (DA miền Da; VAI-2.6/3.5/3.6 thuộc nhóm VAI-* bỏ theo lời người dùng).
+MÃ THOÁT 1 có BA nguồn độc lập (cong_tong.py _ket_luan), mỗi nguồn một mình đã đủ ra 1: (a) 7 cổng không đạt (dat_het = False); (b) 26 LỖI TẦNG (sach = False); (c) 1 LỖI DỰNG SẴN (sach = False). Dù 7 cổng đỏ được miễn, (b) và (c) vẫn giữ mã 1.
+26 LỖI TẦNG: KIEM-1.8/ca tầng nhanh chạy 10,35 s (>= 10; 10:33 là 3,82 s; do_lai 14e 4,03–2,52 s); 25 cổng tầng chậm chạy < 10 s ở lượt thật (DA-2.8 4,26; DA-99.1 1,07; DONG-3.1 9,52; GD-1.1 2,88; GD-1.2 1,96; GD-2.2 8,58; GD-3.2 8,63; GD-3.3 9,55; GD-4.2 1,49; GD-5.1 8,07; GD-6.1 1,43; GD-7.1 2,22; GD-7.3 3,59; GD-7.4 2,73; GD-7.5 1,83; GD-8.1 6,73; GD-9.2 4,19; KIEM-2.2 9,21; MAT-2.1 8,17; TOC-2.7 5,91; VAI-1.9 0,78; VAI-2.2 5,73; VAI-2.5 0,86; XEM-1.4 7,99; XUAT-5.5/ms 0,40). Số đo cũ làm căn cứ xếp tầng: 22/25 từ do_lai_2026-12-13/-14 (lịch sử, KHÔNG có dựng sẵn; CPU nền 55–100 % ở 12-13, 8/25 bản ghi có 2-2 tiến trình cargo/rustc) — gấp 1,2–74 lần số lượt này; VAI-1.9 (38,7 s, do_lai 14b 03:25–04:39) đo với lệnh CŨ (2 test) trước khi vai.toml đổi lệnh 09:43:47 chỉ chạy toc_do_luoi_5k. Nguyên nhân chính (suy luận, bản ghi cũ không lưu đầu ra cổng đạt): số cũ gồm thời gian biên dịch và/hoặc máy bận; lượt này đo SAU dựng sẵn 242,55 s. Không phải lỗi mã cổng tổng: luật loi_cham_chay làm đúng chữ.
+MAT-10.1 896,8 s và MAT-6.3 892,4 s sát 900 là TRÙNG HỢP: hạn qua_gio_giay của hai cổng là 7200 s và 3600 s; tầng day-du không có trần (tong.json tran = null). Số cũ: 818,9 (14b) và 614,3 (14d).
+DỰNG SẴN (tong.json): dung_san_loi 1 = 'cargo test -p xuong-hinh-sua --release --no-run --test sinh --test ngoai_mau_cong' mã 101 (cùng gốc DA-4.2: không có test target sinh; ở 10:33 lệnh chỉ có --test sinh, lượt này gộp thêm ngoai_mau_cong của cổng chậm) — KHÔNG phải lỗi mới; dung_san_khong_duoc 2 = LOI-3.5 (cargo test --doc / cargo doc không có --no-run) và XUAT-2.11 (script tự gọi cargo) — y hệt 10:33; dung_san_bi_loai 3 = đúng 3 lệnh -p xuong-vrm (debug lib+9 test; release bo_vrm+tu_the_t_nguoi; vrm_4_xuong_nguoi) — y hệt 10:33.
+CHẠY LẠI RIÊNG CỦA TÁC GIẢ (~13:01–13:06:52): VAI-1.9 trượt 3/3 (0,97/0,94/0,92 s) và VAI-2.7 trượt 3/3 (6,97/4,02/3,92 s) TRÙNG LÚC phiên miền Mặt chạy bài đo phoi_that (13:01:13–13:12:36, ~6 lõi: 3964 s CPU trong ~11 phút); cả hai là bài đo giờ (VAI-1.9 ms/khung 5k <= 8 ms, 4 luồng; VAI-2.7 p95 20k < 1 ms); VAI-1.8, XEM-7.3, KIEM-1.8 (không đo giờ chặt) đạt cùng lúc. Lúc đó chỉ có 2 tiến trình cargo/rustc -> luật 'sạch <= 2 cargo/rustc' coi là sạch dù máy bận (exe test không phải cargo/rustc). Trong lượt day-du cả hai đạt (0,78 / 3,12 s). Lần chạy lại 5x của người kiểm: 0 lần — hoãn vì miền Mặt đang đo. Kết luận: nhiều khả năng thất thường do tải (không chứng minh được hỏng thật); chưa đủ bằng chứng sạch."""
+loi_chan = [
+  "Lượt --tang day-du mã 1: 7 cổng đỏ (DA-2.9, DA-2.10, DA-4.2, DA-5.2, VAI-2.6, VAI-3.5, VAI-3.6).",
+  "26 LỖI TẦNG (KIEM-1.8/ca nhanh 10,35 s; 25 cổng chậm < 10 s): tự nó đã giữ mã 1 kể cả khi miễn 7 cổng đỏ. Cần điều phối chọn cách xếp tầng (đo lại sạch sau dựng sẵn rồi xếp lại).",
+  "1 LỖI DỰNG SẴN (xuong-hinh-sua --test sinh; cùng gốc DA-4.2, miền Da).",
+  "Tầng nhanh: lượt thật gần nhất (10:33) mã 1.",
+]
+loi_khong_chan = [
+  "MAT-10.1 / MAT-6.3 896,8 / 892,4 s: trong hạn 7200 / 3600 s; sát 900 chỉ là trùng hợp.",
+  "VAI-1.9, VAI-2.7 trượt 3/3 khi tác giả chạy lại lúc máy bận (bài đo phoi_that miền Mặt); trong lượt đạt. Chưa đo lại sạch (hoãn).",
+  "3 lệnh dựng sẵn -p xuong-vrm vẫn bị loại chờ phép người dùng.",
+  "kiem/cong/mat.toml sửa 12:58:25 (miền Mặt, 37 cổng sang --release) SAU khi miền mat của lượt chạy xong (11:33–12:36): lượt dùng toml cũ cho mat; ID không đổi (380/380 khớp). Lượt day-du kế tiếp sẽ đo lệnh mat mới.",
+  "Trình cổng không lưu stdout/stderr cổng ĐẠT -> không có số quét KIEM-1.8 trong lượt, không có dòng 'Compiling' để chứng minh biên dịch.",
+]
+ghi_chu = [
+  "Không gõ cargo, không chạy cổng, không chạy lại lượt. Không sửa toml cổng, dòng tầng, tong_hop, do_lai, TANG_CONG.md, test, mã kiem/*.py.",
+  "Bản trước khi sửa biên bản: <nháp>/kiem_day_du_1214/truoc/KIEM-4.2.toml. Vòng 9 chuyển nguyên văn vào [vong9] + [vong9.so_do].",
+  "Trần 900 s và ranh 10 s không đổi.",
+]
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[vong10.so_do]
+day_du_luot = "6927,4 s tường (11:05:19–13:00:47), 380 cổng (289 nhanh + 91 chậm), 373 đạt / 7 trượt / 0 quá giờ, mã 1; dựng sẵn 74 lệnh 242,55 s, 1 lỗi, 2 không dựng được, 3 bị loại; tổng giây cổng 6679,92 (nhanh 473,03 + chậm 6206,89); kiem/ra_tong/20261214_110520"
+cong_do = "DA-2.9 N 57/67; DA-2.10 nam_tay_o_p_thieu 11 (<= 0); DA-4.2 mã 101 không có test sinh; DA-5.2 ty_le_o_p 47,76 (>= 90); VAI-2.6 da lộ 0,1553/0,0944/0,1435 % (>= 0,05); VAI-3.5 = VAI-3.6 ba_bo 109,11/48,72/3409,32 % (> 5)"
+loi_tang = "26 = 1 nhanh >= 10 s (KIEM-1.8/ca 10,35) + 25 chậm < 10 s (0,40–9,55 s; số xếp tầng cũ 10,4–45,2 s)"
+ma_thoat = "1 = 7 cổng đỏ + 26 lỗi tầng + 1 lỗi dựng sẵn (ba nguồn độc lập)"
+giay_theo_mien = "da 411,8; dong 785,7; gd 196,6; kiem 60,5; loi 17,8; mat 3763,0; nguon 45,8; toc 239,5; vai 642,6; xem 387,2; xuat 129,6"
+cham_nhat = "MAT-10.1 896,8 (hạn 7200); MAT-6.3 892,4 (hạn 3600); DONG-7.2 401,4; MAT-5.7 376,2"
+chay_lai_vai = "tác giả: VAI-1.9 trượt 3/3 rồi đạt; VAI-2.7 trượt 3/3 rồi đạt 3,03 s — trùng bài đo phoi_that miền Mặt; người kiểm: 0/5 lần mỗi cổng, hoãn vì miền Mặt đang đo"
+
+[vong9]
+# ==== VÒNG 9 (top-level cũ, nguyên văn) ====
+id = "KIEM-4.2"
+ket_luan = "truot"
+vong = 9
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 9 (không phải tác giả lượt 10:33); tự đọc json thô kiem/ra_tong/20261214_103344 và 20261214_095615, tự đếm lại, tự chạy --khung và bien-ban; chạy lại riêng cổng VAI-2.7 và KIEM-1.8 bằng target/debug/xuong-kiem.exe cong (không gõ cargo); KHÔNG chạy lại --tang nhanh/day-du"
+file_muc = ["kiem/ra_tong/20261214_103344 (tong.json + 11 mien_*.json)", "kiem/ra_tong/20261214_095615 (so sánh)", "<nháp>/sua_kiem18_1214/c.out, c_gio.txt (đầu ra tác giả; mã thoát)", "crates/xuong-vai/tests/day_ao.rs (toc_do_20k_release, dòng 255–295)", "kiem/cong/vai.toml (VAI-2.7)"]
+chat_luong = "Số tác giả khai KHỚP json thô: 289 cổng (đều tầng nhanh), 285 đạt / 4 trượt, 0 cổng >= 10 s (0 LỖI TẦNG), chậm nhất NGUON-6.2 9,48 s; tổng giây cổng 397,64 + dựng sẵn 16,66 = 414,3 <= 417,79 s tường (< 900); mã thoát 1 (c_gio.txt 'MA=1'; tong.json không ghi mã). Tầng nhanh thật vẫn mã 1; chưa có lượt --tang day-du."
+lenh = [
+  "đọc tong.json + 11 mien_*.json của 20261214_103344 và 20261214_095615 bằng <nháp>/kiem_sua_kiem18_1214/phan_tich.py",
+  "target/debug/xuong-kiem.exe cong --mien vai --muc VAI-2.7 --json x3 (10:42:50–10:43:08, 0 cargo/rustc): đạt 3,09 / 3,07 / 3,09 s",
+  "crates/xuong-vai> target/release/build/xuong-vai/41dfa46e3447e543/out/day_ao-41dfa46e3447e543.exe toc_do_20k_release --include-ignored --nocapture x3 (10:43:11–10:43:17; đúng tệp test lượt dùng)",
+  "python -I kiem/cong_tong.py --khung -> mã 0; target/debug/xuong-kiem.exe bien-ban -> mã 0",
+]
+ly_do = """TRƯỢT theo tiêu chuẩn (tầng nhanh chạy thật mã 0 trong <= 900 s VÀ có lượt --tang day-du đạt). Chưa thoả.
+LƯỢT TẦNG NHANH CÓ DỰNG SẴN (tác giả, 10:33:44–10:40:42, kiem/ra_tong/20261214_103344; sau sửa test KIEM-1.8 có phép người dùng): 289 cổng; dựng sẵn 16,66 s (tính vào trần); 417,79 s tường < 900; 0 LỖI TẦNG; 1 LỖI DỰNG SẴN ('cargo test -p xuong-hinh-sua --release --no-run --test sinh' mã 101); 2 cổng không dựng sẵn được (LOI-3.5, XUAT-2.11); 3 lệnh dựng xuong-vrm BỊ LOẠI chờ phép người dùng. Mã thoát 1; 285/289 đạt.
+4 cổng đỏ (nguyên văn json): DA-2.10 'DO nam_tay_o_p_thieu=11' (ngưỡng <= 0); DA-4.2 mã 101 'error: no test target named `sinh` in `xuong-hinh-sua` package'; DA-5.2 'DO ty_le_o_p=47.76' (ngưỡng 90 <= ty_le_o_p); VAI-2.7 mã 101 test toc_do_20k_release 'p95 (trung vị 5 lần) 1.181 ms ≥ 1 ms' (day_ao.rs:294), 5 lần p95 1,181 / 1,212 / 1,077 / 2,078 / 1,104 ms, băm d521721c8bd05711.
+SO VỚI LƯỢT 09:56 (20261214_095615): cùng 289 khoá cổng; đổi trạng thái đúng 2: KIEM-1.8/ca truot -> dat (3,82 s, sau sửa test được duyệt) và VAI-2.7 dat -> truot (3,39 s).
+VAI-2.7 — THẤT THƯỜNG, KHÔNG phải hồi quy: không tệp .rs/.toml nào trong crates/ sửa sau 09:56 trừ crates/xuong-kiem/tests/co_file.rs (10:33:01); tệp .rs mới nhất của xuong-vai 09:43:47 (tests/nap_kho.rs), kiem/cong/vai.toml 09:43:47 — đều trước lượt 09:56 (đạt); tệp test lượt dùng day_ao-41dfa46e3447e543.exe dựng 07:59:48 (trước cả hai lượt); băm kết quả trong lượt d521721c8bd05711 = băm chạy lại. Chạy lại: cổng 3/3 đạt; tệp test chạy thẳng p95 trung vị 0,934 / 0,884 / 0,949 ms (< 1). Bài đo giờ sát ranh (dư 5–12 %); một lần khung chậm (lần 3 p95 2,078, max 8,69 ms) trong lượt kéo trung vị lên 1,181. Ghi chú cho miền vải, người kiểm không sửa gì.
+Miền: da 33/36, dong 32/32, gd 8/8, kiem 17/17, loi 22/22, mat 21/21, nguon 22/22, toc 17/17, vai 14/15, xem 21/21, xuat 78/78."""
+loi_chan = [
+  "Tầng nhanh chạy thật mã thoát 1: 4 cổng đỏ DA-2.10, DA-4.2, DA-5.2 (miền Da, đỏ mọi lượt gần đây), VAI-2.7 (miền vải; thất thường sát ranh 1 ms, đạt 3/3 khi chạy lại).",
+  "Chưa có lượt --tang day-du nào (91 cổng chậm; 7 cổng chậm trượt theo số gần nhất: DA-2.9, VAI-1.8, VAI-1.9, VAI-2.6, VAI-3.5, VAI-3.6, XEM-7.3).",
+]
+loi_khong_chan = [
+  "KIEM-1.8/ca nay đạt trong lượt (3,82 s) sau sửa test làm ấm có phép người dùng; xem KIEM-1.8.toml vòng 3. Mới một lượt.",
+  "3 lệnh dựng sẵn '-p xuong-vrm' vẫn bị loại chờ phép người dùng.",
+  "Dựng sẵn lượt này 16,7 s (09:56: 60,8 s; 08:41: 42,8 s) vì phần lớn đã dựng; vẫn trong trần.",
+]
+ghi_chu = [
+  "Không chạy lại lượt nhanh/đầy đủ, không gõ cargo. Không sửa toml cổng, tong_hop, do_lai, test, mã kiem/*.py, crate miền vải.",
+  "Bản trước khi sửa biên bản: <nháp>/kiem_sua_kiem18_1214/truoc/KIEM-4.2.toml. Vòng 8 chuyển nguyên văn vào [vong8] + [vong8.so_do].",
+  "Trần 900 s và ranh 10 s không đổi.",
+]
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[vong9.so_do]
+nhanh_luot_dung_san = "417,79 s tường (10:33:44–10:40:42), 289 cổng, 285 đạt, mã 1; dựng sẵn 16,66 s (tính vào trần), 1 lỗi dựng (xuong-hinh-sua --test sinh), 2 không dựng được (LOI-3.5, XUAT-2.11), 3 bị loại (xuong-vrm); tổng giây các miền 397,64; 0 LỖI TẦNG; chậm nhất NGUON-6.2 9,48 s; kiem/ra_tong/20261214_103344"
+do_cong_dat_duoc = "DA-2.10 do_duoc 11 (<= 0) trượt; DA-5.2 do_duoc 47,76 (>= 90) trượt; DA-4.2 mã 101; VAI-2.7 mã 101 p95 trung vị 1,181 ms >= 1"
+doi_trang_thai_so_09_56 = "KIEM-1.8/ca truot -> dat; VAI-2.7 dat -> truot; không cổng mới/mất"
+giay_theo_mien = "da 57,0; dong 38,4; gd 18,5; kiem 31,2; loi 12,5; mat 27,6; nguon 40,4; toc 20,7; vai 19,3; xem 40,5; xuat 91,5"
+vai_2_7_chay_lai = "cổng 3/3 đạt (3,09 / 3,07 / 3,09 s); exe chạy thẳng p95 trung vị 0,934 / 0,884 / 0,949 ms; băm d521721c8bd05711 khớp lượt"
+day_du = "chưa có lượt nào"
+khung = "mã 0, tong_khung_loi=0, 289 nhanh / 91 chậm, 0 chưa có số"
+
+[vong8]
+# ==== VÒNG 8 (top-level cũ, nguyên văn) ====
+id = "KIEM-4.2"
+ket_luan = "truot"
+vong = 8
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 8 (không phải tác giả lượt 09:56); tự đọc json thô kiem/ra_tong/20261214_095615 và 20261214_084122, tự đếm lại, tự chạy --khung và pytest; thí nghiệm CHỈ ĐỌC cho KIEM-1.8/ca (chạy lại đúng lệnh cổng + tệp test debug có sẵn, không gõ cargo); KHÔNG chạy lại --tang nhanh/day-du"
+file_muc = ["kiem/ra_tong/20261214_095615 (tong.json + 11 mien_*.json)", "kiem/ra_tong/20261214_084122 (so sánh)", "<nháp>/tang_nhanh_1214e/tang_nhanh_dau_ra.txt, cong_truot.txt, ma_thoat.txt (đầu ra tác giả)", "kiem/cong_tong_chay.py (chạy TUẦN TỰ từng miền, từng mã cổng)", "kiem/TANG_CONG.md"]
+chat_luong = "Số tác giả khai KHỚP json thô: 289 cổng (đều tầng nhanh), 285 đạt / 4 trượt, 0 cổng >= 10 s (0 LỖI TẦNG), chậm nhất KIEM-3.2 9,30 s; tổng giây cổng 436,66 + dựng sẵn 60,81 = 497,5 <= 500,88 s tường (< 900); mã thoát 1. Lượt tầng nhanh THẬT có dựng sẵn vẫn mã 1 vì 4 cổng đỏ; chưa có lượt --tang day-du."
+lenh = [
+  "đọc tong.json + 11 mien_*.json của kiem/ra_tong/20261214_095615 và 20261214_084122 bằng <nháp>/kiem_tang_nhanh_1214e/soat.py (đếm, giây, trượt, so trạng thái từng cổng)",
+  "python -I kiem/cong_tong.py --khung (10:13) -> mã 0, tong_khung_loi=0, 289 nhanh / 91 chậm, 0 chưa có số, dùng tong_hop_2026-12-14d.json",
+  "python -m pytest -q -p no:cacheprovider kiem/test_cong_tong.py kiem/test_cong_tong_loi.py kiem/test_vai_tro.py kiem/test_cong_tong_lot.py kiem/test_do_cong.py kiem/test_cong_tong_sua.py (10:07:42) -> 127 passed in 111.70s",
+  "thí nghiệm KIEM-1.8/ca: <nháp>/kiem_tang_nhanh_1214e/thu.py (xem KIEM-1.8.toml [bo_sung_2026_12_14_c])",
+]
+ly_do = """TRƯỢT theo tiêu chuẩn (tầng nhanh chạy thật mã 0 trong <= 900 s VÀ có lượt --tang day-du đạt). Chưa thoả.
+LƯỢT TẦNG NHANH CÓ DỰNG SẴN (tác giả, 09:56:15–10:04:36, kiem/ra_tong/20261214_095615): 289 cổng; dựng sẵn 65 lệnh 60,81 s (tính vào trần); 500,88 s tường < 900; 0 LỖI TẦNG; 1 LỖI DỰNG SẴN (DA-4.2 'cargo test -p xuong-hinh-sua --release --no-run --test sinh' mã 101); 2 cổng không dựng sẵn được (LOI-3.5, XUAT-2.11); 3 lệnh dựng xuong-vrm BỊ LOẠI chờ phép người dùng (không chạy). Mã thoát 1; 285/289 đạt.
+4 cổng đỏ (nguyên văn json): DA-2.10 'DO nam_tay_o_p_thieu=11' (ngưỡng nam_tay_o_p_thieu <= 0); DA-4.2 mã 101 'error: no test target named `sinh` in `xuong-hinh-sua` package'; DA-5.2 'DO ty_le_o_p=47.76' (ngưỡng 90 <= ty_le_o_p); KIEM-1.8/ca mã 101 'DO quet_giay=4.250 ... panicked at crates\\xuong-kiem\\tests\\co_file.rs:124:5: quét 4.250 s > 2 s' (KIEM-1.8/giay release đạt 0,319).
+SO VỚI LƯỢT 08:41 (20261214_084122): cùng 289 cổng, cùng bộ khoá (id, ten); đúng MỘT cổng đổi trạng thái: DONG-0.1 truot -> dat. Không có cổng VAI/DA mới. 3 cổng Da và KIEM-1.8/ca đỏ ở cả hai lượt.
+Miền: da 33/36, dong 32/32, gd 8/8, kiem 16/17, loi 22/22, mat 21/21, nguon 22/22, toc 17/17, vai 15/15, xem 21/21, xuat 78/78."""
+loi_chan = [
+  "Tầng nhanh chạy thật mã thoát 1: 4 cổng đỏ DA-2.10, DA-4.2, DA-5.2 (miền Da), KIEM-1.8/ca (miền này; đỏ 2/2 lượt tầng nhanh gần nhất, xem KIEM-1.8.toml).",
+  "Chưa có lượt --tang day-du nào (91 cổng chậm ~6899 s; 7 cổng chậm trượt theo số gần nhất: DA-2.9, VAI-1.8, VAI-1.9, VAI-2.6, VAI-3.5, VAI-3.6, XEM-7.3).",
+]
+loi_khong_chan = [
+  "3 lệnh dựng sẵn '-p xuong-vrm' vẫn bị loại chờ phép người dùng; cổng XUAT của xuong-vrm vẫn chạy cargo test trong lượt (đã dựng từ trước, đều đạt).",
+  "Dựng sẵn lượt này 60,8 s (08:41: 42,8 s); vẫn trong trần.",
+  "Tệp b.bmp / ra.bmp ở crates/xuong-kiem/ được ghi lại mỗi lần chạy cổng KIEM-1.6 (lượt 09:59:39; lần chạy miền kiem của người kiểm 10:12:00): exe giả trong src/chup_thu.rs:23 dùng 'copy /b \"%XUONG_XEM_CHUP%\"+,,' — lệnh copy không đích ghi bản sao vào thư mục hiện tại (cwd của cargo test = thư mục crate). Không ảnh hưởng quét .rs; không xoá, không sửa.",
+]
+ghi_chu = [
+  "Không chạy lại lượt nhanh/đầy đủ, không gõ cargo. Không sửa toml, tong_hop, do_lai, test, mã kiem/*.py.",
+  "Bản trước khi sửa của biên bản: <nháp>/kiem_tang_nhanh_1214e/truoc/KIEM-4.2.toml. Vòng 7 chuyển nguyên văn vào [vong7] + [vong7.so_do].",
+]
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[vong8.so_do]
+nhanh_luot_dung_san = "500,88 s tường (09:56:15–10:04:36), 289 cổng, 285 đạt, mã 1; dựng sẵn 65 lệnh 60,81 s (tính vào trần), 1 lỗi dựng (DA-4.2 --test sinh), 2 không dựng được (LOI-3.5, XUAT-2.11), 3 bị loại (xuong-vrm); tổng giây các miền 436,66; 0 LỖI TẦNG; chậm nhất KIEM-3.2 9,30 s; kiem/ra_tong/20261214_095615"
+do_cong_dat_duoc = "DA-2.10 do_duoc 11 (<= 0) trượt; DA-5.2 do_duoc 47,76 (>= 90) trượt; DA-4.2 mã 101; KIEM-1.8/ca quet_giay 4,250 > 2"
+doi_trang_thai_so_08_41 = "DONG-0.1 truot -> dat; không cổng nào khác đổi; không cổng mới/mất"
+giay_theo_mien = "da 61,9; dong 42,6; gd 29,4; kiem 34,4; loi 13,7; mat 29,0; nguon 40,1; toc 21,5; vai 20,1; xem 50,7; xuat 93,2"
+day_du = "chưa có lượt nào"
+khung = "mã 0, tong_khung_loi=0, 289 nhanh / 91 chậm, 0 chưa có số; tong_hop_2026-12-14d.json"
+pytest = "127 passed (111,7 s)"
+
+[vong7]
+# ==== VÒNG 7 (top-level cũ, nguyên văn) ====
+id = "KIEM-4.2"
+ket_luan = "truot"
+vong = 7
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 7 (không phải tác giả đợt 'máy rảnh 3'); tự đọc do_lai/tong_hop/toml/TANG_CONG.md/ra_tong, tự chạy --khung, pytest, kế hoạch dựng sẵn (không cargo); KHÔNG chạy lại lượt nhanh/đầy đủ (máy đã trả cho miền khác)"
+file_muc = ["kiem/so_do_tang/do_lai_2026-12-14d.json (+ do_lai_2026-12-14d_dau_ra/DA-2.10_lan1..3.txt)", "kiem/so_do_tang/tong_hop_2026-12-14d.json", "kiem/cong/da.toml, vai.toml, mat.toml (dòng tang + chú thích)", "kiem/TANG_CONG.md", "kiem/ra_tong/20261214_084122 (tong.json + 11 mien_*.json)"]
+chat_luong = "Dữ liệu đợt 'máy rảnh 3' ĐÚNG: do_lai_2026-12-14d.json khớp từng số với nhật ký đo (10 bản ghi, mọi bản ghi sach, 0-0 cargo/rustc); trung vị đúng (DA-2.10 2,862; VAI-2.7 2,945; VAI-3.2 7,498; MAT-6.3 614,334 s); tong_hop_14d chỉ khác 14c đúng 4 cổng; 3 toml chỉ khác bản 'truoc' đúng 4 dòng tang/chú thích, lệnh cổng nguyên vẹn, 11 toml parse được; 380 cổng: tầng toml khớp luật 10 s theo tong_hop (0 lệch), 289 nhanh / 91 chậm; TANG_CONG.md khớp tong_hop (91 dòng, tổng và từng miền). Lượt tầng nhanh THẬT có dựng sẵn: 481 s tường (< 900), 0 LỖI TẦNG, nhưng mã thoát 1 vì 5 cổng đỏ. Chưa có lượt --tang day-du."
+lenh = [
+  "python -I kiem/cong_tong.py --khung (sau khi người kiểm thêm ghi chú tay dòng MAT-6.3 của TANG_CONG.md) -> mã 0, tong_khung_loi=0, 289 nhanh / 91 chậm, 0 chưa có số, dùng tong_hop_2026-12-14d.json",
+  "python -m pytest -q -p no:cacheprovider kiem/test_cong_tong.py kiem/test_cong_tong_loi.py kiem/test_vai_tro.py kiem/test_cong_tong_lot.py kiem/test_do_cong.py kiem/test_cong_tong_sua.py -> 127 passed in 103.53s",
+  "python -I kiem/cong_tong_dung.py nhanh (chỉ in kế hoạch, không cargo) -> 65 lệnh dựng, không lệnh nào có '-p xuong-vrm'; 3 lệnh BỊ LOẠI đều là xuong-vrm",
+  "đọc kiem/ra_tong/20261214_084122 (lượt tác giả 08:41:22–08:49:23) + <nháp>/may_ranh3_1214/nhanh_out.txt",
+]
+ly_do = """TRƯỢT theo tiêu chuẩn (tầng nhanh chạy thật mã 0 trong <= 900 s VÀ có lượt --tang day-du đạt). Chưa thoả.
+LƯỢT TẦNG NHANH CÓ DỰNG SẴN (tác giả, 08:41:22–08:49:23, kiem/ra_tong/20261214_084122): 289 cổng; dựng sẵn 65 lệnh 42,8 s (nằm trong đồng hồ tường: tổng giây các miền 435 + 42,8 = 477,8 <= 481,07 s tường); 481 s < trần 900; 0 LỖI TẦNG (cổng nhanh chậm nhất NGUON-6.2 9,8 s, không cổng nào >= 10 s); 1 LỖI DỰNG SẴN (DA-4.2: 'no test target named `sinh` in `xuong-hinh-sua`'); 2 cổng không dựng sẵn được (LOI-3.5, XUAT-2.11); 3 lệnh dựng xuong-vrm BỊ LOẠI chờ phép người dùng (không chạy). Mã thoát 1; 284/289 đạt; đỏ: DA-2.10 (nam_tay_o_p_thieu=11, ngưỡng <= 0), DA-4.2 (mã 101, không có test 'sinh'), DA-5.2 (ty_le_o_p=47,76, ngưỡng >= 90), DONG-0.1 (mã 1, 15/27 npz CU), KIEM-1.8/ca (mã 101: quet_that_xuong_crates_duoi_2_giay 3,886 s > 2 s ở bản debug).
+SỐ ĐO MÁY RẢNH 3 (do_cong.py, đều sạch): MAT-6.3 614,3 s đạt (ở chậm); DA-2.10 3,0/2,8/2,9 s trượt (về nhanh, đỏ thật); VAI-2.7 2,9 s x3 đạt (về nhanh); VAI-3.2 7,5 s x3 đạt (về nhanh). Nay 289 nhanh / 91 chậm.
+KIEM-1.8/ca đỏ không do tệp mới của miền này: test chỉ quét xuong/crates (bỏ target*, thư mục chấm), không đọc kiem/; cây crates không có thư mục mới từ lượt đạt 06:29; KIEM-1.8/giay (release, cùng phép quét) đo 0,315 s đạt. Là bài đo thời gian trong bản debug (sát ranh 2 s, cây nay 2061 tệp .rs / ~29,7 nghìn mục) bị dao động."""
+loi_chan = [
+  "Tầng nhanh chạy thật mã thoát 1: 5 cổng đỏ DA-2.10, DA-4.2, DA-5.2 (miền Da), DONG-0.1 (miền Dong), KIEM-1.8/ca (miền này, bài đo giờ debug).",
+  "Chưa có lượt --tang day-du nào (91 cổng chậm ~6899 s; 7 cổng chậm trượt theo số gần nhất: DA-2.9, VAI-1.8, VAI-1.9, VAI-2.6, VAI-3.5, VAI-3.6, XEM-7.3).",
+]
+loi_khong_chan = [
+  "3 lệnh dựng sẵn '-p xuong-vrm' bị loại chờ phép người dùng; các cổng XUAT-3.x của chính xuong-vrm vẫn chạy cargo test trong lượt (đã dựng từ trước nên 0,3–5,6 s, đều đạt). Nếu mã xuong-vrm đổi thì cổng sẽ biên dịch trong lượt và có thể ra LỖI TẦNG.",
+  "Ghi chú CPU trong tong_hop/toml là 'min trước – max sau' của các lần đo, không phải của lần trung vị (DA-2.10 4-10 %).",
+  "TANG_CONG.md sinh lại làm mất ghi chú tay dòng MAT-6.3 (số cũ 1800,1 s) — người kiểm đã thêm lại; --khung vẫn mã 0.",
+  "Có tệp rác b.bmp / ra.bmp (08:44, trong lúc lượt chạy) ở crates/xuong-kiem/; nguồn chưa xác định (test chup_thu.rs dùng thư mục riêng, có thể do exe giả ghi theo đường tương đối); không ảnh hưởng quét .rs; không xoá.",
+]
+ghi_chu = [
+  "Không chạy lại lượt nhanh/đầy đủ, không cargo (máy đã trả). Sửa của người kiểm: ghi chú tay dòng MAT-6.3 trong TANG_CONG.md. Không sửa toml, tong_hop, do_lai, test.",
+  "Bản trước khi sửa của biên bản: <nháp>/kiem_mr3_1214/truoc/KIEM-4.2.toml. Vòng 6 chuyển nguyên văn vào [vong6] + [vong6.so_do].",
+]
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[vong7.so_do]
+nhanh_luot_dung_san = "481,07 s tường (08:41:22–08:49:23), 289 cổng, 284 đạt, mã 1; dựng sẵn 65 lệnh 42,81 s (tính vào trần), 1 lỗi dựng, 2 không dựng được, 3 bị loại (xuong-vrm); tong_giay các miền 435; 0 LỖI TẦNG; chậm nhất NGUON-6.2 9,84 s; kiem/ra_tong/20261214_084122"
+do_cong_dat_duoc = "DA-2.10 do_duoc 11 (<= 0) trượt; DA-5.2 do_duoc 47,76 (>= 90) trượt; DA-4.2 mã 101; DONG-0.1 mã 1; KIEM-1.8/ca quet_giay 3,886 > 2"
+day_du = "chưa có lượt nào"
+khung = "mã 0, tong_khung_loi=0, 289 nhanh / 91 chậm, 0 chưa có số; tong_hop_2026-12-14d.json"
+pytest = "127 passed (103,5 s)"
+do_lai_14d = "MAT-6.3 614,334 (1 lần); DA-2.10 3,007/2,838/2,862 trượt (trung vị 2,862); VAI-2.7 2,945/2,945/2,923 (trung vị 2,945); VAI-3.2 7,539/7,498/7,498 (trung vị 7,498); 10 bản ghi sạch, 0-0 cargo/rustc"
+chuyen_tang = "3 cổng chậm -> nhanh (DA-2.10, VAI-2.7, VAI-3.2); 289 nhanh / 91 chậm; giây chậm 7047 -> 6899 s"
+
+[vong6]
+# ==== VÒNG 6 (top-level cũ, nguyên văn) ====
+id = "KIEM-4.2"
+ket_luan = "truot"
+vong = 6
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 6 (không phải tác giả đợt 'máy rảnh 2'); tự đọc dữ liệu, tự chạy lại --khung, pytest, đo mẫu, MỘT lượt tầng nhanh thật; ca phá + đột biến K1a trên BẢN SAO"
+file_muc = ["kiem/cong_tong_do.py (152 dòng)", "kiem/cong_tong.py (168)", "kiem/thu_cong_tong.py (89)", "kiem/test_cong_tong_loi.py (162)", "kiem/cong/*.toml (dòng tang + chú thích)", "kiem/TANG_CONG.md", "kiem/so_do_tang/do_lai_2026-12-14b.json", "kiem/so_do_tang/tong_hop_2026-12-14b.json", "kiem/so_do_tang/do_lai_2026-12-14c.json (người kiểm)", "kiem/so_do_tang/tong_hop_2026-12-14c.json (người kiểm)"]
+chat_luong = "Dữ liệu tầng đợt 'máy rảnh 2' ĐÚNG: do_lai_2026-12-14b.json trùng từng byte nội dung với 120 bản ghi thô do_v1..v4 (log 120 dòng khớp), mọi bản ghi 0 cargo/rustc; trung vị đúng ở cả 49 khoá; 17 cổng chậm -> nhanh đều có trung vị sạch < 10 s; mọi cổng chậm có số >= 10 s hoặc quá giờ và khớp bản ghi sạch; toml chỉ đổi dòng tang/chú thích; TANG_CONG.md khớp tong_hop. Mã K1a không nới kiểm tra cũ, bắt 11/17 ca phá; 6 ca lọt đều cần tự viết dữ liệu (giới hạn đã nêu). Test K1a đỏ với mã cũ. KHÔNG đạt: cả hai lượt tầng nhanh thật mã thoát 1; lượt người kiểm còn 9 LỖI TẦNG do biên dịch lại sau khi miền khác sửa mã; chưa có lượt --tang day-du nào."
+lenh = [
+  "python -I kiem/cong_tong.py --khung (04:56, tong_hop_14b) -> mã 0, tong_khung_loi=0, 286 nhanh / 94 chậm; lần cuối (sau cập nhật 14c) -> mã 0, tong_khung_loi=0, dùng tong_hop_2026-12-14c.json",
+  "python -m pytest -q -p no:cacheprovider kiem/test_cong_tong.py kiem/test_cong_tong_loi.py kiem/test_vai_tro.py -> 90 passed (77,6 s); lần cuối 90 passed (87,6 s)",
+  "python -I <nháp>/kiem_mr2_1214/soat_a.py (đối chiếu do_lai/log/trung vị/tầng/toml)",
+  "python -I <nháp>/kiem_mr2_1214/ca_pha.py (17 ca phá trên BẢN SAO cây kiem)",
+  "python <nháp>/kiem_mr2_1214/dot_bien.py (8 đột biến cong_tong_do.py, chạy -k k1a)",
+  "python <nháp>/kiem_mr2_1214/do4.py ds_mau.json do_mau.json (32 lần chạy cổng bằng target/debug/xuong-kiem.exe cong --mien m --muc ID --json)",
+  "python <nháp>/kiem_mr2_1214/do4.py ds_mat_da.json do_mat_da.json (MAT-6.3 trần 3600 s = qua_gio_giay toml; DA-0.2)",
+  "python -I kiem/cong_tong.py --tang nhanh (06:29:44–06:40:24) -> mã 1; tong_giay_tuong=638; kiem/ra_tong/20261214_062944",
+  "target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-4.2 --json -> rc 0; san_pham đạt 0,18 s; khung_tong đạt 0,62 s",
+  "target/debug/xuong-kiem.exe bien-ban -> 345 biên bản đọc được, 0 file hỏng",
+]
+ly_do = """TRƯỢT theo tiêu chuẩn (tầng nhanh chạy thật mã 0 trong <= 900 s VÀ có lượt --tang day-du đạt). Chưa có điều kiện nào thoả trọn.
+LƯỢT TÁC GIẢ (04:46–04:53, kiem/ra_tong/20261214_044613): 286 cổng, 415,95 s tường, mã 1; đỏ DA-4.2 (mã 101: không có test 'sinh' trong xuong-hinh-sua), DA-5.2 (trượt số đo, mã 0), DONG-0.1 (mã 1); 0 LỖI TẦNG.
+LƯỢT NGƯỜI KIỂM (06:29:44–06:40:24, kiem/ra_tong/20261214_062944; trước: 0 cargo/rustc, CPU 9 %; sau: 0 cargo/rustc, CPU 80 %): 286 cổng, 637,8 s tường (< 900), mã 1; đỏ DA-4.2 (101), DA-5.2 (trượt), DONG-0.1 (mã 1) + 9 LỖI TẦNG: DA-3.1 11,8 s, DA-3.3 10,4, DA-3.4 10,0, DA-3.5 10,2, DA-4.1 35,0, DA-5.2 19,0, GD-1.0 14,3, KIEM-3.2 31,3, TOC-3.8 28,8. Nguyên nhân gần như chắc: biên dịch lại (stderr DA-5.2 'Finished release ... in 16.25s'; các cổng này 0,3-8 s khi đã dựng) vì miền Da/Gd/Tóc-vải sửa mã sau lượt tác giả. Đây đúng là rủi ro của luật 'trung vị thời gian sạch' (lần đầu có biên dịch bị bỏ): lượt nhanh đầu tiên sau mỗi lần đổi mã sẽ ra LỖI TẦNG.
+ĐO MẪU NGƯỜI KIỂM (05:08–06:14, máy KHÔNG rảnh: 1 cặp cargo của phiên khác chạy gần suốt, CPU thường 80-100 %; theo luật <= 2 tiến trình vẫn ghi 'sach'): 5 cổng mục 1 lần đầu DA-3.12 9,9 s, DA-3.13 10,5, DA-5.1 23,3, MAT-6.1 8,4, DA-1.9 8,0 (đạt cả 5; ba cổng đầu >= 10 s vì biên dịch); cổng sát ranh: DA-3.14 25,0/8,4/8,5; DA-3.15 24,5/49,4/7,9; GD-1.0 29,1/2,7 (trượt: lỗi biên dịch E0502 ở crates/xuong-vai/src/day_truot.rs:211 do phiên khác đang sửa)/17,2; KIEM-1.8 5,8/6,2/7,3; DA-3.8 34,6/4,0/3,7; DA-3.11 12,1/0,6/0,5. Kết luận: lần đầu sau đổi mã thường >= 10 s, các lần sau < 10 s, khớp số tác giả.
+CỔNG THẤT THƯỜNG: VAI-1.8 trượt 2/3, VAI-1.9 trượt 3/3 (cùng test toc_do_luoi_5k, ngưỡng < 8,0 ms/khung, đo 8,27-12,91 ms, lúc phiên khác chạy test release xuong-vai song song); XEM-7.3 đạt 3/3 (38,3/57,1/44,7 s). Chi tiết trong ke_hoach/bao_cao/xuat_kiem.md mục 'Cổng thất thường'.
+CẬP NHẬT SỐ (người kiểm): MAT-6.3 đo lại bằng lệnh cổng mới (--release) trần 3600 s: 677,1 s ĐẠT (0 cargo/rustc trước, 4 sau; CPU 83->50 %); số cũ 1800,1 s 'qua_gio' là của lệnh cũ và trần 1800 s do trình đo nháp tự đặt, KHÔNG phải trượt. DA-0.2 đo lại 46,1 s ĐẠT (2 cargo/rustc của phiên khác). Ghi do_lai_2026-12-14c.json + tong_hop_2026-12-14c.json; chú thích toml; TANG_CONG.md (94 chậm, 7047 s). DA-2.9 giữ trượt (57/67 ô, biên bản miền Da)."""
+loi_chan = [
+  "Tầng nhanh chạy thật mã thoát 1 ở cả hai lượt: DA-4.2 (mã 101), DA-5.2 (trượt số đo), DONG-0.1 (mã 1).",
+  "Lượt người kiểm 637,8 s có 9 LỖI TẦNG (cổng nhanh chạy >= 10 s do biên dịch lại): DA-3.1, DA-3.3, DA-3.4, DA-3.5, DA-4.1, DA-5.2, GD-1.0, KIEM-3.2, TOC-3.8.",
+  "Chưa có lượt --tang day-du nào (chưa chạy; ước > 2 giờ với 94 cổng chậm ~7047 s, máy không rảnh).",
+]
+loi_khong_chan = [
+  "K1a CÒN LỌT (cần tự viết dữ liệu): cổng nhanh trượt gắn tang=cham + tong_hop/TANG_CONG/do_lai giả (ca 6); do_lai tên sai mẫu do_lai_zzz.json vẫn được đọc (ca 6b; tong_hop có MAU_TEP, do_lai không); sach=true thắng cả khi tien_trinh_truoc=9 (ca 7); trạng thái không đối chiếu: tong_hop đổi truot->dat cùng giây vẫn qua (ca 9); bản ghi qua_gio cả mục khớp mọi số qua_gio trong tong_hop (ca 10: MAT-10.1 khớp bản ghi quá giờ cũ 12-13).",
+  "Đột biến sống sót: bỏ điều kiện g >= 10 (dư, loi_nguoc đã chặn) và sach truthy (sach=1) — test không bắt; ca sach=1 thực tế vẫn bị bắt vì mã dùng 'is True'.",
+  "'Sạch' chỉ dựa số tiến trình cargo/rustc (<= 2), không xét CPU: nhiều bản ghi 'SẠCH' có CPU nền 80-100 % (DA-2.10 99-100 %); VAI-2.7, VAI-3.2, DA-2.10 không đo lại đợt này.",
+  "Báo cáo của cong_tong ('trạng thái gần nhất: N trượt', 'mục xong có cổng chậm trượt') đếm cổng qua_gio chung với trượt (mã in_tang_cham, không sửa ở đây).",
+  "Thư mục tạm cũ %TEMP%/xuong_ve_quay_<pid>_du/chua_co/quay (14 thư mục, 12-11/12-12) còn nằm lại: test quay.rs:88 assert !thu_muc.exists() sẽ trượt khi PID trùng — nghi là nguyên nhân lần trượt XEM-7.3 04:42 (miền Xem xử lý; người kiểm không xoá).",
+]
+ghi_chu = [
+  "Ca phá (BẢN SAO, cong_tong._loi_tang): bắt 11 — tong_hop giả 120 s; do_lai sach=false; lệch 0,3 s; khác ten cổng; khác mục; do_lai hỏng JSON; gốc dict; giây là chuỗi; bản ghi kiểu cũ thiếu sach/tien_trinh; xoá bản ghi; sach=1. Lọt 6 — ca 6, 6b, 7, 9, 10 (và gốc không sửa = 0 lỗi, đúng).",
+  "Đột biến cong_tong_do.py (-k k1a, 5 test): bản cũ (truoc) 5 đỏ; loi_do_goc trả [] 4 đỏ; _sach luôn True 1 đỏ; bỏ lệch giây 1 đỏ; qua_gio khớp mọi bản ghi 1 đỏ; bỏ trường sach 1 đỏ; bỏ g >= 10 0 đỏ; sach truthy 0 đỏ.",
+  "Kích thước: cong_tong_chay.py 219 dòng dài nhất; loi_do_goc ~15 dòng, doc_do_lai ~22 dòng; mọi tệp <= 300, hàm <= 100.",
+  "mat.toml đổi lệnh MAT-6.3 (thêm --release) lúc 05:41 do miền Mặt (theo điều phối), không phải tác giả đợt này.",
+  "Bản trước khi sửa của biên bản: <nháp>/kiem_mr2_1214/truoc/KIEM-4.2.toml. Vòng 5 chuyển nguyên văn vào [vong5] + [vong5.so_do].",
+]
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[vong6.so_do]
+nhanh_luot_kiem = "637,8 s tường (06:29:44–06:40:24), 286 cổng, mã 1; đỏ DA-4.2 (101), DA-5.2, DONG-0.1; 9 LỖI TẦNG; tong_giay=634; trước 0 cargo/rustc CPU 9 %, sau 0 / 80 %; kiem/ra_tong/20261214_062944"
+nhanh_luot_tac_gia = "415,95 s tường (04:46:13–04:53:09), 286 cổng, mã 1; đỏ DA-4.2 (101), DA-5.2, DONG-0.1; 0 LỖI TẦNG; kiem/ra_tong/20261214_044613"
+day_du = "chưa có lượt nào"
+khung = "mã 0, tong_khung_loi=0, 286 nhanh / 94 chậm, 0 chưa có số; lần cuối dùng tong_hop_2026-12-14c.json"
+pytest = "90 passed (77,6 s; lần cuối 87,6 s)"
+nam_cong_muc1 = "tác giả (3 lần, trung vị): DA-3.12 0,4; DA-3.13 0,5; DA-5.1 6,8; MAT-6.1 8,2; DA-1.9 7,6 s. Người kiểm (1 lần, máy bận + biên dịch): 9,9 / 10,5 / 23,3 / 8,4 / 8,0 s, đều đạt"
+chuyen_tang = "17 cổng chậm -> nhanh (DA-1.3, DA-1.7, DA-1.9, DA-3.4..3.11, DA-3.14, DA-3.15, DA-5.2, GD-1.0, KIEM-1.8/giay, MAT-6.1); 286 nhanh / 94 chậm"
+cap_nhat_14c = "MAT-6.3 677,1 s đạt (trần 3600); DA-0.2 46,1 s đạt; tổng giây chậm 8172 -> 7047 s"
+ca_pha = "bắt 11 / lọt 6 (ca 6, 6b, 7, 9, 10)"
+dot_bien = "6/8 đột biến bị test K1a bắt; sống: bỏ g>=10, sach truthy"
+cong_kiem_4_2 = "san_pham đạt 0,18 s; khung_tong đạt 0,62 s"
+
+[vong5]
+# ==== VÒNG 5 (top-level cũ, nguyên văn) ====
+id = "KIEM-4.2"
+ket_luan = "truot"
+vong = 5
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 5 (không phải tác giả); soát mã cổng tổng sau 2 đợt sửa gom, chạy ca phá trên BẢN SAO bằng exe giả, tự chạy một lượt tầng nhanh thật lúc máy rảnh"
+file_muc = ["kiem/cong_tong.py (163 dòng)", "kiem/cong_tong_chay.py (208)", "kiem/cong_tong_do.py (105)", "kiem/cong_tong_doc.py (61)", "kiem/cong_tong_tang.py (84)", "kiem/cong_tong_in.py (47)", "kiem/test_cong_tong.py (195)", "kiem/test_cong_tong_loi.py (93)", "kiem/thu_cong_tong.py (81)", "kiem/TANG_CONG.md", "kiem/so_do_tang/tong_hop_2026-12-14.json"]
+chat_luong = "Mã cổng tổng nay chắc: tầng nhanh 261 cổng chạy thật 301 s tường (trần 900 s ép ngay lúc chạy, không nới); --khung kiểm hai chiều luật 10 s bằng số đo THẬT trong tong_hop (cổng chậm đo < 10 s = LỖI, ghi chú 'lý do' không còn miễn; giây TANG_CONG.md phải khớp tong_hop ±0,1 s); cổng nhanh mà lượt này chạy >= 10 s = LỖI TẦNG; --tu-json không còn kết luận được trần (mã ≠ 0 ở tầng nhanh); dữ liệu hỏng (tong_hop, --tu-json, toml, --ra đã có, dòng bảng trùng) đều ra lỗi gọn, mã 1. 46 test qua. Còn lọt hai đường đều cần TỰ VIẾT dữ liệu giả (xem loi_khong_chan). KHÔNG đạt vì tiêu chuẩn: tầng nhanh còn 2 cổng trượt (DA-4.2, DONG-0.1) và chưa có lượt --tang day-du nào đạt."
+lenh = [
+  "python -m pytest -q -p no:cacheprovider kiem/test_cong_tong.py kiem/test_cong_tong_loi.py   -> 46 passed (64 s)",
+  "python scratchpad/kiem_cong_1214/chay_ca.py <xuong> <bản sao>   (ca phá K1–K4 + mốc R0/R1 trên BẢN SAO kiem/cong, bien_ban, so_do_tang, ke_hoach, TANG_CONG.md; exe giả fake_exe.py qua xk.bat)",
+  "python -I kiem/cong_tong.py --khung   (cây thật) -> mã 0, DO tong_khung_loi=0, 261 nhanh / 119 chậm, 0 cổng chưa có số đo, dùng tong_hop_2026-12-14.json",
+  "python -I kiem/cong_tong.py --tang nhanh   (cây thật, 01:09:27–01:14:28) -> mã 1; DO tong_giay_tuong=301; 2 cổng không đạt (DA-4.2, DONG-0.1); 0 LỖI TẦNG; kiem/ra_tong/20261214_010928",
+  "target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-4.2 --json   -> rc 0; san_pham (do 0) đạt 0,15 s; khung_tong (do 0) đạt 0,49 s",
+]
+ly_do = """TRƯỢT theo tiêu chuẩn. Tiêu chuẩn: CHECKLIST.md:427 / 07_xuat_kiem.md:178 '11 miền <= 15 phút, in bảng; mục xong 100 % đạt'; người dùng đã chọn 'Tách hai tầng' (bao_cao/xuat_kiem.md:111-117): cổng NHANH = mọi cổng không đánh dấu cham, tường <= 900 s VÀ mọi cổng đó đạt; cổng ĐẦY ĐỦ (--tang day-du) mọi cổng cả hai tầng, mục xong 100 % đạt, phải có một lần đạt trước phát hành; cổng chậm chỉ vì thời gian đo >= 10 s, không dùng tầng chậm để giấu trượt.
+ĐÃ ĐẠT: (1) Thời gian tầng nhanh: lượt người kiểm 301 s tường (261 cổng; máy rảnh: trước 01:09:23 cargo/rustc 0, CPU 2 %; sau 01:14:34 cargo/rustc 0, CPU 10 %; nền LDPlayer/adb + trình duyệt không tắt; exe target/release/xuong-kiem.exe sửa 12-12 21:30, không cũ hơn mã nguồn). Lượt tác giả (kiem/ra_tong/20261214_005307): 351 s tường, 262 cổng (còn DONG-8.2 ở tầng nhanh), 0 cargo/rustc, CPU 8 %. Cả hai dưới 900 s với dư > 2,5 lần. (2) Xếp tầng: --khung cây thật 0 lỗi; 7 cổng chuyển chậm hôm nay (DA-4.2b 88,8 s, XEM-1.1 69,9, GD-7.6 39,0, XEM-5.1 16,4, GD-5.1 13,5, TOC-2.7 13,2, VAI-2.5 11,8) đều có số SẠCH 2026-12-14 >= 10 s (0-0 cargo/rustc, do_lai_2026-12-14.json) và đều ĐẠT (rc 0), nên không có cổng trượt nào bị đưa sang tầng chậm hôm nay; DONG-8.2 12,1 s (3 lần 11,86-12,13) đạt; KIEM-3.2 về tầng nhanh (8,8 s). (3) Mục 'xong': DO tong_xong_khong_dat=0, không có mục xong nào gắn cổng chậm trượt. (4) 6 cổng *-99.1 đủ (tong_thieu_99_1=0); hai cổng KIEM-4.2 trong kiem.toml đạt.
+CHƯA ĐẠT: (a) cổng NHANH không xanh: mã thoát 1 vì DA-4.2 (mã 101, crate xuong-hinh-sua chưa có; CHECKLIST ghi 'bỏ') và DONG-0.1 (mã 1, golden chuyển động; CHECKLIST ghi 'trượt'). Hai cổng thuộc miền khác, KHÔNG phải lỗi của KIEM-4.2, nhưng tiêu chuẩn tách tầng đòi 'mọi cổng tầng nhanh đạt': KIEM-4.2 chỉ đạt khi cổng tổng xanh, nên không đạt được trước khi miền DA/DONG xử lý (hoặc người dùng quyết bỏ cổng của mục đã 'bỏ'; người kiểm không tự quyết). (b) Cổng ĐẦY ĐỦ chưa có lần chạy đạt; 11 cổng chậm đang trượt/quá giờ theo số gần nhất: DA-1.9, DA-2.10, DA-3.10, DA-5.2, MAT-6.1, MAT-6.3 (quá giờ), MAT-10.1 (quá giờ), VAI-2.6, VAI-2.7, VAI-3.2, VAI-3.6; tổng giây tầng chậm ~8901 s. (c) Lời tiêu chuẩn trong CHECKLIST.md vẫn là bản cũ (chưa ghi tách tầng)."""
+loi_chan = [
+  "Cổng tổng tầng nhanh mã thoát 1: DA-4.2 (mã 101) và DONG-0.1 (mã 1) trượt (miền DA, DONG); tiêu chuẩn tách tầng đòi mọi cổng tầng nhanh đạt.",
+  "Chưa có lượt --tang day-du nào đạt; 11 cổng tầng chậm trượt/quá giờ theo số gần nhất (DA-1.9, DA-2.10, DA-3.10, DA-5.2, MAT-6.1, MAT-6.3, MAT-10.1, VAI-2.6, VAI-2.7, VAI-3.2, VAI-3.6).",
+]
+loi_khong_chan = [
+  "CÒN LỌT (trung bình, cần dữ liệu giả tự viết): giấu cổng nhanh trượt sang tầng chậm bằng cách thêm tang=\"cham\" + dòng TANG_CONG.md 30 s + phần tử tong_hop giay 30: --khung mã 0 và lượt nhanh thật mã 0 (ca K1a trên bản sao, cổng XUAT-1.1 trượt). Mã chỉ còn tin vào tong_hop_*.json; không đối chiếu với do_lai_*.json hay lượt chạy thật. Dòng CHÚ Ý có in cổng chậm trượt nhưng mã thoát tầng nhanh không đổi (thiết kế).",
+  "CÒN LỌT (trung bình): --tu-json <tệp tự viết toàn đạt> --tang day-du cho mã 0 mà không chạy gì (ca K2b); test test_tang_nhanh_cung_kiem_bang_tang còn assert đúng điều này == 0. Cổng đầy đủ trước phát hành nên chỉ tin lượt chạy thật (có tong.json do chính tiến trình ghi).",
+  "Ngoại lệ 'cổng tầng chậm cũ giữ nguyên tầng' (TANG_CONG.md:5): 5 cổng chậm có số SẠCH lớn nhất < 10 s nhưng tong_hop lấy số BẨN >= 10 s: NGUON-1.2 (sạch 2,0 s, bảng 24,8; cột miền ghi 'loi'), XEM-8.3 (5,3 / 12,7), DONG-0.2 (8,7 / 10,2), KIEM-1.5 (9,3 / 12,9), GD-2.1 (9,8 / 13,1). Cả 5 đều ĐẠT nên không giấu trượt, nhưng trái lời 'mỗi cổng lấy số SẠCH lớn nhất' và luật 10 s; chuyển về tầng nhanh thêm ~35 s (vẫn < 900 s).",
+  "TANG_CONG.md:5 còn câu cũ 'số đo < 10 s cần ghi chú lý do, nếu không là CẢNH BÁO' trong khi mã nay coi là LỖI; cột ghi chú bị lặp 3 lần mỗi dòng (lỗi bộ sinh bảng).",
+  "test_chay_mot_tran_nho_khong_vuot_1_5s: bản cũ (max(tran, 1)) đo 1,12 s, bản mới 0,33 s: ngưỡng 1,5 s không phân biệt được bản sửa; nên hạ < 0,8 s.",
+  "--tang day-du vẫn không kiểm ngân sách 900 s của tầng nhanh (thiết kế); exe cũ hơn mã nguồn chỉ ghi chú '(CŨ...)', không vào mã thoát.",
+]
+ghi_chu = [
+  "Ca phá trên BẢN SAO (exe giả): R0 mọi cổng đạt -> mã 0 (mốc); R1 XUAT-1.1 trượt -> 1; K1a giấu bằng số đo giả -> khung 0 / lượt nhanh 0 (LỌT); K1b chậm qua_gio 1 s -> 1 (bảng < 10); K2a --tu-json tệp giả tầng nhanh -> 1 (KHÔNG kết luận trần); K2b --tu-json day-du tệp giả -> 0 (LỌT); K3 --tu-json thư mục thật tầng nhanh -> 1; K4 miền xuat toàn chậm -> 0, không còn báo oan 'xuat (LỖI)'; K5/K6/K8/K10/K11/K12 phủ bởi test mới (đã chạy, qua).",
+  "Bịt so với vòng soát trước: C1 phần lớn (ghi chú 'lý do' không còn miễn; bảng phải khớp số đo; chậm < 10 s = LỖI), C2 ở tầng nhanh (tong.json đồng hồ tường thật; --tu-json mã ≠ 0), T1, T2, T3, 1b (tên tong_hop sai mẫu bị bỏ + báo lỗi; NaN/Infinity/âm/trùng khoá = lỗi), L1-L4.",
+  "Không nới trần 900 s, không đổi ranh 10 s; DO tong_tang_canh_bao bị bỏ vì cảnh báo đã thành lỗi (không phải nới).",
+  "Bản trước khi sửa của biên bản: scratchpad kiem_cong_1214\\truoc\\KIEM-4.2.toml. Vòng 4 cũ chuyển vào bảng [vong4] + [vong4.so_do], nguyên văn.",
+]
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[vong5.so_do]
+nhanh_luot_kiem = "301 s tường (01:09:27–01:14:28), 261 cổng, 259 đạt, 2 trượt (DA-4.2, DONG-0.1), mã 1, 0 LỖI TẦNG, tong_giay=298; kiem/ra_tong/20261214_010928"
+nhanh_luot_kiem_mien = "da 15, dong 32, gd 14, kiem 21, loi 14, mat 19, nguon 39, toc 20, vai 8, xem 35, xuat 84 s"
+nhanh_luot_tac_gia = "351 s tường, 262 cổng (gồm DONG-8.2), 0 cargo/rustc, CPU 8 %; mã 1: DA-4.2, DONG-0.1 + LỖI TẦNG DONG-8.2 11,9 s (sau đó chuyển tầng); kiem/ra_tong/20261214_005307 (số tác giả)"
+tai_nen = "trước 01:09:23 cargo/rustc 0, CPU 2 %; sau 01:14:34 cargo/rustc 0, CPU 10 %"
+khung_cay_that = "mã 0; tong_khung_loi=0; nhanh 261, chậm 119; chưa có số đo 0; tong_hop_2026-12-14.json"
+cham_truot_biet = "11: DA-1.9, DA-2.10, DA-3.10, DA-5.2, MAT-6.1, MAT-6.3 (qua_gio), MAT-10.1 (qua_gio), VAI-2.6, VAI-2.7, VAI-3.2, VAI-3.6"
+chuyen_cham_hom_nay = "DA-4.2b 88,8; XEM-1.1 69,9; GD-7.6 39,0; XEM-5.1 16,4; GD-5.1 13,5; TOC-2.7 13,2; VAI-2.5 11,8; DONG-8.2 12,1 (trung vị 3 lần) — tất cả SẠCH, rc 0, đạt"
+pytest = "46 passed in 64.43s (test_cong_tong.py + test_cong_tong_loi.py)"
+ca_pha = "R0 0; R1 1; K1a 0/0 (LỌT); K1b 1; K2a 1; K2b 0 (LỌT); K3 1; K4 0 (đúng)"
+cong_kiem_4_2 = "san_pham_KIEM-4.2 = 0 đạt (0,15 s); khung_tong tong_khung_loi = 0 đạt (0,49 s)"
+kich_thuoc = "dài nhất cong_tong_chay.py 208 dòng; mọi tệp <= 300"
+
+[vong4]
+# ==== VÒNG 4 (top-level cũ, nguyên văn) ====
+ket_luan = "truot"
+vong = 4
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 4 (không phải tác giả, không phải người kiểm vòng 1-3); kiểm bản 'Tách hai tầng'"
+chat_luong = "Khung tầng làm tốt: 75 dòng tang = \"cham\" đúng 75 dòng, không đổi gì khác (379 cổng = 335 + 44, 11 miền, 39 ngưỡng toi_da/toi_thieu khớp JSON đo cũ); TANG_CONG.md khớp 75/75 với so_do_tang; cong_tong --khung bắt đủ 6/6 ca phá (thiếu dòng, giây < 10, giây 9,9, dòng thừa, tang lạ, cổng nhanh bị gắn cham không dòng); day-du vẫn đòi mọi cổng đạt, không trần; nhanh trần 900 s; cargo test -p xuong-kiem xanh (lần 2). NHƯNG mục tiêu cốt lõi KHÔNG đạt: chạy thật tầng nhanh 4446 s (74 phút) thay vì ≤ 900 s, và gốc rễ không chỉ do máy bận: tổng giây các cổng tầng nhanh (không tính mat) đo lúc chạy thật = 2635 s, gấp 5,1 lần ước 514 s, vì ngưỡng 10 s dựa trên số đo cũ trong đó nhiều cổng chết nhanh (mã 101 sau 1 s do khoá cargo/thiếu crate) nên giây không phản ánh thời gian chạy thật; 47 cổng tầng nhanh thực tế chạy ≥ 10 s (NGUON-2.2 163 s, TOC-2.7 139 s, TOC-3.5 134 s, NGUON-6.3 126 s, NGUON-4.5 94 s, XEM-1.1 92 s...). Miền mat (44 cổng) chưa có số, quá giờ 1800 s. Luật 'tầng chậm phải có lý do thời gian đo được' được tôn trọng ở 75 cổng chậm nhưng tầng nhanh không được kiểm bằng luật ngược (cổng ≥ 10 s phải ở tầng chậm)."
+lenh = [
+  "python -I kiem/cong_tong.py --khung  -> rc 0, DO tong_khung_loi=0, tong_cong_nhanh=304, tong_cong_cham=75",
+  "python -I kiem/cong_tong.py --tu-json <scratchpad>/kiem42 --tang nhanh  -> rc 1; 260/304 cổng (mat LỖI JSON rỗng); tong_cong_khong_dat=25; tong_giay=514",
+  "python -I kiem/cong_tong.py --tu-json kiem/ra_tong/20261212_112152 --tang nhanh  -> rc 1; 260/304; tong_cong_khong_dat=10; tong_giay_tuong=4436 (mat QUÁ GIỜ 1800 s)",
+  "python -I kiem/cong_tong.py --tu-json <scratchpad>/kiem42 --tang day-du -> rc 1; 335/379; khong_dat=32; giay=4824",
+  "python -I kiem/cong_tong.py --khung --goc <BẢN SAO kiem_v20/cp> sau khi phá: xoá dòng DA-2.9 khỏi TANG_CONG.md; sửa giây 215 -> 3; giây 11 -> 9,9; thêm dòng thừa DA-0.1; tang = 'lam'; gắn tang = cham cho DA-0.1 không dòng; xoá hẳn TANG_CONG.md (7 ca)",
+  "python -I kiem/cong_tong.py --tu-json <JSON giả toàn đạt 379 cổng, 1 s/cổng và 3 s/cổng> --tang nhanh|day-du; bỏ mien_mat; bo_qua 1 cổng; KIEM-3.2 (tầng chậm) trượt",
+  "target/debug/xuong-kiem.exe cong --mien xuat --tang nhanh --json  -> rc 0; 78 cổng, đều tang=nhanh, 78 đạt, 362 s",
+  "target/debug/xuong-kiem.exe cong --mien xuat --tang cham --muc XUAT-2.4 --json  -> rc 0; 1 cổng tang=cham, đạt 35,8 s",
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc XUAT-7.4 --json -> rc 0, đạt (do_duoc 0); cong --mien kiem --muc KIEM-3.1 --json -> rc 1, so_anh_chuan=9 (< 12), thiếu mat_cuoi_{ben,sau,truoc}.png",
+  "bash cargo_xh.sh test --offline -p xuong-kiem (lần 1: co_file::quet_that_xuong_crates_duoi_2_giay FAILED 2,719 s > 2 s do máy bận, cargo dừng ở đó) rồi cùng lệnh thêm --no-fail-fast (lần 2): mọi test result ok (22+3+14+9+8+2+5+4)",
+]
+ly_do = "Tiêu chuẩn đề nghị (Tách hai tầng): cổng NHANH ≤ 900 s tường và mọi cổng nhanh đạt; cổng ĐẦY ĐỦ không trần nhưng mọi cổng đạt. Kiểm vòng 4 (chỉ sửa tác giả: file cổng + cong_tong*.py + xuong-kiem): (1) Khung tầng ĐÚNG và không giấu trượt: cổng trượt ở tầng chậm (7 cổng: DA-1.9, DA-5.2, GD-2.3, KIEM-3.2, VAI-3.6, VAI-2.6, XEM-7.3) bị tầng nhanh bỏ qua nhưng --tang day-du trượt đúng (ca KIEM-3.2 trượt: nhanh rc 0, day-du rc 1, khong_dat=1); cả 7 cổng có giây đo ≥ 10 trong số đo, 4 cổng đã xác minh chạy riêng ≥ 10 s (GD-2.3 23 s và nay ĐẠT; KIEM-3.2 27/34 s; XEM-7.3 42/58 s; DA-5.2 16,9 s chỉ số bận); DA-1.9, VAI-3.6, VAI-2.6 chưa có số chạy riêng. (2) Chạy thật tầng nhanh KHÔNG đạt: 4446 s tường (mat 1801 s quá giờ + 10 miền 2635 s tổng giây cổng = 2645 s tường); 250/260 đạt, 10 trượt. Ngay cả bỏ mat ra, 10 miền đã dài hơn trần 2,9 lần (2635 s so 900 s). (3) Nguyên nhân kỹ thuật tìm được: ngưỡng 10 s dựa trên so_do_tang/*.json lấy từ lần đo cũ, trong đó 24 cổng tầng nhanh không đạt chết nhanh (101 sau 0,3-1 s) nên giây sai lệch xuống; chạy lại riêng cho thấy GD-5.1 17 s, GD-7.1..7.6 11-19 s, TOC-3.8 68 s (đều ≥ 10 s). Nhiều cổng tầng nhanh khác chạy ≥ 10 s trong lượt thật (47 cổng, tổng hợp ghi ở so_do). Lượt đo thật vẫn có tranh khoá target/package cache của 11-12 tiến trình cargo/rustc nên số lúc này là cận trên; chưa có lần đo lúc máy rảnh nên chưa biết tầng nhanh thật sự mất bao lâu. (4) Chưa có số cho 44 cổng mat. Kết luận: TRƯỢT. Mục tiêu '≤ 15 phút cho tầng nhanh' chưa đạt và chưa chứng minh được là có thể đạt; luật xếp tầng cần bổ sung chiều ngược (cổng nhanh ≥ 10 s) và cần số đo lúc rảnh."
+loi_chan = [
+  "Tầng nhanh chạy thật 4446 s tường (kiem/ra_tong/20261212_112152), trần 900 s: không đạt; tổng giây cổng tầng nhanh 10 miền = 2635 s ≈ 5,1 lần ước 514 s trong TANG_CONG.md.",
+  "Luật xếp tầng (>= 10 s -> chậm) áp trên số đo cũ không đáng tin (cổng chết nhanh có giây thấp): 47 cổng tầng nhanh thực chạy >= 10 s ở lượt thật (so_do), không bị --khung bắt vì khung chỉ kiểm chiều chậm -> đầy đủ (cong_tong_tang.py:44-51 loi_bang không có chiều ngược).",
+  "Miền mat (44 cổng tầng nhanh) quá giờ 1800 s (mien_mat.json = {tinh_trang:qua_gio}), chưa có số; mat một mình gấp đôi trần 900 s; cổng tổng thiếu miền = không đạt (đúng thiết kế) nên cổng nhanh không thể xanh trước khi mat được xử lý.",
+  "9 cổng tầng nhanh trượt thật (sau khi XUAT-7.4 đạt lại): DA-2.10, DA-4.1, DA-4.2, DONG-0.1, DONG-8.1, DONG-8.2, KIEM-3.1 (so_anh_chuan 9/12, chờ mat_cuoi), TOC-3.8, XEM-8.1 -> cổng nhanh không thể xanh khi 9 cổng chưa xong/đang trượt nằm ở tầng nhanh.",
+]
+loi_khong_chan = [
+  "cong_tong.py:134-139: tầng nhanh --tu-json ẩn cổng tầng chậm trượt khỏi DO tong_xong_khong_dat (nhanh 19, day-du 21 với số kiem42) nên mục 'xong' có cổng chậm trượt (KIEM-3.2, XEM-7.3) không lộ ở cổng nhanh; chạy day-du thì lộ. Nên in dòng 'cổng chậm chưa chạy: N' (đã có) cùng danh sách mục xong gắn cổng chậm.",
+  "cong_tong.py: --tran mặc định 1800 s MỖI miền ở tầng nhanh; trần 900 s chỉ so sau khi chạy xong: một lượt nhanh có thể chạy hàng giờ (4446 s) rồi mới báo; nên trần tổng 900 s ép ngay (dừng khi quá) hoặc --tran nhanh ≤ 300 s.",
+  "cong_tong.py (TANG_CONG.md): bảng ghi cổng 'trượt' của lần đo cũ (GD-2.3 nay ĐẠT 23 s ở lần chạy riêng, cột trạng thái lệch); KIEM-3.2 556 s -> 27-34 s chạy riêng: bảng ghi chú đã nêu nhưng cột giây 556 vẫn phồng 17 lần; 35/75 cổng chậm có giây < 20 và 42/75 < 30 (gần ngưỡng, dễ phồng do bận); mới 15 cổng/75 có số chạy riêng.",
+  "crates/xuong-kiem/tests/co_file.rs:124 quet_that_xuong_crates_duoi_2_giay đo thời gian cứng 2 s: FAILED 2,719 s ở lần chạy đầu lúc máy bận, đạt ở lần sau; test hiệu năng dễ trượt oan.",
+  "kích thước: kieu.rs 202, tests/cong.rs 208, cong_tong.py 160, cong_tong_chay.py 139: đều <= 300, không chặn (kieu.rs/tests > 200 chỉ nhắc nhở).",
+  "XUAT-7.4: tác giả tự tách dòng 30 của kiem/de_xuat_xoa.tsv (2 đường dẫn trong một ô) -> cổng ĐẠT lại (rc 0); hành động ghi ở tệp đề xuất xoá, không phải sửa cổng/ngưỡng; chấp nhận.",
+]
+ghi_chu = [
+  "Phân loại 10 trượt (lượt thật 11:21-12:35): CHỜ/CHƯA LÀM CÓ CHỦ Ý (miền da, dong): DA-2.10 (nam_tay_o_p_thieu = 13, ngưỡng ≤ 0), DA-4.1 và DA-4.2 (crate xuong-hinh-sua chưa tồn tại), DONG-8.1 (example do_dong_that không có), DONG-8.2 (không tìm thấy tệp); LỖI THẬT miền dong: DONG-0.1 (băm vàng khác bản ghi, 8/27 npz MOI); THỜI ĐIỂM: KIEM-3.1 (lúc đó chưa duyệt ảnh chuẩn, nay có 9 ảnh nhưng vẫn trượt 9/12, chờ mat_cuoi), XUAT-7.4 (dòng 30 de_xuat_xoa.tsv, đã tách, nay ĐẠT); TRANH MÁY/ĐO THỜI GIAN: TOC-3.8 (that_dau_cuoi panic 0,354 ms/khung; trượt 3 lần liên tiếp cả lúc chạy riêng nên nhiều khả năng ngưỡng/hiệu năng thật của TOC, chưa chắc tranh máy) và XEM-8.1 (vsync cặp 1 lệch > 10 %: [0.0, 3.4, 10.6, 10.2], test đo thời gian khung nên dễ do tranh máy; trượt cũng ở lượt trước). Còn 9 trượt hôm nay: 3 miền da (3), dong (3), kiem (1), toc (1), xem (1).",
+  "Kiểm DO của 10 miền lượt thật (số cổng / giây tổng): da 21/201, dong 32/137, gd 15/235, kiem 14/19, loi 21/99, nguon 22/567, toc 18/483, vai 14/201, xem 25/255, xuat 78/438 (xuat chạy lại riêng hôm nay 362 s). NGUON-2.2 163 s, TOC-2.7 139 s, TOC-3.5 134 s, NGUON-6.3 126 s ở tầng nhanh là các cổng nên xem xét chuyển tầng chậm theo luật 10 s.",
+  "Không phát hiện đường thoát mã 0 sai: thiếu miền, bo_qua, trượt, thiếu dòng bảng đều rc 1; day-du không có trần (JSON giả 3 s/cổng, 1137 s: nhanh rc 1 vì 912 s > 900; day-du rc 0); nhanh 1 s/cổng (304 s) rc 0.",
+  "Đề nghị tiêu chuẩn mới (CHƯA vào CHECKLIST): Cũ: '11 miền ≤ 15 phút; mục xong 100 % đạt'. Mới đề nghị: 'Cổng nhanh (cong_tong.py): cổng tầng nhanh, THỜI GIAN TƯỜNG ≤ 900 s đo LÚC MÁY RẢNH (không cargo/rustc khác), mọi cổng đạt, kèm 44 cổng mat có số; chạy mỗi lần sửa. Cổng đầy đủ (--tang day-du): mọi cổng cả hai tầng đạt, không trần, chạy một lần trước phát hành. Luật xếp tầng: cổng chạy ≥ 10 s (đo lúc rảnh, bằng giây chạy thật chứ không phải giây chết nhanh) phải ở tầng chậm; --khung kiểm cả chiều ngược.'",
+  "Bước tiếp cụ thể: (1) đo lúc máy rảnh từng cổng của 304 cổng tầng nhanh bằng xuong-kiem cong --json, hai lần, lấy min; (2) chuyển mọi cổng nhanh thực chạy ≥ 10 s sang tầng chậm (47 cổng đã biết), tính lại tổng 'tầng nhanh'; chỉ làm khi có số chạy đủ giờ chứ không dùng số cổng chết; (3) xử lý miền mat 44 cổng (đo từng cổng, tách tầng); (4) thêm vào --khung chiều ngược (cổng nhanh có giây đo ≥ 10 -> lỗi); (5) gộp lệnh cargo cùng crate, dùng CARGO_TARGET_DIR riêng cho tầng nhanh để không chờ khoá target; (6) ép trần 900 s ngay lúc chạy; (7) đợi 9 cổng trượt xong (DA-4.x, DONG-8.x, KIEM-3.1 chờ mat_cuoi, DONG-0.1, TOC-3.8, XEM-8.1, DA-2.10).",
+]
+
+[vong4.so_do]
+chay_that_tang_nhanh_tuong = "4446 s (74 phút), 11:21:51 -> 12:35:57, máy bận 11-12 tiến trình cargo/rustc; trần 900 s -> KHÔNG ĐẠT"
+chay_that_ket_qua = "250/260 đạt, 10 trượt (hôm nay 9: XUAT-7.4 đã đạt lại; KIEM-3.1 vẫn trượt 9/12 ảnh), mat QUÁ GIỜ 1800 s"
+tong_giay_10_mien_tang_nhanh_that = "2635 s (so với ước tính TANG_CONG.md 514 s: 5,1 lần)"
+cong_tang_nhanh_chay_ge_10s = "47 cổng (NGUON-2.2 163, TOC-2.7 139, TOC-3.5 134, NGUON-6.3 126, NGUON-4.5 94, XEM-1.1 92, VAI-2.5 73...)"
+cong_chet_nhanh_giay_thap = "24 cổng tầng nhanh không đạt ở số đo cũ (giây thấp nhưng chạy thật 10-68 s: GD-5.1 17 s, GD-7.1..7.6 11-19 s, TOC-3.8 68 s)"
+so_cong_toml = "379 (335 + 44 mat), nhanh 304, chậm 75, đủ 11 miền; 75 dòng tang = 'cham', 0 thay đổi khác (39 ngưỡng khớp JSON cũ)"
+tang_cong_md_khop = "75/75 dòng khớp cổng chậm; giây khớp so_do_tang; so_do_tang == kiem42 (0 lệch)"
+cong_cham_giay_gan_nguong = "35/75 < 20 s; 42/75 < 30 s; 8 >= 100 s"
+cong_cham_truot = "7: DA-1.9 18 s, DA-5.2 17 s, GD-2.3 24 s (chạy riêng 23 s nay ĐẠT), KIEM-3.2 556 s bận / 27-34 s riêng, VAI-3.6 415 s, VAI-2.6 87 s, XEM-7.3 30 s / 42-58 s riêng"
+khung_ca_pha = "bắt 6/6: xoá dòng, giây 3, giây 9,9, dòng thừa, tang = lam, tang = cham không dòng; thiếu file bảng -> bắt (75 lỗi)"
+day_du_khong_tran = "JSON giả 3 s/cổng (1137 s): day-du rc 0; nhanh 912 s -> rc 1; nhanh 304 s -> rc 0"
+day_du_van_doi_dat = "KIEM-3.2 (tầng chậm) trượt: nhanh rc 0, day-du rc 1 (khong_dat=1); thiếu mat -> rc 1; bo_qua -> rc 1"
+xuong_kiem_xuat_nhanh = "78 cổng tang = nhanh, 78 đạt, 362 s, 0 cổng chậm lọt vào"
+xuong_kiem_cham = "XUAT-2.4 tang = cham, đạt 35,8 s"
+cargo_test_xuong_kiem = "lần 1: co_file 2,719 s > 2 s FAILED (máy bận); lần 2 --no-fail-fast: mọi test result ok"
+kich_thuoc_file = "kieu.rs 202, tests/cong.rs 208, cong_tong.py 160, cong_tong_chay.py 139, cong_tong_tang.py 68, cong_tong_in.py 47: đều <= 300"
+
+[vong3]
+id = "KIEM-4.2"
+ket_luan = "truot"
+vong = 3
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 3 (không phải tác giả, không phải người kiểm vòng 1-2)"
+chat_luong = "Cổng tổng đúng thiết kế nhưng KHÔNG chạy xong trong trần: một lệnh gọi 11 miền với trần 960 s (cong_tong.py:22,83) trong khi chạy từng miền tuần tự thực đo 6627 s (110 phút, miền mat còn quá giờ 1800 s nên thực tế lớn hơn) và tổng giây các cổng của 10 miền có số = 4824 s (80 phút): gấp 7 lần tiêu chí 15 phút. Văng TimeoutExpired không bắt (dòng 83) nên không in bảng/DO. Còn 32 cổng không đạt trên 335 cổng có số (303 đạt) và 44 cổng miền mat không có số."
+lenh = [
+  "vòng 3b: python -I kiem/cong_tong.py --tu-json <scratchpad>/kiem42 -> 335 cổng / 303 đạt / 32 không đạt, mã thoát 1 (đúng như số vòng 3)",
+  "vòng 3b: pha cong_tong.py trên BẢN SAO (scratchpad/kiem_v9/ct/pha.py) với exe giả fake.bat: 15 kịch bản (tất cả đạt, tổng giây > 900, mục xong bỏ qua, JSON hỏng, thiếu miền, thiếu 1 cổng, trượt, lỗi chạy, trạng thái lạ, giây null, trùng ID, treo với --tran 5)",
+  "vòng 3b: chạy riêng 15 cổng nghi tranh máy tuần tự: target/debug/xuong-kiem.exe cong --mien <m> --muc <ID> --json (lần 1 ; lần 2 cho cổng còn trượt); cargo test -p xuong-kiem; xuong-kiem co crates/xuong-kiem",
+  "python -I kiem/cong_tong.py (qua wrapper scratchpad/kiem42/chay_tong.py, 02:36:38 12/12): văng subprocess.TimeoutExpired sau 960 s, không bảng, không dòng DO (tong_023638.log)",
+  "target/release/xuong-kiem.exe cong --mien <m> --json, tuần tự bằng scratchpad/kiem42/tiep.sh (trần mỗi miền 1800 s): kết quả mien_<m>.json + mien_tom.txt",
+  "KHÔNG chạy lại cổng/cargo; vòng này chỉ phân tích JSON đã có, đọc cong_tong.py, CHECKLIST.md và kiem/cong/*.toml",
+]
+ly_do = "Tiêu chí KIEM-4.2: 11 miền ≤ 15 phút và mục xong 100 % đạt. Chạy đầy đủ: một lệnh quá giờ (960 s) và không có bảng; chạy từng miền tuần tự mất 110 phút tường (kiem 650, toc 497, da 831, dong 798, gd 293, loi 44, mat QUÁ GIỜ 1800 rc=124 không có số, nguon 43, vai 1188, xem 289, xuat 194) khi máy bận build của 3 miền khác, nhưng tổng giây riêng các cổng (4824 s, không tính mat) cũng gấp ~5 lần trần nên không phải chỉ do tranh tài nguyên. Số cổng (không tính mat): 335, đạt 303, trượt 32, bỏ qua 0, lỗi chạy 0. Không đạt 32: (a) 13 trượt có chủ ý chờ sản phẩm/miền khác; (b) 15 nghi do build/tranh tài nguyên; (c) 4 lỗi thật cần miền chủ. 19 mục CHECKLIST ghi xong mà cổng không đạt (đều thuộc loại b và c). Sáu cổng *-99.1 đều có trong kiem/cong/*.toml; DA, DONG, LOI, TOC, XEM đạt, MAT chưa có số (quá giờ). Kết luận theo tiêu chí checklist: chạy đầy đủ quá giờ + còn cổng không đạt → TRƯỢT."
+loi_chan = [
+  "Chạy đầy đủ không xong ≤ 15 phút: 6627 s tường tuần tự (≥ 110 phút) / 4824 s tổng giây cổng (không tính mat).",
+  "Miền mat quá giờ 1800 s (rc=124), mien_mat.json rỗng: không có số cho 44 cổng mat (gồm MAT-99.1).",
+  "32 cổng không đạt trên 10 miền có số: (a) 13 chờ có chủ ý; (b) 15 nghi tranh tài nguyên/build; (c) 4 lỗi thật: DONG-0.1, LOI-3.3, NGUON-6.1, NGUON-6.2 (chạy python sinh_*.py rồi fc /b với bản vàng, mã thoát 1).",
+  "19 mục 'xong' trong CHECKLIST có cổng không đạt: KIEM-1.10, KIEM-3.2, TOC-2.7, TOC-3.8, DONG-0.1, GD-2.3, GD-5.1, GD-6.1, GD-7.1..7.6, LOI-3.3, NGUON-6.1, NGUON-6.2, XEM-4.1, XEM-7.3 (miền mat chưa có số nên chưa biết).",
+]
+loi_khong_chan = [
+  "cong_tong.py (mới, 179 dòng + cong_tong_chay.py 113 dòng): mã thoát 0 khi có cổng bo_qua của mục KHÔNG xong (kịch bản S4 rc=0), trái với docstring 'chỉ khi mọi cổng đạt'; nên đếm bo_qua vào khong_dat (cong_tong.py:~160).",
+  "cong_tong.py: trạng thái lạ chỉ bị bắt khi mục 'xong' (S11); ID trùng thay ID khác cùng số cổng không bị bắt (S14); giay=null gây TypeError traceback (S12, vẫn rc 1). Nên whitelist trạng thái và kiểm tập ID == tập cổng toml.",
+  "cong_tong.py: 'giay' là TỔNG giây cổng (tt[m] ghi đè từ JSON), không phải thời gian tường; chạy thật có thể vượt 900 s mà tổng giây thấp hơn. Nên cộng thời gian tường chay_mien trả về. Có import os/subprocess thừa.",
+  "JSON cổng chỉ có stderr_cuoi: lỗi test (panic) nằm ở stdout nên stderr_cuoi của TOC-2.7, TOC-3.8, XEM-7.3 chỉ ra 'test failed' không có nguyên nhân; nên thêm dau_ra_cuoi (cong.rs:150-152).",
+  "cong_tong.py:83: subprocess.run(..., timeout=TRAN_GIAY+60) không bắt TimeoutExpired nên văng traceback, không in bảng, không dòng DO, không lưu kết quả đã chạy; dòng 84 json.loads(kq.stdout) cũng văng khi stdout rỗng (mat rc=124 hoặc exe lỗi) vì không kiểm returncode.",
+  "cong_tong.py:22,81-83: gọi cả 11 miền trong MỘT lệnh với trần 960 s trong khi tổng thực đo ≥ 6627 s tường (4824 s tổng giây): không thể xong. Đề nghị chạy từng miền (--mien), trần theo miền (ví dụ miền nhẹ 300 s, nặng 1500 s), lưu mien_<m>.json, gặp miền quá giờ ghi 'quá giờ' rồi chạy tiếp miền sau, cuối cùng gộp bằng --tu-json; và gỡ các cổng quá nặng ra cổng nền riêng hoặc chạy song song (cargo dùng chung target nên cần CARGO_TARGET_DIR riêng/cache).",
+  "cong_tong.py:145: khong_dat chỉ đếm truot + loi_chay; cổng bo_qua không bị tính lỗi (trừ khi mục 'xong' thì rơi vào xong_hong, dòng 138). Cổng bo_qua của mục chưa xong được coi như đạt ở mã thoát. Lần chạy này bo_qua = 0 nên chưa sai; nên đòi dat == tổng cổng.",
+  "cong_tong.py:78-80: ưu tiên target/release/xuong-kiem.exe (bản 18:22 11/12, có thể cũ so với mã nguồn), rơi về debug nếu không có; XUONG_KIEM_EXE ghi đè. Không in ra exe nào đã dùng nên kết quả khó tái lập.",
+  "cong_tong.py:152: điều kiện ok đã gồm xong_khong_cong (siết ở vòng 2b) nhưng thời gian ≤ TRAN_GIAY chỉ so sánh sau khi subprocess đã sống tới 960 s; thực tế không bao giờ tới được dòng này khi quá giờ.",
+]
+ghi_chu = [
+  "VÒNG 3b (2026-12-12): cong_tong mới chạy từng miền, miền quá giờ/lỗi ghi lại rồi chạy tiếp (S15: --tran 5 treo -> QUÁ GIỜ sau 6 s, rc 1); --tu-json kiem42 ra đúng 335/303/32 mã 1; không tìm thấy đường ra mã 0 sai khi cổng trượt/lỗi chạy/thiếu miền/JSON hỏng/tổng giây > 900 (chỉ các lỗ ở loi_khong_chan). Chưa có lần chạy đầy đủ ≤ 15 phút nên ket_luan giữ truot.",
+  "Chạy lại 15 cổng nghi tranh máy: 11 ĐẠT lần 1 (KIEM-1.10, XEM-4.1, GD-2.3, GD-5.1, GD-6.1, GD-7.1..7.6); 4 trượt cả 2 lần: KIEM-3.2 (rc 1 sau 27/34 s, khác 556 s cũ), TOC-2.7 và TOC-3.8 (cargo test --release rc 101 sau 6 s, cả 2 lần), XEM-7.3 (rc 101: 'XUONG_CAN_FFMPEG=1 nhưng thiếu ffmpeg None / ffprobe None', quay.rs:122, lỗi thật do máy không có ffmpeg). Chi tiết: side-session-notes/.../lai15_cong_2026-12-12.md",
+  "cargo test -p xuong-kiem: tất cả 'test result: ok' (22+3+14+8+8+5+4 test...), xuong-kiem co: 0 lỗi, 1 cảnh báo (cong.rs 227 dòng > 200). 2 test bị sửa ở tests/bien_ban_that.rs: chính đáng (dữ liệu thật đổi), vẫn ép mã thoát == 'THIẾU (0)'; đề nghị thêm ca checklist giả thiếu ID để nhánh mã 1 vẫn được ép.",
+  "Vòng 3 không chạy lại cổng tổng (quá nặng); dùng số liệu người kiểm trước đã chạy xong từng miền (scratchpad/kiem42/mien_*.json, mien_tom.txt). Điều kiện đo: máy bận build/cargo của 3 miền khác suốt 02:56-04:47: các số thời gian chỉ là cận trên; nhưng tổng giây cổng 4824 s cho thấy trần 900 s vẫn không đạt dù máy rảnh.",
+  "Giây cổng nặng nhất: KIEM-3.2 556, DONG-7.2 531, VAI-3.6 415, VAI-3.3 272, DA-2.9 215, TOC-2.4 205 (12 cổng đầu = 2794 s); 33 cổng > 30 s.",
+  "Loại (a), chờ có chủ ý (13): KIEM-3.1 (so_anh_chuan 0, ngưỡng ≥ 12), XUAT-7.2 (san_pham_XUAT-7.2 = 1), DA-1.9, DA-2.10 (13, ngưỡng ≤ 0), DA-5.2 (35,82, ngưỡng ≥ 90), VAI-2.6, VAI-3.6, XEM-8.1, GD-8.1 (CHECKLIST đều ghi trượt); DA-4.1, DA-4.2, DONG-8.1, DONG-8.2 (CHECKLIST ghi chưa; crates/xuong-hinh-sua chưa tồn tại nên 0 s mã thoát 101).",
+  "Loại (b), nghi tranh tài nguyên/build đang đổi (15): KIEM-3.2 (cổng đo thời gian, 556 s mã 1, máy bận); KIEM-1.10 (cargo test 1 s mã 101); TOC-2.7, TOC-3.8 (5-6 s, 101); GD-2.3 (24 s), GD-5.1, GD-6.1, GD-7.1..7.6 (đều 1 s, 101: xuong-app dùng chung target với 3 miền khác đang build); XEM-4.1, XEM-7.3 (2 s / 30 s, 101). Căn cứ: các cổng này đều mã 101 trong 1-30 s, mà miền chủ đã có biên bản đạt; tests tồn tại trên đĩa. Chưa xác định chắc: cần chạy lại riêng khi cargo rảnh và đọc stderr.",
+  "Loại (c), lỗi thật cần miền chủ (4): DONG-0.1, LOI-3.3, NGUON-6.1, NGUON-6.2: không dùng cargo (python sinh_*.py + fc /b so bản vàng), thoát 1 trong 2-9 s: không phải thiếu tài nguyên; có thể bản vàng lệch hoặc script đổi.",
+  "Sáu cổng *-99.1: DA-99.1, DONG-99.1, LOI-99.1, TOC-99.1, XEM-99.1 đạt; MAT-99.1 có cổng nhưng chưa có số (miền mat quá giờ 1800 s). Cổng san_pham_KIEM-4.2 trước đây thiếu TOC-99.1 nay đã có (kiem/cong/toc.toml:171).",
+  "Cả JSON ghi_chu của cổng không chứa thông tin chi tiết (chỉ 'mã thoát N'): nên cho xuong-kiem cong ghi 30 dòng cuối stderr vào ghi_chu để phân loại được lỗi chạy.",
+]
+
+[vong3.so_do]
+cong_tong_mot_lenh = "TimeoutExpired sau 960 s, không bảng, không DO"
+tong_thoi_gian_tuan_tu = "6627 s (110,5 phút) tường; mat quá giờ 1800 s nên ≥"
+tong_giay_cac_cong = "4824 s (80,4 phút) cho 335 cổng của 10 miền (không có mat)"
+tieu_chi_15_phut = "KHÔNG ĐẠT (gấp 7,4 lần theo tường, gấp 5,4 lần theo giây cổng)"
+so_cong_co_so = "335 (đạt 303, trượt 32, bỏ qua 0, lỗi chạy 0) + 44 cổng mat không có số"
+khong_dat_theo_loai = "a=13 chờ có chủ ý; b=15 nghi tranh tài nguyên; c=4 lỗi thật (DONG-0.1, LOI-3.3, NGUON-6.1, NGUON-6.2)"
+muc_xong_bi_ho = "19 mục (miền mat chưa biết)"
+cong_99_1 = "đủ 6/6 có cổng; 5 đạt (DA, DONG, LOI, TOC, XEM); MAT chưa có số"
+theo_mien = "kiem 19/16/3 650s; toc 24/22/2 497s; da 43/38/5 831s; dong 40/37/3 798s; gd 27/17/10 293s; loi 22/21/1 44s; mat quá giờ 1800s; nguon 22/20/2 43s; vai 25/23/2 1188s; xem 32/29/3 289s; xuat 81/80/1 194s (tổng cổng/đạt/trượt, tường)"
+
+[vong2]
+# ===== VÒNG 2 (giữ nguyên) =====
+id = "KIEM-4.2"
+ket_luan = "truot"
+vong = 2
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 2 (không phải tác giả, không phải người kiểm vòng 1)"
+chat_luong = "Cổng tổng gọn, dùng lại xuong-kiem cong --json; ids_cong giờ đọc TOML thật (không khớp chuỗi trong chú thích); khung_tong đòi đủ 11 miền mỗi miền ≥ 1 cổng, tổng cổng/biên bản/checklist ≥ 300: cây rỗng bị bắt. Chỉ còn tự lừa được bằng cách dựng 300 mục giả (chấp nhận được)."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien <miền> --muc <ID>  (7 mục: XUAT-7.1..7.4, KIEM-3.1, KIEM-4.2, KIEM-4.1)",
+  "python -I kiem/cong_tong.py --khung ; python phat_hanh/dong_goi.py --tu-kiem",
+  "python phat_hanh/dong_goi.py --thu-sach --ra phat_hanh/ra/kiem2_015856   (chạy khô, thư mục MỚI; mã thoát 1 vì còn 2 chờ miền GD)",
+  "cargo tree --offline --prefix none -e normal --target x86_64-pc-windows-msvc -p xuong-cli|xuong-xem|xuong-kiem|xuong-kiem-vrm|xuong-app (chỉ đọc)",
+  "python scratchpad/kiem_v7_pha.py ; kiem_v7_tsv.py ; kiem_v7_e2e.py  (ca phá trên bản sao kiem/*.py trong scratchpad/kiem_v7/)",
+  "xuong.exe luong luong/nguoi_khung.toml --bien 'thanh=Breast big=1' --kiem ; kiem-vrm.exe <vrm> ; xuong-kiem.exe co crates/xuong-xuat ; python kiem/thu_vrm/chay.py",
+]
+ly_do = "Cổng san_pham_KIEM-4.2 = 1: TOC-99.1 chưa có trong kiem/cong/*.toml (chờ miền TOC) → TRƯỢT. Cổng khung_tong ĐẠT (cong_tong --khung thoát 0, DO tong_khung_loi=0, đọc 11 miền, 300 mục xong đều có cổng/biên bản đạt). Cổng toàn dự án (python kiem/cong_tong.py không tham số) CHƯA chạy theo ràng buộc nên chưa kiểm được 'mọi cổng đạt' và '≤ 15 phút'; sẽ còn đỏ chừng nào XUAT-7.1/7.2/7.3, KIEM-3.1 và TOC-99.1 chưa xong (kết luận theo tiêu chí checklist: toàn dự án 100 % đạt — chưa). Thử phá: cây rỗng BỊ BẮT (thoát 1, LỖI KHUNG); 300 mục giả qua (DO tong_khung_loi=0) — chấp nhận được. Phần khung của miền Xuất + Kiểm thử: ĐÃ KIỂM ĐẠT (khung_tong ĐẠT; san_pham chờ TOC)."
+loi_chan = [
+  "Chờ miền TOC: cổng cuối TOC-99.1; cổng toàn dự án chưa chạy được (máy bận, ràng buộc không chạy cong_tong.py đầy đủ).",
+]
+loi_khong_chan = [
+  "cong_tong.py:152: điều kiện ok của chế độ đầy đủ KHÔNG gồm xong_khong_cong (mục 'xong' mà không có cổng và không có biên bản đạt): DO tong_xong_khong_dat có tính nhưng mã thoát bỏ qua; nên thêm 'or xong_khong_cong' (hiện = 0 nên chưa sai).",
+  "cong_tong.py:74 muc_xong dựa regex hàng bảng CHECKLIST (cột cuối bắt đầu bằng 'xong'); đổi định dạng bảng thì đếm 0 mục: đã có sàn TOI_THIEU checklist ≥ 300 chặn lại một phần.",
+  "cong_tong.py:25 chú thích 'hiện 377 / 334 / 342' lệch số thật (377 cổng / 335 file biên bản / checklist 300+ mục xong): chỉ chú thích.",
+]
+ghi_chu = [
+  "Vòng 1: khung_tong cây rỗng ĐẠT NHẦM → ĐÃ SỬA (loi_khung); chuỗi TOC-99.1 trong chú thích qua → ĐÃ SỬA (tomllib).",
+  "KIEM-4.1 chạy lại: ĐẠT (so_id_thieu_cong = 0).",
+  "vòng 2b: đã siết thêm cổng_tong (đầy đủ đòi xong_khong_cong rỗng), kiểm lại 2026-12-12: cổng san_pham vẫn TRƯỢT đúng (đo 1: chờ miền TOC, thiếu TOC-99.1), khung_tong ĐẠT (0 lỗi).",
+]
+
+[vong2.so_do]
+ca_pha_cay_rong = "BẮT (thoát 1)"
+ca_pha_300_muc_gia = "QUA MẶT (DO 0) — chấp nhận được"
+cong_tong_day_du = "chưa chạy (ràng buộc); chưa kiểm ≤ 15 phút"
+phan_khung_xuat_kiem_thu = "đạt (khung_tong ĐẠT; san_pham chờ TOC)"
+cong_tong_khung = "thoát 0, DO tong_khung_loi=0, DO tong_thieu_99_1=1 (TOC); 300 mục xong, 0 không cổng/biên bản đạt"
+cong_3_1_4_2_4_1 = "KIEM-3.1 TRƯỢT (so_anh_chuan = 0, ngưỡng ≥ 12, không còn LỖI CHẠY); KIEM-4.2 san_pham TRƯỢT (1: TOC-99.1), khung_tong ĐẠT; KIEM-4.1 ĐẠT (so_id_thieu_cong = 0)"
+kich_co_ma = "file lớn nhất kiem/*.py + phat_hanh/*.py = 157 dòng (cong_tong.py, phu_cong.py, phu_san_pham.py); hàm dài nhất 40 dòng (cong_tong.main); HUONG_DAN.md 141 dòng"
+
+[vong1]
+# ===== VÒNG 1 (giữ nguyên, chuyển vào bảng vong1) =====
+id = "KIEM-4.2"
+ket_luan = "truot"
+vong = 1
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = [
+  "xuong/kiem/cong_tong.py (134 dòng)", "xuong/kiem/phu_san_pham.py (145 dòng, hàm toan_du_an)",
+  "xuong/kiem/phu_cong.py (152 dòng, sau khi tách)", "xuong/kiem/cong/kiem.toml (2 cổng KIEM-4.2: san_pham và khung_tong)",
+]
+chat_luong = "Cổng tổng gọn, dùng lại xuong-kiem cong --json, không thêm logic đo riêng; --tu-json cho phép tóm tắt không chạy lại; in dòng DO rõ ràng; tách phu_cong.py thành phu_san_pham.py đúng (phu_cong vẫn chạy các cổng KIEM-4.1, KIEM-5.1, huong-dan, phu-id tốt). Yếu: cổng khung_tong chỉ chứng minh đọc được file, không có ngưỡng tối thiểu nên cây rỗng cũng ĐẠT; cổng toan_du_an so khớp chuỗi trong cả chú thích."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-4.2",
+  "python -I kiem/cong_tong.py --khung",
+  "target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-4.1 ; python -I kiem/phu_cong.py huong-dan | quy-trinh | phu-id ; xuong-kiem cong --muc KIEM-5.1",
+  "target/debug/xuong-kiem.exe bien-ban ; co kiem",
+  "scratchpad/kiem_v6_pha.py và cây rỗng scratchpad/kiem_v6/L_khung (cong_tong --khung)",
+  "KHÔNG chạy cong_tong.py đầy đủ (máy bận, ≤ 15 phút)",
+]
+ly_do = "Tiêu chí: 11 miền ≤ 15 phút; mục xong 100 % đạt. Cổng san_pham_KIEM-4.2 = 1: thiếu TOC-99.1 trong kiem/cong/*.toml (TRƯỢT). Cổng khung_tong ĐẠT: cong_tong.py --khung thoát 0, DO tong_khung_loi = 0, đọc được 11 miền (da 43, dong 40, gd 27, kiem 19, loi 22, mat 44, nguon 22, toc 23, vai 25, xem 32, xuat 80 = 377 cổng), 328 biên bản đọc được 0 hỏng, 296 mục xong trong CHECKLIST đều có cổng hoặc biên bản đạt (0 thiếu), DO tong_thieu_99_1 = 1. Cổng đầy đủ KIEM-4.2 (chạy mọi cổng, ≤ 15 phút) CHƯA chạy nên chưa kiểm được: mục xong 100 % đạt và thời gian. Lưu ý số liệu: biên bản có TOC-99.1 'xong' nhưng cổng TOC-99.1 chưa có trong kiem/cong/toc.toml (chờ miền TOC). Ca phá: --khung trên cây không có cổng, không có biên bản, CHECKLIST một chữ vẫn thoát 0 (ĐẠT NHẦM: khung_tong chỉ cần không có lỗi đọc). phu_cong.py sau tách: KIEM-4.1 ĐẠT (so_id_thieu_cong 0, 59/59), KIEM-5.1 ĐẠT (50 dòng), huong-dan/quy-trinh/phu-id thoát 0."
+
+loi_chan = [
+  "Chờ miền TOC: cổng cuối TOC-99.1 chưa có trong kiem/cong/*.toml; miền LOI/DA/DONG/MAT/XEM đã có.",
+  "Cổng toàn dự án (python kiem/cong_tong.py không tham số) chưa được chạy và chưa chứng minh ≤ 15 phút cùng mục xong 100 % đạt; chỉ chạy được khi máy rảnh.",
+]
+loi_khong_chan = [
+  "cong_tong.py:129 và cổng khung_tong (kiem.toml:135-141): --khung thoát 0 nếu không có lỗi đọc, kể cả khi 0 cổng/0 biên bản (ĐẠT NHẦM trên cây rỗng). Nên đòi số cổng ≥ số lớn nhất đã biết hoặc ≥ 11 miền.",
+  "phu_san_pham.py:125 (toan_du_an): kiểm bằng chuỗi id = TOC-99.1 trong toàn văn kiem/cong/*.toml nên một dòng chú thích hay mô tả có chứa chuỗi đó cũng đủ qua; nên parse TOML.",
+  "cong_tong.py:117: muc_xong dựa vào regex hàng bảng CHECKLIST (cột cuối 'xong...'); đổi định dạng bảng thì đếm 0 mục mà vẫn không báo lỗi.",
+  "cong_tong.py:122-129: kiem.toml khai KIEM-4.2 hai cổng cùng id (san_pham và khung_tong); cong_tong đếm theo cổng nên ổn, nhưng xong_hong theo id chỉ lấy trạng thái chung; cần để ý khi dùng --tu-json.",
+]
+ghi_chu = [
+  "Tác giả khai: KIEM-4.2 san_pham TRƯỢT (thiếu TOC-99.1), khung_tong ĐẠT: đúng, tự chạy lại ra y vậy.",
+  "Cổng đầy đủ KIEM-4.2 sẽ còn đỏ chừng nào XUAT-7.1, 7.2, 7.3 và KIEM-3.1 trượt (chờ miền GD/XEM/MAT và người dùng): đó là hệ quả đúng, không phải lỗi của cổng tổng.",
+  "Hai chương trình --khung và cổng san_pham hoạt động độc lập; không có đường tắt cho cổng đầy đủ.",
+]
+
+[vong1.so_do]
+cong_san_pham = "TRƯỢT, san_pham_KIEM-4.2 = 1 (thiếu TOC-99.1)"
+cong_khung_tong = "ĐẠT, tong_khung_loi = 0 (0,62 s)"
+tong_so_cong_doc_duoc = "377 cổng / 11 miền"
+bien_ban_doc_duoc = "328 biên bản, 0 file hỏng"
+muc_xong_khong_cong_khong_bien_ban_dat = "0 trong 296 mục xong"
+tong_thieu_99_1 = "1 (TOC)"
+cong_tong_day_du = "chưa chạy (máy bận); chưa kiểm ≤ 15 phút và mục xong 100 % đạt"
+ca_pha_cay_rong = "cong_tong --khung thoát 0 (ĐẠT NHẦM)"
+phu_cong_sau_tach_KIEM_4_1 = "ĐẠT, so_id_thieu_cong = 0 (59/59)"
+phu_cong_sau_tach_KIEM_5_1 = "ĐẠT, dong_quy_trinh = 50 (≤ 80)"
+xuong_kiem_co_kiem = "0 lỗi, 0 cảnh báo"
+file_dai_nhat = "phu_cong.py 152 dòng; mọi file mới ≤ 300"
+
+[vong_bo]
+ngay = "2026-12-12"
+loi_nguoi_dung = "vậy tập trung làm da thôi, mấy cái kia bỏ qua"
+nguon_loi = "đến qua phiên điều phối (không phải lời trực tiếp vào phiên này), trả lời danh sách 4 nhóm mục còn trượt: Da; Tốc độ (KIEM-3.2/DA-1.9/TOC-2.7/TOC-3.8); Xếp bộ test (KIEM-4.2); Quần áo (VAI-2.6/3.4/3.5/3.6)"
+nguong = "không đổi"
+ghi_chu = "mục KHÔNG đạt; cổng giữ nguyên cách chấm, đỏ thì để đỏ; ket_luan các vòng cũ giữ nguyên"
+
+[vong_bo.so_do_moi_nhat]
+nguon = "biên bản này, vòng 4 (2026-12-12), đối chiếu so_do của file"
+ket_qua = "tầng nhanh chạy thật 4446 s tường (11:21–12:35, 11–12 tiến trình) so trần 900 s; 10 miền không mat tổng 2635 s ≈ 2,9× trần (≈ 5,1× ước 514 s); mat quá giờ 1800 s; 47 cổng nhanh chạy ≥ 10 s (NGUON-2.2 163, TOC-2.7 139, TOC-3.5 134, NGUON-6.3 126, NGUON-4.5 94, XEM-1.1 92, VAI-2.5 73...); --khung thiếu chiều ngược (cong_tong_tang.py:44-51); 250/260 đạt, 10 trượt"
+
+[bo_sung_2026_12_14]
+nguon = "theo người kiểm độc lập lượt cuối 2026-12-14, không phải tác giả tự chấm"
+ket_luan_khong_doi = "truot (ket_luan và bo_theo_loi_nguoi_dung ở trên giữ nguyên)"
+k2b = "mới bịt một phần: tệp lẻ, thư mục thiếu tong.json, sai tầng, giây/số cổng sai đều trả mã 1. Còn lọt: tong.json tự viết, hoặc ghép với mien_*.json sửa tay; Infinity và số thực 380.0 lọt"
+test_tran = "test trần hạ 0,8 s phân biệt được bản cũ (0,33–0,35 s so với ≥ 1 s)"
+nam_cong_nhanh = "NGUON-1.2 / XEM-8.3 / DONG-0.2 / KIEM-1.5 / GD-2.1 về tầng nhanh dựa trên MỘT mẫu sạch mỗi cổng (2,02 / 5,29 / 8,68 / 9,31 / 9,85 s, CPU nền lúc đó 63–96 %); GD-2.1 dư 0,15 s, KIEM-1.5 dư 0,7 s dưới ranh 10 s, có rủi ro LỖI TẦNG khi chạy thật; không nới ranh"
+ba_cong_da = "DA-3.12 / DA-5.1 / DA-3.13 về tầng nhanh (chỉ có số bẩn 12,2 / 24,4 / 12,3 s; số sạch 0,98 / 0,87 / 1,8 s, đang trượt mã 101 / trượt mã 101 / văng 0xC0000374) -> tầng nhanh nay có thêm cổng đang trượt"
+so_tang_moi = "269 cổng nhanh, 111 cổng chậm (trước 266 / 114)"
+chua_chay_lai = "tầng nhanh với cấu hình mới CHƯA chạy thật lại"
+k1a = "K1a (tong_hop giả) chưa bịt; đề xuất đo sạch lại 39 cổng (~90–95 phút, 0 cargo) rồi mới bắt khớp do_lai"
+
+[bo_sung_2026_12_14_b]
+nguon = "người kiểm độc lập 2026-12-14 sáng (~07:20-08:10), soát mã dựng sẵn + bịt 5 đường lọt K1a; không phải tác giả tự chấm"
+ket_luan_khong_doi = "truot (ket_luan và bo_theo_loi_nguoi_dung ở trên giữ nguyên)"
+doi_ma = [
+  "Mới: kiem/cong_tong_dung.py (dựng sẵn cargo --no-run trước lượt nhanh/day-du; giờ dựng nằm trong đồng hồ tường, ăn vào trần 900 s; dựng lỗi = mã ≠ 0) và kiem/do_cong.py (trình đo chính thức ghi do_lai_*.json).",
+  "cong_tong_do.py: tên do_lai phải đúng mẫu; sach phải đúng bool true VÀ tiến trình trước/sau ≤ 2; từ do_lai_2026-12-14b bắt buộc gio_do + tran_giay; chỉ xét tệp mới nhất, trạng thái tong_hop phải bằng trạng thái xấu nhất; quá giờ chỉ khớp khi tran_giay = qua_gio_giay toml; cổng chậm chạy < 10 s ở lượt thật = LỖI TẦNG. Trần 900 s, ranh 10 s, loi_nguoc, luật --tu-json không bị nới.",
+  "Người kiểm sửa 3 dòng cong_tong_dung.py: (1) lệnh cargo test KHÔNG có --test/--lib bị gộp vào lệnh có --test (thu hẹp: DA-4.1 chỉ còn dựng --test sinh, xuong-kieu mất các đích khác) -> nay giữ riêng; (2) cargo test --doc --no-run bị cargo từ chối -> nay ghi 'không dựng sẵn được'. Bản trước: scratchpad/kiem_dung_san_1214/truoc/cong_tong_dung.py.",
+]
+khung_tong = "ĐỎ (python -I kiem/cong_tong.py --khung mã 1, tong_khung_loi = 1): MAT-6.3 thiếu bản ghi đo gốc sạch. do_lai_2026-12-14c.json ghi sach = true nhưng tien_trinh_sau = 4 (mâu thuẫn, luật c loại đúng); bản 14b quá giờ trần 1800 ≠ hạn 3600 (luật e loại đúng). Mã cũ trên cùng dữ liệu: mã 0; khác biệt DUY NHẤT là MAT-6.3 -> không có bản ghi nào bị loại oan. Hết đỏ khi đo lại MAT-6.3 sạch bằng kiem/do_cong.py lúc máy rảnh."
+pytest = "111 passed (test_cong_tong, _loi, test_vai_tro, _lot, test_do_cong); 18 test mới chạy trên mã cũ: 17 đỏ, 1 xanh (test_d_tep_moi_hon_thang_tep_cu)"
+con_lo = [
+  "do_lai giả đủ trường vẫn lọt (không chữ ký); tệp do_lai lùi ngày (< 2026-12-14b) định dạng cũ không cần gio_do/tran_giay vẫn được nhận cho cổng chưa có bản ghi mới hơn.",
+  "do_cong.py: tran_giay = TỔNG hạn các cổng của mục, còn loi_do_goc so với hạn TỪNG cổng -> quá giờ của mục nhiều cổng (XUAT-3.8, XUAT-5.5) không bao giờ khớp.",
+  "Dựng sẵn: DA-4.2 có --test sinh không tồn tại (crates/xuong-hinh-sua/tests không có sinh.rs) -> mỗi lượt có 1 LỖI DỰNG SẴN tới khi miền Da sửa; cargo doc (LOI-3.5) và XUAT-8.2 (doc_quan_ao) vẫn biên dịch trong cổng; 10/13 cổng 'không dựng sẵn được' là báo nhầm (phu_cong.py chỉ có quan-ao gọi cargo).",
+]
+chua_chay = "chưa có lượt thật nào có dựng sẵn (chưa từng gọi cargo thật); chưa chạy --tang day-du"

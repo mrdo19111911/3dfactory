@@ -1,0 +1,65 @@
+id = "XEM-3.3"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = """
+agent kiểm độc lập đợt 6 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot6_ve_{a,b,c}.rs, xuong-app/tests/kiem_dot6_app.rs, xuong-bang/tests/kiem_dot6_bang.rs. Ảnh/log: kiem/anh_moi/kiem_dot6/.
+"""
+chat_luong = """
+Khá. da.wgsl có chú thích rõ cách xử lý mặt sau và uv suy biến.
+"""
+ly_do = """
+Hết chấm tối: cầu da + lưới thật, 5 hướng đèn (kể cả đèn sau lưng/ngang) × tán xạ 0/0,02 → 0 điểm tối lẻ ở mép (10/10 cấu hình, kiem_dot6_ve_a::da_khong_cham_toi_o_mep). uv hằng/0/NaN/1e30/1e6 + ảnh pháp tuyến nghiêng mạnh: ảnh ≡ bản không ảnh pháp tuyến, 0 điểm lệch, không thêm điểm đen (5/5). Ảnh ứng viên xem_3_3_da_v2.png: viền nhẵn, không còn vòng chấm quanh nửa tối; phần so ảnh chuẩn vẫn chờ người dùng duyệt.
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_dot6_ve_a -- --nocapture --test-threads=1",
+  "  test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.58s",
+]
+ghi_chu = "Vòng cũ giữ trong [vong_1] trở xuống. Cổng đợt 6: xem 28/32 đạt, gd 18/27 đạt."
+
+[so_do]
+diem_toi_le_10_cau_hinh=0
+uv_hong_lech_so_voi_khong_anh_phap=0
+
+[vong_1]
+id = "XEM-3.3"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Test của tôi: crates/xuong-ve/tests/kiem_xem_3_3.rs (4 test, ~215 dòng) + kiem_chung/mod.rs."
+chat_luong = "Khá. vl_da.rs 143 dòng, da.wgsl 106 dòng, bảng tiền tích phân tách ra vl_da_bang.rs; thông số xấu được làm sạch một chỗ (dong_goi_da). Có 3 lỗi nhẹ (bên dưới)."
+ly_do = """
+Đạt: (a) 9 cặp thông số xấu ↔ bản sạch (nhám NaN/5/−1; màu gốc NaN/âm; tán xạ âm/NaN; bán kính NaN/±∞) ra ảnh GIỐNG HỆT (0 điểm lệch); (b) ảnh màu phẳng sRGB (8×8 và 1×1) ≡ albedo tuyến tính tương ứng (0 điểm lệch > 3/255) → giải mã sRGB đúng; cờ srgb=false coi byte là tuyến tính (0 lệch); ảnh trắng × mau_goc = mau_goc; (c) ảnh pháp tuyến phẳng (128,128,255) ≈ không ảnh (0,106 % điểm > 3/255), pháp tuyến nghiêng đổi ảnh > 1 %; (d) ảnh 3×5, 1×64, uv ngoài [0,1] (×7−3) không mất vật; (e) id ảnh 0, u32::MAX, 1 (id của chính lưới) ≡ không ảnh, không panic.
+Tiêu chí 'R > G > B ≥ 90 %' và 'tắt tán xạ ≥ 5 %': tác giả đã chấm (vl_da.rs) và tôi không đo lại; ảnh ứng viên đã xem.
+Chưa chấm phần 'so ảnh chuẩn ≤ x %': ảnh chuẩn của mục này CHƯA được người dùng duyệt (ứng viên ở kiem/anh_moi/cho_duyet/). Ảnh ứng viên xem_3_3_da.png: cầu da đèn bên, dải chuyển đỏ sẫm mượt, đẹp; có vài chấm tối li ti dọc mép tối bên trái của cầu (viền tối mép cầu mà tác giả tự báo — nhìn thấy được khi phóng to).
+"""
+lenh = [
+  "cargo test --offline -p xuong-ve --test kiem_xem_3_3 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.43s",
+]
+ghi_chu = """
+- Ảnh nạp SAU khi nhóm đã dựng cùng id: XÁC NHẬN chưa được dùng (4568 điểm lệch so với nạp ngay; khung cuối y hệt khung chưa có ảnh). Chung cho cả vải/tóc/mắt (xem biên bản 5.2–5.4 và tests/kiem_nhom_anh_vl.rs).
+"""
+
+[vong_1.so_do]
+thong_so_xau_9_cap = "0 điểm lệch"
+anh_srgb_vs_albedo = "0 điểm lệch > 3/255"
+nap_muon = "không dùng ảnh (4568 điểm khác bản nạp ngay)"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/ve_vl.rs:~150 (khoá nhóm 1 = (ống, id ảnh)) + vl_da.rs"
+mo_ta = "Ảnh được nạp vào kho SAU khi nhóm 1 đã dựng với cùng id (VatLieu tham chiếu id trước khi tai_anh) KHÔNG được dùng: nhóm chỉ dựng lại khi cac_anh() đổi. Đúng như tác giả ghi; ứng dụng hiện tại luôn lấy id từ tai_anh nên ít gặp."
+tai_hien = "cargo test --offline -p xuong-ve --test kiem_xem_3_3 id_la_va_anh_nap_muon -- --nocapture → '[3.3] LỖI XÁC NHẬN: ảnh nạp sau khi nhóm đã dựng KHÔNG được dùng'"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/da.wgsl:75 (da_phap_anh)"
+mo_ta = "Lưới có uv thoái hoá (mọi uv bằng nhau) + ảnh pháp tuyến: ngưỡng m > 1e-30 TUYỆT ĐỐI nên nhiễu số (uv nội suy ≠ hằng tuyệt đối) vẫn vượt ngưỡng → pháp tuyến bị nghiêng ngẫu nhiên (16,9 % ảnh đổi). Nên dùng ngưỡng tương đối."
+tai_hien = "cargo test --offline -p xuong-ve --test kiem_xem_3_3 anh_phap_phang -- --nocapture → '[3.3] LỖI NHẸ XÁC NHẬN: uv suy biến + ảnh pháp tuyến'"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/vl_da.rs:dong_goi_da"
+mo_ta = "mau_goc = 1e30 (hữu hạn nên không bị làm sạch) → ảnh toàn đen (tràn ACES, cùng gốc với lỗi 4.1). Giá trị phi thực tế."
+tai_hien = "cargo test --offline -p xuong-ve --test kiem_xem_3_3 thong_so_xau -- --nocapture → '[3.3] LỖI NHẸ XÁC NHẬN: màu gốc 1e30 → mất vật'"

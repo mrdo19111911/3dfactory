@@ -1,0 +1,43 @@
+L3 Tóc-mở-đầu ("đầu trọc lúc mới mở") — XONG, đạt.
+
+NGUYÊN NHÂN GỐC (đo, không đoán):
+ - UngDungXuong::moi_voi_may gửi lượt tính đầu cho thợ NGAY lúc dựng app (du_an.toc = None). dung_app_tai đặt
+   du_an.toc = tóc trắng xoã lệch SAU đó, gán thẳng, KHÔNG đánh dấu Toc bẩn => tầng Toc của lượt đầu tính "không tóc"
+   (0,0 ms), app coi là xong ("Sẵn sàng", xuất được tệp trọc). Tóc chỉ hiện khi có gì làm Than bẩn lại: mặt game 52 núm
+   về muộn (co_mat_moi) ~8 s => đúng khoảng 5–12 s trong thử ẩn. Mặc đồ không làm Toc bẩn nên không cứu được.
+ - Chứng cứ (bài thật d_that_khoi_dong, XUONG_DO_KHUNG=1, mã cũ): thân hiện 0,56 s, tóc hiện 8,13 s, 2547/6577 khung
+   có thân mà trọc; [Toc 0.0ms/1] ở lượt đầu, [Toc 280.6ms/1] cùng lượt Than tính lại ở ~8 s.
+ - Lớp lỗi thứ hai (lộ ra khi sửa lớp 1): Toc chạy ở luồng riêng, tóc thật mất ~260–280 ms (đọc GLB + căn vào đầu),
+   chậm hơn chuỗi thân (Xuong→GanDa ~100 ms) => thân lên cảnh trước tóc vài chục khung.
+
+CÁCH SỬA (2 chỗ, ~20 dòng):
+ 1. ung_dung_chay.rs: hàm mới pub dat_toc_mo_dau(u, id) (dung_app_tai gọi): đặt tóc + do_thi.danh_dau_tang(Toc) +
+    gửi thợ NGAY lượt chỉ có Toc (cùng thế hệ do_thi, đã phủ mắt sống). Luồng nền gộp vào lượt đầu đang chạy (dự án
+    mới nhất) nên không tầng nào tính lại; Toc tính song song chuỗi thân. Không vào Hoàn tác, không "chưa lưu" (như cũ).
+ 2. ung_dung_vo.rs::lay_cho_ve: cảnh CHƯA có thân + dự án có tóc + Toc còn bẩn, chưa lỗi, chưa có lưới tóc => chưa đưa
+    gì lên cảnh (thân lần đầu lên CÙNG khung với tóc). Tóc lỗi => thôi chờ. Không theo tên kiểu tóc / bộ đồ.
+ Lúc mặc đồ / đổi dáng / mặt về: cảnh vốn chỉ thay lưới tóc khi có kết quả Toc mới (canh.rs::cap_nhat) nên giữ tóc
+ cũ tới khi tóc mới về — đã kiểm bằng test, không cần sửa. Trong lúc Toc chưa xong, xuất báo "đang tính" (không xuất trọc).
+
+TEST: tests/toc_khung_dau.rs (mới; tầng Toc giả bọc chậm 150 ms; đếm "khung có thân mà không có vật VatLieu::Toc"):
+ a khởi động; b khởi động → mặc tay_ao_gia → đổi dáng "phinh"; c mặt về muộn (Than bẩn giữa khởi động + sau khi yên);
+ d #[ignore] Antonia + tóc thật.
+ - Mã cũ: a/b/c TRƯỢT (a: tóc không bao giờ hiện; b 13781/13792 khung trọc; c 101/174); d TRƯỢT (2547 khung trọc).
+ - Chỉ sửa 1 (bỏ tạm phần giữ thân): a/b/c vẫn TRƯỢT 46 khung trọc => phần 2 là cần.
+ - Sau sửa: a/b/c/d QUA (d: 0/6480 khung trọc).
+ Kiểm thêm (đều qua): --lib 38; toc_mo_dau 5; tach_mat_muon 3; chia_nho_lap_lai 6; ghep_toc_that, goi_toc,
+ de_dung_toc_song, toc_trung_bit, xuat_toc, mau_toc, gd_7_5_toc_vai, kiem_gd_7_5, hoan_tac_ao_toc_di_bo, de_dung_mo,
+ kiem_gd_2_2, kiem_gd_2_3.
+
+THỜI GIAN (bài d, profile thu, không vẽ GPU, tính từ lúc gọi dung_app_tai):
+ - Trước: thân 0,56 s (trọc), tóc 8,13 s. Sau: thân + tóc cùng khung ở 0,86 s (+0,30 s cho khung đầu có nhân vật).
+ - Phương án đơn giản hơn (chờ lượt đầu về rồi mới gửi Toc) cho 1,00 s; gửi ngay rút còn 0,86 s. Phần còn lại là thời gian
+   tính tóc thật (~260–280 ms, tính thật: đọc GLB + can_vao_than), không phải chờ sự kiện. Chưa rút thêm (phải sửa
+   xuong-toc / toc_that, ngoài phạm vi).
+
+TỆP: sửa crates/xuong-app/src/ung_dung_chay.rs, crates/xuong-app/src/ung_dung_vo.rs; thêm tests/toc_khung_dau.rs.
+ toc_mo_dau.rs KHÔNG phải sửa. Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812d_l3/.
+
+CHƯA CHẮC: chưa dựng lại bản release và chưa thử app thật (cửa sổ ẩn) — số đo trên là app dựng bằng dung_app_tai trong
+ test. Mở dự án / đổi nguồn (ung_dung_mo, Tho mới) chưa có test riêng: nếu cảnh được dọn sạch thì lay_cho_ve cũng giữ
+ thân tới khi có tóc; nếu cảnh giữ thân cũ thì tóc cũ ở yên tới khi tóc mới về (cùng luật cap_nhat).

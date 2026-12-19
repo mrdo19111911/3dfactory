@@ -1,0 +1,7 @@
+T3b xong (xem trước Tách).
+Tệp: crates/xuong-app/src/tach_xem_canh.rs (viết thật), canh.rs (gọi xt.cap_nhat sau chia.cap_nhat; canh() chọn xt→lpt→chia→thường; 300 dòng), tests/tach_xem_truoc.rs (mới). ung_dung_xem.rs: đã đúng T-5, không sửa.
+Thiết kế: mỗi lưới được chia → tối đa 2 lưới con (không vượt = vật liệu thường, vượt = cam TACH_MAU) chép đỉnh từ lưới gốc. Kéo ngưỡng chỉ gọi vuot(); lưới con chỉ dựng lại khi mặt nạ vượt đổi (không đổi thì không tải gì).
+Lưới chuyển động: giống ChiaCanh — vị trí đổi cùng id chỉ ghi_dinh các lưới con; so_do_tach chạy lại khi id đổi, hoặc vị trí đổi rồi yên CHIA_NHO_YEN_KHUNG (12) khung, và không hoan (hoan → giữ số đo cũ, chưa có số đo thì vẽ lưới gốc).
+Không bat() → trả hết lưới con cho bv, vat rỗng, không tốn việc.
+Test (5): popup đóng cảnh y cũ + không đụng bv; nháp≠ap: so_vuot=Some(n>0), tổng tam giác cam = n = tổng so_do_tach.vuot, du_an/lịch sử/chia không đổi; đóng popup trả bộ đệm + cảnh như cũ; nâng ngưỡng không tăng, quay lại ngưỡng cũ ra số cũ; nháp==ap không xem trước (dùng Lenh::DatTach của T3a, đã chạy được). Kết quả: 5/5 qua. cargo check xuong-app sạch ở tệp của tôi.
+Lưu ý: so_do_tach của T1 đã là bản thật lúc chạy (số đếm giảm theo ngưỡng). Chưa kiểm hiệu năng trên lưới 100k+ tam giác thật; mỗi lần mặt nạ đổi chép đỉnh 2 lần (API BoVe không có ghi chỉ số).

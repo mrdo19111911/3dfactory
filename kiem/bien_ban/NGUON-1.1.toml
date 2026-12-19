@@ -1,0 +1,37 @@
+id = "NGUON-1.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-npz  (chạy từ D:\\single-person-v4\\xuong)",
+  "cargo clippy -p xuong-npz --all-targets -- -D warnings",
+  "python sinh.py (numpy 2.5.5, OPENBLAS_NUM_THREADS=1) → thu_stored.npz, thu_nen.npz + npy hỏng, trong scratchpad",
+  "crate thử ngoài workspace scratchpad\\kiem_npz (path → xuong-npz, CARGO_TARGET_DIR=xuong\\target): kiem-npz-thu npz|npy",
+  "python so.py: so khoá/shape/số phần tử/tổng/giá trị đầu-cuối Rust với numpy",
+]
+
+ly_do = "15 test qua, clippy sạch. Đối chiếu độc lập với numpy 2.5.5 thật (file sinh riêng, cả savez lẫn savez_compressed): 18/18 khoá khớp shape, số phần tử, tổng (nguyên bằng tuyệt đối, thực lệch ≤ 7,4e-15 tương đối), giá trị đầu/cuối; đủ 10 dtype yêu cầu (bool, i1, u1, u2, i4, u4, i8, f4, f8, <U) + i2, u8, |S; mảng 0 chiều và mảng rỗng (0,3)/(5,0) đúng; <U là UTF-32LE, cắt NUL cuối, chuỗi tiếng Việt có dấu khớp. '>f8', fortran_order=True, header hỏng (magic, cắt ngắn, thiếu khoá, thiếu byte dữ liệu) đều trả LoiNpz có thông báo rõ tên. lib.rs chỉ //! + khai báo module; file ≤ 181 dòng, hàm ≤ 35 dòng; tên không dấu, chú thích tiếng Việt có dấu; không todo!/unsafe."
+loi = []
+ghi_chu = "(1) lib.rs có `mod giai_ma;` (module riêng, không pub) — vẫn chỉ là khai báo module, không logic; KIEN_TRUC §3 ghi 'pub mod', coi là chấp nhận được. (2) KIEN_TRUC §3 nói kieu.rs chứa toàn bộ interface công khai, nhưng `HeaderNpy` nằm ở npy.rs và `Npz` ở npz.rs — khuyến nghị chuyển sang kieu.rs ở vòng sau (không thuộc tiêu chuẩn pass của mục). (3) u1/i2/u2 gộp vào I32, u4/u8 vào I64 (u8 > i64::MAX → lỗi) — đúng như tài liệu trong kieu.rs. (4) bool giá trị khác 0/1 được đọc là true (numpy cũng vậy)."
+
+[so_do]
+test_khu_hoi = "5 passed; 0 failed"
+test_npy_tu_dung = "8 passed; 0 failed"
+test_numpy_that = "2 passed; 0 failed; 1 ignored"
+tong_test_qua = 15
+clippy = "0 cảnh báo mã (chỉ cảnh báo manifest xuong-nguon của Cargo gốc)"
+dtype_doi_chieu_numpy = ["bool", "i1", "u1", "i2", "u2", "i4", "u4", "i8", "u8 (tới 2^63-1)", "f4", "f8", "<U17 tiếng Việt có dấu", "<U 0 chiều", "|S3"]
+so_khoa_thu = 18
+khoa_lech_stored = 0
+khoa_lech_deflate = 0
+lech_tuong_doi_tong_thuc_max = 7.4e-15
+mang_rong = "(0,3) f8 và (5,0) i4: shape đúng, 0 phần tử"
+mang_0_chieu = "f8 3.25, i8 -9, <U 'xin chào thế giới': hinh = [] , 1 phần tử"
+loi_big_endian = "dtype '>f8' không hỗ trợ: byte order big-endian (>) không hỗ trợ, chỉ đọc little-endian (<)"
+big_endian_1_byte = "'>i1' đọc được (đúng: 1 byte không có thứ tự byte)"
+loi_fortran = "mảng lưu theo thứ tự Fortran (fortran_order: True) không hỗ trợ"
+loi_header = ["thiếu chữ ký \\x93NUMPY ở đầu", "header dài 118 byte vượt quá file 40 byte", "thiếu khoá 'shape'", "dữ liệu npy cần 40 byte nhưng có 37 byte"]
+loi_dtype_khac = ["'<c16' loại/kích thước này không hỗ trợ", "'<f2' không hỗ trợ", "structured '[...]' không hỗ trợ"]
+file_dai_nhat = "src/kieu.rs 181 dòng"
+ham_dai_nhat = "giai_ma::giai_ma 35 dòng"

@@ -1,0 +1,23 @@
+id = "DA-3.13"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-do-da --no-fail-fast  (chạy từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot2 -- --nocapture"
+
+[so_do]
+test_kiem_doc_lap = "test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.35s (kiem_da_3_dot2.rs)"
+tep_kiem = "tests/kiem_dot2/tu_the.rs"
+goc_do_lai = "FK tự viết từ cuc_bo: khuỷu 45/70/90/120/140, gối 120, háng 90/120, ngồi xổm/ngồi, vai 90/150 (cả chia đòn), A 45, T 90, giơ 160, cổ 40 (cổ 20), vặn thân +-45, vặn cẳng tay 90, nắm tay (80/95/65 và 20/35/45), cúi 40 + quay 70: lệch lớn nhất 0.0000 độ (<= 0,5)"
+truc_khuyu = "trục xoay thật của khuỷu/gối (trái, phải) lệch cross(trên, dưới) lúc nghỉ và lệch khop_tn: 0.0000 độ (<= 1)"
+golden_17 = "17 tư thế KhongChiaDon so lbs_antonia the_gioi: lệch vị trí <= 1.83e-7 m, lệch xoay 0.0000 độ (vai_90/150 trùng)"
+guong = "khung gương, 21 tư thế đối xứng: lệch vị trí T/P 1.58e-7 m"
+loi = "tên lạ -> TenLa, thiếu Neck -> ThieuXuong, khuỷu không cha -> KhongCoCha; tất định; bo_17/bo_6_toc đúng tên, 54 xương, vai chia đòn làm xương đòn xoay"
+file = "tu_the_chuan.rs 297 dòng (< 300, hơi sát), hàm dài nhất 61 dòng; kieu.rs 151, gia.rs 181"
+
+ly_do = "Đạt cả ba tiêu chuẩn (góc, trục, trùng golden vai). Luật: file < 300 dòng, hàm < 100 dòng, không unsafe, không todo!/unimplemented! trong phần mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "gia::ONG_GAP_90_XUYEN = 53 lệch cap_tu_xuyen (51) và 02_da.md (56) — xem DA-3.8.",
+  "tests/tu_the_chuan.rs của tác giả có chỗ let Some(..) else { return } khi thiếu golden: test qua rỗng, nên đổi thành panic.",
+  "tu_the_chuan.rs 297 dòng sát trần 300 (mục tiêu 200): nên tách trước khi thêm tư thế.",
+]

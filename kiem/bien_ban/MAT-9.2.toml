@@ -1,0 +1,155 @@
+id = "MAT-9.2"
+vong = 3
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "nen_canh.rs 208 dòng (cảnh báo > 200), hàm <= 33 dòng; 0 cấp phát ở vòng nóng; gop trả Err thay vì số 0 lặng lẽ; thiếu yêu cầu sang miền dùng nó (xem điểm nên sửa)."
+ngay = "2026-12-11"
+nguoi_kiem = "dot13 (ban chep 2026-12-11 18:28; scratchpad/kiem_dot13/ws)"
+ghi_chu = '''
+ĐẠT (vòng 3). Theo quyết định 2026-12-11 lần 2, thứ app xuất = 8 hệ số vùng NenVung::do_dam. Người kiểm đo lại bằng 3 bộ riêng (kiem12_92a/92c/92d, sửa lại cho gop trả Result): p95 do_dam 0,0178 ms (nóng) / 0,0216 (nguội, xoay 52 tư thế, 22 MB) / 0,0183 (ngay sau BoTron::chay) so ngưỡng 0,3 ms: dư 14x (tác giả 0,064 ms lúc máy bận). Nén 20 % -> 1,0 (0,999999–1,000000), giãn -> 0 chính xác, lệch tham chiếu f64 <= 5,2e-6; mặt thật 36 030 đỉnh: nén 20 % -> 8 vùng đều 1,0, giãn 20 % và nghỉ -> 0; 0 cấp phát trong 2000 do_dam và 2000 tinh+gop; gop sai độ dài (0, 1, 35, 37, 100) trả Err; hai lần chạy bit-giống.
+Xác nhận lại đợt 17 (không vòng mới): nen_canh_that 1 passed: NenVung::do_dam 2080 khung trung vị 0,0186 / p95 0,0333 / max 0,0632 ms (<= 0,3); dữ liệu nguội p95 0,0550 ms; bản đồ đủ mọi đỉnh (chỉ in) p95 0,455 ms.
+Xác nhận lại đợt 18 (không vòng mới; lượt test chung scratchpad/test_dot18 + do_mat, bản chép 2026-12-12 10:23): nen_canh_that xanh: p95 0,0518 ms (do_mat) / 0,0605 ms (lượt test), thứ app xuất (do_dam) p95 0,0794-0,0855 ms (<= 0,3); đợt 17: 0,0333.
+'''
+tieu_chi = "04_mat.md dòng MAT-9.2 (lời sửa 2026-12-11 lần 2): lưới giả nén 20 % -> 1,0; giãn -> 0; (bỏ ngưỡng tương quan 0,8); <= 0,3 ms/khung, chấm p95 trên thứ app xuất ra = 8 hệ số vùng NenVung::do_dam; bản đồ từng đỉnh chỉ in; việc nối vào app ghi thành yêu cầu sang miền dùng nó, không chặn 9.2."
+ly_do = """
+ĐẠT. Mọi ý đo được đạt: p95 8 vùng 0,0178 / 0,0216 / 0,0183 ms (trung vị 0,0175 / 0,0185 / 0,0181); bản đồ đủ mọi đỉnh (36 030 đỉnh, chỉ in): p95 0,271 / 0,336 / 0,274 ms (không chặn, theo lời). Test gốc nen_canh_that của tác giả: đạt trong lượt test chung (p95 0,0641 ms, trung vị 0,0482, max 0,5087 ms trên 2080 khung; 8 vùng, Pearson 0,430 chỉ in). 9.1 (UV giả) không đổi.
+Việc nối vào app: lời đòi 'ghi thành yêu cầu sang miền dùng nó'; thư mục ke_hoach/yeu_cau/ chưa có file nào về nếp/do_dam (chỉ có dòng quyết định trong mat.md) nên phần giấy tờ này chưa làm; không chặn 9.2 theo lời.
+"""
+diem_chan = [
+]
+diem_nen_sua = [
+  "Viết yêu cầu MAT -> miền xuất/xem (vd ke_hoach/yeu_cau/mat_gui_xuat.md): nối nep()/NenVung::do_dam 8 hệ số vùng vào đường xuất/khung hình, cần UV da thật.",
+  "nen_canh.rs 208 dòng: nên tách dưới 200.",
+]
+diem_cho_nguoi_dung = [
+]
+lenh = "XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 CARGO_TARGET_DIR=scratchpad/kiem_dot13/tgt cargo test -p <crate> --offline --release --test <ten> -- --nocapture (bản chép scratchpad/kiem_dot13/ws, 18:28). Mã đo riêng: xuong-mat-nep/tests/kiem12_92a.rs, kiem12_92c.rs, kiem12_92d.rs (đã sửa .gop(..).unwrap() và kiểm Err độ dài sai)."
+bao_cao_chi_tiet = "scratchpad/kiem_dot13/ (log k_b1_new.log, k_b1_old.log, k_92_*.log, k_ma.log, k_cong.log)"
+
+[so_do]
+p95_8_vung_ms = "0,0178 nóng / 0,0216 nguội / 0,0183 sau BoTron::chay (<= 0,3)"
+trung_vi_8_vung_ms = "0,0175 / 0,0185 / 0,0181"
+p95_moi_dinh_ms_chi_in = "0,271 / 0,336 / 0,274"
+nen_20_phan_tram = "0,999999–1,0; giãn -> 0 chính xác; lệch f64 <= 5,2e-6; mặt thật 8 vùng = 1,0"
+cap_phat_vong_nong = "0 / 2000 do_dam; 0 / 2000 tinh+gop"
+gop_sai_do_dai = "Err ở độ dài 0, 1, 35, 37, 100"
+test_tac_gia = "nen_canh_that đạt; p95 0,0641 ms; lib 18/0"
+
+[vong_2]
+id = "MAT-9.2"
+vong = 2
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "dot12 (ban chep 2026-12-11 16:59; scratchpad/kiem_dot12/ws)"
+ghi_chu = """
+TRƯỢT: chưa kết luận: "thứ app thật sự xuất ra" chưa tồn tại. Mọi ý đo được đều ĐẠT: nén 20 % -> 1,0 (0,999998-1,000000; lưới phẳng, cầu và mặt thật 36 030 đỉnh; 10 % -> 0,5; 30 %/50 % -> 1,0), giãn và nghỉ -> 0 chính xác, đỉnh biên/góc 1,0, tịnh tiến/xoay thuần 0; p95 do_dam 8 vùng nóng 0,052 ms (0,0517-0,0529), nguội 0,074-0,124 (số tác giả 0,018/0,0205 ở máy rảnh; người kiểm đo khi máy bận, cao ~2,5x), dư >= 5,7x so 0,3 ms; nhưng tính MỌI đỉnh 0,49-0,61 ms nóng (vượt 0,3). Không crate nào ngoài xuong-mat-nep gọi NenVung/do_dam/gop/nep; xuất 8 hệ số vùng là GIẢ ĐỊNH chưa nối vào đường xuất.
+
+"""
+tieu_chi = """
+MAT-9.2 đúng lời (04_mat.md dòng 146): lưới giả nén 20 % -> 1,0; giãn -> 0; (bỏ ngưỡng tương quan); <= 0,3 ms/khung, chấm p95 trên thứ app thật sự xuất ra.
+
+"""
+ly_do = """
+KẾT LUẬN VÒNG 2: TRƯỢT (chưa kết luận: thứ xuất ra chưa tồn tại, chưa chốt 8 số hay từng đỉnh; theo luật "không kết luận được thì trượt"). Báo cáo đầy đủ: scratchpad/kiem_dot12/rep_c.md.
+Thời gian p95 (release, 3 tiến trình, 10 000 mẫu/dòng): do_dam 8 vùng nóng 0,052; nguội 0,074-0,124; sau BoTron::chay 0,051-0,055. Mọi đỉnh (36 030): nóng 0,49-0,61; nguội 0,58-0,81; sau BoTron 0,44-0,48 => 8 vùng đạt, mọi đỉnh vượt 1,6-2,7x.
+Tìm gọi: không crate nào ngoài xuong-mat-nep gọi NenVung, do_dam, gop, nep; không crate nào ngoài miền MAT phụ thuộc xuong-mat* (xuong-app, -xuat, -xuat-web, -xem, -glb); các NenVung trong xuong-mat-vung là kiểu khác cùng tên; UV da thật chưa có (test dùng UV giả); codex_tu_van.md A5 và CAU_HOI.md Q17 chưa chốt thứ xuất là 8 số hay từng đỉnh.
+gop: NaN -> 0 (một đỉnh NaN làm cả vùng ra 0); +inf -> 1, -inf -> 0; luôn trong [0,1]; gop với độ dài nen sai trả [0;8] lặng lẽ (không Err; do_dam thì Err đúng); không panic ở ca nào; 0 cấp phát trong 2000 x do_dam và 2000 x (tinh + gop); tất định (52 tư thế mặt thật bit-giống).
+Mã: file <= 209 dòng, hàm dài nhất 33, lib.rs chỉ mod + pub use, không unsafe/todo!/unwrap/expect ngoài test; lib 18 passed, nen_canh_that 1 passed.
+
+"""
+diem_chan = [
+  "Thứ app thật sự xuất ra chưa tồn tại (chưa ai gọi nep()); 0,3 ms đạt nếu là 8 hệ số vùng (dư 5,7x), vượt nếu mọi đỉnh (1,6-2,7x).",
+]
+diem_nen_sua = [
+  "gop trả Err (hoặc ít nhất báo) khi độ dài nen sai thay vì [0;8] lặng lẽ.",
+]
+diem_cho_nguoi_dung = [
+  "Thứ app xuất ra là 8 hệ số vùng hay bản đồ nén theo từng đỉnh? (8 số: 9.2 đạt, không cần sửa mã; từng đỉnh: trượt 0,3 ms)",
+]
+lenh = """
+Bản chép 2026-12-11 16:59 (scratchpad/kiem_dot12/ws); CARGO_TARGET_DIR=scratchpad/kiem_dot12/tgt_{a,b,c}; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten>. Mã đo riêng: xuong-mat-vung/tests/kiem12_*.rs (5.6, 5.7, 5.5), xuong-mat-xuong/tests/kiem12_b1.rs (4.1, 7.3), xuong-mat-khop/tests/kiem12_* và xuong-mat-nep/tests/kiem12_* (7.2, 9.2).
+
+"""
+bao_cao_chi_tiet = "scratchpad/kiem_dot12/rep_c.md"
+
+[vong_1]
+id = "MAT-9.2"
+vong = 1
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-11"
+ghi_chu = "TRƯỢT ở ý 'tương quan với trọng số theo núm ≥ 0,8 trên 52 núm': Pearson 0,435 theo cách dùng tạm (tái lập đúng số tác giả), và KHÔNG cách hiểu nào / UV giả nào / thước nén nào tôi thử đạt 0,8 (cao nhất 0,579 khi dò 625 phép co dãn/dịch UV; theo từng núm trung bình 0,64–0,70 chỉ 10–12/19 núm ≥ 0,8). Hai ý còn lại ĐẠT: nén 20 % → 1,0 (0,999999–1,0), giãn → 0 đúng; ≤ 0,3 ms đạt khi tính 8 vùng (0,017 ms), chỉ đạt gần ngưỡng khi tính bản đồ mọi đỉnh (0,258 nóng / 0,32 nguội, p95 0,29–0,50 vượt). Một ý trượt thì mục trượt. Đo trên BẢN CHÉP chép lúc 02:31 ngày 2026-12-11 (đầu đợt 11). Kết luận PHỤ THUỘC: (1) 'trọng số theo núm' là bảng 9.1 do tác giả TỰ ƯỚC LƯỢNG (trong_so_nep.rs: 'chưa hiệu chỉnh'), không phải chuẩn ngoài; nếu bảng bị sửa theo rig thì số có thể đổi. (2) UV da là UV giả; tôi không có UV thật nên không loại được hẳn UV là nguyên nhân phần nhỏ. (3) '≤ 0,3 ms' đạt với 8 vùng, không đạt chắc với mọi đỉnh nguội."
+tieu_chi = "04_mat.md dòng MAT-9.2, đúng lời: 'lưới giả nén 20 % → 1,0; giãn → 0; tương quan với trọng số theo núm ≥ 0,8 trên 52 núm; ≤ 0,3 ms/khung'. Tương quan đo: Pearson 52 núm × 8 vùng (cách dùng tạm của tác giả) + Spearman + chỉ 19 núm trong bảng + từng vùng + từng núm + tổng mỗi núm + không UV. Thời gian: NenVung::do_dam (8 vùng) và bản đồ mọi đỉnh, nóng/nguội/sau BoTron::chay, trung vị và p95."
+ly_do = """
+KẾT LUẬN: TRƯỢT (một ý trượt thì mục trượt; không nới ngưỡng). Mã đo riêng: scratchpad/kiem_dot11/ws/crates/xuong-mat-nep/tests/kiem11_92a.rs (độ nén tham chiếu, đầu vào xấu, tất định), kiem11_92b.rs (tương quan), kiem11_92c.rs (thời gian). Chỉ dùng API công khai; độ nén mỗi đỉnh trong kiem11_92b do tôi tự viết (f64), lệch NenVung của tác giả tối đa 2,7e-6.
+
+(a) NÉN 20 % → 1,0; GIÃN → 0 — ĐẠT. Tham chiếu của tôi (mỗi cạnh clamp((1 − L/L0)/0,2), đỉnh = trung bình cạnh kề, f64) trên lưới phẳng 12x12 và lưới cầu 14x14, f = 1,1 … 0,5: lệch lib tối đa 5,2e-6. f ≥ 1 → đúng 0,0 cả hai lưới; f = 0,99 → 0,04999; 0,95 → 0,24999; 0,90 → 0,49999; 0,81 → 0,94999; f = 0,80 → min 0,999999 (không đúng 1,000000 vì vùng chết 1e-6 + làm tròn f32; trong dung sai 1e-4 của tác giả); f ≤ 0,79 → 1,0 đúng. Đơn điệu không giảm theo độ nén: đúng ở mọi bước (assert trong k92a_tham_chieu_va_don_dieu). Lưới méo ngẫu nhiên (cầu 16x16): lệch tham chiếu 4,2e-6.
+
+(b) TƯƠNG QUAN — TRƯỢT. Mặt phim thật (36 030 đỉnh, 77 732 cạnh duy nhất, 52 núm ở w = 1 từng núm một, A = nep(w, None) 8 vùng, B = độ nén gộp 8 vùng; UV giả của tác giả 9 012 đỉnh):
+- Pearson 52x8 = 0,435 (tác giả 0,435: TÁI LẬP); Spearman 0,391 (tác giả 0,391).
+- Chỉ 19 núm có trong bảng 9.1: Pearson 0,473, Spearman 0,622.
+- Tổng mỗi núm (52 điểm): Pearson 0,572; chỉ 19 núm bảng 0,623. KHÔNG UV (nén trung bình toàn mặt trước vs tổng bảng mỗi núm): 0,114 (Spearman −0,019).
+- Từng vùng (tương quan theo 52 núm): trán 0,813, giữa mày 0,458, đuôi mắt L 0,082, đuôi mắt R 0,083, sống mũi 0,279, rãnh mũi–má L 0,858, R 0,839, cằm −0,099 (tác giả: giống hệt). Chỉ 3/8 vùng ≥ 0,8.
+- Từng núm (tương quan giữa 8 vùng trong một núm, 19 núm): trung bình 0,641, ≥ 0,8 ở 10/19 núm.
+- Thang nén khác (0,05 / 0,1 / 0,4 thay 0,2): Pearson 0,418 / 0,433 / 0,425; thước diện tích tam giác 0,369. Không nhích.
+- w ngẫu nhiên thưa 60 khung: Pearson 0,337, Spearman 0,345.
+Không cách hiểu nào đạt 0,8.
+
+(c) NGUYÊN NHÂN thấp tương quan. Thước nén (cạnh 3D nghỉ vs biến dạng) KHÔNG qua UV; UV chỉ chọn vùng để lấy trung bình. Số liệu:
+- UV giả có sai vùng: MỘT PHẦN NHỎ. Tâm mặt nạ đuôi mắt L = (0,67; 0,26) đúng chỗ mốc khoe_mat_ngoai_t (0,670; 0,269) trong UV giả, nhưng nén của eyeSquintLeft tập trung ở mi dưới giữa (25/40 đỉnh nén nhất gần mi_duoi_giua_t, UV (0,600; 0,284): du/bán trục = 0,07/0,05 = 1,4 → NGOÀI mặt nạ) và khoé mắt ngoài (11/40). Chuyển UV theo 3 mốc dọc + bề ngang mắt: vùng đuôi mắt L khi eyeSquintLeft = 1 từ 0,044 lên 0,099 (bảng đòi 0,8) và Pearson từng vùng đuôi mắt chỉ lên 0,175/0,223; tổng 52x8 0,415 (không tốt hơn). Dò 625 phép co dãn/dịch quanh UV giả: tốt nhất 0,579 (su 1,4, dv −0,03), vẫn < 0,8 và Spearman còn 0,315. Nên UV giả KHÔNG phải nguyên nhân chính.
+- Do bảng 9.1 (tự ước lượng giải phẫu, ghi rõ 'chưa hiệu chỉnh'): đòi 0,8 cho eyeSquint → đuôi mắt, 1,0 cho mouthSmile → rãnh mũi–má, 1,0 cho mouthShrugLower → cằm, 1,0 browInnerUp → trán. Rig thật cho (x100, A → B): eyeSquint 80 → 4; mouthSmile rãnh 100 → 27/22; mouthShrugLower cằm 100 → 0 (!); browInnerUp trán 100 → 9 (và giữa mày 25 mà bảng đặt 0); browDown giữa mày 60 → 15/7; cheekSquint 60 → 0. Ngược lại jawOpen/Funnel/Pucker/Left/Right cho nén ở cằm (6–8) và rãnh mũi–má (3–4) nhưng bảng đặt 0.
+- Do rig không tạo nén thật: một phần. Rig có nén thật (50/52 núm có đỉnh nén > 5 %, 42/52 > 50 %) nhưng sống cục bộ, nhỏ, nằm ngoài chỗ bảng đoán, và một vài núm bảng đòi (mouthShrugLower → cằm, cheekSquint → đuôi mắt) gần như không nén ở vùng đó.
+=> Nguyên nhân chính: bảng 9.1 và độ lớn nén thật của rig không khớp nhau; sửa bảng hoặc đo lại bảng từ rig sẽ làm tương quan tăng, nhưng đó là đổi bảng 9.1, ngoài MAT-9.2 và không làm trong vòng này.
+
+(d) ≤ 0,3 ms/khung. Mỗi dòng: 5 lần chạy, tổng 10 000 mẫu (sau BoTron::chay: 2 500), release workspace opt-level "s":
+- NenVung::do_dam (8 vùng, 2 489 cạnh): nóng trung vị 0,0173 ms (p95 0,034), nguội (xoay 52 tư thế, 22 MB) 0,0183 (p95 0,026), sau BoTron::chay 0,0179 (p95 0,020). ĐẠT chắc (~17x dưới ngưỡng).
+- Bản đồ ĐỦ MỌI ĐỈNH (77 732 cạnh): tinh+gop nóng trung vị 0,257 ms (p95 0,292; max 3,66 lần đầu), nguội 0,320 (p95 0,504), sau BoTron::chay 0,258 (p95 0,338). Trung vị nóng đạt, nguội VƯỢT 0,3; p95 vượt ở nguội và sau chay. Chỉ tinh (không gop) 0,257.
+- Cách hiểu hợp lý nhất: 'mỗi khung' của app = chỉ cần độ nén 8 vùng để trộn vào nep() → NenVung (0,018 ms). Nếu phải tính bản đồ mọi đỉnh mỗi khung (vd nướng ảnh nếp toàn mặt) thì không đảm bảo ≤ 0,3 ms (phụ thuộc bộ nhớ nóng/nguội).
+- opt-level: thử opt-level = 3 (bản chép Cargo.toml riêng, target riêng): NenVung 0,0115 (nóng) / 0,0123 (nguội); bản đồ mọi đỉnh KHÔNG nhanh hơn (0,258 nóng, 0,326 nguội, 0,284 sau chay) => 'opt-level = s' không làm chậm số 0,3 ms của bản đồ mọi đỉnh (bị chặn bởi bộ nhớ/sqrt), chỉ làm 8 vùng chậm hơn ~1,5 lần (vẫn đạt rất xa). Ghi chú: BoTron::chay một mình 0,029 ms.
+- Test tác giả nen_canh_that đỏ ở assert tương quan (dòng 142) nên assert thời gian (dòng 144) chưa chạy; số thời gian in ra trước đó: 0,0180 ms (p95 0,0197), bản đồ đủ 0,2557 / nguội 0,3190 (p95 0,5103) — trùng số tác giả.
+
+(e) ĐẦU VÀO XẤU (k92a_dau_vao_xau, pass): số đỉnh lệch → Err(SaiSoDinh) (tinh) / do_nen_canh trả 0; NaN, ±inf, 1e30 ở bien[7] → mọi đầu ra hữu hạn ∈ [0,1], đỉnh 7 = 0; NaN/inf ở nghi → cạnh bị bỏ, hữu hạn; đỉnh trùng (L0 = 0) và L0 = 1e-19 (1/L0² tràn) → hữu hạn ∈ [0,1], không panic; tam giác chỉ số ngoài phạm vi / u32::MAX / suy biến [3,3,4] / rỗng / lưới rỗng → không panic; NenVung::moi với uv NaN → 0 cạnh, do_dam toàn 0; uv ngắn → Err; do_dam đầu vào có NaN → hữu hạn; do_dam số đỉnh lệch → Err. Một chỗ cần biết: VungDinh::gop (công khai) với nen = NaN trả NaN ở 4 vùng (clamp không bắt NaN); đường chạy chính không bị vì tinh không bao giờ xuất NaN, và nep() đổi NaN thành 0 — nên không chặn.
+
+(f) TẤT ĐỊNH — ĐẠT: do_nen_canh hai lần cùng đầu vào: bit giống; NenVung 52 tư thế hai lần: bit giống. Đánh số lại đỉnh theo hoán vị ngẫu nhiên: lệch tối đa 6e-8 (khác thứ tự cộng f32), không bit-giống nhưng không có nghĩa là lỗi.
+
+(g) CHẠY LẠI TEST: lib xuong-mat-nep 18 passed / 0 failed (gồm test MAT-9.1: trong_so_nep 6, vung_nep 3, vung_dinh 2, nen_canh 4, nen_vung 1, gia 1, kieu 1). Test nen_canh_that: 1 FAILED (assert tương quan tại tests/nen_canh_that.rs:142: 'tương quan 0.435 < 0.8'), đúng như tác giả báo. Không có test đỏ khác. Test của tôi: kiem11_92a 4 passed, kiem11_92b 2 passed (chỉ in số, không assert ≥ 0,8), kiem11_92c 1 passed.
+
+(h) CHẤT LƯỢNG CODE — ĐẠT: nen_canh.rs 208, nen_vung.rs 73, vung_dinh.rs 111, vung_nep.rs 108, trong_so_nep.rs 144, gia.rs 34, kieu.rs 45, lib.rs 15 (≤ 300); tests nen_canh_that.rs 146, do_nen/mod.rs 67; hàm dài nhất (moi_chon) ~35 dòng; lib.rs chỉ mod + pub use; 0 unsafe / todo! / expect / panic! ngoài khối test (mọi unwrap nằm trong #[cfg(test)]); không có chỉ số đỉnh riêng nhân vật; bảng mặt nạ trong vung_nep.rs là hằng UV giả (đã ghi 'DỮ LIỆU GIẢ'), không phải chỉ số đỉnh. Tồn tại: VungDinh::gop không bắt NaN (chỉ khi gọi riêng); BoNenCanh::moi_chon cấp phát Vec<u64> tạm cỡ 3 x số tam giác lúc dựng (một lần).
+
+"""
+diem_chan = [
+  "Tương quan với trọng số theo núm: Pearson 0,435 < 0,8 (Spearman 0,391; từng vùng: đuôi mắt 0,08, sống mũi 0,28, giữa mày 0,46, cằm −0,10); không cách hiểu/UV/thước nào lên 0,8 (cao nhất 0,579).",
+]
+diem_nen_sua = [
+  "Hiệu chỉnh bảng 9.1 (trong_so_nep.rs::bang_nua) theo độ nén thật của rig (xem ly_do (c): eyeSquint → đuôi mắt đòi 0,8 mà rig chỉ nén 0,04; mouthShrugLower → cằm đòi 1,0 mà rig nén 0; browInnerUp lái cả giữa mày mà bảng ghi 0) HOẶC đổi cách nghiệm thu (xem câu chờ quyết) — không nới ngưỡng 0,8.",
+  "Mặt nạ vùng đuôi mắt: nén của eyeSquint nằm ở mi dưới giữa (UV giả (0,60; 0,28)), ngoài mặt nạ tâm (0,67; 0,26) bán trục 0,05; khi có UV da thật cần đặt lại mặt nạ DuoiMat trùm cả mi dưới.",
+  "VungDinh::gop nên kẹp NaN (is_nan → 0) để công khai an toàn khi gọi riêng; hiện NaN lan ra 4 vùng.",
+  "Nếu cần bản đồ nén mọi đỉnh mỗi khung (nướng ảnh nếp) thì phải tối ưu thêm hoặc cache: nguội 0,32 ms, p95 0,5 ms vượt 0,3 ms; còn 8 vùng chỉ 0,018 ms.",
+  "Test nen_canh_that nên tách: assert thời gian chạy trước assert tương quan (hiện đỏ ở tương quan nên không bao giờ chạy tới thời gian) và in rõ cả Pearson theo núm.",
+]
+diem_cho_nguoi_dung = [
+  "'Tương quan với trọng số theo núm ≥ 0,8 trên 52 núm' hiểu thế nào: Pearson 52 núm x 8 vùng (0,435), từng vùng theo 52 núm (3/8 vùng ≥ 0,8), hay từng núm giữa 8 vùng (trung bình 0,64, 10/19 ≥ 0,8)? Dù cách nào cũng chưa đạt 0,8 theo ĐÚNG LỜI; chỉ cần quyết nếu muốn đổi tiêu chuẩn.",
+  "Bảng 9.1 là ước lượng của tác giả (chưa hiệu chỉnh): có nên đo lại bảng từ rig (đổi tiêu chuẩn 9.1) để tương quan có nghĩa, hay giữ bảng giải phẫu và coi rig phải sửa cho nén đúng chỗ (việc của miền rig)?",
+  "'≤ 0,3 ms/khung' tính 8 vùng (NenVung, 0,018 ms, đạt chắc) hay bản đồ mọi đỉnh (0,26 nóng / 0,32 nguội, không chắc đạt)? Đề nghị: ghi rõ vào 04_mat.md là 8 vùng.",
+  "Có chấp nhận dùng UV giả để nghiệm thu không (không có UV da thật trong dữ liệu vàng); nếu có UV thật thì đo lại tương quan.",
+]
+lenh = [
+  "cd scratchpad/kiem_dot11/ws && CARGO_TARGET_DIR=../tgt XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-nep --offline --release --test kiem11_92a -- --nocapture --test-threads=1",
+  "... --test kiem11_92b -- --nocapture --test-threads=1 (log: scratchpad/kiem_dot11/b.log, b2.log)",
+  "... --test kiem11_92c -- --nocapture --test-threads=1 (log: c.log; opt-level 3: sed opt-level trong Cargo.toml nháp, CARGO_TARGET_DIR=../tgt_o3 K92_OPT=3, log c3.log)",
+  "cargo test -p xuong-mat-nep --offline --release --lib (g1.log: 18 passed); --test nen_canh_that (g2.log: 1 failed ở dòng 142)",
+]
+
+[vong_1.so_do]
+nen_20 = "0,999999-1,0 (f=0,80); f<=0,79 -> 1,0; f>=1 -> 0,0; lệch tham chiếu f64 <= 5,2e-6; đơn điệu đúng"
+tuong_quan_pearson_52x8 = "0,435 (tác giả 0,435); Spearman 0,391; 19 núm bảng: 0,473 / 0,622; tổng mỗi núm 0,572; không UV 0,114; từng núm TB 0,641 (10/19 >= 0,8)"
+tuong_quan_tung_vung = "tran 0,813; giua_may 0,458; duoi_mat 0,082/0,083; song_mui 0,279; ranh 0,858/0,839; cam -0,099"
+tuong_quan_bien_the = "thang nén 0,05/0,1/0,4: 0,418/0,433/0,425; diện tích tam giác 0,369; UV theo mốc 0,415; dò 625 UV tốt nhất 0,579; w ngẫu nhiên 0,337"
+thoi_gian_8_vung = "0,0173 nóng / 0,0183 nguội / 0,0179 sau chạy ms (p95 0,034/0,026/0,020); opt-level 3: 0,0115/0,0123"
+thoi_gian_moi_dinh = "0,257 nóng (p95 0,292) / 0,320 nguội (p95 0,504) / 0,258 sau chạy (p95 0,338) ms; opt-level 3: 0,258/0,326/0,284"
+dau_vao_xau = "không panic ở mọi ca thử; đầu ra hữu hạn ∈ [0,1]; gop(NaN) trả NaN 4 vùng (chỉ khi gọi riêng)"
+tat_dinh = "bit giống (lib và NenVung 52 tư thế); hoán vị đỉnh lệch 6e-8"
+test_tac_gia = "lib 18 passed; nen_canh_that 1 failed (tương quan 0,435 < 0,8, dòng 142)"

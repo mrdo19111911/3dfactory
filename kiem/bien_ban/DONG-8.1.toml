@@ -1,0 +1,213 @@
+id = "DONG-8.1"
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiem doc lap vong 3 - luot chot (khong phai tac gia). Vong 2 va vong 1 giu duoi [vong_2], [vong_1]; phan doi cach cham: DONG-8.1-cach-cham.toml."
+ly_do_ket_luan = "Vong 4 (de ban chan that 2D): do_dong_that ma 0 (7/7 PASS, BatBuoc co de); lech ngang ra ngoai de bi bat, thuoc khop so tu tinh; moi pha thu vong 2/3 van bi bat khi co de, khong ca nao de hon; BatBuoc + khong de -> thieu_de; de NaN -> FAIL; khung gia trung so. Khong lo loi that o tham so mac dinh; ton da khoa tran. Anh van cho nguoi dung duyet."
+nguoi_dung_duyet_anh = "cho nguoi dung"
+
+[vong_1]
+ket_luan = "dat"
+tom_tat = "Cong do_dong_that 7/7 PASS nhung kiem doc lap lo: ngoi khung that than giat (spine 32.8 -> 45.0 deg trong 1 khung, a_max 222) + trong tam sau got toi 70 mm (16/46 khung); antonia_e mac dinh thu_bien_do vuot goi 1.2 deg; chay ti_le_sai >= 1.5 vuot co chan 10-25.6 deg; dung_nghi tham so cuc vuot co chan 0.95-1.11 deg; do_dong_that loi ghi SVG khong doi ma thoat; ngoi lui_ti_le 8 vong khong bao."
+file_kiem = "tests/kiem_8_1.rs, kiem_8_1b.rs, kiem_8_1_chung/mod.rs"
+
+[vong_2]
+ket_luan = "truot"
+ly_do_ket_luan = "Cong ma 0 (do_dong_that 7/7 PASS, ca '-- 0'); pha thu (i)-(v) deu bi bat; NHUNG pha thu (vi) LOT: thuoc trong tam coi diem ti cao <= 10 mm la 'dang ti' nen chan nhac 8 mm + trong tam o giua hai chan doc 0 mm (that 104-196 mm ngoai de). Them: bien the hop le ngoi giu_lap=1 FAIL cong tt_ngoai_de o moi khung (giả + 3 khung that). Tham so mac dinh: khong lo loi that."
+nguoi_kiem = "agent kiem doc lap vong 2 (khong phai tac gia). Phan doi cach cham vong 1: DONG-8.1-cach-cham.toml (giu nguyen)."
+file_muc = ["xuong-dong-do/src/than_trong_tam.rs 261", "kieu.rs 79", "nguong.rs 67", "bao_cao.rs 99", "xuong-dong-tac/src/ngoi.rs 150", "ngoi/dung.rs 154", "ngoi/lam.rs 200", "ngoi/tam.rs 71", "quay_nguoi.rs 196", "quay_nguoi/lich.rs 137", "quay_nguoi/can_bang.rs 120", "di_bo/dat_nhanh.rs 155", "di_bo/kiem_trung_bit.rs 111", "chay/co_chan.rs 196", "thu_bien_do/ban_le.rs 121", "xuong-dong/src/gioi_han.rs", "examples/do_dong_that.rs 141"]
+file_kiem = ["crates/xuong-dong-tac/tests/kiem_8_1_v2.rs (pha thu cong, 7 test)", "kiem_8_1_v2b.rs (ngoi hinh hoc rieng + bang de Leva)", "kiem_8_1_v2c.rs (quay nguoi)", "kiem_8_1_v2_chung/mod.rs (IK dat lai chan, bao loi tu viet, trong tam theo khoang cham that)"]
+sua_test_vong_1 = "kiem_8_1.rs d_ngoi_gia_toc_gai_giat_than: khoa 108.09/1.56 (khung gia 'nhu cu') doi thanh bat bien a_max <= 108.09+0.05 va gai <= 4 (ngoi viet lai de sua loi vong 1; do moi 4.97 / 0.98). Khong doi kiem nao khac."
+lenh = [
+  "cargo test -p xuong-dong-tac --offline --test kiem_8_1_v2 --test kiem_8_1_v2b --test kiem_8_1_v2c --no-fail-fast -- --nocapture => v2: 5 ok, 2 DO (vi_thuoc_chan_nhac_duoi_10mm, v_b_chi_tieu_moi_tu_bao_nan); v2b: 3 ok; v2c: 3 ok",
+  "cargo test -p xuong-dong-tac --offline --test kiem_8_1 --test kiem_8_1b --test ngoi --test kiem_4_3 --test kiem_4_4 --test kiem_4_5 --test dang_ky --test chay --test kiem_4_2 --test kiem_3_1 --no-fail-fast => tat ca ok TRU kiem_8_1: c_bien_the (TON da biet, xem [ton]) va d_ngoi (tieu chi heuristic vong 1, xem [ghi_chu])",
+  "cargo test -p xuong-dong-tac --offline --lib kiem_trung_bit => 2 ok (khung gia 48 ca, khung that 12 ca trung bit)",
+  "cargo run -q -p xuong-dong-tac --offline --example do_dong => ma 0, 7/7 PASS",
+  "cargo run -q -p xuong-dong-tac --offline --example do_dong_that -- 0 => ma 0, 7/7 PASS",
+  "cargo run -q -p xuong-dong-tac --offline --example do_dong_that => ma 0, 7/7 PASS (chay lai cuoi de anh cho_duyet la ban ha tay 45)",
+]
+
+[vong_2.cong]
+khung_that_A45 = "di_bo a 48.23 gai 1.67 dx 0.571mm/0.130deg giat30 0.104; tho 0.04; thu_bien_do chim -35.156 (mien) giat30 2.822 (mien); dung_nghi tt_z 0 (tt_2d in 14.77); chay a 97.31 dx 0.786mm giat30 0.390; ngoi a 31.07 gai 1.43 giat30 0.900 tt_z 0; quay_nguoi a 29.45 gai 1.59 giat30 0.140 tt_2d 0. 7/7 PASS."
+khung_that_A0 = "7/7 PASS; ngoi a 24.57 gai 1.49 giat30 0.900."
+khung_gia = "7/7 PASS; ngoi a 4.97 gai 0.98 giat30 0.678 (vong 1: 108.09/1.56); di_bo 53.66/1.81, chay 93.39/1.93 (nhu vong 1)."
+
+[vong_2.pha_thu]
+i_than_nhay = "BAT: Spine them 33 deg tu nx/2 toi cham ghe -> giat30 33.15 (gia) / 33.45 (that), ly do giat_than (+gioi_han). 4/4 khung."
+ii_hong_lui_7cm = "BAT: Hips lui 7 cm o khung [0.4nx, nx), chan dat lai bang IK (truot 0.000) -> tt_z 62.7-63.1 mm, ly do tt_ngoai_de. 4/4 khung."
+iii_quay_bo_don = "BAT: Hips = giua hai co chan o khung mot chan (24 khung goc 90, 49 khung goc 180), chan dat lai IK -> tt_2d 117.4-117.7 (gia), 206.5-210.3 mm (that), ly do tt_ngoai_de_2d. 12/12 ca."
+iv_sat_nguong = "BAT: bac van toc 1.2 deg/khung@30 -> 1.200 FAIL; 0.8 -> 0.800 PASS. Chuyen dong tron (s5, A 35 deg, T 0.5 s): 0.859/0.884/0.893 o 24/30/60 fps (ly thuyet 0.898) PASS; A 50: 1.227/1.262/1.276 FAIL ca 3 fps -> quy doi fps dung (lech <= 4 %). Bac van toc (gia toc vo han) ti le fps: 36 deg/s doc 0.845 @24, 1.2 @30, 2.4 @60 (24 fps lot bac nay; chi ghi)."
+v_nan = "BAT o muc cong (5/5 ca FAIL qua gai/gioi_han/truot/chim). NHUNG rieng hai chi tieu moi KHONG bao NaN: Spine NaN -> giat30 0.225 (fold(0, f64::max) nuot NaN), tt_z 0 (max nuot NaN); Hips tinh_tien NaN -> khung bi dem la 'bay' (bo qua). Test v_b_chi_tieu_moi_tu_bao_nan DO."
+vi_thuoc_10mm = "LOT (CHE LOI): dung chan trai, chan phai nhac 8 mm, trong tam o giua: thuoc tt_2d 0.0 / tt_z 0.0; that (chi chan trai ti) 104.6 (gia), 196.3 (A45), 196.2 (A0), 193.9 mm (md45). Nhac 12 mm: tt_2d 104.6-196.4 (bat) nhung tt_z van 0 (truc z mu be ngang). Bo sinh hien tai KHONG loi dung: quay_nguoi co 8-14 khung chan vung thap <= 10 mm, trong tam ngoai chan tru luc do 0.000 mm (do theo khoang cham that)."
+
+[vong_2.ngoi]
+bang = "Do rieng (FK rieng, de Leva goc, de = khoang cham that, bo doan ti ghe): mac dinh ghe 0.45 | khung gia / A45 / A0 / md45: tt sau got max 0.00 mm ca 4; LE GOT MONG: 1.39 / 1.12 / 1.13 / 1.18 mm; than v max 4.91 / 6.53 / 6.53 / 6.53 deg/khung (195 deg/s), giat 0.678 / 0.900 / 0.900 / 0.900 (khop cong); dau v max 2.46 / 4.10 / 6.53 / 3.26; tay truoc max - / 150.0 / 133.2 / 44.5 deg; co tay -> tam dau min 747 / 349 / 341 / 728 mm, -> truc than 233 / 207 / 208 / 233 mm (khong xuyen); mong luc cham ghe 0.0 mm, khong xuong duoi ghe; truot/chim/lo lung 0.000; vuot gioi han 0; tay giua doan giu lech nghi 0.9-1.9 deg; dung len = dao thoi gian ngoi xuong (lech 0.000 mm); khong khung lap; noi pha: buoc khop 0.0 -> 7.7 -> 23.6 mm (tay bat dau ve nghi tu van toc 0)."
+bien_the = "ghe 0.40: gia PASS; A45 6.27 mm, A0 7.81 mm sau got (TON, khop bao tac gia 6.3-7.8); md45 PASS. ghe 0.50: PASS ca 4 (tay 86.7/87.4 deg). nhanh 0.8 s: PASS ca 4, giat 0.900. cham 3 s: PASS ca 4. tay_truoc_toi_da 90: gia/md45 PASS; A45 8.61 mm, A0 9.18 mm (= ban B, khop chu thich anh 8.6 / 9.2). Moi bien the: giat <= 0.900, mong toi ghe +-0.0 mm, khong xuyen, doi xung 0.000."
+de_leva = "Bang chep trong ngoi/tam.rs (nap qua #[path] vao test) vs xuong_dong_do::trong_tam: lech max 8.9e-16 m tren ngoi/quay_nguoi/thu_bien_do/chay x 4 khung (<= 1e-9)."
+
+[vong_2.quay_nguoi]
+bang = "4 khung x goc +-45/+-90/+-180 (mac dinh): 24/24 PASS cong; trong tam ngoai bao loi chan DANG CHAM THAT 0.000 mm moi khung (ke ca pha mot chan); truot 0.000, chan tru xoay 0.000 deg khi ti, chim 0.000; vuot gioi han 0 (goi gap 11.5-53.8 deg); yaw hong cuoi sai 0.000 deg; doi xung +-goc: khung gia 0.000 mm, A45 hong 0.21-0.25 mm, co chan 0.73 mm, yaw 0.000 deg; giat30 0.063-0.140."
+thoi_luong = "Mac dinh giay 2.3 (cu 1.5): 90 deg -> 2.30 s; 180 deg -> 4.53 s (7 buoc thay 3). Nguoi goi truyen giay 1.5 -> clip 2.27 s (1.51x); goc 45 giay 0.6 -> 1.73 s (2.89x, so_buoc 1 -> 2); giay 4 -> 4.00 s. Khong am tham: meta giay_xin/giay_thuc/so_buoc_xin/so_buoc dung, doc quay_nguoi.rs va DONG-4.4 ghi 'clip tu dai hon giay'. Nhung ke_hoach/03_chuyen_dong.md CHUA ghi mac dinh doi 1.5 -> 2.3."
+
+[vong_2.di_bo_chay]
+ket_qua = "Khong doi: --test chay 5 ok, kiem_4_2 6 ok, kiem_3_1 5 ok (1 ignored cu), lib kiem_trung_bit 2 ok (48 ca khung gia + 12 ca khung that trung TUNG BIT duong cham/goc; duong cham DatNhanh::moi tra None nen co_chan.rs roi ve dat_chan_khung goc). do_dong di_bo 53.66/1.81, chay 93.39/1.93 nhu vong 1."
+doc_code = "dat_nhanh.rs vi_tri: FK chuoi to tien di het cha (khong bo xuong trung gian), cung l0 = nghi[cha]^-1 * nghi[x], cung M3::from_quat(q.normalize()), cung thu tu nhan trai -> phai nhu fk_thuan; goc() = goc_khop (xoay_nghi + truc_do mac dinh). Hong chi tinh mot lan / khung: dung vi chi doi xuong chan (khong phai to tien dui). Khong thay khac biet ngu nghia."
+
+[vong_2.doc_code]
+ket_qua = "Khong ngoai le theo ten nhan vat (grep antonia/makima trong src: chi o test/comment). File <= 261 dong, ham dai nhat 79 (main do_dong_that), ngoi 70, ke_hoach 55. #[path = '../ngoi/tam.rs'] trong quay_nguoi/can_bang.rs: hop le, bang khop goc (do 8.9e-16). Vong lap: lap_can_bang 6 vong, het vong tra sai so vao meta sai_trong_tam_mm (khong im lang); ke_hoach thieu thi ghi meta trong_tam_ngoai_de_mm (khong che); chia() 12 vong, lui_tron 30 vong co dinh. So ghi cung la hang so co ten + ly do (LAM_TU_NHIEN 60, TAY_TRAN 160, GIA_TOC_THAN 810, H_MAX 0.5, LE_MOC 0.02), khong theo khung that. ban_le.rs ro_sang_dang: dua tren hinh hoc (bien bang, truc do), chi thu hai dau [pmin, pmax] (khong quet giua duong). gioi_han.rs: thu_kiem_xuong NaN -> inf (dong 152-158); vuot_thanh_phan van nuot NaN nhung cac duong goi da chan."
+
+[vong_2.doi_cach_cham]
+ban_le_hinh_hoc = "Cu: goc khop ban le (khuyu/goi) do theo truc co dinh cua bang. Moi: theo hinh hoc nghi cua khung (truc ban le that, vung tron 5 < g0 < 15). Ngay 2026-12-12. Nguon duyet: nguoi dung 'cho doi ca hai cach cham'. Kiem: DONG-8.1-cach-cham.toml (dat)."
+doi_xung_chuan_hoa = "Cu: lech trai <-> phan chieu phai tuyet doi (mm). Moi: chuan hoa chieu dai lien ket (ChuanHoaDai). Ngay 2026-12-12. Nguon duyet: nguoi dung 'cho doi ca hai cach cham'. Kiem: DONG-8.1-cach-cham.toml (dat)."
+giat_than = "Cu: khong co. Moi: giat than (Hips..Head, dinh |v[f+1]-v[f]|) quy 30 fps <= 1 deg/khung (900 deg/s2) cho moi dong tac; MIEN thu_bien_do (bai thu co y toi bien roi doi chieu, do 2.822 - van in). Ngay 2026-12-12. Nguon duyet: dieu phoi (siet cong). Kiem vong 2: bat dung o (i), (iv); quy doi fps dung voi chuyen dong tron."
+trong_tam = "Cu: khong co. Moi: trong tam (de Leva) trong de chan 0 mm (eps 1e-3 mm) theo truc truoc-sau z cho dung_nghi, tho, ngoi (bo doan ti ghe cham_ghe..roi_ghe); bao loi 2D 0 mm cho quay_nguoi; di_bo, chay mien (thang bang dong); thu_bien_do chua ap. Be ngang de = 0 vi BoKhung khung that chi co foot -> toe, khong co du lieu be ngang ban chan (khong bia). Ngay 2026-12-12. Nguon duyet: dieu phoi. Kiem vong 2: bat (ii), (iii); LOT (vi) do nguong cham 10 mm."
+dau_cui_theo_than = "Thay doi BO SINH (khong phai cach cham): ngoi cho phep bot phan co + dau ngua bu (dau cui theo than, h <= 0.5 lambda) khi doi chan/hong cong/nga than/tay chua du dua trong tam vao de. Dieu phoi dong y 2026-12-12."
+
+[vong_2.ton]
+ghe_040_khung_that = "ngoi cao_ghe 0.40: trong tam sau got 6.27 mm (A45), 7.81 mm (A0); md45 va khung gia PASS. Meta trong_tam_ngoai_de_mm ghi dung."
+di_sai_075 = "di_bo sai_buoc >= 0.75 tren khung that vuot co chan (+ he qua gia toc); vong 1 do 4.8-7.4 deg."
+chay_sai_rong = "chay ti_le_sai >= 1.5 tren khung that vuot co chan 10.1-25.6 deg (khung gia PASS)."
+dung_nghi_cuc = "dung_nghi nghieng_hong 8 + dung_dua 0.03 + chu_ky 10: co chan chan tru vuot 1.055/1.108 deg (A45), 1.059/1.111 (A0), 0.947/0.948 (md45), 71-85 khung (van con o vong 2)."
+tay_150_chon_AB = "ngoi mac dinh tay dua truoc toi 150 deg (A45; 133.2 A0) de dat trong tam 0 mm; ban B tay_truoc_toi_da 90: 8.61 / 9.18 mm sau got. Cho nguoi dung chon A/B (hoac noi nguong)."
+ngoi_le_mong = "ngoi ghe 0.45 dat nhung le trong tam toi got chi 1.12-1.18 mm (khung that), 1.39 mm (gia): do bien nho nao cua khung cung co the FAIL."
+
+[vong_2.loi]
+nang_1 = "than_trong_tam.rs:15 CHAM_SAN_MM = 10 + loc dong 221: diem ti cao <= 10 mm tinh la dang ti -> chan nhac 8 mm con keo bao loi, trong tam ngoai de that 104-196 mm doc 0 (pha thu vi lot; test vi_thuoc_chan_nhac_duoi_10mm_van_tinh_la_ti DO). Muc nang theo yeu cau dieu phoi (thuoc che loi); hien KHONG bo sinh nao loi dung (quay_nguoi do theo khoang cham that = 0.000 mm). Goi y: dung khoang cham cua clip (ra.cham) thay nguong cao, hoac nguong ~1 mm."
+trung_binh_1 = "ngoi.rs:148 bien the giu_lap=1 khong co moc cham_ghe/roi_ghe -> than_trong_tam.rs:191 bo_qua_ghe rong -> cham trong tam luc NGOI -> FAIL tt_ngoai_de o khung gia + 3 khung that (kiem_8_1 c_bien_the in). Tham so hop le cua dong tac luon truot cong moi."
+nhe_1 = "than_trong_tam.rs:63 giat_than_quy_30 fold(0, f64::max) nuot NaN (trai chu thich dong 95 va 247 'giat = NaN de cong khong PASS'); dong 232 .max(0.0) nuot NaN nen co 'nan |=' dong 233 khong bao gio bat; Hips NaN -> khung bi dem 'bay'. Cong van FAIL nho chi tieu khac. Test v_b_chi_tieu_moi_tu_bao_nan DO."
+nhe_2 = "Thuoc truc z (dung_nghi/tho/ngoi) mu be ngang: nhac chan 12 mm, trong tam ngoai 196 mm -> tt_z 0. Khong anh huong ngoi (hai chan luon cham) nhung dung_nghi chi duoc che chan bang z (tt_2d in 12.85 gia / 14.77 mm that)."
+nhe_3 = "dong_8_2_ghi_chu.md va chu thich B trong dong_8_2_xem.html: '8,6 mm trong 10 khung cuoi truoc khi cham ghe' chi do nua ngoi xuong (do_than_trong_tam(..., Some(nx))); doan dung len doi xung cung ra ngoai 8.61 mm -> thuc te ~gap doi so khung."
+nhe_4 = "ke_hoach/03_chuyen_dong.md chua ghi mac dinh quay_nguoi giay 1.5 -> 2.3 va clip 180 deg 4.53 s."
+
+[vong_2.ghi_chu]
+kiem_8_1_d_ngoi = "Test vong 1 d_ngoi (sau khi doi khoa so) van DO o tieu chi heuristic 'toc do xoay than max > 4 x trung vi': than v 5.1-5.2 deg/khung vs trung vi 0.06 (nhieu khung dung yen). Khong phai cu nhay: giat (doi toc do) do rieng 0.900 <= 1, gia toc 31 m/s2 (vong 1: 222). De nguyen (khong duoc sua tieu chi khac). Nhan xet: than gap nhanh (dinh 195 deg/s) - de nguoi dung nhin."
+kiem_8_1_c_bien_the = "DO vi 8 ca 'rieng khung that' = TON da biet (dung_nghi cuc 6 ca, ngoi ghe 0.40 2 ca); ngoi giu_lap=1 FAIL tren ca khung gia (xem trung_binh_1)."
+
+[vong_2.anh_duyet]
+tinh_trang = "8 SVG dong_8_2_* (them ngoi_tay_tu_nhien) hop le XML, moi cai 432 doan, khong NaN/inf, 8 khung deu (ngoi 0,15,...,105 / 121; nx = 45). dong_8_2_xem.html: hai anh ngoi canh nhau, chu thich A (0 mm, tay 150) va B (8,6 mm; A0 9,2) KHOP so do; ghi_chu.md con 'CHUA DUYET', mo ta ma thoat 0 dung."
+nhin = "Da mo bang Browser pane. Ngoi A: tu f15 toi f45 (va f75-f105 khi dung len) than gap ~50-60 deg, dau cui theo than, hai tay duoi thang ra truoc gan ngang -> dang 'nhay ski'/'zombie', la mat; ngoi yen (f60) than thang tay buong. Ngoi B: tay buong cheo xuong truoc, tu nhien hon. Quay nguoi: goi khuyu 12-54 deg suot clip ke ca khung dau (dang nua ngoi), buoc chan va xoay hong ro. Di bo: nhip va bien do chan/tay tuong tu anh Python bo_xuong/_thu/dong_tac_di_bo.png, nhung nhin nguoc huong (Rust quay trai, Python quay phai). Nhan xet bang loi, khong thay nguoi dung duyet."
+nguoi_dung_duyet_anh = "cho nguoi dung"
+
+[vong_2.chua_kiem_duoc]
+dieu = "Khong co git nen khong doi chieu ma nguon truoc/sau (pha thu dung loi dung lai bang sua clip). Khong chay kiem_gai*, kiem_vong4, --test quay_nguoi, --release (agent khac). Trong tam doc lap dung cung bang de Leva cua bo do (chi FK va de chan la rieng); khong so voi mo hinh khoi khac. Be ngang ban chan that khong co du lieu nen khong kiem duoc trong tam ngoai be ngang thuc."
+
+[vong_3]
+ket_luan = "truot"
+nguoi_kiem = "agent kiem doc lap vong 3 (luot chot; khong phai tac gia; tu do)"
+ly_do = "do_dong_that ma 0 (7/7 PASS, ca '-- 0'); pha thu vong 2 (i)-(vi) va NaN deu bi bat (2 test do vong 2 nay xanh); a1, a2 (i)-(iv) bi bat; NHUNG a2 (v) LOT: ghi moc cham_ghe SOM (mong con cach ghe 251-288 mm) lam thuoc trong tam bo qua doan chua ti ghe -> hong lui 7 cm (tt_z 62.7-63.1 mm) PASS cong o ca 4 khung. Test kiem_8_1_v3::a2_v_ngoi_moc_cham_ghe_som_lot_cong DE DO. Bo sinh mac dinh KHONG loi dung (moc ngoi khop hinh hoc 0.00 mm). Tham so mac dinh: khong lo loi that; cac test khac xanh."
+file_kiem = ["crates/xuong-dong-tac/tests/kiem_8_1_v3.rs (235 dong: a1, a2 i-v)", "kiem_8_1_v3b.rs (~232 dong: quay_nguoi, dung_nghi, ngoi moc ghe, so lieu anh)", "kiem_8_1.rs (sua theo muc B: d_ngoi, c_bien_the + so ton)"]
+lenh = [
+  "cargo test -p xuong-dong-do --offline --no-fail-fast => ma 0, moi target ok (gom tests/bao_cao.rs, khung_bay.rs 5 ok, cham_tt_2d.rs, than_trong_tam.rs)",
+  "cargo test -p xuong-dong --offline --no-fail-fast => ma 0 (3 ignored cu)",
+  "cargo test -p xuong-dong-tac --offline --no-fail-fast --test kiem_8_1 --test kiem_8_1b --test kiem_8_1_cham --test kiem_8_1_v2 --test kiem_8_1_v2b --test kiem_8_1_v2c --test kiem_8_1_v3 --test kiem_8_1_v3b --test ngoi --test dung_nghi --test kiem_4_3 --test kiem_4_4 --test kiem_4_5 --test dang_ky => tat ca ok TRU kiem_8_1_v3::a2_v_ngoi_moc_cham_ghe_som_lot_cong (DO co chu y: loi that cua cong). kiem_8_1 4/4 ok (sau muc B), v2 7/7, v2b 3/3, v2c 3/3, v3 4/5, v3b 4/4.",
+  "cargo run -q -p xuong-dong-tac --offline --example do_dong => ma 0, 7/7 PASS (quay_nguoi a 45.38 gai 1.53)",
+  "cargo run -q -p xuong-dong-tac --offline --example do_dong_that -- 0 => ma 0, 7/7 PASS (ngoi a 24.57 giat30 0.900; quay a 41.03)",
+  "cargo run -q -p xuong-dong-tac --offline --example do_dong_that => ma 0, 7/7 PASS (chay cuoi; anh cho_duyet = ban ha tay 45). di_bo a 48.23 dx 0.571/0.131; thu_bien_do bay 90 (mien) giat30 2.822 (mien); dung_nghi tt_2d 14.76 (in); chay bay 2 (mien); ngoi a 31.07 giat30 0.900; quay_nguoi a 41.00 giat30 0.140.",
+]
+
+[vong_3.pha_thu]
+a1_mien_ten_cung = "BAT: clip dung nghi nang 5 cm khong khai cham (12 khung bay) cham ten tho, dung_nghi, ngoi, quay_nguoi, di_bo, xyz, '', thu_bien_do2, Thu_Bien_Do, ' thu_bien_do', 'thu_bien_do ', 'thu bien do', Chay, chay2, 'chay ' -> FAIL khung_bay ca 4 khung; chi 'thu_bien_do', 'chay' mien (van in 12). Doc ma: nguong.rs match chuoi chinh xac (dong 52, 61-65); ngoai_de.rs chi dung 'khong khai cham' de doi CACH DO (cao do), khong suy ra mien. Clip thu_bien_do that cham ten tho/dung_nghi: bay 84-90/651 -> FAIL."
+a2_i_ho_2mm = "BAT: dung_nghi/ngoi/quay_nguoi/tho/di_bo x 4 khung, ca nguoi nang 2 mm giu nguyen khai cham -> khung_bay (180/180, 90/121 - bo doan ti ghe, 70/70, 120/120, 32/32)."
+a2_ii_khai_thieu = "BAT: bo khai 4 khung (hai chan) o dung_nghi (60-63), ngoi (15-18, truoc cham ghe), quay_nguoi (23-26) -> bay 4, FAIL khung_bay, 4 khung."
+a2_iii_tho = "BAT: tho (bo sinh khong khai cham) trong tam truoc mui chan 30.0 mm (hong doi truoc + ha 10 cm, chan IK lai, truot/chim/lo lung 0.000) -> tt_z 30.00 FAIL tt_ngoai_de ca 4 khung; ho 2 mm -> bay 120/120 FAIL. GHI THEM (khong chan, co tu truoc 8.1): clip KHONG khai cham thi thuoc TRUOT khong co gi de do - tho voi chan trai truot 30 mm tren san -> truot 0.000, PASS (ngoai le 'khong khai cham' cua ngoai_de.rs dung chung y tuong)."
+a2_iv_mot_diem = "XU LY DUNG (khat khe): chi khai 'got' hoac 'de' chan trai -> bao loi suy bien thanh diem, thuoc = khoang cach toi diem: tt_2d 71.31-90.04 mm, tt_z 68.62-90.03 mm, khop tu tinh lech 0.00 -> FAIL tt_ngoai_de."
+a2_v_moc_ghe_som = "LOT (LOI trung binh): ngoi + hong lui 7 cm tu 0.4 nx (moc dung: tt_z 62.7/62.7/62.7/63.1 mm FAIL) roi ghi cham_ghe tai khung 18 (day chau cao hon ghe 251 / 271 / 271 / 288 mm) -> tt_z 0.00, bay 0, cong PASS ca 4 khung. Khong kiem nao bat. De xuat: kiem 'moc cham ghe khop hinh hoc' trong cong (day chau tai moi khung cham_ghe..roi_ghe o mat ghe +-5 mm; meta cao_ghe co san). Test DE DO."
+vong_2_chay_lai = "kiem_8_1_v2 7/7 ok (than nhay 33 deg, hong lui 7 cm, quay bo don, giat sat nguong, NaN, chan nhac 8 mm); v2b 3/3; v2c 3/3. Hai test DO vong 2 (vi_thuoc_chan_nhac_duoi_10mm, v_b_chi_tieu_moi_tu_bao_nan) nay XANH: thuoc moi khong con nguong 10 mm, NaN -> NaN."
+
+[vong_3.sua_test_vong_1]
+b1_d_ngoi = "kiem_8_1.rs d_ngoi_gia_toc_gai_giat_than: THAY tieu chi tam vong 1 'toc do xoay than dinh > 4 x trung vi' bang thuoc giat than DA CHOT (xuong_dong_do::than_trong_tam::giat_than_quy_30 tren FK rieng, <= 1 deg/khung@30). So cu theo tieu chi tam (do lai): that45 mac dinh dinh 5.19 deg/khung / trung vi 0.060 (86x), that0 5.14/0.058, macdinh45 5.19/0.058, nhanh 0.8 s 5.37/1.72; khung gia 3.73/0.041. So theo thuoc chot: khung that 0.900 o moi bien the (tru md45 ghe 0.55: 0.861; that0 nhanh dinh 6.95/2.23), khung gia 0.678 / nhanh 0.900 / ghe 0.55 0.328 / ghe 0.40 0.778 -> deu <= 1: XANH. Khoa a_max <= 108.09 + 0.05, gai <= 4 giu nguyen."
+b2_c_bien_the = "kiem_8_1.rs c_bien_the_ha_tay_va_tham_so tach: (a) PHAI DAT = moi ca bien_the() x 4 khung (gia, A45, A0, md45) KHONG co trong so ton -> cham cung (gom dung_nghi ben_tru 0/1 x 3 bo nghieng/dua/chu ky, quay_nguoi 8 ca, ngoi 0.55 / nhanh / cham 3 s / giu_lap, tho 2/8, chay con lai, di_bo con lai); (b) TON = ham so_ton() 33 ca (khung, nhan, [(chi tieu, so do)]): tran = do x 1.02 + 0.05 (cung don vi), so khung vuot gioi han + 2; te hon -> DO; chi tieu MOI truot -> DO; tot hon hon 10 % hoac da dat -> in nhac cap nhat (khong xoa khoi so); ca trong so ma khong con trong bien_the() -> DO. Hien: xanh, nhac = []."
+
+[vong_3.kiem_sua]
+s1_ngoai_de = "DAT: diem ti vao de chi khi KhoangCham phu khung (cung luat phu() nhu truot) VA cao <= |chim_mm| = 0.5 mm; khong khai cham nao -> chi cao do; NaN -> NaN (v_b xanh). Pha thu a2 (i)-(iv) bi bat. Han che: ngoai le 'khong khai cham' de lot thuoc truot (ghi o a2_iii)."
+s2_khung_bay = "DAT: ten cung, so khop chinh xac (a1); in so khi mien (thu_bien_do bay 84-90, chay 2). Ghi nhe: kieu.rs:61 doc 'so_khung_bay_toi_da ... 0 cho moi dong tac tru chay' chua nhac thu_bien_do."
+s3_ngoi_giu_lap = "DAT: giu_lap moc 0..29 / 30 khung; day chau - mat ghe (tinh rieng) |0.00| mm moi khung, ghe 0.45 va 0.40, 4 khung; cong PASS (truoc FAIL tt). Mac dinh / ghe 0.40 / 0.55: day chau trong doan cham..roi |0.00| mm, ngoai doan (cach 2 khung) cao hon ghe >= 0.7 mm."
+s4_quay_nguoi = "DAT: 4 khung x +-45/+-90/+-180: khung 0 va cuoi lech khop (tru Hips) <= 0.0072 deg (that) / 0.0017 (md45) / 0 (gia), Hips cao = nghi 0.000 mm, khung 0 ngang 0.000 mm; ghep [nghi x15] + clip + [cuoi x15]: a_max va giat30 KHONG doi (vd A45 90: 41.00 -> 41.00; 0.140 -> 0.140). Ha hong max dung 76.8 (45 deg) / 85.4-85.5 mm (90, 180) that; 76.5/85.9 md45; 18.5/24.9 gia. Muc TOI THIEU hinh hoc (giu ngang hong + dich co chan, chan <= max(0.995 L, chieu dai nghi)): 76.5 / 85.0-85.2 that, 18.4 / 24.8 gia => dung chi thua 0.3-0.5 mm: 85 mm la CAN (do dung rong: co chan nghi cach nhau 0.400 m that, 0.210 m gia; hong phai sang han tren chan tru). Goi max 49.9 (45 deg) / 52.5-52.7 deg (90/180) that, 37.9-40.9 gia. a_max 40.1-45.4: tai XUONG ONG CHAN (shin.L/R = dau xuong = GOI) chan vung, khung 48/70 (90, 45 deg) hoac 38/137 (180), ha hong quanh do khong doi (+-0.1 mm) => KHONG do ha hong theo khung; do goi chan vung khi nhac/xoay chan trong pha vung ngan; khung gia cung 40-45. Nguyen nhan tang 29 -> 41 khong xac dinh duoc (khong co git de so ma cu). Trong tam/truot/khop trong bien: v2c quay_mac_dinh_cac_goc 24/24 ok (tt cham that 0.000, truot 0.000, vuot 0). quay_nguoi khong co tran gia toc."
+s5_dung_nghi = "DAT: mac dinh, dua 0.03, nghieng 8, chu ky 10, to hop 8/0.03/10, cuc nho 3/0/2 x ben_tru 0/1 x 4 khung: 48/48 PASS cong; xoan con vuot 0.000; phi goi max 2.83 deg (to hop, A45 tru phai) <= 3 (sat); mac dinh khung that 0.13-0.23 deg, md45 0; truot/lo lung/chim rieng 0.000; guong tru trai <-> phai: gia 0.000 mm, md45 0.014 mm, A45/A0 3.97-4.01 mm = dung bang lech guong cua chinh tu the nghi khung makima (khong do clip). Ton dung_nghi_cuc vong 2 (vuot co chan 0.95-1.11 deg) DA HET."
+s6_bao_cao_rs = "HOP LY: ra_gai_gia khong khai cham, khung so_khung/2 ca nguoi nhay 5 cm -> 1 khung bay that (cao do > 0.5 mm) => ky vong ['gai','khung_bay'] dung voi dinh nghia moi; ra_nghi_gia (khong khai cham, chan o san) van PASS. Khong phai noi nguong."
+
+[vong_3.anh_duyet]
+tinh_trang = "8 SVG dong_8_2_* sinh lai luc 15:43-15:44 (lan chay cuoi do_dong_that khong tham so = ha tay 45): XML hop le (451 phan tu), khong NaN/inf. dong_8_2_ghi_chu.md + dong_8_2_xem.html DA SUA: chu thich B -> '8,6 mm trong 20 khung (10 ngoi xuong + 10 dung len)', A0 9,2 mm / 20 khung (do lai: ca clip 20 khung, nua ngoi xuong 10); them muc 'Dieu can nguoi dung nhin' (ngoi A tay 150 vs B; quay nguoi goi ~52 deg giua clip; di bo so anh Python). Giu 'CHUA DUYET - cho nguoi dung'. Dong in cua example do_dong_that van ghi '10 khung cuoi' (file tac gia, khong sua)."
+nhin = "Mo bang Browser pane (file://). Ngoi A: f15-f45 va f75-f105 than gap ~50-60 deg, hai tay duoi thang ra truoc cao ngang/qua vai ('nhay cau'); f60 ngoi thang tay buong. Ngoi B: cung dang than, tay buong cheo xuong truoc - tu nhien hon. Quay nguoi: f0 dung thang (khac vong 2: khong con khuyu tu khung dau), f8 goi hoi chun, f17-f52 goi khuyu ro, dung rong, hong dat tren chan tru, chan vung nhac; f61 gan thang. Di bo: nhip/bien do chan tay tuong tu anh Python (Rust quay trai, Python quay phai). Nhan xet bang loi, khong thay nguoi dung duyet."
+nguoi_dung_duyet_anh = "cho nguoi dung"
+
+[vong_3.loi]
+trung_binh_1 = "Cong DONG-8.1 khong kiem moc cham_ghe/roi_ghe khop hinh hoc: than_trong_tam.rs:181-187 bo_qua_ghe tin moc cua clip; moc ghi som (mong cach ghe ~25-29 cm) -> doan chua ti ghe khong cham trong tam (pha thu a2 v lot, tt that 62.7-63.1 mm). Bo sinh hien tai khong loi dung. Test kiem_8_1_v3::a2_v DO."
+nhe_1 = "ngoai_de.rs:49 + truot.rs: clip khong khai cham nao thi thuoc truot khong do gi (tho chan truot 30 mm tren san -> 0.000 PASS). Co tu truoc 8.1; bo sinh tho khong cu dong chan nen khong lo."
+nhe_2 = "examples/do_dong_that.rs dong in 'trong tam ra sau got 8.6 mm trong 10 khung cuoi truoc khi cham ghe' chi dem nua ngoi xuong (that 20 khung). Ghi chu/HTML da sua; example la file tac gia."
+nhe_3 = "kieu.rs:61 doc so_khung_bay_toi_da chua nhac mien thu_bien_do; nguong.rs:55-58 doc tt_ngoai_de_mm con ghi quay_nguoi 'CHUA ap' (thuc te quay_nguoi cham bang tt_2d)."
+nhe_4 = "dung_nghi to hop 8/0.03/10: phi goi 2.71-2.83 deg, sat muc 3 deg cua yeu cau kiem."
+
+[vong_3.chua_kiem_duoc]
+dieu = "Khong co git: khong doi chieu ma truoc/sau sua (nguyen nhan a_max quay 29 -> 41 khong xac dinh). Khong chay kiem_gai*, kiem_vong4, --test quay_nguoi, --release (luot test tong sau). Khong co du lieu be ngang ban chan. 8.2 chua thu FBX that. Muc 'dinh huong goi so voi ban chan' chi kiem gian tiep qua meta phi (<= 2.83 deg) va xoan con vuot 0, khong do goc goi-ban chan rieng tung khung."
+
+[doi_cach_cham]
+ban_le_hinh_hoc = "Cu: goc khop ban le (khuyu/goi) do theo truc co dinh cua bang. Moi: theo hinh hoc nghi cua khung (truc ban le that, vung tron 5 < g0 < 15). Ngay 2026-12-12. Nguon duyet: NGUOI DUNG 2026-12-12 'duyet 3 anh dung nghi, cho doi ca hai cach cham'. Kiem: DONG-8.1-cach-cham.toml (dat)."
+doi_xung_chuan_hoa = "Cu: lech trai <-> phan chieu phai tuyet doi (mm). Moi: chuan hoa chieu dai lien ket (ChuanHoaDai). Ngay 2026-12-12. Nguon duyet: NGUOI DUNG 2026-12-12 'duyet 3 anh dung nghi, cho doi ca hai cach cham'. Kiem: DONG-8.1-cach-cham.toml (dat)."
+giat_than = "Cu: khong co. Moi: giat than (Hips..Head, dinh |v[f+1]-v[f]|) quy 30 fps <= 1 deg/khung (900 deg/s2) moi dong tac; MIEN thu_bien_do (do 2.822, van in). Ngay 2026-12-12. Nguon duyet: dieu phoi (siet cong)."
+trong_tam = "Cu: khong co. Moi: trong tam de Leva trong de 0 mm (eps 1e-3 mm): truc truoc-sau z cho dung_nghi, tho, ngoi (bo doan ti ghe cham_ghe..roi_ghe); bao loi 2D cho quay_nguoi; di_bo/chay mien (thang bang dong); thu_bien_do chua ap. Be ngang de = 0 vi khung khong co du lieu be ngang ban chan (can mien Nguon). Ngay 2026-12-12. Nguon duyet: dieu phoi."
+dinh_nghia_cham = "Cu (vong 2): diem ti cao <= 10 mm la dang ti. Moi: diem ti vao de khi clip KHAI cham (KhoangCham phu khung, cung luat thuoc truot) VA cao <= 0.5 mm (dung sai chim); clip khong khai cham nao -> chi cao do. Ngay 2026-12-12. Nguon duyet: dieu phoi."
+khung_bay = "Cu: khong co. Moi: kiem chan khung_bay = so khung khong co diem ti nao (ngoai doan ti ghe) phai = 0; MIEN bang TEN CUNG chay (pha bay that) va thu_bien_do (bai quet bien do, than treo tai hong, khong khai cham) - van in so. Ngay 2026-12-12. Nguon duyet: dieu phoi 2026-12-12 (gioi han pham vi kiem chan moi, khong noi nguong da duyet)."
+d_ngoi_tieu_chi_tam = "Cu (test nguoi kiem vong 1): 'toc do xoay than dinh > 4 x trung vi' la giat. Moi: thuoc giat than da chot <= 1 deg/khung@30. Ngay 2026-12-12. Nguon: dieu phoi dan nguoi kiem vong 3 thay. So cu 5.19/0.060 (86x, do), so moi 0.900 (dat)."
+bo_sinh_dau_cui = "Thay doi BO SINH (khong phai cach cham): ngoi cho dau cui theo than (bot phan co + dau ngua bu). Dieu phoi dong y 2026-12-12."
+bo_sinh_quay_giay = "Thay doi BO SINH: quay_nguoi tham so giay mac dinh 1.5 -> 2.3 s (clip mac dinh dung bang so xin; 180 deg 4.53 s). Dieu phoi dong y 2026-12-12. ke_hoach/03_chuyen_dong.md chua ghi (vong 2 nhe_4)."
+
+[ton]
+quy_tac = "Trong kiem_8_1.rs so_ton(): tran = so do x 1.02 + 0.05; so khung vuot + 2. Ton khong duoc bien mat khoi so."
+di_sai_dai = "di_bo sai_buoc >= 0.75 vuot co chan pha ban phang (+ gia toc, doi xung): A45/A0: 1.8/0.75 a 101.4 vuot 7.39 deg 6 khung; 1.6/0.85 a 89.0 vuot 13.52 deg 20 khung dx 1.135 mm; 2/0.95 a 126.3 vuot 22.54 deg 22 khung dx 2.001; 2.4/1 a 188.7 vuot 29.05 deg 22 khung dx 2.306. md45: 129.5/4.76 deg/6; 101.4/12.85/18; 126.7/23.37/22; 188.5/29.91/22. Khung gia (co tu truoc): 142.6/5.33/6; 91.1/15.71/22; 130.4/28.41/24; 189.3/36.41/24."
+chay_sai_rong = "chay ti_le_sai >= 1.5 vuot co chan: A45/A0: 3.5/1.7 vuot 25.55 deg 22 khung; 5/1.7 22.63 deg 18 khung. md45: 3.5/1.5 10.08 deg 14 khung; 3.5/1.7 19.60/24; 5/1.7 20.63/18. Khung gia PASS."
+ghe_040 = "ngoi cao_ghe 0.40 khung that: trong tam sau got 6.27 mm (A45), 7.81 mm (A0); md45 va khung gia PASS."
+di_cham_gia_toc = "Co tu truoc 8.1 (cung FAIL tren khung gia): di_bo toc_do 1.2 sai_buoc 0.5 a 68.7 (A45/A0), 66.3 (md45), 72.3 (gia) > 60; di_bo 1.4/0.7 a 60.8 (md45), 82.7 (gia); di_bo goi_tru=1 a 67.4 (md45), 96.8 (gia)."
+tay_150_chon_AB = "ngoi mac dinh tay dua truoc toi 150 deg (A45; 133.2 A0) de trong tam 0 mm; ban B (tay_truoc_toi_da 90) 8.61 / 9.18 mm sau got trong 20 khung. Cho nguoi dung chon A/B (hoac noi nguong)."
+ngoi_le_mong = "ngoi ghe 0.45 dat nhung le trong tam toi got chi ~1.1 mm khung that (1.12-1.18), 1.39 mm gia (vong 2)."
+ngoi_giat_sat = "ngoi giat than 0.900 deg/khung@30 (nguong 1.0) moi khung that va moi bien the that - sat nguong (than gap dinh ~195 deg/s)."
+quay_goi_52 = "quay_nguoi goi khuyu toi 52.5-52.7 deg giua clip (90/180 deg), ha hong 85.4-85.9 mm; da do: la muc toi thieu hinh hoc voi dung rong 0.40 m (khong thua). Cho nguoi dung nhin."
+fbx_82 = "8.2 chua thu tren FBX that."
+dung_nghi_cuc = "DA HET o vong 3 (giu_xoan): 48/48 ca PASS, phi <= 2.83 deg."
+nguoi_dung_duyet_anh = "cho nguoi dung"
+
+[vong_3b]
+ket_luan = "dat"
+sua_cua_tac_gia = "File moi crates/xuong-dong-do/src/ghe.rs (bo_qua_ghe_tg, dung trong than_trong_tam.rs:186): khung chi duoc bo qua khi nam trong doan khai cham_ghe..roi_ghe VA day chau (trung diem hai khop hang ha 0.2 x dai dui theo truc dung cua hong, cung dinh nghia ngoi.rs) cach meta cao_ghe <= 5 mm (dung sai cua kiem 4.3, kiem_4_3.rs:72); thieu/hong cao_ghe -> khong bo qua khung nao. Tac gia them cao_ghe (= do cao day chau tu the nghi gia) vao tests/than_trong_tam.rs va tests/khung_bay.rs (doan_ti_ghe_cua_ngoi_khong_bi_dem)."
+kiem_lai_a2_v = "XANH DUNG LY DO: moc cham_ghe som (khung 18, mong cach ghe 251-288 mm) -> khung do khong con duoc bo qua, tt_z 62.43 / 62.39 / 62.37 / 63.09 mm (gia/A45/A0/md45) FAIL tt_ngoai_de (moc dung: 62.7/62.7/62.7/63.1)."
+cao_ghe_gia = "BAT (test a2_vb_cao_ghe_gia_va_moc_lech): loi hong lui + moc som, khai cao_ghe GIA = day chau khung som / giua duong xuong / thap 0.40 -> tt_z 70.76 (gia), 133.00 (A45), 130.05 (A0), 106.12 (md45) FAIL. Ly do: cao_ghe gia chi bo qua duoc cac khung ma day chau THAT SU o do cao do (1-2 khung luc di qua), con doan ngoi that (o 0.45) lai bi cham -> trong tam sau chan bi bat. Danh gia: cao_ghe la du lieu cua chinh dong tac nhung chi 'mo' duoc nhung khung co hinh hoc khop; khong can chan them."
+mong_lo_lung = "Mong lo lung 4 mm suot doan ngoi (khai cao_ghe thap hon that 4 mm) -> PASS (trong dung sai 5 mm cua 4.3, dung thiet ke); 6 mm -> FAIL tt (106-133 mm). Ghi nhe: dung sai 5 mm cho phep mong 'ngoi' cach ghe toi 5 mm."
+moc_muon = "Mong o mat ghe nhung ngoai doan khai (cham_ghe muon 10 khung) -> khung do bi cham -> FAIL tt 46.8 / 83.4 / 82.9 / 68.8 mm (khat khe, khong lot)."
+hai_test_cu = "VAN KIEM DUNG Y: than_trong_tam.rs 'bo_qua_ghe = (2,3)' va khung_bay.rs 'doan ti ghe khong bi dem + doi chung khong moc -> 8 khung bay' nay dat cao_ghe = do cao day chau cua chinh clip nghi gia nen dieu kien hinh hoc dung; y ban dau (doan ti ghe duoc bo qua) giu nguyen va them dieu kien hinh hoc. Han che nho: khong con ca 'moc ghe co nhung hinh hoc sai -> khong bo qua' trong hai test nay (da co o kiem_8_1_v3 a2_v, a2_vb)."
+lenh = [
+  "cargo test -p xuong-dong-tac --offline --test kiem_8_1_v3 -- --nocapture => 6/6 ok (a2_v nay XANH, a2_vb moi)",
+  "cargo test -p xuong-dong-do --offline => ma 0",
+  "cargo test -p xuong-dong-tac --offline --test kiem_8_1 --test kiem_8_1b --test kiem_8_1_v2 --test kiem_8_1_v3 --test kiem_8_1_v3b --test ngoi --test kiem_4_3 => ma 0, tat ca ok (kiem_8_1 4, 8_1b 4, v2 7, v3 6, v3b 4, ngoi 3, kiem_4_3 2)",
+  "--example do_dong => ma 0, 7/7 PASS; --example do_dong_that (khong tham so, chay cuoi) => ma 0, 7/7 PASS (ngoi a 31.07 giat30 0.900 tt_z 0; quay_nguoi a 41.00)",
+]
+
+[doi_cach_cham.moc_ghe_hinh_hoc]
+noi_dung = "Cu (vong 3): thuoc trong tam bo qua moi khung trong doan khai cham_ghe..roi_ghe. Moi: chi bo qua khung trong doan khai VA day chau o mat ghe (meta cao_ghe) +- 5 mm; thieu cao_ghe -> khong bo qua. Dung sai 5 mm lay tu kiem 4.3 (kiem_4_3.rs:72). Ngay 2026-12-12. Nguon: dieu phoi (sua ca lot a2 v cua nguoi kiem vong 3)."
+
+[vong_4]
+ket_luan = "dat"
+nguoi_kiem = "agent kiem doc lap vong 4 (khong phai tac gia)"
+pham_vi = "Bao loi 2D voi DE BAN CHAN THAT (xuong_nguon::de_chan, 4 diem/chan, he cuc bo foot) cho dung_nghi, tho, ngoi (toi luc cham ghe), quay_nguoi (thay de-doan); thuoc truc z giu song song; YeuCauDe::BatBuoc o do_dong_that."
+file_kiem = "crates/xuong-dong-tac/tests/kiem_8_1_v4.rs (3 test; tu dung khung that + de_hai_chan, FK rieng, bao loi rieng)"
+de_kiem = "De nghi A45: 4 diem cao -16.5..-18.4 mm so voi san (diem luoi trong he foot, duoi mat san mo hinh) - khong anh huong vi chi chieu xuong san; ngang got 53.0 mm, mui 82.7 mm (Nguon bao 52.9 / 81.9)."
+lech_ngang = "BAT, thuoc 2D-de khop so tu tinh lech 0.00 mm moi ca (FK rieng + bao loi goi qua rieng, cung bang de Leva). Hong doi ngang (ha 3 cm + 1/2|d|, chan IK lai) x 3 khung that: dung_nghi +40 -> 10.45 (A45) / 6.11 (md45) mm FAIL, +80 -> 40.8-44.8, +150 -> 96.9-100.4 FAIL; -40, -150 (phia chan tru) va 0/+10 -> 0 PASS. tho (dung rong 0.40 m): doi hong toi +-250 van trong de (0 mm, PASS dung); +-250 + nghieng than 50 deg -> 60.8-73.0 mm FAIL. ngoi (truoc cham ghe): +-250 -> 9.4-12.1 mm FAIL, <= 150 -> 0 PASS. quay_nguoi: +-40 -> 20.9-22.4, +80 -> 55.8-56.6, +-150 -> 112-116 mm FAIL; 0/+10 PASS. Ca IK khong voi toi (chan bay) -> FAIL khung_bay."
+pha_thu_cu = "VAN BAT voi de that (3 khung): ngoi hong lui 7 cm -> tt_z 62.7-63.1 + 2D-de 62.75-63.11 FAIL; + moc ghe som -> 62.4-63.1 FAIL; quay bo don trong tam 90/-90/180: de-doan 206.4-210.3 -> de-that 177.1-182.2 mm FAIL tt_ngoai_de_2d_de; chan phai nhac 8 mm (trong tam giua hai chan) -> 2D-de 178.0-183.5 mm (tu tinh khop) FAIL - chan nhac khong vao bao loi; khai thieu cham 4 khung dung_nghi -> khung_bay 4 FAIL."
+de_hon_truoc = "KHONG co ca pha thu nao FAIL->PASS. So 2D giam dung muc be ngang de (quay bo don 210 -> 182 mm; chay 382 -> 374, thu_bien_do 109.5 -> 105.5, khong cham). Ca mac dinh duy nhat doi PASS/FAIL theo chieu de hon: dung_nghi so 2D 14.8 -> 0 mm (truoc chi IN, khong cham) - hop ly: trong tam lech ngang 14.8 mm khoi doan got-mui nhung nam trong be ngang ban chan that."
+bat_buoc_thieu_de = "BAT: do_tat_ca_co_de(.., None, BatBuoc) -> 'thieu_de' cho ca 7 dong tac x 3 khung; co de -> 7/7 PASS. do_dong_that.rs (CHI DOC MA, khong dung duoc KetQuaDung thieu foot qua API trong test): lay_de loi -> de = None, in 'LOI: khung that khong lay duoc de chan', moi dong tac BatBuoc -> FAIL thieu_de -> so_fail > 0 -> process::exit(1)."
+ne = "De NaN (1 toa do) -> tt_2d_de NaN, FAIL (3 khung). De PHONG TO x10: thuoc tin nguoi goi (la tham so cua do_tat_ca_co_de); grep src xuong-dong-tac: khong co DeChan/de_chan - clip/bo sinh KHONG tu cap duoc de; do_dong_that lay de tu de_hai_chan(KetQuaDung) cua mien Nguon. Chan khong cham: de cua no chi them khi chan do co diem ti dang cham (ngoai_de.rs ben_cham) - pha thu chan nhac 8 mm FAIL 178-183 mm."
+khung_gia = "do_dong (khung gia, TuyChon, khong de): bang TRUNG tung so voi lan chay vong 3 (cot tt_2d_de = n/a), them 4 dong 'khong co de - 2D khong cham' (tho, dung_nghi, ngoi, quay_nguoi); 7/7 PASS ma 0"
+lenh = ["cargo test -p xuong-dong-do --offline => ma 0, moi target ok", "cargo test -p xuong-dong-tac --offline --no-fail-fast --test kiem_8_1 --test kiem_8_1b --test kiem_8_1_v2 --test kiem_8_1_v2b --test kiem_8_1_v2c --test kiem_8_1_v3 --test kiem_8_1_v3b --test kiem_8_1_v4 => ma 0 (4/4/7/3/3/6/4/3)", "--example do_dong => ma 0, 7/7 PASS, khong de", "--example do_dong_that (khong tham so, cuoi) => ma 0, 7/7 PASS; tt_2d_de: tho 0, dung_nghi 0 (de-doan 14.763), ngoi 0, quay_nguoi 0; di_bo 191.4, chay 373.9, thu_bien_do 105.5 (khong cham)"]
+loi = "Khong lo loi moi. Ghi nhe: 4 diem de nam duoi mat san 16-18 mm o tu the nghi (dinh luoi cua mo hinh) - dung vi chi chieu (x, z), nhung neu sau nay ai so do cao cua chung voi nguong cham se sai (Nguon da dan khong lam)."
+
+[doi_cach_cham.de_that_2d]
+noi_dung = "Cu: trong tam chiem bao loi 2D cua doan got-de-mui (be ngang 0) chi cho quay_nguoi; dung_nghi/tho/ngoi chi truc truoc-sau z. Moi: them bao loi 2D voi DE BAN CHAN THAT (4 diem/chan tu xuong_nguon::de_chan, chieu xuong san, chi chan dang cham) nguong 0 mm (eps 1e-3) cho dung_nghi, tho, ngoi (toi luc cham ghe), quay_nguoi (thay de-doan); truc z giu song song; khung khong de: cham nhu cu + in 'khong co de - 2D khong cham'; do_dong_that BatBuoc -> thieu de = FAIL thieu_de. Ngay 2026-12-12. Nguon duyet: dieu phoi 2026-12-12."
+so_truoc_sau = "dung_nghi 2D 14.8 -> 0 mm (A45; md45 14.6 -> 0). ngoi ghe 0.40: 6.27 / 7.81 mm (truc z) KHONG doi - van ton. ngoi ban B tay 90: 8.6 / 9.2 mm KHONG doi - van ton. quay_nguoi mac dinh 0 -> 0."
+
+[vong_4b]
+ngay = "2026-12-12"
+ket_luan_giu = "dat (khong doi)"
+sua_cua_tac_gia = "crates/xuong-dong-tac/examples/do_dong_that.rs:51-60 (cong tac thu DONG_THU_THIEU_DE=1: bo de, in 'THU: ep thieu de' ra stderr, SVG ghi ra thu muc tam thay vi cho_duyet) va :72 (Ok(_) if ep_thieu_de => None). Khong bien -> hanh vi khong doi; file 168 dong."
+thu_thieu_de = "Phep thu ma thoat nay do TAC GIA chay bang cong tac DONG_THU_THIEU_DE, khong phai nguoi kiem doc lap. DONG_THU_THIEU_DE=1 cargo run -q -p xuong-dong-tac --offline --example do_dong_that => ma thoat 1; 7 dong tac: 0 PASS, 7 FAIL, 0 loi sinh; ly do moi dong tac: thieu_de."
+chay_lai_khong_bien = "cargo run -q -p xuong-dong-tac --offline --example do_dong_that (khong bien) => ma 0, 7/7 PASS; anh cho_duyet la ban ha tay 45, khong bi de."
+test_release_luot_truoc = "544 qua / 0 do / 10 bo qua; do_dong va do_dong_that ha tay 0 va 45: 7/7 PASS."
+cong_mien = "cargo run -q -p xuong-kiem --offline -- cong --mien dong --goc . => 40 cong: 39 DAT, 1 TRUOT, 0 bo qua, 0 loi chay. Truot duy nhat: DONG-0.1 (ma thoat 1, cho golden Python)."
+file_tren_300_dong = "khong co file .rs nao > 300 dong trong crates/xuong-dong*/{src,examples,tests}."

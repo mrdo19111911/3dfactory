@@ -1,0 +1,97 @@
+id = "DONG-0.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-dong -p xuong-dong-ik -p xuong-dong-tac -p xuong-dong-tron -p xuong-dong-nhap -p xuong-dong-do   (chay 2 lan: 14:22 va 14:25)",
+  "cargo build -p xuong-dong-do --examples",
+  "PowerShell: [IO.File]::ReadAllLines(...).Count cho moi .rs cua 6 crate (kem LastWriteTime)",
+  "Select-String 'todo!|unimplemented!|panic!|unreachable!' tren 6 crate",
+  "Select-String '^\\s*pub fn ' tren src cua 6 crate de doi chieu muc 3",
+  "doc 6 Cargo.toml, 6 lib.rs, 6 kieu.rs, dong_thoi_gian/{mod,kieu_dtg}.rs, ik/{chan,tay_dich}.rs",
+]
+
+[so_do]
+test_qua = 11                     # dong 2, ik 2, tac 2, tron 2, nhap 2, do 1 (tests/khung.rs)
+test_truot = 0
+build_examples = "ok"             # xuong-dong-do/examples/do_dong.rs
+so_file_rs = 84
+tong_dong = 2432
+file_tren_200_dong = 0
+dong_file_lon_nhat = 188          # xuong-dong/src/kieu.rs (sat tran 200)
+file_lon_thu_hai = "xuong-dong-tron/src/noi_suy.rs 167 dong - DA BI SUA luc 14:25:45 (sau ca 2 lan test), khong phai trang thai 0.2"
+todo_unimplemented_panic = 0
+dau_GIA_trong_than = 140          # so cho ghi '// GIẢ: muc DONG-x.y se dien'
+file_muc_2_thieu = 0
+lib_rs_chi_doc_va_pub_mod = true  # 6/6
+dinh_nghia_lai_kieu_xuong_kieu = 0 # Ben, BoKhung, ChuyenDong, TenVrm, Trs, TuThe deu `pub use xuong_kieu::kieu::...`
+phu_thuoc = { xuong-dong = ["xuong-kieu", "glam"], xuong-dong-ik = ["xuong-kieu", "glam", "xuong-dong"], xuong-dong-tac = ["xuong-kieu", "glam", "xuong-dong", "xuong-dong-ik"], xuong-dong-tron = ["xuong-kieu", "glam", "serde", "serde_json", "xuong-dong"], xuong-dong-nhap = ["xuong-kieu", "glam", "xuong-dong", "xuong-dong-ik"], xuong-dong-do = ["xuong-kieu", "glam", "xuong-dong"] }
+dev_phu_thuoc = { xuong-dong = ["xuong-vang", "xuong-npz"], xuong-dong-ik = ["xuong-vang", "xuong-npz", "xuong-dong-do"], xuong-dong-tac = ["xuong-vang", "xuong-npz", "xuong-dong-do"], xuong-dong-tron = ["xuong-vang", "xuong-npz", "xuong-dong-do", "xuong-dong-ik"], xuong-dong-nhap = ["xuong-vang", "xuong-npz", "xuong-dong-do"], xuong-dong-do = ["xuong-vang", "xuong-npz"] }
+vong_phu_thuoc = 0
+
+ly_do = "cargo test 6 crate xanh (11/11), build example do_dong xanh. Du moi file muc 2 (xuong-dong 11 module + kieu/gia; ik 6+2; tac dang_ky, di_bo/{mod,hong,than,chan,ha_hong,tay,goi_tru}, tho, thu_bien_do/{mod,ban_le,vai,than_dau,ngon}, dung_nghi, chay, ngoi, quay_nguoi; tron noi_suy, tron, chuyen_tiep, lop, dong_thoi_gian/{mod,kieu_dtg,cat,ray,nuong}; nhap 6+2; do 11 + examples/do_dong.rs). 0 file > 200 dong (lon nhat 188). lib.rs chi //! + pub mod (6/6). 0 todo!/unimplemented!/panic!. Phu thuoc noi bo dung muc 4 (tac, nhap <- ik; do chi <- xuong-dong); dev-dep chi xuong-vang, xuong-npz, xuong-dong-do, xuong-dong-ik, khong vong. Kieu cua xuong-kieu duoc pub use, khong dinh nghia lai. Chu ky muc 3 co mat; cac cho lech deu hop ly (xem ghi_chu)."
+
+ghi_chu = """
+Thoi diem: ca 2 lan cargo test (14:22:57 va ~14:25:10) chay tren than gia 0.2 nguyen ven. Rieng xuong-dong-tron/src/noi_suy.rs bi agent khac sua luc 14:25:45 (sau khi test xong) - so dong 167 cua no la cua muc sau, khong tinh cho 0.2.
+
+Cho lech so voi muc 3 (danh gia: hop ly, khong truot):
+1. `Ben` khong dinh nghia trong xuong-dong ma `pub use xuong_kieu::kieu::Ben` - DUNG theo luat khong dinh nghia lai kieu lo.
+2. `dat_chan` tra `Result<(), LoiDong>` (muc 3: khong tra gi); `voi_tay` tra `Result<Vec<f64>, LoiDong>`; `nhin_theo` tra `Result<Vec<V3>, LoiDong>` - them Result de bao ThieuXuong thay vi panic. Hop ly; muc 3 nen cap nhat theo.
+3. Them `dat_chan_goi(.., huong_goi)` (tham so huong_goi cua Python); `dat_chan` goi no voi TRUOC.
+4. khop.rs: ten `goc_gap` (muc 2) thanh `goc_gap_nghi`; `chi_so` tra `Result<Option<usize>, LoiDong>` + them `bat`, `tuy`, `theo_ben`.
+5. `tho(k, chu_ky, fps)`, `di_bo(k, &ThamSoDiBo)`, `thu_bien_do(k, fps)` la ham sinh truc tiep theo kieu Python; `chay/ngoi/dung_nghi/quay_nguoi(k, &ThamSo)`. Cua chung van la trait BoSinhDongTac (7 kieu don vi trong tac/kieu.rs).
+6. DoanClip, Ray, KieuChuyenTiep co derive Serialize/Deserialize; DongThoiGian luu JSON bang luu_json/doc_json ghi tay (ChuyenDong cua loi chua co serde). Them `them_clip`, `thoi_luong`, `ghep`, `them_ray`, `them_doan`, `dat_toc_do`, `dat_so_lap`.
+7. Them kieu phu: DiemDe, BoDiemDe, GioiHanKhop, VuotGioiHan (xuong-dong); ThamSoBuoc, QuyDaoBuoc, BanChan (ik); ThamSoDiBo, DoanThu, HamDoan (tac); KenhBvh, NutBvh, Bvh, DoiTruc (nhap); Nguong, DongBaoCao (do). Day la kieu muc 3 nhac ten ma chua dinh nghia, hoac kieu cua port Python - hop ly.
+
+Luu y cho cac muc sau:
+- Ca 6 crate phu thuoc truc tiep `glam` (KIEN_TRUC bang crate ghi DONG chi 'kieu', khong co crate ngoai). xuong-kieu da `pub use glam::{DVec3, DMat3, DMat4, DQuat, ...}` nen co the bo dep glam va dung `xuong_kieu::kieu::DVec3`. Khong tinh truot vi muc 3 ghi ro V3 = glam DVec3 va cung mot ban glam cua workspace.
+- xuong-dong-tron dung serde + serde_json: duoc chap thuan o 03_chuyen_dong.md muc 8 (c).
+- xuong-dong/src/kieu.rs 188/200 dong: muc nao them kieu vao day se vuot - nen tach kieu phu (DiemDe, GioiHanKhop, ...) sang file rieng.
+- Canh bao workspace 'unused workspace dependency xuong-nguon' khong lien quan DONG.
+"""
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong -p xuong-dong-ik -p xuong-dong-tac -p xuong-dong-tron -p xuong-dong-nhap -p xuong-dong-do
+warning: unused workspace dependency `xuong-nguon`
+  --> Cargo.toml:20:1
+warning: workspace (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.97s
+     Running unittests src\\lib.rs (xuong_dong)            running 0 tests  test result: ok. 0 passed
+     Running tests\\khung.rs (xuong-dong)
+test ham_gia_khong_panic ... ok
+test khung_gia_va_bo_sinh_gia_chay ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\\lib.rs (xuong_dong_do)         running 0 tests  test result: ok. 0 passed
+     Running tests\\khung.rs (xuong-dong-do)
+test do_tat_ca_chay ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\\lib.rs (xuong_dong_ik)         running 0 tests  test result: ok. 0 passed
+     Running tests\\khung.rs (xuong-dong-ik)
+test tay_nhin_bam_san_chay ... ok
+test ik_va_chan_chay ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\\lib.rs (xuong_dong_nhap)       running 0 tests  test result: ok. 0 passed
+     Running tests\\khung.rs (xuong-dong-nhap)
+test bvh_khu_hoi_chay ... ok
+test ten_gan_sau_nhap_chay ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\\lib.rs (xuong_dong_tac)        running 0 tests  test result: ok. 0 passed
+     Running tests\\khung.rs (xuong-dong-tac)
+test tham_so_ngoai_khoang_bao_loi ... ok
+test moi_dong_tac_chay_tren_khung_gia ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\\lib.rs (xuong_dong_tron)       running 0 tests  test result: ok. 0 passed
+     Running tests\\khung.rs (xuong-dong-tron)
+test noi_suy_tron_lop_chay ... ok
+test dong_thoi_gian_chay ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests xuong_dong / _do / _ik / _nhap / _tac / _tron: running 0 tests, test result: ok. (6 lan)
+(Lan chay lai 14:25: Finished in 7.61s, cung 11 passed, 0 failed.)
+
+$ cargo build -p xuong-dong-do --examples
+warning: unused workspace dependency `xuong-nguon`
+warning: workspace (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 13.00s
+(Lan chay lai: Finished in 4.93s.)
+
+$ Select-String 'todo!|unimplemented!|panic!|unreachable!'  -> (khong co dong nao)
+"""

@@ -1,0 +1,178 @@
+REVIEW-A đợt 1812d: phần mã KHÓ (X12 chia nhỏ khi xuất, X4 tự lập lại vùng chia, Tóc). 2026-12-18.
+Chỉ đọc mã, không chạy cargo hay exe, không sửa tệp nào ngoài báo cáo này.
+Đối chiếu với: GIAO_DIEN_XUAT.md (X-1…X-7), ks_xuat.txt mục 8.4, x12_xong.txt, x4_xong.txt, toc_xong.txt, bản sao lưu sua_1812d/ và sua_1812d_x4/.
+
+TỔNG: NẶNG 0, VỪA 4, NHẸ 7.
+
+==================================================================================================
+VỪA-1 (X4). Hoãn chưa đủ, nên bảng chia có thể lập trên hình CŨ và sau đó không bao giờ lập lại.
+  Chỗ: crates/xuong-app/src/ung_dung_vo.rs:67
+    hoan = dang_keo || dang_chop || do_thi.ban() còn chứa Than|Mat
+  Nguyên nhân:
+    - tho.rs gửi kết quả về theo TỪNG TẦNG. ung_dung_lenh.rs::nhan_ket_qua gỡ cờ bẩn Than/Mat ngay khi nhận.
+    - Nhưng ung_dung_gui.rs::lay_cho_ve vẫn GIỮ kết quả lại khi con_bay() (lượt chưa về đủ, ví dụ GanDa còn đang tính),
+      nên cảnh vẫn đang hiện hình cũ.
+    - Tầng Vai (vải) chạy trên luồng RIÊNG, không bị chờ, và có thể về sau vài giây.
+    - Vì vậy có một khoảng thời gian: Than đã về (hết bẩn) nhưng cảnh chưa có hình mới, và hoan = false.
+      Nếu trong khoảng đó yen ≥ 12 khung thì ChiaCanh lập bảng trên lưới cũ, đồng thời ghi m.nghi = dấu MỚI
+      (dau_nghi tính từ du_an, vốn đã đổi). Từ đó dấu không đổi nữa, nên bảng sai được giữ mãi.
+  Hệ quả:
+    - Trái X-7 ("cùng nhân vật thì cùng bảng"): số tam giác phụ thuộc thời điểm về của các tầng.
+    - Lệch số tam giác giữa hiển thị và tệp xuất (X12 (v)). Đây cũng chính là lớp lỗi "số tam giác dao động"
+      mà đợt này muốn bịt.
+  Tái hiện:
+    (1) Antonia, bật Chia nhỏ, đặt một thanh dáng bằng lệnh đơn (không kéo; hoặc Hoàn tác).
+        Than về trước khung thứ 12, GanDa về sau khung thứ 12, nên bảng được lập trên dáng cũ. So số tam giác
+        với lần mở mới cùng dự án: hai số khác nhau.
+    (2) Mặc đồ vải rồi đổi dáng: Vai về sau vài giây, nên bảng của mảnh áo được lập trên áo cũ.
+        Chỉ xảy ra nếu id lưới Vai giữ nguyên khi chỉ vị trí đổi; điểm này chưa kiểm (xem "Chưa chắc").
+  Cách sửa: hoãn theo THẾ HỆ, không theo cờ bẩn:
+    hoan |= canh.the_he_tang(GanDa) < max(ban_tu(Than), ban_tu(Mat))
+    và với lưới Vai: the_he_tang(Vai) < ban_tu(Than).
+    Cách khác: thêm Da/Vai vào điều kiện bẩn. Vai không bẩn khi phát clip vì Vai chỉ đọc Than, Xuong, Da,
+    nên cách này không gây kẹt hoãn.
+  Tệp phải sửa: crates/xuong-app/src/ung_dung_vo.rs (có thể thêm một hàm nhỏ ở chia_nho_dau.rs).
+    Cần thêm test trong tests/chia_nho_lap_lai.rs dùng nguồn giả có trễ (GanDa về sau Than ≥ 12 khung).
+
+VỪA-2 (X4). Kẹt hoãn suốt lúc phát clip khi bật "Nhìn theo".
+  Chỗ: crates/xuong-app/src/ung_dung_vo.rs:67 (vế "Mat còn bẩn").
+  Mô tả:
+    - Khi Nhìn theo đang bật và clip đang phát (hoặc đang xoay máy), mắt đổi hướng mỗi khung, nên tầng Mat
+      bẩn liên tục và hoan luôn bật.
+    - Nếu lúc đó người dùng mặc/cởi đồ (id lưới đổi) hoặc vừa bật Chia nhỏ, app vẽ lưới gốc CHƯA chia
+      cho tới khi dừng clip hoặc dừng xoay máy.
+    - Không kẹt vĩnh viễn. Nhìn theo mặc định tắt (chỉ bật bằng LenhXem::NhinTheo).
+  Tái hiện: bật Nhìn theo, phát Đi bộ, bật Chia nhỏ. Tam giác giữ nguyên số chưa chia cho tới khi dừng.
+  Cách sửa: bỏ Mat ra khỏi điều kiện bẩn và dùng phép so thế hệ ở VỪA-1, chỉ tính lần đánh dấu bẩn Mat do
+    DỰ ÁN gây ra (không tính lần do mắt sống). Hoặc đơn giản hơn: chuyển động mắt đã được che bởi dang_chop,
+    nên chỉ hoãn theo dang_chop.
+  Tệp phải sửa: ung_dung_vo.rs (sửa chung với VỪA-1).
+
+VỪA-3 (X4, test). Test X4 yếu so với hợp đồng X-7.
+  Chỗ: crates/xuong-app/tests/chia_nho_lap_lai.rs (các bài (g), (h)).
+  Mô tả:
+    - (g) và (h) giả lập chớp mắt bằng BatDauKeo/KetThucKeo. Không bài nào đi qua dang_chop() thật,
+      vì NguonGhep::gia có chop = false.
+    - Riêng (h) gần như không thể trượt: dấu nghỉ không phụ thuộc chớp mắt (đã bỏ phu_mat_song khỏi dấu).
+    - Không có test cho ca "tầng Than xong nhưng cảnh chưa đưa hình mới lên" (VỪA-1).
+    - Tác giả tự nhận chưa chạy test mới trên mã cũ để xác nhận test trượt.
+  Cách sửa:
+    - Thêm một bài bật chớp mắt thật (đặt chop = true cho nguồn giả, hoặc gọi mat_song trực tiếp), kiểm hoan
+      bật đúng lúc và tắt khi chop về 0.
+    - Thêm bài nguồn trễ của VỪA-1.
+    - Chạy các test trên bản sao lưu sua_1812d_x4 để thấy chúng trượt trên mã cũ.
+  Tệp phải sửa: tests/chia_nho_lap_lai.rs (có thể thêm cờ chớp cho NguonGhep::gia nếu cần).
+
+VỪA-4 (X12, test). Test X12 thiếu ở chỗ khó nhất.
+  Chỗ: crates/xuong-app/tests/chia_xuat.rs, tests/chia_da_hinh.rs.
+  Mô tả:
+    - Không đối chiếu morph của rap_hinh (lát lo..hi, dau_moi, partition_point) với kết quả tham chiếu
+      dat_dinh(nghỉ + delta) trên nhân vật NHIỀU nguồn. Test chỉ kiểm "có thêm đỉnh mới". Tiêu chí w = 1
+      mới được kiểm qua noi_suy_hinh với MỘT nguồn.
+    - Tên morph VRM sau khi đọc lại được miễn kiểm (`|| dang == "vrm"`). Test X3 cũng không kiểm
+      targetNames hay bind theo tên.
+    - Không kiểm tiêu chí "K đủ dùng == K gốc" bằng cat_da::k_du_dung. Test chỉ kiểm K không tăng.
+    - Test (v) (hiển thị bằng xuất) chạy trên nguồn giả rất đơn giản; trường hợp Antonia chỉ có trong bài #[ignore].
+  Cách sửa:
+    - Thêm bài trên nguồn giả có ≥ 2 nhóm Da + 1 nhóm Mat, mỗi nhóm có morph khác nhau. Với mỗi morph, so
+      vị trí từng đỉnh mới của (nghỉ + delta xuất) với dat_dinh(nghỉ + delta gốc), sai số ≤ 1e-6.
+    - Kiểm tên morph VRM theo thứ tự.
+    - Kiểm k_du_dung(da_ra) == k_du_dung(da_vao).
+  Tệp phải sửa: tests/chia_xuat.rs (hoặc tests/chia_da_hinh.rs).
+
+==================================================================================================
+NHẸ
+NHẸ-1 Luồng có thể panic lan ra ngoài thay vì trả Err.
+  Chỗ: ghep/chia_xuat.rs:95-97 (`map(|t| t.join().ok()).collect::<Option<_>>()`) và ghep/chia_xuat_rap.rs:137 (`?` trong scope).
+  Mô tả: collect vào Option hoặc dùng `?` sẽ dừng ở luồng lỗi đầu tiên, để các handle còn lại chưa join.
+    thread::scope sẽ tự join chúng; nếu một luồng nữa cũng panic thì scope PANIC lan ra ngoài, thay vì trả
+    Err như hợp đồng. Trong app, việc xuất chạy ở luồng nền (ung_dung_xuat_nen.rs), nên hậu quả là mất thông
+    báo lỗi rõ ràng.
+  Cách sửa: join hết vào Vec<Result<..>> rồi mới gom. Tệp phải sửa: chia_xuat.rs, chia_xuat_rap.rs.
+NHẸ-2 lap_cac_bang tạo một luồng cho MỖI nguồn, không có giới hạn (ghep/chia_xuat.rs:96). Nhiều mảnh vải thì
+  nhiều luồng. Cách sửa: chia theo available_parallelism().min(4), giống DayTocNhanh. Tệp: chia_xuat.rs.
+NHẸ-3 T-junction tại chỗ Da giáp nhóm khác dùng chung đỉnh (Mat nằm trong thân; tệp GLB có Da/Vai dùng chung accessor).
+  Mô tả: cạnh biên bị chia bằng trung điểm thẳng, trong khi tam giác bên kia không chia. Sau khi gắn xương (LBS),
+    đỉnh giữa không còn nằm đúng trên cạnh, sinh khe nhỏ. Đường hiển thị cũng có lỗi này nên không phải lỗi
+    mới của X12. Test kín mép chỉ đo độ dài biên nên không bắt được.
+  Cách sửa (để sau): trên cạnh dùng chung với nhóm không chia thì không thêm đỉnh, hoặc chia cả hai phía.
+  Tệp: xuong-chia (lap.rs/luot.rs) và nhom_hieu_luc ở chia_xuat.rs.
+NHẸ-4 Việc thừa mỗi khung: dau_nghi băm cả khi Chia nhỏ TẮT (~150 mục × ~32 B, vài µs); do_thi.ban() cấp phát một
+  Vec mỗi khung (ung_dung_vo.rs:67). Cách sửa: bỏ qua khi !bat; dùng iterator thay cho Vec. Tệp: ung_dung_vo.rs.
+NHẸ-5 Lệch hợp đồng: các mục để pub thay cho pub(crate) (tác giả có nêu lý do: cho test); chia_xuat_rap.rs được nạp
+  bằng #[path] (vẫn biên dịch được). Đề nghị ghi vào GIAO_DIEN_XUAT.md cho khớp, không cần sửa mã.
+NHẸ-6 Tóc: TocSong::phap đổi chữ ký sang &mut self (API công khai của xuong-toc).
+  Chỗ: crates/xuong-toc/src/toc_khung.rs:83. Mọi chỗ gọi trong workspace đã theo, nhưng cần ghi vào tài liệu giao diện tóc.
+  Logic của mtd_ok đúng: cờ được tắt ở dat_lai (:60) và lo_xo (:68), bật ở gan_da (:74).
+NHẸ-7 Tóc, test: "đường CŨ" trong tests/toc_trung_bit.rs không thật sự là mã cũ. Nó dùng DayTocNhanh::day ĐÃ sửa với
+  so_luong = 1, và nhánh k == 1 không đổi nên phép so vẫn có giá trị. Nhưng nếu sau này sửa xu_ly.rs thì test sẽ
+  không bắt được, vì cả hai vế đổi cùng lúc. Ngoài ra khoảng cách "gần phần đổi" chỉ đo mỗi 10 khung
+  (toc_trung_bit.rs, `f % 10 == 0`), nên có thể bỏ sót lần chạm ngắn. Cách sửa: ghi mốc băm bit vào test cho
+  vài kiểu tóc; đo khoảng cách ở mọi khung. Tệp: tests/toc_trung_bit.rs.
+
+==================================================================================================
+ĐÃ KIỂM, KHÔNG THẤY LỖI
+X12:
+  - Lát lo..hi "nuốt" đỉnh của nhóm khác nằm xen giữa: không làm sai kết quả. Đỉnh mới chỉ có cha thuộc tam
+    giác của nguồn; phép hàn theo khoá lượng tử là quan hệ tương đương nên không đổi; dat_mot đối xứng từng bit;
+    morph của đỉnh lạ chỉ cộng vào bo.vao, không ảnh hưởng đỉnh mới.
+  - Hai nguồn dùng chung đỉnh: chỉ số, da và morph vẫn đúng.
+  - rap_tam: goc tăng dần (luot.rs), nên con của một tam giác đứng liền nhau đúng thứ tự; khoảng nhóm được ánh xạ
+    lại qua moi (chia_xuat_rap.rs:74). rap_da: con trỏ đúng (:86).
+  - noi_suy_da: Σw = 1, sắp giảm dần, gộp xương trùng, K = nhieu_nhat của da gốc.
+  - Morph: chỉ số tăng ngặt, giữ tên và thứ tự, morph rỗng vẫn giữ tên.
+  - Tràn u32 được kiểm (dù cast trước khi kiểm, vẫn trả Err). Nhóm rỗng: nhom_hieu_luc coi cả lưới là Da.
+    Lưới rỗng: trả bản sao. Thiếu da/uv/phap: xử lý bằng Option.
+  - Tất định: kết quả không phụ thuộc thứ tự luồng (gom theo thứ tự handle). Không thêm crate ngoài (chỉ std::thread::scope).
+X4:
+  - Không rò lưới con (drain(k..), bỏ lưới khi id đổi). Không lập hai lần trong một khung.
+  - Đổi tham số khi đang hoãn: giữ bảng cũ tới khi hết hoãn. Tắt rồi bật, ẩn rồi hiện: đều đúng.
+  - dang_chop không kẹt: chop trả đúng 0,0 ngoài lúc chớp, và can_gui luôn gửi khi về 0.
+  - BTreeMap duyệt theo thứ tự tất định.
+Tóc:
+  - vung_than.rs:42-50 voi_xuong_phu là luật chung (leo lên tổ tiên gần nhất có tên VRM; điều kiện c < i chặn vòng),
+    không vá theo tên xương của một model. Đúng ý "sửa code, không sửa model".
+  - day_nhanh.rs:139-148: đoạn đầu chạy ngay trên luồng gọi. Vẫn trùng bit vì các đoạn độc lập và phép đếm cộng
+    theo thứ tự đoạn bằng số nguyên.
+  - ung_dung_toc_song.rs:63-76 buoc_do gọi đúng thứ tự TocSong::buoc (dat_than, lo_xo, gan_da, day_toi), nên cùng kết quả.
+    PhaToc chỉ dùng để đo.
+
+==================================================================================================
+CHƯA CHẮC
+  1. Id lưới Vai có giữ nguyên khi chỉ vị trí đổi không? Nếu có thì Kịch bản (2) của VỪA-1 xảy ra; nếu id đổi
+     theo mỗi lần mô phỏng thì bảng của áo được lập lại (nhưng tốn công lập mỗi lần đổi dáng).
+  2. dau_nghi bỏ co_nguoi và cai_dat (mô phỏng vải). Nhưng ThamSo::canh_nho_nhat = 0,001 m là giá trị TUYỆT ĐỐI,
+     nên phụ thuộc cỡ người; mô phỏng vải cũng đổi hình nghỉ của áo. Vậy đổi cỡ người hoặc đổi cài đặt vải có
+     thể cần lập lại bảng mà dấu không đổi. Cần kiểm co_nguoi có đi vào hình nghỉ của Than không.
+  3. voi_xuong_phu: xương phụ KHÔNG có tên VRM nằm dưới Chest/UpperChest/Head (ví dụ xương ngực do xuong-phu thêm,
+     xương mặt) giờ cũng rơi vào phần 0 (đầu/cổ/ngực). Điều này thường là đúng, nhưng phần 0 rộng hơn nên số lượt
+     đo/khung có thể tăng. Chưa xác định cấu hình phụ mặc định (cau_hinh_18) có thêm xương ngực không.
+  4. Thanh dáng có gửi lệnh MỖI khung khi kéo không? (Nếu chỉ gửi lúc thả, vế dang_keo không cần.)
+
+==================================================================================================
+TÓC: ĐÁNH GIÁ BA HƯỚNG (toc_xong.txt, Phần 1 (a))
+Bối cảnh theo mã:
+  - xu_ly.rs:92-93: lech = lech_cu + clamp(muon − lech_cu, GIOI_HAN = 3 mm) (toc_khung.rs:12).
+  - muon = điểm đẩy − điểm sau lò xo. Đây vốn đã là đại lượng TƯƠNG ĐỐI: tịnh tiến cứng cả người không làm muon đổi.
+  - Vì vậy 27 mm/khung khi Chạy là chuyển động THẬT của tóc lò xo xuyên vào thân, không phải do toàn thân di chuyển.
+  - Đó cũng là lý do cách "dời tương đối theo tam giác bám" của tác giả vẫn trượt cổng: đổi hệ toạ độ không làm
+    độ đẩy cần có nhỏ lại.
+(1) Đổi định nghĩa "giật". Đúng hướng, nếu định nghĩa mới đo thứ mắt thấy: DAO ĐỘNG (độ đẩy đổi dấu hoặc bật/tắt
+    qua lại) hoặc độ NHẢ (đẩy giảm nhanh làm tóc bật vào). Không nên đo độ tăng đẩy: đẩy ra nhanh để không xuyên
+    thì không phải giật. Công nhỏ, nhưng phải đổi cổng TOC-3.6 nên cần người dùng duyệt (D23: không nới ngưỡng).
+(2) Chấp nhận xuyên khi Chạy. Không tốn công nhưng xấu: sâu 37–56 mm, nhìn rõ (đuôi ngựa vào đầu 38 mm). Không khuyên.
+(3) Vật chặn trong bước lò xo. Đúng nhất về vật lý: muon nhỏ ngay từ đầu nên giới hạn 3 mm không còn vướng.
+    Nhưng công lớn: cần thêm collider cẳng tay, bỏ co collider đầu ở nhuong_goc, đo lại toàn bộ cổng tóc, và thêm
+    chi phí mỗi khung (đi ngược mục tiêu tăng tốc).
+KHUYẾN NGHỊ: hướng (1) theo kiểu giới hạn LỆCH MỘT CHIỀU.
+  - Thuật toán: "đẩy ra ngay, nhả chậm". Ở xu_ly.rs:93, nếu |muon| ≥ |lech_cu| (cần đẩy thêm) thì lech = muon,
+    không giới hạn. Nếu không (đang nhả) thì giữ clamp 3 mm/khung như cũ. Có thể thêm: khi hướng muon đảo
+    (tích vô hướng < 0) thì cũng clamp.
+  - Thay đổi chỉ khoảng 3 dòng, không thêm chi phí. Bỏ được ~83 % số đỉnh xuyên (gần mức 177 của lần thử
+    "bỏ giới hạn"), mà vẫn chặn được kiểu giật thật: tóc bật vào lại hoặc rung qua lại.
+  - Cổng TOC-3.6 phải đổi theo: đo "nhả ≤ 3 mm/khung và không đổi dấu", thay cho đo |Δ độ đẩy| ≤ 3 mm.
+    Đây là đổi định nghĩa, nên cần người dùng duyệt.
+  - Phần (c) còn lại (kẹp cằm–ngực khi cúi, kẹp tay–thân, đỉnh sâu hơn SAU_MAX) xử lý riêng sau.
+    Hướng (3) để dành nếu sau đó vẫn còn xuyên sâu.
+  - Tệp phải sửa: crates/xuong-toc/src/day_nhanh/xu_ly.rs:91-96; cổng TOC-3.6 (cần duyệt); bỏ #[ignore] ở
+    tests/toc_xuyen_than.rs:133 khi đã đạt.

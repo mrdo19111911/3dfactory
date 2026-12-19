@@ -1,0 +1,211 @@
+LON TOC MIN - PHA 1 (19/12). Chi Python + xuong-app-1812g.exe chay AN (1 luot, rc=1 chi vi dong thu "Dau va mat" khong co nut; 169/170 dong OK, thoat sau 116 s).
+Script: ngoai/_cong_cu_toc/lon_min/ (chay.py, anh_soi.py, hinh.py, dao_uv.py, glb_doc.py, ghep_to.py, xep_hang.py). Du lieu: _log/dot_1812h/lon_min/
+(glb/, danh_muc_thu.toml 27 kieu, so_bien_doi.tsv, kb_a.txt, run_a.log, nha_a/.xuong/nhat_ky/, tho/ = anh chua cat - khong gui di).
+To anh: to_truoc_sau.png (6 kieu x goc/soi/lop/xe/xe_lop, mat truoc), to_can_canh.png (phong 2x), to_long01_ben_sau.png.
+Tat dinh: chay lai katherine lop + xe_lop trung tung byte (kiem_trung/).
+
+CAI GI DAP VAO MAT (nhin anh)
+- Phat hien chinh: o long01 va katherine kenh trong suot gan nhu DAC TRON (long01 72 %, katherine 91 % diem anh alpha>250): moi "dai" la mot TAM DAC,
+  vet soi chi ve trong mau. Nen dau toc trong nhu vo nhua co ve van; tu sau (to_long01_ben_sau.png, goc) thay mang mau loang 3-5 cm, khong thay soi.
+- Khe toi giua tam: KHONG phai thu de thay nhat o goc nhin mac dinh; thay ro hon la mang phang + mep tam thang (katherine, long01 doan duoi).
+- Lam tam (dither cua alpha-to-coverage) co san o MOI kieu, ro o mep toc den (culturalibre_01 goc, to_can_canh.png hang 3); ponytail01 goc thung da dau 2 cho.
+- curly01 goc that su min nhat (120k tam giac), khong can sua.
+
+BANG PHEP BIEN DOI (tam giac goc -> sau; ms Python; ms app dung = dong "dung toc danh muc"; byte GLB)
+phep    | y tuong                                   | long01            | katherine          | nhan xet anh
+goc     | -                                         | 4108, app 322-334 | 5041, app 197      | tam dac, mang loang
+soi     | alpha thanh soi manh 1,5 mm co khe        | 4108, 1,0 s, 338  | 5041, 0,3 s, 194   | TE: nhin xuyen thay da/ao, toc xam nhat nhu mang luoi (ca 6 kieu, ca curly01)
+lop     | lop goc lam toi 0,72 + 2 lop soi ngoai    | 12324, 1,7 s, 559 | 15123, 0,5 s, 356  | TOT NHAT: thay soi ro, co chieu sau, khong ho da; GLB 3,1->7,0 MB
+        | doi 2,5/5 mm, anh ghep 2 tang (2048x4096) |                   |                    | ponytail lap bot cho thung; short01/culturalibre dam hon; vien hoi lam tam
+xe      | cat dai thanh dai manh 6 mm + doi ngau nhien | 26236, 1,6 s, 456 | 48189, 1,3 s, 415 | TE nhu soi (van 1 lop) - hinh hoc doi trong anh sang Deu gan nhu khong thay
+xe_lop  | xe + lop                                  | 78708, 2,3 s, 950 | 144567, 1,8 s, 980 | Gan lop; mep/ngon so le hon (katherine dep). LOI MOI: culturalibre_01 co vet trang xien
+        |                                           |                   |                    | (khe giua dai manh lo mat sau); tam giac x6-x18, sat tran 150k
+Kieu khac (lop): ponytail 5352->16056 (app 656 ms), short01 3678->11034 (569), culturalibre_01 4228->12684 (606). curly01: chi lam duoc soi (lop = 360k > 150k).
+
+KHUYEN NGHI: dung "lop" cho cac kieu tam dac (khong ap cho kieu da min nhu o4saken_*, afro01). Bo "soi" va "xe" (khong giup, lam te hon).
+"xe_lop" chi dang thu tiep o kieu thang/ngan sau khi sua loi vet trang; chi phi gap 3-6 lan "lop".
+Uoc chi phi neu dua vao bo chuyen: ~1-2 s/kieu Python, GLB x2-2,5 (67 kieu ~ +250 MB uoc), dung toc trong app +0,2-0,3 s/kieu, 3x tam giac.
+
+LUA CHON CHO NGUOI DUNG (toi da 4)
+1. Them lop soi cho toc thang/dai: toc nhin ro tung soi va co chieu sau, het cam giac "tam nhua". Doi lai tep toc nang gap doi va doi kieu cham hon chut (~0,3 giay).
+2. Lam nhu 1 va xe them ngon toc so le: duoi toc tu nhien hon, nhung nang gap ba lan lua chon 1 va hien con loi vet sang o mot vai kieu toc den, can sua them.
+3. Khong sua tep, chi dua cac kieu toc von da min len dau danh sach (xoan day, toc dai/bob cua cung tac gia...): khong ton cong, nhung kieu thang pho bien van tho.
+4. De lai, sua o cach ve (pha 2): lam toi phan toc nam sau va giam lam tam o mep; nhe file nhung phai sua phan ve cua app, chua thu duoc bang anh.
+
+CACH VE (chua lam; crates/xuong-ve/src/toc.wgsl chi doc) - ky vong tu anh
+- Toi dan theo lop/do sau: "lop" chung minh lop lot toi 0,72 lam soi noi len ro -> lam trong shader se co hieu ung tuong tu ma khong nhan tam giac.
+- Lam tam o mep (dither MSAA4): thay ca o goc; can lam sac alpha / tron dither theo diem anh (G-6).
+- Nhieu soi tan so cao trong shader: anh "soi" cho thay soi 1,5 mm da hien ro o khoang xem nay (khong chim duoi 1 diem anh), nhung KHONG duoc dung vao alpha
+  (thanh luoi xuyen thau) - chi nen dung vao mau/vet bong.
+- Phap tuyen la "phap khoi" cua app, nen nghieng phap tuyen trong GLB khong co tac dung; xe/doi hinh hoc chi thay o vien.
+
+XEP HANG DO MIN (xep_hang_min.tsv; diem = trung binh hang cua be rong dai, vet soi, so tam giac, mm/texel) - de xuat thu tu danh muc:
+dau: o4saken_curly01, o4saken_long01, o4saken_chinesebob01, elvs_grump_hair, grinsegold_wig_bun_blonde_braids, elvs_lara_hair, culturalibre_hair_14,
+sonntag78_junglebook_hair, sonntag78_blond_with_headband, afro01. Cuoi: elvs_maxwell_hair, culturalibre_hair_18, faydaen_hair_1, culturalibre_hair_17.
+
+CHUA KIEM: chi 6 kieu va chi goc nhin mac dinh + 2x phong anh (khong co lenh phong may quay trong kich ban; "Dau va mat" khong ton tai); man gia 1280x2600
+nen dau to hon man that ~2 lan - o man that soi lop ngoai co the nho hon 1 diem anh, can xem lai; mat Ben cua long01 bi canh tay gio len che (tu the san cua app);
+toc dung dua / tu the khac voi lop moi; xuat GLB/VRM voi anh 2048x4096; bo nho khi 67 kieu deu x3; ponytail co con thung khong o goc khac.
+
+==================== PHA 2 (2026-12-19) — "Them lop soi" ====================
+Cong cu: ngoai/_cong_cu_toc/lon_min/{do_dac,lop,thu_lop,sinh_kb,to_p2,do_soi_anh,lop_loat,kiem_xuat}.py
+Du lieu: _log/dot_1812h/lon_min/{do_dac.tsv,bang_lop.tsv,danh_muc_lop.toml,lop_loat.log,p2/}
+App: chi xuong-app-1812g.exe chay an, moi luc 1 ban; khong cargo; khong sua crates/, toc_tep/.
+
+1) THU O CO MAN THAT (1920x1080 va mac dinh 1280x800; goc Truoc/Ben/Sau)
+- Canh mac dinh la toan than: dau ~75-85 px o 1080 (~2,2 mm/px), ~60 px o 800 (~3,2 mm/px).
+- Bo mac dinh pha 1 (soi cach 1,5 mm) = 0,7 px o 1080, 0,5 px o 800 -> KHONG thay tung soi, chi toi
+  mau hon. Do tuong phan ngang (trung binh |dL/dx|, vung gay toc) long01 1080: goc 2,98 / lop 3,70.
+- Thu 3 bo (deu co lam sac a'=clamp((a-0,35)*8+0,5)): s3 (cach 3 mm), s3d (3 mm, doi 4 mm, toi 0,6),
+  s5 (cach 5 mm, doi 4 mm, toi 0,72).
+  |dL/dx| long01 1080: goc 2,98 | lops 3,70 | s3 3,60 | s3d 4,59 | s5 5,01
+          bob mai 1080: goc 3,60 | lops 3,54 | s5 5,02
+          long01 800:   goc 5,38 | s3 5,77 | s5 8,77 ; bob 800: 6,80 | 6,63 | 7,40
+- CHON MOT BO: s5 (buoc_soi=5, doi=4, toi=0,72). Soi lop ngoai ~2,2 px chu ky / ~1-1,6 px be rong o 1080,
+  ~1,6 / 0,7-1,1 px o 800; buoc lam sac KHONG xoa soi. Nhin ra van soc doc min hon ro, nhat la goc Sau.
+- Khong thay ho da / nhin xuyen o ca 6 kieu x 3 goc.
+- Vet la: (a) duong ngoi toi doc giua dinh sau cua long01 (co ca o lops/s3, ro nhat o s5);
+  (b) vien toc lam tam (dither) day hon goc; (c) elvs_that_80s_babe_hair (dac 0,714, sat nguong) bi
+  mat bot vet sang: |dL/dx| 8,13 -> 6,14 — kieu nay lop KHONG giup. (d) Mang vang-xanh dinh long01 co
+  san o ca goc (khong do lop).
+- Goc "tren": KHONG chup duoc — app khong co nut Tren, kich ban khong co lenh xoay may.
+- Ket luan buoc 1: DAT CO DIEU KIEN o 1080; o 800 soi o nguong 1 px (thay nhu van, khong doc tung soi).
+
+2) LUAT CHON KIEU (theo so do, khong theo ten) — bang day du: _log/dot_1812h/lon_min/bang_lop.tsv
+  ap neu 0,68 <= dac < 0,999 VA tam_giac x3 <= 150.000
+  - dac = ti le diem anh alpha>250 trong vung UV dung toi.
+  - dac >= 0,999 (14 kieu: tet/khoi, vd culturalibre_hair_13/17/18, braid01, learning_anime_hair,
+    elvs_short_side_do): anh khong co trong suot -> khong ap.
+  - nguong 0,68 dat o khe 0,667 (elvs_grump_hair) -> 0,699 (short04).
+  - duoi 0,68 (24 kieu, gom o4saken_*, punkduck_*, afro01): da co soi trong alpha -> khong ap.
+  - Khong kieu nao trong khoang ap bi chan boi tran 150k (lon nhat elvs_braided_rows 40.928 -> 122.784).
+  => AP 29 kieu, KHONG AP 38.
+
+3) CHUYEN CA LOAT -> ngoai/makehuman_toc/glb_lop/ (thu muc moi, 29 tep; khong ghi de)
+- Nguon = tep ma toc_tep/danh_muc.toml tro toi (glb_khop_v2/). Tep KHONG lam sac san (ban 1812h tu lam).
+- Danh muc thu: _log/dot_1812h/lon_min/danh_muc_lop.toml = ban sao danh muc that, chi khac 29 dong `tep`.
+- Dung luong: them 94,0 MB; tong glb_lop 186,3 MB; nang nhat mh_elvs_braid_bun 14,6 MB.
+- Thoi gian chuyen: 60 s ca loat (Python).
+- Chay lai mh_long01, mh_bob01 vao _log/dot_1812h/lon_min/kiem_trung_lop/: TRUNG TUNG BYTE ca 2.
+
+4) KIEM TREN DANH MUC THU (1812g an, 10 kieu bam lan luot, cung thu tu)
+- Thoi gian dung toc (nhat ky "dung toc danh muc"): trung binh 552 ms -> 951 ms (+72 %);
+  cham nhat bob01 790 -> 1281 ms, braid_bun 827 -> 1160 ms.
+- Bo nho tien trinh (lay mau moi 1 s): private lon nhat 254 -> 340 MB (+86 MB); working set dinh
+  301 -> 346 MB; private luc thoat 185 -> 217 MB.
+- Xuat GLB va VRM voi long01 da them lop (kich ban bam "Xuat GLB/VRM", duong ra qua XUONG_HOP_TEP):
+  long01_lop.glb 52,4 MB (372 ms), long01_lop.vrm 50,9 MB (1502 ms); trong ca hai tep co anh
+  2048x4096 PNG (anh toc ghep). Tep: _log/dot_1812h/lon_min/p2/xuat/.
+
+5) TO ANH (da cat: dau + co + bo vai, khong thay nguc ao)
+- ke_hoach/bao_cao/dot_1812h_toc/lon_min_p2_1080.png  (cot goc | lops | s5; 3 kieu x truoc/sau)
+- ke_hoach/bao_cao/dot_1812h_toc/lon_min_p2_800.png   (cot goc | s3 | s5)
+
+CHUA KIEM
+- Goc tren (khong co cach chup).
+- Ban 1812h that (lam sac trong app, toc cao hon ~15 mm): moi xem truoc bang lam sac tren anh.
+- Kieu bun/duoi ngua, ngan, xoan nhe chi xem o pha 1 / 1080 bo cu, chua chup lai voi s5.
+- Phong to vao dau (khong co lenh may quay) — o man lon hon soi se ro hon, chua do.
+- Duong ngoi toi o long01: chua tim goc (nghi do 2 lop ngoai cung UV dich ngang gap nhau o duong ngoi).
+
+==================================================================================================
+PHA 3 (2026-12-19): goc hai vet la cua phep them lop, sua theo luat chung, chay lai loat
+==================================================================================================
+
+1) DUONG NGOI DEN (long01 nhin sau, vach doc 1 px o giua dinh dau)
+Do: do_vach.py, vach = sang 9 cot giua / trung vi hai ben (1,0 = khong vach; thap = co vach). 1080, hop 1176,216,1266,262.
+Tat tung yeu to (long01, app 1812g an):
+  goc 0,773 | goc + lam sac 0,767 | s5 0,344 | s5 khong sac 0,340 | toi=1 (khong lam toi lop goc) 0,380
+  doi=0 0,739 | chi 1 lop ngoai 0,614 | dich UV = 0 0,696 | chi lop goc 0,739
+  => khong do lam sac, khong do lam toi lop goc. Vach den tu LOP NGOAI + PHEP DICH UV NGANG.
+GOC (ban tia truc giao, nhap tia.py): voi dich 0,37 tia o x=-0,015..0,005, y 7,8..8,2 cham lop ngoai so 2 co RGB = 0.
+  UV da dich roi vao diem anh NGOAI MOI DAO UV. O long01, 43 % diem ngoai dao co alpha >= 128 nhung RGB ~12 (den dac).
+  mat_na_soi giu nguyen alpha goc ngoai dao => lop ngoai lay mau mau den dac. Dao trai/phai gap nhau dung o x = 0
+  (duong ngoi) => vach thang 1 px.
+Gia thuyet loai: khe nut phap tuyen o duong noi (do_khe.py: 27/29 kieu co khe 7–21 mm o lop ngoai cung) — co that
+  nhung KHONG tao vach (han phap tuyen: long01 0,357 -> 0,399). Da GO han_phap khoi lop.py/hinh.py (chi giu trong do_khe.py).
+Thu 1 (cat_ngoai: ngoai dao = trong suot + mau trung binh): long01 0,357 -> 0,654 nhung bob mai 0,768 -> 0,66
+  (vach moi o mep dao vi dai mep bi cat trong suot). Bo.
+LUAT CHOT (anh_soi.py::_noi_dao, lop.py tham so dem=1): noi dai moi dao UV ra ngoai `dem` diem anh (chep mau + alpha cua
+  diem dao gan nhat, lan tung vong 1 px), dem = ceil(dich * so_lop * buoc_soi / mm_moi_px) + 2 (<= 64) = it nhat do dich
+  UV lon nhat; phan con lai ngoai dao = trong suot, mau trung binh toc. Khong phu thuoc ten kieu.
+App sau sua (vach, goc / cu / moi):
+  long01 0,773 / 0,357 / 0,765 | bob mai 0,830 / 0,768 / 0,794 | ponytail01 0,633 / 0,518 / 0,536 | bun 0,914 / 0,878 / 0,873
+  (ponytail, bun: hop do roi vao phan toc toi that, khong phai vach; nhin anh khong thay vach.)
+So kieu bi anh huong (do_vach_den.py, 29 kieu da ap, _log/dot_1812h/lon_min/p3/do_vach_den.tsv):
+  ti le dinh lop ngoai lay mau o diem den-dac ngoai dao: >= 0,5 % o 13/29 kieu (cu) -> 10/29 (moi; phan con lai la toc
+  toi that duoc chep tu mep dao). Nang nhat: braided_rows 10,7 % -> 5,2 %, culturalibre_hair_01 6,2 -> 2,2, afro 4,6 -> 2,8,
+  bob01 3,8 -> 1,5, ponytail01 2,9 -> 1,7, long01 1,6 -> 0,6. So nay chi la chi bao tho (lay mau tai dinh).
+
+2) VIEN LAM TAM (o co o bo toc)
+Do: do_vien.py, 3 kieu x 3 goc, bo loc o co 2x2 |a-b-c+d|/4; quang them = be rong vien ngoai bong goc.
+  cot          quang them px   o co vien   o co trong
+  goc            0,00            2,76         1,51
+  goc + sac      0,02            2,59         1,24
+  s5 khong sac   0,76            3,12         2,11
+  s5 + sac       0,78            3,11         1,91
+  => NGUYEN NHAN CHINH = soi manh cua lop doi (duoi 1 px, nam ngoai bong goc ~0,8 px, phu mot phan => alpha-to-coverage
+  thanh o co). Lam sac khong gay ra, con giam o co mot chut. CHUA sua (can doi trong shader/crates hoac giam doi; ngoai
+  pham vi pha nay).
+
+3) CHAY LAI LOAT (luat moi, khong han)
+- ngoai/makehuman_toc/glb_lop3/ (29 tep) + _log/dot_1812h/lon_min/danh_muc_lop3.toml (chi khac dong tep so voi
+  danh_muc_lop.toml) + bang_lop3.tsv + lop_loat3.log. 1 phut 32 giay. Them 74,5 MB (cu 94 MB; vung ngoai dao trong suot
+  nen nen tot hon), tong 166,8 MB.
+- Kiem trung byte: chay lai mh_long01, mh_bob01 vao _log/dot_1812h/lon_min/kiem_trung_lop3/ => ca hai TRUNG tung byte.
+- glb_lop2/ (ban chi co han, truoc khi tim ra goc) va glb_lop/ (pha 2) la LOI THOI, chua xoa (cho quyet).
+
+4) TO ANH: ke_hoach/bao_cao/dot_1812h_toc/lon_min_p3_vach.png (cot goc | s5 cu | s5 da sua; long01, bob mai, ponytail01;
+   nhin sau + truoc; da cat dau + co + vai).
+
+CHUA KIEM
+- Ban 1812h that; goc tren; vien lam tam chua sua; chi so do_vach_den chi tho; chi xem anh 3 kieu (long01, bob mai, ponytail).
+
+==================================================================================================
+PHA 4 (2026-12-19): so cuoi tren ban app moi target/release/xuong-app.exe (01:47, lam sac trong app, dat G-9 + muc nen)
+==================================================================================================
+Cach chay: chi xuong-app.exe, an, nha nhap rieng _log/dot_1812h/lon_min/p4/nha_*; chay.sh lay mau bo nho theo PID Windows
++ tai CPU may. Hai cot tren CUNG ban: "khong lop" = danh muc that (toc_tep/danh_muc.toml; glb_khop_v2) ; "lop soi" =
+danh_muc_lop3.toml (glb_lop3). Ca hai co lam sac trong app.
+- chan_toc.toml: chep toc_tep/chan_toc.toml canh danh_muc_lop3.toml (_log/dot_1812h/lon_min/chan_toc.toml) va canh danh muc
+  thu (p4/chan_toc.toml), trung byte. XAP XI: so muc nen do tren hinh lop goc, lop soi dung lai khong do lai.
+- Khung Toc chi hien ~4 kieu danh muc (2 kieu zHairezt dung dau) va kich ban khong cuon duoc => danh muc thu p4/dm_{that,lop}{a,b}.toml
+  = ban sao chi doi thu tu (nhom a: long01, bob mai, 80s, ponytail01; nhom b: short02, toigo_curled_under_bob).
+  Luot dau (tho_v1/) hong vi thieu nut + cho qua ngan; app khong dung tang 3D khi kich ban khong chup.
+- Kieu: long01, toigo_blunt_bob_with_bangs, elvs_that_80s_babe_hair (de pha 2) + ponytail01 (duoi ngua), short02 (ngan),
+  toigo_curled_under_bob (xoan nhe / cup). Ca 6 deu nam trong 29 kieu ap; khong lay kieu doi chung khong ap.
+- Nhat ky: "chan toc nen X + thanh 0 = X mm" GIONG HET giua hai cot o ca 6 kieu (long01 13, bob mai 3,9, 80s 3,9, ponytail 4,2,
+  short02 3,9, curled -4,7). long01 chay voi danh muc that goc va lop3 goc (khong doi thu tu): 13 = 13. Cac kieu khac chi
+  so tren ban sao doi thu tu (nut khong hien voi danh muc goc).
+
+SO DO (hop dau; 1080: 1150,180,1290,330; 800: 860,155,950,245; do_p4.py, do_vach.py, do_vien.py; bang p4/do_p4_*.tsv, do_vien_*.tsv)
+- Soc soi (TB |dL/dx| trong long toc, bo vien 2 px), nhin Sau, khong lop -> lop soi:
+    1080: long01 3,42->6,99 | bob mai 6,19->7,69 | 80s 10,46->8,45 | ponytail 8,45->9,84 | short02 5,67->7,08 | curled 6,04->8,00
+          TB 6,70->8,01 (ca 3 goc: 6,82->8,31)
+    800:  long01 3,52->5,74 | bob mai 6,49->7,27 | 80s 9,86->7,20 | ponytail 10,69->10,90 | short02 6,86->6,98 | curled 5,53->7,68
+          TB 7,16->7,63 (ca 3 goc: 7,46->8,63)
+- Do sang TB toc (Sau): 1080 73,5->69,3; 800 72,4->67,9 (lop soi toi hon ~6 %; long01 -21 %: 81->64).
+- O co (dither alpha-to-coverage): vien 2,54->3,08 (1080), 2,68->3,15 (800); trong long 1,19->1,81 (1080), 1,47->2,01 (800).
+  Quang them ngoai bong: 0,78 px (1080), 0,58 px (800).
+- vach (Sau, hop 1165,200,1275,260): long01 0,772/0,771 | bob 0,765/0,792 | 80s 0,791/0,818 | ponytail 0,609/0,463 |
+  short02 0,835/0,742 | curled 0,747/0,755. Phong to ponytail/short02: KHONG co vach den; so thap do vung giua toi hon
+  (ponytail: day buoc toc sang bi lop soi che). Vach mo cham cham o giua dinh co o CA HAI cot (duong noi luoi goc).
+- Thoi gian dung toc (pha Toc, nhat ky). May bi phien khac chiem ~100 % CPU o luot chinh => nhieu. Luot dau (CPU may TB 39 %):
+  long01 399->646 ms, bob mai 358->618, 80s 242->369, ponytail 404->666 (x1,6-1,7). Luot chinh (100 % CPU) TB:
+  long01 721->1447, bob 746->1310, 80s 464->778, ponytail 614->1444, short02 929->1393, curled 721->1215.
+- Bo nho: dinh working set 405-471 MB -> 472-507 MB (+40-70 MB); private lon nhat 803-888 -> 852-902 MB (nhieu).
+- Dia: 6 kieu 22,0 -> 41,1 MB (x1,87); ca 29 kieu +74,5 MB (pha 3).
+
+NHIN ANH (lon_min_p4_1080.png, lon_min_p4_800.png; o anh = diem anh that phong nguyen lan, NEAREST)
+- Hon: toc dai/thang va bob nhin Sau / Ben co soi doc ro (long01, bob mai, curled), dac biet o 1080.
+- Kem: (1) vien lam tam o co quanh bo toc o moi goc, ca 2 co man; (2) toi hon, 80s mat mang sang xam (soc giam 10,5->8,5);
+  (3) ponytail: day buoc toc bi lop soi che; (4) 800: soi chi con la nhieu o co (curled Ben lam tam trong long), loi it.
+- Khong con duong ngoi den.
+
+NHAN DINH: 1080 tro len: dang bat cho toc dai/thang/bob (soi ro, +1,3 soc TB), phai chap nhan vien lam tam va toi hon ~6 %.
+  800 (dau ~55 px): KHONG dang bat (soc chi +0,5, chu yeu la o co; gia van x1,6-1,7 thoi gian, +40-70 MB, x1,9 dia).
+  Kieu co mang sang (80s) va kieu co day buoc (ponytail) nen tat lop o moi co.
+
+CHUA KIEM: goc tren; man > 1080 / phong to; may khong tai (so thoi gian luot chinh nhieu); muc nen do lai tren hinh lop soi;
+  vien lam tam van chua sua (can shader trong crates/ hoac giam doi); trang phuc trong anh la mac dinh cua app (kich ban bam
+  "Bo cong so" bao OK nhung anh khong thay doi trang phuc — giong cac pha truoc).

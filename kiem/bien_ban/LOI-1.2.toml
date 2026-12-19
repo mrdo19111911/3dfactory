@@ -1,0 +1,24 @@
+id = "LOI-1.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = ["cd D:\\single-person-v4\\xuong && cargo test -p xuong-kieu", "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-kieu -- --nocapture", "python -B <scratchpad>\\kiem_np.py (numpy độc lập, chỉ đọc golden + bo_xuong)"]
+ly_do = "Mọi test đơn vị theo tiêu chí đạt. Golden: ca sạch và trục–góc ≤ 1e-6 chặt. Phần khung_tu_dau_duoi vượt 1e-6 (3/200 ca, max 3.08e-6) tôi tự đo bằng numpy: chính hàm Python chạy trên đầu vào đã ép f32 cho ra đúng lệch đó (3 ca, cùng chỉ số, cùng độ lớn) → lệch hoàn toàn do API f32 làm tròn đầu vào f64 của golden, không phải lỗi Rust; tầng (a) so chặt ≤ 1e-6 với công thức Python trên cùng đầu vào f32 đạt 2.8e-17. Ca nhiễu ma_tran_thanh_q: khác Bar-Itzhack theo thiết kế (đặc tả chọn Gram–Schmidt), lệch thật ≤ 2.12σ, ngưỡng 10σ+1e-6 có biên ~5 lần — chính đáng, không che lỗi. Nhánh dự phòng glTF (+X / +Y) xác nhận đúng ảnh của luật Python qua C. Kết luận ĐẠT có ghi chú."
+loi = []
+ghi_chu = "Đề nghị sửa câu tiêu chí LOI-1.2: 'golden loi/toan ≤ 1e-6, trừ (i) khung_tu_dau_duoi so với golden f64: ≤ 1e-6 + 4·chặn làm tròn f32 của đầu vào (đồng thời ≤ 1e-6 với công thức Python trên đầu vào f32), (ii) ma_tran_thanh_q ca nhiễu: ≤ 10σ + 1e-6 rad'. Ngưỡng tầng (b) tuyệt đối lên tới 5.4e-5 với xương ngắn — lỏng, nhưng tầng (a) đã chặt nên chấp nhận. Khuyến nghị thêm một tầng chặt cho ca nhiễu: so Rust với GS tính f64 trên đầu vào f32 ≤ 1e-6 (numpy của tôi: GS-f32 vs golden ca sạch 4.1e-8)."
+
+[so_do]
+cargo_test = "unittests: test result: ok. 65 passed; 0 failed; 1 ignored | vang_da 1 passed | vang_fk 3 passed, 1 ignored | vang_toan 1 passed | doc-tests 0"
+clippy = "EXIT 0, không cảnh báo của crate (chỉ cảnh báo manifest gốc: unused workspace dependency xuong-nguon)"
+nghin_quat = "toan::thu::nghin_quat_ngau_nhien ok: 1000 quat, goc_lech(q·q⁻¹, I) ≤ 1e-6 và goc_lech(ma_tran_thanh_q(R(q)), q) ≤ 1e-6, w ≥ 0"
+khung_tinh_chat = "khung_truc_chuan_va_y_theo_xuong ok: 500 ca |RᵀR−I| ≤ 1e-6, det = 1 ± 1e-6, cột Y ∥ duoi−dau; dài 0 → LoiKieu::DoDaiKhong (khung_du_phong_va_loi)"
+slerp_ngan = "slerp_di_duong_ngan ok (a·b<0 → đổi dấu b)"
+vang_truc_goc = "ra.truc_goc.q lệch max 3.499e-7 ≤ 1e-6"
+vang_ma_tran_q_sach = "ra.ma_tran_q.q[sạch] 150 ca: lệch max 1.148e-7 rad ≤ 1e-6"
+vang_ma_tran_q_nhieu = "ra.ma_tran_q.q[nhiễu]/(10σ+1e-6) max 0.2078 ≤ 1 (100 ca, σ 1.1e-7..9.2e-4)"
+vang_khung_tang_a = "khung (glTF) vs công thức Python f64 trên đầu vào f32: 2.776e-17 ≤ 1e-6 (200 ca, 30 ca dự phòng)"
+vang_khung_tang_b = "ra.khung.m / (1e-6 + 4·chặn f32) max 0.1351 ≤ 1; lệch thô max 3.079e-6 ở ca 194, 3/200 ca > 1e-6"
+numpy_doc_lap_khung = "Python khung_xuong_tu_dau_duoi trên đầu vào ép float32 vs golden: max 3.0786e-6 ở ca 194, đúng 3 ca > 1e-6 (72: 2.02e-6, 177: 1.39e-6, 194: 3.08e-6) — TRÙNG lệch của Rust; trên đầu vào f64: 0.0"
+numpy_du_phong = "luật glTF (+X nếu |Y.x|<0,9, không thì +Y) trên C·đầu vào vs C4·golden: max 2.05e-15 trên cả 200 ca (30 dự phòng, 17 ca nhánh |Y.x| ≥ 0,9) → đúng là ảnh của luật Python (1,0,0)/(0,0,1) qua C"
+numpy_nhieu = "GS (thuật toán Rust) trên đầu vào f32 vs golden: max 1.072e-3 rad = 2.12σ; Python/q_sach ≤ 2.63σ; GS/q_sach ≤ 3.48σ; Python trên f32 vs golden chỉ 3.1e-8 → lệch ca nhiễu do KHÁC THUẬT TOÁN (GS theo đặc tả 01 §3 'trực chuẩn hoá trước'), không do f32"

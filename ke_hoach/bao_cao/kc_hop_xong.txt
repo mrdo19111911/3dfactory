@@ -1,0 +1,1 @@
+DAT (thân thật 6004 điểm + lưới giả 6004 điểm, trùng từng bit; log kc_hop_test.log)

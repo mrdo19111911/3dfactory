@@ -1,0 +1,146 @@
+{
+ "tep": "/kiem/thu_vrm/ra/nguoi_phu.vrm",
+ "ngay_gio": "2026-12-17T06:56:45.343Z",
+ "nap": {
+  "co_vrm": true,
+  "co_meta": true,
+  "meta_version": "1",
+  "ten_meta": "nguoi_phu",
+  "spec_version_json": "1.0",
+  "mo_rong_dung": [
+   "VRMC_vrm",
+   "KHR_texture_transform"
+  ],
+  "loi_console": [],
+  "dat": true
+ },
+ "humanoid": {
+  "so_bat_buoc": 15,
+  "co": [
+   "hips",
+   "spine",
+   "head",
+   "leftUpperArm",
+   "leftLowerArm",
+   "leftHand",
+   "rightUpperArm",
+   "rightLowerArm",
+   "rightHand",
+   "leftUpperLeg",
+   "leftLowerLeg",
+   "leftFoot",
+   "rightUpperLeg",
+   "rightLowerLeg",
+   "rightFoot"
+  ],
+  "thieu": [],
+  "tong_xuong_co": 52,
+  "dat": true
+ },
+ "tu_the": {
+  "nguong_goc_do": 3,
+  "nguong_chan_do": 10,
+  "goc_tay_trai_voi_x_do": 2.699869328381916e-06,
+  "goc_tay_phai_voi_x_do": 2.4148365394514667e-06,
+  "goc_chan_trai_voi_xuong_do": 7.040335440291618,
+  "goc_chan_phai_voi_xuong_do": 7.040335440291618,
+  "hop_bao_sau_skinning": {
+   "min": [
+    -0.8347715735435486,
+    0.002225235803052783,
+    -0.18085308372974396
+   ],
+   "max": [
+    0.8347917199134827,
+    1.749038577079773,
+    0.16318130493164062
+   ],
+   "rong_x": 1.6695632934570312,
+   "cao_y": 1.7468133412767202,
+   "sau_z": 0.3440343886613846,
+   "so_dinh": 36030,
+   "so_nan": 0
+  },
+  "xoay_tay_trai_60do": {
+   "goc_do": -60,
+   "so_dinh_dich": 4141,
+   "lon_nhat_mm": 679.8941886205517,
+   "dich_sau_khi_tra_ve": 0,
+   "dat": true
+  },
+  "tay_ngang": true,
+  "chan_thang": true,
+  "chieu_cao_hop_ly": true,
+  "dat": true
+ },
+ "luoi": {
+  "nguong_ti_le_canh": 0.25,
+  "nguong_so_canh_gap": 100,
+  "so_mesh": 1,
+  "ti_le_canh_nho_nhat": 0.6104749724298578,
+  "so_canh_gap_tren_20do": 21,
+  "so_canh_nhi_dien": 107938,
+  "dat": true
+ },
+ "bieu_cam": {
+  "co": false,
+  "trang_thai": "khong_co",
+  "ghi_chu": "file không có biểu cảm (dữ liệu, chờ miền Mặt)",
+  "danh_sach": [],
+  "chi_tiet": [],
+  "dat": true
+ },
+ "ve": {
+  "rong": 512,
+  "cao": 768,
+  "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "so_goi_ve": 1,
+  "so_tam_giac": 71980,
+  "camera_xa_m": 5.374146969959038,
+  "dat": true
+ },
+ "hoat_anh": {
+  "co": true,
+  "chi_tiet": [
+   {
+    "ten": "di_bo",
+    "giay": 1,
+    "so_track": 258,
+    "so_khung_do": 9,
+    "so_nan": 0,
+    "dich_lon_nhat_mm": 746.880241932336,
+    "dich_lon_nhat_moi_khung_mm": [
+     153.72691742533345,
+     420.738623707766,
+     746.880241932336,
+     698.9334290927748,
+     683.9068957607361,
+     395.45190384666006,
+     242.8802761492061,
+     0
+    ],
+    "cao_nghi_m": 1.7016530444379896,
+    "cao_min_m": 1.6961162212537602,
+    "cao_max_m": 1.7289619314251468,
+    "lech_cao_ty_le": 0.016048445995744426,
+    "nguong_lech_cao": 0.2,
+    "dat": true
+   }
+  ],
+  "dat": true
+ },
+ "loi_console": [],
+ "canh_bao_console": [],
+ "tom_tat": {
+  "nap": true,
+  "humanoid": true,
+  "tu_the": true,
+  "luoi": true,
+  "bieu_cam": true,
+  "hoat_anh": true,
+  "ve": true
+ },
+ "bieu_cam_trang_thai": "khong_co",
+ "ket_luan": "XONG dat_thieu_bieu_cam",
+ "tieu_de": "XONG dat_thieu_bieu_cam"
+}

@@ -1,0 +1,71 @@
+ĐIỀU TRA GỐC: "nhân vật không có da" sau công cụ hullyeah · don (bản 1812d, 18/12). KHÔNG sửa src nào.
+Bằng chứng đo: crates/xuong-app/tests/dieu_tra_khong_da.rs (2 bài #[ignore], đã chạy: qua, ~11 s);
+tệp ra chạy lại nằm ở _log/dot_1812e/khong_da/ (ca_that_ra.glb, moi_vao.glb, moi_ra.glb). Nhật ký ~/.xuong/xuong.log, tự lưu ~/.xuong/tu_luu/.
+
+KẾT LUẬN NGẮN: gốc sâu nhất là thiết kế C2/D26. Công cụ được coi là "lưới vào → lưới ra", và kết quả TỰ THAY nguồn bằng một nguồn GLB tĩnh.
+Có hai mất mát độc lập: (1) hullyeah không biết gì về skin: nó bỏ xương, bảng gắn da, morph và ảnh;
+(2) mọi nguồn GLB, kể cả GLB CÒN xương và da, đều không có thanh dáng người, nên cũng không có mục Màu sắc.
+Lỗi tóc, số 0 ở Thông tin và tệp biến mất chỉ là hệ quả phụ.
+
+CHUỖI NHÂN QUẢ (mỗi dòng một mắt xích + bằng chứng)
+1. 17:37:12 bản tự lưu cuối trước công cụ: dự án Antonia có 3 thanh đã chỉnh, tóc white_hair, co_nguoi 1.0986, ĐÃ TÁCH (canh 3,4 mm / góc 3,9°)
+   [~/.xuong/tu_luu/tu_luu_001797590232207_000001.xuong.json].
+2. 17:38:09 lượt 1: app xuất nhân vật ra vao.glb (mtime 17:38:09.142). Tệp này CÒN xương: 52 607 đỉnh, 91 468 tam giác, 54 xương, có da,
+   52 morph, 9 vật liệu, 8 ảnh [bài a, do_tep "vào 17:38"]. Vậy khâu app xuất KHÔNG làm mất xương.
+3. Công cụ làm mất xương. Chạy lại đúng lệnh `don` trên chính vao.glb, tệp ra còn 59 399 đỉnh, 88 015 tam giác, 0 xương, không da,
+   0 morph, 0 ảnh [bài a]. Ca nhân vật mặc định xuất mới (moi_vao: 54 xương, có da) ra moi_ra cũng là 0 xương, không da, 0 morph [bài b].
+   Mã nguồn hullyeah không có chữ skin / JOINTS_0 nào (grep crates/), và hàn đỉnh làm đổi số đỉnh nên không thể chép da theo chỉ số.
+4. App đọc lại đúng những gì có trong tệp: doc_tep cho 0 xương, không da. Khâu đọc lại không làm mất gì.
+5. Lượt 1 xong ⇒ cong_cu.rs:154-158 gọi doi_nguon(n) (D26). Lệnh doi_nguon (ung_dung_mo.rs:75-102) thay máy người, dựng lại danh mục, đặt
+   lich_su = LichSu::moi() (dòng 94) và duong_du_an = None. Vì thế Hoàn tác không về được (lịch sử cũ bị bỏ, và nguồn không nằm trong dự án).
+6. Nguồn GLB dùng MayNguoiCoDinh (nguon_glb.rs:38). Hàm thanh() của nó luôn trả &[] (gia_ghep.rs:18-22), và ghep::danh_muc (ghep/mod.rs:75-89)
+   lấy thanh từ may_nguoi.thanh() ⇒ 0 thanh. Đo được: mở moi_vao.glb (54 xương, có da) bằng "Mở…" vẫn ra thanh 0 [bài b].
+   ⇒ MỌI công cụ trả lưới và MỌI tệp GLB/VRM mở bằng "Mở…" đều mất thanh dáng người. Không riêng công cụ này, cũng không do thiếu xương.
+7. Mục Màu sắc chỉ được vẽ khi `vung && !loc && muc == 1` (tao_than.rs:146), mà vung = la_vung(thanh) (tao_than.rs:41-43) ⇒ không thanh thì không
+   có Màu sắc. ds.ve in "Không có thanh nào." (nhom_thanh.rs:127-129). Đây là lý do người dùng "không tìm thấy" Màu sắc.
+8. 17:38:22 lượt 2 (người dùng bấm lại): chuan_bi XOÁ tệp ra cũ TRƯỚC (luot.rs:185-191), RỒI mới xuất vao.glb (luot.rs:193-195). Lúc này nhân vật
+   là lưới không xương nên bước xuất từ chối. Nhật ký dòng 9173, 1797590302.659 = 17:38:22.659, chép nguyên văn:
+   "lỗi tệp công cụ hullyeah.don: không xuất được nhân vật ra ...\_nhap\hullyeah_don\vao.glb: xuất glb: đầu vào sai: bộ khung không có xương nào".
+   Thư mục xuong_ra/cong_cu có mtime 17:38:22.641 (lúc xoá), còn vao.glb vẫn mang mtime 17:38:09 (lượt 2 không ghi được). Kết luận: giả thuyết
+   "chạy hai lần, lần 2 xoá rồi thất bại" ĐÚNG. Hệ quả phụ: sau khi đã thay bằng lưới không xương, KHÔNG công cụ nào chạy lại được nữa.
+9. 17:47:10.335 người dùng chọn tóc "voluminous_long_ponytail" (bản tự lưu 17:47:10.335 trùng ms với lỗi Toc đầu tiên, nhật ký dòng 9227):
+   "tầng Toc lỗi: nhân vật không có da" (toc_that.rs:55). Dải trên đổi chữ ở ung_dung_trang_thai.rs:49. Bài a tái hiện y hệt khi chọn sinh_dai_song.
+   Ghi chú: "Báo lỗi (2)" = lỗi công cụ 17:38:22 + lỗi tầng Toc. Từ 17:47 tới 17:52, nhật ký có 817 dòng lỗi Toc theo từng chùm, mỗi chùm cách nhau
+   ~16 ms (tầng Toc bị tính lại liên tục). Nguyên nhân bị tính lại CHƯA CHỨNG MINH (có thể do bảng tóc/kéo thanh).
+10. Thông tin ghi 0 đỉnh / 0 tam giác KHÔNG do lỗi tóc. Ở bài a, ngay sau khi mở, khi chưa chọn tóc, trạng thái đã là "sẵn sàng" mà vẫn đỉnh 0 tam 0.
+   Gốc nằm ở cap_nhat_cay_xuong (ung_dung_ghep.rs:69-79): khi danh sách xương không đổi thì return ở dòng 74, trước khi ghi số ở dòng 79.
+   Sau doi_nguon, danh sách cũ là rỗng, và lưới không xương cũng có danh sách rỗng ⇒ không bao giờ ghi số.
+   (moi_vao.glb có 54 xương nên có số đúng: 52 607 / 91 468.)
+11. "1 tầng chờ (có lỗi)" (ung_dung_xem.rs:76-81): Toc lỗi nên nằm trong bi_loi và cứ bẩn mãi. Lỗi này chỉ chặn tóc:
+   lay_cho_ve chỉ giữ thân khi Toc CHƯA lỗi (ung_dung_vo.rs:137), còn xuất thì bỏ qua tầng lỗi. Vì vậy hình vẫn vẽ ra lưới.
+12. Dự án đang chỉnh dở: bản tự lưu 17:37:12 còn trên đĩa (thanh, tóc, màu, tách). Phần chỉnh từ 17:37:12 tới 17:38:09 (≤ 57 s) mất.
+   Tệp dự án không ghi nguồn (bam_nguon: null) nên mở lại ra đúng nhân vật chỉ khi nguồn hiện tại là Antonia. Còn mở bản đó khi nguồn
+   đang là lưới GLB thì ra gì: CHƯA CHỨNG MINH.
+13. Nút Tách KHÔNG gây mất thanh. tang_goc(DatTach) rỗng, nên Tách không làm bẩn tầng nào
+   (tests/tach_du_an.rs:126-133 lenh_dat_tach_vao_lich_su_va_khong_lam_ban_tang).
+   Sau khi tách vẫn kéo được thanh "phinh" và hình đổi (tach_du_an.rs:207-226 f_doi_dang_sau_khi_tach_van_tach). chuan_bi xuất với CachXuat
+   chia = None nên không mang Tách vào tệp gửi công cụ. Thanh mất là vì mắt xích 6, không phải vì Tách.
+14. Quyết định thiết kế (ke_hoach/bao_cao/goi_c/GIAO_DIEN.md:4, :191; thiết kế .gstack ...20261217-194958.md, mục Chặng C, C2), tóm 3 dòng:
+   - D26 (người dùng chọn): công cụ chạy xong, kết quả là lưới thì TỰ THAY nhân vật đang xem, để thấy kết quả ngay.
+   - D27: bảng hiện MỌI lệnh nhận một lưới. C2 coi plugin là exe "lưới vào → lưới ra", chạy nền, "chỉ biên dịch một module".
+   - Không chỗ nào ghi việc giữ xương, da, thanh, màu hay hoàn tác khi thay. Thiết kế mặc nhiên coi kết quả chỉ là một lưới để xem
+     (tài liệu KHÔNG ghi lý do bỏ qua).
+
+PHƯƠNG ÁN SỬA (không chọn, không làm; số tệp là ước lượng)
+P1. Chỉ sửa hệ quả (hợp đồng K-1..K-4 cũ): tóc không lỗi khi không có xương; Thông tin ghi số thật; bảng có lời "lưới tĩnh, không có bộ xương"
+    + nút "Mở nhân vật mặc định"; chuan_bi xuất trước rồi mới dời tệp cũ, lỗi thì trả lại tệp cũ.
+    Giữ: không thêm gì. Mất: thanh, màu, tóc, hoàn tác (như hiện nay, chỉ là nói rõ). ~7-8 tệp (toc_that, ung_dung_xem, luot, tao_than, kieu bảng, ung_dung_lenh, ung_dung_mo).
+P2. Công cụ KHÔNG tự thay (bỏ D26, cần người dùng quyết): chỉ lưu tệp, hiện kết quả trong bảng Công cụ + nút "Dùng lưới này" / "Mở tệp".
+    Thay nhân vật chỉ khi người dùng bấm, kèm câu báo sẽ mất gì. Giữ: tất cả (thanh, màu, tóc, hoàn tác) cho tới khi người dùng chọn thay. Mất: phải bấm thêm một lần.
+    ~3-5 tệp (cong_cu.rs, luot.rs, bảng cong_cu + kiểu lệnh, ung_dung_lenh). Nên kèm sửa xoá-trước của chuan_bi (P1 mục K-4).
+P3. Kết quả công cụ là MỘT BƯỚC của dự án (như Tách): nguồn tham số giữ nguyên, sau mỗi lần tính sẽ chạy lại công cụ trên lưới đã tính.
+    Giữ: thanh, màu, hoàn tác. Tóc giữ được nếu chuyển da (xem P4). Mất: tốc độ (mỗi lần kéo thanh phải xuất ~5 MB rồi chạy exe ~0,7-0,9 s, đo ở bài a/b).
+    Hàn đỉnh đổi topology nên morph, màu theo vùng và mắt/lông mi theo chỉ số đều phải ánh xạ lại. ~12-20 tệp, rủi ro cao.
+P4. Vẫn thay, nhưng CHUYỂN xương + bảng gắn da (+ có thể cả morph) từ tệp vào sang lưới ra bằng điểm gần nhất trên mặt (vì số đỉnh đổi).
+    Giữ: xương, tư thế, chuyển động, tóc, xuất lại / chạy công cụ lần 2. Mất: thanh dáng người, Màu sắc, hoàn tác (vì nguồn vẫn là
+    MayNguoiCoDinh). ~3-5 tệp + 1 mô-đun ánh xạ mới. Có thể ghép với P2.
+Ghi chú chung: mắt xích 6 (GLB không bao giờ có thanh) tồn tại ở cả ba phương án P1, P2, P4; muốn có thanh trên lưới công cụ chỉ có P3.
+
+ĐÃ TRẢ VỀ / CÂY MÃ: chưa sửa tệp src nào. Hai lần Edit đầu bị chặn trước khi chạy. cmp 7 tệp src với bản sao lưu
+giao_dien_sao_luu_2026-12-15/sua_1812e_khong_da/ đều trùng: luot.rs, toc_that.rs, ung_dung_lenh.rs, ung_dung_mo.rs,
+ung_dung_xem.rs, xuong-bang kieu.rs, tao_than.rs. Không có tệp dở. Tệp test mới duy nhất: tests/dieu_tra_khong_da.rs (mọi bài #[ignore]).

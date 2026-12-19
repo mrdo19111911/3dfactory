@@ -1,0 +1,38 @@
+id = "XEM-2.3"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-ve/tests/kiem_xem_2_3.rs (221 dòng)."
+chat_luong = "Tốt. kho_anh.rs 170 dòng, hàm dài nhất < 40 dòng, lib.rs chỉ khai báo. Tối ưu thật: đường nhanh cho cạnh luỹ thừa 2 (số cố định 8.8 bit, chia hàng cho các luồng CPU), đường chậm dùng xuong_anh::mip. Chỉ 1 lỗi nhẹ (tràn số nhân với cỡ ác ý)."
+ly_do = """
+Tiêu chí chức năng ĐẠT: mip 1x1 = trung bình ảnh ± 1/255. Tôi dùng bộ sinh + phép trung bình RIÊNG: mọi mức của 9 cỡ luỹ thừa 2 (kể cả 1xN, Nx1, 2x2) x 6 hạt khớp trung bình KHỐI đúng trong ±0,504 (≤ 1); ảnh đều (0, 1, 254, 255) giữ nguyên mọi mức; cạnh không luỹ thừa 2 (3x5, 100x37, 1x7, 7x1, 1000x3, 4095x2, 129x129) 1x1 lệch ≤ 0,47; 4096x4096 ngẫu nhiên: 12 mức, 1x1 trong ±1, kết quả tất định giữa 3 lần chạy. Trên GPU: đọc ngược từng mức của 5 ảnh (kể cả 1x1, 1x16, 100x37, tuyến tính/sRGB) trùng CPU từng byte, đúng định dạng texture; id đè, ảnh hỏng, ảnh vượt cỡ card đều không đổi kho; wgpu 0 lỗi.
+CẬP NHẬT (đợt 3, người kiểm đo lại ở bản tối ưu bằng `cargo test --release -p xuong-ve --offline --test kho_anh --test kiem_xem_2_3 -- --nocapture`): tải 4096² lên GPU 109,3 ms (kho_anh, ngưỡng 150 ms) và 59 ms (kiem_xem_2_3, KhoAnh::tai 4096² tốt nhất 3 lần); mipmap CPU 4096² 216,9 ms (không có ngưỡng riêng); 4 + 5 test ok → NGƯỠNG 150 ms ĐẠT ở bản tối ưu, kết luận giữ nguyên. (Dòng gốc đợt trước, giữ lại bên dưới:) Ngưỡng thời gian 150 ms: CHƯA xác nhận được ở bản tối ưu. Bản debug: cac_muc_nho 4096² tốt nhất 416 ms; KhoAnh::tai 4096² (CPU mip + ghi GPU + chờ GPU) tốt nhất 449 ms (3 lần, RTX 4060 Ti). Luật cấm --release nên không đo được ở bản tối ưu; không tự nới ngưỡng, không cho trượt riêng vì điều này.
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot2/log/ve.txt)",
+  "  tests\\kiem_xem_2_3.rs   test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.59s   (1 đỏ = lỗi nhẹ ở dưới; 4 ca chức năng xanh)",
+  "  tests\\kho_anh.rs        test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s",
+  "  lib (src\\lib.rs)        test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s",
+]
+ghi_chu = """
+- Vì sao 'dat' dù 1 test đỏ: test đỏ (anh_xau_tra_err_khong_panic) chỉ bắt được cỡ ác ý u32::MAX x u32::MAX (ảnh hỏng do người gọi, không xảy ra với ảnh đọc từ tệp); bản release không panic mà quấn số rồi vẫn trả Err vì độ dài khác. Mức nhẹ.
+- Mip lọc hộp trên byte sRGB (không đổi sang tuyến tính) — đúng thiết kế ghi trong đầu file; mức nhỏ của ảnh màu sẽ tối hơn chút so với lọc tuyến tính.
+"""
+
+[so_do]
+lech_max_so_voi_trung_binh_khoi_dung = 0.504
+lech_1x1_khong_luy_thua_2_max = 0.47
+muc_4096 = 12
+cac_muc_nho_4096_ms_debug = 416
+khoanh_tai_4096_ms_debug = 449
+nguong_ms = 150
+khoanh_tai_4096_ms_toi_uu = 59
+tai_4096_gpu_ms_toi_uu_kho_anh = 109.3
+xac_nhan_o_ban_toi_uu = "đạt (đo ngày 2026-12-11, log kiem/anh_moi/kiem_dot3/log/ve_release_2_3.txt)"
+gpu_khop_cpu = "5 ảnh, mọi mức, từng byte"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/kho_anh.rs:24"
+mo_ta = "kiem_anh nhân u32::MAX*u32::MAX*4 trong u64 → tràn (panic ở bản debug) thay vì trả Err; cả dòng 25 (thông báo lỗi). Dùng checked_mul / u128."
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_xem_2_3 anh_xau -- --nocapture  → 'PANIC (tràn số nhân u64 ...) với cỡ: [\"4294967295x4294967295\"]'"

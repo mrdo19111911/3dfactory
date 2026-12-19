@@ -1,0 +1,25 @@
+# Màu tóc (thẻ Tóc). Mỗi [[mau]] là một ô (1–24 ô, theo thứ tự hiện): `ten` 1–40 ký tự, `rgb` 3 số RGB tuyến tính 0..1.
+
+[[mau]]
+ten = "Đen"
+rgb = [0.012, 0.010, 0.010]
+
+[[mau]]
+ten = "Nâu đậm"
+rgb = [0.045, 0.026, 0.016]
+
+[[mau]]
+ten = "Nâu hạt dẻ"
+rgb = [0.13, 0.055, 0.028]
+
+[[mau]]
+ten = "Vàng"
+rgb = [0.48, 0.30, 0.13]
+
+[[mau]]
+ten = "Đỏ"
+rgb = [0.27, 0.05, 0.022]
+
+[[mau]]
+ten = "Bạch kim"
+rgb = [0.72, 0.66, 0.55]

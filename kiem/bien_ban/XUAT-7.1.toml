@@ -1,0 +1,149 @@
+id = "XUAT-7.1"
+ket_luan = "dat"
+vong = 5
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 5 (kiểm phần sửa gom; không phải tác giả, không phải người kiểm vòng 1-4)"
+chat_luong = '''ĐẠT (có ghi chú). Phần sửa gom (phu_vai_tro.py 159 dòng, tách khỏi phu_san_pham.py 156 dòng; test_vai_tro.py 185 dòng) bịt được MỌI ca lọt/oan/văng mà vòng 4 nêu: bỏ chú thích // và /* */ lồng nhau, chuỗi thường/raw/byte, ký tự '"' và '\''; impl phải có thân chứa `fn`; đăng ký phải nằm trong mã; XAC_NHAN_GD phải ngoài khối ```, ngày trong [2026-12-01, hôm nay], tên >= 3 ký tự chữ/số; bảng vai trò >= 4 dòng >= 3 ô; impl super::/crate::/<'a> nay ĐẠT; tệp không utf-8 trả câu lỗi gọn. Tự chạy 49 ca trên BẢN SAO: cây thật và các biến thể hợp lệ không trượt oan; còn LỌT chỉ khi cố ý viết mã/tài liệu giả kiểu mới (xem gioi_han), và vài dạng impl hợp lệ hiếm vẫn bị BẮT OAN. Cổng thật DO san_pham_XUAT-7.1=0, 37 test qua.'''
+lenh = [
+  "python -m pytest -q -p no:cacheprovider kiem/test_cong_tong.py kiem/test_cong_tong_loi.py kiem/test_vai_tro.py: 85 passed (test_vai_tro 37)",
+  "cd xuong && python -I kiem/phu_cong.py san-pham XUAT-7.1 (đúng lệnh cổng trong kiem/cong/xuat.toml, Python thuần): DO san_pham_XUAT-7.1=0, mã 0",
+  "scratchpad/kiem_cuoi_1214/b.py: 49 ca gọi phu_san_pham.vai_tro(bản sao 4 tệp khung_rs.rs, ung_dung.rs, nguoi_khung.toml, VAI_TRO_CLI_CU.md), mã rác 70 dòng để vượt ngưỡng độ dài và chỉ thử đúng điều kiện cần thử",
+]
+ly_do = "ĐẠT: tiêu chí checklist (GD xác nhận bảng vai trò) có thật (VAI_TRO_CLI_CU.md dòng XAC_NHAN_GD 2026-12-12 miền GD, không tương lai, ngoài khối rào); khung_rs.rs có impl Plugin for KhungRs có thân, ung_dung.rs đăng ký trong mã, luong/nguoi_khung.toml có [[buoc]] dung = khung_rs.nguoi. Các ca vòng 4 nêu đã bịt, tự thử lại từng ca. Ca lọt còn lại đều cần sửa tay cố ý, cổng không biên dịch Rust nên không thể bắt hết; không chặn kết luận."
+gioi_han = [
+  '''LỌT mới (khung_rs/đăng ký, cần cố ý): C-raw string `cr#"x " impl Plugin for KhungRs { fn ten(..) } "#` (Rust 1.77, edition 2021 dùng được): bộ bỏ chuỗi chỉ nhận r/br, nên coi `cr` là định danh rồi tách nhầm chuỗi, phần impl lộ ra thành mã; impl trong macro_rules! không gọi; impl dưới #[cfg(test)] hoặc #[cfg(any())]; đăng ký chết (`fn _chet() { let _ = khung_rs::KhungRs; }`) hoặc chỉ `use crate::khung_rs::KhungRs` (regex chỉ đòi đường dẫn khung_rs::KhungRs có mặt trong mã); mã rác >= 30 dòng/1500 ký tự + `impl Plugin for KhungRs { fn a() {} }`.''',
+  '''LỌT mới (xác nhận/bảng, cần cố ý): tên `abc` hoặc `___` (gạch dưới tính là \w); dòng XAC_NHAN_GD trong <!-- --> (ẩn khi hiển thị) hoặc trong rào ~~~ (chỉ ``` được theo dõi); bảng giả 4 dòng `| aaa | bbb | ccc |` trùng nhau vẫn đủ. Tổng hợp: 4 tệp toàn rác tối thiểu (mã rác + impl 1 fn rỗng + đăng ký 1 dòng + luồng 1 bước + tên abc + bảng aaa) cho thieu = [].''',
+  '''Vẫn BẮT OAN (hiếm, hợp lệ Rust): `impl ::xuong_cli::Plugin for KhungRs` (đường dẫn bắt đầu bằng ::), `impl<T: Into<String>> Plugin for KhungRs` (generic lồng <>, regex <[^>{]*> dừng ở > đầu), `impl Plugin for self::KhungRs`, `impl Plugin for crate::khung_rs::KhungRs` (regex đòi `for\s+KhungRs`). Tệp thật viết `impl Plugin for KhungRs` nên chưa xảy ra.''',
+  "Bộ bỏ chú thích/chuỗi: đã thử lifetime 'a (cả ngay trước impl thật), ký tự '\"' và '\\'', chuỗi \"'\", raw r##\"..\"#..\"##, br#\"..\"#, /* /* */ .. */: đều đúng (không lệch, không oan).",
+  "Mốc MOC_NGAY = 2026-12-01 là số tự chọn (chú thích nói 'ngày lập bảng vai trò', nhưng không có nguồn nào ghi ngày 01). Chỉ chặn ngày vô lý (1999, 0001), không chứng minh ai xác nhận lúc nào. Nên neo vào mốc có thật (ngày GD-9.2 xong / khung_rs.rs có, 2026-12-12) hoặc ghi rõ đây là ngưỡng tự chọn; không chặn kết luận.",
+  "Vượt tiêu chí (như vòng 4): checklist chỉ đòi GD xác nhận bảng vai trò; kiểm khung_rs/luồng theo mô tả cổng trong kiem/cong/xuat.toml.",
+]
+thu_muc_that = "chỉ đọc; không sửa phu_vai_tro.py, phu_san_pham.py, test_vai_tro.py, khung_rs.rs, ung_dung.rs, nguoi_khung.toml, VAI_TRO_CLI_CU.md"
+dong_file = "phu_vai_tro 159 dòng, phu_san_pham 156, test_vai_tro 185 (đều <= 300); hàm dài nhất < 60 dòng (bo_chu_thich_chuoi 44)"
+
+[vong5.ca_pha]
+BAT = "vòng 4 đã bịt: 3 (rác + impl rỗng), 4 (impl trong /* */), 5 (impl trong r#\"..\"#), 5b (chuỗi thường có \\\"), 6 (đăng ký trong /* */), 7 (đăng ký là chuỗi), 7b (đăng ký sau //), 10c, 10d, 10f, 10g, 11 (XAC_NHAN trong ```), 13 (bảng '| a | b |'), 2026-11-30; mới thử: raw r##, br#, /* /* */ impl */, '\"' và '\\'' rồi impl trong chú thích/chuỗi, lifetime + chuỗi \"'\""
+LOT = "mới: cr#\"..\"#; impl trong macro_rules!/#[cfg(test)]/#[cfg(any())]; đăng ký chết / chỉ use; rác + impl 1 fn rỗng; tên abc/___; XAC_NHAN trong <!-- --> hoặc ~~~; bảng '| aaa | bbb | ccc |' x4; tổ hợp 4 tệp rác tối thiểu. Hợp lệ cố ý: luồng 1 bước, ngày 2026-12-01"
+OAN_DA_SUA = "impl super::Plugin, impl<'a> Plugin, impl crate::plugin::Plugin, unsafe impl, impl/Plugin/for xuống dòng, hai dấu cách: nay ĐẠT; tệp không utf-8 (4 tệp): câu lỗi gọn, hết văng"
+OAN_CON = "impl ::x::Plugin; impl<T: Into<String>>; for self::KhungRs; for crate::khung_rs::KhungRs"
+
+[vong4]
+# ===== VÒNG 4 (giữ nguyên nội dung; chuyển từ cấp đầu vào bảng vong4) =====
+id = "XUAT-7.1"
+ket_luan = "dat"
+vong = 4
+ngay = "2026-12-13"
+nguoi_kiem = "agent kiểm độc lập vòng 4 (kiểm làm cứng; không phải tác giả, không phải người kiểm vòng 1-3)"
+chat_luong = "ĐẠT. Kiểm làm cứng phu_san_pham.py:27-96 (khung_rs, luồng, xác nhận): 18 test qua, cổng thật `python -I kiem/phu_cong.py san-pham XUAT-7.1` = DO san_pham_XUAT-7.1=0. Tự phá 33 ca trên BẢN SAO: rỗng, chỉ chú thích //, thiếu impl, không đăng ký, luồng có `dung` ở chuỗi/bảng khác, ngày 2099/sai/tương lai theo hom_nay, tên 'ab', dòng XAC_NHAN thụt đầu, ngày tương lai theo hôm nay: đều BẮT. Phần LỌT chỉ là so chuỗi (như vòng 3 đã khai): mã rác + `impl Plugin for KhungRs {}` một dòng, impl/đăng ký nằm trong /* */, trong chuỗi hoặc sau // cùng dòng, dòng XAC_NHAN trong khối ```, tên người là dấu chấm hoặc 1 ký tự + 2 dấu cách. Luật mới VƯỢT tiêu chí checklist (checklist chỉ đòi 'GD xác nhận bảng vai trò'; khung_rs/luồng là yêu cầu của mô tả cổng ở kiem/cong/xuat.toml) nhưng không làm cổng trượt oan ở trạng thái thật; chỉ có nguy cơ trượt oan nếu sau này sửa khung_rs.rs sang dạng impl khác (xem gioi_han)."
+lenh = [
+  "python -m pytest -q -p no:cacheprovider kiem/test_vai_tro.py: 18 passed in 0.55s",
+  "cd xuong && python -I kiem/phu_cong.py san-pham XUAT-7.1: DO san_pham_XUAT-7.1=0",
+  "scratchpad/kiem_doc_lap_1213/p.py: 33 ca phá gọi phu_san_pham.vai_tro(bản sao 4 tệp: khung_rs.rs, ung_dung.rs, nguoi_khung.toml, VAI_TRO_CLI_CU.md)",
+]
+ly_do = "ĐẠT: tiêu chí checklist (GD xác nhận bảng vai trò) thật sự có: VAI_TRO_CLI_CU.md dòng 6 `XAC_NHAN_GD: 2026-12-12 miền GD ...`, ngày không tương lai; khung_rs.rs 186 dòng, ung_dung.rs:69 đăng ký, luong/nguoi_khung.toml:20 dung = khung_rs.nguoi. Các ca LỌT dưới đây đều cần sửa tay cố ý và đã được vòng 3 chấp nhận (cổng chỉ kiểm sự tồn tại/chuỗi)."
+gioi_han = [
+  "LỌT (so chuỗi, không phân tích Rust): L3 mã rác >= 30 dòng/1500 ký tự + `impl Plugin for KhungRs {}`; L4 `impl Plugin for KhungRs` nằm trong /* ... */; L5 trong chuỗi raw; L6 đăng ký trong /* */; L7 đăng ký chỉ là chuỗi `\"khung_rs::KhungRs\"`; L7b đăng ký nằm sau // cùng dòng với mod. Chỉ dòng bắt đầu bằng // được bỏ.",
+  "LỌT (xác nhận): L10c tên 1 ký tự + 2 dấu cách; L10d tên `...`; ngày quá khứ bất kỳ (1999, 0001); L11 dòng XAC_NHAN_GD nằm TRONG khối ``` (docstring _xac_nhan nói 'ngoài khối ```' nhưng mã không theo dõi khối ```; lệch giữa chú thích và mã); bảng vai trò giả 4 dòng `| a | b |` đủ >= 4 dòng; thêm 1 dòng 2099 cạnh 1 dòng hợp lệ vẫn đạt (cố ý: any).",
+  "Có thể TRƯỢT OAN nếu sửa khung_rs.rs sau này: regex `impl\\s+Plugin\\s+for\\s+KhungRs` không nhận `impl super::Plugin for KhungRs`, `impl<'a> Plugin for KhungRs`, `impl crate::plugin::Plugin for KhungRs` (cả 3 hợp lệ trong Rust) -> BẮT oan. Tệp hiện tại viết `impl Plugin for KhungRs` nên chưa xảy ra.",
+  "Vượt tiêu chí: checklist chỉ đòi xác nhận bảng vai trò; kiểm khung_rs/luồng là thêm theo mô tả cổng (kiem/cong/xuat.toml, không sửa).",
+  "Đọc tệp bằng utf-8 chặt: ung_dung.rs hoặc VAI_TRO_CLI_CU.md có byte không phải utf-8 làm vai_tro() văng UnicodeDecodeError thay vì trả danh sách điều thiếu (cổng vẫn không đạt, nhưng không có thông điệp gọn). Rất hiếm.",
+]
+thu_muc_that = "chỉ đọc; không sửa khung_rs.rs, ung_dung.rs, nguoi_khung.toml, VAI_TRO_CLI_CU.md"
+dong_file = "phu_san_pham 213 dòng (<= 300); hàm dài nhất duyet_anh_chuan 32 dòng; test_vai_tro 108 dòng"
+
+[vong4.ca_pha]
+BAT = "1 khung_rs rỗng; 2 chỉ chú thích //; 18 mã rác dài không có impl; 8 luồng: `dung` khác + chuỗi chứa khung_rs.nguoi; 9 luồng: dung ở bảng [[khac]]; 10a ngày 2099; 10b ngày 2026-13-45; 10e tên 'ab'; 12 XAC_NHAN thụt đầu dòng; 17 hom_nay = 2026-12-11; 20-22 (BẮT OAN) impl với đường dẫn/generic hợp lệ; + các ca của test_vai_tro (thiếu impl, không đăng ký, ung_dung rỗng, luồng rỗng/hỏng/khung cũ, thiếu tệp, bảng thiếu dòng)"
+LOT = "3, 4, 5, 6, 7, 7b (khung_rs/đăng ký giả), 10c, 10d, 10f, 10g (xác nhận yếu), 11 (trong khối ```), 13 (bảng giả); hợp lệ cố ý: 9b (luồng tối thiểu 1 bước), 9c (còn bước cũ), 14, 19 (impl hai dấu cách)"
+CRASH = "15 (ung_dung.rs không utf-8), 16 (VAI_TRO không utf-8): UnicodeDecodeError"
+
+[vong3]
+# ===== VÒNG 3 (giữ nguyên nội dung; bảng con đổi tên vong3.*) =====
+id = "XUAT-7.1"
+ket_luan = "dat"
+vong = 3
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 3 (không phải tác giả, không phải người kiểm vòng 1-2)"
+chat_luong = "Cổng đạt thật: khung_rs.rs 186 dòng có nội dung, luong/nguoi_khung.toml dùng khung_rs.nguoi, chạy luồng ra GLB+VRM+JSON, kiem-vrm 0 lỗi. Cổng vẫn chỉ so chuỗi/ngày nên qua mặt được nếu cố ý (đã thử lại: khung_rs.rs rỗng + chú thích + ngày 2099 cho thieu = []). Dòng XAC_NHAN_GD do chính miền GD (tác giả) ghi, không phải người dùng."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc <ID>",
+  "target/debug/xuong.exe luong luong/nguoi_khung.toml --ra <scratchpad>/kiem_v9/a1_nguoi ; kiem-vrm.exe <vrm>",
+]
+ly_do = "Cổng san_pham_XUAT-7.1 = 0 (ngưỡng ≤ 0) ĐẠT, tự chạy lại. Luồng khung_rs.nguoi chạy thật vào thư mục MỚI (1,7 s): nguoi_khung.glb 67052 B, .vrm 66828 B, .json 558 B; kiem-vrm 0 lỗi 0 cảnh báo; luong/ra/nguoi_khung không bị đụng (mtime 12-10). Bản Python cũ giữ ở nguoi_khung_py.toml. Tiêu chí 'GD xác nhận bảng vai trò' thoả (dòng XAC_NHAN_GD ngày 2026-12-12)."
+loi_chan = [
+]
+loi_khong_chan = [
+  "phu_san_pham.py:27-36 vai_tro: chỉ so chuỗi/ngày, không kiểm khung_rs.rs có nội dung hay người xác nhận (đã thử: rỗng + ngày 2099 qua). Chấp nhận được vì là xác nhận thủ công.",
+  "VAI_TRO_CLI_CU.md: xác nhận do chính tác giả GD tự ghi; nếu muốn chặt hơn, đòi người dùng ký.",
+]
+ghi_chu = [
+  "Vòng 1 và 2 trượt vì chờ GD-9.1/9.2; nay đã xong.",
+]
+
+
+[vong3.so_do]
+cong_XUAT_7_1 = "ĐẠT (DO 0)"
+luong_nguoi_khung = "ra 3 tệp, 1,7 s, kiem-vrm 0 lỗi"
+khung_rs_rs_dong = "186"
+ca_pha_V0_rong_chu_thich_ngay_2099 = "QUA MẶT (chấp nhận được)"
+
+[vong2]
+# ===== VÒNG 2 (giữ nguyên, chuyển vào bảng vong2) =====
+id = "XUAT-7.1"
+ket_luan = "truot"
+vong = 2
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 2 (không phải tác giả, không phải người kiểm vòng 1)"
+chat_luong = "Không đổi so với vòng 1: bảng vai trò đúng thực tế, cổng khai trượt thật. Cổng chỉ so chuỗi/ngày nên không chống được người cố ý (file khung_rs.rs rỗng, chú thích có chữ khung_rs.nguoi, ngày tương lai đều qua): chấp nhận được vì mục này vốn là xác nhận thủ công của GD."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien <miền> --muc <ID>  (7 mục: XUAT-7.1..7.4, KIEM-3.1, KIEM-4.2, KIEM-4.1)",
+  "python -I kiem/cong_tong.py --khung ; python phat_hanh/dong_goi.py --tu-kiem",
+  "python phat_hanh/dong_goi.py --thu-sach --ra phat_hanh/ra/kiem2_015856   (chạy khô, thư mục MỚI; mã thoát 1 vì còn 2 chờ miền GD)",
+  "cargo tree --offline --prefix none -e normal --target x86_64-pc-windows-msvc -p xuong-cli|xuong-xem|xuong-kiem|xuong-kiem-vrm|xuong-app (chỉ đọc)",
+  "python scratchpad/kiem_v7_pha.py ; kiem_v7_tsv.py ; kiem_v7_e2e.py  (ca phá trên bản sao kiem/*.py trong scratchpad/kiem_v7/)",
+  "xuong.exe luong luong/nguoi_khung.toml --bien 'thanh=Breast big=1' --kiem ; kiem-vrm.exe <vrm> ; xuong-kiem.exe co crates/xuong-xuat ; python kiem/thu_vrm/chay.py",
+]
+ly_do = "Cổng đo san_pham_XUAT-7.1 = 3 (ngưỡng ≤ 0), tự chạy lại: chờ GD-9.2 (crates/xuong-cli/src/khung_rs.rs chưa có; luong/nguoi_khung.toml:13 vẫn dung = khung.nguoi) và chờ GD xác nhận dòng XAC_NHAN_GD trong VAI_TRO_CLI_CU.md. TRƯỢT là đúng thực trạng (kết luận theo tiêu chí checklist: GD xác nhận bảng vai trò, chưa có). Phần khung của miền Xuất + Kiểm thử: ĐÃ KIỂM ĐẠT (bảng vai trò, cổng, thông báo chờ miền). Thử phá lại: V0 file khung_rs.rs rỗng + chú thích 'khung_rs.nguoi' + 'XAC_NHAN_GD: 2099-01-01' cho DO = 0 (qua mặt có chủ ý, chấp nhận được)."
+loi_chan = [
+  "Chờ miền GD: khung_rs.rs (GD-9.2), luong/nguoi_khung.toml dùng khung_rs.nguoi, dòng XAC_NHAN_GD thật trong VAI_TRO_CLI_CU.md.",
+]
+loi_khong_chan = [
+  "phu_san_pham.py:27-36 vai_tro: chỉ kiểm sự tồn tại của file/chuỗi/mẫu ngày (không kiểm khung_rs.rs có nội dung, không kiểm tên người xác nhận, không bỏ chú thích): chấp nhận được.",
+]
+ghi_chu = [
+  "Vòng 1 nêu 1 lỗi nhỏ (không kiểm người xác nhận): vẫn còn, vẫn chấp nhận được.",
+]
+
+[vong2.so_do]
+ca_pha_V0_rong_chu_thich_ngay_tuong_lai = "QUA MẶT (DO 0) — chấp nhận được (xác nhận thủ công)"
+phan_khung_xuat_kiem_thu = "đạt"
+cong_7_1_7_2_7_3_7_4 = "7.1 TRƯỢT (3); 7.2 TRƯỢT (1: chưa có zip); 7.3 TRƯỢT (6 chỗ chờ miền: GD 4, TOC 1, XEM 1); 7.4 ĐẠT (0)"
+
+[vong1]
+# ===== VÒNG 1 (giữ nguyên, chuyển vào bảng vong1) =====
+id = "XUAT-7.1"
+ket_luan = "truot"
+vong = 1
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["xuong/VAI_TRO_CLI_CU.md (27 dòng)", "xuong/kiem/phu_san_pham.py (145 dòng, hàm vai_tro)", "xuong/kiem/cong/xuat.toml (cổng XUAT-7.1)"]
+chat_luong = "Bảng vai trò ngắn gọn, đúng thực tế (xuong-loi, xuong-tien-trinh, xuong-luong, xuong-cli và các plugin đều có thật trong crates/ và plugins/). Tác giả không giả vờ xong: dòng XAC_NHAN_GD ghi rõ chưa, cổng giữ trượt. Chỗ yếu: tiêu chí checklist là GD xác nhận bảng vai trò nên không có phần nào của mục này tự đóng được; cổng chỉ tìm khung_rs.rs, chuỗi khung_rs.nguoi trong luong/nguoi_khung.toml và một dòng XAC_NHAN_GD đúng mẫu ngày."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc XUAT-7.1",
+  "đọc xuong/VAI_TRO_CLI_CU.md, xuong/kiem/phu_san_pham.py:20-33; Test-Path crates/xuong-cli/src/khung_rs.rs; Grep khung luong/nguoi_khung.toml",
+]
+ly_do = "Tiêu chí: GD xác nhận bảng vai trò. Cổng đo san_pham_XUAT-7.1 = 3 điều thiếu (ngưỡng ≤ 0): chưa có crates/xuong-cli/src/khung_rs.rs, luong/nguoi_khung.toml dòng 13 vẫn là dung = khung.nguoi, VAI_TRO_CLI_CU.md dòng 6 là XAC_NHAN_GD: chưa. TRƯỢT là đúng thực trạng, chờ miền GD (GD-9.2 và xác nhận). Phần khung (bảng vai trò, quy tắc chạy song song, cổng) đã đọc và đối chiếu với crates/plugins thật: ổn. Thử phá: dòng XAC_NHAN_GD chỉ cần khớp regex ngày nên ai ghi cũng qua được (không kiểm người xác nhận là GD); chấp nhận được vì đây là xác nhận thủ công."
+
+loi_chan = ["Chờ miền GD: khung_rs.rs (GD-9.2), luong/nguoi_khung.toml đổi sang khung_rs.nguoi, dòng XAC_NHAN_GD thật trong VAI_TRO_CLI_CU.md."]
+loi_khong_chan = [
+  "phu_san_pham.py:31 chỉ kiểm mẫu ngày của dòng XAC_NHAN_GD, không kiểm có tên người xác nhận.",
+]
+ghi_chu = [
+  "Tác giả khai TRƯỢT có chủ ý (chờ GD): đúng, tự chạy lại ra 3 điều thiếu.",
+]
+
+[vong1.so_do]
+cong_XUAT_7_1 = "TRƯỢT, san_pham_XUAT-7.1 = 3 (ngưỡng ≤ 0)"
+khung_rs_rs = "không có"
+luong_dung = "khung.nguoi (chưa đổi)"
+xac_nhan_gd = "XAC_NHAN_GD: chưa"
+

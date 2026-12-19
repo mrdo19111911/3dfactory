@@ -1,0 +1,14 @@
+[package]
+name = "xuong-da"
+version.workspace = true
+edition.workspace = true
+description = "Gắn da: LBS CSR, DQS, tâm xoay tối ưu (CoR), đa luồng, pháp tuyến, cắt k xương/đỉnh"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+
+[dev-dependencies]
+# Để các mục sau so với đáp án (golden) do Python sinh.
+xuong-vang.workspace = true
+xuong-npz.workspace = true

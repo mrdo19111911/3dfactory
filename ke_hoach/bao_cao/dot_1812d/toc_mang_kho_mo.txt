@@ -1,0 +1,86 @@
+TOC MANG - KHO MO (tra 2026-12-18). Chi doc trang/API cong khai, khong tai tep, khong dang nhap.
+Muc chac chan: [A]=da mo trang/API Sketchfab-OGA xem that; [B]=chi co ket qua tim, chua mo.
+
+== KET LUAN ==
+1. Khong nguon nao TAI DUOC NGAY khong can dang nhap voi toc thuc te dep: Sketchfab (moi mau ben duoi) bat dang nhap de tai
+   (chua tu thu nut tai; API chi cho xem thong tin). OpenGameArt tai thang khong dang nhap nhung toc chi la low-poly/khong anh.
+2. NHOM zHairezt (uu tien theo agent chinh): 171 mo hinh, ~25+ kieu toc nu, GLB "(With Bones)", 4.7k-28k tam giac, nhan CC-BY-4.0.
+   CANH BAO LON: trang goc cua 2 kieu dang dung noi "extracted from the Roblox Studio Marketplace"; nhieu kieu khac gan the
+   zepeto/zepeto3d/roblox. Day la tai san rip tu nen tang -> giay phep CC-BY do nguoi tai len GAN, chua chac hop le (khong ro ban quyen
+   tac gia goc). Theo luat "loai tai san rip" cua de bai toi XEP RIENG o muc "co rui ro"; agent chinh/nguoi dung quyet.
+3. Lua chon SACH hon (khong ghi rip): Pocolov (12 kieu toc nu ~28-34k tri, CC-BY), AlexM777 (3 kieu cartoon), Greedy Engine, miccall,
+   CliffUnderside (thẻ toc, bun), OverScore Proxy (CC0, 30 kieu low-poly, tai khong can dang nhap).
+
+== A. NHOM zHairezt (Sketchfab, tat ca CC-BY 4.0, isDownloadable=true, can dang nhap Sketchfab de tai) [A: qua API cong khai]
+Giay phep (API): "CC Attribution" http://creativecommons.org/licenses/by/4.0/ ; tac gia: zHairezt https://sketchfab.com/zHairezt/models
+Ghi tac gia: "zHairezt (Sketchfab), CC BY 4.0". Dung luong/anh preview: chua lay (API tom tat khong co kich thuoc kho); thumbnail
+lay duoc qua https://api.sketchfab.com/v3/models/<uid> -> thumbnails. URL trang = https://sketchfab.com/3d-models/<uid> (se tu chuyen huong).
+Ten | uid | tam giac | ghi chu
+ Voluminous Long Ponytail (With Bones) | 026293212cd8408a929f6533ed39b5c9 | 23174 | ban dang dung; mo ta: Roblox Marketplace
+ Side Swept Bob Haircut | f3c0f129fcce45e99991959ac2b9c8ce | 4786 | bob lech; Roblox
+ White Hair Arraged To One Side | 82a7a474887045e8bea75528aea5555b | 9896 | ban dang dung; tag zepeto
+ Long Hair With Buns | 08e5e17a42684754bcf90cacfc427e2f | 9584 | zepeto
+ Long Hair With Bow | 77f06c2005f248f2bb00f7e99350fedb | 7718 | dai co no; zepeto
+ Long Wavy Brown Hair | 1bca5e80b12b49a3a3bcadb5ffce6aa8 | 9310 | dai song; zepeto
+ Wavy White Hair To One Side | 3da1691c51a041e5909e07474a07debf | 9992 | song, lech
+ Wavy Wet White Hair | 137a7abf20ac48ba8bf62bb43ec73319 | 6648 | song uot
+ Short Wavy Hair With Bangs | 688de9247b8a48e4898f7919a128cc7e | 9984 | ngan song, co mai
+ Short Hair Combed Back | 9e23db8b1dbe473280e541d0bc4d5ace | 7934 | ngan chai ra sau
+ Short Hair | 0ecf8c9e60c2402a9cb232cec6a9edeb | 9960 | ngan
+ Low Bun With Bangs | 282173d08c904d5981a6e62e403f4bb0 | 9977 | bui thap + mai
+ High Bun With Bangs | 8dc302b6fbf54b518d7280d44148e049 | 8354 | bui cao + mai
+ White hair with bun | b0100ffbfcca4d63b75b8d823aa13299 | 7148 | bui
+ High Short Ponytail | c25976cde083429ca0816b82cb824906 | 9982 | duoi ngua ngan
+ White Ponytail | e665325aa6494d148420363caf11ded2 | 5720 | duoi ngua dai
+ Two Braids With Bangs | 2ca9145ada0642ee8a30735d9fbcdc1f | 9950 | hai bim + mai
+ KCON Long Hair | 669fbff2aab8478088aaeb7f71d2e0e8 | 4774 | dai (ten gan su kien/ca si: tranh)
+ Short Hair Cut In Layers / Long Hair Cut In Layers | 60f13e9fa15941409654483c51add79e / 80b10a9d94144d248ed5de86358b6b46 | chua do | lop tang
+ Side Swept Curls | 4633915025ae4fe1a48490a5f59b5e05 | chua do | xoan
+ Hai kieu khac co the thuoc phong cach "anime/hoat hinh": nen xem anh truoc.
+ TRANH: ten nhan vat co ban quyen (Aoi Kiryu, Miku, Silent Hill, Mimic, NMIXX, Kasane Teto...) va kieu "Zepeto" dang tre/cute.
+ Hai kieu cua nhom co moi quan he nhan vat kieu Zepeto/Roblox: dang phong cach hoat hinh, khong phai tha thuc.
+
+== B. UNG VIEN SACH HON (Sketchfab, CC-BY 4.0, can dang nhap de tai) [A: qua API]
+ 1 Pocolov Hair 05/09/10/11/13/14/15/16/17 (+03,06,07) | tac gia pocolov https://sketchfab.com/pocolov | 27.9k-33.6k tri, 3 texture
+   vd Hair 17 uid 605ea5ffc77845cd8b5ffd32b6ef9e77 (29512 tri, 16741 dinh), mo ta "Published by Pocolov Studio 2019"; anh:
+   https://media.sketchfab.com/models/605ea5ffc77845cd8b5ffd32b6ef9e77/thumbnails/2400931b3bb1424c96c7b7a1d215d218/75cf6e05cdcb4ef49128227995ee9d4b.jpeg
+   Hair 16 9d4f1ac5464f49ba880ee4c8c7f55c15; 13 325aebf0e0a5426889a80780207b8f8b; 11 1f84833dcc10409ea56a678d0fd8083c; 05 a86b6d2ad379402db4b37e2592e82119
+   Kieu toc cu the: CHUA xem anh (can nguoi/agent xem thumbnail).
+ 2 Messy Low Bun Female Hairstyle | CliffUnderside | db7a61ea9f2c45ddb0b7571972f9738f | 14822 tri | the toc (haircards) | bui lon xoa;
+   "A hairstyle I made for one of my characters" | anh: https://media.sketchfab.com/models/db7a61ea9f2c45ddb0b7571972f9738f/thumbnails/5434f9af1afc42afbc115e2c2bb255cc/c6f6cca426364ca2899684d62ceec57a.jpeg
+ 3 Wolf Hair (wolf cut + mai) | Greedy Engine | d9010cfd1f304ec7a0300a49f30d039a | 57288 tri | 1 texture | anh: https://media.sketchfab.com/models/d9010cfd1f304ec7a0300a49f30d039a/thumbnails/1a507166f4174328857c4601378e5431/f3d0101dc7dc49488f49b79298a0fbf4.jpeg
+ 4 Female hairs | miccall | 0a391b6508a241f4b0b399f403ee4602 | 51143 tri | anh: .../0a391b6508a241f4b0b399f403ee4602/thumbnails/270b6672f73647d6a83b7983a13a52db/64ec980ba20c44b1b21a90c37fc70fa2.jpeg
+ 5 Female Hair Bun / Ponytail / Ponytail v2 | AlexM777 | 96f38f5e896b41e9b379ca299e8d552c / bb4d9bb056d34391b5a9aec8210c38c7 / 0521eb5fb6294667b7cbaf77da89e58c | 33-38k tri | tag cartoon (phong cach hoat hinh)
+ 6 Bo 21 kieu "Vincent Freelance" (FREE ... Hair collection 02, uid bd74c3f6166c41778474cbe0485dda1d) | CC-BY | 623540 tri CA BO 21 KIEU (~30k/kieu), the toc
+   1024px, FBX/OBJ/DAE; mo ta ghi "textures are not included" nhung cung ghi co diffuse/normal/alpha - MAU THUAN, can kiem; ten "Male Fashion" nhung tag woman; xem anh truoc.
+ 7 Hair - Double Buns | Greedy Engine | f77fc793db8c40e09781dccd629b7f1b | 189268 tri (nang)
+
+== C. OPENGAMEART (tai THANG, KHONG can dang nhap; trang mo bang curl xem that) [A]
+ - OverScore Proxy 1.5 (bo tao nhan vat nu low-poly): 30 kieu toc, 11 mau toc | CC0 ("License(s): CC0") | overscore_media
+   https://opengameart.org/content/overscore-proxy-modular-low-poly-female-character-creation-set
+   Tai: https://opengameart.org/sites/default/files/proxy_1.5.blend (19.8 MB, kiem bang HEAD). Dinh dang .blend. Low-poly phong cach cach dieu
+   (KHONG tha thuc) - dung tam duoc neu muon toc rieng, can tach tung kieu.
+ - Ponytail hair style for female model | Micket | CC0 | 867 tri, khong texture | female_hair_ponytail2.blend 470.8 KB
+   https://opengameart.org/sites/default/files/female_hair_ponytail2.blend  (cung tac gia co nhieu kieu: side parting, upcomb, short punk)
+ - Toon/Low Poly Dread Ponytail | tiko479 | CC0 | stylized dreadlocks (khong hop tha thuc)
+
+== D. NHOM "CAN NGUOI DUNG TU DANG NHAP DE TAI" ==
+ Toan bo muc A va B (Sketchfab). Cach: mo trang -> Download 3D model -> chon glTF. Nho ghi tac gia trong CREDITS.
+
+== E. NGUON BI LOAI / KHONG DUNG DUOC
+ - Poly Pizza: tim "hair" chi ra do dung ca nhan, goi Synty tra phi -> khong co toc CC0 [A].
+ - Quaternius: khong co goi toc rieng; nhan vat cach dieu; chua mo trang giay phep [A, trang chu].
+ - GitHub: khong co kho toc/hair-cards CC0; chi co ma (HairDeck = ma sinh toc AI, Apache-2.0, khong phai du lieu) [A API].
+ - Open Source Avatars (ToxSam, VRM, hau het CC0; VIPE Heroes la CC-BY): nguyen nhan vat VRM, toc dinh trong than, phong cach hoat hinh [A, README].
+ - VRoid mau CC0 (madjin/vrm-samples): VRM hoat hinh, toc dinh san; AvatarSample_A/B/C KHONG phai CC0 ("dieu kien rieng") [A, README].
+ - Bo du lieu nghien cuu (Hair20K, DiffLocks, Strands400, HairCS, Hair Photobooth): toc SOI, khong phai the/luoi; Hair20K chi nghien cuu phi thuong mai; DiffLocks can dang ky -> loai [B].
+ - CGTrader/Fab/ArtStation/Superhive/TurboSquid: tra phi hoac "royalty free" khong phai CC0/CC-BY -> loai [B].
+ - Sketchfab loai: ban rip Zepeto_Uploads, TF2/VeggieTales/Disney/Ninjago, "Fortnite pack", "Hair for Ray II" (tag mb-lab, cam), anh AI/anime.
+ - itch.io: khong tim thay goi toc nu mien phi co giay phep ro rang [B].
+
+== F. CHUA KIEM DUOC ==
+ - Chua tu thu nut tai Sketchfab (khong dang nhap) nen dung luong glTF va cac tep di kem (anh mau/alpha) chua biet; kich thuoc GLB cua tung kieu = chua do.
+ - Chua xem anh preview; kieu toc cu the cua Pocolov chua biet. Nen xem thumbnail truoc khi chon.
+ - Chua xac minh nguon goc/quyen cua zHairezt (rip Roblox/Zepeto) - rui ro phap ly, quyet dinh cua nguoi dung.
+ - Quaternius/Kenney/Poly Haven (khong thay toc), Mixamo/ReadyPlayerMe khong tra (bao ve dieu kien).
+ - Face count API co the la tong ca tep (bo 21 kieu); so tung kieu cua Vincent chua do.

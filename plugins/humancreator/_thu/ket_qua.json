@@ -1,0 +1,193 @@
+{
+ "lenh": {
+  "thanh": {
+   "doi_so": [
+    "thanh",
+    "--ra",
+    "D:\\single-person-v4\\xuong\\plugins\\humancreator\\_thu\\thanh.json"
+   ],
+   "ma_thoat": 0,
+   "giay": 0.31,
+   "stdout": "so_thanh: 709 / 709 (83 nhóm)\nda_ghi: D:/single-person-v4/xuong/plugins/humancreator/_thu/thanh.json\n",
+   "stderr": ""
+  },
+  "thanh_loc": {
+   "doi_so": [
+    "thanh",
+    "--ra",
+    "D:\\single-person-v4\\xuong\\plugins\\humancreator\\_thu\\thanh_loc_breast.json",
+    "--loc",
+    "breast"
+   ],
+   "ma_thoat": 0,
+   "giay": 0.3,
+   "stdout": "so_thanh: 27 / 709 (2 nhóm)\nda_ghi: D:/single-person-v4/xuong/plugins/humancreator/_thu/thanh_loc_breast.json\n",
+   "stderr": ""
+  },
+  "sinh_mac_dinh": {
+   "doi_so": [
+    "sinh",
+    "--ra",
+    "D:\\single-person-v4\\xuong\\plugins\\humancreator\\_thu\\mac_dinh.glb",
+    "--bao_cao",
+    "D:\\single-person-v4\\xuong\\plugins\\humancreator\\_thu\\mac_dinh.json"
+   ],
+   "ma_thoat": 0,
+   "giay": 0.36,
+   "stdout": "du_lieu: D:/single-person-v4/newcharmorph/du_lieu/antonia_e.npz (nhân vật Antonia, 709 thanh)\nso_dinh: 36030\nso_mat: 71980 (tam giác)\nchieu_cao_m: 1.7468\nthanh_da_ap: 0\nda_ghi: D:/single-person-v4/xuong/plugins/humancreator/_thu/mac_dinh.glb (1.73 MB)\n",
+   "stderr": ""
+  },
+  "sinh_gach": {
+   "doi_so": [
+    "sinh",
+    "--ra",
+    "D:\\single-person-v4\\xuong\\plugins\\humancreator\\_thu\\mac_dinh_gach.glb",
+    "--tham_so",
+    "-",
+    "--du_lieu",
+    "-",
+    "--bao_cao",
+    "D:\\single-person-v4\\xuong\\plugins\\humancreator\\_thu\\mac_dinh_gach.json"
+   ],
+   "ma_thoat": 0,
+   "giay": 0.35,
+   "stdout": "du_lieu: D:/single-person-v4/newcharmorph/du_lieu/antonia_e.npz (nhân vật Antonia, 709 thanh)\nso_dinh: 36030\nso_mat: 71980 (tam giác)\nchieu_cao_m: 1.7468\nthanh_da_ap: 0\nda_ghi: D:/single-person-v4/xuong/plugins/humancreator/_thu/mac_dinh_gach.glb (1.73 MB)\n",
+   "stderr": ""
+  },
+  "sinh_bien_the": {
+   "doi_so": [
+    "sinh",
+    "--ra",
+    "D:\\single-person-v4\\xuong\\plugins\\humancreator\\_thu\\bien_the.glb",
+    "--bao_cao",
+    "D:\\single-person-v4\\xuong\\plugins\\humancreator\\_thu\\bien_the.json",
+    "--tham_so",
+    "MR dai than tren=1.5;Breast big=1;Waist narrow=1"
+   ],
+   "ma_thoat": 0,
+   "giay": 0.36,
+   "stdout": "du_lieu: D:/single-person-v4/newcharmorph/du_lieu/antonia_e.npz (nhân vật Antonia, 709 thanh)\nso_dinh: 36030\nso_mat: 71980 (tam giác)\nchieu_cao_m: 1.7871\nthanh_da_ap: 3\n  MR dai than tren = 1.5\n  Breast big = 1\n  Waist narrow = 1\nda_ghi: D:/single-person-v4/xuong/plugins/humancreator/_thu/bien_the.glb (1.73 MB)\n",
+   "stderr": ""
+  },
+  "sinh_ten_sai": {
+   "doi_so": [
+    "sinh",
+    "--ra",
+    "D:\\single-person-v4\\xuong\\plugins\\humancreator\\_thu\\ten_sai.glb",
+    "--tham_so",
+    "Brest big=1"
+   ],
+   "ma_thoat": 2,
+   "giay": 0.3,
+   "stdout": "",
+   "stderr": "lỗi: không có thanh 'Brest big' trong nhân vật 'Antonia'. Tên gần giống nhất:\n  Breast big\n  Breast big left\n  Breast big right\n  Eyes big\n  Eyebrows big\n"
+  }
+ },
+ "glb": {
+  "mac_dinh": {
+   "so_dinh": 36030,
+   "so_mat": 71980,
+   "thuoc_tinh": [
+    "NORMAL",
+    "POSITION"
+   ],
+   "khoa_gltf": [
+    "accessors",
+    "asset",
+    "bufferViews",
+    "buffers",
+    "materials",
+    "meshes",
+    "nodes",
+    "scene",
+    "scenes"
+   ],
+   "co_skin": false,
+   "co_anh": false,
+   "so_nut": 1,
+   "so_vat_lieu": 1,
+   "cao_theo_y_m": 1.746813416481018,
+   "rong_x_m": 1.548449993133545,
+   "day_z_m": 0.3440343737602234,
+   "y_nho_nhat": 0.0022251771297305822,
+   "do_dai_phap_tb": 1.0,
+   "the_tich_m3": 0.06050934359199894,
+   "mui_z_tb_dinh_xa_nhat_phia_truoc": 0.16318129003047943,
+   "byte": 1729548,
+   "khop_bao_cao": true
+  },
+  "mac_dinh_gach": {
+   "so_dinh": 36030,
+   "so_mat": 71980,
+   "thuoc_tinh": [
+    "NORMAL",
+    "POSITION"
+   ],
+   "khoa_gltf": [
+    "accessors",
+    "asset",
+    "bufferViews",
+    "buffers",
+    "materials",
+    "meshes",
+    "nodes",
+    "scene",
+    "scenes"
+   ],
+   "co_skin": false,
+   "co_anh": false,
+   "so_nut": 1,
+   "so_vat_lieu": 1,
+   "cao_theo_y_m": 1.746813416481018,
+   "rong_x_m": 1.548449993133545,
+   "day_z_m": 0.3440343737602234,
+   "y_nho_nhat": 0.0022251771297305822,
+   "do_dai_phap_tb": 1.0,
+   "the_tich_m3": 0.06050934359199894,
+   "mui_z_tb_dinh_xa_nhat_phia_truoc": 0.16318129003047943,
+   "byte": 1729548,
+   "khop_bao_cao": true
+  },
+  "bien_the": {
+   "so_dinh": 36030,
+   "so_mat": 71980,
+   "thuoc_tinh": [
+    "NORMAL",
+    "POSITION"
+   ],
+   "khoa_gltf": [
+    "accessors",
+    "asset",
+    "bufferViews",
+    "buffers",
+    "materials",
+    "meshes",
+    "nodes",
+    "scene",
+    "scenes"
+   ],
+   "co_skin": false,
+   "co_anh": false,
+   "so_nut": 1,
+   "so_vat_lieu": 1,
+   "cao_theo_y_m": 1.7870901823043823,
+   "rong_x_m": 1.548449993133545,
+   "day_z_m": 0.3440343737602234,
+   "y_nho_nhat": 0.0022251771297305822,
+   "do_dai_phap_tb": 1.0,
+   "the_tich_m3": 0.06458662375145245,
+   "mui_z_tb_dinh_xa_nhat_phia_truoc": 0.16318129003047943,
+   "byte": 1729552,
+   "khop_bao_cao": true
+  }
+ },
+ "so_sanh": {
+  "bien_the_vs_mac_dinh_lech_lon_nhat_mm": 74.40442374736763,
+  "bien_the_vs_mac_dinh_lech_tb_mm": 29.910643935490096,
+  "so_dinh_lech_tren_1mm": 27248,
+  "khong_truyen_vs_gach_trung_tung_byte": true,
+  "mac_dinh_vs_nen_goi_lech_lon_nhat_m": 0.0,
+  "bien_the_vs_sinh_luoi_numba_lech_lon_nhat_m": 0.0,
+  "ten_sai_khong_de_lai_tep": true
+ }
+}

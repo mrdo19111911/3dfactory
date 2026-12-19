@@ -1,0 +1,43 @@
+{
+ "dinh_dang": "humancreator.sinh",
+ "phien_ban": 1,
+ "du_lieu": "D:/single-person-v4/newcharmorph/du_lieu/antonia_e.npz",
+ "nhan_vat": "Antonia",
+ "tep_glb": "D:/single-person-v4/xuong/plugins/humancreator/_thu/mac_dinh.glb",
+ "so_dinh": 36030,
+ "so_mat": 71980,
+ "kieu_mat": "tam_giac",
+ "chieu_cao_m": 1.746813416481018,
+ "hop_bao_m": {
+  "nho_nhat": [
+   -0.7742249965667725,
+   -0.16318129003047943,
+   0.0022251771297305822
+  ],
+  "lon_nhat": [
+   0.7742249965667725,
+   0.18085308372974396,
+   1.749038577079773
+  ],
+  "he_truc": "cua goi: z len, mat nhin -y (GLB da doi sang y len, mat +z)"
+ },
+ "so_thanh": 709,
+ "thanh_da_ap": {},
+ "thanh_yeu_cau": {},
+ "canh_bao": [],
+ "glb_co": [
+  "POSITION",
+  "NORMAL",
+  "chi so tam giac",
+  "1 vat lieu mau da"
+ ],
+ "glb_khong_co": [
+  "xuong/skin",
+  "UV",
+  "anh da",
+  "toc",
+  "long mi dang soi",
+  "hoat anh"
+ ],
+ "thoi_gian_giay": 0.267
+}

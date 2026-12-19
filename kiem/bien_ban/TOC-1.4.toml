@@ -1,0 +1,55 @@
+id = "TOC-1.4"
+ket_luan = "dat"
+vong = 3
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-va-cham   (tuần tự, cwd D:\\single-person-v4\\xuong): kc_luoi 7 passed/1 ignored, han_dinh 4, toc_do_kc 1/1 ignored, tất cả ok",
+  "cargo build --release && kiem_b.exe   (crate nháp scratchpad\\kiem_dot_ke\\b, CARGO_TARGET_DIR = xuong\\target; tham chiếu f64 tự viết: điểm gần tam giác + winding number Van Oosterom–Strackee; chạy 3 lần, hash bit giống nhau d769d212839c9aa5)",
+]
+ly_do = "Tiêu chí: lệch vét cạn < 1e-5 m, dấu đúng 100%, cầu/xuyến lưới vs giải tích < 1 mm, thân 20k tam giác nhanh ≥ 20× vét cạn. Thân kín TỰ DỰNG (tròn xoay r(y) biến thiên, 20 000 tam giác, 10 002 đỉnh, hai cực là một đỉnh), 3333–3334 điểm mỗi loại: gần mặt lệch 5,3e-8 m, 0 sai dấu, 634×; sâu trong 2,3e-8 m, 0 sai dấu, ~80–86×; xa ngoài 1–2 m 1,8e-7 m, 0 sai dấu, ~85×; ĐÚNG TRÊN TRỤC thân 7,2e-8 m, 0 sai dấu, 28,4–30,5× (đo 3 lần, ≥ 20× với biên ~40%); trục kéo dài ra ngoài 6,6e-8 m, 0 sai dấu, ~41–43×. kc khớp kc_vet_can từng bit (d và n) 0/500 khác mỗi loại. Hộp 1728 tam giác (hàn và không hàn đỉnh, điểm sát góc/cạnh/mặt ±5 mm): 0/10000 sai dấu, lệch giải tích 1,06e-8 m, n luôn đơn vị và hướng ra. Xuyến 32 768 tam giác: 0 sai dấu (9631 điểm |sdf|>2 mm), lệch 0,079 mm (= sai số dây cung), n·∇sdf ≥ 0,9987. Tam giác nhân đôi (hoà khoảng cách hệt): 0/3000 khác vét cạn. moi_kiem: lưới hở → LoiLuoi::Ho (7 cạnh biên), lật ngược toàn bộ → LatNguoc (thể tích −0,0663), lệch hướng 1 tam giác → HuongLech (3 cạnh), thêm tam giác chung cạnh → báo lỗi (Ho vì kiểm biên trước), đỉnh NaN → Err LatNguoc (không panic, không che), lưới rỗng → (KC_XA, +Y). Hàn đỉnh: soup tách mọi đỉnh (9600 cạnh biên) → han_dinh trả đúng 1602 đỉnh/3200 tam giác như lưới gốc, moi_kiem Ok; đỉnh nhiễu ≤ 6e-7 m hàn được với dung sai 1e-6, không hàn với 1e-8 (báo Ho đúng); tam giác suy biến chèn thêm bị bỏ; han_dinh lặp lại bit."
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: kc_luoi.rs 117, cay_bao.rs 132, tam_giac.rs 113, vet_can.rs 45, han_dinh.rs 62, kiem_luoi.rs 99, luoi_bam.rs 194, tests/kc_luoi.rs 165, tests/han_dinh.rs 106 — không file > 200. Không todo!/unimplemented!; không dùng HashMap (chỉ nhắc trong chú thích); gom cạnh bằng sắp xếp; cây dựng xác định; kết quả lặp lại từng bit. Hàm dài nhất (KcLuoi::moi, CayBao::gan_nhat, LuoiBam::dung) < 50 dòng."
+ghi_chu = """
+- Lỗi không chặn: chú thích trong src/cay_bao.rs bị hỏng mã hoá (mojibake, UTF-8 bị mã hoá hai lần) — cần lưu lại đúng UTF-8; code không ảnh hưởng.
+- Vòng 1 trượt tốc độ (sâu trong 5,9×, xa ngoài 6,2× với lưới băm đều); vòng này đã thay bằng cây hộp bao, đạt ≥ 28×. Điểm đúng trên trục là ca xấu nhất (nhiều tam giác gần bằng nhau) nhưng vẫn ~29×; đo ở release, 1 luồng.
+- Thứ tự báo lỗi của moi_kiem: lưới vừa có cạnh > 2 tam giác vừa có cạnh biên báo Ho trước DaTap (chỉ là ưu tiên, không sai).
+- LuoiBam (lưới băm đều) không còn được KcLuoi dùng; chỉ còn là tiện ích công khai, không kiểm riêng ở vòng này.
+"""
+
+[so_do]
+test_tac_gia = "va-cham: kc_luoi 7 passed/1 ignored; han_dinh 4 passed; toc_do_kc 1 passed/1 ignored"
+than_tam_giac = 20000
+than_gan_mat_lech_m = 5.27e-8
+than_gan_mat_ti_so = 634
+than_sau_trong_lech_m = 2.34e-8
+than_sau_trong_ti_so = 80
+than_xa_ngoai_lech_m = 1.785e-7
+than_xa_ngoai_ti_so = 85
+than_tren_truc_lech_m = 7.2e-8
+than_tren_truc_ti_so_min = 28.4
+than_truc_keo_dai_lech_m = 6.6e-8
+than_truc_keo_dai_ti_so = 41
+tong_sai_dau = 0
+khac_bit_vet_can = "0/500 mỗi loại; 0/3000 tam giác nhân đôi"
+hop_sai_dau = "0/10000"
+hop_lech_giai_tich_m = 1.063e-8
+xuyen_lech_giai_tich_mm = 0.0789
+xuyen_sai_dau = "0/9631"
+han_dinh_soup = "9600 cạnh biên → 1602 đỉnh/3200 tam giác, moi_kiem Ok"
+hash_lap_lai = "d769d212839c9aa5 (3 lần chạy)"
+vong_1_ti_so_sau_trong = 5.9
+vong_1_ti_so_xa_ngoai = 6.2
+
+[vong_3]
+ngay = "2026-12-14"
+ket_luan = "dat"
+lenh = "cargo test --release --offline -p xuong-va-cham --test toc_do_kc -- --ignored --nocapture (qua _thu/vai/cargo_2khe.sh; 5 lần mỗi bản; trước mỗi lần tasklist cargo|rustc|link = 0; CPU nền 2–20 %; log _thu/toc_1_4/log/)"
+ghi_chu = """
+- Số đo thất thường quanh ngưỡng: nhóm 'sâu trong' ở sát 20x (vòng 2 trước đó từng đo 18,9x / 20,8x). Ngưỡng 20x giữ nguyên, test không sửa.
+- Bản CÓ #[inline] (12 dòng thêm ở cau.rs, the_gioi.rs, vien_nang.rs): sâu trong 20,5 / 20,7 / 20,8 / 20,5 / 20,8 (min 20,5, trung vị 20,7); gần mặt 269,5/280,5/276,4/268,6/271,8; xa ngoài 90,5/92,5/87,8/91,0/91,4; cây sâu trong 0,0230–0,0237 ms/tv, vét cạn ~0,47–0,49 ms.
+- Bản KHÔNG #[inline]: sâu trong 20,5 / 21,0 / 21,2 / 21,1 / 21,1 (min 20,5, trung vị 21,1); gần mặt 269,4/279,0/279,0/261,6/273,3; xa ngoài 91,9/93,5/94,7/91,2/94,8; cây sâu trong 0,0225–0,0235 ms/tv.
+- So: inline không nhanh hơn (trung vị kém ~2 %, trong nhiễu, dải chồng nhau) -> theo lệnh điều phối GỠ inline, giữ bản không inline. Tóc sau khi gỡ vẫn đạt: xuong-lo-xo buoc_toc_do 0,1127–0,1137 ms/khung ngoài, 0,165 sâu (3 lần; ngưỡng 0,2); xuong-toc dau_cuoi (không #[ignore]) 3 lần ok, tóc thật min 0,2126 / 0,1615 ms/khung (ngưỡng 0,3).
+- Kết luận theo số: bản cuối (không inline) đạt >= 20x ở 5/5 lần đo; biên rất mỏng (min 20,5x).
+- Sao lưu bản có inline: xuong/_thu/toc_1_4/goc/{cau,the_gioi,vien_nang}.rs.
+"""

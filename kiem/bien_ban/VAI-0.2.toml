@@ -1,0 +1,35 @@
+id = "VAI-0.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-vai",
+  "wc -l crates/xuong-vai/src/*.rs crates/xuong-vai/tests/*.rs crates/xuong-vai/Cargo.toml",
+  "grep -rn 'todo!|unimplemented!|HashMap|HashSet' crates/xuong-vai",
+  "python: doc quan_ao/_ket_qua.json de doi chieu MucKho (khoa bo, file, ok, nguon, manh, tri; so_bo = 27)",
+]
+
+[so_do]
+test_qua = 5
+test_truot = 0
+so_file_src = 15
+dong_file_lon_nhat = 185          # src/kieu.rs (gia.rs 129, tests/gia.rs 101)
+ham_dai_nhat_uoc = 25             # gia::ong ~22 dong
+kho_gia_so_bo = 2                 # "bo_ao_tru", "bo_vay_non"
+module_muc_2 = 12                 # nap_kho, phan_loai_manh, vua_dang, chuyen_trong_so, bam_truot, mat_na_an, day_ao, do_xuyen, ghim_than, proxy, vai_rong, vay_lo_xo
+than_tru_dinh = 2050
+than_tru_tam_giac = 4096
+todo_unimplemented = 0
+hashmap = 0
+phu_thuoc = ["xuong-kieu", "xuong-va-cham", "xuong-pbd", "xuong-toc", "serde_json"]
+phu_thuoc_hoan = ["xuong-glb (XUAT-8.1) - thay bang trait DocGlb"]
+
+ly_do = "cargo test -p xuong-vai xanh (5/5 o tests/gia.rs). KhoGia liet ke dung 2 bo theo thu tu co dinh, nap bo la -> Err. Manh co truong lop: LopDo; enum LopDo { Trong, Ngoai, Giay, PhuKien } co ten()/tu_ten() khu hoi. Du kieu muc 3: LoaiManh, Manh, BoDo, KhoDo, ThanMac (= pub use xuong_toc::kieu::ThanToc), AnhXaBam, SoDoXuyen; chu ky vua_dang, chuyen_trong_so, bam, ap_bam, mat_na_an, day_ao, do_xuyen khop muc 3. Du 12 module muc 2 + kieu + gia. lib.rs chi //! + pub mod. Moi file < 200 dong, ham < 100 dong. Khong todo!/unimplemented!/HashMap. Phu thuoc dung danh sach; xuong-doc-glb/xuong-glb hoan (khong tinh truot)."
+
+ghi_chu = """
+- LopDo nam trong Manh (truong `lop`); BoDo KHONG co truong lop rieng - lop suy tu cac manh. Chap nhan vi mot bo co the tron lop (ao + giay), nhung neu muc sau can 'lop cua bo' thi phai them ham.
+- ThanMac khac muc 3: khung la &BoKhung (khong phai &[Xuong]), va la alias cua xuong_toc::kieu::ThanToc -> VAI phu thuoc chat vao TOC; doi ThanToc se vo VAI.
+- Manh them uv, vat_lieu; BoDo them vat_lieu, anh (MoTaVatLieu, Anh cua xuong-kieu) - mo rong hop ly cho xuat.
+- nap_kho: MucKho khop khoa that cua _ket_qua.json (27 muc, deu ok, 0 muc _bo_di hien tai). Doc GLB qua trait DocGlb do ung dung cai -> VAI-2.1 chi test duoc phan json cho toi khi XUAT-8.1 xong.
+- kieu.rs da 185/200 dong: them kieu o VAI-2.x/3.x se vuot muc 200 (tran 300) - nen tach kieu phu sang file rieng som.
+- vay_lo_xo dung xuong_toc::kieu::ThamSoLoXoToc va tra KetQuaToc - phu thuoc chu ky TOC chua on dinh.
+"""

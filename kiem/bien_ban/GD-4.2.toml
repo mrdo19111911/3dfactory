@@ -1,0 +1,63 @@
+id = "GD-4.2"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Chạy lại kiem_gd_4_2.rs, nang_cap.rs, tu_luu.rs; thêm crates/xuong-app/tests/kiem_gd_4_2_v2.rs (3 test mới)."
+chat_luong = "Tốt. tu_luu.rs ~200 dòng, tên tệp sinh/nhận bằng một cặp ten_tep/doc_ten có kiểm vòng; chỉ xoá tệp thường khớp ĐÚNG mẫu, không bao giờ xoá tệp vừa ghi."
+ly_do = """
+Hai lỗi vòng 1 ĐÃ HẾT. (1) Xoá nhầm: tạo 15 tệp gần giống tên tự lưu (5 hoặc 7 chữ số thứ tự, mốc 16 chữ số, đuôi .bak/.XUONG.JSON/.txt, TU_LUU_ hoa, chữ số Ả Rập, 'tu_luu_0.xuong.json', 'tu_luu_a.xuong.json'…) + 1 THƯ MỤC mang đúng tên mẫu (có tệp bên trong); 30 lần tự lưu với giu=3 → còn đúng 3 tệp tự lưu mới nhất, 15/15 tệp lạ và thư mục còn nguyên. (2) Mốc tương lai: với 4 tệp mốc năm ~33 000 + 1 tệp mốc MAX (999…999_999999) có sẵn, giu = 1/2/20: 12 lần ghi liên tiếp, MỖI lần tệp vừa ghi tồn tại ngay sau đó và là tên lớn nhất; không trùng tên liên tiếp; số tệp còn ≤ giu+1. Thêm: 2 phiên cùng thư mục xen kẽ 25 lần mỗi bên (giu=100) → 50 tệp, không ghi đè nhau; thư mục đích là một TỆP → Err rõ, không panic, thử lại đúng sau 1 chu kỳ (không mỗi khung); tệp tự lưu cũ chỉ-đọc nằm trong diện dọn → không panic (tệp bị xoá được trên Windows).
+Test cũ chạy lại: kiem_gd_4_2 7/7 ok (trước 5 ok 2 đỏ); tu_luu 4 ok, nang_cap 4 ok.
+"""
+lenh = [
+  "cargo test --offline -p xuong-app --test kiem_gd_4_2 --test kiem_gd_4_2_v2 --test tu_luu --test nang_cap -- --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  kiem_gd_4_2: test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.85s",
+  "  kiem_gd_4_2_v2: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s",
+]
+ghi_chu = """
+- Giữ nguyên biên bản vòng 1 trong [vong_1].
+- Thư mục thử ở %TEMP%\\kiem_gd_4_2_v2_*, không xoá.
+"""
+
+[so_do]
+tep_la_15_tren_15_con_nguyen = true
+moc_tuong_lai_giu_1_2_20 = "tệp vừa ghi luôn còn"
+hai_phien_50_lan = "50 tệp, 0 ghi đè"
+
+[vong_1]
+id = "GD-4.2"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-app/tests/kiem_gd_4_2.rs (7 test). Quyết định mới của điều phối khi chấm: giữ 20 tệp mới nhất là chấp nhận, miễn chỉ xoá tệp khớp ĐÚNG mẫu tên tự lưu; phải chứng minh không đụng tệp khác."
+chat_luong = "Cơ chế nâng cấp tốt (làm trên JSON thô, cơ chế tự ghi phien_ban, const assert bắt quên thêm bước, lỗi nêu 'x → y'); tự lưu đúng nhịp. Nhưng don_cu coi mọi tệp 'tu_luu_*.xuong.json' là của mình → xoá được tệp người dùng (lỗi vừa), và tên xếp theo mốc ms nên tệp mốc tương lai làm tệp mới bị xoá ngay (lỗi nhẹ)."
+ly_do = """
+Đạt: (nâng cấp) tệp v1 mẫu RIÊNG của tôi (có do→do_mac, may_quay, mau, bam_nguon) mở được ở v2 và v3 (chuỗi bước đúng thứ tự, giữ nguyên mọi khoá khác); tệp đã ở v2 lưu rồi mở bằng bảng v3 chỉ chạy bước v2→v3; bước ghi bậy phien_ban bị cơ chế ghi đè đúng; 9 phien_ban xấu (0, -1, 1,5, '1', null, 2^32, true, [1], 3 > đích) → lỗi; thiếu phien_ban, không phải đối tượng ('[]','1','null','""',''), bảng hỏng (số bước ≠ đích-1, đích 0) → lỗi; bước lỗi → thông báo nêu '1 → 2'. (tự lưu, đồng hồ giả Instant) 1 giờ giả với khung đều ngẫu nhiên 1 ms – 0,9 s, dự án đổi mọi khung: 59 tệp (lần gọi đầu bắt đầu tính giờ), khoảng giữa hai tệp nhỏ nhất 60,009 s, lớn nhất 60,768 s (trong 60 ± 1 s); 59,999 s chưa lưu, 60 s lưu; đồng hồ lùi → không lưu không panic; chu kỳ 0 → lưu mỗi lần đổi, 20 tệp khác tên; dự án có giay = NaN ghi được (Ok). Giữ 20: sau 45 lần lưu còn đúng 20 tệp mới nhất, 25 tệp cũ bị xoá đúng. Hai phiên cùng thư mục lưu cùng lúc: 100 cặp, 0 cặp trùng tên. TRƯỢT: chạy don_cu trong thư mục có 12 tệp 'lạ' tên gần giống (giu = 2, 12 lần lưu) → BỊ XOÁ 5 tệp không do tự lưu tạo: tu_luu_.xuong.json, tu_luu_0.xuong.json, tu_luu_00000000000000a_000001.xuong.json, tu_luu_000000000000001_00001.xuong.json, tu_luu_000000000000001_000001_x.xuong.json (các tệp khác như 'cua_nguoi_dung.xuong.json', '*.tam*', '.bak', '.txt', thư mục tên giả không bị đụng). Lý do: tep_tu_luu chỉ lọc starts_with('tu_luu_') && ends_with('.xuong.json'); phải khớp đúng 'tu_luu_' + 15 chữ số + '_' + 6 chữ số + '.xuong.json'. (Tệp 'tu_luu_cua_toi.xuong.json' còn sống chỉ vì xếp theo tên nó nằm cuối = 'mới nhất' — may rủi, không phải do an toàn.)
+"""
+lenh = [
+  "cargo test -p xuong-app --offline --no-fail-fast --test kiem_gd_4_2 --test kiem_gd_6_1 --test nang_cap --test tu_luu --test loi   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot3/log/final_app2.txt)",
+  "  tests\\kiem_gd_4_2.rs   test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s   (FAILED: khong_bao_gio_xoa_tep_khong_phai_cua_minh, tep_moi_khong_bi_xoa_ngay_khi_co_tep_mốc_tuong_lai)",
+  "  tests\\nang_cap.rs      test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s   (test của tác giả)",
+  "  tests\\tu_luu.rs       test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s   (test của tác giả)",
+]
+ghi_chu = """
+- Tệp thử ghi ở xuong/kiem/anh_moi/kiem_dot3/app_* (không xoá).
+- Lần đầu cargo test -p xuong-app (cả crate) gặp lỗi biên dịch 'gia_xuong' ở file của agent khác (không thuộc mục này); chạy lại từng test của mục này thì ổn.
+"""
+
+[vong_1.so_do]
+tep_moi_60s_gio_gia = "59 tệp/1 giờ, khoảng 60,009–60,768 s"
+giu_20 = "45 lần lưu -> còn 20 mới nhất"
+tep_la_bi_xoa = 5
+nang_cap_v1_v2_v3 = "đúng; 9 phiên bản xấu + bảng hỏng + bước lỗi -> lỗi rõ"
+
+[[vong_1.loi]]
+muc = "vua"
+file = "crates/xuong-app/src/tu_luu.rs:93 (tep_tu_luu) → don_cu :79-83"
+mo_ta = "Xoá nhầm tệp không do tự lưu tạo: bộ lọc chỉ kiểm tiền tố 'tu_luu_' và đuôi '.xuong.json'. Tệp người dùng đặt trong ~/.xuong/tu_luu/ với tên như 'tu_luu_0.xuong.json' hay 'tu_luu_x.xuong.json' (xếp tên trước các mốc số) bị xoá khi vượt giu. Phải khớp đúng mẫu tu_luu_<15 chữ số>_<6 chữ số>.xuong.json."
+tai_hien = "cargo test -p xuong-app --offline --test kiem_gd_4_2 khong_bao_gio_xoa -- --nocapture → '[GD-4.2] tệp lạ bị tự lưu xoá: [\"tu_luu_.xuong.json\", \"tu_luu_0.xuong.json\", ...]'"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/tu_luu.rs:79-83 + :70 (mốc ms từ SystemTime)"
+mo_ta = "Xếp tên = xếp thời gian. Còn tệp tự lưu của phiên trước có mốc ở TƯƠNG LAI (đồng hồ hệ thống chỉnh lùi), giu = 1: tệp vừa ghi (mốc nhỏ hơn) bị xoá ngay, buoc vẫn trả đường dẫn tệp không còn tồn tại. Với giu = 20 thì tệp mới sẽ bị coi cũ nhất và bị xoá sớm. Nên sắp theo số thứ tự/ngày sửa tệp hoặc đọc mốc lớn nhất rồi dùng max(mốc, mốc_cũ+1)."
+tai_hien = "cargo test -p xuong-app --offline --test kiem_gd_4_2 tep_moi_khong_bi_xoa -- --nocapture → 'giu=1 + tệp tương lai: tệp vừa ghi còn tồn tại? false'"

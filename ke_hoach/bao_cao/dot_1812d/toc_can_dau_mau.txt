@@ -1,0 +1,89 @@
+G-5 "tóc tải về bị đặt sai cỡ" — BẰNG CHỨNG GỐC (18/12). DỪNG Ở BƯỚC A, CHƯA viết mã sửa (can_dau_mau.rs chưa có).
+
+KẾT LUẬN: giả thuyết gốc ĐÚNG MỘT PHẦN — vế "căn sai vì cau_trong_toc đoán đầu" đúng, vế "cả họ vẽ trên CÙNG một đầu" SAI với toạ độ trong .obj/.glb.
+ 1. Đúng: 7 tệp co sai nặng có mặt cầu trong tóc chỉ bằng 0,11–0,33 đầu (r tóc / r đầu mẫu: island_princess 0,106; lara 0,154;
+    reverse_french_braid_bun 0,157; culturalibre_11 0,170; punkduck_alpha7_curly 0,212; short_side_do 0,277; o4saken_curly01 0,325),
+    các tóc dạng mũ là 0,84–1,33 ⇒ hệ số co sai ×3–×10 do đoán mặt cầu. (3 tệp co "0,2": strawberry_cloud, culturalibre_01/17 có tỉ số
+    0,83–1,0, tức cầu không sai nhiều; co lệch ở đó đến từ bước can_tinh, chưa điều tra.)
+ 2. SAI: tóc .obj KHÔNG nằm trên đầu base.obj. Đo trên 70 mh_*.glb thô: chỉ 5/70 ngồi trên đầu mẫu (≤ 5 % đỉnh chìm > 2 mm và
+    độ phồng chỏm p50 trong 0–60 mm); trung vị % đỉnh chìm > 2 mm = 35 %; trung vị (đỉnh tóc − đỉnh đầu) = −41,5 mm; 51/70 có chỏm p50 âm.
+    Dựng lại từ .mhclo thì khác hẳn: so toạ độ .obj với vị trí dựng từ .mhclo trên base.obj, độ lệch y trung bình theo cụm:
+    ≈ −35…−62 mm (50 tệp, kể cả tóc hệ thống bob01/long01/ponytail01), +86…+95 mm (10 tệp: short01/02, culturalibre_02/05/14,
+    grump, keylth, 80s_babe, maxwell, grinsegold_bun), −293/−297 mm (sonntag78 ×2), ≈ 0 (8 tệp: short04, culturalibre_11/12,
+    learning_anime, littleright, afro01, faydaen, culturalibre_18 [+7]). Mỗi tác giả vẽ trên một thân KHÁC (tỉ lệ trục tham chiếu cũng khác:
+    1,059/1,058/1,042; 1,032/0,967/0,961; 0,873/0,995/0,927…).
+ ⇒ Một phép "đầu mẫu → đầu nhân vật" chung cho cả họ áp lên mh_*.glb HIỆN CÓ sẽ đặt ~60/70 kiểu lệch 4–10 cm (sonntag78 30 cm).
+ 3. Hằng số thật của cả họ là phép buộc .mhclo (mỗi đỉnh tóc = w1·v1 + w2·v2 + w3·v3 của base.obj + lệch × tỉ lệ trục) — đúng cách
+    MakeHuman tự đặt tóc. Dựng lại 70/70 tệp từ .mhclo (0 lỗi số đỉnh): 50/70 đạt tiêu chí "ngồi" ở trên; trung vị % chìm 2,6 %;
+    chỏm p50 trung vị +11,5 mm, chỉ 1/70 âm (cortu_shaggy −0,1 mm); trung vị (đỉnh tóc − đỉnh đầu) +18 mm, 7/70 vượt 40 mm (búi, tóc phồng).
+
+NGUỒN base.obj: https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/3dobjs/base.obj
+ 1 749 303 byte, SHA-256 8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c, tải 18/12 19:39 (+0700), CC0, "basemesh hm08"
+ (cùng mã lưới với mọi .mhclo). Lưu ở ngoai/makehuman_toc/tai_ve/base/base.obj; đã ghi mục LUOT 3 trong ngoai/makehuman_toc/NGUON.md.
+
+ĐẦU MẪU: ngoai/makehuman_toc/glb/dau_mau_makehuman.glb (tao_dau_mau.py, tất định, chạy 2 lần trùng byte): nhóm `body`, bỏ helper/joint,
+ cắt ở cổ y = 6,0163 dm (lát có tiết diện nhỏ nhất giữa cằm và vai), 4242 đỉnh / 8436 tam giác, toạ độ dm nguyên như base.obj (obj_sang_glb.py
+ không đổi trục/đơn vị nên đầu mẫu cũng không). Mặt cầu cau_trong_toc của đầu mẫu: tâm (0; 7,693; 0,540) dm, r 0,832 dm.
+
+BẢNG 70 DÒNG: ke_hoach/bao_cao/dot_1812d/toc_can_dau_mau_bang.txt (thô và dựng từ .mhclo cạnh nhau + độ lệch obj−mhclo).
+ Số liệu thô: _log/dot_1812g/dau_mau/{do_tho.txt, do_mhclo.txt, mhclo_lech.tsv}; GLB dựng lại: _log/dot_1812g/dau_mau/mhclo/mhclo_*.glb.
+ Phép đo: crates/xuong-toc/tests/do_dau_mau.rs (#[ignore], TOC_DAU_MAU + TOC_THU_DS; KcHop trên lưới đầu mẫu; chỉ xét đỉnh cao hơn
+ đáy đầu mẫu + 30 mm vì đầu mẫu hở ở cổ; "chỏm" = hướng từ tâm cầu đầu mẫu ≥ 45° vĩ độ). Script dựng .mhclo: _log/dot_1812g/dau_mau/kiem_mhclo.py.
+
+TỆP KHÔNG NGỒI TRÊN ĐẦU MẪU (thô): 65/70, chỉ ngồi: afro01, culturalibre_hair_11, faydaen_hair_1, littleright_bobcut_hair, short04.
+ Thử .mhclo: khớp hơn ở 45/65 (qua tiêu chí); 20 tệp còn chìm 6–43 % đỉnh > 2 mm dù chỏm p50 vẫn dương (cortu ×4, culturalibre_12/13/14,
+ elvs_daisy, reverse_french_braid_bun, short_side_do, grinsegold_bow_tie, learning_anime, o4saken ×3, punkduck ×4, toigo_inverted_bob_with_bangs).
+ Phần chìm này CHƯA rõ nguyên nhân (mái/tóc ôm sát da nhô vào trán/thái dương? MakeHuman che da bằng delete_verts — chỉ 4 tệp có — và thứ tự vẽ).
+ Bộ chuyển obj_sang_glb.py CHƯA sửa.
+
+ĐỀ XUẤT SỬA (chưa làm, chờ agent chính quyết):
+ 1. Bộ chuyển: toạ độ đỉnh mh_*.glb lấy từ .mhclo dựng trên base.obj (giữ mặt/uv của .obj; công thức đã có trong kiem_mhclo.py, hàm dung_lai,
+    gồm cả dòng 1 chỉ số và x/y/z_scale). Khi đó cả họ mới thật sự chung một đầu.
+ 2. Rồi làm đúng G-5 điểm 2 như hợp đồng: ma_tran_dau_mau (gợi ý: cau_trong_toc của đầu mẫu → hộp đầu đích như can_theo_hop_dau, rồi
+    can_tinh với khe = 0, lambda = 0 / bien rất âm để tắt số hạng thâm nhập, vì đầu mẫu chính là da) + dat_theo_dau_mau = áp m + day_va_do.
+ 3. Riêng 20 tệp còn chìm sau .mhclo: bước đẩy day_va_do sẽ xử lý phần dư; cần đo lại sau khi có (1)+(2) rồi mới quyết.
+
+ĐÃ LÀM NGOÀI A (vô hại, có sao lưu): sinh_danh_muc.py thêm --dau-mau <đường> (ghi `dau_mau = ...` vào mỗi [[toc]]) và --ra <tệp>; bản thử
+ _log/dot_1812g/dau_mau/danh_muc_thu.toml: 67 khối, tomllib đọc được, bỏ dòng dau_mau thì trùng từng byte xuong/toc_tep/danh_muc.toml (không đụng tệp đó).
+ Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812g_dau_mau/ (lib.rs, thu_toc_tep.rs, sinh_danh_muc.py, NGUON.md).
+
+TEST: chỉ chạy `--test do_dau_mau -- --ignored` (ok, 1,9 s / 70 tệp). Không sửa src/ ⇒ không chạy bộ test crate / các cổng toc_trung_bit,
+ toc_khung_dau, cong_toc_phong (không có thay đổi để kiểm). lib.rs, thu_toc_tep.rs CHƯA đổi.
+
+CHƯA LÀM / CHƯA KIỂM: bước B (can_dau_mau.rs, test (i)(ii), bảng g5_bang70, tiêu chí khít trung vị ≤ 3 mm / p90 ≤ 10 mm) — không làm vì giả
+ thuyết sai một phần cốt lõi. Chưa nhìn ảnh nào (không chụp, không xem tóc trên nhân vật). Chưa xác minh base.obj bản master trùng bản
+ hm08 mà từng tác giả dùng (bằng chứng gián tiếp: 8 tệp lệch ≈ 0 và cụm −50 mm gồm cả tóc chính thức của MakeHuman ⇒ tác giả vẽ trên
+ thân mặc định đã chỉnh, không phải base.obj trần).
+
+== BƯỚC B (G-5b, 18/12 ~20:30) — ĐẠT phần Rust; 3 tệp hụt ngưỡng "ngoài da ≥ 99,5 %" (bob02 99,4; culturalibre_12 99,4; culturalibre_14 99,3).
+Mã: crates/xuong-toc/src/can_dau_mau.rs (33 dòng, chữ ký đúng G-5 điểm 2, không đổi từ bước 0) + `pub mod can_dau_mau;` trong lib.rs.
+ ma_tran_dau_mau = can_theo_hop_dau(đầu mẫu) (thô: cau_trong_toc của đầu mẫu → cầu từ hộp đầu đích) rồi can_tinh với tham_so_dau_mau():
+ khe 0, lambda 0, bien −1 m (tắt phạt thâm nhập: đầu mẫu là da, nửa đỉnh của nó nằm trong da đích là đúng, phạt sẽ làm nó phình;
+ bien −1 cũng khiến cận Lipschitz bỏ đo lại mọi đỉnh không phải mốc ⇒ rẻ), còn lại mặc định (Cauchy 10 mm, tiên nghiệm xoay, chặn ×1,3).
+ dat_theo_dau_mau = ap_ma_tran + day_va_do. Không đổi can_vao_than / cau_trong_toc / can_tinh.
+Test giả crates/xuong-toc/tests/can_dau_mau.rs (2 qua): (i) elip có mũi qua co 0,1 + dời ⇒ co tìm lại 0,10000, sai đỉnh nửa trên < 0,001 mm;
+ (ii) 6 dải thẻ + búi cao (không mũ kín): đường cũ can_vao_than co sai ×3,78; đường đầu mẫu co ×1,0000, sai đỉnh < 0,01 mm, ngoài da 100 %.
+Đo thật (thân A mặc định, 70 tệp glb_khop/ — bộ của agent chuyển đổi, trùng bit mhclo_*.glb của tôi): ke_hoach/bao_cao/dot_1812d/toc_sang_loc_g5_bang70.txt
+ (thu_toc_tep.rs + TOC_THU_DAU_MAU; đường cũ vẫn mặc định; cột co in 3 chữ số; thô: _log/dot_1812g/dau_mau/g5_glb_khop.txt).
+ - ma_tran_dau_mau: 20,7 ms (một lần), co 0,1066, xoay 0,16°, 7 vòng, 114 mốc. Khít da đầu đầu mẫu (đỉnh trên tâm cầu ≈ trên tai, 180 đỉnh):
+   trung vị 1,87 mm, p90 4,40 mm (mục tiêu ≤ 3 / ≤ 10: ĐẠT).
+ - 70/70 cùng co 0,107; 0 đỉnh không hữu hạn; đỉnh p50 TRƯỚC đẩy ≥ 0 ở 70/70 (thấp nhất toigo_blunt_bob 0,7; short04/culturalibre_11/
+   cortu_shaggy 1,9; braided_rows 2,0). Đặt mỗi kiểu (áp + đẩy) 4–848 ms, chậm nhất o4saken_curly01 848, short_side_do 445: không kiểu nào > 2 s.
+ - Ngoài da sau đẩy ≥ 99,5 % ở 67/70; 3 tệp hụt nêu trên. min kc sau đẩy < −2 mm ở 7 tệp (bob01 −3,4, bob02 −3,9, cortu_shaggy −3,4,
+   culturalibre_12 −2,5, culturalibre_14 −3,7, o4saken_curly01 −4,6, punkduck_curly2 −3,7, punkduck_long2 −3,6): day_khoi_da chỉ 4 lượt.
+ - Cột DAT/LOAI cũ (ngưỡng G-2): 41 DAT / 29 LOAI; chủ yếu "mép trán" (đo theo đường thân A, có thể không hợp tóc mái) và đỉnh p50 < 5 mm (tóc ôm sọ).
+ Trước → sau (co; đỉnh p50 sau đẩy mm): island_princess 1,5→0,107 (31,9→27,2); lara 1,1→0,107 (4,8→13,7); punkduck_curly 0,6→0,107 (NaN→27,5);
+  o4saken_curly01 0,5→0,107 (166,4→17,5); short_side_do 0,6→0,107 (175,2→15,3); reverse_french_braid_bun 0,8→0,107 (NaN→30,1);
+  culturalibre_01 0,2→0,107 (110,6→10,3); strawberry_cloud 0,2→0,107 (126,7→5,9). Kiểu ôm sọ (đỉnh p50 sau): short01 10,6; short02 14,0;
+  short03 4,8; short04 1,9; maxwell 7,3; braid_bun 4,0 — đều dương. Điểm thấp nhất so đỉnh đầu: xem cột "thấp nhất" trong bảng.
+20 tệp còn chìm sau .mhclo (đo trước đẩy, trên thân A; "vùng da đầu" = y ≥ tâm đầu MocDau): % chìm > 2 mm 5–40 %; tỉ lệ đỉnh chìm nằm ở vùng
+ da đầu ≥ 50 % ở 12/20 (cortu ×3, culturalibre_13/14, daisy, reverse_french, short_side_do, learning_anime, punkduck_curly/curly2,
+ toigo_inverted_bob_with_bangs), < 50 % ở 8 (culturalibre_12 25 %, grinsegold_bow_tie 31, o4saken_curly01 15, o4saken_long01 36,
+ chinesebob 46, punkduck_long 15, long2 41, strawberry 46) ⇒ phần đó là tóc dài cắm vào vai/lưng (thân A ≠ thân base), không phải chân dải.
+ Chìm sâu nhất 14–72 mm (sâu nhất punkduck_long2 −72, o4saken_curly01 −69, curly2 −65 — đều ngoài vùng da đầu). Sau đẩy % đỉnh dời > 10 mm:
+ culturalibre_14 23,4 %, culturalibre_18 16,2 (không thuộc 20), long01 10,0, cortu_messy 9,7, grinsegold_bow 9,6, reverse_french 9,5,
+ các tệp khác < 9 % ⇒ có méo ở các tệp này. Giả thuyết "chân dải cắm da đầu có chủ ý": ĐÚNG MỘT PHẦN (12/20); chưa tách được "mép gốc dải"
+ vì không có cấu trúc dải trong lưới — chỉ báo, không vá.
+Cổng: cargo test -p xuong-toc đủ bộ 66 qua / 0 trượt / 16 bỏ qua (64+2 mới; bỏ qua +1 = do_dau_mau); --ignored cong_toc_phong 1/0,
+ -p xuong-app --ignored toc_trung_bit 1/0, toc_khung_dau 1/0.
+CHƯA: chưa nhìn ảnh nào; chưa nối app (điểm 4); 3 tệp ngoài da < 99,5 % và 7 tệp min < −2 mm chưa xử lý (không nới ngưỡng).

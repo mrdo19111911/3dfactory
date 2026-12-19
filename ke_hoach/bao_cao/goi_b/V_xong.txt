@@ -1,0 +1,49 @@
+B0-V: xuong-ve dùng crate xuong-anh-sang — XONG (18/12)
+
+TỆP ĐÃ SỬA (số dòng sau sửa; bản cũ ở ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_b/crates/...)
+- crates/xuong-ve/Cargo.toml 37 (+ xuong-anh-sang = { path = "../xuong-anh-sang" })
+- src/vat_lieu.rs 179 (bỏ struct Den + impl Default; `pub use xuong_anh_sang::Den;`; bỏ Vec3 khỏi use vì hết dùng)
+- src/den.rs 57 (chỉ còn kieu_moi(&Canh), troi_dat(&Nen), hàm bọc dong_goi(den, &Nen, phoi_sang, ra) CHỮ KÝ CŨ → xuong_anh_sang::dong_goi(den, troi_dat(nen), …); + pub use)
+- src/bong.rs 153 (den_bong → `pub use xuong_anh_sang::den_bong;`, bỏ use den_gpu/SO_DEN_TOI_DA/Den hết dùng)
+- src/shader_nong.rs 95 (SHADER_NONG 9 → 12; nguon_nhung thêm den_kieu/den_ham/den_toc = WGSL_KIEU/HAM/TOC; hàm mới chen_den)
+- src/bang_vl.rs 111, src/nen.rs 180 (ghep_wgsl_nguon bọc chen_den; nen.rs: danh sách tệp nghi của bat_loi thêm den_kieu, den_ham)
+- src/ve_vl_nong.rs 52 (danh sách tệp nghi của bat_loi thêm den_kieu, den_ham, den_toc)
+- src/chung.wgsl 92, src/toc.wgsl 106 (đoạn dời thay bằng 1 dòng đánh dấu)
+- crates/xuong-anh-sang/src/den_kieu.wgsl 15 (cắt dòng binding 1; = chung.wgsl cũ 18–32)
+- 21 tệp test: Den{…đủ trường} → thêm `, ..Den::default()` (chỉ cú pháp): tests/{anh_nap_muon,den,gpu_da,kiem_chung/mod,kiem_nhom_anh_vl,kiem_xem_2_1_v3,kiem_xem_4_1,kiem_xem_4_2,kiem_xem_4_3,kiem_xem_5_1,kiem_xem_5_1_ma,kiem_xem_5_1_nhap_nhay,kiem_xem_5_2,kiem_xem_5_3,kiem_xem_5_4,kiem_xem_8_3/ve_toc_do,vl_da,vl_mat,vl_toc,vl_toc_soi,vl_vai}.rs (47 chỗ)
+
+CÁCH GHÉP 3 ĐOẠN
+- Dòng đánh dấu: chung.wgsl:18 `//#chen den_kieu`, chung.wgsl:68 `//#chen den_ham`, toc.wgsl:38 `//#chen den_toc`.
+- shader_nong.rs:35 `chen_den(nguon, s)`: thay "//#chen <tên>\n" (cả LF) bằng lay(nguon, "<tên>") (bản nạp nóng nếu có, không thì bản nhúng của crate mới). Gọi trên văn bản đã join ở bang_vl.rs:93 và nen.rs:54.
+- Dòng `@group(0) @binding(1) var<uniform> anh_sang: AnhSang;` ở lại chung.wgsl (dòng 19 mới).
+
+RANH GIỚI CUỐI (crate mới, đều LF, kết thúc bằng \n)
+- den_kieu.wgsl = chung.wgsl cũ 18–32 (15 dòng) · den_ham.wgsl = chung.wgsl cũ 82–146 (65) · den_toc.wgsl = toc.wgsl cũ 38–53 (16). Hai tệp sau K làm đúng, không sửa.
+
+TÊN CÒN QUA xuong_ve::…
+- vat_lieu::Den, kieu::Den (cùng kiểu xuong_anh_sang::Den)
+- den::{den_bong, den_gpu, do_roi_moi_truong, ghi_moi_truong, he_so_moi_truong, CO_ANH_SANG, GOC_XOAY_MOI_TRUONG, HE_SO_TROI, O_MOI, SH9, SO_DEN_TOI_DA, SO_THUC} + den::{kieu_moi, troi_dat, dong_goi(bọc)} (K_SH vốn riêng tư)
+- bong::den_bong
+- shader_nong/kieu::{SHADER_NONG (12), nguon_nhung, NguonShader}
+
+TEST ĐÃ BỎ / SỬA
+- src/den.rs test `dong_goi_den_huong_diem_va_gioi_han` bỏ (K đã chép sang xuong-anh-sang); thay bằng `dong_goi_lay_troi_dat_tu_nen` (phần cần Nen: TroiCu → TROI_CU, Nen::Phang vào trời/đất).
+- src/shader_nong.rs: test đổi tên du_9_… → du_12_nguon_nhung_va_lay_uu_tien_nguon_dua_vao (nội dung không đếm cứng, không đổi).
+- Không sửa tests/moc_b0.rs.
+
+KẾT QUẢ (cargo … --offline -p … --profile thu)
+- check -p xuong-ve --tests: sạch, 0 cảnh báo.
+- --test moc_b0: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+- --lib: test result: ok. 54 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+- --test den: ok. 4 passed · --test bong: ok. 5 passed · --test moi_truong: ok. 4 passed
+- --test dung_lai_shader (nạp nóng, chạy GPU thật): ok. 4 passed (dựng lại đủ 12 tệp 17,3 ms; lỗi nguồn hỏng vẫn chỉ đúng tệp)
+- -p xuong-anh-sang: ok. 2 passed; ok. 3 passed; ok. 0 passed (doc)
+
+ĐIỀU APP CẦN BIẾT
+- Không chữ ký công khai nào đổi; xuong_ve::den::dong_goi vẫn nhận &Nen.
+- SHADER_NONG nay 12 tên: xuong-app/src/goi/shader.rs dùng SHADER_NONG.len() nên tự theo; chỉ chú thích ở đó còn ghi "9 tệp" (shader.rs:2, :12). Thư mục shader của app không có den_*.wgsl → dùng bản nhúng (luật sẵn có). Muốn sửa nóng đoạn đèn thì chép den_*.wgsl của crates/xuong-anh-sang/src vào thư mục shader.
+- `Den` của app giờ là xuong_anh_sang::Den (qua xuong_ve::kieu::Den) — cùng kiểu, không cần đổi gì.
+
+CẦN MAIN
+- Lượt P (xuong-app) bắt đầu được. Chưa chạy cargo trên xuong-app (theo luật).
+- Chú thích "9 tệp" trong tests/dung_lai_shader.rs (dòng in) và app shader.rs chưa sửa (chỉ là chữ).

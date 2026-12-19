@@ -1,0 +1,44 @@
+// Tài nguyên exe của xuong-app: biểu tượng tệp + thông tin phiên bản (X-3). Mã hoá UTF-8, đọc bằng code_page 65001.
+// build.rs truyền /d XUONG_VER_MAJOR=.. /d XUONG_VER_MINOR=.. /d XUONG_VER_PATCH=.. /d XUONG_VER_STR=\"0.1.0\" từ CARGO_PKG_VERSION.
+// Đổi tên app: sửa TEN_APP trong xuong-app và XUONG_TEN dưới đây (cùng chữ).
+#pragma code_page(65001)
+
+#ifndef XUONG_VER_MAJOR
+#define XUONG_VER_MAJOR 0
+#endif
+#ifndef XUONG_VER_MINOR
+#define XUONG_VER_MINOR 1
+#endif
+#ifndef XUONG_VER_PATCH
+#define XUONG_VER_PATCH 0
+#endif
+#ifndef XUONG_VER_STR
+#define XUONG_VER_STR "0.1.0"
+#endif
+#define XUONG_TEN "3Dfactory"
+
+// Số 1 = nhỏ nhất ⇒ Windows chọn làm biểu tượng của tệp exe.
+1 ICON "xuong.ico"
+
+1 VERSIONINFO
+FILEVERSION XUONG_VER_MAJOR, XUONG_VER_MINOR, XUONG_VER_PATCH, 0
+PRODUCTVERSION XUONG_VER_MAJOR, XUONG_VER_MINOR, XUONG_VER_PATCH, 0
+FILEOS 0x4L          // VOS_NT_WINDOWS32
+FILETYPE 0x1L        // VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "042A04B0"   // tiếng Việt, Unicode
+        BEGIN
+            VALUE "FileDescription", XUONG_TEN
+            VALUE "ProductName", XUONG_TEN
+            VALUE "FileVersion", XUONG_VER_STR
+            VALUE "ProductVersion", XUONG_VER_STR
+            VALUE "InternalName", "xuong-app"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x042A, 1200
+    END
+END

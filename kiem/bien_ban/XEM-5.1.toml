@@ -1,0 +1,207 @@
+id = "XEM-5.1"
+vong = 5
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 12 (không phải tác giả). Dữ liệu GIẢ. Log/tệp thử: kiem/anh_moi/kiem_dot12/"
+chat_luong = "Ảnh chuẩn đã duyệt; tóc sợi hiện là khối đều chưa có lọn (ghi chú người dùng)."
+ly_do = "Người dùng duyệt ảnh chuẩn: \"Duyệt cả 13\" (2026-12-12, trả lời câu điều phối hỏi \"Bạn duyệt 13 ảnh vừa gửi làm ảnh chuẩn chứ?\"); ghi chú kèm: ảnh tóc sợi còn là khối đều chưa có lọn. Ảnh chuẩn kiem/anh_chuan/xem/xem_5_1_toc_soi.png sha256 c7ed4bb5b67e98f0120164ede23cf66b8f6814abbe455ebb740ad54efc6feb06 (trùng byte bản cho_duyet trước và sau test). Lệch so ảnh vừa vẽ: 0,0000 % (ngưỡng 0,5 %). Cổng nay chạy cả test so ảnh. Test vl_toc_soi.rs so_chuan: lệch 0,0000 %. Phản chứng: kiem_so_chuan_phan_chung.rs (crates/xuong-ve/tests) — ảnh chuẩn nhiễu 0,3 % điểm → đo 0,30 % và qua; 0,8 % → so_chuan panic; ảnh chuẩn khác hẳn / thiếu tệp / cảnh giả vẽ bằng bộ vẽ thật → panic. So ảnh có tác dụng."
+lenh = [
+  "cargo test -p xuong-ve --offline --test den --test vl_toc_soi --test vl_vai -- --nocapture --test-threads=1",
+  "cargo test -p xuong-ve --offline --test kiem_so_chuan_phan_chung -- --nocapture",
+  "target/debug/xuong-kiem.exe cong --goc D:/single-person-v4/xuong --mien xem → 31 ĐẠT, 1 TRƯỢT (chỉ XEM-8.1)",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "Ghi chú người dùng: khối đều chưa có lọn (tóc sợi chưa có lọn).",
+]
+
+[so_do]
+ket_qua = "dat"
+lech_phan_tram = 0.0
+ghi_chu_nguoi_dung = "khối đều chưa có lọn"
+
+[vong_4]
+id = "XEM-5.1"
+vong = 4
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 10 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot10/"
+chat_luong = "Mã theo danh tính (luoi_soi_ma, ma_tu_dinh_danh) làm đúng điều tác giả báo: dời sợi thì mã giữ nguyên. Ảnh v3 vẫn CHỜ NGƯỜI DÙNG duyệt. Ba test ghi ảnh chờ duyệt nay không ghi đè."
+ly_do = "kiem_xem_5_1_ma 6/6 (thêm 3 test). Dời mọi sợi 1 mm: mã mặc định đổi 99,9 % đỉnh, mã cấp sẵn đổi 0 %; ma_tu_dinh_danh: 16 nhóm lệch 7,8 % (ngưỡng 20 %), đủ 2048/2048 giá trị, id kề nhau không cho mã gần nhau; slice ngắn → sợi thiếu rơi về mã mặc định, mã 5000 bị cắt 11 bit đúng; KhoAnh::tai(ANH_SOI) → Err, kho/the_he không đổi, ANH_SOI-1 vẫn nhận. Nhấp nháy GPU khi tóc dời 1 mm (độ sáng theo ô 16x16): mã cấp sẵn 4,3 % / 3,8 % so với mặc định 5,8 % / 9,2 % (bề rộng 0,0015 m ở 1 m / 0,0003 m ở 2,2 m). Chạy vl_toc_soi, den, vl_vai: md5 + ngày sửa 39 tệp trong cho_duyet và anh_chuan KHÔNG đổi (md5_truoc.txt, md5_sau.txt). Cổng XEM-5.1 (thêm --test kiem_xem_5_1_ma) ĐẠT 14,9 s."
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_xem_5_1_ma -- --nocapture",
+  "cargo test -p xuong-ve --offline --test vl_toc_soi (rồi den, vl_vai) + so md5",
+  "target/debug/xuong-kiem.exe cong --mien xem",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "Ảnh v3 CHỜ NGƯỜI DÙNG duyệt; không tự cho đạt toàn phần phần ảnh chuẩn.",
+  "Cải thiện của mã cấp sẵn đo được nhưng nhỏ khi gộp theo ô 16x16 (4,3 so với 5,8 %); lợi lớn hơn ở sợi mảnh xa (3,8 so với 9,2 %).",
+]
+
+[vong_4.so_do]
+kiem_xem_5_1_ma = "6 passed"
+md5_39_tep = "không đổi"
+
+
+[vong_3]
+id = "XEM-5.1"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 9 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot9/"
+chat_luong = "Băm theo mã sợi đã bớt nhấp nháy rõ rệt (số điểm đổi khi máy nhích 0,05° giảm một nửa so với băm theo điểm ảnh) và mã 11 bit trong uv.y không làm sai vị trí dọc. Ảnh v3 đẹp hơn nhưng CHỜ NGƯỜI DÙNG duyệt (chưa có ảnh chuẩn toc_soi.png). Điểm nhẹ: mã băm từ vị trí gốc sợi nên đổi gần hết khi tóc chuyển động."
+ly_do = "cargo test --release -p xuong-ve --offline --test kiem_xem_5_1 -- --include-ignored --test-threads=1: 6 passed, 0 ignored. Tốc độ 100k sợi × 16 điểm 1280×800: 389 / 636 / 782 / 331 / 511 khung/giây (xấu nhất 331 ≥ 60). Mật độ: tỉ số cao/thấp phân giải 1,10 (sợi mảnh xa), 1,01 (dày vừa). kiem_xem_5_1_nhap_nhay: đứng yên/đổi dt vẽ lại 0 byte khác; máy nhích hướng +0,05°: 21,5 % điểm có tóc đổi (sợi 1,5 mm) và 12,4 % (0,3 mm) — vòng 2 (băm theo điểm ảnh) là 42,8 % và 83,0 %; độ sáng theo ô 16×16 đổi 1,3 % / 0,9 %; +0,25°: 50,8 % / 43,6 %; +1°: 63,3 % / 71,4 %; khoảng cách +1 mm: 23,2 % / 7,5 %; +1 cm: 59,4 % / 44,8 %. Test mới crates/xuong-ve/tests/kiem_xem_5_1_ma.rs (3 test, CPU): giải mã uv.y bằng đúng công thức shader cho mọi mã 0..2047 × 5 cỡ so_diem: mã đọc lại đúng 100 %, lệch vị trí dọc lớn nhất 1,2e-4 (≪ 1e-3, không ảnh hưởng màu gốc→ngọn hay vệt sáng, vệt sáng vốn tính từ pháp tuyến/hướng sợi); mã phân bố đều (16 nhóm, lệch lớn nhất 4,4 %); ĐO ỔN ĐỊNH: gốc sợi dời 1 mm / 1e-5 / 1e-7 → chỉ ~0,1 % sợi giữ mã (băm bit float của vị trí) ⇒ khi tóc/đầu chuyển động từng sợi mảnh hiện/ẩn lại mỗi khung (nhấp nháy theo chuyển động) — chưa ảnh hưởng ảnh tĩnh. Ảnh kiem/anh_moi/cho_duyet/xem_5_1_toc_soi_v3.png (1280×800): tóc nâu sẫm, vệt sáng ngang mặt/vai dịu không cháy, chân tóc trên thưa mịn có vài sợi cong ở đỉnh, đuôi tóc lởm chởm tự nhiên; vẫn là một khối trứng đều, chưa có lọn; hợp làm ảnh hồi quy kỹ thuật, CHƯA phải tóc đẹp — để NGƯỜI DÙNG duyệt, không ai tự coi đã duyệt. Cổng XEM-5.1 ĐẠT 27,78 s."
+lenh = [
+  "cargo test --release -p xuong-ve --offline --test kiem_xem_5_1 -- --include-ignored --test-threads=1 --nocapture",
+  "cargo test --release -p xuong-ve --offline --test kiem_xem_5_1_nhap_nhay -- --nocapture --test-threads=1",
+  "cargo test -p xuong-ve --offline --test kiem_xem_5_1_ma -- --nocapture",
+  "target/debug/xuong-kiem.exe cong --muc XEM-5.1",
+]
+loi_chan = [
+]
+loi_khong_chan = [
+  "crates/xuong-ve/src/toc_soi_luoi.rs:14 (ma_soi): băm từ bit float của vị trí GỐC sợi → mọi sợi đổi mã khi gốc dời 1 mm (chỉ 0,1 % giữ mã) ⇒ nhấp nháy khi tóc chuyển động/animate. Nếu cần ổn định theo chuyển động: băm theo chỉ số sợi (si) hoặc vị trí gốc ở tư thế nghỉ.",
+  "SỰ CỐ: test tác giả xuong-ve/tests/vl_toc_soi.rs:161 ghi đè mỗi lần chạy kiem/anh_moi/cho_duyet/xem_5_1_toc_soi_v3.png (và bản v2 đã mất vì lần trước ghi đè; v2 và v3 hiện trùng byte). Các test tác giả ghi thẳng cho_duyet mỗi lần chạy: xuong-ve/tests/den.rs:164-166 (xem_4_1_den_3_v3.png), vl_toc_soi.rs:159-161, vl_vai.rs:133-135 (xem_5_3_vai_v3.png). An toàn (chỉ ghi nếu chưa có): kiem_dot7_anh.rs:126, xuong-app/tests/kich_ban.rs:165-167. Không test nào ghi vào kiem/anh_chuan (chỉ đọc).",
+  "Ảnh toc_soi.png chuẩn chưa có; nguồn sợi vẫn tầng giả (soi_gia).",
+]
+ghi_chu = [
+  "Ảnh v3 CHỜ NGƯỜI DÙNG duyệt; không tự cho đạt toàn phần phần ảnh chuẩn.",
+]
+
+[vong_3.so_do]
+release_kiem_xem_5_1 = "6 passed, 0 ignored"
+khung_giay_xau_nhat = "331"
+mat_do_ti_so = "1,10 / 1,01"
+nhich_0_05_diem_doi = "21,5 % / 12,4 % (v2: 42,8 / 83,0)"
+giai_ma_uv_y_lech_max = "1,2e-4"
+gia_tri_ma_giu_khi_dich_1mm = "~0,1 %"
+
+[[vong_3.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/toc_soi_luoi.rs:14 (ma_soi)"
+mo_ta = "Mã băm theo vị trí gốc nên đổi gần hết khi tóc chuyển động → sợi mảnh nhấp nháy khi hoạt ảnh."
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_xem_5_1_ma -- --nocapture (dòng 'gốc dời')"
+
+[[vong_3.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/tests/vl_toc_soi.rs:161, den.rs:166, vl_vai.rs:135"
+mo_ta = "Test tác giả ghi đè ảnh trong kiem/anh_moi/cho_duyet mỗi lần chạy (ảnh chờ duyệt có thể bị thay giữa lúc người dùng xem)."
+tai_hien = "grep 'cho_duyet' crates/xuong-ve/tests/*.rs"
+
+[vong_2]
+id = "XEM-5.1"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot8/"
+chat_luong = "Mật độ nay giữ ngẫu nhiên theo băm (điểm ảnh + độ sâu) thay cho nhân alpha: mật độ ổn định theo độ phân giải (tỉ số cao/thấp 1,01), tĩnh thì trùng từng byte. Còn nhấp nháy mức điểm ảnh khi máy chuyển động (xem lỗi nhẹ)."
+ly_do = "Chạy kiem_xem_5_1 release kèm --include-ignored: 6 qua, 0 ignore (test mat_do_on_dinh_nghiem_ngat, đỏ có chủ ý ở vòng 1, nay xanh: tỉ số mật độ cao/thấp 1,01 cho sợi mảnh xa và dày vừa). Tốc độ 100k sợi: 376 / 147 / 446 / 159 / 206 khung/giây (ca xấu nhất 147 ≥ 60). Phép thử mới kiem_xem_5_1_nhap_nhay.rs: (1) vẽ cùng cảnh 2 lần, đổi dt (0, 1/60, 7,5) → ảnh TRÙNG TỪNG BYTE (0 byte khác) ở cả hai cỡ sợi → không nhấp nháy khi máy đứng yên. (2) máy nhích: hướng +0,05°/+0,25°/+1°, khoảng cách +1 mm/+1 cm → độ sáng tổng theo ô 16×16 đổi chỉ 1,8–4,0 % (ổn) nhưng 43–65 % điểm có tóc đổi >8/255 ở sợi 1,5 mm và 83–85 % ở sợi 0,3 mm: băm theo (x, y, bit z) là nhiễu trắng theo điểm ảnh — khi máy chuyển động hoặc z nhích hạt ngẫu nhiên nhảy lại (lấp lánh/bò hạt), dù độ phủ trung bình không đổi. Ảnh v2 xem nhận xét: màu nâu sẫm đúng màu đặt, vệt sáng dịu hơn vòng 1 (vòng 1 vàng nhạt cháy), vẫn một khối đều không lọn. Ảnh chờ NGƯỜI DÙNG duyệt: không ai tự coi đã duyệt; test ảnh chuẩn toc_soi.png ≤ 1 % CHƯA chấm."
+lenh = [
+  "cargo test --release -p xuong-ve --offline --test kiem_xem_5_1 -- --include-ignored --test-threads=1 --nocapture",
+  "  test result: ok. 6 passed; 0 failed; 0 ignored",
+  "cargo test --release -p xuong-ve --offline --test kiem_xem_5_1_nhap_nhay -- --nocapture",
+  "  test result: ok. 1 passed",
+]
+loi_chan = []
+loi_khong_chan = [
+  "crates/xuong-ve/src/toc_soi.wgsl:60-67: băm giữ sợi theo (clip.x, clip.y, bit clip.z) → hạt đổi khi máy nhích (43–85 % điểm tóc đổi ở nhích 0,05°; độ sáng theo ô chỉ đổi 2–3 %). Nếu cần ổn định theo thời gian: băm theo mã sợi + vị trí dọc sợi (không theo điểm ảnh) hoặc dùng nhiễu xanh cố định theo điểm ảnh, không theo độ sâu.",
+  "Ảnh cho_duyet/xem_5_1_toc_soi_v2.png chưa có ảnh chuẩn toc_soi.png được duyệt; nguồn sợi vẫn là tầng giả (soi_gia).",
+]
+ghi_chu = [
+  "Nhận xét ảnh v2 (1280×800): đẹp hơn v1 — tóc nâu sẫm đúng màu đặt, vệt sáng ngang vai dịu và không cháy, vài sợi cong ở đỉnh đầu nhìn tự nhiên; vẫn một khối hình quả trứng, đều, không có lọn, chân tóc dưới lởm chởm mỏng. Đủ làm minh hoạ kỹ thuật cho 100k sợi; nên duyệt như 'ảnh chuẩn hồi quy kỹ thuật' nếu người dùng chấp nhận, CHƯA phải ảnh tóc đẹp. Để người dùng quyết.",
+]
+
+[vong_2.so_do]
+release = "6 passed, 0 ignored"
+mat_do_ti_so = "1,01 / 1,01"
+khung_giay_xau_nhat = "147"
+tinh_lap_lai = "0 byte khác"
+nhich_0_05_do_sang_o = "1,9 % (sợi 1,5 mm), 3,0 % (0,3 mm)"
+nhich_diem_doi = "42,8 % / 83,0 %"
+
+[vong_1]
+id = "XEM-5.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 7 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_xem_5_1.rs (6 test, 1 ignore). Ảnh/log: kiem/anh_moi/kiem_dot7/
+
+"""
+chat_luong = """
+Khá. Chọn ống bằng mã ANH_SOI hoạt động, dải quay mặt về máy dựng ở hàm đỉnh, alpha-to-coverage không cần sắp thứ tự. Tầng giả về nguồn sợi (soi_gia); chưa có ảnh chuẩn toc_soi.png được duyệt.
+
+"""
+ly_do = """
+Đạt phần đo được (tuỳ chọn, chỉ khi TOC có tóc sợi; nguồn sợi vẫn là TẦNG GIẢ). TỐC ĐỘ (cargo test --release, GPU RTX 4060 Ti, 100 000 sợi × 16 điểm = 3,2 triệu đỉnh, 1280×800, MSAA 4): máy cách 0,5 m/bề rộng 1,5 mm 6,53 ms (153 khung/s); 1,3 m 2,89 ms (346); 3 m 3,91 ms (256); 0,5 m/4 mm 3,83 ms (261); 1,3 m/0,3 mm 6,70 ms (149) — ca xấu nhất 149 khung/s ≥ 60. Chọn ống: VlToc{anh_alpha: Some(ANH_SOI)} → toc_soi; Some(1) và Some(ANH_SOI-1) → toc_the; cac_anh() lọc ANH_SOI; bộ vẽ không bao giờ cấp id = u32::MAX (id đếm từ 1) — cách chọn bằng mã đặc biệt an toàn thực tế nhưng là 'số ma thuật' (xem lỗi nhẹ). Đầu vào xấu (sợi rỗng, thiếu điểm, so_diem 0/1, bề rộng NaN/∞/âm/0, điểm NaN/∞/1e30, toàn điểm trùng): không panic, 0 lỗi GPU, không tràn màn hình. Bật bóng đổ: tóc không đổ bóng, ảnh y hệt (7671 điểm khác nền cả hai). MẬT ĐỘ khi sợi mảnh/đổi phân giải: KHÔNG ổn định (xem lỗi nhẹ). CHƯA chấm: ảnh toc_soi.png ≤ 1 % (chưa có ảnh chuẩn được duyệt; xem nhận xét ảnh ứng viên trong ghi_chu).
+
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_xem_5_1 -- --nocapture --test-threads=1",
+  "  test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.01s",
+  "cargo test --release -p xuong-ve --offline --test kiem_xem_5_1 -- --nocapture --test-threads=1",
+  "  test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.26s",
+  "cargo test -p xuong-ve --offline --test kiem_xem_5_1 -- --include-ignored mat_do  (ĐỎ có chủ ý: mật độ đổi 3,36× khi đổi 4× phân giải)",
+]
+loi_chan = []
+loi_khong_chan = [
+  "Mật độ sợi mảnh/xa không giữ khi đổi độ phân giải (alpha-to-coverage lượng tử hoá độ trong nhỏ).",
+  "Ghi chiều cao vùng vẽ vào Chung.mat.w: ô đệm trống, chỉ toc_soi.wgsl đọc; ve_vao ghi mỗi lượt vẽ sau dat_may (dat_may ghi lại 40 số → mat.w=0 → shader coi 800). Rủi ro nhẹ: hai ve_vao trong cùng một lệnh nộp với chiều cao khác nhau thì lần ghi sau thắng cả hai.",
+]
+ghi_chu = [
+  "Nhận xét ảnh ứng viên cho_duyet/xem_5_1_toc_soi.png (1280×800): mớ tóc dày như mũ chuông, nền xanh xám; chỉ thấy từng sợi ở chỏm đầu và vài sợi lẻ ở rìa; thân tóc là mảng màu vàng nâu nhạt với dải sáng trắng (vệt Kajiya-Kay) ngang vai, mép dưới lởm chởm/chấm li ti. Màu tóc đặt [0,16; 0,09; 0,05] (nâu sẫm) nhưng ảnh ra vàng nhạt — đèn 2,2 + vệt phụ nhuốm màu tóc làm cháy sáng. Đủ làm minh hoạ kỹ thuật cho 100k sợi, CHƯA nên duyệt làm ảnh chuẩn 'đẹp' (thiếu cấu trúc lọn, hướng sợi đồng nhất, mật độ quá đặc). Để người dùng quyết.",
+  "Số liệu khung/giây của tác giả (2,03 ms) khớp khi đo lại ở ca máy gần đầu; ca máy rất gần (0,5 m) hoặc sợi cực mảnh tốn gấp ~2–3×, vẫn ≥ 149 khung/s.",
+]
+
+[vong_1.so_do]
+toc_do_ca_xau_nhat = """
+149 khung/giây (6,70 ms) ≥ 60
+
+"""
+ban_dau_tac_gia = """
+2,03 ms
+
+"""
+anh_chuan_toc_soi = """
+chưa duyệt
+
+"""
+
+[[vong_1.loi]]
+muc = """
+nhe
+
+"""
+file = """
+crates/xuong-ve/src/toc_soi.wgsl:33-37 (+ vl_toc.rs)
+
+"""
+mo_ta = """
+Sợi mảnh hơn 1 px được bù bằng độ trong (he_so = be/dung) rồi alpha-to-coverage MSAA 4 lượng tử hoá độ trong < 1/8 về 0: mật độ sáng trung bình đổi 3,36× khi đổi 4× độ phân giải (256×160 → 1024×640; sợi 0,3 mm, máy 2,2 m: 0,111 → 0,218 → 0,372/255), 3,10× cả với sợi 1,5 mm ở 1,3 m. Lời hứa 'mật độ sợi giữ đúng khi xa' (vl_toc.rs:6-8) chưa đạt; tóc xa mờ/nhấp nháy theo phân giải.
+
+"""
+tai_hien = """
+cargo test -p xuong-ve --offline --test kiem_xem_5_1 -- --include-ignored mat_do --nocapture
+
+"""
+
+[[vong_1.loi]]
+muc = """
+nhe
+
+"""
+file = """
+crates/xuong-ve/src/vat_lieu.rs:24 (ANH_SOI = IdAnh::MAX)
+
+"""
+mo_ta = """
+Chọn loại tóc bằng id ảnh đặc biệt: an toàn thực tế (id đếm từ 1) nhưng ngầm; nên có biến thể riêng (vd VlToc.soi: bool) khi sửa kiểu chung.
+
+"""
+tai_hien = """
+cargo test -p xuong-ve --offline --test kiem_xem_5_1 chon_ong
+
+"""

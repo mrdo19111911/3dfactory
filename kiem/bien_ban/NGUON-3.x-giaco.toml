@@ -1,0 +1,39 @@
+id = "NGUON-3.x-giaco"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "Gia cố sau khi NGUON-3.1/3.2/3.3 đạt: thanh.rs (189 dòng), may.rs (192), may_tinh.rs (168), tu_the_ncm.rs (126), khop.rs (37) + may_thu.rs (149), may_vang.rs (93), doc_ncm_kiem.rs (106). Dự án không có git nên không có diff: kiểm trạng thái hiện tại so với các đề nghị trong biên bản NGUON-3.1/3.2/3.3."
+lenh = [
+  "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "cargo test --release -p xuong-nguon --lib -- --ignored do_ --nocapture --test-threads=1",
+]
+ly_do = "Golden vẫn khớp: trong_so 4/4 (gia và antonia, w lệch 0), luoi_nghi 10/10 (day_du/mau/max_abs lệch 0; tong antonia 3,68e-9), tu_the 13/13. Release: dat_tham_so tốt nhất 2,89 ms (≤ 40); dat_thanh tb 0,0085 ms, p99 0,0647 ms, max 0,089 ms (≤ 1); dat_tu_the 0,54 ms (≤ 25); nạp antonia_e 56,8 ms. Tác giả báo p99 0,0795 ms; tôi đo 0,0647 ms, cùng cỡ, khác do tải máy. Các đề nghị của vòng trước đã được làm: (a) may_vang assert cả p99 ≤ 1 ms (dòng 92), không chỉ trung bình; (b) dat_thanh/dat_meta/dat_goc có debug_assert, và thêm thu_dat_* trả SaiCo (test thu_dat_ngoai_khoang_tra_loi, cùng should_panic dat_thanh_ngoai_khoang_debug_assert chỉ chạy ở bản debug); (c) luoi_py ghi rõ trong doc là bỏ tư thế im lặng, nơi cần lỗi phải dùng thu_luoi_py; (d) doc_ncm_kiem.rs kiểm độ dài và CSR một lần khi nạp; (e) cong_chenh_gia nay xen đổi kiểu và bật/tắt kẹp giữa chuỗi 1000 lần, lệch ≤ 2,2e-16. Đây là chỗ vòng trước ghi là chưa phủ."
+ket_qua_lenh = """
+- test: `== ca vàng nguon/trong_so (thanh.rs): 4/4 khoá đạt ==` (×2), `== ca vàng nguon/luoi_nghi (may.rs): 10/10 khoá đạt ==`, `== ca vàng nguon/tu_the (khop.rs, tu_the_ncm.rs): 13/13 khoá đạt ==`; `gia kep=true kiểu=0: 1000 lần (xen đổi kiểu/kẹp) cộng chênh vs từ đầu lệch 2.220e-16`; `antonia kep=false: 1000 dat_thanh vs dat_tham_so lệch 3.553e-15`; `81 passed; 0 failed; 4 ignored`; EXIT 0. Dòng 'panicked at may.rs:125' trong log là của test should_panic (mong đợi).
+- release: `do_may_antonia: dat_tham_so tốt nhất 2.89 ms (≤ 40); dat_thanh tb 0.0085 ms, p99 0.0647 ms (≤ 1), max 0.089 ms; lệch 4.66e-15`; `do_tu_the_antonia: … tốt nhất 0.54 ms (≤ 25)`; `do_nap_antonia_e: tốt nhất 56.8 ms`; `4 passed`; EXIT 0.
+- clippy EXIT 0.
+"""
+doi_chieu_rieng = """
+- Phép so 'cộng chênh vs từ đầu' là thật: so máy cập nhật gia tăng (cap_nhat trên phu[k]) với máy MỚI dựng qua dat_tham_so(tham_so()), không phải máy so với chính nó.
+- Đếm thanh dời khớp (NGUON-3.4) và Σ delta (NGUON-5.2) bằng numpy độc lập đều trùng Rust (358 thanh; 1 291 240 ô). Hai phép này dùng BangTruc::phu và kho morph của thanh.rs/may_tinh.rs, nên gián tiếp xác nhận phần gia cố không làm hỏng bảng trục.
+- Đọc may_tinh::cong/cap_nhat: thứ tự cộng (morph tăng dần, trong morph theo thứ tự ô, d = f64(delta)·dw) đúng như doc nói; antonia day_du lệch 0 tuyệt đối xác nhận điều này.
+"""
+chan = []
+nen_sua = [
+  "khop.rs:16 và tu_the_ncm.rs:83 có debug_assert trên tính nhất quán của CSR. Nếu NcmNhanVat dựng tay (không qua doc_ncm::nap) bị hỏng thì bản debug sẽ panic. dung_buoc::kiem_chi_so chưa kiểm k_chi_so < N và k_con_tro tăng dần. Nên thêm hai điều kiện này vào kiem_chi_so (rẻ) để đường dung không bao giờ chạm debug_assert.",
+  "may_tinh.rs:55: biểu thức trong debug_assert tự cắt lát chi_so[a.min(e)..e.min(len)]. Nếu a > len thì chính việc cắt lát sẽ panic (dòng 54 đã bắt trước đó, nên hiện không xảy ra). Nên đổi thành get(..).",
+  "Test thời gian chỉ chạy khi có --ignored --release. Ngưỡng p99 1 ms còn rộng gấp ~15 lần nên ổn định, nhưng phải nhớ chạy trong cổng NGUON-6.3.",
+]
+ghi_chu = """
+- Quy ước: mọi file ≤ 300 dòng (may.rs 192 là dài nhất trong nhóm), không có hàm > 100 dòng, không todo!/unimplemented!, không unwrap/expect/panic ngoài test và debug_assert. Tên không dấu.
+- Không có git nên tôi KHÔNG xác định được chính xác dòng nào mới đổi. Đánh giá dựa trên trạng thái hiện tại và các đề nghị cũ.
+"""
+
+[so_do]
+cargo = { test = "81 passed; 0 failed; 4 ignored; EXIT 0", clippy = "EXIT 0", release = "4 passed; EXIT 0" }
+khoa_dat = { trong_so = "4/4", luoi_nghi = "10/10", tu_the = "13/13" }
+thoi_gian_ms = { dat_tham_so = 2.89, dat_thanh_tb = 0.0085, dat_thanh_p99 = 0.0647, dat_thanh_max = 0.089, dat_tu_the = 0.54, nap_antonia_e = 56.8 }
+cong_chenh_xen_kieu_kep_max = 2.22e-16
+dong = { thanh = 189, may = 192, may_tinh = 168, tu_the_ncm = 126, khop = 37 }

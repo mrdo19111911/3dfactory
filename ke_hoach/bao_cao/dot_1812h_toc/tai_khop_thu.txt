@@ -1,0 +1,77 @@
+THỬ BẰNG SỐ PHÉP "KHỚP RIÊNG VÙNG TAI" E trên 67 kiểu — chỉ Python, dữ liệu đã xuất (_log/dot_1812i/goc_lo). 2026-12-19.
+Công cụ: ngoai/_cong_cu_toc/tai_khop/{chung,luat_tai,mo_hinh,thu_e,tong_e,bd_khop}.py. Số liệu: _log/dot_1812i/tai_khop/ (mo_hinh.txt, thu_e*.tsv, tong_e.txt, tong_e_2.txt,
+luat_tai.json, bd_khop_v_co_yz_x_tinh_tien.png = bản đồ màu: xanh tai B, đỏ dấu vết S(tai A), tím chồng).
+
+VIỆC 1 — LUẬT TÌM TAI (đã dùng; cài lại được trong Rust)
+ Đầu vào: lưới da đầu (tam giác) + tâm O (chỉ dùng làm gốc hộp). KHÔNG dùng bảng r trơn, không dùng chỉ số đỉnh, không toạ độ ghi cứng riêng Antonia.
+ 1) Bản đồ |x| của mặt NGOÀI CÙNG nhìn từ bên (tia song song trục x, lưới 1 mm theo y, z), riêng bên +x và −x (bên nào dùng chung luật, đối xứng gương).
+ 2) Hộp tìm (so với O, mét): y ∈ [O.y−0,085; O.y+0,045], z ∈ [O.z−0,075; O.z+0,010]. Tương đương theo mốc mắt (mat_y, mat_z): y ∈ [mat_y−0,096; mat_y+0,034],
+    z ∈ [mat_z−0,140; mat_z−0,055] (O.y−mat_y = 0,0107; O.z−mat_z = −0,0654 trên cặp A/B này).
+ 3) Mặt sọ = nội suy song điều hoà (thin-plate, CG ~3000 vòng) từ khung 2 px quanh hộp, khung khuyết (sau cổ) lấy nút hợp lệ gần nhất.
+ 4) Tai = điểm trong hộp cao hơn mặt sọ > 3 mm, lấy thành phần liên thông lớn nhất. Tam giác tai = tâm trong hộp, cao hơn mặt sọ > 3 mm, đúng bên.
+ Phụ thuộc kiểu MakeHuman: chỉ 4 hằng số hộp (cỡ đầu người lớn, tai nằm sau–dưới mắt) và ngưỡng 3 mm. Chưa thử đầu rất khác (trẻ em / chibi): hộp sẽ cần co theo cỡ đầu (vd nhân với bán kính sọ / 0,09).
+ Số đo theo luật này (mm; mỗi bên; +x trước, −x gần như giống):
+                diện tích ảnh   tâm (y,z)         hộp 3D x           y             z           số tam giác
+  A (g2)  +x    1 397           1614,7; −35,4     64,4..93,7         1585,2..1641,2  −53,7..−16,2   613     (−x: 1 397; 614; x −93,7..−64,4)
+  A (pre) +x    1 397           1614,7; −35,4     64,7..92,1         1586,7..1641,3  −54,6..−16,2   613     (A qua R dời x −1,6 mm; −x tương tự)
+  B       +x    2 240           1609,4; −48,3     57,0..92,9         1576,4..1641,4  −74,4..−21,6   1 167
+  B       −x    2 206           1609,4; −48,2     −92,9..−57,0       1580,2..1641,4  −73,5..−21,6   1 160
+ Dùng tai A giai đoạn nào: tôi fit S trên A ĐÃ QUA R (giai đoạn pre), vì E đặt sau R. Chênh với A ở g2 nhỏ: trung vị khoảng cách bề mặt sau khớp chỉ đổi ≤ 0,55 mm (bảng dưới có cả hai; lớn nhất ở ii, iii).
+
+VIỆC 2 — BỐN MÔ HÌNH S (A_pre → B), mỗi bên một S; S(p) = M p + t. Khoảng cách bề mặt hai chiều trên 15 000 điểm mẫu/bề mặt (khoảng cách mẫu–mẫu, thừa ≈ 0,4 mm do lấy mẫu).
+ trung vị/p90/lớn nhất (mm); phủ = % điểm ảnh mask tai B (nhìn ngang) nằm trong dấu vết S(tai A) (nở 1 px). Dòng "0" = không khớp (phủ 52 % theo thước này, = 42 % ở thước pixel–pixel của bài trước).
+ bên +x, A ở pre:
+  0 đồng nhất        A→B 2,75/5,81/9,89   B→A 5,99/14,19/26,94   phủ 52,0
+  i  tịnh tiến       A→B 1,54/3,27/6,03   B→A 2,48/ 5,42/15,33   phủ 73,7   t = (−1,3; −4,5; −12,0)
+  ii co đều          A→B 1,90/3,83/8,90   B→A 2,15/ 4,37/12,15   phủ 90,0   s = 1,182
+  iii co 3 trục      A→B 2,47/5,36/9,56   B→A 2,68/ 5,36/ 8,99   phủ 93,5   (1,438; 1,098; 1,406)   ← x co 1,44 là giả (đáy tai B rộng hơn do sọ B), khớp xấu hơn (i) về trung vị A→B
+  iv afin ICP        A→B 0,88/2,34/6,50   B→A 1,08/ 3,41/11,66   phủ 89,9   det 1,617; giá trị kỳ dị 1,344 / 1,271 / 0,946 (hợp lệ, 10 vòng, đầu từ (iii))
+  v  (THÊM) co chỉ y,z + x tịnh tiến (mép ngoài |x| p98 trùng):  A→B 1,47/3,74/8,67  B→A 1,79/5,30/14,23  phủ 93,5   (sy, sz) = (1,098; 1,406)
+ bên −x, A ở pre: i 1,45/3,17/5,18 | 2,33/5,43/15,46 phủ 75,2; ii 1,83/3,72/8,59 | 2,04/4,27/12,59 phủ 90,7; iii 2,31/5,14/9,25 | 2,44/5,08/9,22 phủ 92,7;
+   iv 0,87/2,28/6,26 | 1,04/3,47/12,32 phủ 90,2 (det 1,576; sv 1,319/1,249/0,957); v 1,41/3,36/8,20 | 1,67/4,82/14,57 phủ 92,7 (sy, sz) = (1,105; 1,343).
+ bên +x, A ở g2: i 1,40/2,99/5,96 | 2,08/4,88/14,63 phủ 71,4; ii 1,45/3,66/8,99 | 1,68/4,23/11,82 phủ 85,0; iii 1,93/4,05/9,33 | 2,01/5,13/10,33 phủ 91,1; iv 0,86/2,38/6,64 | 1,05/3,19/11,93 phủ 89,9; v 1,50/3,26/8,67 | 1,71/4,57/12,81 phủ 91,1.
+ Nhận xét: tai B khác tai A chủ yếu là DÃN theo z (×1,34–1,43) và y (×1,07–1,10), x gần như không đổi (độ vểnh gần bằng nhau): v ≈ iii nhưng bỏ co x giả. Co đều (ii, s≈1,18) phủ 90 %
+ nhưng sai số lớn hơn v. ICP (iv) khớp sát nhất (trung vị 0,9) nhưng có xoay / cắt (kỳ dị 1,34/1,27/0,95): B→A lớn nhất vẫn 11–12 mm (phần dái / sau mà A không có). Một chiều ICP (A→B gần nhất) có thể bị kéo; không có bản cắt tỉa (không thử).
+ Dấu vết S(tai A) đè lên tai B (bd_khop_v_...png): chồng gần hết; còn xanh (B không được phủ) ở dái dưới-sau, đỏ (S(A) thừa) ở mép trên-sau. Hai bên giống nhau.
+
+VIỆC 3 — THỬ TRÊN 67 KIỂU (E áp lên giai đoạn pre, TRƯỚC đẩy đỉnh; tai A_pre làm bề mặt; d = khoảng cách tới 12 000 điểm mẫu bề mặt tai A, thừa ≈ 0,4 mm)
+ Mốc (cắt đặc trên tai, 67 kiểu, hai bên): g (A) 1 595 [34 kiểu ≥3]; pre (B) 3 076 [45; vượt A: 32]; s3 (B, hiện nay) 2 263 [44; vượt A: 22].
+ "Vượt A" = cắt_B > cắt_A + max(10 % cắt_A, 5 mảnh). Đỉnh chìm: g 1 554; pre 2 879 (sâu nhất 27,9 mm). Lip(R) = Lip của trường dời (g2→pre), cạnh > 0,2 mm: tối đa 0,475 (trùng cổng G-9 → cùng định nghĩa).
+ Cột: cắt B sau E | kiểu ≥3 | vượt A | đỉnh chìm (≥3 mm) sâu nhất | tam giác lật | |Δcao| đỉnh gần sọ tv / max | LipE max/p99 | Lip(E∘R vs g2) max/p99 | đỉnh dời tv/p90/max mm | trán: dời max mm (số kiểu bị dời)
+ to hợp                          cắt   ≥3  vượt  chìm (≥3)    sâu   lật  Δcao tv/max   LipE      LipE∘R    dời tv/p90/max   trán
+ v  (5,30)                      1 735  35   14   1 141 (419)  27,4  369  0,80/11,2    1,16/0,81 1,21/0,43  3,8/15,0/21,3   0,00 (0)
+ v  (3,36)  [vòng 2]            1 727  35   14   1 122 (402)  26,8  122  0,81/10,9    0,98/0,69 1,02/0,41  3,4/14,4/20,8   0,00 (0)
+ v  (5,36)  [vòng 2]            1 716  34   14   1 112 (391)  26,1  158  0,93/11,3    1,19/0,71 1,23/0,43  3,8/15,1/21,6   0,00 (0)
+ v  (8,32)  [vòng 2]            1 714  34   14   1 108 (387)  26,0  407  1,01/12,0    1,16/0,80 1,19/0,46  4,2/16,0/22,6   0,00 (0)
+ v  (5,45)                      1 709  34   14   1 101 (382)  24,2   70  0,96/11,7    0,86/0,61 0,90/0,43  3,4/15,1/22,0   0,86 (48)
+ v  (10,60)                     1 692  34   13   1 100 (378)  22,9  158  1,48/14,4    3,96/0,54 3,88/0,45  4,5/17,1/24,8   5,04 (67)
+ iv ICP (5,45)                  2 003  39   16   1 715 (781)  28,0   32  1,20/6,6     0,74/0,52 0,78/0,37  4,2/13,5/19,0   0,80 (48)
+ iv ICP (10,60)                 1 987  39   16   1 697 (765)  29,1  121  1,64/7,4     3,23/0,47 3,15/0,38  5,3/15,1/21,3   4,70 (67)
+ i  tịnh tiến (5,45)            2 848  50   40   2 396 (843)  25,7    8  1,19/5,8     0,43/0,39 0,58/0,31  4,4/12,3/12,9   0,97 (48)
+ ii co đều (5,45)               1 864  37   13   1 564 (684)  27,4   32  1,28/8,5     0,63/0,50 0,75/0,37  4,6/13,4/17,2   0,26 (48)
+ iii 3 trục (5,45)              1 636  39   14   1 805 (1060) 33,2  123  1,38/14,6    0,90/0,64 0,94/0,45  4,3/15,8/23,1   1,01 (48)
+ ("tam giác lật" = tổng 67 kiểu, pháp tuyến đổi dấu so với pre; "trán" = đỉnh có y > mat_y và z > mat_z−30 mm (≈ chân tóc trước mặt), dời tối đa.)
+ So sánh: E(v,5,45) cắt 1 709 (≈ mức A 1 595, ×1,07) so với pre 3 076 (−44 %) và s3 hiện nay 2 263 (−24 %, và đó là TRƯỚC khi đẩy đỉnh sẽ giảm thêm). Vượt A: 32 → 14 kiểu (22 → 14 so với s3).
+ Đỉnh chìm: 2 879 → 1 101 (A: 1 554) nên bước đẩy sau đó còn phải xử lý ít hơn hiện nay, sâu nhất 24 mm (kiểu tóc vắt sau tai / nằm trong đầu).
+ Thấy được (thò nông, 10 kiểu nặng, hai bên, điểm ảnh): A 833; B s3 hiện nay 3 990; pre 4 970; sau E: v(5,30) 1 603, v(5,45) 1 613, v(10,60) 1 620, iv 1 859, i 2 016, ii 1 234, iii 754 (mới trước đẩy đỉnh).
+ Kiểu còn vượt A (v 5,45; cắt A → sau E): short_side_do 231→273, hair_17 78→116, hair_14 113→149, hair_06 72→104, hair_13 48→76, o4saken_curly01 150→168, o4saken_long01 56→70,
+   punkduck_curly2 58→71, bobcut 14→25, daisy 19→28, braid_bun 29→37, shaggy_green 15→22, hair_01 0→6, short03 0→6 (tổng vượt 268 trên 1 709).
+ Độ cao đỉnh gần sọ (|h| ≤ 20 mm cách da theo bảng r dựng lại) đổi |Δ| (mm) tv/p90/max: v(5,30) 0,80/6,9/11,2 | v(5,45) 0,96/7,6/11,7 | v(10,60) 1,48/9,9/14,4 | iv(5,45) 1,20/3,7/6,6 | i 1,19/3,8/5,8 | ii 1,28/5,1/8,5 | iii 1,38/5,6/14,6.
+   Phần chỉ ở vùng tắt dần (ngoài lõi tai) gần như bằng toàn bộ → độ cao đổi chủ yếu do trượt dọc sọ trong vùng tắt dần, không chỉ ở tai.
+
+VIỆC 4 — ĐỀ XUẤT
+ Đơn giản nhất đạt yêu cầu "gần mức A, Lip < 1": mô hình v (co y, z theo [p2,p98] của tai; x chỉ tịnh tiến theo mép ngoài), w smoothstep (r0, D) = (5, 45) mm, mỗi bên một S (6 tham số: sy, sz, tx, ty, tz), fit trên mặt tai A_pre / B:
+   - cắt 1 709 ≈ 1,07 × mức A (3 076 → 1 709); Lip E 0,86, Lip (E∘R) 0,90 < 1 (p99 ≈ 0,6 / 0,43); lật 70 tam giác / 67 kiểu; đỉnh chìm 2 879 → 1 101.
+   - KHÔNG đạt chặt: trán đổi tối đa 0,86 mm ở 48 kiểu (tầm ảnh hưởng 50 mm vượt tới chân tóc phía trước tai 41 mm). Muốn trán = 0 đúng: (3,36) cho trán 0 nhưng LipE∘R 1,02 (vượt); nếu cần đúng cả hai thì
+     giữ (5,45) và nhân thêm một cổng nhỏ theo z (tắt hẳn khi z > mat_z−30 mm) — chưa thử, nêu để cân nhắc.
+   - Tịnh tiến một mình (i) KHÔNG đủ (2 848). ICP afin (iv) không hơn v về số cắt (2 003) và có lật/xoay; co 3 trục (iii) cắt thấp nhất (1 636) nhưng chìm sâu hơn (1 805 đỉnh, nhiều đỉnh ≥ 3 mm: 1 060).
+ Còn kẹt (14 kiểu vượt A, 268 tam giác): tóc vắt sau tai / tóc ôm sát phần tai B ở dái dưới–sau (vùng xanh trong bản đồ: tai B mà A không có), tai B nghiêng khác tai A (ICP có xoay cho thấy
+   kỳ dị 1,34/1,27/0,95), và các kiểu tóc đã cắt tai A nặng sẵn (short_side_do 231, o4saken_curly01 150 — loại cắt khuất). Chưa chứng minh tách rõ từng nguyên nhân.
+
+ĐIỀU CHƯA KIỂM / GIẢ ĐỊNH
+ - E mới đặt trước "đẩy đỉnh"; tôi KHÔNG dựng lại bước đẩy (day_va_do) nên chưa biết số cắt cuối (s3 sau E). Số nên đọc là "trước đẩy": 1 709 so với pre 3 076 / A 1 595.
+ - Khoảng cách tới tai A dùng điểm mẫu bề mặt (sai ≤ ~0,4 mm), không phải điểm–tam giác chính xác.
+ - Lip(E) lớn nhất là một vài cạnh ngắn (> 0,2 mm); p99 chỉ 0,4–0,8. Cổng thực của Rust có thể tính khác (cạnh nhỏ nhất, lưới tính Lip) — định nghĩa của tôi khớp con số 0,475 của R.
+ - "Chân tóc trước mặt" tôi định bằng y > mat_y, z > mat_z − 30 mm (không dùng nhãn tóc); độ cao tóc so với da dùng r̄_A + δ̄ (bảng dựng lại, sai ≤ 0,3 mm), không dùng da thật.
+ - Tai phải (−x) cũng đã đo (bảng VIỆC 2); VIỆC 3 gộp hai bên.
+ - Chưa thử đầu khác Antonia, chưa thử tóc rất khác tai (tóc cột sau tai).

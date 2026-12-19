@@ -1,0 +1,57 @@
+id = "MAT-0.3"
+ket_luan = "dat"
+ngay = "2026-12-10"
+
+[so_do]
+so_luoi = 370                     # 5 dáng × 37 núm × 2 giá trị, khôi phục đủ từ ra.con_tro/chi_so/dinh
+so_luoi_so_doc_lap = 370          # so cả 370 (không chỉ lấy mẫu) với arkit.lai_ngay + arkit.bien_dang
+lech_max_m = 0.0                  # trùng bit toàn bộ 370 lưới
+lech_max_nen_m = 0.0              # vao.nen (5 dáng) tính lại bằng MayNumpy trực tiếp, trùng bit
+dang_goc_vs_nen_mac_dinh_m = 0.0
+so_num_ngay = 37                  # trùng thứ tự với vao.ten_lai; vao.ten_arkit trùng arkit.TEN (52)
+luoi_khong_tac_dung = 0           # mọi lưới khác nền của dáng
+cap_05_bang_1 = 0                 # mọi cặp 0,5 / 1 khác nhau
+so_dinh_thua = 436280
+so_dinh = 36030
+co_file_byte = 16909260
+so_khoa = 43
+tep_nguon_sha256_khop = "15/15"
+dang_eyes_big_p1 = "2768 đỉnh đổi >0,01 mm, max 4,899 mm; 2736 thuộc nhóm mắt/mí/mày, 0 thuộc môi"
+dang_eyes_big_m1 = "2768 đỉnh, max 4,899 mm; 0 thuộc môi"
+dang_eyes_round_p1 = "1286 đỉnh, max 5,131 mm; 1274 thuộc nhóm mắt, 0 thuộc môi"
+dang_lips_full_p1 = "287 đỉnh, max 3,526 mm; 287 thuộc nhóm DEF-lip, 0 thuộc mắt"
+thoi_gian_sinh_s = 1.7
+thoi_gian_kiem_s = 1.4
+mang_trung_bit_sau_chay_lai = "42/43 (chỉ _mo_ta khác, do khoá ngay)"
+sha256_tep_truoc = "3634ff520d9b9efbb90fa295df5f9d178821bbed12883aff63c29245a3eb3025"
+sha256_tep_sau = "d5b3dd2e75fac4dd4de6ee0565b150aac961dc1f0000703655eabf5570fee3f4"
+pytest_test_arkit = "7/7"
+so_dong_sinh_mat = 163
+so_dong_sinh_mat_bang = 77
+ham_dai_nhat = "_tinh 46 dòng"
+
+ly_do = """
+npz có đúng 370 lưới (37×2×5), khoá vao.*/ra.*/_* đúng quy ước README, _mo_ta có sha256 cả 15 file nguồn và khớp file hiện tại.
+Tính lại độc lập (bo_xuong.arkit công khai + MayNumpy trực tiếp, không dùng _sinh_luoi/_tinh của tác giả) trên nguồn mặc định
+antonia_e.npz: cả 370 lưới và 5 lưới nền trùng bit. 37 núm đúng tập 'ngay' của kha_nang. Mỗi lưới khác nền, 0,5 ≠ 1.
+Nền các dáng chỉ đổi đúng vùng (mắt cho Eyes big/round, môi cho Lips full), dáng gốc trùng bit nv.nen mặc định.
+Chạy lại: 42/43 mảng trùng bit; _mo_ta chỉ khác khoá 'ngay' (bỏ 'ngay' thì trùng). Script chỉ ghi vào xuong/vang/mat/.
+pytest test_arkit 7/7. File/hàm trong giới hạn.
+"""
+
+ghi_chu = [
+  "sha256 cả file KHÔNG trùng giữa hai lần chạy, chỉ vì _mo_ta.ngay (giờ chạy). Mốc giờ trong zip cố định 1980-01-01 ở cả hai file, nên ghi chú trong sinh_mat.py ('zip ghi giờ') không đúng; nếu muốn trùng bit cả file thì chỉ cần cố định/bỏ 'ngay'. Mọi mảng dữ liệu (vao.*, ra.*) trùng bit.",
+  "Lips full +1: nguồn KHÔNG có thanh 'Lips full' đơn; tác giả hiểu là 'Lips full top'=+1 VÀ 'Lips full bottom'=+1 (cả hai L2, phạm vi [-1,1]). Cách hiểu này cần chủ kế hoạch xác nhận; người kiểm không tự quyết.",
+  "Eyes big/Eyes round có phạm vi [-1,1] nên ±1 không bị kẹp; eyes_big_m1 khác eyes_big_p1 và khác gốc.",
+  "Lưới nền dáng là MayNumpy.luoi_nghi() float64 (chưa hạ tay), hệ trục Python (truc='py').",
+  "Trong lúc kiểm, bo_xuong/_thu/*.png (14:11:40) và newcharmorph/loi/__pycache__ có mốc mới, nhưng sinh_mat.py không có mã ghi png/ghi ngoài chung.ghi_vang → do tiến trình khác chạy song song, không phải mục này.",
+]
+
+lenh = [
+  "cp xuong/vang/mat/vang_mat.npz <scratch>/kiem_mat03/truoc.npz ; python <scratch>/kiem_mat03/bam.py truoc.npz bam_truoc.json",
+  "python <scratch>/kiem_mat03/kiem.py   # trước và sau khi chạy lại",
+  "python xuong/vang_py/sinh_mat.py",
+  "python <scratch>/kiem_mat03/bam.py xuong/vang/mat/vang_mat.npz bam_sau.json ; so từng mảng",
+  "python -m pytest -q -p no:cacheprovider bo_xuong/tests/test_arkit.py",
+  "env: OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4; scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad",
+]

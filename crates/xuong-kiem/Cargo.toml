@@ -1,0 +1,23 @@
+[package]
+name = "xuong-kiem"
+version.workspace = true
+edition.workspace = true
+description = "Chạy cổng đạt/trượt mọi miền, đo hiệu năng, kiểm cỡ file, so ảnh"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "xuong-kiem"
+path = "src/main.rs"
+
+[dependencies]
+xuong-vang.workspace = true
+xuong-anh = { path = "../xuong-anh" }
+xuong-npz.workspace = true
+toml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Đọc riêng khoá `_mo_ta` của .npz mà không nạp cả file (KIEM-1.4). flate2 chỉ để bật backend deflate của zip.
+zip.workspace = true
+flate2.workspace = true

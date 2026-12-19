@@ -1,0 +1,62 @@
+id = "TOC-3.6"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+lenh = [
+  "kiem_dot_6/toc: cargo run --release --bin toc6 (chạy 3 lần; sửa từ toc36 vòng 1): thân A thật; 2 tóc đã chốt qua nguon_toc::can_vao_than; dung_toc + nhuong_tu_the + xuat; MoPhongToc + gan_da + DayTocNhanh::moi_nhieu(cac_vung(...)) giới hạn bước 3 mm; bộ 6 tư thế bo_6_toc; mỗi tư thế 40 khung chuyển mượt + 80 khung lắng",
+  "đo xuyên ĐỘC LẬP: KcHop mới dựng trên thân LBS khung cuối + vét cạn điểm-tam giác (Ericson) trên 71 980 tam giác; mọi đỉnh tóc có kc < 4 mm; xuyên = kc có dấu < -3 mm; vùng chia theo xương trọng số lớn nhất của đỉnh thân gần nhất: Head/Neck/UpperChest/Shoulder.L/R/UpperArm.L/R (CÁNH TAY TRÊN gộp vào 'vai') và mọi xương khác (tính riêng, vẫn phải = 0)",
+]
+glb = [
+  "models/white_hair_arraged_to_one_side_with_bones.glb",
+  "models/voluminous_long_ponytail_with_bones.glb",
+]
+ly_do = """ĐẠT. 6 tư thế × 2 tóc = 12 ca, sau bước đẩy nhiều phần: 0 đỉnh xuyên > 3 mm ở đầu/cổ/vai/cánh tay trên VÀ 0 đỉnh ở mọi xương khác (kể cả cẳng tay) — đo bằng KcHop dựng riêng + vét cạn, không dùng cấu trúc của đường đẩy (số vét cạn xuyên sâu > 3 mm = 0; lệch |kc| vs vét cạn ≤ 2,6e-8 m). Đối chứng: chỉ lò xo (không đẩy) vẫn xuyên: gio_tay_160 35 đỉnh (25,8 mm), cui_40_quay_70 48 đỉnh (26,3 mm) + 5 đỉnh cẳng tay phải tới 25,1 mm (white), ponytail cui_40_quay_70 5 đỉnh (16,8 mm) → bước đẩy là thứ tạo kết quả, và nó phủ cả cánh tay. Tốc độ bước đẩy (mean là chuẩn, kết luận theo trung bình; bỏ 2 khung đầu mỗi lượt vì khung dựng/đo đủ đỉnh): lần 2 (CPU 5 % → 22 %): tb 0,616 / trung vị 0,560 / p99 1,526 / max 2,188 ms; lần 3 (CPU 52 % → 100 %): tb 0,503 / 0,557 / 1,081 / 1,546 ms; lần 1 (CPU 88–97 %, có 1 khung vọt 150 ms do tải/khung dựng): tb 0,815 nhưng 0,52–0,60 khi bỏ ngoại lai. Tất cả < 1 ms/khung. Đường VRM chỉ lò xo ghi tồn (đúng chữ). Chưa kiểm: số xuyên ở các khung trung gian (chỉ khung cuối mỗi tư thế, như chữ 'lắng 120 bước')."""
+chat_luong = "dat"
+chat_luong_so_lieu = "bin kiểm 132 dòng (nháp, ngoài dự án); không sửa mã tác giả; đầu ra bit lặp lại giữa 3 lần chạy (cùng số xuyên)."
+
+[so_do]
+ca_dat = "12/12"
+dinh_xuyen_dcv_va_canh_tay_ttren_sau_day = 0
+dinh_xuyen_xuong_khac_sau_day = 0
+chi_lo_xo_xuyen_gio_tay_160 = 35
+chi_lo_xo_xuyen_cui_40_quay_70 = 48
+chi_lo_xo_xuyen_max_mm = 26.3
+day_tb_ms = [0.616, 0.503, 0.815]
+day_trung_vi_ms = [0.560, 0.557, 0.559]
+day_p99_ms = [1.526, 1.081, 1.476]
+day_max_ms = [2.188, 1.546, 150.675]
+cpu_phan_tram = ["5-22", "52-100", "88-97"]
+
+# ==== VONG CU (giu lai, khong phan tich) ====
+# id = "TOC-3.6"
+# ket_luan = "dat"
+# vong = 1
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "scratchpad kiem_dot_5/toc: cargo run --release --bin toc36 (thân A thật antonia_e; 2 tóc đã chốt qua nguon_toc::can_vao_than; dung_toc + nhuong_tu_the + xuat; MoPhongToc (lò xo) + gan_da + DayTocNhanh (gioi_han_buoc 3 mm) đúng đường app; bộ 6 tư thế xuong_do_da::tu_the_chuan::bo_6_toc; mỗi tư thế: 40 khung chuyển mượt từ nghỉ + 80 khung lắng = 120)",
+#   "đo xuyên ĐỘC LẬP: dựng KcHop mới trên thân LBS của khung cuối (không dùng cấu trúc của đường đẩy) + vét cạn khoảng cách điểm-tam giác trên mọi tam giác thân (Ericson) cho mọi đỉnh tóc có kc < 4 mm; xuyên = kc có dấu < -3 mm VÀ vét cạn > 3 mm; vùng = xương trọng số lớn nhất của đỉnh thân gần nhất trên tam giác gần nhất (Head/Neck/UpperChest/Shoulder.L/R).",
+# ]
+# ly_do = """ĐẠT theo chữ (6 tư thế x 2 tóc, lắng 120 khung, đường app lò xo + đẩy nhanh): 0 đỉnh tóc xuyên đầu/cổ/vai > 3 mm ở 12/12 ca (xuyên_dcv = 0); phép đo vét cạn không thêm đỉnh nào trong vùng đầu/cổ/vai; |kc| của KcHop khớp vét cạn tới 1,7e-8 m. Tốc độ bước đẩy (DayTocNhanh::day, 1428 khung đo, máy tải nền 50-66 % do agent khác chạy cùng): trung bình 0,520 ms, trung vị 0,499 ms, p99 0,971 ms, max 1,410 ms. Chữ tiêu chí 'bước đẩy < 1 ms/khung' không nói tb hay p99: theo trung bình ĐẠT (0,52); p99 0,971 ms cũng sát dưới 1 ms nhưng chỉ còn dư 3 %, max vượt 1 ms (1,41 ms, rơi vào khung hiếm). Lò xo cùng đường: tb 0,236 ms, p99 0,389. Đường chỉ lò xo (xuất VRM, không đẩy), tồn: đầu/cổ/vai xuyên 0 ở 10/12 ca; white_hair TRƯỢT 2/6 tư thế (gio_tay_160: 16 đỉnh max 19,1 mm; cui_40_quay_70: 39 đỉnh max 19,7 mm); ponytail 6/6 đạt. Theo tư thế (cả hai tóc đều 0): 4/6 (A, T, squat, ngoi)."""
+# ghi_chu = """
+# - ĐIỂM CẦN NGƯỜI QUYẾT: vùng 'vai' ở đây là xương Shoulder.L/R (xương đòn). Sau khi đẩy vẫn còn 24 đỉnh tóc xuyên thân ngoài vùng đó, tất cả ở TAY PHẢI (upper_arm.R / forearm.R), sâu tới 26,3 mm: white gio_tay_160 6 đỉnh (max 21,1 mm), white cui_40_quay_70 14 đỉnh (max 26,3 mm), ponytail cui_40_quay_70 4 đỉnh (max 16,8 mm); nhiều đỉnh ở độ cao vai (y 1,38-1,56 m, khớp vai y 1,414). Theo nghĩa xương (cách tác giả và tôi cùng dùng) không thuộc 'vai' nên mục vẫn ĐẠT; nếu hiểu 'vai' gồm cơ delta/đầu trên cánh tay thì mục TRƯỢT. Đây là lỗi hiển thị thật dù không chặn tiêu chí chữ.
+# - Tác giả chỉ lấy trung bình/p99 lúc máy tải; tôi đo lại lúc máy KHÔNG rảnh (tải CPU 50-66 %), số thật khi rảnh có thể tốt hơn.
+# - Bộ đẩy dựng một lần (không tính vào ms/khung); khung đầu sau khi đặt lại bị loại khỏi thống kê.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: day_nhanh.rs 208, day_nghi.rs 73, mo_phong.rs 74, va_cham_toc.rs 174 (không file > 300); không hàm > 100 dòng (quét thô); không todo!/unimplemented!; lib.rs chỉ khai báo."
+#
+# [so_do]
+# ca_do = 12
+# xuyen_dcv_sau_day = 0
+# xuyen_dcv_chi_lo_xo_ca_dat = "10/12"
+# tu_the_dat_chi_lo_xo = "4/6 (cả hai tóc)"
+# day_ms_tb = 0.520
+# day_ms_trung_vi = 0.499
+# day_ms_p99 = 0.971
+# day_ms_max = 1.410
+# lo_xo_ms_tb = 0.236
+# xuyen_tay_phai_ngoai_vung = 24
+# xuyen_tay_phai_max_mm = 26.3
+# vet_can_lech_kc_max_m = 1.7e-8

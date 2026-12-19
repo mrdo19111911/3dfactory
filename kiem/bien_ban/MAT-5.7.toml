@@ -1,0 +1,276 @@
+id = "MAT-5.7"
+vong = 6
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat (có lưu ý: ham.rs 143, ham_da_cham.rs 48, ham_luoi_cham.rs 209, ham_nhap.rs 162, lib.rs 78 dòng; test ham_that.rs 286 (không đổi); hàm dài nhất dung_ham 44, sua_da 31; 0 unsafe/todo!/unwrap/expect ở mã sản xuất; lib.rs chỉ mod + pub use; 0 cảnh báo biên dịch ở 8 log test_dot20 và 4 lượt tôi tự chạy. Lưu ý: hằng mm tuyệt đối (4,8 / 1,9 / 0,95 / 3 / 8 / 5 mm, R_DA_RANG 5 mm) không co theo kích thước đầu; da_gan_rang_tren nay CÓ người gọi (ham_da_cham::sua_da) nên không còn là mã chết; còn tệp mồ côi ham_luoi_lui.rs; chú thích đầu ham_da_cham.rs nhắc MOC_DA không tồn tại (mốc là biến cục bộ); sua_da đổi tên hình bằng replace chuỗi luoi_cham -> da_cham)"
+ngay = "2026-12-13"
+nguoi_kiem = "dot20 (người kiểm độc lập miền Mặt; scratchpad/kiem_dot20; lượt chung scratchpad/test_dot20)"
+ghi_chu = '''
+ĐẠT vòng 6 (đợt 20; vòng 5 TRƯỢT ở [vong_5], bản ghi 'bỏ' lịch sử ở [vong_5_bo]). Người dùng đã bảo 'làm thôi' (sau khi từng bảo bỏ); tôi chấm lại ĐÚNG lời cũ, không nới ngưỡng, không sửa test.
+(1) TỰ CHẠY LẠI: cargo test -p xuong-mat-vung --offline --release --test ham_that -- --nocapture (XUONG_VANG_BAT_BUOC=1): 2 test XANH (ham_that, ham_xuyen_that), 12,5 s. Số ham_xuyen_that (xuyên mới sâu > 0,1 mm; cặp tính / sâu nhất mm; 4 mức w = 0,25/0,5/0,75/1): jawOpen tối đa 4 cặp, sâu 0,052 (0 cặp > 0,1); jawForward 0 cặp (đợt 19: 21 cặp > 0,1, sâu 0,352 mm ở w = 1); jawLeft 1 cặp, sâu 0,028 (đợt 19: 4 cặp, 0,368 mm; nay w = 1 là 0 cặp); jawRight 1 cặp, sâu 0,028 (đợt 19: 6 cặp, 0,075). Nhóm MIỄN (tam giác nối × răng trên) KHÔNG đổi: jawLeft 110 cặp (90 > 0,1; 0,7503 mm), jawRight 115 (86; 0,6809), jawOpen/jawForward 0 (y hệt đợt 19).
+(2) CÁC Ý KHÁC của ham_that (số của tôi): khe răng cửa đứng 26,4553 mm (22–30); góc 23,2576° (≤ 25); lệch bản lề khai 0,0002 mm, lệch Beyron 0,95 mm (≤ 3); jawForward dời (0; −4,8; 6,0) mm; jawLeft/Right 7,000°; răng dưới lệch cứng ≤ 1,1e-4, răng trên dời ≤ 3,7e-6 mm; đối xứng p95 0,0000 / max 0,0002 mm; lưỡi trong vùng chạm jawForward 1,900 mm (trần 2) ở w 0,75 và 1, jawLeft/Right 0,950 (trần 1) ở w = 1, ngoài vùng ≤ 1,2e-5 mm. Giãn cạnh da (w 0,25/0,5/0,75/1): jawOpen 1,26/1,53/1,82/2,11× (≤ 5×; 3 cạnh > 2× ở w = 1, đúng quy ước ca há), jawForward 1,12/1,14/1,16/1,20×, jawLeft/Right 1,44/1,59/1,75/1,93× (≤ 2×; ĐỢT 19 là 1,36× — hình sửa da mới làm tăng, còn cách trần 7 %). Dựng vùng hàm 236 ms (ham_that) / 474 ms (ham_xuyen_that) khi chạy riêng.
+(3) CHỐNG GIAN LẬN: (a) không file nào trong crates/xuong-mat*/tests/ mới hơn 2026-12-12 12:10 (ham_that.rs 11:59), san_mat.rs 11:21 — KHÔNG sửa; (b) diff 5 file src với tg_ham20/goc: ham_luoi_cham.rs chỉ đổi hướng phụ −Z → −Y của jawForward (+ chú thích), TRAN_TRUOC 0,0019 / TRAN_NGANG 0,00095 (1,9 / 0,95 mm) KHÔNG đổi; ham_nhap.rs chỉ chú thích; lib.rs +1 dòng pub mod ham_da_cham; ham.rs: dung_hinh_nen trả thêm NenVung và nối sua_da vào danh sách hình sửa; ham_da_cham.rs mới 48 dòng dùng lại luật da_gan_rang_tren (nhãn mảnh răng trên/dưới, không chỉ số đỉnh), hình sửa δ = −(w − w')·(f_w(p) − p), mốc [ha_tach_den, 0,5, 1]; không chỉ số đỉnh cứng, không hằng riêng nhân vật, không env/cfg(test) trong mã sản xuất, nhóm miễn không đổi (110/115 cặp y hệt). (c) file ≤ 300 dòng, hàm ≤ 100, lib.rs chỉ mod + pub use.
+(4) QUÉT w MỊN NGOÀI TEST (test nháp tests/_kiem20_tam.rs = bản chép ham_that.rs chỉ đổi mảng W4; log scratchpad/kiem_dot20_min.log và kiem_dot20_wnho.log): w = 0,10…1,00 bước 0,05 (19 mức) × 4 núm: ham_xuyen_that 0 cặp > 0,1 mm ở jawForward/Left/Right (jawOpen 4 cặp, sâu ≤ 0,061); ham_that cũng XANH ở 19 mức (lưỡi ≤ trần, răng cứng, góc); giãn jawLeft/Right lớn nhất 1,93× ở w = 1 (đơn điệu tăng, 0 cạnh > 2×), jawOpen 2,11×, jawForward 1,20×. w nhỏ (0,0125; 0,025; 0,0325; 0,04; 0,0475; 0,05…0,095): từ w ≥ 0,05 hết cặp > 0,1 ở cả 4 núm; còn w ≤ 0,0475 vẫn có cặp RĂNG DƯỚI–RĂNG TRÊN: jawOpen 0,442 mm (w 0,0325; 0,306 ở 0,04; 0,145 ở 0,0475), jawForward 0,473 (w 0,025), jawLeft 0,514, jawRight 0,389 — Y HỆT đợt 19 (không do thay đổi đợt 20). PHÂN LOẠI: NGOÀI LỜI (lời/test chỉ chấm w ∈ {0,25; 0,5; 0,75; 1}; loại cặp răng dưới–răng trên ở w rất nhỏ không nêu trong lời hàm–môi/lưỡi/da–răng) ⇒ TỒN, không tính trượt.
+(5) LƯỢT CHUNG test_dot20 (đọc log, không chạy lại): xuong-mat-vung 97 xanh / 0 đỏ / 7 ignored (3 tồn mí + 4 chẩn đoán), 0 cảnh báo; do_mat: 28 đạt / 0 trượt / 0 chưa chạy, mã thoát 0; dòng MAT-5.7 'hàm: ... jawLeft/Right xuyên THÊM = 0' ĐẠT (ham_that: 2 test qua, 30 số đo DO), 'hàm–môi' ĐẠT (ham_moi_that 4 test), 6.3 hàm giãn ĐẠT (ham_gian_that 2 test; jawLeft/Right w 1 1,9299×). Tự chạy nuong_that: trần |dời y|/dời jawForward 0,800 (≤ 0,81), jawLeft 0,460, jawRight 0,458 (≤ 0,47); khe mouthClose còn − nghỉ 0,035 (≤ 0,521) — không đổi.
+(6) KHÔNG đo (ngoài việc giao): tổ hợp nhiều núm hàm, đầu ×0,8/×1,25, hình ảnh bằng mắt. Đợt 19 các ý đó có số xấu (86/300 ca tổ hợp > 0,1 mm; ×1,25 hỏng) và không có lý do tin đợt 20 đổi nhiều; ghi tồn, chưa tính.
+'''
+tieu_chi = "04_mat.md MAT-5.7 (lời đổi 2026-12-12, không đổi ở đợt 20): khe 22–30 mm, tâm quay ±3 mm, jawForward 6 mm, jawLeft/Right 7°, ≤ 25°, giãn ≤ 5×/2×; hàm–môi 0 xuyên thêm > 0,1 mm, mượt C1; lưỡi cứng ≤ 0,001 mm chỉ khi trượt, biến dạng chỉ ở vùng chạm ≤ 5 mm: jawForward ≤ 2 mm, jawLeft/Right ≤ 1 mm; xuyên mới của vùng hàm (ham_xuyen_that) miễn đếm (tam giác nối × răng trên), cặp khác vẫn đếm (đòi 0 cặp sâu > 0,1 mm); vùng hàm 3 xương, hạ tách 4,8 mm."
+ly_do = "ĐẠT: ham_that + ham_xuyen_that xanh (tự chạy lại 12,5 s). jawForward 0 cặp (cũ 21 / 0,352 mm); jawLeft/Right ≤ 1 cặp sâu 0,028 mm (cũ 4 / 0,368); jawOpen ≤ 4 cặp sâu 0,052; mọi ý khác đạt (khe 26,455; góc 23,258°; lưỡi 1,900 / 0,950 mm; giãn ≤ 2,11×, jawLeft/Right 1,93× ≤ 2×)."
+diem_chan = []
+diem_nen_sua = [
+  '''
+Giãn cạnh da jawLeft/Right 1,93× sát trần 2× (đợt 19: 1,36×): hình sửa da ham_da_cham kéo giãn; nếu sau tăng độ giãn hoặc đổi tham số thì dễ vượt. Nên có biên an toàn (ví dụ giảm R_DA_RANG hoặc kẹp hình sửa).
+''',
+  '''
+R_DA_RANG 5 mm (và ha_tach 4,8, trần 1,9 / 0,95, R_LAN 3, NOI_HOP 8) là mm tuyệt đối, không co theo kích thước đầu; đợt 19 đầu ×1,25/×0,8 đã hỏng; đợt 20 chưa đo lại. Hướng: suy ra từ độ cắn phủ / rộng miệng.
+''',
+  '''
+Răng dưới–răng trên ở w ≤ 0,0475 (jawOpen tới 0,442, F/L/R 0,47/0,51/0,39 mm): NGOÀI lời nên chưa chấm; để chấm thì thêm w nhỏ vào ham_xuyen_that rồi sửa hạ tách ở w nhỏ.
+''',
+  '''
+Hình sửa da jawLeft/Right ghép tuyến tính 3 mốc [0,04; 0,5; 1] (chung kiểu hình sửa lưỡi): test C1 (muot_c1) chỉ quét jawOpen; chưa đo độ gãy C1 của jawLeft/Right. Gỡ ham_luoi_lui.rs (mồ côi) khi người dùng cho phép; sửa chú thích MOC_DA trong ham_da_cham.rs.
+''',
+]
+diem_cho_nguoi_dung = [
+  '''
+Chưa ai xem BẰNG MẮT: đầu lưỡi lách xuống dưới mép răng cửa trên khi jawForward (hướng −y thay −z; lưỡi lệch 1,9 mm) và da lót má cạnh răng khi jawLeft/Right. Cần ảnh/GLB để người dùng xem trong app.
+''',
+]
+lenh = "Bản chép: src/tests hiện tại trong xuong/crates (so tg_ham20/goc). cwd D:/single-person-v4/xuong, XUONG_VANG_BAT_BUOC=1, --offline --release, một lệnh cargo mỗi lúc, không --workspace/cargo clean. (a) cargo test -p xuong-mat-vung --test ham_that -- --nocapture -> kiem_dot20_ham_that.log. (b) cargo test -p xuong-mat-vung --test _kiem20_tam -- --nocapture --test-threads 1, W4 = 19 mức 0,1…1 bước 0,05 -> kiem_dot20_min.log; rồi W4 = 12 mức 0,0125…0,095 chỉ ham_xuyen_that -> kiem_dot20_wnho.log. (c) cargo test -p xuong-mat-khop --test nuong_that -- --nocapture --test-threads 1 -> kiem_dot20_nuong.log. Tệp tạm cần người dùng quyết xoá: D:/single-person-v4/xuong/crates/xuong-mat-vung/tests/_kiem20_tam.rs (W4 đang là 12 mức nhỏ)."
+bao_cao_chi_tiet = "scratchpad/kiem_dot20/ (bak/, apply.py) và scratchpad/kiem_dot20_*.log; test_dot20/ (1_vung…6_do_mat.log, do_mat.json, tien_do2.txt)"
+
+[vong_5]
+id = "MAT-5.7"
+vong = 5
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat (có lưu ý: ham.rs 137, ham_kieu.rs 113, ham_nhap.rs 163, ham_luoi_cham.rs 209, ham_rang.rs 146, ham_thu.rs 105 dòng; test ham_that.rs 286, ham_chan_doan.rs 200, ham_nhap_do.rs 161; hàm dài nhất dung_ham 40, mot_moc 35, da_gan_rang_tren 33; 0 unsafe/todo!/unwrap/expect ở mã sản xuất; 0 cảnh báo biên dịch (nhóm A). Lưu ý: hằng mm tuyệt đối (4,8 / 1,9 / 0,95 / 3 / 8 / 5 mm) không co theo kích thước đầu; mã chết da_gan_rang_tren + R_DA_RANG và tệp mồ côi ham_luoi_lui.rs)"
+ngay = "2026-12-12"
+nguoi_kiem = "dot19a (người kiểm 1; bản chép 2026-12-12 ~13:00; scratchpad/kiem_dot19a/ws)"
+ghi_chu = '''
+TRƯỢT vòng 5 (đợt 19; vòng 4 ĐẠT ở [vong_4] theo lời cũ). Phần ĐẠT: khe răng cửa đứng 26,4553 mm (22–30); góc 23,2576° (≤ 25); lệch bản lề khai 0,000 mm, lệch Beyron 0,95 mm (≤ 3); jawForward dời (0; −4,8; 6,0) mm (z ≥ 6), jawLeft/Right 7,000°; răng dưới lệch cứng ≤ 1,1e-4 mm (jawOpen; trượt ≤ 1,2e-5), răng trên dời ≤ 3,7e-6 mm ở 4 mức w; đối xứng p95 0,0000 / max 0,0002 mm; giãn cạnh da jawOpen 1,26/1,53/1,82/2,11× (≤ 5×), jawForward 1,20×, jawLeft/Right 1,36× (≤ 2×); lưỡi (hình sửa tiếp xúc): trong vùng chạm jawForward 1,900 mm (≤ 2), jawLeft/Right 0,950 mm (≤ 1), ngoài vùng ≤ 0,00012 mm; hàm–môi (ham_moi_that, ham_gian_that) xanh; tồn 108 ca/2,587 mm răng/lưỡi–da môi khi Close × jaw giữ nguyên đợt 18 (chỉ ghi số, chưa vào lời).
+LÝ DO TRƯỢT: ham_xuyen_that ĐỎ (xuyên mới răng/lưỡi/da của vùng hàm, sâu > 0,1 mm, ở w = 1): jawForward 21 cặp / 0,352 mm (răng trên–lưỡi; tổng 54 cặp); jawLeft 4 cặp / 0,368 mm (da–răng trên; tổng 9); jawOpen 0; jawRight 0 (tổng 6 cặp, sâu 0,075). Số của tôi (hình học riêng, tự cắt cạnh–tam giác trên 68 901 tam giác) KHỚP TỪNG SỐ với tác giả (54/21/0,352; 9/4/0,368; 6/0; miễn Left 110 cặp (90 > 0,1; 0,750 mm), Right 115 (86; 0,681)).
+CĂN CỨ CHẤM THEO LỜI MỚI: lời 5.7 (đổi 2026-12-12) nêu rõ: xuyên mới của vùng hàm (ham_xuyen_that) MIỄN ĐẾM đúng một loại cặp (tam giác nối × răng trên); "cặp khác (lưỡi–nối, da–răng…) vẫn đếm" và "xuyên lưỡi–nối VẪN đếm". Miễn chỉ có nghĩa khi phần còn lại bị đòi bằng 0 (ngưỡng chung các vùng: xuyên mới sâu > 0,1 mm = 0 cặp, test ghi ở đầu ham_that.rs); đợt 18 "đạt theo lời cũ" vì lời cũ không nhắc xuyên răng/lưỡi (phát hiện ngoài lời) — lời nay đã đưa chúng vào. Còn 21 + 4 cặp được đếm ⇒ TRƯỢT. Nếu người dùng chỉ định "đếm" = chỉ in số, không đòi 0, thì ý này sẽ chuyển ĐẠT (xem diem_cho_nguoi_dung).
+(1) NHÓM MIỄN ĐÚNG: tự phân loại tam giác theo nhãn mảnh (dl.tren/dl.duoi/dl.luoi từ mat_vat_lieu, không danh sách chỉ số): 71 tam giác NỐI (mọi đỉnh thuộc răng, có đỉnh ở cả răng trên và dưới) trong 8240 tam giác răng trên, 7736 dưới, 1119 lưỡi, 51 806 da. Số cặp miễn của tôi = test ở 4 mức w (110/90/0,750 và 115/86/0,681); lưới w dày 43 điểm: cặp miễn chỉ thuộc loại "trên–nối" (966 / 1041 lượt cộng dồn Left/Right), KHÔNG có lưỡi–nối, da–răng, dưới–nối, nối–nối trong nhóm miễn; các loại đó nếu xuất hiện vẫn nằm ở phần tính (không thấy ở w = 1).
+(2) LƯỠI: 20 mức w + 60 w ngẫu nhiên mỗi núm trượt (177 ca gồm 60 tổ hợp): lệch khỏi chuyển động cứng (xấp xỉ cứng theo 3 đỉnh răng dưới) trong vùng chạm ≤ 5 mm (hai cách đo: theo đỉnh răng trên như test, và theo khoảng cách tam giác): jawForward max 1,900 mm, jawLeft 0,950, jawRight 0,950; ngoài vùng ≤ 0,00012 mm ở núm đơn. Test có assert trần và ngoài vùng (kiem(trong ≤ tran), lech_l ≤ 1e-3) nhưng CHỈ ở w ∈ {0,25; 0,5; 0,75; 1}. Tổ hợp nhiều núm trượt (ngoài lời): ngoài vùng tới 0,365 mm (Forward + Right), trong vùng ≤ 1,899 mm. Đầu ×0,8: jawLeft 0,865, jawRight ngoài vùng 0,185 mm; đầu ×1,25: jawForward ngoài vùng 0,822 mm, jawRight 0,412 mm (hình sửa dùng hằng mm tuyệt đối, xem chất lượng).
+(3) XUYÊN lưới dày (43 mức w, đơn núm) — jawOpen ở W4 = 0 cặp > 0,1 THẬT, nhưng ở w nhỏ có cặp RĂNG DƯỚI–RĂNG TRÊN: lưới 48 mức bước 0,0025: jawOpen 19/48 mức có cặp > 0,1 mm (w ≤ 0,0475), sâu nhất 0,442 mm ở w 0,0325 (CÓ SẴN, y hệt tham số cũ CU=1: 0,306 mm ở w 0,04); jawForward 13/48 mức, 0,473 mm ở w 0,025; jawLeft 0,514 mm ở w 0,025; jawRight 0,389 mm ở w 0,025 (hạ tách khớp B làm giảm mạnh nhưng chưa hết khi w < 0,05; cũ jawForward 37 936 lượt cặp, 0,904 mm ở w 0,475). Ở w ≥ 0,05 chỉ còn trên–lưỡi jawForward 0,95–1 (0,156/0,222/0,352) và da–trên jawLeft 0,95–1 (0,146/0,131/0,368). Tổ hợp ngẫu nhiên 300 ca (1–4 núm hàm, w ∈ [0,1]; ngoài lời): 86 ca có cặp tính > 0,1 mm (sâu nhất 0,737: Forward 0,894 + Left 0,942), chủ yếu dưới–trên và trên–lưỡi. Đầu ×0,8: jawForward trên–lưỡi 0,391 mm (42 lượt), jawLeft/Right chỉ dưới–trên ở w 0,025 (0,160/0,131); đầu ×1,25: jawForward dưới–trên 1416 lượt tới 0,501 mm (24/43 mức w), trên–lưỡi 0,365; jawLeft da–trên 0,486, dưới–trên 0,594; jawRight 0,623 ⇒ hạ tách 4,8 mm tuyệt đối không co giãn theo đầu.
+(4) LƯỠI MỀM KHI HÁ (A): jawOpen một mình 40 mức: giãn cạnh lưỡi max 1,217×, co min 0,494× (cạnh lưỡi co còn một nửa ở gốc), tam giác lưỡi lật 0/1119, 0 cặp cắt mới có lưỡi (cũ cứng: 36 ca, lưỡi–nối 2,0 mm). Open + trượt ngẫu nhiên 120 ca: giãn 1,573×, lật 0, 0 cặp có lưỡi; xuyên khác là dưới–trên. Không thấy xuyên họng/lật; có co/giãn lưỡi (lưỡi mềm theo thiết kế) — ghi số, lời không đặt trần.
+(6) KHÔNG NỚI NGOÀI DANH SÁCH: diff test hàm/lưỡi với tg_ham19/goc (trước A + B): luoi_that.rs, ham_gian_that.rs, ham_moi_that.rs GIỐNG BIT; ham_that.rs đổi: (a) thêm VUNG_CHAM_MM 5,0, TRAN_LUOI_TRUOC_MM 2,0, TRAN_LUOI_NGANG_MM 1,0 + assert trong ≤ trần ở núm trượt, ngoài vùng ≤ 1e-3 (chỗ 5, 6); (b) lưỡi jawOpen không chấm cứng (lech_l = 0; chỗ 2); (c) xuyen() trừ cặp miễn trong test, in DO ham_noi_mien_* (chỗ 7); các assert còn lại (khe 22–30, tâm quay ≤ 3, jawForward z ≥ 6, 7°, ≤ 25°, đối xứng, rò ≤ 0,05, xuyên mới 0, góc tổ hợp) NGUYÊN. ham_thu.rs (unit test cấu trúc): xương 2 → 3, bảng lái 4 → 10 dòng, jawForward "6 mm thuần z" → "6 mm z, hạ 4,8" (chỗ 4); ham_nhap.rs: unit test viết lại theo mặc định BẬT (chỗ 1); ham_chan_doan.rs, ham_nhap_do.rs chỉ thêm #[ignore] chẩn đoán / #[allow(dead_code)] (không chấm). san_mat.rs: đúng 2 dòng (jawForward 0,2 → 0,81; jawLeft/Right 0,2 → 0,47) so tg_san19/goc; xuong-mat (bien_do.rs...) và 6 crate mat khác không đổi so đợt 18. KHÔNG phát hiện nới ngoài danh sách 7 chỗ.
+(5)(7) 7.2: xem MAT-7.2. Răng/lưỡi–da môi khi Close × jaw (BoTron, 1180 ca): 108 ca có cặp thêm > 0,1 mm, sâu nhất 2,587 mm ở (jaw 0,95; Close 0,55) — Y HỆT đợt 18 (108/2,59); jaw một mình so nghỉ 0,000 mm. Chỉ ghi số.
+THỜI GIAN dựng vùng hàm (HỒI QUY): test báo 4089/3830 ms ở lượt chung nhóm A (máy bận ~9 tiến trình); đo lại bản test release trên máy rảnh hơn 780 ms (ham_that) / 659 ms (ham_xuyen_that); k19 (opt 3) mặc định 522–688 ms (4 lần), tham số cũ (luoi_goc 1, ha_tach 0) 127–169 ms; hình sửa tiếp xúc lưỡi (sua_cham, 11 hình) chiếm ~0,4–0,5 s ⇒ tăng 4–6× so đợt 18 (~0,1 s); tác giả nói 475 ms. Dưới trần 300 ms của nướng không liên quan (dựng một lần).
+CHẤT LƯỢNG (xem chat_luong): 0 unsafe/todo!/unwrap/expect ngoài test; file ≤ 209 dòng (ham_luoi_cham) / test ≤ 286; hàm dài nhất 40 (dung_ham), 35 (mot_moc); luật chung: HẰNG mm TUYỆT ĐỐI không co theo đầu: ha_tach 4,8 mm (người dùng duyệt), ha_tach_den 0,04 (w), TRAN_TRUOC 1,9 / TRAN_NGANG 0,95 mm (trần mã), BIEN 0,15 mm, R_LAN 3 mm, NOI_HOP 8 mm, R_DA_RANG 5 mm; đầu ×1,25 hỏng như (2)(3). Mã chết: ham_nhap::da_gan_rang_tren + R_DA_RANG (pub, TẮT, không nơi nào gọi; doc nói rõ lý do) và file ham_luoi_lui.rs (90 dòng, không có trong lib.rs, ghi "KHÔNG DÙNG"); feature nhap_bat đã gỡ khỏi Cargo.toml.
+'''
+tieu_chi = "04_mat.md MAT-5.7 (lời đổi 2026-12-12): khe 22–30 mm, tâm quay ±3 mm, jawForward 6 mm, jawLeft/Right 7°, ≤ 25°, giãn ≤ 5×/2×; hàm–môi 0 xuyên thêm > 0,1 mm, mượt C1; lưỡi cứng ≤ 0,001 mm chỉ khi trượt, biến dạng chỉ ở vùng chạm ≤ 5 mm: jawForward ≤ 2 mm, jawLeft/Right ≤ 1 mm; xuyên mới của vùng hàm (ham_xuyen_that) miễn đếm (tam giác nối × răng trên), cặp khác (lưỡi–nối, da–răng...) vẫn đếm; vùng hàm 3 xương, hạ tách 4,8 mm."
+ly_do = "TRƯỢT: ham_xuyen_that đỏ — jawForward 21 cặp > 0,1 mm (trên–lưỡi, 0,352 mm), jawLeft 4 cặp (da–răng trên, 0,368 mm) mà lời vẫn đòi đếm; mọi ý khác đạt (khe 26,455; góc 23,258°; lưỡi 1,900/0,950 mm; giãn ≤ 2,11×)."
+diem_chan = [
+  '''
+ham_xuyen_that: jawForward w = 1 → 21 cặp răng trên–lưỡi sâu 0,352 mm; jawLeft w = 1 → 4 cặp da–răng trên sâu 0,368 mm (lời vẫn đếm cặp khác sau khi miễn trên–nối).
+''',
+]
+diem_nen_sua = [
+  '''
+jawForward trên–lưỡi: đầu lưỡi cần lùi ~2,3 mm > trần 2 mm; hướng: hình sửa lan rộng kéo cả thân lưỡi, co dọc trục, giảm trượt riêng đầu lưỡi (đã thử lưỡi theo hàm một phần, đẩy −z / pháp tuyến trần 1 và 1,9 mm).
+''',
+  '''
+jawLeft da–răng trên: da lót má cạnh răng nanh; luật trọng số da hết cặp nhưng làm jawOpen giãn 5,38× và khe Close 0,571 nên tắt; hướng: xương "chỉ há" tách trọng số da hoặc hình sửa tiếp xúc da–răng.
+''',
+  '''
+Thêm lưới w dày (w ≤ 0,05) vào ham_xuyen_that: ở w nhỏ có cặp răng dưới–răng trên 0,2–0,5 mm (jawOpen tới 0,442 mm, có sẵn; Forward/Left/Right 0,47/0,51/0,39 mm ở w 0,025) mà lưới 4 mức không thấy; sửa tận gốc bằng hạ tách theo w mượt hơn (không nới ngưỡng).
+''',
+  '''
+Hằng tuyệt đối (4,8 mm, 1,9 / 0,95 mm, 3 mm, 8 mm, 5 mm) nên suy ra từ kích thước đầu / độ cắn phủ đo trên lưới (đầu ×1,25: jawForward dưới–trên 0,501 mm, ngoài vùng lưỡi lệch 0,822 mm); gỡ ham_luoi_lui.rs và da_gan_rang_tren (mã chết).
+''',
+  '''
+Thời gian dựng vùng hàm 0,5–0,8 s (cũ 0,13–0,17 s): giảm số vòng/mốc của hình sửa tiếp xúc.
+''',
+]
+diem_cho_nguoi_dung = [
+  '''
+Lời 5.7 "cặp khác vẫn đếm" có đòi 0 cặp không? Kiểm chấm là CÓ (đếm = ngưỡng 0 của ham_xuyen_that) ⇒ TRƯỢT; nếu chỉ cần in số thì ý này đạt (cần người dùng nói rõ).
+''',
+]
+lenh = "Bản chép 2026-12-12 ~13:00 (scratchpad/kiem_dot19a/ws = xuong/crates hiện tại; diff với sao lưu tg_ham19/goc, tg_san19/goc, kiem_dot18/ws); CARGO_TARGET_DIR=scratchpad/kiem_dot19a/tgt_t (test), tgt (k19); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; --offline --release; không --workspace/cargo clean. Lượt riêng: cargo test -p xuong-mat-vung --release --test ham_that -- --nocapture --test-threads 1 (t_ham.log), luoi_that, kiem18_rang. Mã đo riêng: kiem_dot19a/b/src (main.rs, cmd.rs, cmd2.rs, hh.rs: phân loại tam giác theo nhãn mảnh, cắt cạnh–tam giác + độ sâu hai chiều, cặp miễn tự phân loại; k19.exe nhom [FINE=1] [SC=0.8|1.25] [CU=1 = ThamSoHam cũ], ngau NN=300, luoi [SC], mem [NN=0], tgian); log kiem_dot19a/nhom.log, nhom2.log, nhom_fine.log, nhom_08.log, nhom_125.log, luoi.log, luoi_08.log, luoi_125.log, mem.log, ngau.log, t_ham.log, t_rang.log."
+bao_cao_chi_tiet = "scratchpad/kiem_dot19a/*.log (xem lenh); test_dot19/A/xuong-mat-vung.log"
+
+[vong_4]
+id = "MAT-5.7"
+vong = 4
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (ham_kieu.rs 113, ham.rs 127, ham_nhap.rs 121 dòng; hàm dài nhất ham::dung_ham 34; 0 unsafe/todo!/unwrap/expect ở mã sản xuất; nhap_bat KHÔNG nằm trong default; xem ghi_chu mục nháp A+B)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot18 (ban chep 2026-12-12 10:23; scratchpad/kiem_dot18/ws)"
+ghi_chu = '''
+ĐẠT vòng 4 (đợt 18; vòng 3 ĐẠT ở [vong_3]). Cờ nháp A+B TẮT (mặc định): kiểm số hàm TRÙNG ĐỢT 17: do_mat/test_dot18 so t_vung/t_ham_xuyen đợt 17 từng số: khe răng cửa 26,4553 mm; góc 23,2576°; lệch bản lề 0,0002; đối xứng p95 0 / max 0,0002; giãn jawOpen w0,5/0,75/1 = 1,5273/1,8157/2,1142x (<= 5x), jawLeft/Right w1 1,3527x, jawForward 1,1813x (<= 2x); ham_xuyen_that (ngoài lời): jawOpen 178 cặp/1,9874 mm, jawForward 1856/0,9336, jawLeft 943/1,3184, jawRight 928/1,1588 - GIỐNG BIT đợt 17. ham.rs/ham_kieu.rs chỉ thêm đường gọi ham_nhap::* (mặc định luoi_goc = 1, ha_tach = 0 -> không đổi đầu ra); feature nhap_bat không nằm trong default (Cargo.toml chỉ có [features] nhap_bat = []).
+ham_xuyen_that vẫn ĐỎ (như đợt 16-17): giữ quyết định đợt 17: NGOÀI lời 5.7 (lời chỉ đòi môi–môi/da–da do hàm: ham_moi_that/ham_gian_that xanh; xuyên da môi do jawOpen một mình 0). do_mat in dòng 'MAT-5.7 | hàm ... | ham_that: 1 qua, 1 hỏng: ham_xuyen_that' -> ảnh hưởng 10.1, không ảnh hưởng ket_luan này.
+Đổi biến Close: jawOpen/jawLeft/Right/Forward không dùng Close; hàm-môi qua BoTron jaw một mình: 0 xuyên THÊM (lưới dày: jaw một mình so nghỉ sâu 0,000 mm ở 1180 ca). Cặp hàm + Close: xem MAT-5.6 mục (e).
+BẢN NHÁP A+B (hàm–lưỡi; src/ham_nhap.rs, ham_chan_doan.rs, ham_nhap_do.rs #[ignore]): CHƯA CHẤM. Người dùng ĐÃ DUYỆT ('Có, áp A + B') nhưng CHƯA áp -> áp ở đợt 19; đợt 18 chấm bản cờ TẮT. Số nháp (scratchpad/tg_ham/nhap_do4.log; TẮT -> BẬT cặp xuyên mới / sâu mm): jawOpen 167 / 1,99 -> 0; jawForward 1268 (test 1252) / 0,93 -> 106 / 0,60; jawLeft 716 / 1,32 -> 110 / 0,94; jawRight 712 / 1,16 -> 95 / 0,65. Đánh đổi: lưỡi cứng (lệch cứng gốc/thân/đầu 21,3/19,0/8,2 mm ở jawOpen 1), trần |dời y|/dời ở jawForward 1,0 chỉ 0,80 và jawLeft/Right 0,46 (tiêu chuẩn cũ 0,2 -> phải đổi thành >= 0,8/0,46), jawOpen + Close 1: 24 cặp / 0,306 mm; khe răng cửa 26,455 mm, góc 23,258° giữ; giãn 2,11x (jawOpen), 1,20-1,36x (F/L/R); đối xứng 0,0001 mm. Cảnh báo biên dịch mới: 2 nhóm dead code ở test mới (ham_chan_doan: 2 warning, ham_nhap_do: 5 warning) từ tests/nap_ham/mod.rs (field moc, method moc) và tests/do_ham/mod.rs (lech, tam_quay, ban_le_beyron, kc_yz): #[allow(dead_code)] đã đặt trên `mod do_vung` nhưng KHÔNG trên mod do_ham/nap_ham -> nên đặt #[allow(dead_code)] cho do_ham và nap_ham (hoặc xóa hàm không dùng). Không phải lỗi mã sản xuất.
+'''
+tieu_chi = '''
+04_mat.md MAT-5.7: khe răng cửa 22–30 mm, tâm quay ±3 mm Beyron, jawForward 6, jawLeft/Right 7°, ≤ 25°; xuyên hàm–môi (da–da, gồm jawLeft/Right/Forward) 0 > 0,1 mm; mượt = C1; giãn cạnh ≤ 5× khi có há hàm, ≤ 2× khi không (quyết định 2026-12-11, nguyên văn ở đầu mat.md mục 0).
+'''
+ly_do = '''
+ĐẠT: khe 26,455 mm; góc 23,26°; giãn jawOpen 2,114x (<= 5x), L/R/F <= 1,353x (<= 2x); 0 xuyên môi–môi do hàm; cờ nháp TẮT trùng bit đợt 17.
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Đặt #[allow(dead_code)] cho mod do_ham và nap_ham ở tests/ham_nhap_do.rs và ham_chan_doan.rs (7 cảnh báo).''',
+  '''Áp bản nháp A+B ở đợt 19 (đã duyệt): cập nhật tiêu chuẩn (lưỡi cứng, trần |dời y|/dời 0,2 -> >= 0,8/0,46) + 2 unit test cấu trúc.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 10:23 (scratchpad/kiem_dot18/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot18/b (kb.exe + cmd_c.rs), xuong-mat-vung/tests/kiem18_close.rs + kiem18_rang.rs, xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot18/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; lượt test chung scratchpad/test_dot18.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot18/a_luoi.log, a_rang.log; test_dot18/do_mat.log, xuong-mat-vung.log; scratchpad/tg_ham/nhap_do4.log"
+
+[vong_3]
+id = "MAT-5.7"
+vong = 3
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (xem MAT-5.6)'''
+ngay = "2026-12-11"
+nguoi_kiem = "dot15 (ban chep 2026-12-11 23:05; scratchpad/kiem_dot15/ws)"
+ghi_chu = '''
+ĐẠT vòng 3 (đợt 15) theo ngưỡng giãn MỚI (người dùng, 2026-12-11, qua điều phối: "há hàm, thì ngưỡng là 5 lần cơ. vì thực tiễn mà": ca có há hàm ≤ 5×, ca không há hàm 2×). Xuyên hàm–môi (da–da vùng môi, tuyệt đối trên lưới đã gỡ, có răng): jawOpen một mình 0 cặp trên 1170 mức (lệch pha, dày, ngẫu nhiên) + quét mịn 6050 mức (bước 1e-5): 0; jawLeft/Right/Forward 400 mức w mỗi núm: 0 (đợt 12: 2,805/2,442/1,29 mm). Răng–răng/lưỡi (ham_xuyen_that, tồn riêng): kiểm tra lưới nghỉ răng/lưỡi–da 0 cặp; ca răng–răng tồn vẫn đỏ ở test tác giả, KHÔNG chấm. Hình học: khe răng cửa đứng 26,64 / 26,26 / 25,16 mm (cửa sổ |x| < 2/4/8), góc 23,258° (≤ 25), Beyron 0,95 mm (≤ 3), jawForward 6,000 mm, jawLeft/Right 7,000°, tổ hợp 24,288°. GIÃN (cạnh da / nghỉ, 50 mức w): jawOpen max 2,114× tại w=1 (14 lượt cạnh > 2× từ w ≥ 0,925, chỉ 3 cạnh nghỉ 0,6–0,9 mm ở khoé u ±0,78–0,80; ≤ 5× ĐẠT); jawOpen + Close 1: 3,733× (2192 cạnh > 2×, ≤ 5 đạt); jawLeft/Right 1,353×, jawForward 1,181× (≤ 2× đạt). C1 (mượt): tỉ số nhảy đạo hàm lân cận (trung vị ±4 bước, bước 0,0025, đỉnh môi): jawOpen 1,44; + Close 1 1,80; + Close 0,5 1,78; + Press 1,44; + Press + Close 1,60; + Funnel 1,44; + RollLower 1,88; jawLeft/Forward 1,66 (ngưỡng 3). Toàn quét Jmax/trung vị: jawOpen 1,0; + Close 1 33×, + Close 0,5 16× (cong gắt ở jaw 0–0,05); thử đổi bước: J(h/4)/J(h) = 0,29 / 0,32 (trơn ≈ 0,25; gãy ≈ 1) nên là cong trơn chứ không gãy; độ phân giải bị nhiễu float32 (≈ 0,1–0,7 mm/đv) nên gãy nhỏ hơn không phát hiện được. Ép dẹt khoé Close = 1: chỉ ghi, không chặn; số dày dải khoé chưa đo lại vòng này (đợt 12: 13,3 → 5,9 mm); ảnh có: xuong/kiem/anh_moi/khoe_dong/lat_khoe.png (4 khung nhìn nghiêng đường viền môi/khoé khi khép, hai môi dính nhau trơn, không gãy gấp) và xuong/kiem/anh_moi/go_cai/lat_cat.png (lát cắt môi trước/sau gỡ: hai môi tách nhẹ vài chục µm đến 0,5 mm, không còn cắt nhau). (Lưu ý đường ảnh đúng là anh_moi/go_cai, không phải kiem/go_cai.)
+Xác nhận lại đợt 16 (không vòng mới): jawOpen 1170 mức + quét mịn 6050 mức (bước 1e-5): 0 cặp (tuyệt đối); jawLeft/Right/Forward 400 mức: 0. Khe răng cửa đứng 26,64/26,26/25,16 mm, góc 23,258° (≤ 25), jawForward 6,000, jawLeft/Right 7,000°. Giãn cạnh da: jawOpen 2,114× (3 cạnh > 2× ở khoé, ≤ 5× đạt), jawOpen + Close 1 3,733× (≤ 5×), jawLeft/Right 1,353×, jawForward 1,181× (≤ 2×). C1: nhảy đạo hàm lân cận (trung vị ±4 bước) tối đa 2,43 ở bước thô (mịn nhất 2,98, nhiễu f32; bản đợt 15 đúng số này; ngưỡng 3), jawOpen 1,44, + Close 1 1,80, jawLeft 1,66, jawForward 1,66. Giãn/C1 giống hệt đợt 15 → không hồi quy.
+XÁC NHẬN LẠI đợt 17 (không vòng mới; bản chép 2026-12-12 06:16): ham_that 1/2 test qua (ham_xuyen_that đỏ như đợt 16, xem dưới), ham_moi_that 4 passed, ham_gian_that 2 passed. Số: khe răng cửa đứng 26,455 mm (22-30), góc 23,258° (<= 25), lệch bản lề Beyron 0,0002 mm; giãn cạnh da jawOpen w 0,25/0,5/0,75/1: 1,26/1,53/1,82/2,11x (<= 5x), jawLeft/Right 1,353x, jawForward 1,181x (<= 2x); jawOpen + Close 3,733x (<= 5x). Xuyên môi–môi do hàm (cấu hình app VungHam + VungMoi, lưới đã gỡ, tuyệt đối K15_TUYET=1, mã riêng kiem12_a): jawOpen 1170 mức + quét mịn 6050 mức 0 cặp; jawLeft/Right/Forward 400 mức mỗi núm + 21 mức: 0; Close x jaw x Press 13 664 ca: 0. 
+QUYẾT ham_xuyen_that (câu của điều phối đợt 17): KHÔNG thuộc lời 5.7 -> 5.7 giữ ĐẠT. Lý do: lời 5.7 chỉ đòi "tiếp xúc hàm–môi" = xuyên THÊM sâu > 0,1 mm của cặp da môi trên–dưới do hàm sinh ra (codex_tu_van A2: "jawOpen một mình 0,005-0,03 đẻ 21-81 cặp"), và ngưỡng chung của 04_mat.md chỉ đếm "tam giác da ngoài". ham_xuyen_that là test ngưỡng chung của tác giả dựng VungHam MỘT MÌNH (không VungMoi, lưới chưa qua lớp môi) và đếm thêm răng–răng (jawForward 825-1258 cặp, sâu 0,934 mm), lưỡi–răng/lưỡi–nối (jawOpen 98-167 cặp, sâu 1,987 mm) và da–da/da–răng do thiếu lớp môi (jawLeft/Right 15-45 cặp da–da, 0,30-0,67 mm); cấu hình app cho 0 cặp môi–môi. Là TỒN NGOÀI PHẠM VI lời (đã ghi ở mat.md mục TỒN; cổng MAT-5.7 trong mat.toml chạy cả file ham_that nên vẫn đỏ — đã ghi ở mo_ta cổng).
+PHÁT HIỆN MỚI (kiem17_rang.rs, cấu hình app VungHam + VungMoi, tuyệt đối; kết quả GIỐNG HỆT bản đợt 16 nên không phải hồi quy): RĂNG/LƯỠI xuyên da MÔI (nhóm [2] của bộ đếm; 0 cặp ở lưới nghỉ) khi hàm lệch: jawLeft 18 cặp > 0,1 mm sâu 1,08 mm; jawRight 17 cặp 0,69 mm; jawForward 91 cặp 1,79 mm; jawOpen + Close 32 cặp 1,80 mm; jawLeft + PressR 15 cặp 1,47 mm; jawOpen một mình 0 cặp; jawOpen + Press 1 cặp 0,24 mm. Theo cách đọc "hàm–môi = môi–môi do hàm" thì ngoài lời; nếu điều phối đọc "hàm–môi" gồm cả răng/lưỡi–môi thì 5.7 phải TRƯỢT (câu ở mat.md mục Đợt 17).
+'''
+tieu_chi = '''
+04_mat.md MAT-5.7: khe răng cửa 22–30 mm, tâm quay ±3 mm Beyron, jawForward 6, jawLeft/Right 7°, ≤ 25°; xuyên hàm–môi (da–da, gồm jawLeft/Right/Forward) 0 > 0,1 mm; mượt = C1; giãn cạnh ≤ 5× khi có há hàm, ≤ 2× khi không (quyết định 2026-12-11, nguyên văn ở đầu mat.md mục 0).
+'''
+ly_do = '''
+ĐẠT, nhưng test gốc `gian_ham_mot_minh` hằng số 2× sẽ còn đỏ (2,11×) cho tới khi sửa hằng số theo ngưỡng 5× cho ca có há hàm. Đợt 12 TRƯỢT vì jawLeft/Right/Forward xuyên và gãy C0: nay 0 xuyên và C1.
+'''
+diem_chan = [
+]
+diem_nen_sua = [
+  '''Sửa hằng số test gian_ham_mot_minh (ham_gian_that) + phoi_that và lời 04_mat.md (5.7, 6.3): ca có há hàm 5×, không há hàm 2×. Ca không rõ bên nào: "jawOpen + Close 1" tôi xếp bên có há hàm (3,73×), "jawLeft/Right/Forward" bên không há.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-11 23:05 (scratchpad/kiem_dot15/ws trên nền ws đợt 14 + crate xuong-mat* hiện tại); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng: xuong-mat-vung/tests/kiem15_go.rs (gỡ cài), kiem15_c.rs (C1, giãn, khe), kiem12_a.rs/kiem12_b.rs (bộ đếm cặp cap_cat riêng, K15_TUYET=1 = tuyệt đối), kiem13_ma.rs (má); log scratchpad/kiem_dot15/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot15/ (log *.log)"
+
+[vong_2]
+id = "MAT-5.7"
+vong = 2
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "dot12 (ban chep 2026-12-11 16:59; scratchpad/kiem_dot12/ws)"
+ghi_chu = """
+TRƯỢT vòng 2 (đợt 12; vòng 1 đạt đợt 7 theo lời cũ trước quyết định 2026-12-11). Lời nay đòi tiếp xúc hàm-môi (xuyên THÊM sâu > 0,1 mm, kể cả cặp do jawOpen một mình) sửa bằng code chung, MƯỢT theo độ mở. Đo ở cấu hình thật (có răng): jawOpen một mình đạt (0,086-0,093 mm); jawLeft/Right/Forward một mình xuyên 2,805 / 2,442 / 1,29 mm (jawLeft: 37 cặp sâu 1,07 mm khi có nhãn, 154 cặp không nhãn); "mượt" chỉ C0 (đạo hàm gãy ở jaw 0,0078/0,0233/0,0288, nhảy 189 mm/đv; có Close 1: 568 mm/đv). Lưỡi-răng/răng-răng (ham_xuyen_that) KHÔNG thuộc lời 5.7 (chỉ viết hàm-môi).
+"""
+tieu_chi = """
+MAT-5.7 đúng lời hiện tại (04_mat.md dòng 132): jawOpen khe răng cửa 22-30 mm (khoảng ĐỨNG), tâm quay ở lồi cầu +-3 mm (Beyron 13 mm), jawForward 6 mm, jawLeft/Right 7 độ, giới hạn cứng 25 độ; tiếp xúc hàm-môi (xuyên THÊM sâu > 0,1 mm, kể cả cặp do jawOpen một mình 0,005-0,03) sửa bằng code chung, mượt theo độ mở, KHÔNG sửa lưới nghỉ.
+"""
+ly_do = """
+KẾT LUẬN VÒNG 2: TRƯỢT. Báo cáo đầy đủ: scratchpad/kiem_dot12/rep_a.md. Mã đo riêng xuong-mat-vung/tests/kiem12_{a,b,dump}.rs.
+
+ĐẠT: khe răng cửa 26,26-26,64 mm (dải |x| < 2/4/8: 26,64/26,26/25,16; tác giả 26,00; góc 23,258 độ); tâm quay cách điểm Beyron 0,95 mm (jawLeft/Right 0,69; <= 3); jawForward +6,000 mm; jawLeft/Right 7,000 độ; góc tổ hợp lớn nhất 24,288 <= 25; răng dưới và lưỡi theo hàm cứng 1e-4 mm, răng trên dời 0; đối xứng L/R max 0,0002 mm; jawOpen một mình sâu nhất 0,0863 (quét 0,0926 ở jaw 0,0095; biên còn 7 %); khe môi đơn điệu theo jaw.
+
+TRƯỢT: (a) tiếp xúc hàm-môi của jawLeft/Right/Forward một mình hỏng ở mọi w >= 0,0025: jawLeft 1 = 2,805 mm (154 cặp không nhãn; có nhãn 37 cặp sâu 1,07), jawRight 2,442, jawForward 1,29; ham_xuyen_that báo da-da 46-198 cặp, sâu 0,35-0,85. Lời viết "tiếp xúc hàm-môi ... sửa bằng code chung" không loại hàm ngang/trước. (b) "Mượt theo độ mở": liền C0 (không nhảy vị trí; bước 1e-5 độ dốc lớn nhất 187 mm/đv) nhưng KHÔNG trơn bậc 1: đạo hàm gãy ở jaw ~0,0078/0,0233/0,0288; nhảy đạo hàm lớn nhất 189 mm/đv (jawOpen một mình), 568 mm/đv (Close 1); độ dốc lớn nhất 280 mm/đv (gấp 6x trung vị 48) và 744 (có Close 1; gấp 15x). Lời "mượt" không nêu bậc; C0 chỉ là đọc rộng nhất. (c) Ép dẹt khoé của Close=1: so bản trước (ws_goc), lệch lớn nhất 3,98 mm tại u = -0,67 (môi dưới); dải khoé |u| 0,85-1,05 dày đứng 13,3 -> 5,93 mm ở jaw 0,05 (5,07 ở jaw 1; bản cũ 12,41); co 25-55 %. Lời không có ngưỡng nên chỉ báo; cần mắt người.
+
+KHÔNG THUỘC 5.7: xuyên lưỡi-răng/răng-răng (ham_xuyen_that, đỏ: lưỡi-răng jawOpen 0,25: 98 cặp/1,016 mm; jawForward răng-răng). Lời 5.7 chỉ viết "hàm-môi"; lời 5.8 chỉ cấm lưỡi xuyên răng khi jawOpen = 0; ngưỡng chung 04_mat.md dòng 155 chỉ tính tam giác da ngoài; bao_cao/mat.md ghi "ngoài tiêu chí 5.7, giao MAT-6.3". Phần da-da của ham_xuyen_that thì thuộc "tiếp xúc hàm-môi".
+
+CHẤT LƯỢNG MÃ: đạt (xem MAT-5.6).
+"""
+diem_chan = [
+  "jawLeft/Right/Forward xuyên hàm-môi 2,8 / 2,4 / 1,3 mm: lời không loại trừ.",
+  "Đạo hàm theo jawOpen gãy (C0): chưa rõ lời đòi C1.",
+]
+diem_nen_sua = [
+  "Tổng quát sửa tiếp xúc cho jawLeft/Right/Forward; làm trơn hàm kích ở jaw 0,0078/0,0233/0,0288; xem lại ép dẹt khoé của Close=1.",
+  "Chốt trong 04_mat.md: \"mượt\" = C0 hay C1.",
+]
+diem_cho_nguoi_dung = [
+  "\"Tiếp xúc hàm-môi\" của 5.7 gồm cả jawLeft/Right/Forward không? (nếu chỉ jawOpen: 5.7 chuyển thành đạt, trừ câu \"mượt\")",
+  "\"Mượt theo độ mở\": C0 đủ hay cần C1?",
+  "Ép dẹt khoé của Close (co tới 55 %) có chấp nhận không?",
+]
+lenh = """
+Bản chép 2026-12-11 16:59 (scratchpad/kiem_dot12/ws); CARGO_TARGET_DIR=scratchpad/kiem_dot12/tgt_{a,b,c}; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten>. Mã đo riêng: xuong-mat-vung/tests/kiem12_*.rs (5.6, 5.7, 5.5), xuong-mat-xuong/tests/kiem12_b1.rs (4.1, 7.3), xuong-mat-khop/tests/kiem12_* và xuong-mat-nep/tests/kiem12_* (7.2, 9.2).
+"""
+bao_cao_chi_tiet = "scratchpad/kiem_dot12/rep_a.md"
+
+[vong_1]
+id = "MAT-5.7"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-10"
+tieu_chi = "Theo 04_mat.md dòng MAT-5.7: jawOpen: khe răng cửa 22–30 mm, tâm quay ở lồi cầu ±3 mm; jawForward 6 mm; jawLeft/Right 7°; giới hạn cứng 25°. Các điều khác (rò, xuyên, giãn cạnh, đối xứng, bất biến co giãn, thời gian, luật chung) đo nhưng NGOÀI TIÊU CHÍ của dòng này."
+
+ly_do = """
+KẾT LUẬN: ĐẠT theo đúng lời tiêu chuẩn (4 điều). Đo bằng mã riêng `kiem_dot7/ws/crates/xuong-mat-vung/tests/kiem7.rs` trên BẢN CHÉP crate (khớp rigid tự viết bằng phân rã cực; tâm quay giải 2x2 từ ma trận quay; khe đo 3 cách). Test sẵn có (bản chép = bản gốc): lib 45 passed; ham_that 1 passed / 1 failed (ham_xuyen_that đỏ CÓ CHỦ Ý, ngoài tiêu chí); luoi_that 1/0; mat_that 1/0; mi_xuyen_that 0/2 (MAT-5.2, đã biết); moi_that 4/0; vung_that 1/0.
+
+(1) KHE RĂNG CỬA jawOpen = 1: đứng (y trên − y dưới, cửa sổ |x| < 4 mm, z gần nhất 8 mm) 26,00 mm (tác giả 26,46 với cửa sổ khác; mục tiêu dựng 26,0); trong 22–30 ĐẠT. Khe 3D nhỏ nhất giữa mọi đỉnh răng trên/dưới (|x| < 5 mm) chỉ 17,21 mm vì cắn phủ 4,60 mm + cắn chìa: nếu hiểu "khe" là khoảng cách gần nhất thì 17,2 < 22 (lời tiêu chuẩn không nói; hiểu theo chiều đứng giữa mép răng cửa là cách thường dùng — ghi để người dùng biết). Góc há 23,258° (tác giả 23,26°), tuyến tính theo w (5,814 / 11,629 / 17,443 / 23,258°).
+
+(2) TÂM QUAY ≈ LỒI CẦU: tâm quay đo từ chuyển động thật của răng dưới = bản lề sản phẩm (0,000 mm, đương nhiên: một xương cứng). So điểm Beyron (tragus + k mm về khoé mắt ngoài, mốc mat_moc, ĐỘC LẬP với khớp rigify mà sản phẩm dùng — sản phẩm dùng gốc tai + 11 mm trước/5 mm dưới theo quãng tai–khoé mắt): k = 13 mm lệch 0,95 mm (tái lập đúng số tác giả), k = 10 mm 2,56, 11 mm 1,70, 15 mm 2,46: đều ≤ 3. Co giãn đầu (tham chiếu co theo): ×0,8 lệch 0,76 (k=13) / 2,05 (k=10); ×1,25 lệch 1,19 / 3,20 (k=10 vượt 3 một chút). Chú thích: "lồi cầu" thật không có trong dữ liệu; mọi quy tắc đều do tác giả/ kiểm chọn, quy tắc giải phẫu lệch nhau ~3 mm gần bằng dung sai nên phép chấm yếu về giải phẫu nhưng đúng lời (xem diem_cho_nguoi_dung).
+
+(3) jawForward = 1: răng dưới dời đúng (0, 0, +6,000) mm, quay 0,0000°. jawLeft = 1 / jawRight = 1: quay 7,0000° quanh trục y (+y / −y), tuyến tính theo w (1,75 / 3,50 / 5,25 / 7,00).
+
+(4) GIỚI HẠN 25°: 300 tổ hợp ngẫu nhiên (w trong [0,1], [0,3], [−2,1]): góc lớn nhất 24,268°; jawOpen+Left+Forward = 1: 24,288° (tác giả 24,29°). Đầu ×0,8: góc há kẹp đúng 25,0000° (khe 22,30 mm, vẫn trong 22–30); ×1,25: 18,72° (khe 26,01).
+
+ĐO THÊM, NGOÀI TIÊU CHÍ (tái lập số tác giả):
+- Răng dưới cứng: lệch khỏi khớp cứng ≤ 7e-5 mm (tác giả ≤ 1,1e-4); lưỡi ≤ 7e-5; răng trên dời tối đa 3,7e-6 mm. Phân răng trùng mảnh nguồn 100 % (3926 dưới / 4149 trên / 576 lưỡi).
+- Đối xứng L/R trên toàn 36 030 đỉnh: max 0,00015 mm (jawOpen), 0,00009 (Forward, Left/Right) ≤ 0,0002.
+- Rò theo định nghĩa của tác giả (da trên mí dưới / sau gốc tai / dưới menton−60): 0,0002 mm. Định nghĩa này RỘNG: da dời giảm dần theo độ cao trên stomion, jawOpen=1 max theo dải 5 mm: 0–5: 42,05; 5–10: 12,65; 10–15: 10,35; 15–20: 6,53; 20–25: 4,39; 25–30: 3,10; 30–35: 2,02; 35–40: 1,30; 40–45: 0,92; 45–50: 0,54; 50–55: 0,37; 55–60: 0,093; ≥ 60: ≤ 0,006 mm. Mí dưới nằm ở 65 mm trên stomion nên vùng của tác giả chỉ cách chỗ da hết dời 5 mm. Sau tragus: 0–10 mm 6,68; 10–20 2,87; 20–30 0,81; 30–40 0,058 mm. Với định nghĩa chặt (trên stomion + 10 mm) rò 10,3 mm; da má/gò má theo hàm là thiết kế (nhóm DEF-cheek.B) nên không coi là lỗi, nhưng rò 0,1–0,4 mm đến sát mí dưới (50–60 mm) là có thật.
+- Giãn cạnh da jawOpen=1: 19,53× (cạnh nghỉ 1,07 mm tại khe môi, y ≈ stomion, z ≈ 58 mm), 250 cạnh > 2×, 100 cạnh > 5× — toàn ở khe môi (da nối môi trên-dưới đang khép), không phải cạnh lót suy biến. Thuộc vùng môi/MAT-6.3.
+- Xuyên mới > 0,1 mm (cap_cat của bộ đo chung + tách theo mảnh, tái lập): jawOpen 1: trên–lưỡi 51 cặp sâu 1,99 mm, lưỡi–nối 91 cặp 1,09; jawForward 1: dưới–trên 1003 cặp 0,77, da–dưới 134 cặp 1,01, da–da 46 cặp 0,59; số cặp và độ sâu khớp bảng tác giả. Không có trong lời tiêu chuẩn 5.7 → ngoài tiêu chí; test ham_xuyen_that đỏ có chủ ý giữ nguyên.
+- Thời gian dựng vùng hàm: 35,6 ms (min 7 lần; tác giả 37–45).
+- Luật chung: mã sản xuất (ham.rs, ham_kieu.rs, ham_rang.rs, ham_khop.rs, ham_trong_so.rs) không chỉ số đỉnh / toạ độ riêng Antonia; hằng là tỉ lệ (11/85, 5/85, 0,15, 0,45, 0,25) và số của kế hoạch (22–30 mm, 6 mm, 7°, 25°). Chạy được ×0,8 / ×1,25: phân răng và hình học co theo; khe mục tiêu 26 mm và 6 mm/7° là tuyệt đối theo kế hoạch (nên góc há đổi theo cỡ đầu: 25,0° / 18,7°).
+
+chat_luong = ĐẠT: ham.rs 115, ham_kieu.rs 101, ham_rang.rs 145, ham_khop.rs 83, ham_trong_so.rs 76, ham_gia.rs 44 (cfg test), ham_thu.rs 100 (cfg test) dòng; hàm dài nhất < 60; lib.rs chỉ doc + pub mod; 0 unsafe / todo! / unwrap / expect / panic! ngoài khối test; tên không dấu.
+"""
+
+diem_chan = []
+
+diem_nen_sua = [
+  "Rò vùng hàm: tác giả chấm 0,0002 mm trên vùng rộng (từ mí dưới tới menton−60). Da trên stomion 55–60 mm (gần mí dưới) vẫn dời 0,09–0,37 mm khi jawOpen = 1 (mặt nạ y_tren = bản lề + 0,25·L chưa tắt hẳn ở má cao). Nếu muốn rò chặt thì nên định nghĩa vùng hàm trong kế hoạch (vd dưới đáy mũi) hoặc kéo mặt nạ về 0 sớm hơn.",
+  "Test ham_that đo tâm quay lệch 'Beyron 13 mm' = 0,95 mm; với k = 10 mm là 2,56 (×1,25: 3,20). Nên in cả dải k = 10–15 mm trong test để thấy độ nhạy quy tắc, và/hoặc ghi dung sai 3 mm gần bằng độ bất định của quy tắc.",
+  "Khe răng cửa chấm theo chiều đứng giữa mép (26,0 mm); khe 3D gần nhất giữa răng trên-dưới chỉ 17,2 mm (cắn phủ 4,6 mm + cắn chìa). Ghi rõ định nghĩa 'khe' trong kế hoạch.",
+  "Xuyên mới (trên–lưỡi 1,99 mm, lưỡi–nối 1,09 mm ở jawOpen; răng dưới–trên, da–răng khi jawForward/Left/Right) và giãn cạnh khe môi 19,5× chưa xử lý: giao MAT-6.3 / vùng môi. Lưỡi đi cứng theo hàm (w = 1) nhưng răng trên đứng yên và 'nối' (sàn miệng) bị kéo → xé.",
+  "jawForward thuần +z 6 mm làm răng dưới xuyên mặt trong răng trên (1003 cặp 0,77 mm) do cắn phủ 4,6 mm; ngoài đời tiến hàm kèm há nhẹ. Đã có câu hỏi mở (b) của tác giả.",
+]
+
+diem_cho_nguoi_dung = [
+  "Chốt định nghĩa 'lồi cầu ±3 mm': dùng Beyron (tragus + 13 mm) hay dải 10–15 mm; hiện đạt ở mọi k = 10–15 mm ở ×1 (0,95–2,56 mm).",
+  "'Khe răng cửa 22–30 mm' = khoảng cách đứng giữa hai mép (26,0, đang dùng) hay khoảng cách 3D gần nhất (17,2)?",
+]
+
+lenh = [
+  "cd scratchpad/kiem_dot7/ws && CARGO_TARGET_DIR=../tgt XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-vung --offline --release --no-fail-fast",
+  "cargo test -p xuong-mat-vung --offline --release --test kiem7 kiem_ham -- --nocapture   (SC=0.8 | 1.25 để co giãn đầu); kiem_ro_dai",
+]
+
+
+[vong_1.so_do]
+khe_rang_cua = "26,00 mm đứng (22–30; tác giả 26,46); 3D gần nhất 17,21"
+goc_ha = "23,258° (tác giả 23,26); tổ hợp lớn nhất 24,288°; 300 tổ hợp ngẫu nhiên max 24,268°"
+tam_quay_lech_beyron = "0,95 mm (k=13); 2,56 / 1,70 / 2,46 mm (k=10 / 11 / 15); ×0,8 0,76; ×1,25 1,19"
+jaw_forward = "6,000 mm (+z), quay 0°"
+jaw_left_right = "7,0000°"
+rang_cung = "dưới ≤ 7e-5 mm; trên dời 3,7e-6 mm"
+doi_xung = "max 0,00015 mm"
+ro_tac_gia = "0,0002 mm (vùng rộng); trên stomion 55–60 mm 0,093; 10–15 mm 10,35"
+xuyen_ngoai_tieu_chi = "jawOpen 98–167 cặp > 0,1 mm sâu tới 1,99 mm; Forward 907–1368; Left/Right 433–870 (tái lập)"
+gian_canh = "19,53× jawOpen (khe môi)"
+thoi_gian_dung = "35,6 ms"
+chat_luong = "file lớn nhất 145 dòng; hàm dài nhất < 60; 0 unsafe/todo/unwrap/expect ngoài test"
+
+[vong_5_bo]
+id = "MAT-5.7"
+vong = 5
+ket_qua = "bo"
+ket_luan = "truot"
+trang_thai = "bỏ"
+ngay = "2026-12-12"
+nguon = "lời người dùng qua phiên điều phối"
+loi_nguoi_dung = 'Trích dòng "Mặt (2 mục): hàm và lưỡi còn lệch khoảng 0,35 mm khi há miệng." — người dùng trả lời nguyên văn: "boẻ qua đi"'
+ghi_chu = '''
+BỎ theo lời người dùng (không phải đạt). Số đo cuối giữ nguyên từ vòng đợt 19: ham_xuyen_that jawForward 21 cặp sâu nhất 0,352 mm (răng trên–lưỡi); jawLeft 4 cặp 0,368 mm (da–răng trên); jawOpen 0; jawRight 0. Ngưỡng không đổi: xuyên = cặp sâu > 0,1 mm (đòi 0 cặp). do_mat: 27 đạt / 1 trượt / 0 chưa chạy. Test ham_xuyen_that vẫn đỏ; tồn kỹ thuật vẫn còn (xem mục ĐỂ TỐI ƯU SAU — hàm–lưỡi trong mat.md).
+Cơ chế: ket_luan giữ "truot" (dong_bo.sh chỉ nhận dat/truot); trạng thái "bỏ" do điều phối ghi ở CHECKLIST (cap_nhat.py nhận 'bỏ').
+'''

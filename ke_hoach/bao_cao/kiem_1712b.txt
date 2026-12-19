@@ -1,0 +1,38 @@
+MO_DUOC
+(exe: target/release/xuong-app-1712b.exe, dựng 05:25 17/12, SHA-256 75a2de8d7876029fee4cafdb1dc5b59113926b6e7808ca9873973271035a9151, khớp kiem_1712b_cong.txt. Không sửa mã, không cargo; chỉ chạy exe ẩn.)
+Thư mục: kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712b/ (ảnh *.png, ghép mont/, log log/, số đo do/tong_all.txt, do/log_*, kịch bản *.kb.txt). Đã xem từng ảnh ghép.
+Không có lỗi người dùng dễ gặp mà 1712 không có.
+
+A. ÁO ĐUNG ĐƯA BẬT (mont/a1..a11): Đồ chiến đi bộ + ngồi; Công sở đi bộ/chạy/quay người/ngồi; Chân dài 100 % (+Hông 200 %); Hông 200 %; Chiều cao 150 và 220 đi bộ; thử bấm dồn (a9): đổi clip Đi bộ→Chạy→Quay người, tua 2 chỗ, Tốc độ 2 / 0,25 / 1, đổi bộ Đồ chiến↔Công sở, kéo Chiều cao 220/150/190, Hoàn tác, Cởi hết/mặc. 0 dòng lỗi ở mọi kịch bản; thấy áo đủ, không nổ, không xuyên người, không khựng, ngồi và lúc clip lặp áo theo sát (a10 tám khung quanh lúc lặp, không còn vạt văng ngang như ảnh lỗi 1712).
+   Chỉ đáng ghi: sau cú tua trong clip Quay người (s_03_tua.png) vạt áo khoác bay xoè sang trái khoảng một gang rồi về lại — hợp với cú xoay, không coi là lỗi. Chiều cao 220 lúc ảnh chụp, máy chưa vừa khung nên cắt đầu (khung nhìn, không phải áo). Đồ chiến: đi bộ/ngồi áo đủ, không thủng da.
+B. ÁO TẮT: Công sở/Đồ chiến đứng + đi bộ, 3 mặt, so 1712 cùng kịch bản (n_ = 1712b, o_ = 1712): chênh > 8/255 chỉ 0 đến 11 điểm trên mỗi ảnh 760x680 (Công sở 11/1/0 và 4/6/0, Đồ chiến 0). Tóc đung đưa (Công sở + tóc dài gợn sóng) đi bộ và ngồi: 0-1 điểm khác. Tức là giống hệt 1712.
+C. THÂN GLB (ra/than_lot.glb do 1712b xuất, 5.473.504 B): đọc tệp: vật liệu "vai" màu [0,80, 0,78, 0,75] 6.824 tam giác đúng màu app. Mở lại bằng app: đồ lót trắng ngà khác màu da, khít người (c1_lot_*). Mặc Công sở trước/bên/sau: áo đủ, không rách, không thấy đồ lót lòi qua áo (mont/c1_lot.png). Cởi: đồ lót hiện lại đủ (mont/c1_coi.png). Đồ chiến: thanh trên báo MỘT lần "⚠ Bộ Đồ chiến không vừa thân này nên không mặc." (hết chữ "do_chien:"), "Báo lỗi (1)", nút "Cởi hết" không còn (món tự bỏ chọn), không thử lại sau 37 s; không chụp.
+   KHÔNG làm được: (1) Công sở đi bộ trên thân GLB: clip báo "Lỗi khi tạo dáng: bộ khung thiếu xương VRM…" — 1712 cũng y hệt, nên không chụp. (2) Xuất lại GLB từ thân mở từ GLB: THẤT BẠI, thanh báo "Không mở/ghi được tệp …: xuất glb: đầu vào sai: primitive trỏ vật liệu 1 ≥ 1"; không tạo tệp. Thử Mở→Xuất thẳng, không mặc gì, cả 1712b và 1712: cùng lỗi (không phải lỗi mới của 1712b nhưng làm mục "xuất lại rồi mở lại giữ đồ lót" không kiểm được). Log c4_xuat, c5_xuat_thang, c5_1712.
+D. THỬ NHANH: mặc/cởi/đổi bộ liên tiếp, kéo chiều cao rồi Hoàn tác, đổi bộ lúc đi bộ + áo đung đưa (b1..b6): 0 lỗi, luôn đúng bộ chọn cuối (b4 có 3 dòng LOI chỉ vì không có nút "Làm lại" và bấm Hoàn tác thứ 2 quá sớm — như lượt trước). Mở dự án cũ ao_congso, ao_chien (bản chép orig_ao_*): đúng bộ cũ, Lưu rồi mở lại được. Xuất GLB/VRM Công sở 49.651.556 / 47.614.780 B, Đồ chiến 13.544.864 / 11.719.244 B (cùng cỡ như 1712); kiem-vrm cả hai VRM: 0 lỗi 0 cảnh báo.
+E. TỐC ĐỘ (3 lượt xen kẽ, sau nha_cay_1712b.txt 06:40; không cargo/rustc; có 2 tiến trình Blender của người khác đang chạy, nên lẫn nhiễu nhẹ): do/tong_all.txt. F5: nhật ký đủ 6/6 dòng "OK … bam Áo đung đưa", 0 dòng lỗi.
+| Ca | 1712 | 1712b |
+| F5 Công sở + Áo đung đưa đi bộ: CPU ms/khung p50 (p95) | 12,21 (12,71) | 8,37 (8,86) |
+| trong đó mô phỏng áo ao_song, ms/khung (các mẫu 2 s, lúc đang chạy) | tb 8,1 (tối đa 9,3) | tb 4,7 (tối đa 5,4) |
+| F5 khung dài nhất p50 / p95 (ms; p95 là lúc bấm Đi bộ đặt lại áo) | 17 / 206 | 17 / 182 |
+| F5 fps p50 / thấp nhất | 60 / 54,4 | 60 / 55,5 |
+| W đi bộ (tóc, áo tắt) CPU ms/khung p50 | 4,05 | 4,02 |
+| C Công sở+tóc mặc, CPU ms/khung p50 (p95); dài nhất p95 | 1,31 (3,25); 551 | 1,26 (1,63); 18 (*) |
+| D Công sở không tóc mặc: thời gian mặc xong (s) | 0,3-0,4 | 0,3-0,4 |
+| E Đồ chiến mặc: thời gian mặc xong (s) | 0,2 | 0,2 |
+| RAM đỉnh MB: C / D / E / W / F5 | 439 / 379 / 352 / 354 / 381 | 461 / 374 / 349 / 353 / 383 |
+| Mở app tới lúc thấy thân (s) | 1,18-1,23 | 1,19-1,51 (một lượt 1,51, còn lại 1,2) |
+(*) Ca C của 1712 có một lượt (C_old_2) khựng tới 1,1 s và 18 khung/s: nhiễu của máy lúc chạy (có Blender khác), không phải 1712 chậm hơn. Cần đọc cẩn thận: C RAM 1712b hơi cao ở một lượt (461 so với 443).
+Kết luận số: 1712b nhẹ hơn 1712 khi bật áo đung đưa (mô phỏng áo gần một nửa, khớp với ao_dung_dua_2_xong.txt); các ca còn lại bằng nhau.
+
+LỖI CÒN LẠI (nặng trước)
+1. Thân mở từ GLB không xuất lại được GLB ("primitive trỏ vật liệu 1 ≥ 1"); 1712 cũng vậy. Câu báo còn khó hiểu với người dùng.
+2. Thân GLB không phát được clip (thiếu xương VRM): thanh báo kỹ thuật dài; 1712 cũng vậy.
+3. Lúc bấm Đi bộ khi áo đung đưa đang bật có một khung dài khoảng 0,18 s (đặt lại áo), ao_dung_dua_2_xong.txt đã nêu.
+4. Không có nút "Làm lại" (redo) như lượt trước.
+5. Đồ chiến + thân GLB: bị chặn kể cả khi thân còn vừa (mốc rách đo trên chính Đồ chiến); đã được ghi trong glb_mac_do_xong.txt.
+CHƯA LÀM: không mở GLB/VRM bằng Blender hay three.js; không đo thân GLB khác ngoài một thân do app xuất; áo đung đưa với Chân dài/Hông chỉ đi bộ (không ngồi).
+
+3 ẢNH ĐÁNG GỬI NGƯỜI DÙNG (mặc đủ đồ hoặc đồ lót đúng màu)
+1. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712b/mont/a10.png (Công sở ngồi, áo đung đưa bật, 8 khung quanh lúc lặp, sau và bên)
+2. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712b/mont/c1_lot.png (thân GLB: đồ lót trắng ngà, rồi Công sở trước/bên/sau)
+3. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712b/mont/a3_cdh_dibo.png (Công sở, Chân dài 100 % + Hông 200 %, đi bộ có áo đung đưa)

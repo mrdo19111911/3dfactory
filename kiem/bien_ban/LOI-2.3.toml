@@ -1,0 +1,17 @@
+id = "LOI-2.3"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = ["cd D:\\single-person-v4\\xuong && cargo test -p xuong-kieu"]
+ly_do = "Khứ hồi ≤ 1e-6; lấy mẫu tại k/fps = khung k ≤ 1e-6; lặp kín đúng."
+loi = []
+ghi_chu = "vi_tri_khung bắt khung khi |u − round(u)| ≤ 1e-4 khung (chủ ý, có ghi doc) — nội suy trong ±1e-4 khung quanh mốc bị làm tròn về mốc."
+
+[so_do]
+cargo_test = "unittests: test result: ok. 65 passed; 0 failed; 1 ignored | vang_da 1 passed | vang_fk 3 passed, 1 ignored | vang_toan 1 passed | doc-tests 0"
+clippy = "EXIT 0, không cảnh báo của crate (chỉ cảnh báo manifest gốc: unused workspace dependency xuong-nguon)"
+khu_hoi = "doi_hoat::thu::khu_hoi_chuyen_dong_hoat_anh: lệch xoay (từng thành phần, q≡−q) và tịnh tiến ≤ 1e-6, có xoay + tịnh tiến gốc không tầm thường"
+lay_mau = "lay_mau_tai_khung_bang_tu_the_khung_va_lap_kin: mọi k, lay_mau(k/fps) = tu_the_khung(k) ≤ 1e-6; t = F/fps → khung 0; F/fps + 3/fps và 3/fps − F/fps → khung 3"
+noi_suy = "lay_mau_giua_hai_khung_va_noi_ve_khung_0: giữa khung F−1 và 0 nội suy về 0; hoạt ảnh rỗng → tư thế nghỉ"
+co_gian = "co_gian_khac_1_ghi_canh_bao: s ≠ 1 → meta['canh_bao'] là chuỗi JSON"

@@ -1,0 +1,187 @@
+id = "MAT-5.5"
+vong = 5
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat (ma.rs/may.rs/mui.rs không đổi từ đợt 18: diff xuong-mat-vung/src với bản chép đợt 18 chỉ khác ham*.rs, mi*.rs, moi*.rs, lib.rs; không đụng vùng má)"
+ngay = "2026-12-12"
+nguoi_kiem = "dot19a (người kiểm 1; bản chép 2026-12-12 ~13:00; scratchpad/kiem_dot19a/ws)"
+ghi_chu = '''
+ĐẠT vòng 5 (đợt 19), không hồi quy; chấm lại theo lời hiện tại (lúm đo theo PHÁP TUYẾN cục bộ). Mã đo riêng kiem13_ma (pháp tuyến định hướng bằng tia, lưới đã gỡ cài): lúm L khoé |d| 4,100 mm, lõm theo pháp tuyến đỉnh thô 3,978 mm (cả hai má; ≥ 3, dư 32,6 %), pháp tuyến làm mượt bán kính 3/5/8/10/15/20/30 mm: 3,972/3,855/3,955/4,044/3,936/3,815/3,714 mm (mọi cỡ ≥ 3); 17 đỉnh ≥ 3 mm; cheekPuff +7,000 mm theo pháp tuyến (≥ 5), 150 đỉnh dời, thể tích dương; môi đứng yên: 329 đỉnh gờ môi dời 0,000000 mm khi cheekPuff; xuyên mới > 0,1 mm: 0 cặp ở cheekPuff, dimple L+R, stretch, squint, puff+dimple(+stretch), cả 7 núm má, dimple + puff 0,5 (sâu 0,0000 mm). vung_that + lat_moi_that xanh (lượt riêng t_ma.log, thoát 0).
+Số 1,93 mm trong lời là số ĐỢT 12 (đo theo −pháp tuyến cũ, khi biên độ lúm còn 3,69 mm theo −z); từ đợt 15 biên độ lúm tăng (khoé dời 4,100 mm), nay mọi phép đo pháp tuyến cục bộ cho 3,7–4,1 mm: ý lúm đạt, không còn trượt.
+Lưỡi/hàm: thay đổi đợt 19 (A + B + hình sửa lưỡi) không chạm vùng má; xuong-mat-vung nhóm A 60 lib + mọi file xanh trừ ham_xuyen_that (xem MAT-5.7).
+'''
+tieu_chi = "04_mat.md MAT-5.5: cheekSquint, cheekPuff (phồng ≥ 5 mm, môi đứng yên), dimple, stretch: biên độ theo bien_do.rs; lúm đo theo pháp tuyến cục bộ (≥ 3 mm); không xuyên mới."
+ly_do = "ĐẠT: lúm 3,978 mm (pháp tuyến thô) / ≥ 3,714 mm (mọi bán kính làm mượt); puff 7,000 mm; môi dời 0; 0 xuyên mới; không hồi quy so đợt 18."
+diem_chan = [
+]
+diem_nen_sua = [
+]
+diem_cho_nguoi_dung = [
+]
+lenh = "Bản chép 2026-12-12 ~13:00 (scratchpad/kiem_dot19a/ws = xuong/crates hiện tại); CARGO_TARGET_DIR=scratchpad/kiem_dot19a/tgt_t; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; --offline --release, không --workspace/cargo clean; mã đo riêng: tests/kiem13_ma.rs (chép từ đợt 17, pháp tuyến định hướng bằng tia), kiem_dot19a/b (k19.exe: nhom|ngau|luoi|mem|tgian; hình học riêng hh.rs), kiem12_*.inc + kiem18_rang.rs; log kiem_dot19a/t_ma.log, nhom*.log, luoi*.log, mem.log, ngau.log."
+bao_cao_chi_tiet = "scratchpad/kiem_dot19a/t_ma.log; test_dot19/A/xuong-mat-vung.log"
+
+[vong_4]
+id = "MAT-5.5"
+vong = 4
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (file mới/sửa ở xuong-mat-vung/src: ≤ 300 dòng, hàm ≤ 100, không unwrap/expect ngoài test, lib.rs chỉ mod + pub use; file ngừng dùng có ghi chú đầu tệp)'''
+ngay = "2026-12-11"
+nguoi_kiem = "dot15 (ban chep 2026-12-11 23:05; scratchpad/kiem_dot15/ws)"
+ghi_chu = '''
+ĐẠT vòng 4 (đợt 15). Lúm theo PHÁP TUYẾN ĐỈNH THÔ (diện tích, không làm mượt): 3,396 mm ở cả hai má (≥ 3, dư 13,2 %); biên độ khoé 3,500 mm (trước 5,2 mm), 13 đỉnh ≥ 3 mm; đối xứng lúm L/R giống hệt. cheekPuff +7,000 mm theo pháp tuyến (≥ 5), thể tích +11 018 mm³. Môi đứng yên: mọi đỉnh da cách vòng môi < 8 mm dời 0,0000 mm (< 10 mm: 0,09), khe môi giữa 12,296 → 12,296 mm. Xuyên mới > 0,1 mm: 0 cặp ở cheekPuff, dimple, stretch, squint, puff+dimple(+stretch), cả 7 núm má, dimple + puff 0,5. Chú ý: 227/252 đỉnh lúm dời có thành phần vào trong theo pháp tuyến; góc(d, −n) 14°.
+Xác nhận lại đợt 16 (bản chép 2026-12-12 00:27; lum 3,5 → 4,1 mm; không vòng mới): lúm theo pháp tuyến đỉnh thô 3,978 mm cả hai má (≥ 3, dư 32,6 %; khoé dời |d| 4,100 mm; 17 đỉnh ≥ 3 mm), puff +7,000 mm (+11 018 mm³), môi đứng yên: đỉnh da cách vòng môi < 8 mm dời 0,0000 mm (< 10 mm 0,0906), khe môi giữa 12,296 → 12,296; xuyên mới > 0,1 mm: 0 ở cheekPuff, dimple, stretch, squint, puff + dimple (+ stretch), cả 7 núm má, dimple + puff 0,5 (kiem13_ma). Lệch gương lúm L/R 0. Không hồi quy.
+Xác nhận lại đợt 17 (không vòng mới): vung_that 1 passed; kiem13_ma 1 passed: lúm L/R khoé dời 4,100 mm theo pháp tuyến thô (>= 3), cheekPuff phồng đúng chiều (150 đỉnh dời), xuyên cheekPuff/dimple/stretch/squint/puff + dimple: 0 cặp mới (sâu 0,0000 mm); môi đứng yên.
+Xác nhận lại đợt 18 (không vòng mới; lượt test chung scratchpad/test_dot18 + do_mat, bản chép 2026-12-12 10:23): xuong-mat-vung 59 lib + file khác xanh (trừ ham_xuyen_that ngoài lời); do_mat MAT-5.1 (mày/mũi/má) ĐẠT; bien_do_mouthDimple 4,100 mm (đợt 17: 4,100): không hồi quy.
+'''
+tieu_chi = '''
+04_mat.md MAT-5.5: cheekPuff phồng ≥ 5 mm, môi đứng yên; lúm đo theo pháp tuyến cục bộ (miền tự quyết: pháp tuyến đỉnh thô) ≥ 3 mm; không xuyên mới.
+'''
+ly_do = '''
+ĐẠT. Mã đo riêng kiem13_ma.rs (pháp tuyến từ chiều quấn tam giác, định hướng bằng tia; chạy trên lưới ĐÃ GỠ cài). So đợt 13 (TRƯỢT 2,89 mm): lúm nay 3,396 mm theo cùng phép đo thô. Nguyên nhân liên quan 7.2: biên độ lúm hạ 5,2 → 3,5 mm (để pháp tuyến thô đạt 3 mm mà không ép môi) làm khoé dời "lùi–ra" chỉ 2,899 mm (cos 0,82 × 3,5) < sàn nướng 3,13 mm.
+'''
+diem_chan = [
+]
+diem_nen_sua = [
+  '''Nếu muốn 7.2 mouthDimple đạt: tăng biên độ lúm (≥ 3,13/0,82 = 3,82 mm dời khoé) hoặc hạ sàn; 5.5 vẫn đạt ở 3,396 mm.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-11 23:05 (scratchpad/kiem_dot15/ws trên nền ws đợt 14 + crate xuong-mat* hiện tại); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng: xuong-mat-vung/tests/kiem15_go.rs (gỡ cài), kiem15_c.rs (C1, giãn, khe), kiem12_a.rs/kiem12_b.rs (bộ đếm cặp cap_cat riêng, K15_TUYET=1 = tuyệt đối), kiem13_ma.rs (má); log scratchpad/kiem_dot15/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot15/k_ma.log"
+
+[vong_3]
+id = "MAT-5.5"
+vong = 3
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "Phong sửa đúng (pháp tuyến đỉnh), môi đứng yên, 0 xuyên mới > 0,1 mm; nhưng ý lúm chỉ đạt khi chọn đúng phép đo pháp tuyến làm mượt 15 mm (biên 1,7 %), hướng dời lúm KHÔNG phải -pháp tuyến."
+ngay = "2026-12-11"
+nguoi_kiem = "dot13 (ban chep 2026-12-11 18:28; scratchpad/kiem_dot13/ws)"
+ghi_chu = "TRƯỢT vòng 3 (chưa kết luận chắc về ý lúm: phép đo 'pháp tuyến cục bộ' chưa được chốt). Lúm L tại khoé (#8008): lõm theo pháp tuyến diện tích từ chiều quấn, KHÔNG làm mượt (cùng kiểu với cheekPuff theo lời 'nhất quán') = 2,890 mm (R 2,936) < 3. Pháp tuyến làm mượt theo đỉnh 15 mm (cách của tác giả/bien_do.rs) = 3,046 (R 3,143). Làm mượt theo tam giác: bán kính 3 / 5 / 8 / 10 / 15 / 20 / 30 mm -> 2,859 / 2,459 / 2,765 / 3,176 / 2,821 / 2,450 / 2,160 mm (chỉ 1/7 >= 3). Đỉnh lân cận thô cao nhất 3,274 mm (4 đỉnh >= 3 trong 10 mm). Hướng dời v = (p.x, 0, -p.z) chuẩn hoá: lệch -pháp tuyến 54–56 độ (cos 0,586), nên độ lõm chỉ ~59 % |d| = 5,2 mm (lum nâng 4,5 -> 5,2). Mọi ý khác đạt."
+tieu_chi = "04_mat.md dòng MAT-5.5 (lời sửa lần 2): cheekPuff phồng >= 5 mm, môi mím = môi đứng yên; lúm đo theo PHÁP TUYẾN cục bộ (nhất quán với cheekPuff) >= 3 mm; cheekSquint, stretch theo bien_do.rs."
+ly_do = """
+Ý ĐẠT (đo bằng mã riêng kiem13_ma.rs): cheekPuff w=1 dời theo pháp tuyến ra ngoài tối đa +7,000 mm hai má (140/150 đỉnh pháp tuyến quấn chắc chắn hướng RA, 0 hướng VÀO, 10 nhập nhằng; 5 đỉnh âm -0,056 mm do đối xứng viền); ΔV +11 013 mm³ => Phong sửa đúng chiều (vung_truong.rs dùng thẳng self.phap, không còn tâm mọi đỉnh da). Môi đứng yên: mọi đỉnh da cách vòng môi < 8 mm dời 0,0000 mm; khe môi giữa 12,296 -> 12,296 mm. Xuyên THÊM sâu > 0,1 mm: 0 ở cheekPuff, dimple L+R, stretch L+R, squint, puff+dimple, puff+dimple+stretch (3 cặp mới sâu nhất 0,0467 mm), cả 7 núm má cùng lúc (3 cặp, 0,0467 mm), dimple 0,5, dimple + puff 0,5 (lưới nghỉ 598 cặp sẵn bị loại). Lượt test chung: vung_that đạt.
+Ý TRƯỢT: lúm. Phép đo của tác giả (3,05–3,14, biên 1,7 %) dùng ĐÚNG phép làm mượt 15 mm đã dùng để chọn hướng dời (vòng tròn). Với pháp tuyến đỉnh thô (cùng kiểu cheekPuff, như lời 'nhất quán với cheekPuff') là 2,89 mm; với 6/7 bán kính làm mượt tam giác của người kiểm < 3 mm. Hướng dời không phải -pháp tuyến: thành phần ngang lật ra ngoài và bỏ thành phần y để tránh ép hai môi; đó là lựa chọn hình học hợp lý nhưng độ lõm đạt được nhờ nâng biên độ chứ không nhờ đi đúng pháp tuyến. Người kiểm KHÔNG coi là gian lận, nhưng cũng không kết luận đạt vì kết quả phụ thuộc phép đo (2,16–3,27 mm) và biên 1,7 % nằm trong độ bất định đó.
+"""
+diem_chan = [
+  "Lúm: độ lõm theo pháp tuyến đỉnh thô 2,890 / 2,936 mm < 3; với phép đo tác giả (làm mượt 15 mm) 3,046 / 3,143 mm, biên 1,7 %.",
+]
+diem_nen_sua = [
+  "Chốt một phép đo duy nhất ghi vào 04_mat.md (pháp tuyến đỉnh thô, hay làm mượt r mm) rồi chấm; nếu theo pháp tuyến đỉnh thô: nâng biên độ lum tới >= 5,6 mm hoặc xoay hướng dời gần -pháp tuyến hơn mà vẫn không ép hai môi, giữ 0 xuyên mới > 0,1 mm.",
+  "Phép đo lúm trong vung_that nên dùng pháp tuyến KHÁC với pháp tuyến đã dùng để sinh hướng dời.",
+]
+diem_cho_nguoi_dung = [
+  "'Pháp tuyến cục bộ' của lúm là pháp tuyến đỉnh thô (như cheekPuff) hay trung bình làm mượt 15 mm của tác giả? Thô: 2,89 mm trượt; làm mượt 15 mm: 3,05 mm đạt (biên 1,7 %).",
+]
+lenh = "XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 CARGO_TARGET_DIR=scratchpad/kiem_dot13/tgt cargo test -p <crate> --offline --release --test <ten> -- --nocapture (bản chép scratchpad/kiem_dot13/ws, 18:28). Mã đo riêng: xuong-mat-vung/tests/kiem13_ma.rs (pháp tuyến quấn + tia, nhiều bán kính làm mượt, cap_cat riêng)."
+bao_cao_chi_tiet = "scratchpad/kiem_dot13/ (log k_b1_new.log, k_b1_old.log, k_92_*.log, k_ma.log, k_cong.log)"
+
+[vong_3.so_do]
+cheekPuff_phap_tuyen_max_mm = "+7,000 (L và R); ΔV +11 013 mm³; 0 đỉnh pháp quấn hướng vào"
+moi_dung_yen = "đỉnh da cách vòng môi < 8 mm: 0,0000 mm; khe môi 12,296 -> 12,296"
+lum_phap_tuyen_dinh_tho_mm = "2,890 (L) / 2,936 (R)"
+lum_phap_tuyen_lam_muot_15_dinh_mm = "3,046 (L) / 3,143 (R) (cách tác giả)"
+lum_lam_muot_tam_giac_r3_5_8_10_15_20_30 = "2,859 / 2,459 / 2,765 / 3,176 / 2,821 / 2,450 / 2,160"
+lum_huong_doi = "v=(0,434; 0; -0,901) vs -p15=(-0,408; 0,343; -0,846): cos 0,586 (54,1 độ); |d|/lõm 1,707"
+xuyen_them_gt_0_1mm = "0 ở mọi tổ hợp; sâu nhất 0,0467 mm (puff+dimple+stretch)"
+
+[vong_2]
+id = "MAT-5.5"
+vong = 2
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "dot12 (ban chep 2026-12-11 16:59; scratchpad/kiem_dot12/ws)"
+ghi_chu = """
+ĐẠT vòng 2 (đợt 12; chấm lại từ đầu vì vòng 1 dùng phép đo cùng tâm sai với ma.rs). cheekPuff: pháp tuyến định hướng ra ngoài bằng tia (từ chiều quấn tam giác): 140/150 đỉnh chắc chắn ra ngoài, 0 vào trong, 10 nhập nhằng; dời theo pháp tuyến +7,000 mm mỗi má (>= 5); thể tích có dấu +5488 và +5525 mm3 (tổng +11 013); tái hiện lỗi cũ: chiều theo tâm mọi đỉnh da cho dấu âm (hóp), huong_ra đã sửa đúng. KHÔNG tái lập được số +3,02 mm và +4976 mm3 của tác giả bằng phép đo nào của người kiểm (số 7,00 là biên độ đỉnh; trung bình 1,46 mm trên mọi đỉnh dời, 3,61 mm trên đỉnh |d| > 1). Môi mím: đỉnh da trong 8 mm quanh vòng môi dời 0,0000 mm. cheekSquint +3,00 (>= 1,5). Dimple |d| 4,50, lùi -z 3,69 (>= 3; chỉ 1,93 theo pháp tuyến). Stretch 5,00 (>= 4).
+
+"""
+tieu_chi = """
+MAT-5.5 đúng lời (04_mat.md dòng 130): cheekSquint, cheekPuff (phồng >= 5 mm, môi mím), dimple, stretch: biên độ theo bien_do.rs. "Phồng >= 5 mm" hiểu là biên độ đỉnh (ItNhat(5.0) trong bien_do.rs); nếu hiểu là trung bình vùng thì trượt, nhưng lời không nói vậy.
+
+"""
+ly_do = """
+KẾT LUẬN VÒNG 2: ĐẠT. Báo cáo đầy đủ: scratchpad/kiem_dot12/rep_b.md; mã xuong-mat-vung/tests/kiem12_ma.rs.
+Đối xứng/hướng: bảng hướng 13 núm: 0 núm ngược chiều lời, 0 đỉnh ngược. Chỉ ma.rs dùng KieuDoi::Phong; không thấy lỗi cùng họ ở vùng khác. vung_that PASS.
+Ghi chú: Dimple đo theo -z (lời không nói pháp tuyến); NenVung::truong (vung_truong.rs) nhánh Phong vẫn chọn chiều bằng tâm mọi đỉnh da (dấu sai), chỉ huong_ra ở ma.rs ghi đè: người dùng Phong sau sẽ dính lỗi.
+Câu "môi mím": hiểu là môi đứng yên (đo 0,0000 mm); nếu hiểu là môi ép khép thì chưa đo.
+CHẤT LƯỢNG MÃ: đạt (mọi file <= 300 dòng; hàm src <= 100; không unsafe/todo!/unwrap/expect ngoài test).
+
+"""
+diem_chan = [
+]
+diem_nen_sua = [
+  "vung_truong.rs: chuyển phép chọn chiều vào truong hoặc xoá nhánh Phong lỗi.",
+  "mat_san_7_2.md ghi cheekPuff \"+3,02 mm\" so sàn 5 mm: ghi 7,00 mm hoặc nêu 3,02 là số gì.",
+]
+diem_cho_nguoi_dung = [
+  "\"Môi mím\" của cheekPuff là môi đứng yên (đang cài) hay môi ép khép? Dimple \"lùi vào má\" đo theo -z hay pháp tuyến (theo pháp tuyến chỉ 1,93 mm < 3)?",
+]
+lenh = """
+Bản chép 2026-12-11 16:59 (scratchpad/kiem_dot12/ws); CARGO_TARGET_DIR=scratchpad/kiem_dot12/tgt_{a,b,c}; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten>. Mã đo riêng: xuong-mat-vung/tests/kiem12_*.rs (5.6, 5.7, 5.5), xuong-mat-xuong/tests/kiem12_b1.rs (4.1, 7.3), xuong-mat-khop/tests/kiem12_* và xuong-mat-nep/tests/kiem12_* (7.2, 9.2).
+
+"""
+bao_cao_chi_tiet = "scratchpad/kiem_dot12/rep_b.md"
+
+[vong_1]
+id = "MAT-5.5"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-10"
+tieu_chi = "cheekSquint ≥ 1,5 mm; cheekPuff phồng theo pháp tuyến ≥ 5 mm, môi mím; mouthDimple khoé lùi ≥ 3 mm; mouthStretch ≥ 4 mm (bien_do.rs); đối xứng p95 ≤ 0,1 mm; rò ≤ 0,05 mm. Thêm: xuyên thêm 0,25/0,5/0,75/1 và tổ hợp (phồng + lúm + kéo; cả 14 núm), mí–nhãn cầu khi nheo má, môi mím, bất biến co giãn, Dimple/Stretch có dựng trùng với vùng môi không."
+ly_do = """
+ĐẠT, có hai điểm ghi chú (cách đo Dimple/Stretch có lợi; 2 cặp cắt sâu 0,0003 mm). Đo bằng mã riêng (ktv.rs + ptv*.py).
+
+Biên độ (mm, w = 1): cheekSquintL/R lên 3,00 (sàn 1,5; cao hơn sàn 100 %); cheekPuff theo pháp tuyến ra ngoài 7,00 (sàn 5; +40 %; pháp tuyến người kiểm tính lại từ tam giác da, hướng ra xa tâm da, nhỏ nhất qua hai má); mouthDimpleL/R: lùi (−z) 3,69 (sàn 3), độ dài 4,50; mouthStretchL/R: độ dài 5,00 (sàn 4). CHỖ TÁC GIẢ CHỌN CÁCH ĐO CÓ LỢI: (a) Dimple 'khoé lùi vào má' đo theo −z (3,69 đạt); theo −pháp tuyến (vào má) thì khoé dời RA ngoài 1,93 mm (hướng (0,7; 0; −1) có thành phần ngang ra ngoài 2,58 mm): đọc 'vào má' theo pháp tuyến thì KHÔNG đạt sàn 3 mm; (b) Stretch 'khoé ra–xuống' đo bằng độ dài 5,00; tách thành phần: ra ngoài 3,90, xuống 3,12, mỗi thành phần < 4 mm. Kế hoạch không nói cách đo; cần người dùng chốt.
+
+Đối xứng: mọi cặp (squint, dimple, stretch) và cheekPuff tự gương: p95 0,0000, max 0,00028 mm (nhiễu f32; bên phải = gương hàm trái).
+
+Rò: bán kính cắt = 2,448 σ: squint 24,5 mm, puff 31,8, dimple 19,6, stretch 22,0. Dịch chuyển lớn nhất ở đỉnh cách mốc > R = 15 / 20 / 25 / 30 / 40 mm: squint 0,961 / 0,130 / 0,007 / 0,0002 / 0,0002; puff 4,443 / 1,877 / 0,568 / 0,019 / 0,0002; dimple 0,466 / 0,006 / 0,0002 …; stretch 1,003 / 0,085 / 0,0002 … ; tức ≤ 0,05 mm từ R ≥ 30 mm (puff 0,019), R = 25 mm puff trượt 0,57.
+
+Xuyên thêm (mọi cạnh da × mọi tam giác không chung đỉnh; lưới nghỉ có sẵn 143 cặp, sâu 0,524 mm): 14 núm đơn ở 0,25/0,5/0,75: 0 cặp mới. Ở ×1: mouthStretchLeft 2 cặp mới, sâu 0,0003 mm; 12 núm còn lại 0. (tác giả báo '≤ 1 cặp sâu ~0': người kiểm đếm 2 cặp, cùng tam giác 6152 và cùng chỗ khoé trái (26–28; 1560; 60 mm), cặp cạnh–tam giác chỉ cách mặt phẳng 0,0001 mm lúc nghỉ, nên là chạm sẵn: độ sâu ~ làm tròn f32.) Tổ hợp: phồng + lúm + kéo hai bên: 0 / 0 / 0 / 2 cặp (0,0003 mm) ở 0,25/0,5/0,75/1; cả 14 núm: 0 / 0 / 0 / 2 (0,0003 mm); cau mày + nhăn mũi, cau mày + InnerUp + nhăn mũi + nheo má: 0 ở mọi hệ số.
+
+Mí và nhãn cầu khi nheo má: khoảng cách đỉnh da – đỉnh nhãn cầu min 0,296 (nghỉ) → 0,296 (cheekSquint ×1), 0 đỉnh gần hơn lúc nghỉ; đỉnh da gần mắt bị đẩy lên tới 1,89 mm (xa nhãn cầu hơn, hướng lên). Hạn chế: khoảng cách tới đỉnh nhãn cầu.
+
+Phồng má 'môi mím': đỉnh da cách gờ môi < 8 mm: dịch chuyển 0,000 mm (321 đỉnh < 4 mm, 593 đỉnh < 8 mm); < 12 mm (736 đỉnh): max 0,090 mm. Khe giữa hai môi (cặp đỉnh da không kề nhau cách < 1,2 mm lúc nghỉ, 656 cặp, khe nghỉ nhỏ nhất 0,177 mm): cheekPuff không đổi khe (< 0,001 mm), không xuyên thêm. NHƯNG Dimple/Stretch làm khe môi MỞ RA: mouthDimple ×1 tới 0,407 mm (R: đóng lại 0,105), mouthStretch ×1 tới 0,429 mm; phồng + lúm + kéo hai bên tới 0,791 mm; ×0,5 một nửa. Không có ngưỡng khe trong 5.5 nhưng MAT-6.3 yêu cầu khe môi ≤ 0,5 mm khi ngậm; ghi nhận.
+
+Dimple/Stretch ở vùng má và nut() của vùng môi: VungMoi::nut() liệt kê MouthDimpleLeft/Right và MouthStretchLeft/Right (cùng MouthSmile...), còn VungMa::nut() chỉ [CheekPuff, CheekSquintL, CheekSquintR] nhưng dựng 4 hình sửa mouthDimple*/mouthStretch*. VungMoi::dung (17 hình sửa) KHÔNG dựng hình kích bằng Dimple/Stretch (đã kiểm tên và kich của từng hình sửa; bảng lái cũng 0 dòng), nên hiện KHÔNG có dựng trùng và tron (cộng hình sửa theo kich, không theo nut()) cho đúng một lần. Rủi ro: (1) nếu vùng môi sau này dựng Dimple/Stretch, tron sẽ CỘNG hai hình sửa (dựng trùng, gấp đôi biên độ); (2) kiểm 'mỗi núm do đúng một vùng nhận' dựa nut() sẽ thấy Dimple/Stretch thuộc vùng môi trong khi hình sửa nằm ở vùng má. Nên khai nut() cho VungMa hoặc gỡ khỏi nut() của VungMoi (cần quyết, câu MAT-R).
+
+Co giãn đều đầu x0,8/1,25/1,5: biên độ giữ nguyên (tuyệt đối, tỉ lệ 1,000) cho cả 14 núm; trường lệch so với s × trường gốc tới 1,56 / 1,95 / 3,84 mm (browDown, như MAT-5.1). Đầu vào xấu: Err hoặc Ok, 0 panic (như MAT-5.1). Dựng ~40 ms mỗi vùng (ba vùng 113–123 ms), tron 14 núm 1,32 ms; tất định.
+
+Test: unit lọc ma 3 passed (trong 13), vung_that 1 passed.
+
+"""
+diem_chan = [
+]
+diem_nen_sua = [
+  "Cách đo Dimple (−z) và Stretch (độ dài) có lợi cho tác giả; chốt cách đo trong bien_do.rs (đọc 'vào má' theo pháp tuyến thì Dimple không đạt; đọc 'ra–xuống' theo từng thành phần thì Stretch không đạt 4 mm).",
+  "Dimple/Stretch mở khe môi tới 0,41–0,79 mm; nếu MAT-6.3 chấm khe ≤ 0,5 mm thì phải xử lý.",
+  "Khai VungMa::nut() hoặc gỡ Dimple/Stretch khỏi VungMoi::nut() để tránh dựng trùng và kiểm quyền sở hữu núm.",
+  "Cùng điểm chung với MAT-5.1: biên độ/bán kính tuyệt đối, bên phải = gương, test rò dùng bán kính lớn hơn bán kính cắt.",
+]
+diem_cho_nguoi_dung = [
+  "Cách đo Dimple/Stretch, nơi đặt Dimple/Stretch (vùng má hay môi), biên độ cao hơn sàn: câu MAT-R trong mat_cau_hoi.md.",
+]
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-vung --offline --release --lib -- may mui ma:: vung  (13 passed)",
+  "cargo test -p xuong-mat-vung --offline --release --test vung_that -- --nocapture  (1 passed, 8,3 s)",
+  "cd scratchpad/kiem_dot5/new && cargo build --release --offline --bin ktv ; ktv.exe <thư mục ra>  (dựng 3 vùng qua VungMat::dung, tron, xuất delta 14 núm x 4 hệ số, 4 tổ hợp x 4 hệ số, 3 co giãn, đầu vào xấu)",
+  "python -u scratchpad/kiem_dot5/ptv.py ; ptv2.py (xuyên không nhãn, canh x tam giac, vung 40 mm quanh dinh dong, 3 phut) ; ptv3.py (mi-nhan cau, moi, diem giai phau, co gian) ; ptv4.py (chi tiet 2 cap)",
+  "wc -l ; python hamdai.py ; awk cắt phần #[cfg(test)] rồi grep unwrap/expect/panic!/unsafe/todo!",
+]
+
+[vong_1.so_do]
+test_unit = "ma: chay_tren_dau_gia, phong_ra_ngoai_moi_dung_yen passed (trong 13 passed)"
+test_that = "vung_that 1 passed (8,28 s)"
+bien_do_mm = "squint lên 3,00 (sàn 1,5); puff pháp tuyến 7,00 (5); dimple lùi −z 3,69, dài 4,50, theo pháp tuyến −1,93 (3); stretch dài 5,00, ra 3,90, xuống 3,12 (4)"
+doi_xung = "p95 0,0000, max 0,00028 mm"
+ro = "0 ngoài 19,6–31,8 mm (tuỳ núm); ≤ 0,02 mm ở R = 30 mm; puff 0,57 mm ở R = 25 mm"
+xuyen_them = "0 cặp mới ở mọi hệ số trừ ×1: mouthStretchLeft 2 cặp, tổ hợp phồng+lúm+kéo 2 cặp, cả 14 núm 2 cặp, đều sâu 0,0003 mm (cùng chỗ)"
+moi_mim = "đỉnh da < 8 mm quanh gờ môi: dời 0,000 mm; < 12 mm: 0,090 mm; khe môi không đổi khi phồng"
+khe_moi_dimple_stretch = "mở ra tới 0,407–0,429 mm (đơn), 0,791 mm (phồng + lúm + kéo)"
+co_gian = "biên độ giữ nguyên (tuyệt đối)"
+luat_code = "ma.rs 137 dòng, hàm dài nhất dung_ma 25 dòng; vung_chung.rs 142, vung_truong.rs 202; 0 unsafe/unwrap ở mã sản xuất. => chat_luong dat"

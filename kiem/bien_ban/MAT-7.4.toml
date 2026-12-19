@@ -1,0 +1,35 @@
+id = "MAT-7.4"
+ket_luan = "dat"
+ngay = "2026-12-10"
+
+[so_do]
+so_preset = 18
+ten_dung_chinh_ta_vrm10 = "18/18"
+preset_co_num_tru_neutral = "17/17"
+neutral_rong = true
+trong_so_min = 0.15
+trong_so_max = 1.0
+test_result_vrm_preset = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+test_lib = "vrm_preset::thu::du_18_preset ok"
+so_dong_vrm_preset_rs = 102
+so_dong_test = 77
+
+ly_do = """
+18 ten trung chinh ta VRMC_vrm-1.0 expressions.preset (aa, ih, ou, ee, oh, blink, blinkLeft, blinkRight, happy, angry, sad,
+relaxed, surprised, lookUp, lookDown, lookLeft, lookRight, neutral), khong trung. Moi preset tru neutral >= 1 num; trong so
+deu trong (0, 1] (nho nhat 0,15). blinkLeft = EyeBlinkLeft (trai nhan vat, cung quy uoc ARKit/VRM); blink = ca hai.
+lookLeft = EyeLookOutLeft + EyeLookInRight, lookRight = EyeLookInLeft + EyeLookOutRight: dung (VRM 1.0 lookLeft = nhan vat
+nhin sang trai cua minh, mat trai liec ra, mat phai liec vao). Test khong rong (5 test tich hop + 1 unit), co kiem doi xung
+L/R va lookLeft/lookRight la anh guong. Ham < 100 dong, khong todo!/unsafe.
+"""
+
+ghi_chu = [
+  "Trong so nguyen am/cam xuc (vd aa = jawOpen 0,7 + lowerDown 0,3) la lua chon tham my cua tac gia, ke hoach khong ghi so - khong kiem duoc dung/sai, chi kiem mien [0,1].",
+  "Test tich hop chep danh sach DAC_TA tu cung nguon hieu biet voi tac gia; nguoi kiem doi chieu doc lap theo hieu biet ve dac ta VRM 1.0 va thay trung.",
+  "Khong tai dac ta VRM tu mang (theo yeu cau khong tai mang).",
+]
+
+lenh = [
+  "cargo test -p xuong-mat   (trong D:/single-person-v4/xuong)",
+  "cargo test -p xuong-mat --lib -- doi_xung bien_do vrm_preset",
+]

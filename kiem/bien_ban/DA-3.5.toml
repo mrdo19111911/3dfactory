@@ -1,0 +1,19 @@
+id = "DA-3.5"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-do-da --no-fail-fast  (chạy từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot2 -- --nocapture"
+
+[so_do]
+test_kiem_doc_lap = "test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.35s (kiem_da_3_dot2.rs)"
+tep_kiem = "tests/kiem_dot2/ban_kinh.rs"
+vang_tat = "165 số (r0, r1, r/r0): tập đỉnh + chỉ số lát trùng 100 %, lệch tương đối lớn nhất 7.4e-7 (<= 1e-4)"
+ong_thon_xoay = "bán kính lát = trung bình bán kính vòng giải tích, lệch <= 2e-6; ống xoay bất kỳ cũng đúng; bóp riêng một lát đo đúng; chuyển cứng không đổi"
+bien = "lát < 3 đỉnh bị bỏ (15/16 lát), dải ngoài ống/so_lat=0 trả rỗng, nhỏ nhất = 0"
+file = "ban_kinh.rs 92 dòng, hàm dài nhất 21 dòng"
+
+ly_do = "Đạt ngưỡng 1e-4 với dư lớn; oracle giải tích độc lập. Luật: file < 300 dòng, hàm < 100 dòng, không unsafe, không todo!/unimplemented! trong phần mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "ti_le_ban_kinh(vung) bỏ qua vung.tu/vung.den (luôn đoạn [0,1], 16 lát, như Python bao_cao) — có ghi trong chú thích, nên nêu rõ trong doc hàm.",
+]

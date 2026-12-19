@@ -1,0 +1,24 @@
+id = "XUAT-2.6"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-xuat/src/luoi.rs (62 dòng)", "crates/xuong-xuat/src/luoi_ghi.rs (117 dòng)", "crates/xuong-xuat/tests/luoi.rs (183 dòng)"]
+chat_luong = "File ngắn (<=117 dòng), hàm ghi_mesh ~57 dòng; dựng thuộc tính đỉnh dùng chung cho mọi primitive (không nhân bản); kiểm tam giác trỏ ngoài, độ dài pháp tuyến/uv, nhóm vượt, mọi nhóm rỗng; không unwrap/panic trong src. Lưu ý nhỏ: chi_so_nhom cắt bit nếu gọi trực tiếp với đỉnh >= 65536 khi so_dinh < 65536, nhưng dung đã kiểm trước nên không lọt."
+lenh = [
+  "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh test --offline -p xuong-xuat --test luoi -- --nocapture",
+]
+ly_do = "Từng vế: gltf crate đọc đủ - luoi_khop_golden_moi_ca ghi bằng ghi_mesh rồi đọc bằng gltf::Reader cho 11 ca, so POSITION từng bit, min/max, chỉ số, JOINTS, WEIGHTS (<=1e-7), NORMAL (<=1e-6) với GLB Python. 3 primitive thân/tóc/áo: ba_primitive_chung_skin khẳng định 3 primitive, vật liệu 0/1/2, 4 accessor dùng chung (POSITION/NORMAL/JOINTS_0/WEIGHTS_0), chỉ số từng nhóm đúng và kiểu U16. Chỉ số u16 khi N < 65536: nguong_u16_u32 kiểm 65535 -> U16, 65536 -> U32, lưới thật 70000 đỉnh dùng U32. TEXCOORD_0 lệch 0: assert_eq!(lech_uv, 0.0), đo 0. Số đo: luoi_nguoi_k8 position=0 normal=6.288e-16 weights=0.000e0; ng_g1_b300_k4 normal=0 weights=0. Đạt mọi vế. Hệ quả golden nguoi_* cũ: lưới/da không phụ thuộc chuyển động, không ảnh hưởng."
+loi_chan = []
+loi_khong_chan = [
+  "Ba primitive được kiểm bằng ghi_mesh (không có skin node) rồi bằng bộ xuất (bo_glb test) cho skin; hợp lý nhưng hai test tách rời.",
+]
+ghi_chu = [
+  "Ca golden đều 1 primitive; ca 3 primitive là dữ liệu giả (DuLieuGia) - không có đối chiếu Python cho đa primitive (Python chỉ ghi 1).",
+]
+
+[so_do]
+cargo_test = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+luoi_nguoi_k8 = "position=0 normal=6.288e-16 weights=0.000e0 bo_khop=2 chi_so=215940"
+uv_ba_primitive = "luoi_ba_primitive.uv = 0 (assert_eq 0.0)"
+so_ca = "đã chạy 11/11 ca"

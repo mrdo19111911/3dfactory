@@ -1,0 +1,40 @@
+[   1.58] xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Dx12)
+[   1.95] do_khung: mốc thân hiện
+[   1.99] do_khung: mốc don
+[   2.02] do_khung: mốc vai
+[   2.04] do_khung: mốc toc_soi
+[   2.09] do_khung: mốc toc_the
+[   2.12] do_khung: mốc mat
+[   2.49] do_khung: mốc da
+[   2.54] do_khung: mốc khung đầu
+[   2.63] kich_ban: OK dòng 1 (1.9 s): cho_xong 300
+[   4.55] do_khung: 61.4 khung/s, dài nhất 20 ms | egui 1.28 giao_dien 0.76 app 0.62 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.51 gpu_ghi 4.84 ve 1.19 cho_man 13.33 [Than 0.2ms/1] [Xuong 48.4ms/1] [Da 0.2ms/1] [Mat 0.2ms/10] [Toc 0.0ms/1] [Vai 244.5ms/1] [Dong 0.0ms/1] [GanDa 34.2ms/10] [Ve 0.0ms/10]
+[   6.55] do_khung: 60.0 khung/s, dài nhất 37 ms | egui 1.42 giao_dien 0.94 app 0.20 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.16 gpu_ghi 0.10 ve 1.10 cho_man 13.56 [Mat 0.1ms/7] [GanDa 15.4ms/7] [Ve 0.0ms/7]
+[   8.56] do_khung: 60.0 khung/s, dài nhất 18 ms | egui 0.95 giao_dien 0.56 app 0.12 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.09 gpu_ghi 0.09 ve 0.88 cho_man 14.38 [Mat 0.0ms/2] [GanDa 6.6ms/2] [Ve 0.0ms/2]
+[   8.65] kich_ban: cho 6 s = 295 khung (49.2 khung/s)
+[   8.65] kich_ban:   trước: clip None 0.00 s, phát=false, khung app 8 | sau: clip None 0.00 s, phát=false, khung app 368
+[   8.65] kich_ban: OK dòng 2 (7.9 s): cho 6
+[   8.72] kich_ban: OK dòng 3 (8.0 s): the Quần áo
+[   8.80] kich_ban: OK dòng 4 (8.1 s): bam Bộ công sở
+[   9.31] kich_ban: OK dòng 5 (8.6 s): cho_xong 600
+[  10.56] do_khung: 60.0 khung/s, dài nhất 18 ms | egui 0.73 giao_dien 0.40 app 0.40 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.38 gpu_ghi 0.12 ve 0.90 cho_man 14.25 [Vai 431.6ms/1] [Ve 0.0ms/1]
+[  12.58] do_khung: 60.0 khung/s, dài nhất 18 ms | egui 0.64 giao_dien 0.34 app 0.39 tao_dang 0.00 toc_song 0.00 ao_song 0.00 canh_len 0.31 gpu_ghi 0.09 ve 0.85 cho_man 14.47 [Than 0.5ms/1] [Xuong 23.8ms/1] [Da 0.0ms/1] [Mat 0.1ms/11] [Toc 0.0ms/1] [Vai 32.9ms/1] [Dong 0.0ms/1] [GanDa 27.4ms/11] [Ve 0.0ms/11]
+[  14.33] kich_ban: cho 5 s = 279 khung (55.8 khung/s)
+[  14.33] kich_ban:   trước: clip None 0.00 s, phát=false, khung app 409 | sau: clip None 0.00 s, phát=false, khung app 709
+[  14.33] kich_ban: OK dòng 6 (13.6 s): cho 5
+[  14.40] kich_ban: OK dòng 7 (13.7 s): the Chuyển động
+[  14.49] kich_ban: OK dòng 8 (13.8 s): bam Áo đung đưa
+[  14.57] kich_ban: OK dòng 9 (13.8 s): bam Đi bộ
+[  14.58] do_khung: 60.0 khung/s, dài nhất 17 ms | egui 0.66 giao_dien 0.36 app 0.07 tao_dang 0.02 toc_song 0.00 ao_song 0.00 canh_len 0.03 gpu_ghi 0.09 ve 0.76 cho_man 14.86 [Dong 1.2ms/4] [GanDa 8.6ms/4] [Ve 0.0ms/4]
+[  16.58] do_khung: 52.0 khung/s, dài nhất 205 ms | egui 0.76 giao_dien 0.43 app 11.49 tao_dang 0.61 toc_song 0.00 ao_song 9.39 canh_len 1.02 gpu_ghi 0.11 ve 0.86 cho_man 5.77 [Mat 0.0ms/4] [Dong 3.6ms/63] [GanDa 163.9ms/63] [Ve 0.1ms/63]
+[  18.60] do_khung: 57.0 khung/s, dài nhất 67 ms | egui 0.74 giao_dien 0.42 app 11.51 tao_dang 0.62 toc_song 0.00 ao_song 9.47 canh_len 1.04 gpu_ghi 0.11 ve 0.82 cho_man 4.11 [Dong 3.6ms/72] [GanDa 168.3ms/72] [Ve 0.1ms/72]
+[  20.75] do_khung: 49.8 khung/s, dài nhất 233 ms | egui 0.73 giao_dien 0.42 app 13.30 tao_dang 0.69 toc_song 0.00 ao_song 11.00 canh_len 1.18 gpu_ghi 0.12 ve 0.80 cho_man 4.89 [Mat 0.1ms/5] [Dong 3.7ms/74] [GanDa 167.1ms/73] [Ve 0.1ms/73]
+[  22.75] do_khung: 51.0 khung/s, dài nhất 276 ms | egui 0.71 giao_dien 0.41 app 13.04 tao_dang 0.62 toc_song 0.00 ao_song 10.96 canh_len 1.07 gpu_ghi 0.11 ve 0.78 cho_man 4.75 [Mat 0.1ms/8] [Dong 3.5ms/66] [GanDa 145.9ms/66] [Ve 0.1ms/66]
+[  24.75] do_khung: 56.5 khung/s, dài nhất 88 ms | egui 0.81 giao_dien 0.46 app 11.31 tao_dang 0.69 toc_song 0.00 ao_song 8.81 canh_len 1.34 gpu_ghi 0.12 ve 0.95 cho_man 4.24 [Dong 4.5ms/84] [GanDa 183.5ms/85] [Ve 0.1ms/85]
+[  26.76] do_khung: 55.1 khung/s, dài nhất 137 ms | egui 0.83 giao_dien 0.47 app 11.44 tao_dang 0.67 toc_song 0.00 ao_song 9.00 canh_len 1.32 gpu_ghi 0.11 ve 0.99 cho_man 4.52 [Mat 0.1ms/6] [Dong 4.3ms/88] [GanDa 167.8ms/88] [Ve 0.1ms/88]
+[  28.58] kich_ban: cho 14 s = 545 khung (38.9 khung/s)
+[  28.58] kich_ban:   trước: clip Some("di_bo") 0.03 s, phát=true, khung app 724 | sau: clip Some("di_bo") 0.14 s, phát=true, khung app 1480
+[  28.58] kich_ban: OK dòng 10 (27.9 s): cho 14
+[  28.58] kich_ban: OK dòng 11 (27.9 s): thoat
+[  28.58] kich_ban: xong, 0 dòng lỗi
+[  28.60] kich_ban: cửa sổ thật: 1481 khung trong 27.9 s (53.1 khung/s), 0 dòng lỗi — thoát

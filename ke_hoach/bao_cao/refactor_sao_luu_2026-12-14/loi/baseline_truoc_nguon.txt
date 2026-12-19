@@ -1,0 +1,43 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+warning: unused dependency `xuong-vang`
+  --> crates\xuong-kiem\Cargo.toml:15:1
+   |
+15 | xuong-vang.workspace = true
+   | ^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `xuong-vang`
+warning: `xuong-kiem` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.32s
+     Running `target\debug\xuong-kiem.exe cong --mien nguon`
+ID        | miền  | đo | ngưỡng     | kết quả | giây
+----------+-------+----+------------+---------+------
+NGUON-2.1 | nguon | -  | mã thoát 0 | ĐẠT     | 6.46
+NGUON-2.2 | nguon | -  | mã thoát 0 | ĐẠT     | 27.96
+NGUON-2.3 | nguon | -  | mã thoát 0 | ĐẠT     | 0.94
+NGUON-2.4 | nguon | -  | mã thoát 0 | ĐẠT     | 1.37
+NGUON-2.5 | nguon | -  | mã thoát 0 | ĐẠT     | 0.34
+NGUON-3.1 | nguon | -  | mã thoát 0 | ĐẠT     | 1.20
+NGUON-3.2 | nguon | -  | mã thoát 0 | ĐẠT     | 23.67
+NGUON-3.3 | nguon | -  | mã thoát 0 | ĐẠT     | 1.31
+NGUON-3.4 | nguon | -  | mã thoát 0 | ĐẠT     | 1.75
+NGUON-4.1 | nguon | -  | mã thoát 0 | ĐẠT     | 0.97
+NGUON-4.2 | nguon | -  | mã thoát 0 | ĐẠT     | 0.34
+NGUON-4.3 | nguon | -  | mã thoát 0 | ĐẠT     | 0.36
+NGUON-4.4 | nguon | -  | mã thoát 0 | ĐẠT     | 1.03
+NGUON-4.5 | nguon | -  | mã thoát 0 | ĐẠT     | 3.08
+NGUON-4.6 | nguon | -  | mã thoát 0 | ĐẠT     | 0.89
+NGUON-5.1 | nguon | -  | mã thoát 0 | ĐẠT     | 0.32
+NGUON-5.2 | nguon | -  | mã thoát 0 | ĐẠT     | 4.74
+NGUON-6.1 | nguon | -  | mã thoát 0 | ĐẠT     | 8.94
+NGUON-6.2 | nguon | -  | mã thoát 0 | ĐẠT     | 16.42
+NGUON-7.1 | nguon | -  | mã thoát 0 | ĐẠT     | 1.35
+NGUON-6.3 | nguon | -  | mã thoát 0 | ĐẠT     | 9.93
+NGUON-7.2 | nguon | -  | mã thoát 0 | ĐẠT     | 1.30
+Tổng 22 cổng: 22 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY
+
+  NGUON-6.1 [TRƯỢT]: mã thoát 1
+
+error: process didn't exit successfully: `target\debug\xuong-kiem.exe cong --mien nguon` (exit code: 1)

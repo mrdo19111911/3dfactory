@@ -1,0 +1,37 @@
+X4 XONG — Chia nhỏ tự lập lại bảng khi hình nghỉ đổi (2026-12-18)
+
+dau_nghi (chia_nho_dau.rs, FNV-1a 64, BTreeMap theo thứ tự khoá, băm bit f32, có nhãn map)
+ GỒM: than (thanh dáng người), mat (núm / thanh mặt / biểu cảm người dùng đặt), nut_gat_tay.
+ LOẠI: phien_ban; toc; do_mac (id lưới đổi nên đã lập lại); clip, giay, xoay_tay (tư thế); may_quay; cai_dat (cách gắn
+ da / mô phỏng vải); co_nguoi (phóng đều); ngoai_hinh, do_lot (màu); tham_so (tóc, ánh sáng). Nhận self.du_an thật (không phu_mat_song).
+
+Sơ đồ ChiaCanh (mỗi khung: dat_dau_hieu rồi cap_nhat; yen = số khung nghi không đổi)
+ tắt -> bỏ hết (ts_cu = None)
+ bật, mục được chia, hiện:
+   chưa có bảng: !hoan -> LẬP (nhớ nghi) ; hoan -> vẽ lưới gốc
+   có bảng, id nguồn đổi / thôi được chia: bỏ ngay (kể cả hoan), rồi như "chưa có bảng"
+   có bảng, m.nghi != nghi && yen >= 12 && !hoan: bỏ rồi LẬP LẠI
+   có bảng còn lại: GIỮ, dat_dinh + ghi_dinh mỗi khung (cả khi hoan)
+ ts đổi: bỏ hết + lập lại chỉ khi !hoan (hoan thì giữ bảng cũ tới khi hết hoãn).
+ Chưa ai gọi dat_dau_hieu: nghi 0, hoan false => như cũ.
+
+Diff
+ chia_nho_canh.rs: +CHIA_NHO_YEN_KHUNG=12, +DauHieuNghi, +dat_dau_hieu, Mem.nghi, yen, điều kiện lập/bỏ (164 dòng). cap_nhat giữ chữ ký.
+ chia_nho_dau.rs (mới, ~50 dòng). lib.rs: +1 dòng `pub mod chia_nho_dau;`.
+ ung_dung_mat_song.rs: +impl MatSong { pub(crate) fn dang_chop } (6 dòng); can_gui giữ nguyên. Sao lưu: giao_dien_sao_luu_2026-12-15/sua_1812d_x4/.
+ ung_dung_vo.rs: +2 import, +2 dòng trước canh.cap_nhat (hoan + dat_dau_hieu).
+ Khác hợp đồng: DauHieuNghi, dat_dau_hieu, dau_nghi, CHIA_NHO_YEN_KHUNG là `pub` (không pub(crate)) vì test tích hợp ở tests/ không thấy pub(crate).
+ hoan còn thêm hạng thứ ba: tầng Than hoặc Mat còn bẩn (và không bi_loi) — chống lập bảng trên hình cũ khi thợ nền chưa tính xong dáng mới
+ (nghi đổi ngay lúc đặt thanh, hình mới tới sau); không dùng dang_tinh() vì Dong bẩn liên tục khi phát clip.
+
+Test (cargo --offline -p xuong-app --profile thu)
+ chia_nho_lap_lai: test result: ok. 7 passed; 0 failed (a, b, c, d+e, g, h, i; f = khong_ro gọi trong a,b,c,g)
+ chia_nho: ok. 6 passed | lech_phap_tuyen: ok. 7 passed; 1 ignored | mat_song_ve_0: ok. 3 passed | de_dung_mat_song: ok. 5 passed
+ (a) dùng ngưỡng 15 độ: ở 2 độ mọi tam giác của ống giả đều bị chia nên số tam giác không đổi khi đổi dáng (2424 -> 3672 ở 15 độ).
+
+Chưa chắc
+ - Thanh dáng thật có gửi lệnh mỗi khung khi kéo không: chưa kiểm; có BatDauKeo/KetThucKeo thì hoan bật suốt lúc kéo, không thì dựa yen >= 12 khung + tầng Than bẩn.
+ - (h) mô phỏng "chớp" bằng BatDauKeo/KetThucKeo (hoan bật tắt, nghi không đổi) + phát clip (vị trí đổi); dang_chop() chưa có test riêng
+   (da_gui private, chớp theo Instant thật). Chỉ đọc da_gui: w[0], w[1] != 0.
+ - Nhìn theo (eyeLook) đang bật làm Mat bẩn khi quay máy => hoan kéo dài, bật Chia nhỏ lúc đang xoay máy sẽ hoãn tới khi dừng.
+ - Test không chạy trên mã cũ để xác nhận trượt (dùng lập luận: a, b(>=1 lần lập), g cần mã mới).

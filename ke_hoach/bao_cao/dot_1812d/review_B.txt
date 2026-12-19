@@ -1,0 +1,92 @@
+REVIEW-B (đợt 1812d) - chỉ đọc, không chạy cargo/exe. Mọi mục dưới đây đã đối chiếu với mã hiện tại và bản sao lưu.
+Tổng: NẶNG 1, VỪA 5, NHẸ 9 (+ vài điều chưa chắc ở cuối).
+
+================ NẶNG ================
+
+[N1] NẶNG - crates/xuong-app/src/ghep/do_lot_manh.rs:95 và :106 (D37, phần "luật cũ" bị đảo)
+ Mã gốc (sao lưu sua_1812d/.../ghep/do_lot.rs:178): `filter(|t| t.iter().all(|&i| !che[i]))` = giữ tam giác CHỈ KHI không đỉnh nào bị che
+ (có một đỉnh bị che là bỏ).
+ Mã mới: `!t.iter().all(|&i| che[i])` (cả dòng 95 `tam_luat_cu` lẫn dòng 106) = chỉ bỏ khi CẢ 3 đỉnh bị che. Hai luật khác nhau: mọi tam giác
+ có 1-2 đỉnh bị che, trước đây bị bỏ, nay được giữ -> đồ lót lòi ra sau áo ở rìa vùng che. Tệp ghi chú đầu tệp, chú thích `luat_cu` trong
+ tests/do_lot_manh.rs:27 và d37_xong.txt đều viết "luật cũ = bỏ tam giác có cả 3 đỉnh bị che": sai so với mã gốc.
+ Hậu quả quan sát được trong chính báo cáo d37: do_chien "trước đó 1787 tam giác, nay 2179" và (a) của khong_lot_ra_sau_ao trượt 18 đỉnh;
+ tác giả kết luận "18 đỉnh không do thay đổi của tôi" - thực ra chính là do phép đảo này. Điều kiện "không có đồ ngoài thì trùng bit" vẫn đúng
+ (che toàn false), nên không ai thấy.
+ Kịch bản: mảnh che 46 % (do_chien mảnh 0): tam giác có 1 đỉnh bị che nay được giữ -> áo ngoài chạm đồ lót -> `so_lot_chim` > 0 -> bài (a) trượt.
+ Test không bắt được: tests/do_lot_manh.rs so `loc` với `luat_cu` tự định nghĩa cùng kiểu sai (dòng 28-30, 47, 49) -> bài tự quy chiếu, không thể trượt.
+ Sửa: do_lot_manh.rs:95 `usize::from(t.iter().all(|&i| !che[i as usize]))`; :106 `... && t.iter().all(|&i| !che[i as usize])`;
+ sửa chú thích đầu tệp + dòng 20; tests/do_lot_manh.rs dòng 27-30 `luat_cu` thành `t.iter().all(|&i| !che[i])` và sửa chú thích dòng 44 (ô đầu và tam
+ giác bị bỏ theo luật đúng). Sau đó chạy lại manh_that_hai_bo (--include-ignored) và khong_lot_ra_sau_ao: (a) phải qua lại như trước đợt.
+ Tệp phải sửa: src/ghep/do_lot_manh.rs, tests/do_lot_manh.rs (chú thích + hàm luat_cu).
+
+================ VỪA ================
+
+[V1] VỪA - tests/do_lot.rs:201-213 (D37, phạm vi cho phép của người dùng)
+ Diff với bản sao lưu: (i) `.expect("còn lưới")` -> `let Some(..) = .. else { println!; continue }` (dòng 201-205, thêm 4 dòng); (ii) phần (b) cũ (mốc 2083/1492,
+ dòng 208-212 cũ: `let truoc = ...; if l.tam.len()*10 < truoc*9 { loi.push(..) }`) bị thay bằng một dòng chú thích. Ngoài hai chỗ đó không dòng nào đổi,
+ phần (a) còn nguyên. Nhưng: người dùng chỉ cho thay phần (b) theo luật mảnh; (b) mới KHÔNG còn nằm trong bài này mà nằm ở
+ tests/do_lot_manh.rs::manh_that_hai_bo là test #[ignore] -> `cargo test` mặc định không còn kiểm số tam giác còn lại của hai bộ áo thật. (i) là hệ quả của
+ luật mới nhưng nằm ngoài mốc 2083/1492 (đổi cấu trúc bài). Đồng thời docstring bài (dòng 190-191) vẫn nói "vùng áo hở (lưng Bộ công sở...) vẫn còn đồ lót", trái với luật mới (Bộ công sở hết lót).
+ Sửa: đưa phần kiểm luật mảnh (con == tổng tam_luat_cu các mảnh <= 0,5) vào đúng chỗ (b) trong khong_lot_ra_sau_ao (dùng `lot.thong_ke_manh()`), sửa docstring;
+ hoặc ghi rõ cho người dùng rằng (b) chuyển sang test ignore. Tệp: tests/do_lot.rs.
+
+[V2] VỪA - crates/xuong-bang/src/goc_nhin_noi.rs:103-109 (+ thanh_tren.rs không chừa chỗ) (Dải nút: "không đè nút khác kể cả khi cửa sổ hẹp")
+ Hộp Ánh sáng + "Chỉnh đèn" vẽ vào một Ui con có vùng cố định [phải-528, phải-8] x [cy-15, cy+15] (cy = nửa chiều cao thanh trên), đặt đè lên thanh trên mà
+ thanh trên (`thanh_tren.rs`, horizontal_wrapped) không biết. Cửa sổ có thể co (không có min_inner_size trong crate nào; chỉ có with_inner_size 1280x800).
+ Kịch bản: kéo cửa sổ hẹp còn ~ 850 px (6 nút thanh trên ~ 520 px + combo ~ 200 + "Chỉnh đèn" ~ 90): "Ánh sáng" chồng lên "Xuất GLB…/Xuất VRM…" và bấm nhầm
+ (dải vẽ sau nên nhận chuột). Dưới ~ 560 px thanh trên tự xuống hàng thứ 2 -> `cy = tren/2` rơi giữa hai hàng, đè nút cả hai hàng. Test chỉ kiểm cửa sổ 1280.
+ Ở 1280 px: chữ trạng thái/lỗi mới (⚠, đỏ) dài > ~ 66 ký tự bị combo che (tác giả đã ghi ở dai_xong.txt).
+ Sửa đề xuất: để thanh trên chừa chỗ: trong thanh_tren.rs đặt `ui.set_max_width` cho Label trạng thái/lỗi (rộng còn lại trừ ~ 330) và không cho nút xuống hàng; hoặc
+ nếu cửa sổ < ~ 900 thì đưa Ánh sáng xuống dải (cũ). Thêm test cửa sổ 900 và 700 px. Tệp: goc_nhin_noi.rs, thanh_tren.rs, tests/dai_mot_dong.rs.
+
+[V3] VỪA - crates/xuong-app/src/may_tu_vua.rs:42-46 (D38, "đổi nguồn = mở dự án" dựa vào duong_du_an)
+ `duong_du_an` đổi cũng khi LƯU: ung_dung_tep.rs:36 (`luu`: None -> Some(path), hoặc lưu sang đường khác) -> may_tu_vua đẩy `BoTuChinh`.
+ Kịch bản: mở app, xoay/cuộn máy (tu_chinh = true), Ctrl+S dự án mới (duong None -> Some) -> cờ bị hạ; kéo một thanh dáng -> máy tự vừa khung lại,
+ mất góc zoom/dời người dùng đã chỉnh. Ngược lại `doi_nguon` (ung_dung_mo.rs:94) đặt None -> None (không đổi) và mở lại CÙNG tệp (duong y hệt) đều không hạ cờ.
+ Tác giả có nêu phần (1) ở mục chưa chắc, chưa nêu phần LƯU.
+ Sửa: dùng một bộ đếm `so_lan_mo: u32` (tăng ở `mo` và `doi_nguon`) thay cho so sánh đường dẫn, hoặc ghi nhận `lich_su` bắt đầu lại.
+ Tệp: ung_dung_tep.rs (mo), ung_dung_mo.rs (doi_nguon), ung_dung.rs (trường), may_tu_vua.rs. (Hiện ngoài phạm vi tệp được giao cho D38.)
+
+[V4] VỪA - crates/xuong-app/src/may_tu_vua.rs:47 + xuong-ve/src/may_quay.rs:119-129 ("nhường lệnh người dùng" có thể huỷ lệnh người dùng)
+ Khi `lenh_cam_cho` có sẵn (vd chuyển thẻ Biểu cảm -> CanMat, Tóc -> CanDau, nút Trước/Bên/Sau) thì chỉ return, KHÔNG xoá `cho`. Lệnh người dùng chạy
+ và (theo `MayQuay::lenh`, nhánh `_ => self.tu_chinh = false`) HẠ cờ tu_chinh. Khung sau `cho` còn true, `lenh_cam_cho` rỗng, tầng xong -> phát `TuVua`,
+ cờ đang hạ nên `vua_khung` chạy -> ghi đè khung Cận mặt/Cận đầu vừa đặt (đưa lại cả người, giữ hướng).
+ Kịch bản: kéo thanh Chiều cao rồi trong vòng vài khung bấm thẻ Biểu cảm (hoặc nút Trước khi cờ đang bật): máy nhảy về cả người thay vì cận mặt.
+ Không có test nhường / BoTuChinh nào (tu_vua_khung.rs chỉ a-g).
+ Sửa: `if self.lenh_cam_cho.is_some() { self.tu_vua.cho = false; return; }`. Tệp: may_tu_vua.rs (+ thêm test).
+
+[V5] VỪA - crates/xuong-app/src/ung_dung_chay.rs:146 (D36, phạm vi "chỉ đường mở app thật không --mo")
+ Điều kiện `!d.gia && d.du_an.is_none()` còn đúng khi mở bằng `d.glb` / `d.nguon` (chay(tep) = `xuong <tệp.glb>`, moi_tu_nguon): tóc được đặt cho GLB tuỳ ý.
+ Nhân vật không có Head/da thì tầng Tóc báo lỗi "nhân vật không có xương Head" ngay khi mở (hop_dau trong toc_that.rs:54-57) -> bảng lỗi hiện ra mà người dùng chưa làm gì.
+ Sửa: thêm `&& d.glb.is_none() && d.nguon.is_none()` (hoặc giới hạn đúng đường `app_mac_dinh`). Tệp: ung_dung_chay.rs. Chưa chắc: đường `xuong <glb>` có được xem là đường chính của app hay không (điều chưa chạy kiểm).
+
+[V6] VỪA (yếu) - crates/xuong-app/tests/chia_nho_xuat.rs:72-84, 101-109 (X3 test yếu)
+ `bat_thi_goi_chia` chỉ kiểm `tk.tam.1 >= tk.tam.0` và tệp đọc lại khớp thống kê; không khẳng định chia thật sự sinh thêm tam giác (A < B) -> nếu `chia_nhan_vat` trả nguyên nhân vật (không chia) bài vẫn qua.
+ `nen_bat_thi_chia_trong_luong_nen` chỉ kiểm chuỗi có "chia nhỏ:" (có cả khi A = B). Đường "Xuất GLB…/VRM…" có hộp lưu (`xuat_nen_vao`, ung_dung_xuat_nen.rs:92) KHÔNG có test nào; hai đường chính còn lại (xuat_nen_bat_dau, xuat_dang) có.
+ Sửa: thêm assert `tk.tam.1 > tk.tam.0` với tham số nhỏ (ngưỡng thấp), và test `xuat_nen_vao` (đưa tệp qua hàm công khai hoặc giả hộp thoại). Tệp: tests/chia_nho_xuat.rs.
+
+================ NHẸ ================
+
+[L1] NHẸ - crates/xuong-bang/src/goc_nhin_noi.rs:1-2 và :101-102: chú thích đầu tệp nói hộp Ánh sáng "vẽ NỔI (egui::Area)" nhưng mã dùng Ui con (đúng chính dòng 102 phủ định); chỉ chú giải dùng Area.
+[L2] NHẸ - ung_dung_xuat.rs:42-45 (`chu_chia`): in số tam giác thô ("1234567") trong khi popup chia nhỏ dùng `so_cham` ("1.234.567"). Sửa: dùng `xuong_bang::chia_nho::so_cham`.
+[L3] NHẸ - ghep/xuat_moi.rs: tệp bị đổi từ LF sang CRLF toàn bộ (diff cả tệp, `file` báo CRLF; bản sao lưu LF). Không sai chức năng nhưng làm diff khó đọc. Chuẩn hoá về LF cho cả tệp (các tệp khác trong ghep/ trộn LF/CRLF sẵn).
+[L4] NHẸ - ung_dung_chay.rs:82-92 (D36): `toc_mo_dau` nhận `danh_muc` chỉ để kiểm `id` có trong đó, mà id suy từ NGUON_TOC_DA_CHOT nên điều kiện luôn đúng; đổi lại, `danh_muc_tu` còn giải mã 7 ảnh nhỏ PNG ở luồng giao diện lúc khởi động (rẻ, nhưng thừa). Bỏ tham số `danh_muc`, chỉ cần `goc.join(n.tep).is_file()` -> bớt mã, mất 1 lần giải mã. Tệp: ung_dung_chay.rs, tests/toc_mo_dau.rs (a,b dùng `dm`).
+[L5] NHẸ - tests/toc_mo_dau.rs:34-36, 48-50: bài a, b tự thoát khi máy không có models/white_hair...glb (không thể trượt trên máy thiếu tệp). Chấp nhận được nhưng nên đánh dấu #[ignore] có lý do để thấy trong báo cáo.
+[L6] NHẸ - may_tu_vua.rs:20-31: chép lại FNV (`bam`) đã có trong chia_nho_dau.rs (`bam`, `bam_map`); mỗi khung băm `du_an.than` hai lần (dau_nghi + dau_dang). Chi phí không đáng kể (BTreeMap vài chục mục, ~ vài µs/khung), nhưng có thể dùng `bam_map` (pub(crate)) + `co_nguoi` để bớt ~ 10 dòng. Tệp: may_tu_vua.rs, chia_nho_dau.rs.
+[L7] NHẸ - xuong-ve/src/may_quay.rs:86-103: `xoay(0,0)`, `doi` và `phong(0)` đều bật `tu_chinh` dù không đổi gì (vd CursorMoved dx=dy=0 khi giữ chuột; cuộn ngang trên touchpad gửi MouseWheel (x,0) -> phong(0)). Hậu quả: tự vừa khung bị khoá oan. Sửa: chỉ bật khi dx/dy/nac != 0.
+[L8] NHẸ - ung_dung_chon.rs:29 `theo_lenh_cam`: bản sao máy quay của gizmo (`keo_gizmo.nhin`) mang cờ `tu_chinh` lúc sự kiện chuột gần nhất; khi `tu_dong` của bộ vẽ hạ cờ (lưới đổi cỡ >1,5 lần) thì bản sao còn cờ cũ, `TuVua` áp lên máy thật mà không áp lên bản sao -> gizmo lệch cỡ cho tới sự kiện chuột kế. Hiếm. (Tệp ung_dung_chon.rs không bị D38 sửa dòng nào dù có trong phạm vi.)
+[L9] NHẸ - ghep/do_lot.rs:143 `thong_ke_manh()` và `ThongKe.tam_luat_cu` chỉ phục vụ test #[ignore]; `HAN`/bước hàn đỉnh (do_lot_manh.rs:12, 54-61) không đổi kết quả nhãn mảnh vì bước gộp 5 mm sau đó đã bao hàm khoảng 0,1 mm (chỉ ảnh hưởng số `so_tp` để in). Giữ nếu hợp đồng đòi "hàn đỉnh", nếu không bỏ được ~ 8 dòng.
+
+================ KIỂM ĐÃ ĐẠT (không phát hiện lỗi) ================
+- Dải nút: bốn trạng thái một dòng, test chữ 16 thật; chú giải Area `interactable(false)`; nút "…" giữ widget_info "Chỉnh chia nhỏ"; chia_nho.rs không đổi; lib.rs +1 dòng. (Id::unique ở egui 0.38 là băm tất định, không rò Area mỗi khung.)
+- Xuất: ca TẮT đi `xuat_byte_voi` (chia None) y hệt; GUI chỉ có 3 điểm vào (`xuat_dang`, `xuat_nen_bat_dau`, `xuat_nen_vao`), cả ba gọi `cach_xuat_chia()` ở luồng giao diện; CLI/công cụ/`UngDungXuong::xuat_tep*` không truyền chia (đúng X-4). Phép chia chạy trong closure luồng "xuong-xuat". Lỗi chia = Err(String) -> LoiApp::Tep (không panic; panic luồng con trong lập bảng cũng được bắt thành Err). Chuỗi thông báo đúng X-5 (ngưỡng 300.000, "(tệp nặng)").
+- Mí kẹt: `can_gui` đúng (lệch > 0,01 hoặc khoá về đúng 0 khi đã gửi != 0), không dao động ở ngưỡng; `dang_chop` của X4 còn nguyên; so với bản sao lưu x4 chỉ thêm `can_gui` + chú thích.
+- D38: mọi biến thể `LenhCam` ở workspace: chỉ có match ở may_quay.rs (đã thêm TuVua/BoTuChinh vào cả hai match) ; `xuong-xem` có enum riêng; tat_dinh.rs/vong.rs/gia_ung_dung.rs không match toàn phần. `LenhCam` không vào `Lenh`, lịch sử, tệp lưu hay kịch bản (chỉ qua `lenh_cam_cho` -> `Canh.lenh_cam`). Cờ bật ở xoay/doi/phong (chỉ chuột/cuộn gọi), hạ ở mọi lệnh khác; tư thế/clip/biểu cảm/tóc không nằm trong dấu. Băm `du_an.than` mỗi khung: BTreeMap, vài chục mục, ~ µs.
+- Hai agent cùng tệp: ung_dung_vo.rs (D38 +1 dòng `tu_vua_khung`, X4 +5 dòng `dau_nghi`), lib.rs (`chia_nho_dau` + `may_tu_vua`), ung_dung_mat_song.rs (`dang_chop` X4 + `can_gui` sửa chớp): các thay đổi của cả hai còn nguyên, không bên nào xoá của bên kia.
+- Giới hạn: không tệp nào > 300 dòng (tests/do_lot.rs đúng 300), không hàm > 100 dòng, không mã in tạm trong src (chỉ println trong test), không crate ngoài, không sửa kiem/**.
+
+================ CHƯA CHẮC (chưa đối chiếu được nếu không chạy) ================
+1. Dải: ở chữ 16, vùng 3D của app thật = 49,7 % (< 50 %) theo dai_xong.txt; chưa có test ở chữ 16 (đang ở cho sau).
+2. D36: không có kiểm chứng rằng tầng Tóc thực sự dựng được tóc từ `du_an.toc` lúc mở (test a chỉ kiểm `du_an.toc` và lịch sử/tự lưu); nếu tầng Toc không bẩn ở khung đầu thì tóc không hiện.
+3. D38: nếu mô phỏng vải khiến tầng Vai luôn bẩn thì `cho` không bao giờ về false và mọi thay đổi `hop` (kể cả do đồ/tóc) sẽ kích hoạt TuVua khi cờ đang hạ; chưa kiểm vì không chạy được app.
+4. Chú giải Area `interactable(false)`: chưa kiểm rằng kéo chuột trên chú giải vẫn xoay máy (egui_dung); suy từ egui nhưng không có test.

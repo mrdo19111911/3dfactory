@@ -1,0 +1,167 @@
+id = "KIEM-3.2"
+ket_luan = "dat"
+vong = 4
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 4 (không phải tác giả); tự chạy lệnh cổng lúc máy rảnh, ghi tải nền trước/sau"
+file_muc = ["kiem/do/xuat.toml (26 dòng, mtime 12-11, KHÔNG đổi)", "kiem/do/moc.json", "kiem/do/lay_do.py", "kiem/cong/kiem.toml (cổng KIEM-3.2: cargo run -p xuong-kiem -- do kiem/do/xuat.toml, doc = ma_thoat)"]
+chat_luong = "Mốc và ngưỡng KHÔNG đổi (glb ≤ 16,68 ms, vrm ≤ 19,92, web ≤ 22,92 = 1,2 × mốc 13,9 / 16,6 / 19,1). Sau hai đợt tối ưu (12-13) cả ba phép nay dư nhiều lúc máy rảnh: glb 5,5 ms (≈ 33 % ngưỡng), vrm 10,9–11,1 ms (≈ 56 %), web 11,2 ms (≈ 49 %). Điểm yếu còn: số đạt phụ thuộc tải nền: lúc CPU nền ~96 % từng có lượt vrm 23,1 ms (> 19,92, xem [mo_lai_2026_12_13].dot_2); ngưỡng 1,2× trên mốc mili giây vẫn nhạy nhiễu máy."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-3.2 --json   (5 lượt LIÊN TIẾP 2026-12-14 01:08:00–01:08:54; JSON ở scratchpad kiem_cong_1214\\kiem32\\l1..l5.json)",
+  "target/debug/xuong-kiem.exe do kiem/do/xuat.toml   (2 lần ngay sau, để lấy số ms từng phép; scratchpad kiem_cong_1214\\kiem32\\do1.txt, do2.txt)",
+  "Get-Process cargo,rustc; Win32_Processor.LoadPercentage   (tải nền trước/sau)",
+]
+ly_do = """ĐẠT. Tiêu chuẩn (07_xuat_kiem.md:176): mốc glb/vrm/web trên người thật, cổng trượt khi trung vị > 1,2 × mốc; điều kiện đóng lại đặt ở vòng mở lại: >= 5 lượt cổng LIÊN TIẾP đều đạt lúc 0 tiến trình cargo/rustc và CPU nền thấp, không nới ngưỡng.
+Tự đo (người kiểm): 5/5 lượt cổng liên tiếp ĐẠT, mã thoát 0: 8,88 / 8,80 / 8,79 / 8,78 / 8,80 s. Tải nền: 01:07:49 cargo/rustc = 0, CPU 5 %; 01:07:52 0 / 1 %; sau 5 lượt 01:08:54 0 / 10 % (nền có LDPlayer/adb, trình duyệt, không tắt). Số ms (xuong-kiem do, 2 lần ngay sau): glb trung vị 5,6 / 5,5 ms (p90 6,1 / 5,8), vrm 11,1 / 10,9 ms (p90 12,9 / 11,6), web 11,2 / 11,2 ms (p90 11,4 / 12,3): cả ba dat=true, dưới ngưỡng 16,68 / 19,92 / 22,92.
+Tác giả (không dùng thay số của kiểm, chỉ cộng thêm): 5/5 lượt đạt 00:29–00:30 (scratchpad may_ranh_1214\\kiem32\\), glb 5,4 / vrm 10,8 / web 11,4 ms: khớp số người kiểm. Tổng 10/10 lượt đạt lúc máy rảnh.
+Ba cổng tiêu chuẩn cứng XUAT-2.11 / 3.8 / 5.5 (miền xuat, tầng nhanh) đều ĐẠT trong lượt cổng tổng tầng nhanh của người kiểm 2026-12-14 01:09 (kiem/ra_tong/20261214_010928: miền xuat 0 cổng trượt).
+GIỚI HẠN: kết luận chỉ đúng cho máy rảnh (0 cargo/rustc, CPU nền <= ~10 %). Lúc máy bận (CPU nền ~96 %) đã từng có lượt vrm 23,1 ms trượt; vrm p90 lúc bận từng tới 24,5 ms."""
+loi_chan = []
+loi_khong_chan = [
+  "Số đạt phụ thuộc tải nền (vrm 23,1 ms lúc CPU nền ~96 %): chạy cổng KIEM-3.2 khi máy bận có thể đỏ oan; nên luôn ghi tải nền kèm kết quả.",
+  "Mốc không gắn phiên bản bộ xuất (đã nêu từ vòng 3, vẫn còn).",
+  "Bài vrm vẫn chạy cả ca nguoi_phu trong cùng test (đã nêu từ vòng 3, vẫn còn).",
+]
+ghi_chu = [
+  "Gỡ dòng bo_theo_loi_nguoi_dung và đổi bảng [vong_bo] thành [lich_su_bo] (nội dung giữ nguyên làm dấu vết), theo tiêu chuẩn đã đạt; miền đã mở lại từ 2026-12-12 ~23:15 theo lời người dùng qua điều phối.",
+  "Vòng 3 (top-level cũ) chuyển vào bảng [vong3] + [vong3.so_do], nguyên văn; vòng 2 vẫn ở dạng chú thích; bản trước khi sửa sao ở scratchpad kiem_cong_1214\\truoc\\KIEM-3.2.toml.",
+  "Exe dùng: target/debug/xuong-kiem.exe (sửa lúc 2026-12-12 11:18); cổng gọi cargo run -p xuong-kiem nên bài đo chạy test --release qua lay_do.py như thiết kế.",
+]
+
+[so_do]
+cong_5_luot = "8.8817 / 8.8001 / 8.7895 / 8.7831 / 8.8040 s; trang_thai dat; ma_thoat 0 (5/5)"
+tai_nen = "trước 01:07:49 cargo/rustc 0, CPU 5 %; 01:07:52 0 / 1 %; sau 01:08:54 0 / 10 %"
+do_lan_1 = 'glb {"dat":true,"moc":0.0139,"p90":0.0061,"trung_vi":0.0056}; vrm {"dat":true,"moc":0.0166,"p90":0.0129,"trung_vi":0.0111}; web {"dat":true,"moc":0.0191,"p90":0.0114,"trung_vi":0.0112}'
+do_lan_2 = 'glb {"dat":true,"p90":0.0058,"trung_vi":0.0055}; vrm {"dat":true,"p90":0.0116,"trung_vi":0.0109}; web {"dat":true,"p90":0.0123,"trung_vi":0.0112}'
+nguong_ms = "glb 16,68; vrm 19,92; web 22,92 (1,2 × mốc, không đổi)"
+tac_gia_5_luot = "5/5 đạt 00:29–00:30; glb 5,4 / vrm 10,8 / web 11,4 ms (không phải số của người kiểm)"
+gioi_han_may_ban = "CPU nền ~96 %: từng có lượt vrm 23,1 ms (trượt); p90 vrm lúc bận tới 24,5 ms"
+
+[vong3]
+# ==== VÒNG 3 + mở lại 2026-12-13 (top-level cũ, nguyên văn; dòng bo_theo_loi_nguoi_dung đã gỡ ở vòng 4) ====
+ket_luan = "truot"
+# ==== VÒNG MỞ LẠI 2026-12-13 (mới ở đầu; chi tiết ở bảng [mo_lai_2026_12_13] bên dưới; các vòng cũ giữ nguyên) ====
+vong_mo_lai = "vòng mở lại 2026-12-13: ket_luan VẪN trượt (cổng 5/6, chưa ổn định); cải thiện thật; điều kiện đo lại ở bảng [mo_lai_2026_12_13]"
+vong = 3
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả) — vòng 3: ghi số đo thật + phân tích tĩnh; KHÔNG chạy lại cổng, KHÔNG đo release từng bước (chưa được phép)"
+file_muc = ["kiem/do/xuat.toml (26 dòng)", "kiem/do/moc.json (40 dòng)", "kiem/do/lay_do.py (30 dòng)", "crates/xuong-vrm/tests/tu_the_t_nguoi.rs (123 dòng)"]
+chat_luong = "Hạ tầng đo vẫn tốt: lay_do.py thoát 1 khi test đỏ/không thấy số, nên cổng trượt là trượt thật chứ không phải lỗi công cụ; glb và web đạt trong CÙNG lượt nên không phải máy bận. Điểm yếu: mốc vrm 0,0166 s ghi lúc BoXuatVrm::xuat CHƯA cắt da 4 xương (xem ly_do) nên mốc đã cũ so với bộ xuất hiện tại; moc.json không ghi 'phiên bản bộ xuất' nên không phát hiện được mốc cũ."
+lenh = [
+  'target/debug/xuong-kiem.exe cong --muc KIEM-3.2   (cổng chạy: `xuong-kiem do kiem/do/xuat.toml`; trượt mã thoát 1 — số liệu thô ở scratchpad kiem_v10/KIEM-3.2.json)',
+  'python -I kiem/do/lay_do.py xuong-vrm tu_the_t_nguoi nguoi_that_ghi_vrm_doc_lai nguoi_k8_vrm_ghi_ms   (chạy riêng 3 lần: 45,8 / 45,8 / 48,9 ms)',
+  "python -c \"import tomllib; tomllib.loads(open(0,encoding='utf-8').read())\" < kiem/bien_ban/KIEM-3.2.toml   (kiểm biên bản này parse được)",
+  'target/debug/xuong-kiem.exe bien-ban --gon   (lệnh đọc)',
+]
+ly_do = """TRƯỢT. Số đo thật ngày 2026-12-12 (bản release, người thật nguoi_k8 36 030 đỉnh 54 xương, 1 khởi động + 5 lượt): bài vrm_ghi_nguoi_k8 trung vị 0,045 s (p90 0,0554) so mốc 0,0166 s × 1,2 = 0,0199 s → chậm khoảng 2,7 lần, ổn định (ba lần chạy riêng 45,8 / 45,8 / 48,9 ms; trước đó cổng trượt 2 lần khi chạy lại riêng — 27 s và 34 s — và 1 lần trong cổng tổng, 556 s, lúc máy bận). Cùng lượt: glb_ghi_nguoi_k8 0,0155 s (p90 0,0165, mốc 0,0139 → ngưỡng 0,01668) ĐẠT; web_xuat_nguoi_k8 0,0201 s (p90 0,029, mốc 0,0191 → ngưỡng 0,02292) ĐẠT. Hai bài còn lại đạt trong cùng lượt nên đây KHÔNG phải nhiễu máy.
+NGUYÊN NHÂN: CHƯA xác nhận bằng đo, vì chưa được phép đo bản release từng bước của xuong-vrm. Phân tích TĨNH (chi tiết ở ke_hoach/bao_cao/xuat_kiem.md, mục 'KIEM-3.2 — phân tích tĩnh'): mốc 0,0166 s ghi vào moc.json/xuat.toml lúc 2026-12-11 18:53 (mtime), TRƯỚC khi XUAT-3.8 vòng 3 (cùng ngày, sau 19:34 theo mtime lib.rs/tests) thêm bước LUÔN cắt da còn 4 xương/đỉnh bằng xuong_da::cat_k::cat_k (bo_vrm.rs:50-56, cat_xuong.rs:22-26). Biên bản XUAT-3.8 vòng 3 đã tự đo bước đó: nguoi_k8 38,6 ms (người phụ 16 → ~300 ms) — khớp 45 ms hôm nay. nguoi_k8 có 77 đỉnh > 4 xương; thuật toán cat_k là giải bậc hai minimax cho từng hàng (256 mẫu × 7 điểm dò × 40 vòng, mau.rs / qp.rs), chia ~5 hàng/luồng: ước ~30 ms chịu thêm. Hai bước mới của 12-12 (kiem_xuong_phu, dat_xuong_phu) là O(số xương) và là no-op với nguoi_k8 (0 xương phụ) nên không đáng kể.
+Không đổi mốc, không nới ngưỡng. Hai lối đóng mục (quyết định của điều phối/người dùng, không phải của kiểm): (1) tăng tốc cat_k / bớt sao chép (miền DA + xuong-vrm) rồi đo lại; (2) nếu chấp nhận chi phí tính năng 'VRM luôn 4 xương', ghi lại mốc mới có lý do rõ ràng và đo sau khi có cho phép."""
+
+loi_chan = [
+  "KIEM-3.2: vrm_ghi_nguoi_k8 trung vị 0,045 s > 1,2 × mốc 0,0166 s (= 0,0199 s), lặp lại ổn định; nguyên nhân chưa xác nhận bằng đo (chưa được phép đo release từng bước).",
+]
+loi_khong_chan = [
+  "Mốc không gắn với phiên bản bộ xuất: đổi nội dung BoXuatVrm::xuat (cắt 4 xương, XUAT-3.8 vòng 3) không làm mốc bị đánh dấu cũ; nên ghi 'sau vòng nào của XUAT-3.8' vào moc.json.",
+  "Bài đo cộng cả ca nguoi_phu trong cùng test (nguoi_that_ghi_vrm_doc_lai chạy 2 ca, ~300 ms cho ca phụ) nhưng chỉ lấy dòng DO nguoi_k8_vrm_ghi_ms; nên tách test để bài đo chỉ chạy một ca, và kèm DO từng bước (cắt / chữ T / glb / gắn).",
+]
+ghi_chu = [
+  "Vòng 2 (2026-12-11) ghi ĐẠT là đúng với bộ xuất lúc đó; vòng này TRƯỢT vì bộ xuất đã đổi, không phải vì vòng 2 sai.",
+  "Phạm vi bài đo `vrm_ghi_nguoi_k8` hiện tại: một lần BoXuatVrm::xuat trên nguoi_k8 đầy đủ (cắt 4 xương, chữ T, glb k=4, gắn VRMC_vrm), tính từ test, không gồm khởi động cargo.",
+]
+
+[mo_lai_2026_12_13]
+ngay = "2026-12-13"
+boi_canh = "Miền mở lại ~23:15 ngày 2026-12-12 theo lời người dùng (qua điều phối): \"làm thôi\". Ngưỡng glb ≤ 16,68 ms, vrm ≤ 19,92, web ≤ 22,92; KHÔNG đổi mốc, ngưỡng, cách chấm (kiem/do/xuat.toml, moc.json, lay_do.py còn nguyên mtime 12-11)."
+ket_luan_vong = "TRƯỢT GIỮ NGUYÊN (ket_luan = truot). Cải thiện thật: vrm -30 %, glb -43 %, web -25..35 %. Cổng đạt 5/6 lượt ở đợt 2, chưa đạt ổn định vì vrm sát ngưỡng và máy có tải nền. Dòng bo_theo_loi_nguoi_dung và [vong_bo] giữ nguyên."
+truoc = "6 lượt hợp lệ 2026-12-12 (scratchpad do_lai2\\kiem32\\): vrm 25,5–29,3 ms trượt 6/6; glb 15,7–17,1 đạt 3/6; web 20,5–25,9 đạt 4/6."
+dot_1 = "Tối ưu VRM: cắt da chạy luồng riêng song song ghi GLB, vá JOINTS_0/WEIGHTS_0; sửa crates/xuong-vrm/src/{bo_vrm,bo_vrm_gan,tu_the_t,tu_the_t_luoi}.rs. 6 lượt cổng 2026-12-13 06:35–06:37, 0 tiến trình cargo/rustc trước/sau (scratchpad vrm_toi_uu\\sau_1213\\luot1..6.json, log.txt): cổng đạt 3/6; 3 lượt trượt có số: glb 15,8 / 17,7 / 19,5; vrm 20,0 / 19,2 / 18,9; web 22,8 / 24,6 / 22,8 ms."
+dot_2 = "Tối ưu ghi GLB dùng chung: ghi thẳng vào BIN, đặt trước dung lượng, dong_goi_lai, gộp cắt da + đóng bảng, đóng gói da luồng riêng khi ≥ 32 768 ô; 13 tệp trong xuong-glb, xuong-xuat, xuong-xuat-web, xuong-vrm (danh sách và số từng lượt ở scratchpad glb_toi_uu\\sau\\luot1..6.json, do1.txt, do2.txt, tien_trinh.txt; cột ma= trong tien_trinh.txt sai do lỗi script, mã thoát thật đọc ở ma_thoat trong JSON). 6 lượt cổng, 0 tiến trình cargo/rustc, CPU nền 51–96 % (LDPlayer + python của app khác, không ai được tắt): cổng đạt 5/6; lượt 5 trượt: glb 8,9, vrm 23,1, web 18,7 ms (CPU nền 96 %). Hai lần đo riêng (xuong-kiem do, không phải lệnh cổng): glb 9,0 / 9,1; vrm 18,2 / 18,4 (p90 tới 24,5); web 15,1 / 15,8 ms."
+kiem_doc_lap = "2026-12-13 sau 22:50: mã ĐÚNG, không lỗi chặn. Trùng byte chứng minh độc lập theo 2 nguồn (mã cũ trước cả hai đợt dựng lại trong nháp; exe phát hành cũ target-phat-hanh\\release\\xuong.exe dựng 12-12 10:58): 203 tệp đầu ra, 201 trùng byte (GLB 11 ca × Thua/Dac/Bo × K; web; VRM; 18 ca lỗi GLB câu lỗi trùng); 2 tệp khác là ca lỗi vrm_*_xuongsai chỉ khác CÂU CHỮ lỗi (\"da.xuong: chỉ số 60000 vượt giới hạn (phải < 54)\" → \"da: chỉ số xương 60000 ≥ số xương 54\"; vẫn DauVaoSai; bo_vrm.rs:62, :76); exe cũ vs mới 6/6 trùng; 2 lượt mỗi bên không dao động; test xuong-vrm 56 qua, xuong-kiem-vrm 77 qua; kiem-vrm 0 lỗi 0 cảnh báo; không unsafe; tệp dài nhất 218 dòng. Người kiểm KHÔNG đo lại tốc độ (máy bận). Nhận xét: đa luồng chỉ lợi khi còn lõi trống; vrm trung vị 18,2–18,4 chỉ dư ~8 % dưới ngưỡng, số đạt phụ thuộc máy rảnh. Nháp người kiểm: scratchpad kiem_vrm_1213\\."
+dieu_kien_do_lai = "Đạt khi có >= 5 lượt cổng LIÊN TIẾP đều đạt lúc 0 tiến trình cargo/rustc và CPU nền thấp; ghi tải nền từng lượt. Không nới ngưỡng."
+ton = [
+  "Câu chữ lỗi da hỏng đổi (mức thấp, vẫn DauVaoSai).",
+  "Muốn dư thêm cần tối ưu dựng chữ T/sao nhân vật trong xuong-vrm hoặc cat_k (miền Da).",
+]
+
+[vong3.so_do]
+vrm_ghi_nguoi_k8 = '{"dat":false,"moc":0.0166,"p90":0.0554,"so_lan":5,"ten":"vrm_ghi_nguoi_k8","trung_vi":0.045}'
+glb_ghi_nguoi_k8 = '{"dat":true,"moc":0.0139,"p90":0.0165,"so_lan":5,"ten":"glb_ghi_nguoi_k8","trung_vi":0.0155}'
+web_xuat_nguoi_k8 = '{"dat":true,"moc":0.0191,"p90":0.029,"so_lan":5,"ten":"web_xuat_nguoi_k8","trung_vi":0.0201}'
+vrm_chay_rieng_ms = "45.8 / 45.8 / 48.9"
+nguong_vrm_giay = "0.0199 (= 0.0166 × 1.2); chậm ~2,7 lần"
+ma_thoat = 1
+lan_truot_truoc = "2 lần chạy lại riêng (27 s, 34 s), 1 lần trong cổng tổng (556 s, máy bận)"
+nguyen_nhan = "CHƯA xác nhận (chưa được phép đo release từng bước); nghi mạnh nhất: xuong_da::cat_k trong cat_da_vrm (xem xuat_kiem.md)"
+mon_cu_ghi_ngay = "mốc 2026-12-11 18:53 (mtime moc.json/xuat.toml); cat 4 xương thêm sau đó (XUAT-3.8 vòng 3: nguoi_k8 38,6 ms)"
+
+# ==== VONG 2 (giu lai nguyen van, dang chu thich) ====
+# id = "KIEM-3.2"
+# ket_luan = "dat"
+# vong = 2
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# file_muc = ["kiem/do/xuat.toml (26 dòng)", "kiem/do/moc.json (40 dòng)", "kiem/do/lay_do.py (30 dòng)"]
+# chat_luong = "Hạ tầng đo tốt: lay_do.py chạy test --release, lấy dòng 'DO <ten>=<số>', thoát 1 khi test đỏ hoặc không thấy số (không đạt giả); xuat.toml ghi rõ nguồn mốc, nay cả 3 bài đều trên NGƯỜI THẬT nguoi_k8 (glb/vrm/web) và so_lan = 5. Còn yếu: mốc 14–19 ms rất gần nhiễu máy (ngưỡng 1,2×) và moc.json lặp với xuat.toml (xuong-kiem chỉ đọc xuat.toml)."
+# lenh = [
+#   'target/debug/xuong-kiem.exe do kiem/do/xuat.toml --goc .   (cwd xuong/; 3 bài × (1 khởi động + 5 lần), cargo test --release qua lay_do.py)',
+#   'target/debug/xuong-kiem.exe do <bản sao xuat.toml với moc = 0.001 cho bài glb> --goc .   (thử phá)',
+#   'target/debug/xuong-kiem.exe cong --mien kiem --goc .   (cổng KIEM-3.2); cong --mien xuat (cổng XUAT-2.11 ghi_ms, XUAT-3.8 nguoi_ghi_ms, XUAT-5.5 nguoi_ms/nguoi_mb)',
+#   'đọc kiem/do/xuat.toml, moc.json, lay_do.py và tests/rut_nguoi_that.rs, tests/tu_the_t_nguoi.rs, xuong-xuat/tests/bo_glb.rs (xác nhận 3 bài đo người thật)',
+# ]
+# ly_do = """ĐẠT. Vòng 1 trượt vì mốc vrm (1,5 ms) và web (0,54 ms) đo trên dữ liệu GIẢ. Vòng 2: cả ba bài là người thật nguoi_k8 (36030 đỉnh, 54 xương): glb → test xuong-xuat bo_glb::thoi_gian_ghi_nguoi_that (DO ghi_ms_nguoi_k8), vrm → xuong-vrm tu_the_t_nguoi::nguoi_that_ghi_vrm_doc_lai (DO nguoi_k8_vrm_ghi_ms), web → xuong-xuat-web rut_nguoi_that::nguoi_k8_lech_luoi (DO xuat_web_that_ms); moc.json 'du_lieu' ghi người thật cho cả ba.
+# Tự đo: `xuong-kiem do kiem/do/xuat.toml` mã thoát 0, ba dòng JSON dat=true: glb_ghi_nguoi_k8 trung vị 0,0141 s (p90 0,0145; mốc 0,0139 → ngưỡng 1,2× = 0,01668), vrm_ghi_nguoi_k8 0,0165 (p90 0,017; mốc 0,0166), web_xuat_nguoi_k8 0,019 (p90 0,0229; mốc 0,0191); chạy lần hai (bản sao dùng cho thử phá): 0,0138/0,0168/0,0193 — tất cả < 1,2× mốc. Cổng = mục 2.11/3.8/5.5 đều ĐẠT trong lượt cong --mien xuat: XUAT-2.11 [ghi_ms] 14,1 ≤ 300; XUAT-3.8 [nguoi_ghi_ms] 22,2 ≤ 400; XUAT-5.5 [nguoi_ms] 24,2 ≤ 1500 và [nguoi_mb] 2,649 ≤ 6. Cổng KIEM-3.2 (cong --mien kiem) ĐẠT (8,12 s). Thử phá: bản sao xuat.toml với moc = 0,001 cho bài glb → dat=false (trung vị 0,0138 s), mã thoát 1 → cơ chế 'trượt khi trung vị > 1,2× mốc' hoạt động.
+# Phụ thuộc XUAT-2.11 đã có biên bản dat (vòng 1)."""
+# loi_chan = []
+# loi_khong_chan = [
+#   "Mốc 14–19 ms với ngưỡng 1,2× (≈ 2–4 ms biên) rất dễ đỏ/xanh ngẫu nhiên khi máy tải; vòng này p90 web chạm 0,0229 s (bằng đúng ngưỡng 0,0229) dù trung vị 0,019. Nên đặt sàn tuyệt đối (ví dụ max(mốc × 1,2, mốc + 5 ms)) và đo lại lúc máy rảnh.",
+#   "moc.json không được xuong-kiem đọc (mốc nằm lặp trong xuat.toml) — hai nơi có thể lệch nhau (hiện khớp: 0,0139 / 0,0166 / 0,0191).",
+#   "Cổng KIEM-3.2 trong kiem/cong/kiem.toml chỉ chạy `xuong-kiem do` (ma_thoat) — đạt cổng không có nghĩa tiêu chuẩn cứng 2.11/3.8/5.5 đạt, nhưng chính các cổng đó nằm trong xuat.toml và đều ĐẠT.",
+# ]
+# ghi_chu = [
+#   "Chạy lay_do.py qua cargo trực tiếp (không qua cargo_xh.sh) theo thiết kế bài đo; chỉ -p từng crate, --offline.",
+#   "Số đo web 24,2 ms (cổng) và 0,019 s (bài đo) khác nhau chỉ vì lần chạy khác nhau trên máy tải.",
+# ]
+#
+# [so_do]
+# glb_ghi_nguoi_k8 = '{"dat":true,"moc":0.0139,"p90":0.0145,"so_lan":5,"ten":"glb_ghi_nguoi_k8","trung_vi":0.0141}'
+# vrm_ghi_nguoi_k8 = '{"dat":true,"moc":0.0166,"p90":0.017,"so_lan":5,"ten":"vrm_ghi_nguoi_k8","trung_vi":0.0165}'
+# web_xuat_nguoi_k8 = '{"dat":true,"moc":0.0191,"p90":0.0229,"so_lan":5,"ten":"web_xuat_nguoi_k8","trung_vi":0.019}'
+# ma_thoat = 0
+# thu_pha = 'moc=0.001 (glb): {"dat":false,"moc":0.001,"p90":0.0145,"so_lan":5,"ten":"glb_ghi_nguoi_k8","trung_vi":0.0138}; mã thoát 1'
+# du_lieu_nguoi_that = "glb có; vrm có; web có (cả ba nguoi_k8)"
+# cong_2_11_3_8_5_5 = "XUAT-2.11 ghi_ms 14.1 ≤ 300; XUAT-3.8 nguoi_ghi_ms 22.2 ≤ 400; XUAT-5.5 nguoi_ms 24.2 ≤ 1500, nguoi_mb 2.649 ≤ 6 — đều ĐẠT"
+
+[lich_su_bo]
+ngay = "2026-12-12"
+loi_nguoi_dung = "vậy tập trung làm da thôi, mấy cái kia bỏ qua"
+nguon_loi = "đến qua phiên điều phối (không phải lời trực tiếp vào phiên này), trả lời danh sách 4 nhóm mục còn trượt: Da; Tốc độ (KIEM-3.2/DA-1.9/TOC-2.7/TOC-3.8); Xếp bộ test (KIEM-4.2); Quần áo (VAI-2.6/3.4/3.5/3.6)"
+nguong = "không đổi"
+ghi_chu = "mục KHÔNG đạt; cổng giữ nguyên cách chấm, đỏ thì để đỏ; ket_luan các vòng cũ giữ nguyên"
+cong_6_luot_hop_le = "cổng KIEM-3.2 TRƯỢT ở cả 6/6 lượt hợp lệ (2,4,5,6,7,8), mã thoát 1; phép vrm trượt 6/6, glb đạt 3/6, web đạt 4/6"
+
+[lich_su_bo.so_do_moi_nhat]
+nguon = "scratchpad\\do_lai2\\kiem32\\ (log.txt, luot0..9.json, KET_QUA.md) và scratchpad\\do_lai\\cat_k.log"
+ket_qua = "6/10 lượt hợp lệ (tiến trình ≤ 4 trước và sau): 2,4,5,6,7,8; KIEM-3.2 trượt ổn định ở phép vrm"
+tom_tat_luot_hop_le = "Trên 6 lượt hợp lệ (2,4,5,6,7,8): glb: min 15,7, khoảng 15,7–17,1 ms, đạt 3/6; vrm: min 25,5, khoảng 25,5–29,3 ms, đạt 0/6; web: min 20,5, khoảng 20,5–25,9 ms, đạt 4/6. Mốc glb 13,9 / vrm 16,6 / web 19,1 ms, ngưỡng 1,2× = 16,68 / 19,92 / 22,92 ms. Phép trượt ổn định: vrm (6/6 lượt, min 25,5 ms = +28% trên ngưỡng, +54% trên mốc); glb và web dao động sát ngưỡng. Tất cả 10 lượt mã thoát 1. Giả thuyết (CHƯA kiểm chứng bằng đo): mốc vrm ghi 12-11 18:53 trước khi bộ xuất thêm cắt 4 xương (cat_k)."
+cat_k_trung_bit = "4/4 test kiem_cat_k_bit của xuong-da qua (454 s, debug); log scratchpad\\do_lai\\cat_k.log"
+luot = [
+  "luot 0: giờ 16:58:04..16:59:48; tiến trình cargo/rustc 11→8; hợp lệ=không; mã thoát 1; glb trung vị 16,7 ms (trượt); vrm trung vị 26,2 ms (trượt); web trung vị 23,9 ms (trượt)",
+  "luot 1: giờ 17:00:28..17:00:40; tiến trình cargo/rustc 4→7; hợp lệ=không; mã thoát 1; glb trung vị 15,1 ms (đạt); vrm trung vị 25,2 ms (trượt); web trung vị 21,8 ms (đạt)",
+  "luot 2: giờ 17:01:00..17:01:29; tiến trình cargo/rustc 4→4; hợp lệ=có; mã thoát 1; glb trung vị 15,7 ms (đạt); vrm trung vị 25,5 ms (trượt); web trung vị 21,5 ms (đạt)",
+  "luot 3: giờ 17:01:29..17:02:00; tiến trình cargo/rustc 4→6; hợp lệ=không; mã thoát 1; glb trung vị 16,0 ms (đạt); vrm trung vị 29,1 ms (trượt); web trung vị 23,7 ms (trượt)",
+  "luot 4: giờ 17:41:24..17:42:10; tiến trình cargo/rustc 0→4; hợp lệ=có; mã thoát 1; glb trung vị 16,9 ms (trượt); vrm trung vị 26,5 ms (trượt); web trung vị 24,5 ms (trượt)",
+  "luot 5: giờ 17:42:10..17:42:23; tiến trình cargo/rustc 4→4; hợp lệ=có; mã thoát 1; glb trung vị 16,5 ms (đạt); vrm trung vị 27,3 ms (trượt); web trung vị 25,9 ms (trượt)",
+  "luot 6: giờ 17:42:23..17:42:35; tiến trình cargo/rustc 4→4; hợp lệ=có; mã thoát 1; glb trung vị 15,8 ms (đạt); vrm trung vị 29,3 ms (trượt); web trung vị 21,1 ms (đạt)",
+  "luot 7: giờ 17:42:35..17:43:06; tiến trình cargo/rustc 4→4; hợp lệ=có; mã thoát 1; glb trung vị 16,7 ms (trượt); vrm trung vị 28,3 ms (trượt); web trung vị 20,5 ms (đạt)",
+  "luot 8: giờ 17:43:06..17:43:39; tiến trình cargo/rustc 4→4; hợp lệ=có; mã thoát 1; glb trung vị 17,1 ms (trượt); vrm trung vị 27,9 ms (trượt); web trung vị 22,6 ms (đạt)",
+  "luot 9: giờ 17:43:39..17:43:51; tiến trình cargo/rustc 4→6; hợp lệ=không; mã thoát 1; glb trung vị 16,8 ms (trượt); vrm trung vị 27,8 ms (trượt); web trung vị 24,0 ms (trượt)",
+]
+
+[bo_sung_2026_12_14]
+nguon = "người kiểm độc lập 2026-12-14 ~10:20 (kiểm lượt tầng nhanh 09:56), tự đọc tệp đo thô; không phải tác giả tự chấm"
+ket_luan_khong_doi = "dat (ket_luan ở trên giữ nguyên; mốc, ngưỡng 1,2× không đổi)"
+boi_canh = "Đo lại sau khi sinh lại đáp án vang/xuat (TAY_NGOAI 9°, 2026-12-14 09:23). Đáp án chỉ đổi mảng hoạt ảnh; bài đo glb/vrm/web vẫn ghi người thật nguoi_k8."
+lan_may_ban = "09:30:57 (người kiểm sinh lại, chạy thẳng xuong-kiem do kiem/do/xuat.toml lúc máy bận, CPU ~82 %, 4-8 cargo): glb trung vị 5,6 ms đạt; vrm trung vị 28,1 ms (p90 155,8 ms) > 19,92 TRƯỢT; web 13,3 ms đạt. Tệp: scratchpad\\kiem_sinh_lai_1214\\do_k32.txt. Lần này máy bận nên không dùng làm số chấm."
+cong_3_lan = "10:05:02 / 10:05:14 / 10:05:25 (tác giả, ngay sau lượt tầng nhanh, 0 cargo/rustc trước và sau, CPU 3-12 %): cổng KIEM-3.2 đạt 3/3, 8,93 / 8,98 / 8,92 s, mã 0. Tệp: scratchpad\\tang_nhanh_1214e\\k32_cong_1..3.json, k32_log.txt"
+do_3_lan = "xuong-kiem do kiem/do/xuat.toml 3 lần (cùng đợt, 0 cargo/rustc, CPU 8-13 %): glb trung vị 5,6 / 5,7 / 5,7 ms; vrm 10,9 / 11,1 / 10,9 ms (p90 12,0 / 13,3 / 11,8); web 11,4 / 11,3 / 11,5 ms; cả ba dat=true mọi lần. Tệp: scratchpad\\tang_nhanh_1214e\\k32_do_1..3.txt"
+cong_trong_luot = "lượt tầng nhanh 09:56 (kiem/ra_tong/20261214_095615): KIEM-3.2 đạt 9,30 s (cổng nhanh chậm nhất lượt, dưới ranh 10 s 0,7 s)"
+nhan_xet = "Người kiểm đọc lại 6 tệp thô: số khớp lời tác giả. Lúc máy rảnh số sau sinh lại trùng mức vòng 4 (vrm ~11 ms, ~56 % ngưỡng); lần 28,1 ms chỉ xảy ra lúc máy bận, như giới hạn đã ghi. Cổng 8,9-9,3 s sát ranh 10 s của tầng nhanh: máy bận có thể thành LỖI TẦNG (không nới ranh)."

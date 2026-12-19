@@ -1,0 +1,78 @@
+id = "NGUON-7.1-py"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "CHỈ phần Python của NGUON-7.1 (sinh_nguon_mat.py + _sinh_nguon_mat_*.py → xuong/vang/nguon/mat_*.npz, KHOA_MAT.md, nguon_tra_loi_mat.md). Phần Rust src/doc_mat.rs CHƯA có, chưa kiểm; NGUON-7.1 chưa được đánh xong."
+lenh = [
+  "md5sum xuong/vang/nguon/mat_* xuong/vang/nguon/KHOA_MAT.md   (trước khi chạy)",
+  "XUONG_VANG=<scratchpad>/k71/r1 python xuong/vang_py/sinh_nguon_mat.py   (cwd D:\\single-person-v4; env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4)",
+  "XUONG_VANG=<scratchpad>/k71/r2 python xuong/vang_py/sinh_nguon_mat.py   (lần 2)",
+  "python <scratchpad>/k71/audit.py   (runpy + audit hook 'open': file ghi/đọc, sys.modules bo_xuong/newcharmorph)",
+  "python <scratchpad>/k71/kiem.py   (numpy + scipy độc lập đọc thẳng CM/morphs/L3.npz, weights/rigify.npz, joints/rigify.npz, morphs/L1/Default.npy, faces.npy, antonia_e.npz, thu_vien_net/ra/truot1/mau.npz; băm lại tep_nguon)",
+]
+ly_do = "Dữ liệu golden ĐÚNG và tất định, mọi số đo đạt; trượt vì 2 lỗi truy nguồn/tài liệu (cùng loại đã làm LOI-3.3 trượt vòng 1). Hai lần chạy ra 5 npz + KHOA_MAT.md trùng md5 với nhau và với file thật; 1,4–1,6 s/lần (in 1,0–3,5 s); file lớn nhất 1,029 MB; file .py dài nhất 120 dòng; không nạp bo_xuong; chỉ ghi vào XUONG_VANG/nguon. Kiểm độc lập: 33 hình / 93 nhóm / 128 khớp / 48 mốc; delta L3 sau (x,z,−y) lệch 0,0; trọng số khớp Σ lệch 2,2e-16 (f64), 3,4e-8 (f32); 71 980 tam giác, mỗi tam giác thuộc đúng 1 nhóm; mốc nằm trên da đầu, cặp trái/phải đối xứng 0 mm (trừ mi_duoi_giua 3,1 mm). Lỗi: (1) KHOA_MAT.md nói tep_nguon gồm MỌI tệp dữ liệu đã đọc, nhưng CM/morphs/L1/Default.npy được đọc (doi_chieu_newcharmorph chặn đầu ra) mà không có trong tep_nguon; 7 module newcharmorph được nạp cũng không được băm. (2) KHOA_MAT.md ghi sai 'joints lưu không nén' — joints/rigify.npz thực tế nén deflate (compress_type 8)."
+loi = [
+  "Truy nguồn: _mo_ta.tep_nguon thiếu nhan_vat_A/charmorph/tai/CharMorph/data/characters/Antonia/morphs/L1/Default.npy (đọc trong _sinh_nguon_mat_doc.doi_chieu_newcharmorph, kết quả quyết định script có ghi golden hay không) và các module newcharmorph đã nạp nhưng không băm: newcharmorph/__init__, kieu, nap/__init__, nap/nap, nap/_lech, nap/bang_rigify, nap/ten_morph (chỉ doc_tho.py, xuong.py được băm). Hoặc thêm vào tep_nguon (nên lấy tự động từ sys.modules như sinh_loi.py), hoặc sửa câu 'MỌI tệp dữ liệu đã đọc' trong KHOA_MAT.md.",
+  "KHOA_MAT.md (_sinh_nguon_mat_khoa_doc.py) dòng 'Tệp L3 và joints lưu không nén; weights nén deflate' SAI: L3.npz không nén (0), weights/rigify.npz và joints/rigify.npz đều deflate (8). Nên ghi luôn: mau.npz deflate, antonia_e.npz không nén.",
+]
+ghi_chu = """
+- Đối chiếu nguon_tra_loi_mat.md với mat_gui_nguon.md (5 yêu cầu): #1 L3 CÓ, #2 93 nhóm CÓ, #3 khớp CÓ (đọc từ antonia_e
+  thay vì joints/rigify.npz — đã nói rõ; người kiểm xác nhận cùng tên/chỉ số đỉnh, trọng số antonia_e = joints thô đã
+  chuẩn hoá, vị trí lệch 0), #4 vật liệu TẠM (SUY RA), #5 48 mốc CÓ. Trả lời trung thực; các số trong bảng (25 933 /
+  514×2 / 209×2 / 4 149 / 3 926 / 576 đỉnh; 64 thiếu đầu, suy 51, còn 13; 0 ô trọng số 0) khớp số người kiểm đo.
+- 'Vật liệu là bản suy' được nêu rõ ở KHOA_MAT.md: hàng (d), đoạn 'Cách suy vật liệu', khoá ra.nguon="suy", ghi chú
+  mat_vat_lieu. Phần '13 xương đầu chuỗi chưa có đầu' được nêu ở đoạn 'Khớp đầu xương thiếu' + dòng tóm tắt mat_khop
+  ('còn 13'), nhưng 13 TÊN chỉ có trong nguon_tra_loi_mat.md — nên chép sang KHOA_MAT.md.
+- 13 đầu chuỗi người kiểm đo: brow.T.L/R, cheek.B.L/R, chin, chin.L/R, jaw.L/R, lid.B.L/R, nose.L/R — trùng danh sách
+  tác giả; 51 đầu suy theo chuỗi số kiểm lại đúng 100 % (dau_suy_sai = 0).
+- Luật lọc nhóm đầu: tiền tố DEF-/MCH-/ORG- và gốc tên ∈ 14 gốc. Hợp lý, ra đúng 93 (brow 16, lid 16, ear 10, nose 9,
+  cheek 8, lip 8, forehead 6, jaw 5, chin 4, tongue 3, eye 2, pupil 2, teeth 2, temple 2). Nhóm bị loại gần ranh:
+  DEF-spine.004/.005 (cổ), DEF-spine.006 (head — loại ĐÚNG, đặc tả yêu cầu không gộp vào head), corrective_smooth_inv và
+  preserve_volume_inv (không tiền tố, nhóm mặt nạ modifier). Các gốc bị loại còn lại đều là thân/chi.
+- Mốc: y glTF 1,523–1,721 m (đỉnh đầu thân 1,749 m), z −0,131…+0,098, |x| ≤ 0,0855; mọi mốc thuộc mảnh 'da'; mốc giữa
+  |x| = 0; 14/15 cặp _t/_p đối xứng tuyệt đối, mi_duoi_giua lệch 3,1 mm theo x (0,17 mm y, 0,82 mm z) — do bắt đỉnh
+  ở mẫu (lech_bat_m 1,4 / 0,8 mm), không phải lỗi sinh golden; MAT-4.2 (±1 mm) nên biết. Bên _t có x > 0 = trái, đúng quy ước.
+- Vật liệu: 5 thành phần liên thông (34 584, 514, 514, 209, 209) — scipy độc lập khớp; tam = faces.npy tách [0,1,2],[0,2,3]
+  khớp tuyệt đối; mat_goc = k//2. Số tam giác/nhóm: da 51 862, cầu 1 024×2, mống 384×2, răng trên 8 296, răng dưới 7 856, lưỡi 1 150.
+- Chỗ KHOA_MAT.md còn thiếu cho người viết doc_mat.rs (không chặn): (a) nén của mau.npz/antonia_e.npz (xem lỗi 2);
+  (b) bảng mảnh → ô vật liệu (da 2, cầu 8, mống 1, răng/lưỡi 4) chỉ có trong npz, không có trong chữ; (c) joints/rigify.npz
+  thô có weights f8 CHƯA chuẩn hoá (Σ 1…22), cnt u1 — chỉ quan trọng nếu Rust đọc joints thô thay vì antonia_e;
+  (d) không nói Rust có phải sinh lại ds_xuong.* / dau_suy hay chỉ golden; (e) tên 13 đầu chuỗi (xem trên);
+  (f) moc_ten/khop_ten là <U (UTF-32LE) và meta là JSON vô hướng <U5626 — có nói dtype nhưng nên nói rõ cần giải mã.
+- mtime file thật không đổi (14:40:56) — lần chạy kiểm chỉ ghi vào scratchpad qua XUONG_VANG.
+"""
+
+[so_do]
+thoi_gian_that_s = [1.4, 1.6]
+thoi_gian_in_s = [1.0, 3.5]
+md5_lan1_lan2_that_trung = true
+md5 = { mat_l3 = "a267d8175fe8349063362d6927747729", mat_nhom = "b55fd32fe5bcbb81d2d05ad32226b2e4", mat_khop = "8184ee3835eec79fab94e7a23f84d84b", mat_vat_lieu = "bfb468ef0024a4a6e2bc03af6e28221e", mat_moc = "1ef145cd0289b4e783e3175c66d6be48", KHOA_MAT_md = "4087e9b9897546ed58928b59c533fc82" }
+kich_thuoc_MB = { mat_l3 = 0.555, mat_nhom = 0.265, mat_khop = 0.071, mat_vat_lieu = 1.029, mat_moc = 0.026 }
+dong_py_max = 120
+bo_xuong_nap = false
+tep_nguon_bam_lai = 57
+tep_nguon_lech_bam = 0
+tep_du_lieu_doc_khong_co_trong_tep_nguon = ["nhan_vat_A/charmorph/tai/CharMorph/data/characters/Antonia/morphs/L1/Default.npy"]
+so_hinh_l3 = 33
+so_nhom = 93
+so_nhom_tep = 183
+so_khop = 128
+so_xuong_khop = 96
+so_moc = 48
+l3_delta_doi_truc_lech = 0.0
+l3_delta_py_trung_bit = true
+nhom_trong_so_trung_bit = true
+khop_tong_lech = { f64 = 2.2e-16, f32 = 3.4e-8 }
+khop_vi_tri_lech = 0.0
+khop_tho_tong_min_max = [1.0, 22.0]
+khop_dau_chuoi_chua_co = 13
+khop_dau_suy_sai = 0
+so_tam = 71980
+tam_thuoc_dung_1_nhom = true
+thanh_phan = [34584, 514, 514, 209, 209]
+moc_vi_tri_lech = 0.0
+moc_y_gltf_m = [1.5226, 1.7212]
+moc_cap_lech_x_mm_max = 3.125
+moc_cap_lech_x_mm_ten = "mi_duoi_giua"
+nen_zip = { L3 = "stored", weights_rigify = "deflate", joints_rigify = "deflate", mau = "deflate", antonia_e = "stored" }

@@ -1,0 +1,55 @@
+GÓI MÀU QUẦNG NGỰC + LÔNG VÙNG KÍN — XONG (phiên "Charmorph tính năng và zero trust", 2026-12-16)
+
+Từ giờ phiên này NGỪNG sửa xuong-app / xuong-bang / xuong-ve cho tới khi có ghep_xong.txt.
+Mặc định TẮT cả hai (MucMau.nguc = 0.0, NgoaiHinh.long_mu = false). Đã kiểm bằng ảnh headless:
+mặc định trùng 0 điểm ảnh so với trước; bật mới thấy đổi.
+
+== TỆP ĐÃ SỬA / TẠO ==
+xuong-ve:
+- src/vl_da.rs            (dong_goi_da đóng gói vung_3; cờ vung_2 nay là t3.x>0, KHÔNG còn t2.w)
+- src/da.wgsl             (trộn vùng 3 theo uv.y)
+- src/vat_lieu.rs         (TỆP CHUNG: chỉ thêm trường vung_3 + Default)
+xuong-bang:
+- src/ngoai_hinh.rs       (MucMau.nguc, NgoaiHinh.mau_nguc/long_mu, NGUC_SAN, nguc_theo_da)
+- src/ngoai_hinh_bang.rs  (hàng "Ngực" sau "Môi"; ô tick "Lông vùng kín"; thanh "Tất cả" không đụng nguc)
+- tests/ngoai_hinh.rs     (TỆP CHUNG: thêm 1 test, không sửa test cũ)
+xuong-app:
+- src/ngoai_hinh.rs       (TỆP CHUNG: NgoaiHinhTep thêm trường serde(default); nhánh vat_lieu Da vung_3 + LongMu;
+                           sửa tron() t>=1 trả b, mau_dam chống chia 0; 2 test trong module thu; 205 dòng — quá mốc 200, dưới trần 300)
+- src/ghep/mat_mi.rs      (TỆP CHUNG: uv_than ghi mặt nạ quầng vào uv.y, chỉ đỉnh thuần da; BO_PHAN 9 phần tử, LongMu cuối)
+- src/ghep/mat_mi_soi.rs  (TỆP CHUNG: chỉ đổi DIEM/khung/BoSoi::moi thành pub)
+- src/ghep/xuat_mat.rs    (TỆP CHUNG: nhánh LongMu; uv.y không bị scale khi xuất, màu xuất không đổi)
+- src/ghep/mod.rs         (TỆP CHUNG: +2 dòng pub mod)
+- src/ghep/quang_nguc.rs  (MỚI: mặt nạ quầng, R=0,16×khoảng hai tâm; nap thêm khớp dau_xuong:spine.002/upper_arm.L+R/thigh.L+R, dung thiếu các khớp này sẽ trả lỗi)
+- src/ghep/long_mu.rs     (MỚI: 2400 sợi tất định, hình thang trước trung điểm hai khớp háng)
+- tests/quang_nguc_long_mu.rs (MỚI: 4 test ignored, cần Antonia thật, chạy --include-ignored)
+
+== TEST ==
+QUA:
+- cargo test -p xuong-ve: qua hết TRỪ vl_toc::toc_the_tat_dinh_va_ghi_anh (xem phần trả lại).
+- cargo test -p xuong-app --lib: 8/8.
+- cargo test -p xuong-app --test quang_nguc_long_mu -- --include-ignored: 4/4 (R_QUANG=0,16; đối xứng lệch ≤1,67e-6; sợi không chui da: gốc +0,55 mm, ngọn +2,85 mm).
+- cargo test -p xuong-bang (--no-fail-fast): 35 tệp, 0 đỏ.
+- Kiểm độc lập (agent riêng, đọc code + chụp headless 1000×800): 5/5 tuyên bố đúng.
+  Ảnh: scratchpad phiên (anh/nguc_*.png, mu_*.png). Bật nguc=1,0: 15 275 px đổi đúng vùng hai quầng; bật long_mu: 24 321 px đổi đúng hình tam giác ngược; mặc định: 0 px.
+
+KHÔNG CHẠY (của phiên khác, trả lại):
+- tests/lenh.rs, tests/do_lot.rs: lỗi biên dịch sẵn có (thiếu nhánh Lenh::DatDoLot; than_gian trùng) — của agent ĐỒ LÓT.
+- kiem_gd_* : không chạy theo thỏa thuận. Lưu ý kiem_gd_8_1 lệch 9,24% KHÔNG do da.wgsl (toàn bộ test ảnh chuẩn da của xuong-ve qua).
+- vl_toc::toc_the_tat_dinh_va_ghi_anh lệch ảnh chuẩn 4,297% (ngưỡng 0,5%) — thuộc tóc, trả phiên tóc.
+
+== CHƯA LÀM / CHƯA KIỂM ==
+- Xuất GLB CHƯA mang màu quầng (vat_lieu trong xuat_mat chỉ đọc vung_2; khi làm: thêm chiều y vào ảnh dải màu). Việc sau, không phải lỗi.
+- Byte GLB xuất ĐỔI so với trước (uv.y nay mang mặt nạ trên đỉnh da) nhưng màu nhìn thấy không đổi (ảnh dải các hàng giống nhau). Test ảnh GLB so byte (nếu có) sẽ lệch.
+- Lưới LongMu khi tắt vẫn được DỰNG mỗi lần tính lại tầng GanDa và tải lên bộ vẽ (chỉ không vẽ); ma_chon của vật tóc/vải đứng sau tăng thêm 1 — bên ghép lưu ý nếu có chỗ ghi cứng chỉ số.
+- Quầng nhìn hơi góc cạnh vì lưới ngực thưa (~58 đỉnh trong mặt nạ) — thẩm mỹ, không phải lỗi.
+- Test tạm kiem_doc_lap_chup.rs đã được chuyển ra khỏi cây mã (vào scratchpad phiên), tests/ sạch.
+
+== BỔ SUNG (cùng ngày, theo yêu cầu phiên ghép): LongMu tắt không còn gắn da / tải GPU ==
+- mat_mi.rs: thêm PhanMat::luoi_theo(vi_tri, phap, long_mu: bool); luoi() cũ gọi luoi_theo(.., true), chữ ký không đổi. Tắt → lưới thứ 9 RỖNG (0 đỉnh, dong: true), BO_PHAN vẫn 9, ma_chon không đổi.
+- ghep/da.rs (2 dòng): TangGanDa::tinh đọc du_an.ngoai_hinh.long_mu và gọi luoi_theo. (Tệp này ngoài danh sách nhả nhưng là "đoạn gọi" thực tế — 2 dòng, báo phiên ghép rồi.)
+- tests/quang_nguc_long_mu.rs: mở rộng test long_mu_tat_khong_ve_khong_xuat (tắt: 0 đỉnh; bật: 28.800 đỉnh, tất định; 8 lưới đầu không đổi).
+- Test: xuong-app --lib 8/8; quang_nguc_long_mu 4/4 --include-ignored. Tổng đỉnh tầng GanDa: tắt 65.973, bật 94.773 (chênh đúng 28.800). PhanMat.long_mu (BoSoi) vẫn dựng một lần lúc nạp — chỉ bỏ phần mỗi khung.
+- NHÁNH BẨN TẦNG ĐÃ ÁP (phiên ghép nhả ung_dung_lenh.rs cho gói): hàm chung danh_dau_long_mu(cu) trong ung_dung_lenh.rs (sau danh_dau_khac), gọi từ xu_ly (ngay sau danh_dau_lenh) và cuối danh_dau_khac → đổi ô tick, hoàn tác, làm lại đều bẩn GanDa ngay khi đứng yên; chỉ đổi màu/thanh khác thì không bẩn tầng nào (giữ kỳ vọng tests/tang.rs:86). Test mới long_mu_lam_ban_gan_da nối cuối tests/tang.rs (5 bước: bật/tắt/hoàn tác/làm lại bẩn GanDa, đổi mau_toc không bẩn).
+- Test sau khi áp: --test tang 8/8, --test lenh 4/4 (lỗi DatDoLot đã được phiên đồ lót sửa xong), --lib 8/8, --test quang_nguc_long_mu 4/4 --include-ignored. Sao lưu gốc ung_dung_lenh.rs ở scratchpad phiên (ung_dung_lenh.rs.bak). Chưa đo lại CPU ms — phiên ghép đo ở bản ghép.
+HẾT — phiên Charmorph ngừng sửa xuong-app/bang/ve từ đây.

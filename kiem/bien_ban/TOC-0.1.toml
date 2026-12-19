@@ -1,0 +1,35 @@
+id = "TOC-0.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-va-cham",
+  "chuong trinh do tam ngoai crate (scratchpad/do_toc): xorshift lap lai, canh vo huong, the tich, tong da",
+]
+
+[so_do]
+test_result_gia = "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s"
+file_dai_nhat_dong = 185   # src/gia.rs; moi file < 200
+xorshift_hai_lan_cung_day = true
+than_tru_so_dinh = 2050
+than_tru_so_tam_giac = 4096
+than_tru_so_xuong = 3
+canh_vo_huong = 6144
+canh_khong_dung_2_tam_giac = 0
+the_tich_co_dau_m3 = 0.024972   # duong; pi*r^2*h = 0.025133
+lech_tong_trong_so_da_max = 0.0
+hashmap_todo_unimplemented = 0
+phu_thuoc = ["xuong-kieu"]
+
+[ly_do]
+text = """
+kieu.rs chi pub use Cau/VienNang/HinhVaCham/BoVaCham tu xuong-kieu (khong dinh nghia lai), co VaChamTheGioi
+va trait TruongKc. gia.rs co 1 cau, 1 vien nang, than tru 2050 dinh gan 3 xuong (hong/nguc/dau), XorShift
+seed co dinh; test tu kiem lap lai, luoi kin (canh co huong 1 lan + canh nguoc), the tich duong, hang da
+tong 1 +- 1e-5. Du module muc 2: cau, vien_nang, the_gioi, luoi_bam, kc_luoi, suy_khung. lib.rs chi //! + pub mod.
+"""
+
+[ghi_chu]
+text = """
+VaChamTheGioi them truong `nhom: Vec<Vec<u32>>` (ngoai ban ke hoach) - hop ly, day_ra can nhom.
+Mot so than module (TOC-1.x) da duoc tac gia khac viet tiep trong luc kiem; khong anh huong ket luan khung.
+"""

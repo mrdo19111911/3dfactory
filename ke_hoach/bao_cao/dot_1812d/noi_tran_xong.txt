@@ -1,0 +1,9 @@
+Nối cờ chạm trần (V1) — agent "Nối-trần"
+Tệp đã sửa:
+- crates/xuong-app/src/ghep/chia_xuat.rs: ThongKeChia thêm `pub cham_tran: bool`; chia_nhan_vat điền = any(bang.cham_tran) trên các nguồn đã lập bảng; nhánh không chia được gì = false.
+- crates/xuong-app/src/ung_dung_xuat.rs: chu_chia(tk, false) → chu_chia(tk, tk.map_or(false, |t| t.cham_tran)); bỏ chú thích "false: chưa mang cờ" (đã thừa).
+- crates/xuong-app/src/ung_dung_xuat_nen.rs: 2 chỗ chu_chia đổi tương tự.
+Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812d_tach2/crates/xuong-app/src/...
+Kiểm: cargo check --offline --profile thu -p xuong-app --tests → Finished, không lỗi, không cảnh báo ở ba tệp.
+Không có literal ThongKeChia { ... } nào ở tệp khác (src/tests) — không phải sửa tệp nào khác.
+Không chạy test (theo luật lượt code).

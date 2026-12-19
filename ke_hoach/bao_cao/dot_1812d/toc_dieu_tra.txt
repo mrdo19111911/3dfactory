@@ -1,0 +1,56 @@
+TÓC — ĐIỀU TRA XUYÊN SAU D43 (2026-12-18). Mã day_nhanh/** ĐÃ TRẢ VỀ D43 (md5 trùng bản sao lưu toc_thu/xu_ly.D43_goc.rs);
+xuong-toc lần cuối: 60 qua / 0 trượt / 8 bỏ qua. Log + bản thử: ke_hoach/bao_cao/dot_1812d/toc_thu/, chẩn đoán _log/dot_1812d/toc_thu/*.diag.
+
+1. NGUYÊN NHÂN GỐC (có số)
+ a) Lò xo không biết va chạm (đẩy một chiều, chỉ sửa đầu ra) → điểm lò xo đi XUYÊN QUA tay/vai/đầu. Độ đẩy cần có (muon)
+    vì thế nhảy cóc: bỏ hẳn giới hạn, muon giảm tới 80 mm trong 1 khung (= SAU_MAX; nâng SAU_MAX lên 150 mm thì thành 150 mm),
+    đổi phía 750 lần (mọi khung, 140 ca). Ngay cả bài cổng TOC-3.6 (cúi chậm 60 khung): "không giới hạn" nhả 78,98 mm/khung.
+ b) D43 giữ độ đẩy CŨ (lưu theo thế giới) rồi cộng vào điểm lò xo MỚI. Khi muon = 0 (điểm đã ra ngoài, thường là phía bên kia)
+    thì vị trí giữ p + δ_cũ rơi vào thân. Phân loại các đỉnh nằm trong một phần đẩy > 3 mm ở 140 khung đo (phép hỏi kc của
+    chính bộ đẩy; đếm dư so với KcHop vì phần là lưới hở, nhưng tỉ lệ có nghĩa):
+      muon = 0, giữ δ cũ (G1+G2 gộp)          2951  (94,8 %)  — 100 % trong số đó: dùng muon thì ra ngoài
+      đảo hướng, giữ δ cũ thu dần (G3)         113  ( 3,6 %)
+      nhả dần theo hướng muon rơi vào phần khác (G1)  50 (1,6 %)
+      không giới hạn mà vẫn trong (G4)          32  (cả 32 ở mai_ngang; KcHop đo 0 → báo dư của phép hỏi)
+ c) Vì vậy với CHUYỂN ĐỘNG CÓ XUYÊN QUA, không bộ lọc đầu ra nào giữ được cả "nhả ≤ 3 mm + không đổi dấu" lẫn "0 xuyên":
+    hai điều kiện mâu thuẫn ở đúng những đỉnh đó. Giới hạn chỉ được phép giữ tóc ở NGOÀI thân.
+ G2 (lưu theo hệ xương): không phải gốc — muon tự nó nhảy 80 mm/đổi phía, đổi hệ toạ độ không làm nó liên tục (không cài thử).
+ G4 (177 → nay đo lại 161, phần nền không do giới hạn): lặp 2 vòng các phần = 161 (không đổi); SAU_MAX 150 mm = 159. Phép hỏi
+    phần đẩy thấy 0 đỉnh trong phần ở dai_thang/đuôi ngựa → nhiều khả năng nằm ở vùng thân KHÔNG thuộc phần đẩy (lưng dưới,
+    spine) hoặc đi bộ tam giác bám sai mặt. CHƯA chứng minh; ngoài phạm vi.
+
+2. BẢNG (toc_xuyen_than, 140 ca; số đỉnh sâu > 3 mm / sâu nhất mm; cúi tĩnh như nhau ở mọi phương án: mai_ngang 2/20,7,
+   dai_thang 12/6,3, dai_song 7/9,7)
+ phương án        TỔNG  sâu nhất ca>10mm | Chạy: white  đuôi ngựa ngang_cam mai_ngang dai_thang dai_song | Đi bộ dai_thang
+ D43 (hiện tại)    639   58,2     29     |      22/22,5  90/42,7  126/28,9  144/58,2  130/23,6  79/11,3 |  23/24,2
+ bỏ giới hạn       161   33,8      7     |       0       57/33,8    0         0        73/23,6   1/5,2  |   9/24,2
+ T-A ưu tiên 0 xuyên 176 38,6      7     |       0       62/38,6   2/9,0      0        75/23,6   1/5,2  |  15/24,2
+ T-B đẩy lại chỗ giữ 354   86,7     19     |   4/71,8      63/41,5  18/27,8    0       185/86,7  43/28,7 |  17/24,2
+ T-C (B rồi A)     238   41,5     14     |       0       63/41,5   9/13,8     0       115/28,3  11/19,1 |  17/24,2
+ phụ: D43+lặp 2 vòng 635; T-A thu dần ½,¼ trước khi đẩy ngay 189; bỏ giới hạn+SAU_MAX 150 mm 159.
+
+ Giật (mọi khung, 140 ca; đếm đỉnh·khung)    nhả max  nhả>3mm  đổi dấu  |Δδ| max
+ D43                                         3,0      0        0        152,8 mm
+ bỏ giới hạn                                 98,9     35 966   750      114,1
+ T-A                                         81,2      9 327   685      152,8   (ngoại lệ T-A 9 618 đỉnh·khung)
+ T-B                                         79,2     10 034   367      350,8
+ ("dời đỉnh tóc giữa 2 khung" bị khung đặt lại/đổi tư thế chi phối ~570 mm ở MỌI phương án → không dùng được.)
+ Thời gian đẩy (day_toc_that, ms/khung tb/p99/max): D43 0,614/1,116/1,889; T-A 0,622/1,139/1,881; T-B 0,620/1,140/1,897;
+   T-C 0,624/1,115/1,918. TocSong::buoc trung vị: D43 0,842/1,179; T-A 0,850/1,164 ms (2 tóc thật) → không đổi.
+ cargo test -p xuong-toc: D43 60/0/8. T-A, T-B, T-C đều TRƯỢT that_6_tu_the_tieu_chi_app (cổng TOC-3.6, dòng 157 "nhả"):
+   T-A nhả 78,98 mm/khung, đổi dấu 3; T-B/T-C nhả 44,05, đổi dấu 1. Xuyên đầu/cổ/vai trong bài đó = 0 ở mọi phương án.
+   (Bài trượt làm cargo dừng các tệp test sau → chỉ chạy 25/1/6; chưa thấy bài khác trượt.)
+
+3. KHUYẾN NGHỊ: T-A (ưu tiên không xuyên). Tệp sẵn: toc_thu/xu_ly.T-A.rs (D43 + hàm trong_than + 4 dòng, 152 dòng; đã đo bản
+   sạch = 176). Giữ ~74 % phần "êm" của D43 (9,3 nghìn so với 36 nghìn lần nhả > 3 mm khi bỏ giới hạn), xuyên gần nền 161,
+   sâu nhất 58,2 → 38,6 mm, mai_ngang/ngang_cam/white Chạy về 0–2. Chi phí ~0 ms.
+   CẦN đổi lời TOC-3.6 (người dùng duyệt). Đề nghị: "Khi nhả: |δ(t−1)| − |δ(t)| ≤ 3 mm/khung và δ(t)·δ(t−1) ≥ 0, TRỪ đỉnh mà
+   vị trí giữ lại nằm trong thân (khi đó đẩy ngay — không xuyên thắng không giật); 0 xuyên đầu/cổ/vai > 3 mm". Bài chấm phải
+   kiểm thêm: mỗi lần vượt 3 mm hoặc đổi dấu, vị trí giữ (p + δ_cũ thu 3 mm) đo bằng KcHop độc lập phải sâu > 0.
+   Lâu dài (đúng gốc a): hướng (3) vật chặn trong bước lò xo — bỏ được cả 80 mm "bật" lẫn phần nền 161.
+
+4. CHỖ CHƯA CHẮC
+ - Phân loại G1/G2/G3 dùng phép hỏi kc của phần đẩy (lưới hở) → đếm dư ~5 lần so với KcHop; tỉ lệ đáng tin, số tuyệt đối không.
+ - Phần nền 161 (đuôi ngựa "head" 33,8 mm, dai_thang tay/spine) chưa rõ nguồn.
+ - Đo xuyên chỉ ở 8 khung/chu kỳ; số giật lấy ở MỌI khung nhưng theo đầu ra bộ đẩy, chưa đo bằng mắt/ảnh.
+ - T-A dùng tim_lai (cây tư thế nghỉ) cho phần 0 (đầu–ngực, không cứng) → có thể báo "trong" nhầm → đẩy ngay nhiều hơn cần.

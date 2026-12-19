@@ -1,0 +1,12 @@
+[package]
+name = "xuong-lo-xo"
+version.workspace = true
+edition.workspace = true
+description = "Lò xo xương (spring bone) đúng công thức VRMC_springBone 1.0 / three-vrm, bước thời gian cố định"
+
+[dependencies]
+xuong-kieu.workspace = true
+xuong-va-cham = { path = "../xuong-va-cham" }
+
+[dev-dependencies]
+xuong-vang.workspace = true

@@ -1,0 +1,53 @@
+id = "DONG-7.5"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-do/src/{nguong 52, bao_cao 87, ve_svg 95}.rs", "crates/xuong-dong-tac/examples/do_dong.rs (cargo run -p xuong-dong-tac --example do_dong — dat o xuong-dong-tac vi xuong-dong-do khong duoc phu thuoc xuong-dong-tac)"]
+file_kiem = "crates/xuong-dong-do/tests/kiem_7_5.rs (164 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot. Nguong gom mot cho (nguong_thu_tuc/nhap/cho), ly_do_truot tra ten tung chi so khong dat (NaN luon FAIL), bang van ban co dinh, SVG nho (37 KB) va an toan (thoat XML, bo diem NaN); vi du in bang, ly do FAIL, ton gioi han, thoat ma 1 khi FAIL."
+lenh = [
+  "cargo test -p xuong-dong-do --test kiem_7_5 -- --nocapture --test-threads=1",
+  "cargo run -p xuong-dong-tac --example do_dong   (ban debug; exit = 1 vi co FAIL)",
+]
+
+[so_do]
+test_kiem = "5/5 qua (kiem_7_5)"
+nguong = "DAT: truot 1 mm (nhap 3), chim -0,5, lap 1,5, gai 4, doi xung 1 mm/0,5 deg, gioi han 0,5 deg; gia toc di_bo 60, chay 250, tho/dung_nghi 2, con lai INF; doi xung chi bat voi di_bo/chay (khop 03_chuyen_dong.md muc 5)"
+hai_phia_nguong = "DAT: 8 chi so, dung nguong -> PASS, vuot chut -> FAIL dung mot ly do, NaN -> FAIL (tru gioi_han tinh theo so khung; do vuot NaN -> FAIL); doi xung chi cham khi bat"
+do_tat_ca_clip_gia = "DAT: nghi gia PASS; truot gia (30 mm) FAIL o 'truot'; chim gia (-5 mm) FAIL 'chim'; gai gia (90000) FAIL 'gai'; doi xung lech 5 mm (do 5.0000 mm) FAIL 'doi_xung_mm', doi xung gia PASS; clip NaN khong PASS; clip lap co nhay T-lap 2.86 > 1,5"
+bang = "DAT: dau bang (dong_tac, truot_mm, ..., KQ) + mot dong moi dong tac, cot cuoi PASS/FAIL, NaN in 'NaN', 'vuot(khung,do)' dang 4,5.06; bang rong chi dong dau"
+svg = "DAT: 8 khung x 53 xuong: 37182 byte (< 1 MB), XML can the (kiem tra tu viet), 424 doan = 8*(53-1)+8, thoat <&>\"' dung, khong NaN/inf; ca xau (clip rong, khung ngoai, danh sach rong, lech xuong, NaN, khung rong) van XML hop le"
+vi_du_do_dong = "DAT: in bang + ly do FAIL + TON gioi han, ghi SVG moi dong tac (37 KB moi file, 7 file), thoat ma 1 (exit code 1) vi co FAIL"
+ghi_lai_bang_fail_hien_tai = "dong_tac / truot_mm / chim_mm / lap / a_max / gai / dx / vuot(khung,do) / KQ:  di_bo 0.000 -0.000 0.348 53.66 5.99 0.000 0.000 0,0.00 FAIL(gai); tho 0.000 -0.000 1.005 0.05 0.00 ... PASS; thu_bien_do 0.000 -46.265 0.000 26.01 4.81 ... FAIL(chim, gai); dung_nghi 0.000 -0.000 1.000 0.01 0.00 ... PASS; chay 0.000 -0.000 1.000 91.59 2.10 ... 4,5.06 FAIL(gioi_han: leftFoot/rightFoot 2 khung, 5.06 deg); ngoi 0.000 -0.000 0.000 108.09 2.54 ... PASS; quay_nguoi 0.000 -0.000 0.000 21.48 6.08 ... FAIL(gai). Tong 7 dong tac: 3 PASS, 4 FAIL, 0 loi sinh"
+file_dai_nhat = 95
+
+ly_do = "Dat: tieu chuan muc la cong cu chay dung (bang, PASS/FAIL, ma thoat != 0, SVG hop le < 1 MB), khong phai moi dong tac PASS. Bang FAIL hien tai ghi trong ghi_lai_bang_fail_hien_tai (khong lam truot muc)."
+
+loi_chan = []
+loi_khong_chan = [
+  "do_dong dat o xuong-dong-tac/examples (khong phai xuong-dong-do/examples nhu ke hoach) — dung theo bao cao dong.md.",
+  "di_bo gai 5.99 > 4 (clip Python goc da 5.99); quay_nguoi gai 6.08; thu_bien_do chim -46 mm o doan gap_goi (Python cung vay); chay co chan vuot 5.06 deg — cac FAIL thuoc muc dong tac, khong thuoc 7.5.",
+]
+
+[vong_2]
+ngay = "2026-12-11"
+vong = 2
+nguoi_kiem = "agent kiem doc lap dot 5 (khong phai tac gia)"
+ket_luan = "dat"
+chat_luong = "Tot: bang PASS/FAIL, ma thoat, SVG khong doi; ngưỡng gai dung dinh nghia dinh mot khung; chi rieng thu_bien_do duoc mien chim."
+file_kiem = "crates/xuong-dong-do/tests/kiem_7_5.rs (164 -> ~190 dong: them chi_rieng_thu_bien_do_duoc_mien_chim)"
+lenh = ["cargo test -p xuong-dong-do --offline --test kiem_7_5  => 6 passed", "cargo run -p xuong-dong-tac --offline --example do_dong  => 7 PASS, 0 FAIL, 0 loi sinh, ma thoat 0 (ban debug)"]
+bang_do_dong = "dong_tac truot chim lap a_max gai: di_bo 0.000 -0.000 0.348 53.66 0.13 PASS; tho 0.000 -0.000 1.005 0.05 0.00 PASS; thu_bien_do 0.000 -46.265 0.000 26.01 0.00 PASS (chim chi in); dung_nghi 0.000 -0.000 1.000 0.01 0.00 PASS; chay 0.000 -0.000 1.000 93.43 0.73 PASS; ngoi 0.000 -0.000 0.000 108.09 0.06 PASS; quay_nguoi 0.000 -0.000 0.000 21.48 0.00 PASS. gioi han vuot 0 khung o ca 7."
+gai_so_cu_moi = "di_bo 5,99 -> 0,13; quay_nguoi 6,08 -> 0,00; thu_bien_do 4,81 -> 0,00; chay 4,56 -> 0,73 (cu -> moi). Do tu dong trong bang."
+mien_chim = "XAC NHAN chi RIENG thu_bien_do duoc mien chim: nguong_cho voi 11 ten khac (di_bo, chay, tho, dung_nghi, ngoi, quay_nguoi, thu_bien_do2, Thu_Bien_Do, 'thu_bien_do ', '', la) deu giu chim_mm = -0,5 va clip chim 5 mm FAIL 'chim'; thu_bien_do: chim_mm = -inf, so chim van do/in (-5,000 tren clip chim gia), con bi cham truot (FAIL) va gai (FAIL), NaN chim van FAIL."
+luu_y = "Gai dung dinh nghia moi o do_tat_ca co lo hong ghi o DONG-7.2 (kiem_gai); khong lam truot muc 7.5 (muc nay la cong cu bao cao)."
+
+[vong_3]
+vong = 3
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap dot 6 (khong phai tac gia)"
+ket_luan = "dat"
+chat_luong = "Bang do_dong voi chi so gai moi: 7 PASS, 0 FAIL, ma thoat 0 (release)."
+lenh = "cargo run --release -p xuong-dong-tac --offline --example do_dong => ma thoat 0; cargo test -p xuong-dong-do --test kiem_7_5 xanh; cong: DONG-7.5 DAT"
+bang_do_dong = "dong_tac truot chim lap a_max gai: di_bo 0.000 -0.000 0.348 53.66 1.81 PASS; tho 0.000 -0.000 1.005 0.05 0.00 PASS; thu_bien_do 0.000 -46.265 0.000 26.01 1.19 PASS (chim chi in); dung_nghi 0.000 -0.000 1.000 0.01 0.00 PASS; chay 0.000 -0.000 1.000 93.43 1.93 PASS; ngoi 0.000 -0.000 0.000 108.09 1.56 PASS; quay_nguoi 0.000 -0.000 0.000 21.48 1.65 PASS. vuot 0 khung o ca 7."
+luu_y = "Ket luan 7.5 (cong cu bao cao) khong doi; so gai moi thay so cu (0,13/0,73/0,00/0,00/0,06). Do nhay gai: xem DONG-7.2 vong 3."

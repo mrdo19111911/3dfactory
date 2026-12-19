@@ -1,0 +1,130 @@
+id = "VAI-2.2"
+ket_luan = "truot"
+ket_luan_chi_tiet = """TRƯỢT vì THIẾU FILE NGUỒN, không phải vì luật phân loại lùi. Lệnh cổng có test `phan_loai_that`; test này trước đây lặng lẽ bỏ qua bộ không nạp được (xanh giả). Vòng 2 (2026-12-14) đã bịt: bộ nào không nạp được thì test đỏ. Nay 2/2 test của `phan_loai_that` đỏ với thông báo: THIẾU DỮ LIỆU: bộ đồ không nạp được: ["bo_do_mai"]. Cổng miền vải lượt kiểm độc lập vòng 2: VAI-2.2 trượt (vai 21 đạt / 4 trượt)."""
+vong = 4
+ngay = "2026-12-14"
+nguoi_kiem = "người kiểm độc lập vòng 2 (chạy và tra nguyên nhân) + phiên quản lý miền (ghi biên bản, không chạy cargo)"
+lenh = [
+  "cargo test --release --offline -p xuong-vai --test phan_loai_that -- --ignored --nocapture  (0 passed, 2 failed)",
+  "cargo run --offline -p xuong-kiem -- cong --mien vai  (VAI-2.2 trượt)",
+]
+glb_thieu = ["mai_shiranui__bo_do_mai.glb"]
+ly_do = """File `quan_ao/mai_shiranui__bo_do_mai.glb` không có trên đĩa; `std::fs::read` ở `crates/xuong-vai/tests/chung_vua/glb.rs:17` báo không thấy file. `quan_ao/_ket_qua.json` dòng 502-503 vẫn liệt kê bộ `bo_do_mai` với file này nên `nap_kho` vẫn trả bộ đó.
+File TỪNG tồn tại: `quan_ao/_phan_loai.md` dòng 7 ghi "18/11 người dùng bỏ mai_shiranui__bo_do_mai -> _bo_di"; trong `quan_ao/_bo_di` còn hai bản `mai_shiranui__bo_do_mai_cu_20261118.glb` và `mai_shiranui__bo_do_mai_moi_bo_20261118.glb` (ngày sửa 2026-11-18). Tức file bị chuyển đi có chủ ý từ 2026-11-18, TRƯỚC mọi vòng kiểm của mục này; danh sách `_ket_qua.json` chưa được cập nhật theo. Biên bản vòng 3 (2026-12-12) đã ghi `glb_thieu` cho đúng file này và bỏ 1 dòng nhãn.
+Số chấm tỉ lệ khớp của vòng 3 (73/76 = 96,1 %, trên 22 bộ có file) KHÔNG bị ảnh hưởng và không được đo lại ở vòng này; cái đỏ là điều kiện "nạp được mọi bộ trong kho" mà trước đây không ai kiểm.
+Không tìm/tải file thay thế, không lấy bản trong `_bo_di` (thư mục đã bỏ, không dùng làm đầu vào), không sửa test cho bỏ qua, không sửa `_ket_qua.json` (`quan_ao/` chỉ đọc với miền này)."""
+con_thieu = "Người dùng / người giữ `quan_ao` quyết: (a) gỡ bộ `bo_do_mai` khỏi `quan_ao/_ket_qua.json` cho khớp việc đã bỏ ngày 18/11, hoặc (b) trả file về `quan_ao/`. Sau đó chạy lại lệnh cổng VAI-2.2 (cần cargo)."
+chat_luong = "truot"
+
+# ===== NỘI DUNG VÒNG 3 (2026-12-12, khi đó ghi "dat") — giữ nguyên làm hồ sơ, đã chuyển thành chú thích =====
+# id = "VAI-2.2"
+# ket_luan = "dat"
+# vong = 3
+# ngay = "2026-12-12"
+# nguoi_kiem = "agent kiểm độc lập đợt 7 (không phải tác giả)"
+# lenh = [
+#   "kiem_dot_6: cargo run --release --offline --bin vai22b — chấm LẠI đúng bảng nhãn mù cũ (kiem_dot_5/nhan_mu.json, 105 dòng, KHÔNG sửa nhãn) + nhan_mu_girl.json (5 nhãn của vòng 2), qua nap_kho + bộ đọc GLB tối giản + phan_loai_manh::phan_loai_trong_bo(bo.manh, i, Some(thân A), Some(KcLuoi thân A)) trên hình học thật (đường đầy đủ: tên → hình học → mặc định)",
+#   "cargo test --release --offline -p xuong-vai --test phan_loai_manh -- --include-ignored --nocapture  (7 passed)",
+#   "cargo test --release --offline -p xuong-vai --test phan_loai_that -- --ignored --nocapture  (2 passed: bang_phan_loai_kho_that, bat_bien_doi_ten_va_ghi_de_tren_kho_that; 109 mảnh, 49 mảnh do nhánh hình học)",
+# ]
+# glb = [
+#   "ada_wong_mau_xanh__vay_xanh.glb", "ada_wong_xanh_tim__vay_xanh_tim_kinh.glb",
+#   "capheny__kimono.glb", "dolia__ren.glb",
+#   "dolia__yu_tien_ca.glb", "dong_the__vai.glb",
+#   "dyadia__ao_cang_cua.glb", "evita__giap_ao_choang.glb",
+#   "gloria__bo_cong_so.glb", "hayley__harley_cong_so.glb",
+#   "mai__ao_thun_kinh.glb", "mint__ao_khoac_beo.glb",
+#   "quiet__do_chien.glb", "realistic_1__ao_quan_tam.glb",
+#   "sci_fi_girl__vay_giay.glb", "sci_fi_girl_than_moi__ao_quan_nen.glb",
+#   "sinestrea__vay_xanh_mu.glb", "tifa__suon_xam.glb",
+#   "tifa_piss__bikini_tim_dep.glb", "topless_heels__giay_cao_got_quan_lot.glb",
+#   "vay_den__vay_den_boot.glb", "women_in_jeans__jean_ao_len.glb",
+# ]
+# glb_thieu = ["mai_shiranui__bo_do_mai.glb (có trong nap_kho, tệp không có trên đĩa; 1 dòng nhãn bỏ)"]
+# ly_do = """ĐẠT theo đúng ngưỡng (khớp ≥ 90 %). Số tự đo: mảnh khớp (mọi nhãn đã có) 73/76 = 96,1 % (vòng 2: 61/76 = 80,3 %). Chia nhỏ: loại 71/74 = 95,9 %; lớp 59/59 = 100 %; loại+lớp (mảnh có đủ 2 nhãn) 54/57 = 94,7 % (vòng 2: 46/57 = 80,7 %). Bảng cũ 68/71 + bảng girl 5/5. Nhánh theo TÊN 88/88 mảnh đủ nhãn; nhánh HÌNH HỌC (tên không nói gì) 20/26 = 76,9 % (vòng 2: 2/13). Ba mảnh còn lệch: vay_xanh_tim_kinh '4.002|Clothes.001' và '10.002|Clothes_0.001' (luật Om/Ngoai, nhãn Rong/Ngoai: váy bị coi là ôm), bo_cong_so 'Object_329|MI_LowerBody_NPC002' (luật Rong/Ngoai, nhãn Om/Ngoai). Bất biến đổi tên sang 3 kiểu tên trung tính trên hình học thật: 109/109 mảnh (22 bộ). Ghi đè tay thắng luật: 109/109. Test thật `phan_loai_that` không chấm tỉ lệ (chỉ bất biến + 'không mảnh ôm da bị gán Rong'): đúng thiết kế, tỉ lệ 90 % chỉ chấm được bằng bảng mù này.
+# CẢNH BÁO ĐỘ TIN CẬY (không đổi kết luận): (i) bảng nhãn KHÔNG còn mù đối với tác giả — biên bản vòng 2 liệt kê đủ 15 mảnh lệch theo tên, và bộ từ khoá tên nay có từ đặc thù kho (skart, guird, pifeng, choang); 96 % có thể là khớp-với-bảng-đã-lộ. (ii) Bảng mù gán 'chua_ro' cho mọi mảnh 'equipment'/'material' của do_chien nên KHÔNG chấm chúng; hai mảnh phụ kiện cứng của do_chien (Object_15 equipment_metal, Object_40 equipment) bị luật cho Om (xem VAI-3.6 nhóm c) = lỗi phân loại mà tỉ lệ 96 % không thấy. Độ nhạy: nếu gán nhãn đúng (Cung/PhuKien) cho hai mảnh này thì mẫu 78, lệch 5 → 73/78 = 93,6 %, vẫn ≥ 90 %."""
+# ghi_chu = """
+# ĐỔI TIÊU CHUẨN ĐÃ ĐƯỢC ĐIỀU PHỐI DUYỆT (áp dụng khi chấm): (1) test thật chấm trên 3 bộ chuẩn vay_xanh_mu, do_chien, bo_cong_so thay toàn kho 23 bộ; (2) mảnh ÔM chấm 'giãn vượt thân' ≤ 5 %, mảnh RỘNG giữ giãn thô ≤ 5 %; (3) VAI-2.6: px thủng do mặt nạ = thủng khi có mặt nạ mà không thủng ở cùng toạ độ khi không ẩn gì, ngưỡng 0, da lộ < 0,05 % giữ nguyên; (4) luật kiểm đầu vào: mảnh ôm có trung vị |kc| > 5 cm bị báo và không mô phỏng.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không sửa mã (.rs), ngưỡng, cổng; nháp trong scratchpad kiem_dot_6; số tự chạy lại, không chép từ lượt test."
+# 
+# [so_do]
+# khop_manh_tat_ca = "73/76"
+# khop_pt = 96.1
+# loai_khop = "71/74"
+# lop_khop = "59/59"
+# loai_lop_khop = "54/57"
+# nhanh_ten = "88/88"
+# nhanh_hinh_hoc = "20/26"
+# bat_bien_doi_ten = "109/109"
+# ghi_de_tay_thang = "109/109"
+# do_nhay_them_2_nhan_equipment_pt = 93.6
+# manh_lech = ["vay_xanh_tim_kinh/4.002|Clothes.001", "vay_xanh_tim_kinh/10.002|Clothes_0.001", "bo_cong_so/Object_329|MI_LowerBody_NPC002"]
+# 
+# # ==== VONG CU (giu lai, khong phan tich) ====
+# # id = "VAI-2.2"
+# # ket_luan = "truot"
+# # vong = 2
+# # ngay = "2026-12-11"
+# # nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+# # lenh = [
+# #   "kiem_dot_6: cargo run --release --bin vai22b — chấm CHÍNH bảng nhãn mù vòng 1 (kiem_dot_5/nhan_mu.json, copy sang kiem_dot_6/nhan_mu.json, KHÔNG sửa nhãn; 105 dòng, 104 sau khi bỏ bộ bo_do_mai thiếu tệp) + 5 nhãn mù mới cho 3 bộ 'girl' (kiem_dot_6/nhan_mu_girl.json, ghi TRƯỚC khi chạy luật trên chúng: chỉ dựa tên mảnh và hộp bao thô)",
+# #   "luật chạy trên HÌNH HỌC THẬT: mỗi bộ nap qua nap_kho + bộ đọc GLB tối giản (copy của tests/chung_vua/glb.rs), phan_loai_manh::phan_loai_trong_bo(bo.manh, i, Some(thân A), Some(KcLuoi thân A)) — đường đầy đủ gồm tên → hình học (lop_hinh::suy_hinh) → mặc định; so với nhãn",
+# # ]
+# # glb = [
+# #   "ada_wong_mau_xanh__vay_xanh.glb", "ada_wong_xanh_tim__vay_xanh_tim_kinh.glb", "capheny__kimono.glb", "dolia__ren.glb",
+# #   "dolia__yu_tien_ca.glb", "dong_the__vai.glb", "dyadia__ao_cang_cua.glb", "evita__giap_ao_choang.glb", "gloria__bo_cong_so.glb",
+# #   "hayley__harley_cong_so.glb", "mai__ao_thun_kinh.glb", "mint__ao_khoac_beo.glb", "quiet__do_chien.glb", "realistic_1__ao_quan_tam.glb",
+# #   "sci_fi_girl__vay_giay.glb", "sci_fi_girl_than_moi__ao_quan_nen.glb", "sinestrea__vay_xanh_mu.glb", "tifa__suon_xam.glb",
+# #   "tifa_piss__bikini_tim_dep.glb", "topless_heels__giay_cao_got_quan_lot.glb", "vay_den__vay_den_boot.glb", "women_in_jeans__jean_ao_len.glb",
+# # ]
+# # glb_thieu = ["mai_shiranui__bo_do_mai.glb (có trong nap_kho, tệp không có trên đĩa; 1 bộ trong bảng nhãn cũ bị bỏ)"]
+# # ly_do = """TRƯỢT: khớp nhãn mù 61/76 mảnh = 80,3 % (cần ≥ 90 %). Chi tiết: bảng cũ 56/71 mảnh có ít nhất một nhãn = 78,9 %; 3 bộ girl 5/5 (100 %, nhãn mù mới gồm 'High_Heels' Cung/Giay, 'Underwear_Bottoms' Om/Trong, váy Rong/Ngoai, 2 mảnh Om không rõ lớp). Riêng LOẠI: 62/74 = 83,8 %; riêng LỚP: 54/59 = 91,5 %; loại+lớp (mảnh có đủ 2 nhãn): 46/57 = 80,7 %. So với vòng 5 (chỉ theo tên 83,3 %): luật mới đúng 100 % khi tên nói được gì (44/44 mảnh có từ khoá), nhưng nhánh HÌNH HỌC (tên không nói gì) đúng chỉ 2/13 mảnh có đủ nhãn: nhánh hình học gần như luôn trả Ngoai và nhiều mảnh ôm bị gán Rong. 15 mảnh lệch: (a) mảnh ôm/áo bị gán Rong/Ngoai: bo_cong_so Object_329 (MI_LowerBody) và Object_335 (MI_UpperBody), harley Object_23 (LowerBody) và Object_30 (UpperBody), mint ao_khoac_beo Object_154/155 (swimsuit), vay_xanh Xanh_Co_ren, vay_xanh_tim_kinh 4.002|Clothes_1 và 12.002; (b) phụ kiện nhỏ gán Ngoai thay PhuKien: Xanh_Dai_bap_tay, Xanh_Day_dui, 5.002, 14.002; (c) váy Rong bị gán Om: vay_xanh_tim_kinh 4.002|Clothes và 10.002; (d) giày/Cung bị gán Rong/Ngoai: vay_xanh_tim_kinh 11.002 (nhãn Cung/Giay). Nhánh hình học KHÔNG BAO GIỜ trả Trong/Giay/PhuKien trên kho thật dù tác giả báo 'hình học suy Trong/Giay/PhuKien'. Không thấy nhãn cũ nào sai rõ ràng (không tính lại). Bất biến đổi tên: đổi tên mảnh sang 3 kiểu tên trung tính (a{i}; Object_N|material_N; zzz{N}|qqq) trên hình học thật, kết quả giống nhau 109/109 mảnh (22 bộ). Ghi đè tay thắng luật: 109/109 mảnh thật (ghi đè ngẫu nhiên loại/lớp). Ghi chú: các mảnh bo_cong_so/harley sai ở đây chính là nguyên nhân 'chon_ghim' panic trong VAI-3.6 (mảnh ôm bị đưa sang nhánh Rong)."""
+# # chat_luong = "dat"
+# # chat_luong_so_lieu = "nhãn do kiểm viên tự gán, mù với luật; nhãn girl ghi trước khi chạy; không sửa nhãn cũ."
+# #
+# # [so_do]
+# # khop_manh_tat_ca = "61/76"
+# # khop_pt = 80.3
+# # khop_manh_bang_cu = "56/71"
+# # khop_girl = "5/5"
+# # loai_khop = "62/74"
+# # lop_khop = "54/59"
+# # manh_co_tu_khoa_ten_dung = "44/44"
+# # manh_hinh_hoc_dung = "2/13"
+# # bat_bien_doi_ten = "109/109"
+# # ghi_de_tay_thang = "109/109"
+# #
+# # id = "VAI-2.2"
+# # ket_luan = "truot"
+# # vong = 1
+# # ngay = "2026-12-11"
+# # nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# # lenh = [
+# #   "Bước 0 (mù): lập bảng nhãn từ định nghĩa LoaiManh {Om,Rong,Cung} / LopDo {Trong,Ngoai,Giay,PhuKien} trong ke_hoach/05_toc_vai.md + tên mảnh trong quan_ao/_ket_qua.json (chỉ văn bản), ghi scratchpad/kiem_dot_5/nhan_mu.json TRƯỚC khi mở phan_loai_manh.rs / tu_khoa_manh.rs / bang_tay_phan_loai_nhap.json. Loại cứng: huyen*, japanese_school_uniform*, 3 bộ có 'girl' trong nguồn (không mở).",
+# #   "scratchpad kiem_dot_5: cargo run --release --bin vai22 (phan_loai_chi_tiet với than_kc = None cho tên; thân giả gia::ao_tru / vay_non cho hình học)",
+# # ]
+# # ly_do = """TRƯỢT — chưa đủ bằng chứng (chưa đọc được hình học GLB thật của bộ nào: luật hình học chưa chấm trên mảnh thật). Bảng mù: 20 bộ còn lại, 105 mảnh; có nhãn đủ loại+lớp 54 mảnh (51 mảnh ghi chua_ro, loại khỏi mẫu số). Luật chia hai nhánh: (1) tên nói được: 42/54 mảnh, loại khớp 42/42, loại+lớp khớp 41/42 (lệch 1: Xanh_Vay_trong lớp Trong bị luật cho Ngoai vì 'vay' -> Ngoai). (2) tên im (luật rơi xuống hình học; không có thân => mặc định Om/Ngoai): 12/54 mảnh, loại khớp 8/12. Tổng loại 50/54 = 92,6 %; loại+lớp 45/54 = 83,3 % < 90 %. Với hình học thật có thể sửa phần loại của 4 mảnh còn lại (Om/Rong/Cung) nhưng KHÔNG sửa được lớp: nhánh hình học chỉ có thể trả Ngoai hoặc PhuKien (cho Cung), không bao giờ Trong/Giay, nên các mảnh tên im thuộc Trong / Om-PhuKien (dây đùi, băng bắp tay, găng...) sai lớp theo cấu trúc, trần khớp loại+lớp trong nhánh này thấp. Bảng tay NHÁP của tác giả chưa có người duyệt, nên không thay được bảng mù. Phần đạt: (a) bất biến khi đổi tên (hình học trên thân giả, 6 tên trung tính khác nhau x 2 mảnh áo trụ/váy nón): 12/12 cùng kết quả (áo -> Om/Ngoai, váy -> Rong/Ngoai); (b) ghi đè tay thắng luật: 105/105 mảnh (ghi đè loại + lớp ngược với luật, qua doc_ghi_de + phan_loai_bo) => 100 %."""
+# # ghi_chu = """
+# # - Số quyết định: loại+lớp 45/54 = 83,3 % (< 90 %); riêng nhánh tên 41/42 = 97,6 %.
+# # - Nhãn của tôi dựa tên: 8 mảnh có nhãn đủ của bộ vay_xanh_tim_kinh (tên số '4.002|Clothes_N') được suy từ cùng vật liệu Clothes_N của bộ vay_xanh (cùng nguồn), 5/8 lệch vì tên im. Nếu bỏ cả 8 mảnh này thì mẫu còn 46, khớp 42/46 = 91,3 % — vượt 90 % chỉ nhờ bỏ đúng nhóm sai; tôi KHÔNG loại vì nhãn là nhận định hợp lý của người kiểm, nên kết luận dựa 83,3 % + thiếu hình học thật.
+# # - Lỗi không chặn: Xanh_Vay_trong (váy lót) bị gán Ngoai; nhóm từ khoá 'vay' không phân biệt trong/ngoài.
+# # - Cần: bảng tay do người duyệt + đọc hình học GLB thật qua DocGlb rồi chấm lại nhánh hình học trên mảnh thật; cân nhắc cho nhánh hình học một suy luận lớp (Trong/PhuKien) hoặc chấp nhận lớp chỉ từ tên/ghi đè.
+# # """
+# # chat_luong = "dat"
+# # chat_luong_so_lieu = "wc -l: phan_loai_manh.rs 107, tu_khoa_manh.rs 65 (không > 300); hàm dài nhất < 30; không todo!/unimplemented!."
+# #
+# # [so_do]
+# # so_bo_chua_loai = 20
+# # tong_manh_bang_mu = 105
+# # manh_co_nhan_day_du = 54
+# # manh_chua_ro = 51
+# # loai_khop = 50
+# # loai_lop_khop = 45
+# # loai_lop_khop_pct = 83.3
+# # nhanh_ten_loai_lop_khop = "41/42"
+# # nhanh_hinh_hoc_loai_khop = "8/12"
+# # bat_bien_doi_ten = "12/12"
+# # ghi_de_thang_luat = "105/105"
+# #

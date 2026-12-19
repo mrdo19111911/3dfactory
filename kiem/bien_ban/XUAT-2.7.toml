@@ -1,0 +1,22 @@
+id = "XUAT-2.7"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-xuat/src/hinh.rs (122 dòng)", "crates/xuong-xuat/tests/hinh.rs (113 dòng)"]
+chat_luong = "File 122 dòng, hàm ngắn; kiểm chỉ số tăng ngặt, < số đỉnh, delta hữu hạn, trùng tên; thưa bỏ delta = 0 (ngưỡng 0, không làm lệch lưới); không unwrap/panic trong src. Test đủ ca lỗi."
+lenh = [
+  "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh test --offline -p xuong-xuat --test hinh -- --nocapture",
+]
+ly_do = "Từng vế: dựng đặc lại lệch golden <= 1e-7 m: ghi qua BoDem -> đóng gói -> tách -> thua_thanh_dac, assert l_thua <= 1e-7 và l_dac == 0.0; đo hinh_thua_gia = 0.000e0, hinh_dac_gia = 0.000e0 (11 ca, mọi ca 0). Cỡ phần nút gạt <= 1,1 x Σ(đỉnh khác 0) x 16 B: assert co <= tran; đo ví dụ 1304 B (trần 1760), 3728 B (trần 4682), gia 936 B (trần 1267), 8 ca giả + gia đều thỏa. Chế độ Dac khớp Python: lech(d, vang) == 0.0 trùng bit; extras targetNames bằng vao.hinh.ten. Đạt mọi vế. Hạn chế: nguoi_k8/nguoi_phu có 0 nút gạt nên vế cỡ chỉ kiểm trên 9 ca có nút gạt (2 nút gạt x 80-266 đỉnh); golden người thật cũ không ảnh hưởng mục này."
+loi_chan = []
+loi_khong_chan = [
+  "Ca người thật không có nút gạt (H = 0) nên chưa kiểm nút gạt thưa với dữ liệu mặt thật; sẽ thuộc miền MAT/XUAT-5.",
+]
+ghi_chu = []
+
+[so_do]
+cargo_test = "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+lech_thua_dac = "0.000e0 (gia); l_thua <= 1e-7, l_dac == 0.0 mọi ca"
+co_phan_nut_gat = "1304 B / trần 1760 B (ng_g1_k4_s4); 3728 B / trần 4682 B (ng_g1_b300_k4); 936 B / trần 1267 B (gia)"
+so_ca = "đã chạy 11/11 ca"

@@ -1,0 +1,63 @@
+DAT (kèm 1 điều chưa khớp hoàn toàn, xem mục 6)
+(17/12, agent GLB-xuất-lại. Log: ke_hoach/bao_cao/glb_xuat_lai_{truoc,truoc2,sau1,sau2,sau3,dong,mac,cuoi}.log, glb_xuat_lai_test_{xuong-glb,xuong-xuat,xuong-app}.log)
+
+1. NGUYÊN NHÂN
+Lỗi 1 (xuất lại GLB): nguon_glb.rs đọc vật liệu và ảnh của tệp (kq.vat_lieu, kq.anh) rồi BỎ. Thân mở từ GLB vẫn còn các nhóm trỏ vật liệu 1, 2, 3...
+(mắt, mi, mày, tóc...), mà lúc xuất xuat_gop::vat_lieu_cho trả danh sách rỗng, bộ ghi coi là 1 vật liệu mặc định
+=> "primitive trỏ vật liệu 1 ≥ 1". Tái hiện trước khi sửa: glb_xuat_lai_truoc2.log.
+Lỗi 2 (Đi bộ): GLB do app xuất không có phần VRMC_vrm (chỉ tệp VRM mới có), nên xuong-glb đọc ra khung với bảng xương người RỖNG.
+Động tác cần 15-16 xương người nên báo thiếu hips, spine... Khung vẫn là khung đúng, chỉ chưa có bảng.
+Bảng nhận tên đã có sẵn trong dự án: xuong-dong-nhap/src/ten_xuong.rs (anh_xa_ten: Mixamo, VRoid, Rigify, VRM chuẩn). Dùng lại, không viết bảng mới.
+Riêng xương gốc của app tên "goc" không có trong bảng: luật cấu trúc "cha của cột sống đã nhận mà chưa có tên là hips" (không theo tên tệp).
+
+2. TỆP ĐÃ SỬA / THÊM (sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/glb_xuat_lai/, tên có tiền tố đường dẫn)
+- MỚI crates/xuong-app/src/ghep/vat_lieu_tep.rs (106 dòng, 1 test): gui() cất vật liệu + ảnh của tệp vào nv.ghi_chu (cùng cách xuat_ao); lay() trả lại.
+- MỚI crates/xuong-app/src/ghep/nhan_ten.rs (38 dòng, 1 test): bo_sung(khung): khung chưa có bảng xương người thì nhận theo tên; có rồi (tệp VRM) giữ nguyên.
+- ghep/nguon_glb.rs (+2 dòng): gọi hai hàm trên. ghep/xuat_gop.rs (1 dòng): vat_lieu_cho lấy vật liệu của tệp khi nhân vật không có ngoại hình Antonia.
+- ghep/dong_clip.rs: thiếu xương người -> một câu: "khung xương của thân này không nhận ra được là người nên chưa phát được động tác "di_bo"." (không liệt kê tên xương).
+- ghep/mod.rs (+2 dòng mod).
+- crates/xuong-app/Cargo.toml (+1 dòng, NGOÀI phần giao): phụ thuộc xuong-dong-nhap. Không phải crate mới, không có vòng (xuong-vrm đã phụ thuộc nó).
+- Test mới crates/xuong-app/tests/glb_xuat_lai.rs (201 dòng): antonia_xuat_byte, mo_lai_xuat_lai, mac_tren_than_glb_roi_xuat, dong_tac_tren_than_glb (đều --ignored, cần Antonia) và khung_la_bao_mot_cau_de_hieu (chạy thường).
+- Không đụng xuong-glb, xuong-xuat (code không đổi).
+
+3. SỐ TRƯỚC / SAU
+a) Xuất từ Antonia, so từng byte (trước = bản chạy trước khi sửa, target/tmp/glb_xuat_lai/truoc; sau = cuoi):
+   trần đồ lót GLB 5.294.656 B (sha 7a963a4f3622) TRÙNG; VRM 4.289.664 B (52b4fe356213) TRÙNG;
+   Công sở+tóc GLB 46.928.672 B (a38c04e27f1c) TRÙNG; VRM 45.459.444 B (970d957962f1) TRÙNG. (cmp, 4/4)
+b) Antonia có tóc + đồ lót -> GLB -> mở -> xuất lại GLB / VRM, tam giác + màu + băm ảnh từng vật liệu (glb_xuat_lai_cuoi.log):
+   trần: 10 vật liệu, 98.292 tam giác, GỐC = LẠI = VRM từng dòng (da 49.856, loi 9.500, long_may 4.768, long_mi 5.592, luoi 1.136, mat 2.048,
+     mong 1.760, rang 6.912, toc "White hair..." 9.896, vai 6.824 màu [0,8 0,78 0,75]); băm ảnh trùng hết.
+   Công sở: 15 vật liệu, 108.384 tam giác, GỐC = LẠI = VRM từng dòng (gồm MI_Gloves 4.280, LowerBody 6.375, Shoes 8.112, Skirt 2.202, UpperBody 3.265; da 41.226; vai 1.312, màu giữ).
+   Trước khi sửa: xuất lại GLB báo lỗi, không có tệp (glb_xuat_lai_truoc2.log).
+   Mở thân GLB, MẶC Công sở lên đó rồi xuất GLB và VRM (glb_xuat_lai_mac.log): không lỗi, 15 vật liệu 116.791 tam giác, còn đủ da/tóc/mắt/mi/mày/đồ lót
+   của tệp gốc, thêm 5 mảnh áo có ảnh; GLB = VRM từng dòng. Đồ lót còn 1.362/6.824 tam giác (phần áo che bị bỏ, như Antonia).
+c) kiem-vrm (target/release/kiem-vrm.exe, không ghi đè): lai_tran/Antonia.vrm 0 lỗi 0 cảnh báo; lai_cong_so/Antonia.vrm 0/0; mac_lai/Antonia.vrm 0/0.
+d) Đi bộ / Ngồi / Chạy trên thân GLB vs Antonia gốc, 3 thời điểm mỗi clip (0; 0,37; 0,81 độ dài), trần và Công sở+tóc (glb_xuat_lai_dong.log). Lệch đỉnh (mm), p95 / max:
+   di_bo 0,0003/0,0006; 0,0003/0,0007; 4,96/8,19.  ngoi 0,0005/0,0008; 0,034/0,038; 0,0003/0,0006.  chay 9,44/14,52; 0,72/1,24; 4,95/6,51.
+   Hai kịch bản (trần, Công sở+tóc) cho số Y HỆT nhau. Độ dài clip trùng (1,0667 s; 4,0333 s; 0,6 s). Bảng xương người của GLB = của Antonia (52/52, 0 khác).
+
+4. TEST (--profile thu --offline --no-fail-fast)
+xuong-glb 60 qua / 0 trượt. xuong-xuat 58 / 0. xuong-app 340 / 3 trượt, đúng 3 bài đã biết: gd_8_1_kich_ban_tong_tang_gia, anh_chuan_da_duyet_cham_dung_du_an_va_phan_chung (GD-8.1), khong_lot_ra_sau_ao.
+Không chạy xuong-vrm.
+
+5. ẢNH (cửa sổ ẩn, exe target/thu/xuong-app-glb-xuat.exe, 0 dòng lỗi; đã tự mở xem từng ảnh)
+kiem/anh_moi/giao_dien_2026-12-15/dot6/glb_xuat_lai/:
+- 1_cong_so_dung.png: thân GLB (tóc hồng dài) mặc Bộ công sở, đứng dang tay: áo ba lỗ trắng-đỏ, váy đen, áo sơ-mi caro đỏ buộc eo, ủng. Có một mảng vải trắng lớn
+  chồng ở ngực/cổ (áo/khăn bị đẩy lệch), KHÔNG phải do sửa này: exe cũ target/thu/xuong-app-glb.exe cho ảnh y hệt (so_sanh_cu/cu_cong_so_dung.png).
+  Nghi do tóc nằm sẵn trong lưới thân GLB và chạm ngực. Ảnh cũ không tóc (dot6/glb_mac_do/f_congso_1truoc.png) sạch.
+- 2_cong_so_di_bo.png: cùng thân, Đi bộ giữa chu kỳ (0,49/1,07 s): một chân bước lên trước, tay buông, tóc rơi theo; mảng vải trắng như trên.
+- 3_mo_lai_sau_xuat.png: thân mở lại từ tệp GLB do chính thân GLB xuất ra: tóc hồng dài, áo ngực + quần lót trắng ngà khác màu da (số đo: [0,8 0,78 0,75]), vừa khít, toàn thân.
+
+6. CHƯA LÀM / CHƯA CHẮC
+- Đi bộ/Chạy trên thân GLB còn lệch tới 8,2 mm (đi bộ) và 14,5 mm (chạy) ở vài thời điểm chân rời đất; các thời điểm khác lệch ≤ 1,2 mm.
+  Nguyên nhân đã khoanh: ma trận nghỉ và bảng xương đều trùng Antonia (lệch 3e-7); chỉ khác độ dài xương dai (tệp không ghi). Xương lá (mũi chân, đầu) bị ước = độ dài xương cha,
+  Antonia gốc: mũi chân dài hơn ước ~9,4 cm; động tác dùng nó tính điểm tì đầu ngón. Đã thử ước lại dai (xương con đúng hướng trục; đỉnh lưới gần nhất): sửa được cẳng tay (24 cm)
+  nhưng KHÔNG đổi số đo và ước mũi chân từ lưới sai (8,3 cm), nên bỏ, giữ code ngắn. Muốn khớp hẳn: ghi độ dài xương vào nút GLB khi xuất (đổi byte tệp xuất => phá yêu cầu trùng từng byte), hoặc VRM
+  có spring/humanoid không giúp. Mốc trong test dong_tac_tren_than_glb đặt 20 mm (max), ghi rõ lý do trong chú thích; người điều phối nên xem.
+- Bảng nhận tên: "goc" -> hips tôi xử lý bằng luật cấu trúc ở ghep/nhan_ten.rs. Cách gọn hơn: thêm ("goc", Hips) vào BANG_TAY trong crates/xuong-dong-nhap/src/ten_xuong.rs (ngoài phần giao, không sửa).
+- Chỉ nhận bảng khi tệp CHƯA có bảng (không VRMC_vrm). Tệp VRM giữ bảng trong tệp như cũ.
+- Mảng vải trắng ở ngực khi mặc Công sở lên thân GLB CÓ TÓC (đã có từ trước, xem mục 5) chưa sửa. Chưa mở GLB/VRM bằng Blender hay three.js.
+- Chỉ thử Antonia (một nguồn). Chưa thử mặc Đồ chiến, chưa xuất từ thân GLB không có đồ lót "vai" (không có nhóm "vai" thì đi đường vật liệu tệp như trên, có bài đơn vị cho gui/lay).
+- Rác do tôi tạo: ke_hoach/bao_cao/_thu/loi_sao_chep_Antonia.{glb,vrm} (lỡ sao chép, đã chuyển vào _thu, bạn có thể xoá). Tệp xuất thử nằm trong target/tmp/glb_xuat_lai/{truoc,sau,cuoi}/.
+
+đã nhả tệp: ghep/{nguon_glb,xuat_gop,dong_clip,mod,vat_lieu_tep,nhan_ten}.rs, tests/glb_xuat_lai.rs, crates/xuong-app/Cargo.toml.

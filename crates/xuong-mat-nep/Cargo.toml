@@ -1,0 +1,18 @@
+[package]
+name = "xuong-mat-nep"
+version.workspace = true
+edition.workspace = true
+description = "Miền MẶT: 8 vùng nếp nhăn, độ nén cạnh"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-mat = { path = "../xuong-mat" }
+
+[dev-dependencies]
+# Test MAT-9.2 trên mặt phim thật (9 nguồn qua BoTron): dựng vùng, khớp L3, hình sửa (chỉ test).
+xuong-vang.workspace = true
+xuong-mat-hinh = { path = "../xuong-mat-hinh" }
+xuong-mat-khop = { path = "../xuong-mat-khop" }
+xuong-mat-vung = { path = "../xuong-mat-vung" }
+xuong-mat-xuong = { path = "../xuong-mat-xuong" }

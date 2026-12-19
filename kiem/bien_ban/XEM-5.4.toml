@@ -1,0 +1,28 @@
+id = "XEM-5.4"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Test của tôi: crates/xuong-ve/tests/kiem_xem_5_4.rs (3 test, ~190 dòng) + kiem_nhom_anh_vl.rs + kiem_chung/mod.rs."
+chat_luong = "Khá. vl_mat.rs 53 dòng, mat.wgsl 88 dòng; mắt thủ tục khi thiếu ảnh; vẽ lớp 1 sau vật đục."
+ly_do = """
+Đạt: (a) thông số xấu: chiết suất NaN/0,5/−3/10, sâu NaN/−1/5 ≡ bản kẹp (1,376/1,0/3,0; 0/0,05) — 0 điểm lệch; lưới không uv không panic. (b) khúc xạ mống ĐƠN ĐIỆU theo độ sâu: ở 30°, 512²: sâu 1/2/4 mm → dời 4,00 / 8,05 / 15,91 px (đo bằng tâm khối con ngươi tối, nền sáng); ĐỐI XỨNG trái/phải: 8,53 vs 8,05 px (±6 %); chiết suất 1,0 dời 11,87 px ≥ n=1,376 (đúng vật lý: chiết suất cao bẻ tia về pháp tuyến). Tiêu chí 'dời ≥ 2 px ở 512²' (30°, sâu 2 mm): 8,05 px — ĐẠT (cách đo của tôi độc lập với tác giả, tác giả đo 12,11 px). (c) ảnh mống đỏ thật hiện ở vùng mống: điểm lệch 26° ra [234,33,34] so với mắt thủ tục [153,144,133]. (d) vẽ sau vật đục: cầu đục trước mắt che mắt (giữa [0,0,240]), cầu đục sau mắt bị mắt che; đảo thứ tự trong danh sách cảnh → 0 điểm lệch.
+Chưa chấm phần 'so ảnh chuẩn ≤ x %': ảnh chuẩn của mục này CHƯA được người dùng duyệt (ứng viên ở kiem/anh_moi/cho_duyet/). Nhận xét ảnh ứng viên xem_5_4_mat.png: mắt đẹp (lòng trắng, mống nâu–xanh có vân tia, con ngươi đen, đốm sáng đúng chỗ); không thấy lỗi.
+"""
+lenh = [
+  "cargo test --offline -p xuong-ve --test kiem_xem_5_4 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.75s",
+]
+ghi_chu = """
+- Lần đo đầu của tôi dùng nền đen nên sai (con ngươi lẫn nền); đã sửa test dùng nền sáng như tác giả — số ở trên là số sau khi sửa.
+"""
+
+[so_do]
+doi_mong_30do_sau_1_2_4mm_px = "4,00 / 8,05 / 15,91"
+doi_xung_30do_px = "8,53 vs 8,05"
+nap_muon_mat = "1408 điểm lệch bản nạp ngay (không dùng ảnh)"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/ve_vl.rs (khoá nhóm 1)"
+mo_ta = "Ảnh mống nạp muộn không được dùng — xem XEM-5.2."
+tai_hien = "cargo test --offline -p xuong-ve --test kiem_nhom_anh_vl -- --nocapture"

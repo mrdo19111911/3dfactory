@@ -1,0 +1,233 @@
+# 02 — Miền DA (gắn da, xương phụ, hình sửa, bàn tay, bộ đo chất lượng da)
+> **Bản gộp 2026-12-10:** đã sửa theo `KIEN_TRUC.md` (file đó thắng khi khác). Đợt toàn cục + trạng thái: `CHECKLIST.md`. Câu hỏi: `CAU_HOI.md`.
+
+## 1. Mục đích
+Biến bộ khung + lưới nghỉ + trọng số thành da biến dạng đúng ở mọi tư thế, mức phim: không mất thể tích ở khớp, không
+"giấy gói kẹo", không tự xuyên, không gồ mỏm. Gồm: cách gắn da (LBS / DQS / tâm xoay tối ưu), xương phụ tự chạy theo xương
+chính (xoắn, sửa bản lề, khớp cầu, ngón), hình sửa theo tư thế (chỉ khi cần), và CỔNG ĐẠT/TRƯỢT tự động trên bộ tư thế chuẩn.
+Đáp án đối chiếu: `bo_xuong/phu.py`, `_phu_*.py` (bản "vòng × múi": `_phu_vong.py`, `_phu_can.py`, `_phu_do.py`,
+`_phu_tu_the.py`; Antonia 174 xương = 54 chính + 24 xoắn + 96 sửa; kiểm độc lập GIỮ, md5 ở `bao_cao/da_kiem_phu_python.md`
+mục 10), `do_da.py`, `dong_hoc.lbs`, số đo `bo_xuong/_thu/SOI_DA.md` (nền cũ) và `bao_cao/da_kiem_phu_python.md` (nền mới).
+
+## 2. Cây crate/module (mỗi crate: `lib.rs` chỉ `pub mod`, `kieu.rs` interface, `gia.rs` dữ liệu giả)
+```
+crates/xuong-da/            GẮN DA
+  kieu.rs        trait GanDa, enum CachGan, struct TamXoay
+  gia.rs         ống 2 xương / 3 xương có vùng trộn, đáp số giải tích
+  lbs.rs         trộn tuyến tính ma trận (CSR, không giới hạn xương/đỉnh) (port từ xuong-xem/src/da.rs, gộp XEM-1.2)
+  song_song.rs   chia khối đỉnh, std::thread::scope (từ XEM-8.2)
+  phap.rs        pháp tuyến gather theo CSR kề
+  dqs.rs         trộn quaternion kép (xử lý q/−q, chuẩn hoá)
+  cor_tam.rs     tính tâm xoay tối ưu mỗi đỉnh (Le & Hodgins 2016), bản thô
+  cor_nhanh.rs   tăng tốc: lọc tam giác theo xương chung + chia luồng std::thread::scope
+  cor.rs         áp dụng: xoay = trộn quaternion, tịnh tiến = LBS tại tâm xoay
+  cat_k.rs       cắt còn k xương/đỉnh theo luật "giữ xương sửa, gộp hai nút xoắn kề"
+crates/xuong-phu/           XƯƠNG PHỤ
+  kieu.rs        trait XuongPhu, struct GhiPhu, LuatPhu, LoiPhu
+  gia.rs         ong_thu, vai_gia, hang_gia, ban_tay_gia (chuyển từ _phu_ong.py, _phu_khop_gia.py, _dong_gia.py);
+                 đã tách thật: gia_toan.rs (toán f64 theo thứ tự numpy), gia_ong.rs (ống chân), gia_khop.rs (vai/háng),
+                 gia_tay.rs (bàn tay 15 đốt, lưới tự dựng)
+  ghi_chu.rs     ghi/đọc Vec<GhiPhu> dạng văn bản trong NhanVat.ghi_chu (có `+khoa` cho bo_sung)
+  trong_so.rs    bộ ba (đỉnh, xương, w): thay_cot, mu, tong_theo_dinh, noi_xuong (từ _phu_da.py)
+  luat.rs        luật mặc định suy từ tên VRM (từ _phu_luat.py, _phu_khop.luat_khop_mac_dinh + luật ngón)
+  xoan.rs        thêm xương xoắn (từ phu.them_xoan)
+  xoan_tinh.rs   góc vặn tách lắc–vặn, rải theo hệ số (từ _phu_nuong.goc_van + phần xoắn)
+  ban_le.rs      thêm 3 vòng × 4 múi khuỷu/gối trên dải ±2r + đo bảng K (từ phu.them_sua_khop, _phu_vong.trong_so_vong/
+                 them_vong, _phu_can.can_bang)
+  ban_le_tinh.rs vòng k xoay k/4 góc gập + dời múi theo bảng K(φ,ψ) (từ _phu_nuong.nuong_sua, tra_bang)
+  khop_cau.rs    cùng luật vòng × múi cho vai/háng, chia khi tranh nhau (từ _phu_khop.them_khop_cau, _phan_chia)
+  khop_cau_tinh.rs chỉ theo phần lắc (_phu_nuong.lac, nuong_sua chi_lac)
+  ngon.rs        luật bản lề cho đốt ngón (MCP/PIP/DIP), dùng lại ban_le
+  vung_tron.rs   nới vùng nhận trọng số của múi ra ~1 bán kính (đề xuất SOI_DA mục 1)
+  chuoi.rs       thứ tự xoắn → bản lề → khớp cầu → ngón; tính 1 khung (trình xem) và nướng cả chuyển động
+crates/xuong-hinh-sua/      HÌNH SỬA THEO TƯ THẾ (chỉ làm nếu DA-2 xong vẫn trượt cổng P)
+  kieu.rs, gia.rs
+  kich.rs        vectơ kích = góc lắc (swing) các khớp, bỏ phần vặn
+  rbf.rs         nội suy RBF Gauss, giải hệ n×n bằng Cholesky tự viết
+  sinh.rs        hình đích tại tư thế mẫu = (CoR hoặc hình đã sửa) − (LBS + phụ), đưa ngược về hệ nghỉ
+  nuong.rs       ghi trọng số hình theo khung vào ChuyenDong.hinh (để xuất GLB/VRM)
+crates/xuong-do-da/         BỘ ĐO + CỔNG
+  kieu.rs        struct ChiSo, Nguong, KetQuaCong; trait DoDa
+  gia.rs         trụ kín, ống gập có đáp số; tam giác lật/xuyên dựng sẵn
+  vung.rs        "họ" xương, tam giác của đoạn [tu, den] chọn ở tư thế nghỉ (từ do_da._ho, tam_doan)
+  the_tich.rs    thể tích kín bằng nắp quạt + phân kỳ (từ do_da._the_tich_kin)
+  the_tich_than.rs thể tích toàn thân (bỏ thành phần liên thông nhỏ: mắt, răng, lưỡi)
+  ban_kinh.rs    bán kính lát, r/r0 nhỏ nhất (từ do_da.ban_kinh_cac_lat)
+  lat.rs         tam giác lật (pháp tuyến ngược so với pháp tuyến nghỉ đã xoay theo xương trội)
+  bvh.rs         cây hộp bao cho tam giác
+  xuyen.rs       cặp tam giác tự xuyên (không chung đỉnh), trừ cặp đã xuyên lúc nghỉ
+  gian.rs        tỉ lệ cạnh giãn/co, số tam giác giãn > 2, bẹp < 0,5
+  nep.rs         "nếp gắt mới": nhị diện > 60° mà lúc nghỉ < 30°
+  mom.rs         lồi/lõm (mm) của đỉnh trong 7 cm quanh tâm khớp so với nghỉ
+  doi_xung.rs    lệch trái/phải ở tư thế đối xứng
+  tu_the_chuan.rs 17 tư thế chuẩn (mục 5, bảng B), góc thật quanh trục bản lề tự nhiên + bo_6_toc() cho TOC/VAI
+  nguong.rs      bảng ngưỡng cổng N (không lùi) và cổng P (phim)
+  cong.rs        chạy mọi tư thế × chỉ số → KetQuaCong; bao_cao.rs: bảng chữ + JSON tự viết
+  tim_he_so.rs   dò trần kẹp/dải/số vòng (bảng K đã đo tự động) theo hàm mục tiêu nhiều chỉ số (chuyển từ xuong-phu để phá vòng phu ↔ do-da)
+xuong/vang_py/sinh_da_phu.py, sinh_da_do.py → xuong/vang/da/ (golden); script soi đã chép ở bo_xuong/_thu/soi_py/ (GHEP-0.2)
+```
+
+## 3. Interface chính (kiểu lõi Khung, DaCsr, Luoi, TuThe, ChuyenDong, Mat4, Quat lấy từ `xuong-kieu`)
+Tên kiểu theo lõi: Khung = BoKhung, DaCsr = Da (u32), Luoi/NhanVatKhung = NhanVat. trait GanDa nằm ở xuong-kieu (DA cài trong xuong-da); CachGan + tao() ở xuong-da.
+```rust
+// xuong-da
+pub enum CachGan { Lbs, Dqs, Cor }
+pub trait GanDa { fn chuan_bi(&mut self, nv: &NhanVat);                          // theo lõi; CoR: tính tâm; LBS: rỗng
+                  fn gan(&self, ma_tran_da: &[Mat4], dinh_nghi: &[Vec3], ra: &mut [Vec3]); }
+pub fn tao(cach: CachGan) -> Box<dyn GanDa>;
+pub fn cat_k(da: &DaCsr, khung: &Khung, k: usize) -> (DaCsr, f32 /*trọng số bị cắt lớn nhất*/);
+// xuong-phu
+pub trait XuongPhu {
+    fn loai(&self) -> &'static str;                                   // "xoan" | "ban_le" | "khop_cau" | "ngon"
+    fn luat_mac_dinh(&self, khung: &Khung) -> Vec<LuatPhu>;
+    fn them(&self, nv: &NhanVatKhung, luat: &[LuatPhu]) -> Result<(NhanVatKhung, Vec<GhiPhu>), LoiPhu>;
+    fn tinh(&self, ghi: &GhiPhu, khung: &Khung, tt: &mut TuThe);      // ghi xoay/dời các xương phụ của mình, 1 khung
+}
+pub struct GhiPhu { pub loai: String, pub tren: String, pub duoi: Option<String>, pub ten: Vec<String>,
+                    pub he_so: Vec<f32>, pub ban_kinh: f32, pub k_ngoai: f32, pub k_trong: f32,
+                    pub bo_sung: BTreeMap<String, String> }   // rong, kieu, nguon, hinh, bang_k (k_* lỗi thời: mục 8)
+pub fn them_tat_ca(nv: &NhanVatKhung, ds: &[Box<dyn XuongPhu>]) -> Result<NhanVatKhung, LoiPhu>;
+pub fn nuong(nv_phu: &NhanVatKhung, cd_goc: &ChuyenDong) -> ChuyenDong;
+// xuong-do-da
+pub struct ChiSo { v_v0: f32, r_r0: f32, lat: u32, xuyen_them: u32, nep_moi: u32, gian2: u32, bep05: u32,
+                   canh_max: f32, canh_min: f32, loi_mm: f32, lom_mm: f32 }
+pub trait DoDa { fn do_da(&self, nv: &NhanVat, ma_tran_da: &[Mat4], dinh_moi: &[Vec3], vung: &VungKhop) -> ChiSo; }
+// (`do` là từ khoá Rust; ma_tran_da cần cho lat.rs, như Python lat_va_gian(nv, M, x, tam))
+pub fn chay_cong(nv: &NhanVatKhung, gan: &dyn GanDa, phu: &[Box<dyn XuongPhu>], cong: CapCong) -> KetQuaCong;
+```
+Dữ liệu giả: ống 2–3 xương (20 vòng × 61 tầng, như `_phu_ong.ong_thu`), vai/háng giả, bàn tay giả 15 đốt; trụ kín
+V = πr²h; ống gập 90° dựng sẵn với số tam giác lật/xuyên biết trước. Mọi crate chạy test không cần NGUON.
+Lưu ý: `ong_thu` của Python có 100 % tam giác quay VÀO trong (thể tích có dấu âm; vai/háng giả quay ra) — golden giữ
+nguyên, bộ đo dùng |V| hoặc biết dấu. Bàn tay giả KHÔNG có đáp án Python (chỉ có khung); lưới + da tay Rust tự dựng,
+chỉ kiểm bằng bất biến (Σw, gương, 15 đốt).
+
+## 4. Phụ thuộc
+- Vào: `xuong-kieu` (LOI). Đáp án Python (`bo_xuong`, chỉ đọc). Da thật từ NGUON chỉ ở bước ghép (DA-5).
+- Ra: XEM (gọi `GanDa`, bật/tắt xương phụ, tô màu chỉ số theo tam giác), DONG (dùng `chuoi::nuong` sau khi sinh động
+  tác), XUAT (da đã cắt k, trọng số hình sửa), MAT/VAI (dùng lại `GanDa`), KIEM (gọi `chay_cong`).
+
+## 5. Checklist
+Bảng A — ngưỡng. **Nền = bản xương phụ 174 xương, đo 2026-12-10, nguồn `bao_cao/da_kiem_phu_python.md` mục 11** (k=4;
+thước của người kiểm, vùng đo có thể khác SOI_DA — so nền phải dùng cùng thước). "(cũ)" = chưa có số mới, giữ số SOI_DA
+(trạng thái lần 2). Cổng N = không tệ hơn nền quá 5 %/1 đơn vị đếm (chạy mỗi lần sửa). Cổng P = mức phim (đích cuối).
+Góc = góc thật cánh tay–cẳng tay / đùi–cẳng chân (0 = thẳng). Vai: Python KHÔNG chia góc cho xương đòn (xem DA-3.13).
+
+| Tư thế | Nền: V/V0 · lật · xuyên thêm · nếp mới · giãn>2 · bẹp<0,5 · lồi/lõm mm | Cổng P |
+|---|---|---|
+| khuỷu 45° (+11° so nghỉ 33,9°) | 1,001 · 0 · 0 · 0 · 0 · 0 · +1,1/0,0 | V∈[0,97;1,03], lật 0, xuyên 0, nếp 0, lồi ≤ 1 |
+| khuỷu 70° | (cũ) trục tự nhiên: 0,966 · 0 · 0 · 1 · – · – · +1,7/−0,6 | V∈[0,97;1,03], lật 0, xuyên 0, nếp ≤ 1, lồi ≤ 2 |
+| khuỷu 90° | 0,986 · 0 · 0 · 0 · 0 · 0 · +4,9/−0,2 | V∈[0,95;1,05], lật 0, xuyên ≤ 5, nếp ≤ 5, lồi ≤ 4, lõm ≥ −3 |
+| khuỷu 120° | 0,928 · 0 · 0 · 0 · 1 · 22 · +5,2/−0,6 | V∈[0,95;1,05], lật ≤ 5, xuyên ≤ 10, nếp ≤ 10, lồi ≤ 8 |
+| khuỷu 140° | 0,885 · 0 · 27 · 5 · 6 · 50 · +5,2/−1,0; r (cũ) 0,95 | V∈[0,95;1,05], r ≥ 0,95, lật ≤ 10, xuyên ≤ 20, lồi ≤ 10 |
+| gối 120° | (thật 123,8°) 0,966 · 0 · 0 · 6 · 36 · 87 · +8,4/−2,0 | V∈[0,95;1,05], lật ≤ 5, giãn>2 ≤ 15, bẹp ≤ 40 |
+| háng 90° (ngồi) | 1,004 · 51 · 89 · 43 · 95 · 96 · 0,0/−5,3 (16 cm); V thân +0,01 %; đẩy 40 mm | V∈[0,95;1,05], lật ≤ 20, xuyên ≤ 30, bẹp ≤ 60 |
+| vai 90° | không chia đòn: 0,954 · 0 · 0 · 0 · 10 · 0 · +3,0/0,0 | V∈[0,97;1,03] (nháp chia đòn 1/3: 1,01), giãn>2 ≤ 10 |
+| vai 150° | không chia đòn: 0,870 · 0 · 0 · 0 · 60 · 112 · +6,2/−0,9; cạnh max 4,79. Chia 1/3 đòn: 1,006 · 12 · 18 · – · 138 · 63 | V∈[0,95;1,05] (nháp: 1,02), bẹp ≤ 37, cạnh min ≥ 0,43, max ≤ 3 |
+| cổ cúi / ngửa / xoay 40° | (cũ) 1,02 / 0,96 / 0,98 · 0 · 0 · – · ≤ 3 · ≤ 12 | V∈[0,97;1,03], lật 0, xuyên 0, bẹp ≤ 12 |
+| cổ nghiêng 40°, ngồi xổm (háng 120°+gối 140°+cổ chân 30°), vặn thân ±45°, vặn cẳng tay ±90°, nắm tay | chưa đo → DA-3.14 ghi nền. Golden vặn thân chỉ có +45° (về trái) | tạm: như dòng gần nhất; vặn cẳng tay r ≥ 0,95; nắm tay mỗi đốt V∈[0,93;1,05], lồi đốt ≤ 2 mm, lật 0 |
+| gối 60° / gối 140° / háng 45° (chỉ nền) | 1,013·0·0·0·1·0 / 0,939·2·62·12·44·113 / 1,004·2·1·9·17·35 | chưa đặt (DA-3.14) |
+| mọi tư thế | lệch T/P: khuỷu/gối/háng ≤ 0,045 mm, vai 2,56 (90°) / 4,30 mm (150°); đi bộ lật nách trái 3–4/phải 0; (cũ) cắt k=4 lệch 0,8–2,6 mm khuỷu, 5,92 mm háng, w cắt 10,4 % | lệch T/P ≤ 0,05 mm; thể tích toàn thân \|V/V0−1\| ≤ 0,02; cắt k=4 w cắt ≤ 3 %, lệch ≤ 1 mm |
+
+Đối chiếu Python (mọi mục "chuyển"): cùng đầu vào, đỉnh lệch ≤ 1e-5 m (f32 vs f64), trọng số ≤ 1e-6, góc ≤ 1e-5 rad,
+số đếm (lật/xuyên/nếp) trùng khớp, số thực của bộ đo lệch tương đối ≤ 1e-4. Lệnh: `cargo test -p <crate> --release`.
+DA-2.4 / 2.5 / 2.7 (và 2.6): so CHÍNH với đáp án đầu vào ép f32 `xuong/vang/da/phu_*_f32.npz` (sinh: `python
+xuong/vang_py/sinh_da_phu.py --f32`) ở đúng các ngưỡng trên (trọng số 1e-6, bảng K 1e-6 kể cả hàng φ=180°); đáp án đầu
+vào f64 `phu_*.npz` chỉ còn là phép so PHỤ (da nới 2e-6 / 5e-6 vì `NhanVat` lưu f32 — kiem/bien_ban/DA-2.4.toml, DA-2.7.toml).
+
+Bảng B — mục việc.
+
+| ID | việc | tiêu chuẩn pass | file sở hữu | phụ thuộc | cỡ | trạng thái |
+|---|---|---|---|---|---|---|
+| DA-0.1 | ~~Chốt bản Python MỚI NHẤT sau khi 2 agent đang sửa `phu.py`/`_phu_*.py`/`_dong_*.py` xong~~ ĐÃ GỘP → GHEP-0.3 | `CHOT_PYTHON.md` có md5 của `phu.py`, mọi `_phu_*.py`, `do_da.py`, `dong_hoc.py`, `kieu.py`; `pytest bo_xuong/tests` qua 100 % | `dap_an/da/PHIEN_BAN.txt` | — | S | bỏ |
+| DA-0.2 | Sinh đáp án xương phụ | `sinh_da_phu.py` chạy < 120 s; ghi khung + da bộ ba + chuyển động đã nướng cho ống, vai, háng giả và Antonia (k=0, 54 → 174 xương) ở 17 tư thế; vai 90/150 KHÔNG chia góc cho xương đòn (như Python); mỗi file chứa md5 nguồn (đổi md5 `_phu_*.py` → sinh lại) | `xuong/vang_py/sinh_da_phu.py`, `xuong/vang/da/phu_*.npz` | GHEP-0.3, LOI-3.2 | M | chưa |
+| DA-0.3 | Sinh đáp án bộ đo từ bản chép `bo_xuong/_thu/soi_py/` (GHEP-0.2) | `sinh_da_do.py` tái tạo đúng bảng mục 1–2 của SOI_DA (lệch ≤ 0,001 V, số đếm trùng) rồi ghi `do_*.npz` + `do_tong.json` | `xuong/vang_py/sinh_da_do.py`, `xuong/vang/da/do_*.npz`, `do_tong.json` | GHEP-0.2, GHEP-0.3, LOI-3.2 | M | chưa |
+| DA-0.3b | Cổng phụ: so bảng gốc MỚI (`do_da_goc_2026-12-11.json`) | sinh lại vào `%TEMP%` rồi `so_da_goc.py` so từng ô; mã thoát = tổng bit nhóm lệch (2 khong_phu, 4 co_phu, 8 dong_tac_doi, 16 thiếu/thừa tư thế) phải 0; bảng SOI_DA cũ chỉ để đối chiếu (mã 12 là khong_dat có chủ ý) | `xuong/vang_py/so_da_goc.py`, `xuong/kiem/cong/da.toml` | DA-0.3 | S | chưa |
+| DA-1.1 | Khung crate `xuong-da`: lib.rs khai đủ mod (file rỗng), kieu.rs, gia.rs | `cargo test -p xuong-da` chạy được với gia; ống giả 1 xương/đỉnh: LBS = biến đổi cứng lệch ≤ 1e-6 | `xuong-da/{Cargo.toml,src/lib.rs,kieu.rs,gia.rs}` | LOI-1.1 | S | chưa |
+| DA-1.2 | LBS CSR: port xuong-xem/src/da.rs + tests/da.rs (gộp XEM-1.2), cộng nút gạt | golden Antonia 17 tư thế: max ≤ 2e-5 m, RMS ≤ 5e-6 m; trùng bản xem cũ từng bit trên người thật 36 030 đỉnh/110 xương (bộ phụ CŨ của bản xem; bộ phụ mới 174 do DA-2.7 kiểm; đáp án golden `lbs_antonia` dùng 54 xương chính); test cũ của xem qua (chỉ đổi use); ≤ 2 ms/khung 1 luồng | `lbs.rs`, `tests/lbs.rs`, `tests/da_cu.rs` | 1.1, 0.2 | S | chưa |
+| DA-1.3 | DQS | ống vặn 180°: r/r0 ≥ 0,98; q và −q cho cùng kết quả ≤ 1e-6; 1 xương/đỉnh = LBS ≤ 1e-6 | `dqs.rs`, `tests/dqs.rs` | 1.1 | S | chưa |
+| DA-1.4 | Tâm xoay tối ưu, bản thô | ống có các đoạn cứng 0/1 nối bằng vùng trộn: tâm của đỉnh VÙNG TRỘN nằm trên trục ≤ 1 mm (đỉnh thuộc đoạn cứng là đỉnh 1 xương → tâm = đỉnh, nằm trên mặt ống); đỉnh 1 xương → tâm = đỉnh; tất định (2 lần chạy trùng bit) | `cor_tam.rs`, `tests/cor_tam.rs` | 1.1 | M | chưa |
+| DA-1.5 | Tăng tốc tâm xoay | lệch bản thô ≤ 1e-6 m; Antonia ≤ 3 s (8 luồng) — đủ nhanh để tính lại mỗi lần kéo thanh trượt | `cor_nhanh.rs`, `tests/cor_nhanh.rs` | 1.4 | M | chưa |
+| DA-1.6 | Áp dụng CoR | ống vặn 180°: r/r0 ≥ 0,98; ống gập 120° không xương phụ: V/V0 ≥ 0,97, lồi ≤ 0,2·r; ≤ 3 ms/khung | `cor.rs`, `tests/cor.rs` | 1.4 | S | chưa |
+| DA-1.7 | Cắt k theo luật | k=4 trên Antonia + phụ (174 xương): w cắt lớn nhất ≤ 3 % (nền cũ 10,4 %), lệch ≤ 1 mm (nền cũ 5,92 mm háng); tổng w mỗi đỉnh = 1 ± 1e-5 | `cat_k.rs`, `tests/cat_k.rs` | 1.1, 2.7 | M | chưa |
+| DA-1.8 | So sánh 3 cách gắn da, chốt mặc định | `xuong-da/SO_SANH_GAN_DA.md`: 17 tư thế × {LBS+phụ, DQS, CoR, CoR+phụ} × 10 chỉ số; cách chọn đạt cổng P nhiều ô nhất | `xuong-da/SO_SANH_GAN_DA.md` | 1.2–1.6, 3.15 | M | chưa |
+| DA-1.9 | Đa luồng + pháp tuyến gather (chuyển từ XEM-8.2) | kết quả trùng bản 1 luồng từng bit; 500k đỉnh/8 luồng ≤ 4 ms (= LBS + pháp tuyến cộng lại, đo trên lưới có tính cục bộ như người thật; tam giác nối đỉnh ngẫu nhiên ≈ 7 ms); 36k đỉnh không chậm hơn 1 luồng | `xuong-da/src/{song_song,phap}.rs`, `tests/song_song.rs` | DA-1.2 | M | chưa |
+| DA-2.1 | Khung crate `xuong-phu`: lib.rs đủ mod, kieu.rs (trait), gia.rs (ống, vai, háng, bàn tay giả) | đỉnh/tam/khung giả trùng bản Python ≤ 1e-9 | `xuong-phu/{Cargo.toml,src/lib.rs,kieu.rs,gia.rs}` | LOI-1.1 | M | chưa |
+| DA-2.2 | Trọng số bộ ba | trùng golden ≤ 1e-6; tổng mỗi đỉnh = 1 ± 1e-5 | `trong_so.rs`, `tests/trong_so.rs` | 2.1, 0.2 | S | chưa |
+| DA-2.3 | Luật mặc định (chuyển bản mới nhất `_phu_luat.py`) + luật ngón | Antonia: 8 luật xoắn (`luat_xoan_mac_dinh`: UpperArm, LowerArm→Hand, UpperLeg, LowerLeg→Foot × 2 bên), 4 bản lề (`luat_sua_mac_dinh`: khuỷu, gối), 4 khớp cầu (`_phu_khop.luat_khop_mac_dinh`: vai, háng) như Python; ngón: 30 bản lề/2 tay nếu có 15 đốt/tay | `luat.rs`, `tests/luat.rs` | 2.1 | S | chưa |
+| DA-2.4 | Xương xoắn (chuyển bản mới nhất) | khung + da trùng golden; góc vặn/khung ≤ 1e-5 rad, liên tục (unwrap) | `xoan.rs`, `xoan_tinh.rs`, `tests/xoan.rs` | 2.2, 2.3 | M | chưa |
+| DA-2.5 | Sửa bản lề khuỷu/gối theo luật vòng × múi (chuyển `phu.them_sua_khop`, `_phu_vong`, `_phu_can`, `_phu_nuong.nuong_sua`): 3 vòng × 4 múi/khớp, vòng k xoay k/4 góc gập, dải ±2r (`RONG`), bảng K(φ,ψ) đo trên da lúc thêm xương (`can_bang`), kẹp ±0,15·r (`K_TRAN`) | trùng golden (đỉnh ≤ 1e-5 m) ở khuỷu/gối 45–140°; bang_k trùng ≤ 1e-6. Bảng K bản lề đo TRƯỚC khi thêm khớp cầu (như Python: `them_sua_khop(..., khop_cau=False)` rồi `them_khop_cau`; đo sau cầu lệch 6e-5). Hàng φ=180° của bảng K SUY BIẾN (D quay đúng 180°, dấu w ≈ ±1e-17 đổi hướng slerp; Python f64 và f32 tự lệch nhau 0,165) — không so hàng này với golden | `ban_le.rs`, `ban_le_tinh.rs`, `tests/ban_le.rs` | 2.2, 2.3 | M | chưa |
+| DA-2.6 | Khớp cầu vai/háng, cùng luật vòng × múi (chuyển `_phu_khop.them_khop_cau`, `trong_so_vong`/`o_vong` chung; tính chỉ theo phần lắc) | trùng golden (hàng φ=180° của bảng K suy biến, xem DA-2.5); vai giả gập 30–150°: \|V/V0−1\| trung bình như `_phu_khop_do --gia` ± 1e-4 (đo thể tích kín như `_the_tich_kin`: đóng nắp vòng biên) | `khop_cau.rs`, `khop_cau_tinh.rs`, `tests/khop_cau.rs` | 2.2, 2.3 | M | chưa |
+| DA-2.7 | Chuỗi + nướng | Antonia: 174 xương (54 chính + 24 xoắn + 96 sửa = 8 khớp × 3 vòng × 4 múi), nướng trùng golden; tính phụ 1 khung ≤ 0,2 ms | `chuoi.rs`, `tests/chuoi.rs` | 2.4–2.6 | S | chưa |
+| DA-2.8 | Nới vùng trộn của múi | khuỷu 120°: lồi ≤ +8 mm (nền mới +5,2; cũ +12,7), V ≥ 0,95 (nền mới 0,928), nếp mới ≤ 15 (nền mới 0; cũ 32); gối 120°: giãn>2 ≤ 15 (nền mới 36; cũ 62) | `vung_tron.rs`, `tests/vung_tron.rs` | 2.5, 3.15 | M | chưa |
+| DA-2.9 | Dò trần kẹp (`K_TRAN`)/dải (`RONG`)/số vòng (`SO_VONG`) theo nhiều chỉ số (V, nếp, xuyên, lồi) trên da thật. (Bản mới đã đo bảng K tự động — không còn K_NGOAI/K_TRONG để dò; K chạm trần 0,15 ở cả 8 khớp) | ≥ 3 chỉ số tốt hơn nền, không chỉ số nào tệ hơn > 5 %; ghi hệ số + bảng vào `SO_SANH_PHU.md` | `xuong-do-da/src/tim_he_so.rs`, `xuong-phu/SO_SANH_PHU.md` | 2.7, 2.8, 3.15 | M | chưa |
+| DA-2.10 | Xương sửa đốt ngón | nắm tay đạt cổng P (bảng A); tắt/bật cùng bảng số | `ngon.rs`, `tests/ngon.rs` | 2.5, 3.15 | M | chưa |
+| DA-3.1 | Khung crate `xuong-do-da`: lib.rs đủ mod, kieu.rs, gia.rs | trụ kín: thể tích lệch πr²h ≤ 0,5 % (64 phân đoạn) | `xuong-do-da/{Cargo.toml,src/lib.rs,kieu.rs,gia.rs}` | LOI-1.1 | S | chưa |
+| DA-3.2 | Vùng/họ xương | tập tam giác trùng golden 100 % | `vung.rs`, `tests/vung.rs` | 3.1, 0.3 | S | chưa |
+| DA-3.3 | Thể tích kín | trùng golden ≤ 1e-4 tương đối; mảnh hở có nắp: trụ hở = trụ kín ≤ 0,5 % | `the_tich.rs`, `tests/the_tich.rs` | 3.2 | S | chưa |
+| DA-3.4 | Thể tích toàn thân | giả ≤ 0,5 %; Antonia nghỉ ghi số nền, loại đúng các thành phần < 2 % số đỉnh | `the_tich_than.rs`, `tests/the_tich_than.rs` | 3.3 | S | chưa |
+| DA-3.5 | Bán kính lát | trùng golden ≤ 1e-4 | `ban_kinh.rs`, `tests/ban_kinh.rs` | 3.2 | S | chưa |
+| DA-3.6 | Tam giác lật | số đếm trùng golden ở 17 tư thế; ống giả lật sẵn đếm đúng | `lat.rs`, `tests/lat.rs` | 3.1, 0.3 | S | chưa |
+| DA-3.7 | BVH | truy vấn cặp hộp chồng trùng bản vét cạn 100 % trên 10 lưới ngẫu nhiên | `bvh.rs`, `tests/bvh.rs` | 3.1 | M | chưa |
+| DA-3.8 | Tự xuyên | số cặp thêm trùng golden; Antonia toàn thân ≤ 50 ms/tư thế | `xuyen.rs`, `tests/xuyen.rs` | 3.7, 0.3 | M | chưa |
+| DA-3.9 | Cạnh giãn/co, giãn>2, bẹp<0,5 | trùng golden | `gian.rs`, `tests/gian.rs` | 3.1, 0.3 | S | chưa |
+| DA-3.10 | Nếp gắt mới | trùng golden | `nep.rs`, `tests/nep.rs` | 3.1, 0.3 | S | chưa |
+| DA-3.11 | Độ gồ mỏm lồi/lõm | trùng golden ≤ 0,05 mm | `mom.rs`, `tests/mom.rs` | 3.1, 0.3 | S | chưa |
+| DA-3.12 | Đối xứng trái/phải | tư thế đối xứng Antonia ≤ 0,05 mm; giả lệch 1 mm cài sẵn đo ra 1 ± 0,01 mm | `doi_xung.rs`, `tests/doi_xung.rs` | 3.1 | S | chưa |
+| DA-3.13 | 17 tư thế chuẩn (trục bản lề tự nhiên = cánh tay × cẳng tay lúc nghỉ; vai có HAI biến thể: không chia đòn = đáp án Python/golden, chia 1/3 cho xương đòn = chỉ Rust, không có golden) + bộ 6 tư thế thử TOC/VAI (A, T, giơ tay 160°, squat, ngồi, cúi 40° + quay đầu 70°) qua `bo_6_toc()`; trục bản lề lấy `xuong_kieu::khop_tn` | góc đo lại từ ma trận thế giới = góc khai báo ± 0,5°; trục khuỷu lệch trục tự nhiên ≤ 1°; biến thể không chia đòn trùng golden vai_90/150 | `tu_the_chuan.rs`, `tests/tu_the_chuan.rs` | 3.1, LOI-2.5 | M | chưa |
+| DA-3.14 | Ngưỡng N/P (bảng A) + đo nền tư thế chưa đo | `nguong.rs` chứa đủ 17 × 10 ô; nền mới ghi vào `xuong-do-da/NEN.md` | `nguong.rs`, `xuong-do-da/NEN.md` | 3.13 | S | chưa |
+| DA-3.15 | Cổng + báo cáo | `chay_cong` trên Antonia (LBS+phụ) ra đúng các số nền ± 1e-4, kết luận ĐẠT N / TRƯỢT P; ≤ 10 s; JSON đọc lại được | `cong.rs`, `bao_cao.rs`, `tests/cong.rs` | 3.2–3.14, DA-1.2, DA-2.7, NGUON-2.4 | M | chưa |
+| DA-4.1 | (nếu cần) Khung `xuong-hinh-sua`, kích, RBF | RBF nội suy đúng mẫu ≤ 1e-9; kích không đổi khi chỉ vặn | `xuong-hinh-sua/{Cargo.toml,lib,kieu,gia,kich,rbf}.rs`, tests | LOI-1.1, DA-2.9 (chỉ làm khi DA-2.9 xong vẫn trượt cổng P) | M | chưa |
+| DA-4.2 | Sinh hình đích + nướng trọng số | áp lại tại mẫu lệch đích ≤ 0,1 mm; tư thế mẫu đạt cổng P; ≤ 8 hình/khớp | `sinh.rs`, `nuong.rs`, tests | 4.1, 1.6, 3.15 | L | chưa |
+| DA-4.2b | Cổng phụ ngoài mẫu | bật hình sửa không làm bất kỳ chỉ số nào tệ hơn tắt > 5 % ở bất kỳ ô nào (trong và ngoài mẫu); test `xuong-hinh-sua/tests/ngoai_mau_cong.rs`, `so_o_te_di = 0` | `xuong-hinh-sua/tests/ngoai_mau_cong.rs` | 4.2 | S | chưa |
+| DA-5.1 | Cổng trên 3 dáng người (mặc định + 2 cực trị thanh trượt) | bảng 3 × 17 × 10 trong `xuong-do-da/NEN.md`; không panic, không NaN | `xuong-do-da/tests/ba_dang.rs` | 3.15, NGUON-4.5 | S | chưa |
+| DA-5.2 | Chốt cấu hình da mặc định | `SO_SANH_DA.md`: cách gắn + phụ + (hình sửa) đạt cổng P ≥ 90 % ô; ô trượt có lý do | `xuong-da/SO_SANH_DA.md` | 1.8, 2.9, 2.10, 5.1 | S | chưa |
+| DA-99.1 | File cổng da.toml | mỗi mục DA có ≥ 1 [[cong]] (id = ID mục); xuong-kiem cong --mien da chạy hết, in bảng | `xuong/kiem/cong/da.toml` | KIEM-1.9 | S | chưa |
+
+## 6. Đợt song song (tối đa 10 agent cùng lúc)
+Đợt toàn cục ở `CHECKLIST.md`; phần dưới chỉ để tham khảo.
+- Đợt 1 (4): DA-0.1→0.2→0.3 (1 agent nối tiếp), DA-1.1, DA-2.1, DA-3.1. Ba khung crate tạo sẵn mọi file mod rỗng để các
+  mục sau không ai sửa `lib.rs`.
+- Đợt 2 (10): DA-1.2, 1.3, 1.4, 2.2, 2.3, 3.2, 3.6, 3.7, 3.9, 3.10 (thêm 3.11, 3.12, 3.13 khi có chỗ trống).
+- Đợt 3 (9): DA-1.5, 1.6, 2.4, 2.5, 2.6, 3.3, 3.5, 3.8, 3.11/3.12/3.13 còn lại.
+- Đợt 4 (4): DA-2.7, 3.4, 3.14 → 3.15.
+- Đợt 5 (5): DA-1.7, 1.8, 2.8, 2.10, 5.1. Đợt 6 (≤ 2): DA-2.9, rồi quyết có làm DA-4 không; DA-4.1 → 4.2; cuối: DA-5.2.
+
+## 7. Yêu cầu gửi miền khác
+- Đã xử lý ở KIEN_TRUC: truc_ban_le → lõi `khop_tn` (LOI-2.5); ô bo_sung → `NhanVat.ghi_chu`; DaCsr u16 → giữ `Da` u32; mặt nạ vùng mặt + luật B1 do MAT tự làm (MAT-4.4); trait DiemDaDeChan của DONG hoãn.
+- LOI: trong `xuong-kieu` có `Khung { ten, cha (cha < con), nghi: Vec<Mat4>, dai, lop: LopXuong {Chinh,Xoan,Sua,Mat,Mem},
+  ten_vrm }`, `DaCsr { dau: Vec<u32>, xuong: Vec<u16>, w: Vec<f32> }` (không trần xương/đỉnh), `Luoi`, `Hinh`,
+  `TuThe`, `ChuyenDong` (như `kieu.py`), `the_gioi(khung, tt)`, `ma_tran_da(...)`, hàm `truc_ban_le(khung, xuong)`
+  dùng chung với DONG, ô mở rộng `bo_sung: Vec<(String,String)>` để DA ghi `GhiPhu`; thêm 4 crate vào workspace.
+- DONG: trục gập khuỷu/gối = trục bản lề tự nhiên (lệch hiện tại 53,2°); góc khuỷu tuyệt đối thay vì cộng lên 33,9°
+  gập sẵn; chia góc giơ tay 1/3 cho xương đòn (vai 150°, phụ mới: V 0,870 → 1,006, bẹp 112 → 63; nhưng giãn>2 60 → 138, lật 0 → 12). Gọi `xuong_phu::nuong` sau động tác.
+- NGUON: da gốc không cắt (k=0), đủ 15 đốt ngón/tay; 2 bộ thanh trượt cực trị hợp lệ cho DA-5.1.
+- XEM (qua trait GanDa ở lõi): chọn `CachGan` trực tiếp; bật/tắt từng loại xương phụ; tô màu tam giác theo mặt nạ lật/xuyên/giãn do `xuong-do-da` trả.
+- XUAT: GLB/VRM chỉ có LBS → xuất LBS + xương phụ nướng sẵn + hình sửa (morph + track trọng số); mặc định k=8, k=4 dùng `cat_k`.
+- KIEM: lệnh `xuong kiem-da <nhân vật>` gọi `chay_cong`, trả mã thoát ≠ 0 khi trượt cổng N.
+- MAT, VAI: dùng `GanDa` chung, không viết gắn da riêng (mặt có đỉnh tới 15 xương → CSR).
+- Đề nghị sửa `kieu.rs` TRƯỚC đợt 2 (phiên điều phối quyết): (1) `xuong-phu`: thêm trường số có kiểu cho bảng K
+  (vd `bang_k: Vec<f32>` PHI_BANG × SO_PSI + `hinh: [f32; 3]`) thay `k_ngoai/k_trong` (lỗi thời) và thay việc mã hoá số
+  thành chuỗi trong `bo_sung`; `Mui.w/r` đổi f64 (Python tính f64, DA-2.2 cần ≤ 1e-6); `XuongPhu::tinh` trả `Result`
+  (báo bang_k sai kích thước). (2) `xuong-do-da`: chỗ cho ngưỡng toàn cục trong `Nguong`/`KetQuaCong` (lệch T/P, thể
+  tích toàn thân, cắt k); `gia::ong_gap_90` khai sẵn số lật/xuyên (R = I: 40 lật, 51 cặp xuyên, nghỉ 0 — 56 không tái hiện được, xem `kiem/bien_ban/DA-3.8.toml`).
+
+## 8. Crate ngoài, rủi ro, câu hỏi mở
+- Crate ngoài: KHÔNG cần (song song bằng `std::thread::scope`, Cholesky tự viết, JSON tự ghi). Tuỳ chọn xin phép: `rayon`
+  (chia luồng CoR/BVH gọn hơn) — chỉ khi DA-1.5 không đạt 3 s.
+- Đề xuất gắn da: LBS rẻ, chuẩn glTF, nhưng mất thể tích ở gập và "giấy gói kẹo" khi vặn. DQS hết kẹo, giữ thể tích khi
+  vặn, nhưng phồng ở khớp gập và không có trong glTF. Delta Mush đẹp nhưng nặng, khó tất định. **Chọn: tâm xoay tối ưu
+  (CoR, Le & Hodgins 2016)**: hết kẹo và hết phồng, chi phí/khung ≈ LBS + trộn quaternion, chỉ tốn tiền xử lý mỗi lần đổi
+  lưới nghỉ. Dùng CoR cho trình xem/ảnh phim; đường xuất GLB/VRM là LBS + xương phụ + hình sửa xấp xỉ CoR (DA-4).
+- Rủi ro: (1) Python đang được sửa → đáp án lệch; giảm bằng DA-0.1 (md5) và chạy lại 0.2/0.3 khi md5 đổi. (2) Script soi
+  trong scratchpad có thể bị dọn → DA-0.3 làm ngay đợt 1. (3) Tự xuyên ở nếp gập sâu là da chạm da thật; ngưỡng P ở 140°/
+  ngồi xổm có thể phải nới sau DA-1.8. (4) CoR phải tính lại mỗi lần kéo thanh trượt (≤ 3 s, có thể chạy nền).
+- Câu hỏi mở: (a) Có chấp nhận đường xuất GLB khác đường trình xem (LBS+hình sửa vs CoR) không? (b) Ngồi xổm/vặn thân/nắm
+  tay chưa có số nền — đồng ý dùng ngưỡng tạm rồi chốt sau DA-3.14? (c) Có làm DA-4 (hình sửa) ngay hay đợi kết quả DA-2.9?
+  (d) Ngưỡng thể tích toàn thân 2 % là ước lượng, chưa đo.
+- Câu hỏi (a)–(d) đã gom vào `CAU_HOI.md`.
+- **Còn hụt sau bản xương phụ mới** (bao_cao/da_kiem_phu_python.md mục 6–7): khuỷu 120° V 0,928 (đích ≥ 0,94); háng 90°
+  đẩy xa nhất 40 mm (đích < 25); vai khuếch đại lệch T/P 2,56 mm (90°) / 4,30 mm (150°) vì bán kính chi đo khác nhau hai
+  bên (L 48,4 / R 50,5 mm; `bo_xuong/_phu_khop.py:94`, tương tự `phu.py:94`) — đề xuất trung vị r hoặc dùng chung bán
+  kính hai bên, **chờ người dùng quyết**; khuỷu 140° V 0,885 (< cũ 0,909) + 27 cặp xuyên; gối 140° 62 cặp xuyên (> LBS 56);
+  háng 45° 2 lật/1 xuyên; vai 150° giãn>2 = 60 (LBS 31). K chạm trần 0,15 ở cả 8 khớp. Sẽ xử lý ở: DA-2.8 (vùng trộn),
+  DA-2.9 (trần kẹp/dải/số vòng), DA-2.10/DA-4 (ngón, hình sửa).

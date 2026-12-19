@@ -1,0 +1,32 @@
+id = "XEM-0.5"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-xem/tests/kiem_xem_0_5.rs (5 test). Ảnh chụp lại ở xuong/kiem/anh_moi/kiem_dot3/xem_chup/xem_*.bmp (không ghi đè ảnh chuẩn)."
+chat_luong = "Tốt. Kiểu lõi dùng chung (pub use), hoat.rs chỉ thêm lớp chịu lỗi rồi gọi lay_mau_nghi; file dài nhất 197 dòng (ung_dung.rs). Điểm trừ nhỏ: biên lệch đỉnh 6,0e-7 so với ngưỡng 1e-6 khá mỏng; da.rs:3 vẫn ghi 'lệch ≤ 1e-5' và test của tác giả ngưỡng 1e-5 (lỏng hơn tiêu chí 1e-6); còn file main.rs.cho thừa (không phải .rs)."
+ly_do = """
+(1) cargo test -p xuong-xem --offline --no-fail-fast chạy sạch (không có agent khác cùng ghi log): 22 tệp kết quả đều ok (17 + 4 + 2 + 2 + 7 + 4 + 2 + 5 + 4 + 2 + 3 + 3 + 3 + 5 + 4 + 5 + 8 + 7 test), 0 FAILED, exit 0. (2) 4 ảnh chuẩn chụp lại bằng exe debug (target/debug/xuong-xem.exe, cửa sổ ẩn, đúng 4 lệnh trong LENH.md, RTX 4060 Ti Vulkan) → cmp với kiem/anh_chuan/xem/*.bmp: xem_gia_truoc, xem_gia_ben, xem_nguoi_truoc, xem_nguoi_ben đều GIỐNG TỪNG BYTE. (3) Kiểu: gán chéo Trs/Da/Hinh/KenhXuong/HoatAnh/TuThe giữa xuong_xem::kieu và xuong_kieu::kieu biên dịch được → cùng một kiểu; hàm lõi lay_mau_nghi nhận thẳng kiểu của xem. (4) Lệch đỉnh gắn da so với lbs_dinh của lõi, rig ngẫu nhiên CỠ NGƯỜI (đỉnh trong ±0,9 m; 5 rig: 15–100 xương, ≤ 4–16 xương/đỉnh, cây sâu và rộng; tư thế xoay tới ±1,25 rad + nút gạt): 2,6e-7 … 6,0e-7 m; nguoi_khung.glb (36 030 đỉnh, 174 xương, 1 hoạt ảnh, 60 mẫu): 4,8e-7 m → tất cả ≤ 1e-6. (5) lay_mau vs lay_mau_nghi với hoạt ảnh hợp lệ (800 mẫu, 1/2/7/60 khung, giây âm/lớn): lệch 0 (trùng tuyệt đối). (6) Hoạt ảnh hỏng: 10 kiểu hỏng (t ngắn hơn, r rỗng, mọi kênh ngắn 1, kênh/nút gạt ngoài phạm vi, so_khung 0, fps 0/NaN/âm, so_khung = usize::MAX/2 với kênh ngắn, quaternion 0/NaN + vô cực) x 11 giây (0, 0,05, 1, ±1e9, NaN, ±vô cực, f32::MAX, MIN_POSITIVE): 110 tổ hợp 0 panic, TuThe luôn đúng độ dài, xương không có kênh giữ tư thế nghỉ, gắn da sau đó cũng không panic. (7) 58 file .rs trong src/ và tests/ (trừ kiem_*): dài nhất 197 dòng ≤ 300.
+"""
+lenh = [
+  "cargo test -p xuong-xem --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot3/log/xem_test2.txt)  → exit 0, mọi dòng 'test result: ok', tổng 0 failed",
+  "cargo test -p xuong-xem --offline --test kiem_xem_0_5 -- --nocapture",
+  "  test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.65s",
+  "cargo build -p xuong-xem --offline; 4 lệnh chụp của kiem/anh_chuan/xem/LENH.md (ghi vào kiem/anh_moi/kiem_dot3/xem_chup/); cmp kiem/anh_chuan/xem/<n>.bmp <ảnh mới> → 4/4 giống từng byte",
+]
+ghi_chu = """
+- Một lần chạy đầu cargo test -p xuong-xem báo 'error: 1 target failed: kiem_doc_lap_2' nhưng log lẫn với một lệnh nền khác của chính tôi cùng ghi một tệp; chạy lại sạch thì 0 lỗi (log xem_test2.txt). Tôi cho đây là lỗi thao tác của tôi, không phải lỗi sản phẩm.
+"""
+
+[so_do]
+anh_chuan_giong_tung_byte = "4/4"
+lech_dinh_max_m = 6.0e-7
+lech_dinh_nguoi_khung_m = 4.8e-7
+nguong_lech_m = 1e-6
+hoat_anh_hong = "110 tổ hợp, 0 panic"
+file_dai_nhat_dong = 197
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-xem/src/da.rs:3 và tests/doi_chieu_loi.rs:12,76"
+mo_ta = "Doc và test của tác giả vẫn ghi ngưỡng lệch ≤ 1e-5 m, lỏng hơn 10 lần so với tiêu chí XEM-0.5 (1e-6 m); số đo thật 6,0e-7 nên đạt nhưng test của tác giả không giữ được tiêu chí. Đề nghị hạ ngưỡng test xuống 1e-6 hoặc 7e-7."
+tai_hien = "cargo test -p xuong-xem --offline --test kiem_xem_0_5 lech_dinh -- --nocapture"

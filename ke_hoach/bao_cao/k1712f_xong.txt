@@ -1,0 +1,29 @@
+K1712F — DỰNG + KIỂM bản có bộ chọn Ánh sáng (2026-12-17)
+DỰNG: cargo build --offline --release -p xuong-app: OK, 7 phút 12 s (433 s đo tường). Log _log/k1712f/build.log.
+  target\release\xuong-app-1712f.exe = 22.086.656 byte (18:47). Không ghi đè exe cũ, không dựng xuong-xem.
+ẢNH (chạy ẩn, kb.txt, log.txt: 50 dòng kịch bản OK, 0 lỗi) tại kiem\anh_moi\giao_dien_2026-12-15\dot6\k1712f\
+2a Mặc định (Công sở + tóc đuôi ngựa, không bấm ánh sáng): a_mac_dinh.png sáng TB người 128,4 = số Đều của agent trước (128,4);
+   sàn không có bóng đổ (xem ghep_1712f.png). So b_deu.png (về Đều sau 1/2 đèn): khác a_mac_dinh đúng 13 điểm (UI, y212-217) -> 3D như nhau.
+2b Sáng TB / % điểm kênh 255: Đều 128,4 / 0,000; 1 đèn 132,4 / 0,000; 2 đèn 138,9 / 0,000. Trước: 128,4 / 132,4 / 138,9 -> lệch 0 (<5).
+   1 đèn và 2 đèn có bóng chân trên sàn; Đều thì không; sàn ở Đều tối/xám hơn.
+2c Lệch pháp tuyến (Đều): c_lpt.png sáng TB 199,5 (trước: 193–200), 0 % kênh 255; tắt đi (c_tat.png) về bình thường.
+2d Nút "Làm lại" trong app này là REDO (mờ khi chưa Hoàn tác), không phải đặt lại; nên thử: kéo Mũm mĩm 0,10 -> 0,90 -> bấm Hoàn tác
+   -> bấm Làm lại. Không đọc được giá trị số; so ảnh: d_2_hoantac.png TRÙNG byte phần 3D và (khác UI) với d_0_dau (thanh về 0,10);
+   d_3_lamlai.png TRÙNG byte cả UI lẫn 3D với d_1_keo (thanh về 0,90). Hoàn tác về gốc, Làm lại đi tới: đúng. Không đo "đặt lại" vì app không có nút đó.
+2e Dải nút khung nhìn 1280x800 (e_dai_mo.png): dòng 1 = Góc nhìn, Trước/Bên/Sau/Vừa khung, Khung dây, Hiện xương, Lệch pháp tuyến;
+   hộp "Ánh sáng: Đều" nằm ở DÒNG 2 (riêng một dòng), đúng như agent trước báo.
+2f ghep_1712f.png (Đều | 1 đèn | 2 đèn).
+CỔNG (xuong-kiem --tang nhanh == kiem/cong_tong.py; log cong_nhanh.log, dong_bo.log, lai.log)
+ - Lượt tổng: 724 s cổng / 900 s tường = TRƯỢT TRẦN, miền xem QUÁ GIỜ, xuat CHƯA CHẠY (giống 1712e, máy bận). 7 cổng trượt:
+   cũ đã biết: DA-2.10, DA-4.2, DA-5.2, GD-8.1. Khác danh sách: DA-1.9, GD-3.2, VAI-2.7 (đo giờ lúc máy bận, xử lý ở dưới).
+   LỖI TẦNG (cổng chạy >10 s ghi tầng nhanh): 14 cổng (DA-1.9/3.14/3.15/5.1, DONG-0.2/3.1, GD-1.0/3.3/5.1/9.1, KIEM-1.4/1.8, MAT-8.4, NGUON-6.2), cũ/do máy bận.
+ - Chạy lại riêng: miền xem 24/24 ĐẠT (78 s; XEM-4.1/4.3/6.2 từng trượt ở 1712e nay qua); miền xuat 80/80 ĐẠT (92 s).
+ - GD-3.2 chạy lại: QUA (6+4 qua). dong_bo.sh: rc=0 (324 xong/0 chờ/24 chưa/18 bỏ/366).
+ - DA-1.9 (xuong-da do_song_song: 500k 8 luồng p90 4,120 ms > 4 ms) và VAI-2.7 (xuong-vai toc_do_20k: p95 trung vị > 1 ms) vẫn trượt khi chạy lại,
+   nhưng là bài đo giờ, hai crate này không bị sửa, và ở 1712e chạy lại cũng trượt (p90 9,261 ms; p95 2,157 ms) -> TRƯỢT CŨ do máy, không phải do ánh sáng. Xếp: không mới.
+ - GD-8.1: lệch 34,05 % (trước 34,0492 %) — ảnh chuẩn lệch do ánh sáng, đã biết, KHÔNG ghi đè.
+ TRƯỢT MỚI do bản này: không có.
+GD-8.1 SO SÁNH: gd_8_1_so_sanh.png (chuẩn cũ | bản mới; bản mới = kiem\anh_moi\gd_8_1\kich_ban_gia_1797508670.bmp). Chuẩn cũ: cột trụ giả sáng, có bóng đổ
+  xuống sàn trắng và nền sàn sáng; bản mới: trụ màu da đều, KHÔNG bóng, sàn xám có lưới rõ. Chỉ khác ánh sáng, hình dạng/vị trí trụ như nhau. Cần người dùng duyệt.
+ẢNH NÊN XEM: ghep_1712f.png, e_dai_mo.png, gd_8_1_so_sanh.png.
+MO_DUOC — dựng sạch, mặc định Đều không bóng, 3 chế độ đo khớp số trước (lệch 0), Hoàn tác/Làm lại đúng, không có trượt mới; lưu ý hộp Ánh sáng nằm dòng 2 và chuẩn GD-8.1 cần duyệt/cập nhật.

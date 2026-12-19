@@ -1,0 +1,162 @@
+id = "MAT-2.1"
+vong = 3
+ket_qua = "dat"
+ket_luan = "dat"
+ngay = "2026-12-10"
+tieu_chi = "lưới cầu giả: sai số so với cung lớn < 3 %; 15 k đỉnh < 20 ms (04_mat.md dòng 114; không ghi số nguồn)"
+
+ly_do = """
+VÒNG 3: lỗi duy nhất của vòng 2 (cube-sphere 15 002 đỉnh, chéo cùng chiều, đa nguồn thừa 3,574 %, ~1/100 lần chạy) đã hết.
+Người kiểm tự viết phép thử riêng (không dùng test của tác giả), chạy song song nhiều hạt giống:
+- Cube-sphere 15 002 đỉnh, chéo CÙNG CHIỀU: 2/3/4/5/6/8 nguồn × 200 lần, thêm 2 nguồn × 600, 3 × 400, 4 × 400, 7 × 200,
+  30 nguồn × 40, 100 nguồn × 12 (≈ 2 850 lần chạy đa nguồn, ≈ 45 triệu cặp). Thừa max 1,425 % (2 nguồn), hụt max −0,873 %.
+  0 cặp vượt 3 %. Vòng 2 cùng loại phép thử: 3,574 %.
+- Cube-sphere 15 002 đỉnh, chéo XEN KẼ: 2–8 nguồn × 200, 30 × 40, 100 × 12: thừa max 0,127 %, hụt max −0,371 %; 0 cặp > 3 %.
+- Cube-sphere 9 602 đỉnh, chéo cùng chiều: 2/3/5 nguồn × 200: thừa max 1,194 %; 0 cặp > 3 %.
+- Đơn nguồn và đa nguồn trên ico3/4/5, ico5 nhiễu 30 %, UV 24×48 / 40×80 / 57×101 (1/2/3/5 nguồn × 40): sai số max 2,114 %
+  (hụt, UV 24×48 — lưới thô nhất), mọi lưới khác ≤ 1,86 %. Nguồn sát cực UV 40×80 (cực, vòng 1, hai cực, 3–4 nguồn quanh cực): ≤ 0,87 %.
+- Tổng cộng ≈ 71 triệu cặp (nguồn, đích): 0 cặp vượt 3 %.
+- Thời gian 1 nguồn, 15 002 đỉnh (release, cùng profile workspace opt-level "s" + lto): chậm nhất 8,47 ms / 40 lần (UV crate),
+  7,11 ms (cube). Test của tác giả: 6,84–7,55 ms. Đều < 20 ms. Kế hoạch không ghi số nguồn nên xét theo 1 nguồn như vòng 1–2.
+- Chạy lại trên mã vòng 3 (mã đo td, SEED=5): mặt nạ Gauss 30/30 ca đúng; khe đi vòng (2,43 so cung 0,15); thành phần rời ∞ và
+  không vào mặt nạ; 15/15 đầu vào xấu không panic; ico5 3 nguồn: đa = min đơn, dừng sớm khác 0 bit.
+- Luật cứng: mọi file trac_dia*.rs ≤ 169 dòng, hàm dài nhất 40 dòng, 0 unsafe/todo!/unwrap/expect ngoài test.
+Kết luận: đạt tiêu chí của kế hoạch. Có một điều tác giả báo KHÔNG đúng (đa nguồn = min đơn nguồn tới 1e-5): xem ghi_chu, không chặn.
+"""
+
+ghi_chu = [
+  "LỜI KHAI SAI (không chặn): tác giả và chú thích trac_dia.rs:20 ghi 'đa − min đơn ≤ 2e-6 / 1,07e-5'. Đo độc lập trên cube-sphere 15 002 chéo cùng chiều: 2 nguồn |đa − min đơn|/min tới 1,89e-2, 3 nguồn 1,47e-2, 4 nguồn 9,8e-3 (đa LỚN hơn min đơn, vd nguồn 8789+9703 đích 14966: min đơn −0,35 %, đa +0,42 % so cung lớn). Từ 5 nguồn trở lên ≤ 5,1e-5; cube 9 602 đỉnh 5 nguồn lại 1,28e-2. Test do_da_nguon_cau_khoi_nang của tác giả chỉ đo 3–8 nguồn × 120 lần nên không bắt được. Cơ chế vẫn là cắt lần lan (Ranh::ngoai) quá sát, nhưng nay biên độ chỉ ~1–2 %, sai số so cung lớn vẫn ≤ 1,43 % → không vi phạm tiêu chí. Nên sửa lời chú thích (hoặc nới DAI_CANH và đo lại với 2–4 nguồn).",
+  "Dừng sớm: trong 4 400 lần × 2–4 bán kính có 5 đỉnh khác bản không dừng; cả 5 là đỉnh có khoảng cách f32 ĐÚNG BẰNG bán kính (0.39999998): bản dừng sớm cho ∞, bản đầy đủ cho 0.39999998 (so sánh d > gh làm bằng f64 trước khi làm tròn f32). Lệch biên một ulp, không ảnh hưởng mặt nạ (mat_na_trac_dia đã nhân 1.0001). Nên sửa nhỏ: so sánh sau khi làm tròn f32 hoặc nới gh một ulp.",
+  "Thời gian nhiều nguồn (không có ngưỡng trong kế hoạch, chỉ ghi số; profile workspace): 30 nguồn trung vị 14,4–17,8 ms, chậm nhất 16,5–21,2 ms (UV crate có lần 21,08 / 21,22 ms > 20); test tác giả 30 nguồn chậm nhất 18,1 / 22,3 / 24,9 ms ở 3 lần chạy. 100 nguồn 21–33 ms; 200 nguồn 28–48,6 ms. Chậm hơn vòng 2 (100 nguồn 22–23, 200 nguồn 26,6–29,3 ms) do dải giữ thêm rộng hơn. Nếu sau này MAT-4.x gọi nhiều nguồn trên toàn lưới mỗi khung thì cần ngưỡng riêng.",
+  "Đơn nguồn nhanh hơn vòng 2 (10–12 → 6,6–8,5 ms).",
+  "Tác giả tự nhận chưa đo lại ico3–5, đầu giả có khe, lưới hai thành phần rời: người kiểm đã đo lại trên mã vòng 3: ico3/4/5 (≤ 1,25 %), khe và hai thành phần rời (đúng, mã đo td).",
+  "Mã đo độc lập: C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat21_v3 (src/v3.rs mới: nang, nhieu, khac, them, ds, tg3; giữ v2/dai/phang/khung của vòng 2). Kết quả: out_v3.txt, out_v3b.txt, out_v3c.txt, out_tg3.txt cùng thư mục. Không thêm gì vào xuong/crates.",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-hinh --offline",
+  "cargo test -p xuong-mat-hinh --release --offline -- --ignored do_ --nocapture   # 3 lần",
+  "cargo check --offline -p xuong-mat-xuong -p xuong-mat-khop -p xuong-mat-vung",
+  "cd <scratch>/kiem_mat21_v3 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline",
+  "SEED=3 <target>/release/kiem_mat21_v3.exe nang|nhieu|khac ; SEED=11 ... ds|them ; ... tg3 (2 lần, profile opt-level s + lto như workspace) ; SEED=5 ... td",
+  "PYTHONIOENCODING=utf-8 python <scratch>/luat.py crates/xuong-mat-hinh/src/trac_dia*.rs",
+  "scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad ; target = D:/single-person-v4/xuong/target",
+]
+
+[so_do]
+cargo_test = "test result: ok. 22 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 8.38s"
+cargo_test_release_do = "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 7.92s (3 lần: 7.92 / 7.77 / 7.83 s)"
+do_tac_gia_ms = "1 nguồn: UV 7.55/7.48/7.31; cube cùng chiều 7.10/6.84/6.93; cube xen kẽ 7.43/7.22/7.29 · 30 nguồn trung vị 16.79/16.43/17.17, chậm nhất 24.90/18.14/22.28 · 100 nguồn chậm nhất 36.54/31.79/32.44 · 200 nguồn 47.92/43.03/48.55"
+do_tac_gia_da_nguon = "cube-sphere [3..8] × 120: sai số max 0.589 %, đa − min đơn max 1.07e-5; [30] × 6: 0.206 %, 0"
+check_phu_thuoc = "Finished `dev` profile (xuong-mat-xuong, xuong-mat-khop, xuong-mat-vung); chỉ cảnh báo workspace unused `xuong-nguon`"
+so_dong = "trac_dia 169, trac_dia_cap 133, trac_dia_quat 130, trac_dia_mo 98, trac_dia_trang 50, trac_dia_thu 136, trac_dia_thu_do 140, trac_dia_thu_da 63; hàm dài nhất cap_nhat_tam 40 dòng; 0 unsafe/todo!/unimplemented!/unwrap/expect ngoài test"
+# Đa nguồn, cube-sphere 15 002 đỉnh: thừa max / hụt max so min cung lớn; |đa − min đơn|/min max
+cube_cung_chieu_2_nguon = "200 lần: 1.425 % / −0.859 %, 1.89e-2 · 600 lần (hạt khác): 0.869 % / −0.873 %, 1.03e-2"
+cube_cung_chieu_3_nguon = "200: 0.674 % / −0.790 %, 7.8e-3 · 400: 1.217 % / −0.732 %, 1.47e-2"
+cube_cung_chieu_4_nguon = "200: 0.594 % / −0.630 %, 7.5e-3 · 400: 0.649 % / −0.604 %, 9.8e-3"
+cube_cung_chieu_5_nguon = "200: 0.006 % / −0.615 %, 5.1e-5 (vòng 2: thừa 3.574 %)"
+cube_cung_chieu_6_7_8_nguon = "6×200: 0.006 % / −0.516 %, 2.4e-6 · 7×200: 0.006 % / −0.436 %, 2.0e-5 · 8×200: 0.006 % / −0.437 %, 2.4e-6"
+cube_cung_chieu_30_100_nguon = "30×40: 0.006 % / −0.195 %, 5.4e-7 · 100×12: 0.006 % / −0.113 %, 0"
+cube_xen_ke_2_8_nguon = "2..8 nguồn × 200 mỗi loại: thừa ≤ 0.127 %, hụt ≥ −0.371 %, |đa − min đơn| ≤ 1.2e-7 · 30×40: 0.105 % / −0.097 % · 100×12: 0.127 % / −0.059 %"
+cube_9602_cung_chieu = "2×200: 0.997 % / −0.991 % · 3×200: 0.009 % / −1.011 % · 5×200: 1.194 % / −0.810 %, |đa − min đơn| 1.28e-2"
+cap_vuot_3pc = "0 / ≈ 71 triệu cặp (mọi lưới, mọi số nguồn)"
+# Lưới khác, 1/2/3/5 nguồn × 40 lần (max |sai số|)
+ico3 = "1.246 %"
+ico4 = "0.732 %"
+ico5 = "0.473 %"
+ico5_nhieu_30pc = "0.912 %"
+uv_24x48 = "2.114 % (hụt, đơn nguồn); đa nguồn ≤ 2.009 %"
+uv_40x80 = "1.677 %"
+uv_57x101 = "1.583 % (2 nguồn)"
+uv_40x80_sat_cuc = "[0], [3201], [1], [3200], [0,3201], [1,41,3200], [0,1,2,3], [5,85,165]: max 0.868 %; đa = min đơn (0)"
+dung_som = "cube cùng chiều 2/5/6/8 nguồn × 300 × 4 bán kính: 0 đỉnh khác bit; toàn bộ phép thử nặng: 5 đỉnh khác, đều ở biên đúng bằng bán kính (∞ thay vì 0.39999998); 0 đỉnh ngoài bán kính hữu hạn"
+mat_na_gauss = "30/30: nguồn = 1, ngoài r_cat = 0, đơn điệu, chỉ số tăng, mat_na_trac_dia == mat_na_gauss(toàn lưới)"
+khe_va_roi = "khe: 2.4287 (cung 0.1532), hụt toàn lưới −1.078 %; thành phần rời toàn ∞, không vào mặt nạ"
+dau_vao_xau = "15/15 không panic (nguồn sai chỉ số, lưới rỗng, σ 0/âm/NaN, cat 0/1/NaN, gioi_han âm/NaN, ke/dinh lệch độ dài, đỉnh NaN)"
+don_nguon_td_seed5 = "ico4 0.759 %, ico5 0.464 %, ico5 nhiễu 0.498 %, cube 0.400 %, UV 57×101 1.337 %, UV 40×80 1.677 %, UV 30×60 1.756 %"
+thoi_gian_doc_lap_ms = "profile workspace, 40 lần mỗi ô, trung vị / chậm nhất: 1 nguồn cube 6.6/7.0, cube xen kẽ 7.0/7.1, UV 7.0/8.47 · 2 nguồn ≤ 13.6 · 5 nguồn ≤ 15.0 · 30 nguồn cube 15.4–15.9/18.7, xen kẽ 14.4/16.7, UV 17.5–17.8/21.2 · 100 nguồn 21.9–28.5/33.2 · 200 nguồn 29.7–40.4/43.5"
+
+[vong_2]
+ket_luan = "truot"
+ly_do = """
+VÒNG 2: đơn nguồn đã sửa xong, nhưng đa nguồn vẫn còn MỘT lỗi nhỏ: có lúc vượt 3 %.
+ĐẠT:
+- Đơn nguồn, mọi lưới cầu (UV 24×48…80×160, ico3/4/5, ico nhiễu 30 %, cube-sphere 15 002 đỉnh cả hai kiểu đường chéo),
+  tính cả cặp gần (< 3 cạnh) và gần đối cực, với 2 bộ hạt giống (vòng 1 và hạt mới 2027): sai số max 1,86 %
+  (UV 24×48, > 20 cạnh). Cube-sphere cùng chiều trước sai 11,55 %, nay 0,94 %. Không cặp nào vượt 3 % trong 2,4 triệu cặp.
+- Đa nguồn trên cầu giả của crate: cặp [0,100] trên cau(30,60) hụt −0,97 % (vòng 1: −5,05 %). 3 nguồn trên cau(40,80):
+  hụt max −1,32 %, thừa 1,58 % (vòng 1: hụt −9,97 %). 5 hạt giống × (2/3/30 nguồn) đều < 1,8 %. ico5: < 0,4 %.
+- Dừng sớm: so từng bit với bản không dừng, 0 đỉnh khác, đỉnh ngoài bán kính đều ∞. Mặt nạ Gauss: 30/30 ca đúng.
+  Khe và hai thành phần rời: đúng. 15/15 ca đầu vào xấu: không panic.
+- Thời gian 1 nguồn, 15 002 đỉnh: chậm nhất 12,07 ms (đo độc lập). Test của tác giả: 10,67 ms. 30 nguồn: 17,64 ms. Đều < 20 ms.
+- Luật cứng: đạt.
+TRƯỢT:
+- Cube-sphere 15 002 đỉnh, chéo cùng chiều (lưới cầu đều, valence 6), 5 nguồn ngẫu nhiên: thừa 3,574 % ở đích 203
+  (cung 32,1 cạnh). Tại đó min của các lần chạy đơn nguồn chỉ sai −0,207 %, tức kết quả đa nguồn LỚN HƠN min đơn nguồn
+  4,0e-2 (tương đối ~3,8 %). Lần chạy STRESS khác: 5 nguồn × 40 lần, thừa 3,160 %.
+  Tần suất: 1/100 lần chạy, 2/1 499 700 cặp. 3 nguồn × 100 lần: max 2,41 %. 8 nguồn: max 2,66 %.
+  Nguyên nhân: bước cắt lần lan theo NOI_CAT = 1,03 cộng biên 1,5 cạnh (trac_dia.rs:19, 54–56) bỏ những đỉnh mà
+  lần lan của chính nguồn đó còn cần làm điểm tựa mở phẳng. Kết quả vì vậy KHÔNG còn bằng min các lần lan đơn nguồn,
+  trái với chú thích ở trac_dia.rs:6–8.
+Theo luật giao (lưới cầu đều hợp lý mà vượt 3 % thì trượt), mục này trượt. Mức vi phạm nhẹ và hiếm; trên cầu giả của crate thì đạt.
+"""
+ghi_chu = [
+  "Gợi ý sửa: nới ngưỡng cắt (vd d > b·1,06 VÀ d > b + 3 cạnh), hoặc vẫn chốt đỉnh bị cắt nhưng không lan tiếp từ nó, để nó còn làm điểm tựa cho cap_nhat. Sau đó đo lại: cube-sphere chéo cùng chiều, 3–8 nguồn × 100 lần, thừa max < 3 % và |đa − min đơn| ≪ 1 %.",
+  "Thời gian nhiều nguồn trên toàn lưới 15 002 đỉnh: 100 nguồn 22–23 ms, 200 nguồn 26,6–29,3 ms, 1000 nguồn 50–59 ms, đều vượt 20 ms. Tiêu chuẩn pass không ghi số nguồn, nên không tính trượt. Mặt nạ có dừng sớm (σ = 1 % bán kính) thì 200 nguồn chỉ 1–2,2 ms; 1000 nguồn 4,1–10,8 ms.",
+  "Đơn nguồn so với vòng 1: chậm hơn ~3 lần (3,4 → 10–12 ms) vì mở quạt; vẫn < 20 ms.",
+  "Test của tác giả (21 test) chỉ đo 30 nguồn, không đo 100/200; cũng không đo 'đa nguồn = min đơn nguồn' trên cube-sphere cùng chiều.",
+  "MAT-2.2 không bị ảnh hưởng: chạy lại lệch trực chuẩn 8,9e-8, quay 37° trên đầu giả 2,55e-7 m; 6 test khung ok.",
+  "Mã đo độc lập: C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat21 (luoi, dai, phang, v2, khung). Hạt giống đặt qua biến môi trường SEED; vòng 2 dùng SEED=2027, 0, 7, 99, 31337. Không thêm gì vào xuong/crates.",
+]
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-hinh",
+  "cargo test -p xuong-mat-hinh --release -- --ignored do_ --nocapture   # 3 lần",
+  "cargo test -p xuong-mat-hinh --release -- --nocapture khung",
+  "cargo check -p xuong-mat-xuong -p xuong-mat-khop -p xuong-mat-vung",
+  "cd <scratch>/kiem_mat21 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline",
+  "SEED=2027 D:/single-person-v4/xuong/target/release/kiem_mat21.exe td|dai|phang|v2|stress|dem|tg|tg2|kd ; lặp v2 với SEED=0,7,99,31337 ; td/dai với SEED=0",
+]
+
+[vong_2.so_do]
+cargo_test = "test result: ok. 21 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 9.64s"
+cargo_test_release_do = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.64s (3 lần)"
+do_tac_gia_ms = "cầu UV 10.07/10.19/10.23; cube-sphere xen kẽ false 9.25/9.04/8.99; true 10.58/10.45/10.67; 30 nguồn cube-sphere 14.74/14.95/14.65"
+check_phu_thuoc = "Finished `dev` profile (xuong-mat-xuong, xuong-mat-khop, xuong-mat-vung)"
+so_dong = "trac_dia 141, trac_dia_cap 133, trac_dia_quat 113, trac_dia_mo 98, trac_dia_trang 50, trac_dia_thu 123, trac_dia_thu_do 140; hàm dài nhất thu_cap ~36 dòng; không unsafe/todo!/unwrap/expect ngoài test; lib.rs chỉ thêm pub mod; Cargo.toml không đổi"
+uv_24x48 = "1.86 % | 1.86 % (hụt −2.11 %)"
+uv_30x60 = "1.81 % | 1.81 %"
+uv_40x80 = "1.68 % | 1.68 %"
+uv_57x101 = "1.16 % | 1.35 %"
+uv_80x160 = "1.12 % | 1.12 %"
+ico3 = "1.25 % | 1.25 %"
+ico4 = "0.76 % | 0.76 %"
+ico5 = "0.47 % | 0.45 %"
+ico5_nhieu_30pc = "0.46 % | 0.44 %"
+cube_sphere_15002_xen_ke = "0.40 % | 0.40 % (vòng 1: 11.0 %)"
+cube_sphere_15002_cung_chieu = "0.94 % | 0.94 % (vòng 1: 12.0 %)"
+cube_sphere_5402_xen_ke = "0.57 %"
+mang_phang_100x100 = "0.00 %"
+cap_vuot_3pc_don_nguon = "0 / ~2.4 triệu cặp"
+cap_0_100_cau_30x60 = "thừa 0.006 % / hụt −0.966 % (vòng 1: −5.05 %)"
+uv_40x80_3_nguon = "5 hạt giống: thừa ≤ 1.58 %, hụt ≥ −1.32 % (vòng 1: −9.97 %)"
+uv_40x80_2_nguon = "thừa ≤ 1.68 %, hụt ≥ −1.41 %"
+uv_40x80_30_nguon = "thừa 0.82 %, hụt −0.49 %"
+uv_30x60_2_nguon = "thừa ≤ 1.25 %, hụt ≥ −1.76 %"
+uv_24x48_2_3_nguon_stress = "thừa 1.51 %, hụt −2.11 %"
+ico5_3_nguon = "hụt ≥ −0.38 %, thừa 0 (vòng 1: −3.65 %)"
+ico5_30_nguon = "hụt −0.11 %"
+cube_xen_ke_3_nguon = "hụt −0.36 %, thừa 0.02 %"
+cube_cung_chieu_3_nguon = "5 hạt giống: thừa 2.92 / 2.89 / 1.34 / 0 / 0 %; ×100 lần: 2.41 %"
+cube_cung_chieu_5_nguon = "×40: thừa 3.160 %; ×100: thừa 3.574 % (2 cặp > 3 %, 1/100 lần) — VƯỢT"
+cube_cung_chieu_8_10_nguon = "8 nguồn ×100: 2.66 %; 10 nguồn ×40: 2.32 %"
+cube_cung_chieu_200_nguon = "hụt −0.09 %, thừa 0.006 %"
+da_nguon_vs_min_don_nguon = "ico5/UV/cube xen kẽ ≤ 9.8e-3; cube cùng chiều tới 3.26e-2 (tương đối), 4.0e-2 m-tương-đối tại đích vượt"
+dung_som_bit = "0 đỉnh khác bit trong bán kính, 0 đỉnh ngoài hữu hạn (mọi ca đa nguồn trên, 3 bán kính)"
+mat_na_gauss = "30/30: nguồn = 1, ngoài r_cat = 0, đơn điệu, chỉ số tăng, mat_na_trac_dia == mat_na_gauss(toàn lưới)"
+khe_va_roi = "khe: đi vòng (2.43 so với cung 0.15), hụt toàn lưới −1.08 %; thành phần rời: ∞, không vào mặt nạ"
+dau_vao_xau = "15/15 không panic"
+thoi_gian_doc_lap_ms = "1 nguồn: cube-sphere ≤ 11.34, UV crate ≤ 12.07; 2: 13.6; 3: 13.8; 10: 16.4; 30: 17.6; 100: 23.4; 200: 29.3; 1000: 59.0; mặt nạ 3 nguồn σ=0.3 (6 938 đỉnh): 6.0"
+
+[vong_1]
+ket_luan = "truot"
+tom_tat = "Đơn nguồn trên cầu crate 40×80 đạt (2,58 %), nhưng: đa nguồn hụt tới −9,97 % (3 nguồn, cau 40×80) và −5,05 % (cặp [0,100], cau 30×60); cube-sphere 15 002 đỉnh chéo cùng chiều thừa 11,55 % ở 3–5 cạnh (không mở phẳng được ở tam giác góc lớn); nguồn ngẫu nhiên trên cầu crate tới 3,75–4,12 % ở cặp gần cực. Thời gian 3,44 ms; dừng sớm, mặt nạ, khe, đầu vào xấu và luật cứng đều đạt."

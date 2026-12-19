@@ -1,0 +1,97 @@
+# ===== DA-1.9 vòng 3 (2026-12-13, người kiểm độc lập, máy dành riêng nhưng có tải nền của app khác) =====
+vong = 3
+id = "DA-1.9"
+ket_luan = "khong_dat"
+ngay = "2026-12-13"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+ket_luan_chi_tiet = "KHÔNG ĐẠT: trùng bit và 36k đạt, nhưng tiêu chuẩn tốc độ 500k đỉnh/8 luồng p90 ≤ 4 ms (LBS + pháp tuyến, 100 khung) không đạt ổn định: 21 lượt đo, 7 lượt qua nền sạch/gần sạch (nền < ~20 %) có p90 từ 3,41 đến 3,97 ms (nhiều lượt 3,96-3,97: sát mép), 1 lượt nền ~22 % p90 4,049 ms rớt; các lượt nền 25-38 % p90 4,09-6,21 ms. Không nới ngưỡng. Dòng bỏ theo lời người dùng giữ nguyên."
+file_muc = ["crates/xuong-da/src/phap.rs (240 dòng)", "crates/xuong-da/src/song_song.rs (~160)", "crates/xuong-da/src/be_luong.rs (197)", "crates/xuong-da/tests/song_song.rs"]
+chat_luong = "Cả 3 file src dưới 300 dòng, hàm dài nhất dưới 100. Đã đọc an toàn luồng be_luong: khối nhiều hơn luồng ổn (tiep fetch_add, toi_da giới hạn luồng), người gọi chờ xong >= so_khoi rồi gỡ viec rồi chờ dang_dung == 0 (SeqCst, thợ tăng đếm trước khi đọc con trỏ) nên Viec/ham không bị dùng sau khi giải phóng; panic bắt bằng catch_unwind và ném lại sau chờ; gọi lồng rơi về chay_tam. Không thấy data race hay unsafe sai (không chạy miri/loom). luoi_cuc_bo chỉ chọn ĐƯỜNG tính (theo lát / hai lượt / thẳng), cả ba cùng phap_mat và cùng thứ tự cộng nên chọn sai chỉ ảnh hưởng tốc độ, không ảnh hưởng đúng-bit. mot_lat: khoang_mat bảo đảm k nằm trong [t0,t1] nên dem[k-t0] không ra ngoài."
+lenh = [
+  "cargo test --offline -p xuong-da --release --no-run",
+  "cargo test --offline -p xuong-da --release --test kiem_da_1_9_v3 --test song_song  (1 + 5 qua, 3 ignored)",
+  "song_song.exe --ignored --exact do_song_song --nocapture  x 21 lượt (đo tiến trình cargo/rustc và %CPU trước/sau mỗi lượt)",
+]
+ly_do = "Trùng bit (test tác giả + test phá của tôi tests/kiem_da_1_9_v3.rs: lưới nửa cục bộ nửa ngẫu nhiên 90 000 đỉnh, tam giác suy biến, số luồng/khối 1/2/3/8/24, lbs_chia + phap_chia + đường công khai, so từng bit với 1 luồng) đạt. 36k: xin 8 luồng rơi về 1 luồng (so_luong_hieu_luc = 1), số đo 0,89-0,97 vs 0,89-0,97 ms: không chậm hơn. 500k/8 luồng: không có cargo/rustc nào chạy lúc đo, nhưng máy có tải nền của app khác (LDPlayer Ld9BoxHeadless ~240 %, python, Defender) 10-38 % CPU. Lượt nền thấp nhất p90 3,44 / 3,97 / 3,67 / 3,75 / 3,41 / 3,97 / 3,68 / 3,86 ms nhưng có lượt nền ~20-22 % p90 4,049 và 4,086; kết quả bám sát 4 ms nên theo luật cứng (có lượt > 4 ms hoặc sát mép = không đạt) là KHÔNG ĐẠT."
+loi_chan = [
+  "500k/8 luồng p90 không ổn định dưới 4 ms: có lượt hợp lệ gần sạch vượt (4,049 / 4,086 ms) và nhiều lượt sát mép (3,96-3,97 ms). Cần giảm thêm hoặc đo lại trên máy thật sự rảnh."
+]
+loi_khong_chan = [
+  "Thợ quay chờ 200 µs + người gọi quay rồi yield: đốt CPU và nhạy với tải nền, đuôi p90 xấu khi máy đông.",
+  "Hai luồng gọi đồng thời: luồng thứ hai rơi về std::thread::scope (chậm hơn nhưng đúng).",
+]
+
+[so_do]
+lan_do = "21 lượt, giữa lượt không có cargo/rustc/kiem_vong_cuoi; nền = %Processor Time máy (trước->sau)"
+luot_1 = "nền 10,6->20: p50 3,182, p90 3,442 ms; 36k 1 luồng 0,8884 / xin 8 0,8929"
+luot_2 = "nền 20,2->37,2: p50 3,729, p90 4,086 ms (rớt)"
+luot_3 = "nền 36->55: p90 4,179 ms (rớt, nền nặng)"
+luot_4 = "nền 37->19,6: p90 4,316 ms (rớt)"
+luot_5 = "nền 24->22: p90 4,819 ms (rớt)"
+luot_6 = "nền 18->18: p90 4,862 ms (rớt)"
+luot_7 = "nền 17,2->12,5: p50 3,286, p90 3,965 ms (qua, sát mép)"
+luot_8 = "nền 36,5->16,7: p90 3,665; nền 15,1->13,8: p90 3,747; nền 18->15: p90 3,414; nền 27->24: p90 3,958; nền 22->20,6: p90 4,049 (rớt); nền 13,9->20,6: p90 3,969; nền 27->20: p90 3,675; nền 16->23: p90 3,858"
+luot_9 = "nền 26-38 %: p90 4,969 / 5,622 / 4,120 / 6,210 / 4,817 ms (rớt, nền nặng)"
+antonia_36k = "1 luồng 0,888-1,054 ms; xin 8 luồng (dùng 1) 0,893-1,306 ms (chênh do nhiễu tải nền; cùng mã chạy)"
+test_pha_moi = "kiem_da_1_9_v3: ok"
+
+[vong_2]
+id = "DA-1.9"
+ket_luan = "truot"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-da/src/be_luong.rs (176 dòng)", "crates/xuong-da/src/song_song.rs (108)", "crates/xuong-da/tests/song_song.rs (156)"]
+chat_luong = "be_luong.rs 176 dòng, hàm dài nhất chay ~35 dòng; lib chỉ khai báo. Thiết kế bể luồng thường trú có SAFETY ghi rõ cho cả 3 chỗ unsafe (be_luong.rs dòng 44, 111, 148 và song_song.rs 37, 59). Tôi đọc kỹ và không tìm thấy lỗ hổng bộ nhớ (xem ghi_chu). Test: trùng bit 1/2/3/8 khối, panic ném lại + bể dùng lại, gọi lồng; do_song_song assert p90 và assert cấu trúc cho 36k (không đạt giả). Yếu: thời gian sát ngưỡng và nhạy với tải máy; không có test panic-lồng/đua tranh nhiều luồng gọi cùng lúc kéo dài (loom/miri)."
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-da --release --test song_song   (4 qua, 2 ignored)",
+  "bash cargo_xh.sh test --offline -p xuong-da --release --test song_song -- --ignored --exact do_song_song --nocapture   (3 lần riêng, máy tải 71% / 82% / 100% CPU)",
+  "target/debug/xuong-kiem.exe co crates/xuong-da",
+]
+ly_do = "Vòng 2 (vòng 1: dat 2026-12-10, 500k/8 luồng 3,4-3,6 ms, 'unsafe: không có' - nay be_luong.rs có unsafe nên kiểm lại). Tiêu chuẩn: LBS + pháp tuyến 500k đỉnh/8 luồng p90 <= 4 ms; 36k không chậm hơn 1 luồng; trùng bit. Test thường: 'test result: ok. 4 passed; 0 failed; 2 ignored' (trùng bit 1/2/3/8 khối trên lưới giả và 17 tư thế Antonia, panic ném lại + gọi lồng 50 lần, ngưỡng rơi về 1 luồng). Đo thời gian 3 lần riêng trên máy ĐANG TẢI (4 miền khác chạy cargo, tải CPU 71-100%): lần 1 p90 4.015 ms -> TRƯỢT (panicked 'p90 4.015 ms > 4 ms'); lần 2 p90 3.965 ms; lần 3 p90 3.940 ms (qua). Vì có lần không đạt và ngưỡng không được nới, kết luận 'truot' - CẦN ĐO LẠI LÚC MÁY RẢNH (p50 ổn định 3,42-3,59 ms; p90 loanh quanh sát 4 ms, biên 1-2%). Vế 36k: xin 8 luồng dùng 1 luồng (so_luong_hieu_luc=1, assert cấu trúc qua); 0,9105-0,9291 ms/khung so với 1 luồng 0,9192-0,9618 ms -> không chậm hơn."
+loi_chan = [
+  "Tiêu chuẩn p90 <= 4 ms không đạt ổn định: 1/3 lần đo thực tế TRƯỢT (4.015 ms) trên máy tải. Chờ đo lại lúc máy rảnh; nếu vẫn chập chờn cần tối ưu (ví dụ gộp hai lượt pháp tuyến, giảm quay chờ khi máy tải) chứ không nới ngưỡng."
+]
+loi_khong_chan = [
+  "Tail latency do thiết kế: nếu một thợ đã giành khối i mà bị hệ điều hành tạm dừng (máy tải), người gọi phải chờ tới hết lát thời gian (be_luong.rs hàm cho/chay) - đúng cái làm p90 xấu khi tải; p50 không bị ảnh hưởng.",
+  "Mỗi lần gọi đánh thức mọi thợ (notify_all + 23 luồng quay chờ 200 µs): đốt CPU dư, càng làm các tiến trình khác chậm trên máy ít nhân; xét tham số QUAY_CHO hoặc thợ ngủ thẳng khi hệ thống đông.",
+  "Việc treo (ham không bao giờ xong, deadlock) làm người gọi quay chờ vô hạn, không có hạn giờ - chấp nhận được cho mã nội bộ.",
+  "Bể là 'một việc một lúc': hai luồng gọi đồng thời thì luồng thứ hai rơi về std::thread::scope (chậm hơn nhưng đúng) - cần biết khi đo hiệu năng ứng dụng đa luồng.",
+]
+ghi_chu = [
+  "AN TOÀN unsafe (be_luong.rs): (1) Mượn lát cắt qua luồng thường trú: Viec nằm trên ngăn xếp người gọi, con trỏ ham xoá đời sống. Thợ chỉ dereference ham sau khi giành i < so_khoi; lúc đó xong < so_khoi nên người gọi còn chờ trong cho(...) -> ham còn sống. Sau đó người gọi gỡ viec (null) rồi chờ dang_dung == 0: thợ tăng dang_dung (SeqCst) TRƯỚC khi đọc con trỏ viec, nên nếu đọc được con trỏ khác null thì tăng đếm đã xảy ra trước lệnh store(null) và người gọi thấy đếm > 0 cho tới khi thợ giảm -> Viec không bị giải phóng khi còn thợ chạm vào (kể cả chạm tiep/xong sau khi hết khối). Thợ trễ đọc phải null hoặc việc kế tiếp (con trỏ hợp lệ do việc kế tiếp cũng tự chờ dang_dung). (2) Panic: mỗi khối chạy trong catch_unwind, lỗi đầu tiên giữ lại, xong luôn tăng (kể cả khi panic) nên người gọi không kẹt; resume_unwind sau drop(giu) nên không làm mutex nhiễm độc; khoa() và try_lock xử lý Poisoned bằng into_inner. Test panic_nem_lai_va_be_van_chay xác nhận 7/8 khối panic vẫn ném lại và bể dùng tiếp. (3) Gọi lồng: dang_chay là Mutex không tái nhập: try_lock lần hai (cùng luồng hay luồng thợ) trả WouldBlock -> chay_tam (std::thread::scope), không deadlock; test lồng 50 lần ghi đúng từng phần tử. (4) Dữ liệu sống: ham, lát đích và Viec sống tới khi chay() trả về; chay() chỉ trả về sau khi xong >= so_khoi (Acquire/Release làm dữ liệu ghi của thợ thấy được) và dang_dung == 0. (5) song_song.rs: ConTro<T> Sync chỉ khi T: Send; các khoang(n,k,i) rời nhau và nằm trong 0..n, mỗi i gọi đúng một lần -> không có &mut chồng; ra bị mượn độc quyền suốt lệnh gọi. Không thấy use-after-free, data race hay ABA nguy hiểm. Chưa chạy miri/loom (chưa được phép/không có) nên đây là kiểm bằng đọc + test.",
+  "Con trỏ &viec as *const Viec as *mut Viec chỉ dùng để đọc qua & (mọi trường thay đổi là Atomic/Mutex) nên không vi phạm quy tắc bí danh.",
+  "Biên bản vòng 1 ghi 'unsafe_todo: không có (std::thread::scope + split_at_mut)': đã lỗi thời sau khi thêm bể luồng; số đo 3,4-3,6 ms vòng 1 ở máy ít tải hơn.",
+]
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[vong_2_so_do]
+cargo_test = "test result: ok. 4 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.28s"
+lan1 = "500k 8 luồng (p50): LBS 1.270 ms + pháp 2.333 ms; khung p50 3.580 ms, p90 4.015 ms; DO da_song_song_p50_ms=3.580; DO da_song_song_p90_ms=4.015; panicked: 500k 8 luồng p90 4.015 ms > 4 ms; test result: FAILED. 0 passed; 1 failed (tải CPU 71%)"
+lan2 = "500k 8 luồng (p50): LBS 1.168 ms + pháp 2.253 ms; khung p50 3.421 ms, p90 3.965 ms; DO da_song_song_p50_ms=3.421; DO da_song_song_p90_ms=3.965; test result: ok (tải CPU 82%)"
+lan3 = "500k 8 luồng (p50): LBS 1.245 ms + pháp 2.340 ms; khung p50 3.589 ms, p90 3.940 ms; DO da_song_song_p50_ms=3.589; DO da_song_song_p90_ms=3.940; test result: ok (tải CPU 100%)"
+antonia_36k = "1 luồng 0.9192 ms, xin 8 luồng (dùng 1) 0.9105 ms/khung (lần 1); 0.9284/0.9197 (lần 2); 0.9618/0.9291 (lần 3)"
+mot_luong_500k_p50 = "khung p50 12.753 / 13.656 / 13.437 ms (3 lần)"
+xuong_kiem_co = "0 lỗi, 2 cảnh báo (tests/cor.rs 203 dòng, tests/kiem_da_1_1.rs 243 dòng; không thuộc mục)"
+unsafe_chu_y = "be_luong.rs dòng 44, 111, 148; song_song.rs dòng 37, 59 - đã đọc, không thấy lỗi"
+
+[vong_bo]
+ngay = "2026-12-12"
+loi_nguoi_dung = "vậy tập trung làm da thôi, mấy cái kia bỏ qua"
+nguon_loi = "đến qua phiên điều phối (không phải lời trực tiếp vào phiên này), trả lời danh sách 4 nhóm mục còn trượt: Da; Tốc độ (KIEM-3.2/DA-1.9/TOC-2.7/TOC-3.8); Xếp bộ test (KIEM-4.2); Quần áo (VAI-2.6/3.4/3.5/3.6)"
+nguong = "không đổi"
+ghi_chu = "mục KHÔNG đạt; cổng giữ nguyên cách chấm, đỏ thì để đỏ; ket_luan các vòng cũ giữ nguyên"
+
+[vong_bo.so_do_moi_nhat]
+nguon = "scratchpad\\do_lai2\\da19\\ (8 lượt 17:45–17:53)"
+ket_qua = "CHƯA KẾT LUẬN: 8/8 lượt KHÔNG hợp lệ (6–9 tiến trình cargo/rustc), mã thoát 1 (test 101: p90 vượt 4 ms). Số đo chép kèm nhãn không hợp lệ, không dùng để kết luận"
+luot = [
+  "luot 0: giờ 17:45:16..17:45:36; tiến trình 6→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 4.514 ms, p90 4.947 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 1: giờ 17:46:36..17:46:44; tiến trình 6→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 3.764 ms, p90 4.398 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 2: giờ 17:47:34..17:47:43; tiến trình 4→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 4.472 ms, p90 5.111 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 3: giờ 17:48:43..17:48:52; tiến trình 9→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 4.060 ms, p90 4.469 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 4: giờ 17:49:53..17:50:01; tiến trình 6→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 3.858 ms, p90 4.244 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 5: giờ 17:51:01..17:51:09; tiến trình 6→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 3.652 ms, p90 4.183 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 6: giờ 17:52:10..17:52:19; tiến trình 6→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 4.621 ms, p90 5.248 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 7: giờ 17:53:19..17:53:28; tiến trình 6→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 4.558 ms, p90 5.488 ms (ngưỡng p90 ≤ 4 ms)",
+]

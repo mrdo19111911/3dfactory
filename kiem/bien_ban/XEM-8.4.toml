@@ -1,0 +1,25 @@
+id = "XEM-8.4"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-ve/tests/kiem_xem_8_4.rs (~290 dòng). PHẦN 'người thật đủ vật liệu ≥ 60 khung/giây vsync, ≥ 120 không vsync' CHƯA KIỂM PHẦN NÀY (chưa có shader vật liệu), chỉ chấm phần còn lại."
+chat_luong = "Tốt. doan_doi.rs 95 dòng, hàm dài nhất 28; kho_luoi.rs 237 dòng, hàm dài nhất 31; so từng bit theo khối 32 đỉnh, không cấp phát mỗi khung (nhap_doan dùng lại); lib.rs chỉ khai báo. Đáng ghi: đổi RẢI RÁC khắp lưới vẫn ghi gần cả bộ đệm (xem ghi_chu), và khi chỉ đổi vị trí hoặc chỉ đổi pháp tuyến vẫn ghi cả hai (24 B/đỉnh)."
+ly_do = """
+Lưới 20 000 đỉnh (bộ đệm 480 000 B). (1) Không đổi: gửi cả lưới và đoạn con ở 7 vị trí đầu (0,1,31,32,33,12345,19999) → đúng 0 byte; NaN gửi lại y hệt → 0 byte; 0.0→-0.0 (khác bit) → 24 B. (2) Đổi 10 % đỉnh LIỀN NHAU (2000 đỉnh) ở 7 vị trí (đầu 0, 1, 31, 4999, 10000, 17999, 18000; gồm cả vắt qua ranh giới khối 32 và chạm đuôi): ghi đúng 10,0 % bộ đệm mỗi lần (≤ ~10 %, ≥ 9,9 % tức không ghi thiếu), ứng dụng vẫn gửi cả lưới. (3) Đỉnh đầu / đỉnh cuối / một pháp đổi = 24 B; hai đỉnh cách xa = 48 B (2 đoạn); hai đỉnh cách đúng GOP=64 → gộp, 65 đỉnh = 1560 B. (4) Lời gọi sai (độ dài lệch, tràn, id lạ, đầu = u32::MAX, rỗng) bị bỏ, 0 byte, wgpu 0 lỗi. (5) Kết quả vẽ trùng ghi toàn bộ: lưới 40x40 có đèn, 80 vòng ngẫu nhiên (không đổi / khối liền / rải rác / toàn bộ pháp / một pháp), 3 ứng dụng song song: A lưới `dong` gửi cả lưới, B lưới tĩnh gửi cả lưới (ghi toàn bộ), C lưới `dong` chỉ gửi đoạn bao phần đổi → ảnh 128x96 của A, B, C trùng từng byte ở cả 80 vòng (tổng lệch 0 điểm); ảnh cuối khác ảnh lưới ban đầu >200 điểm (thử có hiệu lực). doan_doi thuần: 300 ca ngẫu nhiên (n 0..700, qua ranh giới khối) — mọi đỉnh đổi đều được một đoạn phủ, đoạn không chồng, tăng dần, hai đoạn cách ≥ GOP, không đổi → không đoạn.
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_xem_8_4 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong; log kiem/anh_moi/kiem_dot4/log/xem62_84.txt)",
+  "  test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.48s",
+]
+ghi_chu = """
+- GHI NHẬN (không phải lỗi so với tiêu chí vì tiêu chí gắn với 'mặt đổi → vùng đầu'): nếu 10 % đỉnh đổi NGẪU NHIÊN rải khắp lưới thì ghi 99,3 % bộ đệm (gộp khoảng hở < 64 đỉnh); 1 % rải rác → 14,9 %. Khi cần ghi rải rác thật (gắn da CPU đổi đỉnh khắp thân) lợi ích của đoạn đổi gần như mất — chỉ thật sự hiệu quả với vùng đổi liền (đầu/mặt).
+- Cổng xem.toml chạy ghi_doan + kiem_xem_8_4 ở debug: đúng (không có ngưỡng thời gian).
+- Phần ≥60/120 khung/giây của tiêu chí: CHƯA KIỂM PHẦN NÀY.
+"""
+
+[so_do]
+doi_10pct_lien_ghi_pct = 10.0
+khong_doi_byte = 0
+doi_10pct_rai_rac_ghi_pct = 99.3
+doi_1pct_rai_rac_ghi_pct = 14.9
+ve_trung_ghi_toan_bo_lech_diem = 0

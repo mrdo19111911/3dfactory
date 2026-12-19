@@ -1,0 +1,41 @@
+id = "XUAT-5.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-xuat-web   (trong D:\\single-person-v4\\xuong)",
+  "bash cargo_xh.sh check --offline --all-targets -p xuong-xuat-web",
+  "bash cargo_xh.sh clippy --offline --all-targets -p xuong-vrm -p xuong-xuat-web",
+  "target/debug/xuong-kiem.exe co crates/xuong-xuat-web",
+  "bash cargo_xh.sh test --offline --manifest-path <scratchpad>/kiem_khung/Cargo.toml --target-dir D:/single-person-v4/xuong/target -- --nocapture --test-threads=1   (crate nháp của người kiểm)",
+]
+ly_do = "cargo test -p xuong-xuat-web qua 11/11 với gia (đầu 2 xương thân + 6 xương mặt, 3 biểu cảm ARKit). lib.rs chỉ //! + 7 pub mod. kieu.rs re-export BoXuat/GoiXuat/HoatAnhXuat/KetQuaXuat/LoiXuat/TuyChonXuat của xuong_xuat, kiểu riêng (TuyChonWeb, ThongKeWeb, KenhRut, KenhHinhRut, HoatAnhRut) không trùng. Không todo!/unimplemented!/panic! trong mã chạy thật (panic!/expect chỉ trong test và gia). Người kiểm đo lại: đúng 6 xương lớp Mat, cả 6 là con của 'dau'; Σw = 1 (lệch ≤ 6e-8); NhanVat::kiem, Da::kiem, ChuyenDong::kiem Ok; mỗi biểu cảm qua &dyn BieuCamXuong làm LBS lệch 0,9–2,5 mm (đủ để 5.2 có Δ ≠ 0). Box<dyn BoXuat> với K=4 và K=8 trả ChuaLam(\"XUAT-5.5\"), không panic."
+
+ghi_chu = [
+  "Interface đủ cho 5.2–5.5, không cần sửa kieu.rs/lib.rs/Cargo.toml. Những chỗ dưới đây chỉ là THÊM/rủi ro, không chặn:",
+  "5.5 (rủi ro lớn nhất): HoatAnhRut có trục thời gian RIÊNG mỗi kênh, nhưng xuong-xuat không có hàm công khai ghi hoạt ảnh tuỳ ý hay ráp GLB từ phần (bo_glb chỉ có BoXuatGlb::xuat). bo_web.rs phải tự ráp lại cây nút/skin/da K/lưới/nút gạt/vật liệu bằng các module xuong-xuat + xuong_glb::BoDem và tự ghi sampler → dễ vượt 200 (trần 300) dòng trong MỘT file. Đề xuất: hoặc xuong-xuat (chủ XUAT-2.11) THÊM hàm ráp công khai nhận hoạt ảnh đã có trục thời gian riêng, hoặc chủ khung 5.1 thêm module con (vd ghi_web.rs) — việc sau cần sửa lib.rs.",
+  "5.4: không có hàm công khai lấy mẫu HoatAnhRut tại thời điểm t; tiêu chuẩn 'lệch lưới mọi khung ≤ 0,5 mm' phải viết helper riêng trong test (được, không đổi interface).",
+  "5.2: nút gạt nướng có thể trùng tên nút gạt đã có trong nv.hinh (vd ARKit thưa từ MAT); hợp đồng nuong không nói xử lý trùng — bo_web phải quyết (ghi đè/báo lỗi).",
+  "5.3: ap_bang bỏ hẳn kênh xương mặt trong chuyển động; hoạt ảnh biểu cảm bằng xương mặt (không qua BieuCamXuong) sẽ mất trên bản web — chấp nhận theo tiêu chuẩn hiện tại.",
+  "anh_nho dựa vào xuong-anh: png::ra_rgba8, mip::thu_nho, png::thanh_png — đã kiểm có tồn tại công khai. JPEG lớn → DauVaoSai theo hợp đồng.",
+  "clippy (không bắt buộc): gia_bieu_cam.rs:12 type_complexity; gia.rs:146 manual is_multiple_of. cargo check 0 cảnh báo.",
+  "Cargo.toml: dev-dependency gltf ghi '1.4.1' trực tiếp thay vì .workspace (đã có trong Cargo.lock).",
+]
+
+[so_do]
+cargo_test = "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+cargo_check_canh_bao_cua_crate = 0
+clippy_canh_bao_cua_crate = 2
+xuong_kiem_co = "0 lỗi, 0 cảnh báo"
+crate_nhap = "test result: ok. 4 passed; 0 failed"
+so_xuong_than = 2
+so_xuong_mat = 6
+so_xuong_mat_la_con_cua_dau = 6
+tong_trong_so_lech_max = 5.96e-8
+so_bieu_cam = 3
+lbs_lech_max_jawOpen_m = 2.54e-3
+lbs_lech_max_mouthSmileLeft_m = 1.51e-3
+lbs_lech_max_browInnerUp_m = 9.11e-4
+file_dai_nhat = "src/gia.rs 182 dòng"
+ham_dai_nhat = "gia::nhan_vat_gia ~27 dòng"
+than_gia_ma_muc = "5.2 nuong, 5.3 go+ap_bang, 5.4 rut_vec3/rut_quat/rut_vo_huong/rut_hoat_anh + thu_anh/thu_tat_ca, 5.5 xuat_web+BoXuatWeb::xuat → đều Err(ChuaLam(<đúng ID>))"

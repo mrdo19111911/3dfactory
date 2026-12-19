@@ -1,0 +1,2226 @@
+[
+{
+"mien": "dong",
+"muc": "DONG-0.2",
+"giay_tuong": 8.8,
+"cong": [
+{
+"ten": "",
+"giay": 8.6818842,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 77,
+"cpu_sau": 88,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "dong",
+"muc": "DONG-3.1",
+"giay_tuong": 12.4,
+"cong": [
+{
+"ten": "",
+"giay": 12.3432272,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 63,
+"cpu_sau": 62,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "dong",
+"muc": "DONG-4.1",
+"giay_tuong": 23.9,
+"cong": [
+{
+"ten": "",
+"giay": 23.8229013,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 85,
+"cpu_sau": 69,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "dong",
+"muc": "DONG-4.2",
+"giay_tuong": 24.2,
+"cong": [
+{
+"ten": "",
+"giay": 24.1638231,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 88,
+"cpu_sau": 72,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "dong",
+"muc": "DONG-4.3",
+"giay_tuong": 24.9,
+"cong": [
+{
+"ten": "",
+"giay": 24.8033071,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 41,
+"cpu_sau": 37,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "dong",
+"muc": "DONG-4.5",
+"giay_tuong": 30.2,
+"cong": [
+{
+"ten": "",
+"giay": 30.136832,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 83,
+"cpu_sau": 72,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-1.1",
+"giay_tuong": 35.0,
+"cong": [
+{
+"ten": "",
+"giay": 34.9402772,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 74,
+"cpu_sau": 88,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-1.2",
+"giay_tuong": 12.7,
+"cong": [
+{
+"ten": "",
+"giay": 12.6165977,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 76,
+"cpu_sau": 77,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-2.1",
+"giay_tuong": 9.9,
+"cong": [
+{
+"ten": "",
+"giay": 9.8468155,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 63,
+"cpu_sau": 71,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-2.2",
+"giay_tuong": 15.9,
+"cong": [
+{
+"ten": "",
+"giay": 15.8161153,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 74,
+"cpu_sau": 94,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-3.2",
+"giay_tuong": 12.7,
+"cong": [
+{
+"ten": "",
+"giay": 12.6343808,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 85,
+"cpu_sau": 72,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-2.3",
+"giay_tuong": 22.5,
+"cong": [
+{
+"ten": "",
+"giay": 22.3884054,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 86,
+"cpu_sau": 80,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-3.3",
+"giay_tuong": 11.8,
+"cong": [
+{
+"ten": "",
+"giay": 11.7380076,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 55,
+"cpu_sau": 83,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-4.2",
+"giay_tuong": 14.4,
+"cong": [
+{
+"ten": "",
+"giay": 14.3164556,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 83,
+"cpu_sau": 85,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "kiem",
+"muc": "KIEM-1.4",
+"giay_tuong": 14.3,
+"cong": [
+{
+"ten": "",
+"giay": 14.22483,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 83,
+"cpu_sau": 94,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "kiem",
+"muc": "KIEM-1.5",
+"giay_tuong": 9.4,
+"cong": [
+{
+"ten": "",
+"giay": 9.3104909,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 93,
+"cpu_sau": 80,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "kiem",
+"muc": "KIEM-2.2",
+"giay_tuong": 17.4,
+"cong": [
+{
+"ten": "",
+"giay": 17.377624,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 88,
+"cpu_sau": 79,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "loi",
+"muc": "NGUON-1.2",
+"giay_tuong": 2.1,
+"cong": [
+{
+"ten": "",
+"giay": 2.0223145,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 86,
+"cpu_sau": 96,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "toc",
+"muc": "TOC-1.4",
+"giay_tuong": 30.6,
+"cong": [
+{
+"ten": "",
+"giay": 30.5413396,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 86,
+"cpu_sau": 82,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "toc",
+"muc": "TOC-3.1",
+"giay_tuong": 63.1,
+"cong": [
+{
+"ten": "",
+"giay": 63.0260954,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 80,
+"cpu_sau": 80,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "vai",
+"muc": "VAI-2.2",
+"giay_tuong": 45.2,
+"cong": [
+{
+"ten": "",
+"giay": 45.1622762,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 77,
+"cpu_sau": 54,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "vai",
+"muc": "VAI-2.7",
+"giay_tuong": 19.8,
+"cong": [
+{
+"ten": "",
+"giay": 19.7825778,
+"trang_thai": "truot",
+"ma_thoat": 101
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 68,
+"cpu_sau": 86,
+"tien_trinh_sau": 0,
+"rc": 1
+},
+{
+"mien": "vai",
+"muc": "VAI-3.2",
+"giay_tuong": 28.7,
+"cong": [
+{
+"ten": "",
+"giay": 28.6621519,
+"trang_thai": "truot",
+"ma_thoat": 101
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 83,
+"cpu_sau": 83,
+"tien_trinh_sau": 0,
+"rc": 1
+},
+{
+"mien": "vai",
+"muc": "VAI-3.4",
+"giay_tuong": 44.3,
+"cong": [
+{
+"ten": "",
+"giay": 44.1923095,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 90,
+"cpu_sau": 83,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "xem",
+"muc": "XEM-0.4",
+"giay_tuong": 26.4,
+"cong": [
+{
+"ten": "",
+"giay": 26.355095,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 79,
+"cpu_sau": 80,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "xem",
+"muc": "XEM-1.4",
+"giay_tuong": 11.9,
+"cong": [
+{
+"ten": "",
+"giay": 11.828168699999999,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 57,
+"cpu_sau": 94,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "xem",
+"muc": "XEM-8.3",
+"giay_tuong": 5.4,
+"cong": [
+{
+"ten": "",
+"giay": 5.2880272999999995,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 65,
+"cpu_sau": 93,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "xuat",
+"muc": "XUAT-5.5",
+"giay_tuong": 31.6,
+"cong": [
+{
+"ten": "",
+"giay": 0.4134281,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "cat_k8",
+"giay": 0.629513,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "ms",
+"giay": 29.6181635,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "nguoi_ms",
+"giay": 0.4781584,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "nguoi_mb",
+"giay": 0.4147804,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 41,
+"cpu_sau": 69,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-0.0",
+"giay_tuong": 1.6,
+"cong": [
+{
+"ten": "",
+"giay": 1.5595792,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 55,
+"cpu_sau": 68,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-0.1",
+"giay_tuong": 2.0,
+"cong": [
+{
+"ten": "",
+"giay": 1.932054,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 38,
+"cpu_sau": 52,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-0.2",
+"giay_tuong": 61.3,
+"cong": [
+{
+"ten": "",
+"giay": 61.1944709,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 68,
+"cpu_sau": 64,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-0.3",
+"giay_tuong": 3.5,
+"cong": [
+{
+"ten": "",
+"giay": 3.3989292,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 82,
+"cpu_sau": 83,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-1.1",
+"giay_tuong": 0.5,
+"cong": [
+{
+"ten": "",
+"giay": 0.4263691,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 80,
+"cpu_sau": 86,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-1.2",
+"giay_tuong": 3.7,
+"cong": [
+{
+"ten": "",
+"giay": 3.5951241,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 97,
+"cpu_sau": 79,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-1.3",
+"giay_tuong": 1.7,
+"cong": [
+{
+"ten": "",
+"giay": 1.6400553,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 88,
+"cpu_sau": 97,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-1.4",
+"giay_tuong": 4.5,
+"cong": [
+{
+"ten": "",
+"giay": 4.4755484,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 68,
+"cpu_sau": 88,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-1.5",
+"giay_tuong": 0.5,
+"cong": [
+{
+"ten": "",
+"giay": 0.3979055,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 90,
+"cpu_sau": 71,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-2.1",
+"giay_tuong": 10.5,
+"cong": [
+{
+"ten": "",
+"giay": 10.4357336,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 90,
+"cpu_sau": 90,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-2.2",
+"giay_tuong": 0.4,
+"cong": [
+{
+"ten": "",
+"giay": 0.3652044,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 55,
+"cpu_sau": 90,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-2.3",
+"giay_tuong": 0.4,
+"cong": [
+{
+"ten": "",
+"giay": 0.2979238,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 72,
+"cpu_sau": 79,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-2.4",
+"giay_tuong": 0.6,
+"cong": [
+{
+"ten": "",
+"giay": 0.5232211,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 79,
+"cpu_sau": 94,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-2.5",
+"giay_tuong": 0.6,
+"cong": [
+{
+"ten": "",
+"giay": 0.5043637,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 86,
+"cpu_sau": 55,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-3.1",
+"giay_tuong": 1.8,
+"cong": [
+{
+"ten": "",
+"giay": 1.7318156999999998,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 90,
+"cpu_sau": 80,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-3.2",
+"giay_tuong": 3.6,
+"cong": [
+{
+"ten": "",
+"giay": 3.572469,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 86,
+"cpu_sau": 85,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-3.3",
+"giay_tuong": 1.5,
+"cong": [
+{
+"ten": "",
+"giay": 1.3997304,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 44,
+"cpu_sau": 76,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-4.1",
+"giay_tuong": 1.5,
+"cong": [
+{
+"ten": "",
+"giay": 1.4354725,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 76,
+"cpu_sau": 88,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-4.2",
+"giay_tuong": 47.2,
+"cong": [
+{
+"ten": "",
+"giay": 47.0911331,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 82,
+"cpu_sau": 63,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-4.3",
+"giay_tuong": 44.6,
+"cong": [
+{
+"ten": "",
+"giay": 44.5189526,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 51,
+"cpu_sau": 71,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-4.4",
+"giay_tuong": 76.5,
+"cong": [
+{
+"ten": "",
+"giay": 76.3980129,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 94,
+"cpu_sau": 93,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-5.1",
+"giay_tuong": 44.7,
+"cong": [
+{
+"ten": "",
+"giay": 44.6561705,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 63,
+"cpu_sau": 77,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-5.2",
+"giay_tuong": 394.3,
+"cong": [
+{
+"ten": "",
+"giay": 394.2469356,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 58,
+"cpu_sau": 100,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-5.3",
+"giay_tuong": 245.6,
+"cong": [
+{
+"ten": "",
+"giay": 245.5793515,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 100,
+"cpu_sau": 88,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-5.4",
+"giay_tuong": 45.4,
+"cong": [
+{
+"ten": "",
+"giay": 45.3421209,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 69,
+"cpu_sau": 79,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-5.5",
+"giay_tuong": 46.0,
+"cong": [
+{
+"ten": "",
+"giay": 45.9772398,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 85,
+"cpu_sau": 79,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-5.6",
+"giay_tuong": 233.9,
+"cong": [
+{
+"ten": "",
+"giay": 233.8635678,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 76,
+"cpu_sau": 76,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-5.7",
+"giay_tuong": 492.8,
+"cong": [
+{
+"ten": "",
+"giay": 492.7358636,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 72,
+"cpu_sau": 90,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-5.8",
+"giay_tuong": 24.3,
+"cong": [
+{
+"ten": "",
+"giay": 24.176221,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 93,
+"cpu_sau": 75,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-6.1",
+"giay_tuong": 225.1,
+"cong": [
+{
+"ten": "",
+"giay": 225.0599314,
+"trang_thai": "truot",
+"ma_thoat": 101
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 80,
+"cpu_sau": 63,
+"tien_trinh_sau": 0,
+"rc": 1
+},
+{
+"mien": "mat",
+"muc": "MAT-6.2",
+"giay_tuong": 125.9,
+"cong": [
+{
+"ten": "",
+"giay": 125.8623976,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 94,
+"cpu_sau": 68,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-6.3",
+"giay_tuong": 601.3,
+"cong": [],
+"qua_gio": true,
+"tien_trinh_truoc": 0,
+"cpu_truoc": 76,
+"cpu_sau": 79,
+"tien_trinh_sau": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-7.1",
+"giay_tuong": 48.0,
+"cong": [
+{
+"ten": "",
+"giay": 47.8956055,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 68,
+"cpu_sau": 66,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-7.2",
+"giay_tuong": 54.4,
+"cong": [
+{
+"ten": "",
+"giay": 54.2834202,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 65,
+"cpu_sau": 83,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-7.3",
+"giay_tuong": 36.4,
+"cong": [
+{
+"ten": "",
+"giay": 36.3310405,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 73,
+"cpu_sau": 88,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-7.4",
+"giay_tuong": 1.6,
+"cong": [
+{
+"ten": "",
+"giay": 1.5681458,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 91,
+"cpu_sau": 88,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-8.1",
+"giay_tuong": 37.1,
+"cong": [
+{
+"ten": "",
+"giay": 37.0241612,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 86,
+"cpu_sau": 82,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-8.2",
+"giay_tuong": 0.5,
+"cong": [
+{
+"ten": "",
+"giay": 0.4692554,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 99,
+"cpu_sau": 76,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-8.3",
+"giay_tuong": 217.0,
+"cong": [
+{
+"ten": "",
+"giay": 216.883121,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 88,
+"cpu_sau": 51,
+"tien_trinh_sau": 0,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-8.4",
+"giay_tuong": 233.4,
+"cong": [
+{
+"ten": "",
+"giay": 233.3458234,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 33,
+"cpu_sau": 96,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-9.1",
+"giay_tuong": 0.4,
+"cong": [
+{
+"ten": "",
+"giay": 0.3600551,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 86,
+"cpu_sau": 66,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-9.2",
+"giay_tuong": 18.2,
+"cong": [
+{
+"ten": "",
+"giay": 18.0814285,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 100,
+"cpu_sau": 58,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "mat",
+"muc": "MAT-10.1",
+"giay_tuong": 600.3,
+"cong": [],
+"qua_gio": true,
+"tien_trinh_truoc": 2,
+"cpu_truoc": 90,
+"cpu_sau": 100,
+"tien_trinh_sau": 2
+},
+{
+"mien": "mat",
+"muc": "MAT-99.1",
+"giay_tuong": 3.6,
+"cong": [
+{
+"ten": "",
+"giay": 3.511027,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 100,
+"cpu_sau": 88,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "da",
+"muc": "DA-1.2",
+"giay_tuong": 7.0,
+"cong": [
+{
+"ten": "",
+"giay": 6.9270334,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 77,
+"cpu_sau": 85,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "da",
+"muc": "DA-1.5",
+"giay_tuong": 9.9,
+"cong": [
+{
+"ten": "",
+"giay": 9.8101675,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 77,
+"cpu_sau": 100,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "da",
+"muc": "DA-2.8",
+"giay_tuong": 41.0,
+"cong": [
+{
+"ten": "",
+"giay": 40.9749616,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 66,
+"cpu_sau": 91,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "da",
+"muc": "DA-2.10",
+"giay_tuong": 36.7,
+"cong": [
+{
+"ten": "",
+"giay": 36.6371091,
+"trang_thai": "truot",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 99,
+"cpu_sau": 100,
+"tien_trinh_sau": 2,
+"rc": 1
+},
+{
+"mien": "da",
+"muc": "DA-99.1",
+"giay_tuong": 14.6,
+"cong": [
+{
+"ten": "",
+"giay": 14.5066543,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 86,
+"cpu_sau": 96,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "dong",
+"muc": "DONG-5.3",
+"giay_tuong": 6.3,
+"cong": [
+{
+"ten": "",
+"giay": 6.2047683,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 97,
+"cpu_sau": 100,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "dong",
+"muc": "DONG-7.5",
+"giay_tuong": 7.5,
+"cong": [
+{
+"ten": "",
+"giay": 7.4674405,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 94,
+"cpu_sau": 82,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-6.1",
+"giay_tuong": 17.2,
+"cong": [
+{
+"ten": "",
+"giay": 17.1114712,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 88,
+"cpu_sau": 100,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-7.1",
+"giay_tuong": 12.3,
+"cong": [
+{
+"ten": "",
+"giay": 12.2607886,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 74,
+"cpu_sau": 73,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-7.3",
+"giay_tuong": 19.2,
+"cong": [
+{
+"ten": "",
+"giay": 19.1257988,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 97,
+"cpu_sau": 99,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-7.4",
+"giay_tuong": 13.7,
+"cong": [
+{
+"ten": "",
+"giay": 13.6114745,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 71,
+"cpu_sau": 99,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-7.5",
+"giay_tuong": 13.7,
+"cong": [
+{
+"ten": "",
+"giay": 13.5836417,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 100,
+"cpu_sau": 86,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-8.1",
+"giay_tuong": 23.0,
+"cong": [
+{
+"ten": "",
+"giay": 22.886211,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 88,
+"cpu_sau": 88,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "gd",
+"muc": "GD-9.2",
+"giay_tuong": 19.7,
+"cong": [
+{
+"ten": "",
+"giay": 19.6656116,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 99,
+"cpu_sau": 72,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "nguon",
+"muc": "NGUON-5.2",
+"giay_tuong": 8.6,
+"cong": [
+{
+"ten": "",
+"giay": 8.4671265,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 96,
+"cpu_sau": 97,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "toc",
+"muc": "TOC-0.3",
+"giay_tuong": 5.7,
+"cong": [
+{
+"ten": "",
+"giay": 5.5930444999999995,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 94,
+"cpu_sau": 60,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "toc",
+"muc": "TOC-99.1",
+"giay_tuong": 7.2,
+"cong": [
+{
+"ten": "",
+"giay": 7.101371,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 80,
+"cpu_sau": 96,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "vai",
+"muc": "VAI-3.1",
+"giay_tuong": 4.6,
+"cong": [
+{
+"ten": "",
+"giay": 4.4988288,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 100,
+"cpu_sau": 30,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "xem",
+"muc": "XEM-2.1",
+"giay_tuong": 13.9,
+"cong": [
+{
+"ten": "",
+"giay": 13.7937741,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 94,
+"cpu_sau": 82,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "xem",
+"muc": "XEM-2.3",
+"giay_tuong": 13.7,
+"cong": [
+{
+"ten": "",
+"giay": 13.5870587,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 88,
+"cpu_sau": 83,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "xem",
+"muc": "XEM-6.1",
+"giay_tuong": 12.8,
+"cong": [
+{
+"ten": "",
+"giay": 12.680599,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 99,
+"cpu_sau": 90,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "xem",
+"muc": "XEM-8.4",
+"giay_tuong": 5.9,
+"cong": [
+{
+"ten": "",
+"giay": 5.8920939,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 91,
+"cpu_sau": 77,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "xuat",
+"muc": "XUAT-2.1",
+"giay_tuong": 1.2,
+"cong": [
+{
+"ten": "",
+"giay": 0.7213451,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "gia",
+"giay": 0.4534817,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 85,
+"cpu_sau": 46,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "xuat",
+"muc": "XUAT-2.5",
+"giay_tuong": 0.9,
+"cong": [
+{
+"ten": "",
+"giay": 0.8825264,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 96,
+"cpu_sau": 66,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "xuat",
+"muc": "XUAT-2.10",
+"giay_tuong": 4.5,
+"cong": [
+{
+"ten": "",
+"giay": 4.4097559,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 80,
+"cpu_sau": 88,
+"tien_trinh_sau": 2,
+"rc": 0
+},
+{
+"mien": "xuat",
+"muc": "XUAT-2.11",
+"giay_tuong": 28.7,
+"cong": [
+{
+"ten": "",
+"giay": 3.9167332,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "ghi_ms",
+"giay": 18.2654338,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "python_doc",
+"giay": 6.4042143,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": 90,
+"cpu_sau": 93,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "xuat",
+"muc": "XUAT-3.8",
+"giay_tuong": 99.8,
+"cong": [
+{
+"ten": "",
+"giay": 0.990772,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "ghi_ms",
+"giay": 39.8004256,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "tu_the_t_phu",
+"giay": 8.0610168,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "thu_vrm_so_loi",
+"giay": 21.833458,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "nguoi_doc_lai",
+"giay": 12.167419,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "nguoi_kiem_vrm",
+"giay": 6.567028,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "nguoi_4_xuong",
+"giay": 7.9244688,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "nguoi_ghi_ms",
+"giay": 2.3801958,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 74,
+"cpu_sau": 60,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "xuat",
+"muc": "XUAT-5.4",
+"giay_tuong": 10.2,
+"cong": [
+{
+"ten": "rut_khoa",
+"giay": 0.6620518,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "anh_nho",
+"giay": 6.2599924,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "quat_do",
+"giay": 0.5585296,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "vec3_mm",
+"giay": 0.49308,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "nguoi_k8",
+"giay": 0.6409879,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "nguoi_phu",
+"giay": 0.5763253,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "nguoi_121_khung",
+"giay": 0.9753253,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 63,
+"cpu_sau": 100,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "xuat",
+"muc": "XUAT-6.2",
+"giay_tuong": 6.4,
+"cong": [
+{
+"ten": "",
+"giay": 5.2266436,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "gltf_validator",
+"giay": 1.0913537,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 85,
+"cpu_sau": 94,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "xuat",
+"muc": "XUAT-3.7",
+"giay_tuong": 11.7,
+"cong": [
+{
+"ten": "",
+"giay": 0.786499,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "tay_ngang",
+"giay": 0.4791141,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "mat_z",
+"giay": 0.3965534,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "luoi_t",
+"giay": 0.4125694,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "hoat_anh",
+"giay": 0.3908929,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "nguoi_hoat_anh",
+"giay": 4.553889,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "nguoi_doan_tay",
+"giay": 4.529524,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 86,
+"cpu_sau": 86,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "xuat",
+"muc": "XUAT-8.1",
+"giay_tuong": 25.4,
+"cong": [
+{
+"ten": "doc",
+"giay": 1.2147481,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "hong",
+"giay": 1.3372013,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "vang",
+"giay": 2.3625222,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "fuzz",
+"giay": 9.1403337,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "hong_json",
+"giay": 11.2486924,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 79,
+"cpu_sau": 90,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "da",
+"muc": "DA-1.3",
+"giay_tuong": 0.8,
+"cong": [
+{
+"ten": "",
+"giay": 0.6858395,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 77,
+"cpu_sau": 96,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "da",
+"muc": "DA-1.7",
+"giay_tuong": 0.8,
+"cong": [
+{
+"ten": "",
+"giay": 0.7307765,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 88,
+"cpu_sau": 87,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "da",
+"muc": "DA-1.9",
+"giay_tuong": 13.7,
+"cong": [
+{
+"ten": "",
+"giay": 13.5465502,
+"trang_thai": "truot",
+"ma_thoat": 101
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 38,
+"cpu_sau": 100,
+"tien_trinh_sau": 3,
+"rc": 1
+},
+{
+"mien": "da",
+"muc": "DA-3.4",
+"giay_tuong": 1.2,
+"cong": [
+{
+"ten": "",
+"giay": 1.1099651,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 74,
+"cpu_sau": 85,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "da",
+"muc": "DA-3.9",
+"giay_tuong": 17.1,
+"cong": [
+{
+"ten": "",
+"giay": 17.0305063,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 43,
+"cpu_sau": 79,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "da",
+"muc": "DA-3.10",
+"giay_tuong": 16.7,
+"cong": [
+{
+"ten": "",
+"giay": 16.6082338,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 88,
+"cpu_sau": 43,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "kiem",
+"muc": "KIEM-3.2",
+"giay_tuong": 16.7,
+"cong": [
+{
+"ten": "",
+"giay": 16.6230214,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 63,
+"cpu_sau": 26,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "xem",
+"muc": "XEM-7.3",
+"giay_tuong": 43.1,
+"cong": [
+{
+"ten": "",
+"giay": 43.04694,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 65,
+"cpu_sau": 69,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "toc",
+"muc": "TOC-3.8",
+"giay_tuong": 49.2,
+"cong": [
+{
+"ten": "",
+"giay": 49.1292057,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 57,
+"cpu_sau": 96,
+"tien_trinh_sau": 3,
+"rc": 0
+},
+{
+"mien": "vai",
+"muc": "VAI-2.6",
+"giay_tuong": 159.0,
+"cong": [
+{
+"ten": "",
+"giay": 158.8906276,
+"trang_thai": "truot",
+"ma_thoat": 101
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 77,
+"cpu_sau": 100,
+"tien_trinh_sau": 3,
+"rc": 1
+},
+{
+"mien": "da",
+"muc": "DA-4.2b",
+"giay_tuong": 167.5,
+"cong": [
+{
+"ten": "",
+"giay": 167.4799092,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"tien_trinh_truoc": 3,
+"cpu_truoc": 76,
+"cpu_sau": 74,
+"tien_trinh_sau": 3,
+"rc": 0
+}
+]

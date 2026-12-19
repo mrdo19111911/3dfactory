@@ -1,0 +1,30 @@
+id = "XUAT-1.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập"
+lenh = [
+  "bash <scratchpad>/cargo_xh.sh test --offline -p xuong-glb -- --nocapture",
+  "CARGO_TARGET_DIR=xuong/target bash <scratchpad>/cargo_xh.sh run --offline --manifest-path <scratchpad>/kiem_glb/pha/Cargo.toml -- <scratchpad>/kiem_glb   # crate ngoài, ghi 3 GLB giả ra đĩa",
+  "python -I <scratchpad>/kiem_glb/tach_py.py <scratchpad>/kiem_glb   # bộ tách Python tự viết đọc 3 GLB giả",
+  "wc -l crates/xuong-glb/src/*.rs tests/*.rs; grep unwrap/expect/todo!",
+]
+ly_do = "cargo test -p xuong-glb qua toàn bộ (15 + 5 + 1 test). gltf::Gltf::from_slice (có validate) và gltf::import_slice đọc Ok cả 3 GLB giả, đọc lại đúng giá trị đỉnh/chỉ số/JOINTS/WEIGHTS/IBM/nút gạt. lib.rs chỉ có //! và pub mod. Có kieu.rs + gia.rs. Interface đủ như 07 §3: BoDem::them_f32/u8/u16/u32/i16, them_thua, them_anh, dong_goi; GlbTho (+ dong_goi); tach; dong_goi_byte; doc/doc_tep/KetQuaDoc (thân giả trả ChuaLam, đúng phạm vi XUAT-8.1). Bộ tách Python độc lập đọc 3 GLB giả do Rust ghi: header đúng, căn 4, byteLength = chunk BIN, min/max khớp."
+loi = []
+ghi_chu = [
+  "Dòng test result nguyên văn: unittests 'test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s'; gia_gltf 'test result: ok. 5 passed; 0 failed; ...'; vang_python 'test result: ok. 1 passed; 0 failed; ...'; doc-tests 0.",
+  "BoDem::dong_goi trả Result<Vec<u8>, LoiGlb> thay vì Vec<u8> như phác thảo 07 §3 — chặt hơn, hợp lý.",
+  "Có thêm them_i16 (kiểu thành phần thứ 5) và thua_thanh_dac — ngoài phác thảo, không mâu thuẫn.",
+  "gia.rs dùng .expect(...) trong mã không phải test (12 chỗ). Chấp nhận được vì là dữ liệu giả cố định, đã được test; không phải đường chạy thật.",
+  "thua.rs và src/doc/* thuộc mục khác, không chấm.",
+  "Đếm dòng: lib 11, kieu 152, loi 60, gia 85 (đều < 200); không hàm nào ≥ 100 dòng; tên không dấu, chú thích có dấu.",
+]
+
+[so_do]
+test_unit_qua = 15
+test_gia_gltf_qua = 5
+test_vang_python_qua = 1
+glb_gia_gltf_doc_ok = 3
+dong_lib = 11
+dong_kieu = 152
+dong_gia = 85
+dong_loi = 60

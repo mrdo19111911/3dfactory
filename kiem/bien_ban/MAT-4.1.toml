@@ -1,0 +1,97 @@
+id = "MAT-4.1"
+vong = 2
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "dot12 (ban chep 2026-12-11 16:59; scratchpad/kiem_dot12/ws)"
+ghi_chu = """
+ĐẠT vòng 2 (đợt 12; mở lại theo quyết định 2026-12-11). 83 xương; lệch vị trí so Python tối đa 5,24e-8 m (< 1e-6) trên 153 điểm đầu/đuôi (13 đầu quy ước không có đáp án Python, chờ metarig.blend); cây không vòng, mọi xương có cha, gốc head; cha jaw trực tiếp 41 xương (cả 16 moi.trong, 2 moi.khoe), cây con jaw 51 xương; không còn xương mặt nào nên theo hàm mà cha head. Chú ý chữ lời: chin.L/R, cheek.B.L/R, chin.001 chỉ dưới jaw gián tiếp (đúng nghĩa cây con); cheek.B.*.001 khớp glob cheek.B.* nhưng giữ cha head (ép sang jaw: MAT-4.4 tệ nhất 28,99 % > 15 %, nên giữ head là bắt buộc).
+"""
+tieu_chi = """
+MAT-4.1 đúng lời hiện tại (04_mat.md dòng 122): đủ 83 xương, vị trí = khớp Python < 1e-6 m; mọi xương mặt có cha, gốc head; nhóm chin.*, jaw.*.001, cheek.B.*, moi.trong có cha jaw (quyết định 2026-12-11).
+"""
+ly_do = """
+KẾT LUẬN VÒNG 2: ĐẠT. Báo cáo đầy đủ: scratchpad/kiem_dot12/rep_b.md. Mã đo xuong-mat-xuong/tests/kiem12_b1.rs trên bản chép; nguồn đã cmp giống D:.
+Tái lập: 83 xương; lệch Python max 5,24e-8 m trên 153 điểm; MAT-4.4 chạy lại tệ nhất 12,01 % (trung bình 0,323 %); rigify_that, b1, trong_so_that PASS. Test b1 đặt ở xuong-mat-xuong/tests (không phải xuong-mat/tests như cột tệp kế hoạch): KHÔNG phải điểm chặn, vì xuong-mat-xuong phụ thuộc xuong-mat nên đặt ở xuong-mat tạo vòng dev-dependency.
+Chữ lời lệch: "cha jaw" chỉ đúng theo nghĩa cây con cho chin.*, cheek.B.* (không .001); cheek.B.*.001 giữ head (bắt buộc cho MAT-4.4).
+"""
+diem_chan = [
+]
+diem_nen_sua = [
+  "Cột tệp của 04_mat.md ghi xuong-mat-xuong/tests/b1.rs cho 7.3; ghi rõ \"cây con jaw\" và ngoại lệ cheek.B.*.001.",
+]
+diem_cho_nguoi_dung = [
+]
+lenh = """
+Bản chép 2026-12-11 16:59 (scratchpad/kiem_dot12/ws); CARGO_TARGET_DIR=scratchpad/kiem_dot12/tgt_{a,b,c}; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten>. Mã đo riêng: xuong-mat-vung/tests/kiem12_*.rs (5.6, 5.7, 5.5), xuong-mat-xuong/tests/kiem12_b1.rs (4.1, 7.3), xuong-mat-khop/tests/kiem12_* và xuong-mat-nep/tests/kiem12_* (7.2, 9.2).
+"""
+bao_cao_chi_tiet = "scratchpad/kiem_dot12/rep_b.md"
+
+[vong_1]
+id = "MAT-4.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+
+ly_do = """
+Người kiểm tự dựng lại 83 xương bằng numpy: lọc 93 nhóm (DEF-/MCH-/ORG- + gốc tên, bỏ ear) → 83; cây cha lấy từ
+rigify/metarigs/human.py (Blender 5.3, đọc bằng regex như văn bản), face → head, lip.B.L/R + teeth.B + tongue → jaw
+(04_mat.md dòng 39); đầu = khớp _head nếu có, không thì đuôi cha khi human.py use_connect=True. Vị trí tính Σw·nen
+trên vao.nen[0] đổi trục (x,y,z)→(x,z,−y). Rust chạy qua crate nháp ngoài dự án (path-dependency, target chung),
+xuất KhopDinh từng xương. Lệch max 6,5e-8 m (f64) / 1,8e-7 m (f32) < 1e-6; tên, cha, nguồn đầu trùng 100 % trừ pupil
+(không có trong human.py). Cây: cha trước con, mọi xương có cha hoặc dưới head, đối xứng L/R đủ 35 cặp, jaw kéo
+môi dưới + lưỡi + răng dưới + cằm. Luật cứng: file < 200 dòng, hàm < 100, không unsafe/todo!/unimplemented!,
+unwrap chỉ trong #[cfg(test)].
+"""
+
+ghi_chu = [
+  "13 đầu chuỗi suy theo quy ước (nose.L/R ← cheek.T.*.001, chin ← jaw, jaw.L/R ← temple.*, lid.B.* ← lid.T.*.003, chin.L/R ← jaw.*.001, cheek.B.* ← chin.*, brow.T.* ← cheek.B.*.001) khớp 13/13 với human.py chuẩn của Blender 5.3; CHỜ XÁC NHẬN bằng CM/metarig.blend của Antonia (chưa đọc được, không tính trượt).",
+  "pupil.L/R KHÔNG có trong human.py: cha eye.* là lựa chọn của tác giả, không kiểm được bằng metarig chuẩn; pupil có khớp _head riêng nên vị trí không phụ thuộc lựa chọn này.",
+  "Cây theo rigify: chin.L/R, jaw.L/R, cheek.B.* (viền hàm bên) nằm dưới temple → forehead → head, KHÔNG dưới jaw. Đúng metarig chuẩn, nhưng cần lưu ý cho MAT-4.4/MAT-7.3 (B1): viền hàm bên không đi theo xương hàm.",
+  "lip.B.L/R, teeth.B, tongue: human.py đặt dưới face; cay.rs đổi sang jaw theo 04_mat.md — sai khác có chủ ý so với metarig chuẩn.",
+  "tests/rigify_that.rs có `let Some(d) = chung::nap() else { return };`: thiếu golden thì test QUA IM LẶNG (xuong-vang chỉ in 'BỎ QUA'). Lần chạy này golden có đủ (bảng in ra). Nên bật XUONG_VANG_BAT_BUOC=1 ở cổng.",
+  "Đầu vào test và đo vẫn là golden NGUỒN (mat_khop/mat_nhom) + vao.nen[0] của vang_mat; chạy lại khi bộ đọc NGUON-7.1 thật (doc_mat.rs) xong.",
+  "xuong-mat-khop và xuong-mat-vung không khai phụ thuộc xuong-mat-xuong trong Cargo.toml; cargo check vẫn qua.",
+  "Crate nháp chạy `cargo run --offline` với Cargo.lock chép từ xuong/ (không tải mạng).",
+]
+
+lenh = [
+  "cd xuong && cargo test -p xuong-mat-xuong -- --nocapture",
+  "cp xuong/Cargo.lock <scratch>/kiem_mat41/rs/ && cd <scratch>/kiem_mat41/rs && CARGO_TARGET_DIR=D:\\single-person-v4\\xuong\\target cargo run --offline -q -- <scratch>/kiem_mat41/rust_out.tsv",
+  "python <scratch>/kiem_mat41/kiem.py <scratch>/kiem_mat41/rust_out.tsv   # env: PYTHONIOENCODING=utf-8 OPENBLAS_NUM_THREADS=1",
+  "cd xuong && cargo check -p xuong-mat-khop -p xuong-mat-vung -p xuong-mat-xuong",
+  "xuong/target/debug/xuong-kiem.exe co crates/xuong-mat-xuong",
+  "scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad",
+]
+
+
+[vong_1.so_do]
+so_nhom_dau = 93
+so_nhom_tai = 10
+so_xuong_nguoi_kiem = 83                   # 93 nhóm − 10 tai, không trùng tên
+so_xuong_rust = 83                         # tập tên Rust == tập tên người kiểm
+nguon_dau_rust = "riêng 27 + chuỗi số 43 + quy ước 13"
+nguon_dau_nguoi_kiem = "riêng 27 + chuỗi số 43 + quy ước 13"   # tự phân loại từ human.py + khớp có/không _head
+lech_max_f64_nguoi_kiem_m = 6.489e-8       # KhopDinh Rust (trọng số f32) tính f64 vs khớp Python (trọng số f64) trên vao.nen[0] đổi trục
+lech_max_f32_nguoi_kiem_m = 1.806e-7       # KhopDinh Rust tính f32 vs Python f64
+lech_max_f64_tac_gia_m = 5.243e-8
+lech_max_f32_tac_gia_m = 1.806e-7
+kiem_vi_tri_khop_python_vs_ra_vi_tri = "< 1e-12 m (128 khớp)"
+cha_lech_so_human_py = "0/81 (2 pupil không có trong human.py)"
+dau_chuoi_quy_uoc_khop_human_py = "13/13 (cha + use_connect=True)"
+xuong_rieng_ma_human_py_noi = 0            # 27 xương có khớp _head đều use_connect=False trong human.py; 56 xương suy đầu đều use_connect=True
+doi_xung_cay = "35 cặp .L/.R, 0 lỗi cấu trúc"
+doi_xung_vi_tri_mm = "< 0.0005 (lật x)"
+con_truc_tiep_head = 15
+duoi_jaw = "10: chin, chin.001, lip.B.L, lip.B.L.001, lip.B.R, lip.B.R.001, teeth.B, tongue, tongue.001, tongue.002"
+so_dong = "rigify.rs 106, cay.rs 180, tests/rigify_that.rs 97, tests/chung/mod.rs 78, Cargo.toml 14"
+xuong_kiem_co = "0 lỗi, 0 cảnh báo"
+cargo_check_phu_thuoc = "xuong-mat-khop, xuong-mat-vung, xuong-mat-xuong: Finished, 0 lỗi"
+test_result_unit = "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+test_result_rigify_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s"
+in_test_tac_gia = [
+  "xương 83 = riêng 27 + chuỗi số 43 + quy ước 13",
+  "lệch vị trí max: f64 5.243e-8 m, KhopDinh::vi_tri f32 1.806e-7 m",
+  "gốc head: 15 con trực tiếp [\"brow.B.L\", \"brow.B.R\", \"cheek.T.L\", \"cheek.T.R\", \"forehead.L\", \"forehead.R\", \"jaw\", \"lid.T.L\", \"lid.T.R\", \"lip.T.L\", \"lip.T.R\", \"nose\", \"eye.L\", \"eye.R\", \"teeth.T\"]",
+  "dưới jaw: 10 xương [\"lip.B.L\", \"lip.B.L.001\", \"lip.B.R\", \"lip.B.R.001\", \"tongue\", \"tongue.001\", \"tongue.002\", \"teeth.B\", \"chin\", \"chin.001\"]",
+]

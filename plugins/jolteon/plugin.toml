@@ -1,0 +1,17 @@
+ten = "jolteon"
+mo_ta = "chụp ảnh: dựng ảnh có vật liệu, ảnh da, đèn và bóng đổ từ một file GLB"
+chuong_trinh = "${env:XUONG_SRC|C:/Users/Ryzen/src}/jolteon/target/release/jolteon.exe"
+qua_gio_giay = 300
+
+[[lenh]]
+ten = "render"
+mo_ta = "chụp một tấm ảnh PNG của model"
+doi_so = ["render", "${vao.mesh}", "--mode", "${ts.che_do}", "--res", "${ts.co}", "--az", "${ts.az}", "--el", "${ts.el}", "--env", "${ts.den}", "-o", "${ra.anh}"]
+vao = [{ ten = "mesh", loai = "glb" }]
+ra = [{ ten = "anh", loai = "png" }]
+[lenh.tham_so]
+che_do = "fast"        # realtime | fast | pt (dò tia, chậm hơn)
+co = "768x768"
+az = "32"              # góc xoay quanh model (độ)
+el = "22"              # góc ngẩng (độ)
+den = "studio_soft"

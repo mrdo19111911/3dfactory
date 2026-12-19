@@ -1,0 +1,147 @@
+[
+{
+"mien": "kiem",
+"muc": "KIEM-1.8",
+"lan": 1,
+"gio_do": "2026-12-14T09:09:39",
+"tran_giay": 1200,
+"giay_tuong": 6.5,
+"rc": 0,
+"cong": [
+{
+"ten": "ca",
+"giay": 4.0294097,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "giay",
+"giay": 2.4183206999999998,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 10,
+"cpu_sau": 14,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "kiem",
+"muc": "KIEM-1.8",
+"lan": 2,
+"gio_do": "2026-12-14T09:09:49",
+"tran_giay": 1200,
+"giay_tuong": 5.4,
+"rc": 0,
+"cong": [
+{
+"ten": "ca",
+"giay": 3.1507465,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "giay",
+"giay": 2.1833097,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 14,
+"cpu_sau": 6,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "kiem",
+"muc": "KIEM-1.8",
+"lan": 3,
+"gio_do": "2026-12-14T09:09:59",
+"tran_giay": 1200,
+"giay_tuong": 4.9,
+"rc": 0,
+"cong": [
+{
+"ten": "ca",
+"giay": 3.1311842,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "giay",
+"giay": 1.7435456,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 47,
+"cpu_sau": 15,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "kiem",
+"muc": "KIEM-1.8",
+"lan": 4,
+"gio_do": "2026-12-14T09:10:08",
+"tran_giay": 1200,
+"giay_tuong": 4.1,
+"rc": 0,
+"cong": [
+{
+"ten": "ca",
+"giay": 2.5201799,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "giay",
+"giay": 1.577311,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 16,
+"cpu_sau": 15,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "kiem",
+"muc": "KIEM-1.8",
+"lan": 5,
+"gio_do": "2026-12-14T09:10:16",
+"tran_giay": 1200,
+"giay_tuong": 4.2,
+"rc": 0,
+"cong": [
+{
+"ten": "ca",
+"giay": 2.5425413,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "giay",
+"giay": 1.5769047,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 6,
+"cpu_sau": 17,
+"tien_trinh_sau": 0,
+"sach": true
+}
+]

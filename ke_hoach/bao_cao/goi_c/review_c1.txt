@@ -1,0 +1,100 @@
+REVIEW C1 "tham số tự vẽ" — người review độc lập, CHỈ ĐỌC (không chạy cargo), 2026-12-18
+Phạm vi đã đọc: xuong-goi/{tham_so,kho}.rs + test; xuong-bang/{tham_so,goc_nhin,ngoai_hinh_bang,thanh_keo}.rs + test;
+xuong-app/goi/{tham_so,mod,toc,anh_sang}.rs, lenh.rs, tang_goc.rs, ung_dung_vo.rs, ung_dung_ghep.rs, ung_dung_mo.rs,
+ghep/{mod,toc_that}.rs, du_an.rs, lich_su.rs + tests/tham_so_goi.rs; 8 gói mặc định (diff với bản sao lưu goi_c2);
+xuong-toc/src/{goi,sinh_kieu,sinh_soi}.rs. Bản chép xuong/goi/ đã trùng từng byte với 8 gói nhúng (main đã chép).
+
+KẾT LUẬN NGẮN: không thấy lỗi NẶNG. Bất biến "trùng từng bit" đứng vững: tệp không có chữ "tham_so" → doc nhận nguyên văn;
+có khối → TOML ghi lại (toml 0.8, không preserve_order nên Table vốn là BTreeMap cả hai đường; số thực in dạng khứ hồi
+chính xác f64, số nguyên giữ Integer) → mọi trường f32 trùng bit; không ghi đè → `lay` / `Ok(t.clone())`; app chỉ gọi
+`lay_voi` khi có khoá của gói. Không thấy đường panic (`expect` trong kiem_mot an toàn vì bảng chưa đổi; clamp chỉ chạy
+khi min < max hữu hạn đã kiểm).
+Tổng: NẶNG 0 · VỪA 2 · NHẸ 9.
+
+======================================================================
+VỪA
+======================================================================
+1. [VỪA] Đổi nguồn / mở dự án làm MẤT các thanh tham số Tóc khi kiểu tóc và tham_so của dự án mới trùng dự án cũ.
+   crates/xuong-app/src/ung_dung_mo.rs:83 (`self.xem = XemBoCuc { goc_nhin: take(..), ..xem }`) + goi/tham_so.rs:103-111.
+   `doi_nguon` dựng lại `xem` từ `ghep::danh_muc` ⇒ `xem.chon_toc.tham_so` = rỗng. `nhip_tham_so` chỉ đổ lại bảng Tóc khi
+   `du_an.tham_so` hoặc `du_an.toc` khác `goi.da_ap`. Tình huống: đang mở dự án A đội "sinh_dai_song", chưa chỉnh gì;
+   mở dự án B (hoặc mở lại chính A) cũng đội "sinh_dai_song", tham_so rỗng ⇒ cả hai phép so bằng nhau ⇒ thẻ Tóc KHÔNG còn
+   thanh nào cho tới khi người dùng đổi kiểu tóc. (Đèn không bị vì `goc_nhin` được giữ lại.) Không có test đi qua doi_nguon.
+   Sửa ngắn nhất: trong `doi_nguon` (hoặc `noi_goi`) đặt lại `self.goi.da_ap = Default::default()` (cần một hàm
+   pub(crate) vì trường riêng) ⇒ khung sau nhip_tham_so đổ lại cả hai bảng. Thêm test: doi_nguon với cùng toc → thanh còn.
+
+2. [VỪA] Mỗi khung khi đang kéo BẤT KỲ thanh tham số nào (cả thanh đèn), `toc::chep` chạy lại toàn bộ:
+   crates/xuong-app/src/goi/tham_so.rs:103-107 → toc.rs:57-76 → ghep/toc_that.rs:65-68.
+   Mỗi khung kéo: clone mọi GoiToc, `lay_voi` (clone bảng TOML + to_string + parse + doc) cho MỌI gói tóc có ghi đè,
+   `danh_muc_tu` GIẢI MÃ LẠI 7 ảnh PNG nhỏ, khoá ghi RwLock dùng chung với luồng thợ; và `anh_sang::ap` dựng lại danh
+   sách tên đèn. Kéo thanh đèn hoàn toàn không cần đụng tóc. (Kéo thanh tóc thì phải chep, nhưng không cần giải mã ảnh:
+   tên/ảnh không đổi khi chỉ số liệu đổi.)
+   Sửa ngắn nhất: trong nhip_tham_so so riêng phần "toc/" và phần "anh_sang/" (vd. `cua_goi`-kiểu range theo tiền tố
+   loại, hoặc so `range("toc/".."toc0")`) và chỉ gọi `ap` của loại có đổi; trong `chep` chỉ dựng lại `danh_muc` khi
+   danh sách (mã, tên) đổi.
+
+======================================================================
+NHẸ
+======================================================================
+3. [NHẸ] doi_nguon áp ghi đè của dự án CŨ vào nguồn mới rồi mới thay dự án: ung_dung_mo.rs:76 (`noi_goi` → `chep` đọc
+   `self.du_an.tham_so` cũ) trước :92 (`self.du_an = du_an`) và :98 (`gui_tho`). Dự án mới có tham_so khác ⇒ thợ có thể
+   sinh tóc với số cũ, khung sau nhip_tham_so sửa lại ⇒ một lần sinh tóc thừa + có thể chớp hình sai. Tương tự
+   `moi_ghep` (ung_dung_ghep.rs:22-28): không chep, gửi thợ với ds chưa ghi đè, khung 1 mới áp. Kết quả cuối đúng.
+   Sửa: lấy `du_an` của nguồn mới gán vào `self.du_an` TRƯỚC `noi_goi` (cùng với sửa mục 1).
+
+4. [NHẸ] Lỗi hàm đọc của gói có [[tham_so]] báo số dòng của văn bản ĐÃ GHI LẠI (khoá xếp lại, mất chú thích), không
+   khớp tệp người dùng: xuong-goi/src/tham_so.rs:47 + lib.rs:84. G đã nêu; hậu quả: giờ cả 8 gói mặc định (và bản chép
+   xuong/goi/) đều có khối, nên MỌI lỗi khi người dùng sửa các tệp này đều chỉ sai dòng. Lời báo cú pháp vẫn đúng.
+   Cách rẻ: khi doc(bản ghi lại) lỗi, gọi doc(nguyên văn) và nếu nó cũng lỗi thì báo lời của nó (tóc và đèn đã tự bỏ
+   qua khoá `tham_so`, nên lời báo sẽ đúng dòng). Hoặc chấp nhận, ghi chú trong tài liệu gói.
+
+5. [NHẸ] Thanh có `buoc` không về đúng giá trị trong tệp: xuong-bang/src/tham_so.rs:31 `min + round((v-min)/b)*b` tính
+   bằng f32. Vd y_ngon (min -1.8, buoc 0.01), tệp -1.35 ⇒ kéo về đúng nấc "-1.35" cho -1.8+45·0.01 = -1.3499999 (≠ mac_dinh)
+   ⇒ hàng vẫn in đậm "đang ghi đè", kết quả lệch 1 ulp so với tệp. Sửa: nấc trùng `mac_dinh` (|v-mac_dinh| < buoc/2) thì
+   dùng đúng `mac_dinh`; hoặc tính nấc bằng f64 rồi làm tròn theo `so_le`.
+
+6. [NHẸ] Khoá đồng nghĩa lọt kiểm "trùng khoa": xuong-goi/src/tham_so.rs:62/88. "song.0" và "song.00" (hoặc "song.01"
+   với "song.1") là hai chuỗi khác nhưng trỏ cùng một số ⇒ hai thanh cùng chỉnh một giá trị, ghi đè sau thắng. Sửa: chuẩn
+   hoá đoạn số (bỏ số 0 đầu) hoặc từ chối đoạn số có số 0 đầu.
+
+7. [NHẸ] NaN/vô cực trong tệp dự án: serde_json đọc số rất lớn (vd 1e39) vào f32 thành inf; `tham_so` không lọc khi mở
+   (du_an.rs chỉ lọc trong ap_tom_tat). C1 tự an toàn (kho và xem bỏ số không hữu hạn), nhưng lần lưu sau serde_json
+   ghi `null` ⇒ lần mở sau tệp dự án không đọc được. Cùng lớp lỗi có sẵn của than/mat/nut_gat_tay, không riêng C1.
+   Sửa (nếu muốn): lọc `is_finite` cho cả các bảng khi mở dự án.
+
+8. [NHẸ] Khoá mồ côi (gói đã xoá / gói bỏ khai tham số) nằm mãi trong DuAn.tham_so, không có cách xoá trong UI (nút
+   "Đặt lại" chỉ thấy khoá đang khai). Không sai kết quả; chỉ phình tệp dự án. Chấp nhận được, ghi lại để biết.
+
+9. [NHẸ][đơn giản hoá] Trùng luật kẹp: goi/tham_so.rs:55-67 `kep` chép lại luật của `Kho::lay_voi`
+   (xuong-goi/src/tham_so.rs:172-175). Đổi một bên là xem và kết quả lệch nhau. Sửa: xuong-goi công khai một hàm
+   `ThamSo::kep(v) -> f32` (hoặc `KieuThamSo::kep`) dùng chung cho cả hai.
+
+10. [NHẸ][đơn giản hoá] goi/anh_sang.rs:44-52: trường `_tham_so: ()` + hàm `bo_qua` có thể thay bằng
+    `#[serde(default)] tham_so: Option<serde::de::IgnoredAny>` như xuong-toc/src/goi.rs:44-46 (IgnoredAny derive
+    Clone/Copy/Debug/PartialEq/Default — chưa chắc 100% về PartialEq ở bản serde đang khoá, nên kiểm khi biên dịch).
+    Hai loại gói dùng một cách cho thống nhất, bớt 4 dòng.
+
+11. [NHẸ][test] Thiếu test cho hành vi quan trọng:
+    - doi_nguon / mở dự án giữ và áp đúng thanh + ghi đè (mục 1, 3);
+    - popup "Chỉnh đèn" đóng giữa lúc kéo, và rời thẻ Tóc giữa lúc kéo ⇒ đúng một KetThucKeo (code có lo:
+      goc_nhin.rs:108-110, bo_cuc.rs:249-252, nhưng không test nào đi qua);
+    - `Kho::lay(ma)` của 8 gói nhúng (đường qua kho, có ghi lại TOML) == `doc(ma, nd)` trực tiếp từng bit (test hiện có
+      của xuong-toc / goi_anh_sang gọi doc thẳng, không qua đường ghi lại; test xuong-goi chỉ dùng kiểu giả);
+    - chữ "tham_so" trong chú thích / chuỗi / bảng con (không phải khoá gốc) ⇒ đi đường nguyên văn.
+    Test hiện có kiểm đúng điều tên nói; `chinh_toc_hoan_tac_lam_lai` so bằng chuỗi Debug (đủ phân biệt bit trừ NaN).
+
+ĐÃ SOI, KHÔNG THẤY LỖI
+- Khoảng 8 gói: mọi min/max nằm trong khoảng hàm đọc (tóc y_ngon -1.8..0.2 ⊂ -2..1, phong 0..0.05 ⊂ 0..0.1, so_lon
+  20..600 ⊂ 1..1000, song.0 0..0.05 ⊂ 0..0.1, mai 0..90 = 0..90; đèn ≥ 0); giá trị tệp nằm trong khoảng; khoá ghi thêm
+  so_lon = 400, y_ngon = 0.0 đúng NEN; sinh_soi.rs không chia cho các số này, phong = 0 / mai = 90 / so_lon = 20 không làm
+  sập. hai_den tắt "Đổ bóng" ⇒ không đèn nào có bóng: hợp lệ như gói deu.
+- Đường khoá: chỉ số ngoài mảng / đoạn rỗng / số quá lớn ⇒ None ⇒ lỗi "không dẫn tới", không panic.
+- Nạp nóng: Muc thay dữ liệu + tham số cùng lúc; gói hỏng giữ cặp cũ; gói xoá ⇒ bản nhúng + tham số của nó; kẹp theo
+  khoảng mới; gói bỏ khối ⇒ về giá trị tệp (có test).
+- Một lần kéo = một bước: BatDauKeo/KetThucKeo qua TheoDoiKeo; popup đóng ⇒ dung_keo; thẻ Tóc ẩn ⇒ dung_keo; danh sách
+  tham số biến mất giữa lúc kéo ⇒ cuoi_khung đóng lần kéo. Lệnh đảo lấy từ trạng thái thật (lenh.rs:109-111), nên `cu`
+  đã kẹp trong xem không làm sai hoàn tác.
+- Thứ tự khung: nhip_tham_so trước gui_tho; nạp nóng ở buoc_goi tự áp (ap → gui_tho), da_ap không đổi nên không áp lần
+  hai. Khi rảnh nhip_tham_so chỉ so 3 lần, không cấp phát.
+- Lệch đã báo của B1 (Id::unique), A1 (nhip_tham_so pub, `_tham_so`), S (vị trí gọi), G (lời báo, nguyen nhận 1.0):
+  không gây hậu quả ngoài mục 4.

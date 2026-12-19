@@ -1,0 +1,8 @@
+Bản chốt xuong-app-1612.exe (kéo vượt mức 2 lần + nút Hoàn tác)
+Exe: D:\single-person-v4\xuong\target\release\xuong-app-1612.exe
+Giờ dựng: 2026-12-16 khoảng 14:55 (dựng lần 2, sau khi sửa cay_xuong.rs lúc 14:49; log _thu\build_release2.log, rc=0). Mã cuối đã chốt, không sửa nữa.
+Test (log trong D:\single-person-v4\xuong\_thu\):
+- xuong-bang: 145 qua / 0 trượt / 1 bỏ  (test_bang2.log, chạy sau sửa cay_xuong.rs)
+- xuong-app : 302 qua / 0 trượt / 15 bỏ (test_app.log; 3 test Antonia #[ignore] của vuot_muc_app chạy riêng: 3/3 qua)
+- xuong-ve  : 266 qua / 0 trượt / 3 bỏ  (test_ve.log)
+Lưu ý: test_app.log chạy trước khi sửa cay_xuong.rs (chỉ đổi dấu gập trong xuong-bang); xuong-bang chạy lại sau đó vẫn qua hết.

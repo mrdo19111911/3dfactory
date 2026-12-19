@@ -1,0 +1,27 @@
+id = "DONG-4.3"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-tac/src/ngoi.rs (221 dong)", "crates/xuong-dong-tac/tests/ngoi.rs"]
+file_kiem = "crates/xuong-dong-tac/tests/kiem_4_3.rs (~110 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot. Day chau di tu cho dung toi cho ngoi theo S(p) tron, hai chan dat yen (IK), lambda chui tim bang chia doi de trong tam khong lui sau 40 % got->mui, co+dau bu, dung len = dao thoi gian; kiem tham so chat."
+lenh = ["cargo test -p xuong-dong-tac --test kiem_4_3 -- --nocapture --test-threads=1   (day chau = day_chau cua tac gia: trung diem hai hong ha 0,2 x dai dui theo truc dung cua hong; do chieu them khop hong)", "cargo test -p xuong-dong-tac --test ngoi"]
+
+[so_do]
+test_kiem = "2/2 qua (kiem_4_3)"
+cham_ghe = "DAT: 4 cao ghe (0,40-0,55) x 3 (giay_xuong/giu/len = 1,5/1/1,5; 0,8/0/0,8; 3/5/3): do tai MOC THEO THAM SO (khung = giay_xuong x 30 chạm ghe, giu den giay_xuong + giay_giu): lech chạm ghe va giu 0.000 mm (<= 5 mm); day chau thap nhat - h = 0.000 mm (khong xuyen ghe)"
+trong_tam_tren_de = "DAT: 648/648 khung (tu khung 0 toi luc cham ghe) trong bao loi hai ban chan +-3,5 cm (xuong-dong-do::trong_tam)"
+ban_chan_truot = "DAT: T-truot 0.0000 mm (<= 1); T-chim -0.000 mm"
+goi_hang_gioi_han = "DAT: 0 o (UpperLeg, LowerLeg hai ben) vuot > 1e-4 deg tren toan luoi; ngoai tieu chuan: co chan vuot 0.06-0.22 deg o ghe 0,40 m (leftFoot/rightFoot), spine 0.0"
+bien_the_giu_lap = "DAT: giu_lap = 1: lap true, T-lap 1.000; giu_lap = 0: khong lap"
+day_chau_doi_chieu = "dinh nghia day chau la cua tac gia (khong co dinh nghia trong ke hoach): khop hong (trung diem UpperLeg) cao hon day chau 82 mm giua clip; chu tieu chuan 'day chau cham mat ghe' dat theo day_chau"
+ca_xau = "cao_ghe 0,2/0,7/NaN, giay_xuong 0,1, giay_len 9, giay_giu -1, giu_lap 2 -> Err; thieu UpperLeg -> ThieuXuong; thieu Toes/UpperChest OK"
+file_dai_nhat = 221
+
+ly_do = "Dat moi tieu chuan: day chau cham ghe h +-5 mm (do 0.000 mm theo tham so), ban chan khong truot, trong tam trong de 100 % toi luc cham ghe, goi/hang trong gioi han, bien the giu T-lap 1.0. Ghi chu: day chau la dinh nghia cua tac gia; co chan vuot gioi han 0,06-0,22 deg o ghe 0,40 m (ngoai tieu chuan muc)."
+
+loi_chan = []
+loi_khong_chan = [
+  "Day chau = trung diem hai khop hong ha 0,2 x dai dui theo truc dung cua hong (dinh nghia tac gia); neu muon 'day chau' la diem thap nhat cua khung chau (khong phai xuong hong) can dinh nghia lai.",
+  "Co chan vuot gioi han 0.06-0.22 deg o ghe 0,40 m (nguong chung T-gioi-han 0 khung > 0,5 deg => van dat vi < 0,5; nguong 1e-4 deg thi vuot).",
+]

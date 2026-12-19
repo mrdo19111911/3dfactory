@@ -1,0 +1,76 @@
+MO PHONG "CHIA NHO MANH TO ROI NANG" (V4) - Python, truoc khi cai Rust - 2026-12-19
+==================================================================================
+Chi Python (numpy, PIL), khong cargo, khong sua crates/. Script: ngoai/_cong_cu_toc/chia_nho/ (da_kc, chia, nang, thuoc, chay, ve, diag, kin, tom_tat).
+So lieu: _log/dot_1812i/chia_nho/bang_v2.tsv (67 kieu x V0..V6), bang_v1_truoc.tsv (lan dau, chua co cot dao thuc), npz/<id>.V4.npz (luoi V4), to_<id>.png (3 kieu benh).
+
+KET LUAN: V4 DAT muc tieu o ca 67 kieu, tru 1 diem: hair_18 dao tu sau 68 mm2 (> 50). Lo da K2 lon nhat 0,034 % (bow_tie) <= 0,10 %.
+Dao tong V4 = 108 mm2 tu sau (0,81 % cua 13.275) / 64 mm2 tu tren (0,63 % cua 10.194), <= 5 %. V5 (nguong 5 mm) dat het (kieu lon nhat 47 mm2) nhung them 398 nghin dinh.
+Thuoc do dung LAI dung: V1 cho 13.275 / 10.194 va V2 cho 642 / 1.020 trung khop tung so voi lop67.tsv / lop67_r6b.tsv; K2 hair_18 V0 3,56, V2 2,58 khop.
+
+THUAT TOAN V4 (da mo phong; hang so tinh bang met)
+--------------------------------------------------
+Vao: hinh s3 (V0, sau day dinh + muc nen), T, UV, anh alpha; da B (lop da, TRUONG kc co dau: kc > 0 ngoai da).
+Phep do da: kc(p) = khoang cach co dau toi tam giac da gan nhat (diem-tam giac chinh xac, dau theo phap tuyen noi suy cua dinh da); n(p) = phap tuyen da noi suy tai diem gan nhat (huong nang). Ngoai 10 mm khong thay da => kc = +10 mm (coi la xa, khong nang).
+Hang so: KHE = 0,0005 (0,5 mm); CANH_BO_QUA = 0,008; BUOC_MAU = 0,010; CHIA_TOI_DA = 8; BK_CONG = 0,050; NANG_TRAN = 0,008; HIEU_QUA = 0,7; THIEU_BO = 1e-5;
+ nguong chia = 0,008 (V4; V5 = 0,005); KHE_LOP = 0,0003; TAM_LOP = NANG_TRAN + 0,0003; LUOT_LOP = 8; hai mat cung lop: |t| < 0,0003 va |cos(phap tuyen mat, huong nang)| > 0,9.
+
+BUOC 1 - Chon tam giac can chia (tren hinh s3 goc, DUNG phan loai pha 1 cua G-10)
+ Tam giac co canh dai nhat L >= 8 mm; bo neu (kc dinh nho nhat - L) >= KHE, hoac kc dinh khong huu han.
+ Mau: luoi trong tam chia m = clamp(ceil(L/10 mm), 2, 8) (bo 3 dinh). thieu = KHE - min(KHE, min kc mau). thieu <= 1e-5 => khong chon.
+ XUYEN (loai): thieu > L^2/(6*BK_CONG), hoac hq < 0,7, hoac sau NANG THU ca ba dinh theo n_i * min(thieu/hq, 8 mm) thi hq_thu < 0,7. hq = min tren cac mau co kc < KHE+NANG_TRAN cua (sum b_i n_i) . g(p), g = phap tuyen da tai mau.
+ Chon chia = (thieu > 1e-5) va khong XUYEN ("vong"). Tach duoc manh xuyen theo dinh nghia G-10 (khong can gian luoc). 67 kieu: 9.284 tam giac vong duoc chon, 2.908 xuyen de nguyen.
+BUOC 2 - Chia (chia.py). Vong lap <= 14 vong:
+ - Moi tam giac dang DANH DAU co canh dai nhat > nguong thi xin chia canh dai nhat do. Tap canh can chia = hop cac xin, KHOA CANH = cap (id vi tri nho, id vi tri lon) - id vi tri = nhom dinh trung vi tri TUNG BIT (float32), nen dinh tach o duong may UV van cung mot canh: manh ke qua duong may cung duoc chia dong bo (khong nut).
+ - Moi tam giac (ke ca KHONG danh dau, ke ca xuyen/ke) co bao nhieu canh nam trong tap thi cat theo truong hop: 1 canh -> 2 tam giac; 2 canh -> 3 tam giac (tu giac con lai cat theo duong cheo NGAN); 3 canh -> 4 tam giac. Tam giac con thua huong cua cha; con cua tam giac danh dau van danh dau (tiep tuc chia o vong sau), con cua tam giac ke KHONG danh dau (chi bi cat o canh chung, khong chia them).
+ - Dinh moi: mot id vi tri / mot khoa canh, vi tri = trung diem (tinh tren hinh GOC phang, chua nang). Chi so dinh: mot cho moi (khoa canh, UV trung diem lam tron 1e-7) -> hai ben duong may UV co chi so rieng, cung vi tri. UV moi = trung binh UV hai dau canh trong tam giac do (cac thuoc tinh khac, vd mau / phap tuyen / trong so, noi suy tuyen tinh tuong tu - CHUA mo phong, chi UV).
+ Ket qua 67 kieu: +170.513 dinh, +309.694 tam giac (tren 763.159 tam giac, +41 %); lon nhat o4saken_curly01 +39.773 dinh / +69.784 tam giac.
+BUOC 3 - Nang tung dinh (theo VI TRI; ban sao trung vi tri cung muc nang):
+ want = clamp(KHE - kc, 0, NANG_TRAN) voi kc o vi tri GOC (truoc nang); huong = n(p) tai vi tri goc. Dinh cu cung xet nhu dinh moi (thuc te dinh cu khong ai bi nang: 0).
+ TRAN LOP TREN: voi moi vi tri co want > 0, ban MOT tia tu vi tri goc doc n, dai TAM_LOP = 8,3 mm, vao luoi da chia (hinh truoc nang). Bo tam giac chua chinh vi tri do (cung id vi tri). Bo giao diem "cung lop" (xem duoi). Lay giao diem dau tien (t nho nhat): tam giac k, toa do trong tam b, t.
+   c_i = b_i * (n_i . h) (n_i = huong nang cua dinh i cua tam giac k, h = huong tia). Lap Jacobi tu y = want: y_moi = min(want, clamp(t + sum c_i * y_i - KHE_LOP, 0, NANG_TRAN)); dung khi doi < 1e-9 hoac 8 luot (don dieu giam, tat dinh).
+ Dinh moi = dinh goc + n * y.
+ LUAT "HAI MAT GAN TRUNG LA MOT LOP" (GAP_CUNG): giao diem co t < 0,0003 VA |n_mat . h| > 0,9 bi BO (khong chan, tia nhin tiep lop ke); hai mat cung nang theo want cua rieng minh.
+   V6 (chi de so sanh): giu giao diem cung lop nhung khe = 0 (chan: X <= Y + t). Ket qua V6: khong tot hon V4 (K2 lon nhat 0,059, dao thuc 37 / 36), KHONG dung.
+ V3 = chia + nang khong tran lop (y = want). V5 = V4 voi nguong chia 5 mm.
+
+BANG TONG THEO BIEN THE (67 kieu; dao tinh voi dung sai 1 um nhu a10; "dao thuc" = X vuot Y > 0,05 mm)
+ bt  K2 max   K2>0,10  dao S   dao T   kieu>50mm2  +dinh    +tam     doi max  dinh bi tran chan  lat
+ V0  3,56     3         0       0       0           0        0        0        0                  0
+ V1  0,00     0         13275   10194   23          0        0        16,0 mm  0                  173
+ V2  2,58     3         642     1020    7           0        0        16,0 mm  0                  17
+ V3  0,00     0         284     107     1           170.513  309.694  8,00     0                  781
+ V4  0,034    0         108     64      1 (hair_18) 170.513  309.694  8,00     32.381             1.189
+ V5  0,042    0         69      50      0           398.345  744.324  8,00     76.516             2.493
+ V6  0,059    0         (tuong tu V4)
+ Dao THUC (> 0,05 mm): V4 tong 37 (S) / 35 (T), kieu lon nhat 14 mm2; V5 25 / 25 (max 12); V6 37 / 36 (max 16).
+ (lat = tam giac doi dau phap tuyen so voi tam giac goc, dem tren tam giac co dinh bi doi; chua co thuoc "cua he thong" de so, xem muc chua kiem.)
+
+BANG 10 KIEU (K2 %: V0 -> V1 / V2 / V4; dao S/T mm2: V1 / V2 / V4; V4 them dinh / tam giac; do nang lon nhat V4)
+ hair_18           3,563 -> 0 / 2,580 / 0     3775/436 / 52/5 / 68/28   +3.973 / +7.946   5,89 mm
+ witchy_lil_bob    1,025 -> 0 / 1,025 / 0     3295/255 / 0/0 / 0/1      +5.699 / +10.659  8,00
+ bow_tie           0,714 -> 0 / 0,672 / 0,034 744/705 / 34/71 / 4/4     +4.286 / +7.953   8,00
+ short_messy       0 / 0 / 0 / 0              215/954 / 114/245 / 0/0   +2.343 / +4.285   4,65
+ shaggy_green      0 / 0 / 0 / 0              897/1772 / 185/199 / 2/1  +3.189 / +5.837   3,62
+ strawberry_cloud  0 / 0 / 0 / 0              839/1593 / 42/216 / 0/4   +2.184 / +4.070   6,53
+ straight_bangs    0 / 0 / 0 / 0              12/134 / 1/95 / 0/1       +922 / +1.656     1,02
+ punkduck_long2    0 / 0 / 0 / 0              848/2554 / 0/4 / 0/0      +17.847 / +33.893 8,00
+ o4saken_curly01   0 / 0 / 0 / 0              509/100 / 0/0 / 1/0       +39.773 / +69.784 8,00
+ culturalibre_05   0,017 -> 0 / 0 / 0         302/191 / 9/8 / 6/6       +4.633 / +9.266   4,15
+
+PHAN CON HONG: hair_18 V4 dao tu sau 68 mm2 (S) / 28 (T) (diag.py, da do)
+ - 67 tia S: 100 % tam giac X co dinh MOI; 25 % co dinh bi tran chan. Y (lop tren) cung la tam giac duoc nang 100 %.
+ - Muc vuot sau nang (Y - X): trung vi 0,003 mm, phan vi 90 % 0,108 mm => da so la HAI LOP SAT NHAU (truoc nang cach <= 0,4 mm) nang len gan nhu cung muc, X vuot Y vai micromet. Do voi dung sai 0,05 mm chi con 14 mm2 (S) / 5 mm2 (T) => dat. Kieu dao chinh la "ket qua do khit", khong phai mang toi that; khong gioi thieu thuoc nhin tu mat (anh to_hair_18.png V4 chi con vet mo).
+ - Chua tach rieng phan 14 mm2 con lai (vuot > 0,05 mm).
+ANH: to_mh_culturalibre_hair_18.png / to_mh_elvs_witchy_lil_bob.png / to_mh_grinsegold_wig_bow_tie.png (V0 | V1 | V2 | V4, nhin tu sau, do = lo da co toc nam duoi da). V4 het mang do va het mang toi phang cua V1 o hair_18. Mang do o hai ben bow_tie (tai/co) la ngoai vung do (nua sau |psi| <= 70) va giong het o moi bien the (manh xuyen de nguyen).
+
+THOI GIAN PYTHON (numpy, 1 luong, may rang) cho V4 moi kieu: tong 145 s cho 67 kieu (gom ca do K2 + dao, khong phai chi thuat toan); kieu lon nhat o4saken_curly01 ~ 33 s (162k dinh), kieu thuong 0,5-3 s. Phan thuat toan thuan (chon + chia + nang) chua tach rieng; Rust se nhanh hon nhieu lan, nhung chi phi chinh la tra kc tai moi dinh moi (luoi tam giac da) va mot tia / dinh moi.
+
+CHUA KIEM
+ 1. Tam giac lat: dem so voi tam giac goc, V4 1.189 (curly01 641, curly2 200); V2 chi 17. Chua xem co thanh loi nhin that (cac tam giac con mong / dai) hay phap tuyen moi dung hon. Can thuoc rieng.
+ 2. Nut o canh chung voi manh KHONG chia: do dinh nghia canh chung duoc chia dong bo nen khong nut; kin.py (dem canh bien / canh >2 theo id vi tri, dien tich) da viet nhung CHUA chay (khong chay lai theo chi dao). Vi tri dinh moi la phang tren hinh goc, nang theo cung n nen khong nut ve toan hoc.
+ 3. Goc nhin ngoai "tu sau" va "tu tren" (ben hong, tu duoi, tai / co - vung xuyen de nguyen van do), thuoc K2 chi nua sau dau.
+ 4. Thuoc tinh dinh khac UV (phap tuyen, mau, bone weight, tang sau sat giao) khong mo phong.
+ 5. Dinh nam xa hon 10 mm khoi da duoc coi la ngoai (chua dem phan tram dinh bi coi la xa trong tung kieu, bien 'xa' trong TSV).
+ 6. Tia tran lop chi bat 1 giao diem dau tien theo dinh; Y mong giua cac dinh co the lot (da thay: dao thuc 37 / 35 mm2 tong).
+ 7. Chi phi Rust: chua do; so dinh them 170k (+41 % tam giac) la gia chinh; V5 gap doi.
+ 8. Chi 67 kieu tren than B Antonia; chua thu than khac / tu the.

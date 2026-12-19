@@ -1,0 +1,106 @@
+id = "DONG-6.1"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-dong-nhap --test bvh_doc --test kiem_6_1 --test khung -- --nocapture",
+  "cargo test -p xuong-dong-nhap --release --test kiem_6_1 -- --ignored long_sau --nocapture",
+  "cargo test -p xuong-dong-nhap --release --test bvh_doc -- --ignored do_ --nocapture",
+  "cargo test -p xuong-dong-nhap --release --test kiem_6_1",
+  "(Get-Content crates/xuong-dong-nhap/src/bvh_doc.rs).Count ; doc lai doc_khop, doc_motion, doc_bvh",
+]
+
+[so_do]
+test_tac_gia_bvh_doc = "15 qua, 0 truot, 1 ignored (do toc do)"   # tac gia them hong_long_qua_sau_khong_tran, hong_frames_khong_lo_khong_cap_phat_lon
+test_khung = "2 qua, 0 truot"
+test_kiem_6_1_debug = "10 qua, 0 truot, 1 ignored (long_sau_200k)"
+test_kiem_6_1_release = "10 qua, 0 truot, 1 ignored"
+long_sau_200k_release = "Err (khong tran)"                         # vong 1: STATUS_STACK_OVERFLOW
+long_sau_1000_debug = "Err dung dong 1026, khong tran"             # vong 1: tran ngan xep
+long_sau_200k_debug = "Err dung dong 770, khong tran"
+bien_256_tang = "Ok (256 nut, End Site o tang 256 doc dung, 768 o MOTION)"
+bien_257_tang = "Err dong 1026 = JOINT thu 256 (nut thu 257)"
+nhieu_root_3x256 = "Ok (768 nut, moi ROOT dem do sau lai tu 1)"
+root_thu_hai_257 = "Err dung dong"
+root_long_trong_joint = "Err dong 5"
+toc_do_1mb_release_ms = 4.11          # 1 002 134 byte; vong 1: 3.22 ms; tran 50 ms
+bvh_nguoi_21_khop = "dat"             # CRLF + tab + dong trong cuoi; ROOT 6 kenh, khop YXZ; 132/132 o MOTION dung
+ca_file_hong_dung_dong = "18/18 (LF va CRLF)"
+cat_cut_moi_byte = "4427 vi tri, 0 panic"
+cat_cut_moi_tu = "456 x 2 cach cat, 0 panic"
+dot_bien_xorshift = "5000 lan, 0 panic, 137 Ok"
+frames_khong_lo_ms = 0.51
+cap_phat_truoc_toi_da = "min(so_khung*tong_kenh, do_dai_van_ban/2) so f64 (<= 4 byte cap phat / 1 byte dau vao)"
+dong_bvh_doc_rs = 255                 # muc tieu < 200 (LUU Y), tran cung 300
+ham_dai_nhat = "doc_khop 44 dong"     # moi ham < 100
+crate_ngoai_moi = 0
+
+ly_do = "Vong 2 DAT. Loi vong 1 da het: doc_khop co SAU_TOI_DA = 256 (ROOT = tang 1); JOINT o tang 257 tra BvhHong dung dong cua JOINT do. Tu kiem: 200k tang (release va debug) va 1000 tang (debug) deu tra Err, khong tran ngan xep; bien 256 Ok / 257 Err dung dong 1026; 3 ROOT x 256 tang Ok; End Site o tang 256 doc dung. with_capacity chan theo do dai van ban. Cac tieu chuan khac giu nguyen: file nguoi 21 khop dung tung o, 18/18 ca hong dung dong, 1 MB 4.11 ms release, cat cut + 5000 dot bien 0 panic, khong crate ngoai, ham < 100 dong, file 255 < 300."
+
+tom_tat_vong_1 = "Vong 1 TRUOT: doc_khop de quy khong gioi han do sau -> file JOINT long 200k tang tran ngan xep o release (exit 0xc00000fd, STATUS_STACK_OVERFLOW), debug tran tu 1000 tang; vi pham 'khong panic voi dau vao bat ky' (huy tien trinh, catch_unwind khong bat duoc). Moi tieu chuan khac dat (1 MB 3.22 ms, 18/18 ca hong dung dong, 0 panic khi cat cut/dot bien)."
+
+ghi_chu = """
+Luu y (khong tinh truot):
+1. bvh_doc.rs 255 dong > muc tieu 200 (tran 300). Muc sau neu them code nen tach BoTach + doc_motion sang file rieng.
+2. Quy uoc so dong = dong chua TU gay loi: 'OFFSET 0.0 0.2' (thieu so thu 3) bao dong ke tiep (CHANNELS). Nhat quan nhung bao dong OFFSET se de hieu hon.
+3. Dong ket thuc chi bang '\\r' (Mac cu): ca file thanh dong 1 - tac gia da ghi ro trong //! cua file.
+4. Ham pub `tach_tu` khong duoc doc_bvh dung.
+5. Khong co git nen khong kiem duoc bang diff viec chi sua hai file cua muc.
+6. Agent kiem da nang test long sau trong tests/kiem_6_1.rs thanh test thuong (long_sau_1000_va_200k_khong_tran, bien_256_257_tang, nhieu_root_long_sau); long_sau_200k van ignored de lenh '-- --ignored long_sau' con chay.
+
+Kieu Bvh du cho DONG-6.2: kenh giu dung thu tu CHANNELS (nhan quaternion theo dung thu tu xoay); lech = OFFSET + cha (cha truoc con) + cuoi = End Site du dung khung nghi; du_lieu phang so_khung x tong_kenh, goc DO (6.2 doi rad, tu tinh cot dau moi nut); don vi vi tri theo file -> 6.2 can tham so ti le (DoiTruc da co).
+"""
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-nhap --test bvh_doc --test kiem_6_1 --test khung -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.32s
+     Running tests\\bvh_doc.rs
+running 16 tests
+dòng 514: JOINT lồng quá 256 tầng
+dòng 514: JOINT lồng quá 256 tầng
+test hong_long_qua_sau_khong_tran ... ok
+test hong_frames_khong_lo_khong_cap_phat_lon ... ok
+(... 13 test cu ok, do_toc_do_1mb ignored)
+test result: ok. 15 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\\khung.rs
+test bvh_khu_hoi_chay ... ok
+test ten_gan_sau_nhap_chay ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\\kiem_6_1.rs
+running 11 tests
+test long_sau_200k ... ignored
+test hong_dung_so_dong ... ok          (16/16 dong dung)
+Frames khổng lồ: 0.51 ms
+test sau_100_va_frames_khong_lo ... ok
+257 tầng: dòng 1026 — JOINT lồng quá 256 tầng
+test bien_256_257_tang ... ok
+lồng 1000 & 200k: Err, 7.1 ms
+test long_sau_1000_va_200k_khong_tran ... ok
+ROOT lồng: dòng 5 — từ lạ 'ROOT' trong khớp 'a'
+test nhieu_root_long_sau ... ok
+cắt cụt 4426 byte + 455 từ: 0 panic, 446 ms
+test khong_panic_cat_cut_moi_byte_va_moi_tu ... ok
+đột biến 5000: 0 panic, 137 Ok, 660 ms
+test khong_panic_dot_bien_ngau_nhien ... ok
+test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+$ cargo test -p xuong-dong-nhap --release --test kiem_6_1 -- --ignored long_sau --nocapture
+running 1 test
+lồng 200k: Err (không tràn)
+test long_sau_200k ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+$ cargo test -p xuong-dong-nhap --release --test bvh_doc -- --ignored do_ --nocapture
+running 1 test
+đọc 1002134 byte (978 KB): 4.11 ms (tốt nhất / 5 lần)
+test do_toc_do_1mb ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.06s
+
+$ cargo test -p xuong-dong-nhap --release --test kiem_6_1
+test khong_panic_cat_cut_moi_byte_va_moi_tu ... ok
+test khong_panic_dot_bien_ngau_nhien ... ok
+test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+$ (Get-Content crates\\xuong-dong-nhap\\src\\bvh_doc.rs).Count
+255
+"""

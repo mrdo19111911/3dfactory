@@ -1,0 +1,69 @@
+THỬ BẰNG SỐ, VÒNG 2: luật tìm tai điều hoà + ba dạng độ dời E1/E2/E3 + thước "tóc cách da B như cách da A". 2026-12-19. Chỉ Python.
+Công cụ: ngoai/_cong_cu_toc/tai_khop/v2/{luat_dh,viec1,e_dang,kc_dau,chay_e,tong2,hinh}.py. Số liệu + hình: _log/dot_1812i/tai_khop/v2/
+ (viec1.txt, e_chay_{a,b,c}.tsv, e_tong_{a,b,c}.json, e_tong2.txt, hinh_E1G_5_45.png, ear_dh_*.npz).
+LƯU Ý SỬA vòng 1: công thức hộp theo mốc mắt trong tai_khop_thu.txt viết y ∈ [mat_y−0,096; mat_y+0,034] là SAI dấu. Đúng (O.y − mat_y = +0,0107): y ∈ [mat_y−0,0743; mat_y+0,0557];
+ z ∈ [mat_z−0,1404; mat_z−0,0554] đúng. Hộp thật dùng ở vòng 1 (theo O) không đổi; vòng 2 dùng công thức đã sửa với hệ số s = R_sọ/0,09 (R_sọ = trung vị |p−O| của đỉnh da nửa trên sọ: A 0,0987, B 0,0949 → s 1,096 / 1,054).
+
+VIỆC 1 — ĐIỀU HOÀ KHÔNG THAY ĐƯỢC THIN-PLATE (KHÔNG ĐẠT tiêu chí IoU ≥ 0,95 và S lệch ≤ 2 %)
+ Lưới 1 mm, SOR đỏ–đen hội tụ ~300–330 vòng (< 1 giây; rẻ hơn CG 3000 vòng nhiều), biên = khung 2 px quanh hộp. Bốn biến thể (bên +x; −x giống):
+  x  Laplace thuần trên |x|            : mặt nạ tai 9 711 px (thin-plate 1 397) — mặt điều hoà SỤT dưới sọ lồi 5–15 mm nên cả hộp thành "tai". IoU A 0,14 / B 0,24.
+  r  Laplace trên r = |p−O| rồi đổi lại: 177 px (A), 794 px (B) — mặt tham chiếu NẰM TRÊN sọ ~10 mm (sọ không phải cầu quanh O). IoU 0,13 / 0,35.
+  q  khử xu hướng bậc 2 theo (y,z) khớp trên khung, Laplace phần dư: A 1 081 px, IoU 0,77 (tam giác 489 vs 613) ; B 1 255 px vs 2 240, IoU 0,56 (tam giác 696 vs 1 167).
+  c  khử xu hướng bậc 3 (tốt nhất): A 1 476 px, tâm (1614,6; −33,7) vs (1614,7; −35,4), IoU 0,87, tam giác 632, Jaccard tam giác 0,92 ; B 1 271 px vs 2 240, tâm (1611,6; −49,0) vs (1609,4; −48,3), IoU 0,57, 615 tam giác vs 1 167 (Jaccard 0,52).
+ Tham số S (mô hình v, +x): thin-plate sy 1,098 sz 1,406 | x: 0,997/0,951 | r: 1,023/0,985 | q: 0,991/0,880 | c: 0,909/0,890 → lệch −7…−17 % (sy), −27…−37 % (sz); độ dời S tại tâm tai A lệch 5,7–12,9 mm.
+ Lệch ở đâu: tai A khá (c) vì A có hình gần "bậc 3"; tai B quá nhỏ (mất khoảng nửa diện tích) → S hoá co nhỏ (<1) thay vì dãn 1,4 theo z. Nguyên nhân (giả thuyết, chưa kiểm riêng): thin-plate giữ độ cong sọ qua hộp, màng điều hoà
+ kéo mặt tham chiếu về trung bình khung nên đáy tai B (rộng, mép dưới-sau) bị tính là sọ. Hộp tính theo mốc mắt × s: đã dùng nhưng không phải nguồn lệch chính (không cô lập được vì mọi biến thể dùng cùng hộp).
+ Chưa thử: khung rộng hơn, khử xu hướng bằng hình cầu/elip khớp trên toàn sọ, bậc cao hơn. Kết luận: nếu muốn bỏ bộ giải CG thì cần luật khác (khử xu hướng tốt hơn); điều hoà đơn thuần không đạt.
+
+VIỆC 2 — 67 KIỂU (S = mô hình v, áp lên pre; bộ đếm cắt / chìm / "thấy được" dùng lại đúng vòng 1, cắt luôn tính trên tai B thin-plate cho mọi tổ hợp)
+ Mốc: g(A) 1 595 [34 kiểu ≥3]; pre(B) 3 076. "reach" = khoảng cách lớn nhất từ đỉnh bị dời > 0,05 mm tới mặt tai A (mm; sai ≤ ~0,4 vì dùng điểm mẫu). "thấy" = số điểm ảnh thò nông trên 10 kiểu nặng (pre 4 970; A 833).
+ to hợp (r0,D,λ)       cắt   ≥3  vượtA  chìm(≥3)     sâu  lật | LipE max/p99 | Lip(E∘R) max/p99 | dời tv/p90/max mm | trán max mm (kiểu) | reach | thấy
+ 1 E1 (5,45)          1 709   34   14  1 101( 382)  24,2   70 | 0,86/0,61 | 0,90/0,43 | 3,43/15,1/22,0 | 0,86 (48) | 49,0 | 1 613   ← KHỚP đúng vòng 1
+ 2 E2 (5,45)          1 754   36   14  1 098( 360)  24,3   39 | 4,14/0,50 | 4,61/0,36 | 3,62/12,7/18,8 | 0,44 (48) | 48,6 | 1 670
+ 3 E2 (5,36)          1 776   36   15  1 127( 380)  26,2   54 | 4,13/0,60 | 4,59/0,37 | 3,96/13,1/18,8 | 0,00 (0)  | 39,9 | 1 661
+ 4 E2 (5,30)          1 798   37   15  1 170( 416)  27,4  113 | 4,11/0,71 | 4,58/0,38 | 4,25/13,5/18,8 | 0,00 (0)  | 34,1 | 1 653
+ 5 E3 (5, Dmin20, 0,5) 1 743  35   14  1 091( 353)  23,6  132 | 4,31/0,62 | 4,80/0,39 | 4,55/14,0/18,8 | 0,00 (0)  | 59,5 | 1 666
+ 6 E3 (5, Dmin20, 0,4) 1 734  35   14  1 083( 345)  22,8  170 | 4,26/0,59 | 4,74/0,36 | 4,23/13,7/18,8 | 0,00 (0)  | 73,2 | 1 673
+ 7 E3 (5, Dmin30, 0,5) 1 747  35   14  1 095( 357)  23,6  123 | 4,31/0,58 | 4,80/0,38 | 4,15/13,7/18,8 | 0,00 (0)  | 59,5 | 1 666
+ 8 = 7 nhưng tai theo luật điều hoà (bậc 3, "c")
+                       2 853  44   34  2 521(1 038) 27,9   11 | 1,78/0,35 | 1,69/0,27 | 2,45/6,4/10,1 | 0,00 (0)  | 34,0 | 3 277   ← HỎNG: S sai (co <1) nên E gần như không kéo tóc ra khỏi tai B
+ +  E1G (5,45) = E1 × cổng z (NGOÀI YÊU CẦU, xem VIỆC 4)
+                       1 708   34   14  1 101( 382)  24,2   70 | 0,86/0,61 | 0,90/0,43 | 3,54/15,3/22,0 | 0,00 (0)  | 49,0 | 1 613
+ Tổ hợp 8 chọn theo thứ tự ưu tiên: (a) không tổ hợp nào của 2–7 qua cổng Lip (< 1); (b) trán = 0 có 3, 4, 5, 6, 7; (c) cắt ≤ 1 760: 5, 6, 7 → chọn 7 (cắt thấp, lật thấp nhất trong ba, D sàn 30 mm trơn hơn).
+ Lip max 4,1–4,8 của E2/E3 là vài cạnh riêng lẻ (p99 chỉ 0,4–0,7). Nguyên nhân: π(p) (điểm tai gần nhất) nhảy qua trục giữa của tai nên u_S(π) nhảy vài mm; thử lấy mẫu dày 5× (60 000 điểm) trên 3 kiểu xấu nhất: Lip max
+ vẫn 4,30 / 2,82 / 2,21 (so 4,14 / 2,84 / 2,21) → KHÔNG phải do rời rạc hoá mà do chính định nghĩa E2/E3 (π không liên tục). 17 kiểu (E2) và 20 kiểu (E3) có Lip E > 1; E1 không kiểu nào.
+ E3 còn: tầm với vượt 50 mm (59–73 mm) nên đổi cả đỉnh ngoài vùng E1 (đến 1,3 mm ở λ 0,5; 4,0 mm ở λ 0,4); lật nhiều nhất (123–170).
+
+VIỆC 3 — THƯỚC MỚI |e| = |h_B − h_A| (mm), trung vị / p90 / max (số đỉnh); đỉnh |h_A| ≤ 20 mm, bên +x và −x, 67 kiểu. Vùng theo khoảng cách d tới tai A_pre (E1(5,45)): lõi d ≤ 5; tắt dần 5–50; ngoài 50–80.
+ X                lõi                        tắt dần                      ngoài (phải = pre)           ngoài: max|hB_X − hB_pre|
+ pre (chưa E)    2,24/5,63/8,81 (3 277)     0,53/3,60/15,38 (49 931)      0,50/4,00/15,21 (53 679)
+ 1 E1 (5,45)     1,58/4,52/7,41             1,03/5,66/14,63               0,50/4,00/15,21 (bằng pre)    0,000
+ 2 E2 (5,45)     1,60/4,43/6,66             0,81/4,08/15,02               bằng pre                      0,000
+ 3 E2 (5,36)     1,60/4,43/6,66             0,68/3,22/15,35               bằng pre                      0,000
+ 4 E2 (5,30)     1,60/4,43/6,66             0,61/2,90/15,38               bằng pre                      0,000
+ 5 E3 (20,0,5)   1,60/4,43/6,66             0,86/4,60/15,38               0,50/4,01/15,21               1,316
+ 6 E3 (20,0,4)   1,60/4,43/6,66             1,17/6,09/15,38               0,51/4,38/15,21               3,965
+ 7 E3 (30,0,5)   1,60/4,43/6,66             0,88/4,60/15,38               0,50/4,01/15,21               1,316
+ 8 7 + tai điều hoà 1,54/3,97/8,31           0,55/3,09/15,38               0,49/3,81/16,17               1,892
+ E1G (5,45)      1,58/4,52/7,41             0,95/5,66/15,04               bằng pre                      0,000
+ Đọc: (i) phép tự kiểm đạt: ngoài tầm E1/E2 đổi đúng 0,000 mm. (ii) Lõi: mọi E đều tốt hơn pre (trung vị 2,24 → 1,6; p90 5,6 → 4,4). (iii) Vùng tắt dần: E1 TỆ HƠN pre (trung vị 0,53 → 1,03; p90 3,6 → 5,7), E2 (5,30) gần pre
+ (0,61/2,90: p90 tốt hơn, trung vị kém hơn một chút); E2/E3 càng D ngắn càng gần pre. Max ~15 mm không đổi ở mọi tổ hợp = đỉnh tóc nằm ngoài tai không liên quan E (vd tóc ở gáy / cổ).
+ Cách tính: khoảng cách điểm–tam giác chính xác (cat_tai._kc) tới da đầu (A: da A khung g; B: da B thật có tai), chỉ tam giác trong ±30 mm; điểm không có tam giác nào trong 30 mm bị cắt ở 30 mm (|h| > 20 mm đã loại ở A nên hiếm).
+ Dấu = chẵn lẻ tia +x/−x ra ngoài (chỉ đúng nếu mặt da kín tại chỗ). Sai số: lấy tròn f32 ~1e-6 m; dấu có thể sai với điểm sát mặt trong ~0,1 µm. Không kiểm độc lập bằng cách khác ngoài so với số "đỉnh chìm" vòng 1 (cùng loại chẵn lẻ).
+
+VIỆC 4 — ĐỀ XUẤT
+ E2 / E3 KHÔNG hơn E1. Cổng (a): E1 0,90 (qua, khoảng dư 10 %), E2/E3 4,6–4,8 (trượt, vì π nhảy; số liệu trên). (c) cắt: E1 1 709 là thấp nhất; E2/E3 +2,6…+5,2 %. (d) thước 3: E2 (5,30) tốt nhất ở vùng tắt dần nhưng chỉ ngang pre.
+ Cái E2/E3 làm được là trán = 0 (với D ≤ 36 hoặc E3); cái đó có cách rẻ hơn: GIỮ E1 (5,45) và nhân thêm cổng z (E1G: giữ nguyên đến z ≤ mat_z−60 mm, tắt hẳn ở z ≥ mat_z−30 mm, smoothstep 30 mm; tai ở z ≤ −16 mm nên không chạm; nó chỉ trừ độ dời ở phần trước tai):
+ → trán 0,00 (0 kiểu), Lip E 0,86 / Lip(E∘R) 0,90 (giữ nguyên), cắt 1 708, lật 70, thấy 1 613 — chỉ đổi đúng điều cần. Khuyên: E1G (5,45). Cổng Lip KHÔNG đạt mục tiêu ≤ 0,75; khoảng dư vẫn chỉ 10 %. Không có tổ hợp nào đã thử cho Lip ≤ 0,75 với cắt không tệ quá 3 % (vòng 1: D ngắn → Lip > 1).
+ Chưa đạt: (b) thước 3 ở vùng tắt dần xấu hơn pre (E1G 0,95/5,66 so với 0,53/3,60); lõi tốt hơn. Nghĩa là E làm TÓC LỆCH khỏi "cách da như ở A" ở rìa vùng ảnh hưởng để đổi lấy bớt cắt vào tai.
+ Hướng chưa thử (nếu muốn Lip thấp hơn và vùng tắt dần sạch hơn): độ dời lấy từ u_S nội suy MỀM (trọng số theo khoảng cách tới nhiều điểm tai thay vì điểm gần nhất), để E2 liên tục; hoặc w theo khoảng cách có dấu / hạ u ở rìa.
+ Hình: _log/dot_1812i/tai_khop/v2/hinh_E1G_5_45.png (|E(p)−p| trên lưới 1 mm sát da B +3 mm, tai +x, nhìn ngang; thang 0–20 mm; vành xanh = tai B, vành đen = dấu vết tai A_pre). Vùng ảnh hưởng: lớn nhất (~20 mm) ở SAU tai
+ (S kéo tai A ra sau theo z), lan quanh tai khoảng 45–50 mm, không vươn tới trán/mặt trước (cổng z).
+
+ĐIỀU CHƯA KIỂM / GIẢ ĐỊNH
+ - E vẫn đặt trước "đẩy đỉnh", không dựng lại bước đẩy; các số cắt là "trước đẩy".
+ - π(p) và d lấy theo điểm mẫu mặt tai A (12 000 điểm, sai ≤ ~0,4 mm), chưa phải chiếu điểm–tam giác chính xác; thử 60 000 điểm chỉ trên 3 kiểu (Lip không đổi).
+ - Tổ hợp 8 dùng biến thể điều hoà "c" (khử bậc 3) vì tốt nhất trong các biến thể thử; kết quả hỏng vì luật tai, không nói gì về E3 nói chung. Bộ đếm cắt vẫn đếm trên tai B thin-plate (cùng thước).
+ - Thước 3: vùng theo d của tai A thin-plate; dấu bằng chẵn lẻ tia; không có kiểm độc lập thứ hai. Đỉnh tóc |h_A| ≤ 20 mm chỉ trong ≤ 80 mm quanh tai; tóc xa hơn không xét.
+ - E1G (cổng z) là thêm ngoài yêu cầu, ngưỡng −60/−30 mm đặt theo chân tóc trước mặt của vòng 1, chưa dò ngưỡng khác.
+ - Chưa thử đầu khác Antonia / tóc cột sau tai.

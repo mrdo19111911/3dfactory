@@ -1,0 +1,52 @@
+id = "MAT-5.4"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-10"
+tieu_chi = "noseSneer L/R ≥ 2,5 mm cánh mũi; đối xứng p95 ≤ 0,1 mm (max ≤ 0,3); rò ≤ 0,05 mm. Thêm theo điều phối: xuyên thêm ở 0,25/0,5/0,75/1 và tổ hợp, bất biến co giãn, đầu vào xấu."
+
+ly_do = """
+ĐẠT. Đo bằng mã riêng (ktv.rs + ptv*.py, như MAT-5.1; không dùng tests/do_vung).
+
+Biên độ: cánh mũi (đỉnh da gần đuôi khớp nose.L/R): thành phần LÊN (+y) 3,83 mm, độ dài 4,00 mm, lùi (−z) 1,15 mm; sàn 2,5 mm. Tác giả báo 3,83 (thành phần lên): khớp. Lớn hơn sàn 53 % (lên) / 60 % (dài); ThamSoMui đặt biên độ 4 mm + lùi 0,3.
+
+Đối xứng: p95 0,0000, max 0,00028 mm (nhiễu f32) vì bên phải = gương hàm bên trái; mốc phải không dùng (Antonia đối xứng tuyệt đối nên không kiểm được ca bất đối xứng).
+
+Rò: trường bằng 0 ngoài bán kính cắt 2,448 × 7 mm = 17,1 mm. Dịch chuyển lớn nhất ở đỉnh cách mốc > R: R = 15 mm 0,0765; R ≥ 20 mm 0,0002 (nhiễu f32) mm. Điểm giải phẫu: khoé miệng, bờ mí 0,000 mm; chỉ cánh mũi dời. Test tác giả dùng bán kính 30 mm (> 17,1) nên rò hiển nhiên đạt; với R của người kiểm = 20 mm vẫn đạt.
+
+Xuyên thêm (mọi cạnh da × mọi tam giác không chung đỉnh): noseSneerL/R ở 0,25/0,5/0,75/1: 0 cặp mới; tổ hợp cau mày + nhăn mũi: 0 cặp ở mọi hệ số; cả 14 núm: 0 ở 0,25–0,75, 2 cặp sâu 0,0003 mm ở ×1 (xem MAT-5.5). Mặt trong lỗ mũi đi cùng mặt ngoài nên không tách lớp.
+
+Co giãn đều đầu x0,8/1,25/1,5: biên độ giữ nguyên 4,0 mm (tuyệt đối), không tỉ lệ theo đầu. Đầu vào xấu: như MAT-5.1 (Err hoặc Ok, 0 panic); thiếu khớp mũi -> Err (test unit của tác giả).
+
+Thời gian dựng ~40 ms; tất định. Test: unit lọc mui 3 passed (nằm trong 13), vung_that 1 passed.
+"""
+
+diem_chan = []
+
+diem_nen_sua = [
+  "Biên độ và bán kính tuyệt đối theo mét (không tỉ lệ theo đầu); bên phải là gương bên trái (mốc phải không dùng). Cùng hai điểm với MAT-5.1; chờ quyết (câu MAT-R).",
+  "Hướng dời 'lên và lùi 0,3' là lựa chọn của tác giả (kế hoạch chỉ đòi cánh mũi lên ≥ 2,5 mm); thành phần lùi 1,15 mm không bị kiểm.",
+]
+
+diem_cho_nguoi_dung = [
+  "Như MAT-5.1: biên độ cao hơn sàn 60 %, bán kính tuyệt đối, bên phải = gương (câu MAT-R).",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-vung --offline --release --lib -- may mui ma:: vung  (13 passed)",
+  "cargo test -p xuong-mat-vung --offline --release --test vung_that -- --nocapture  (1 passed, 8,3 s)",
+  "cd scratchpad/kiem_dot5/new && cargo build --release --offline --bin ktv ; ktv.exe <thư mục ra>  (dựng 3 vùng qua VungMat::dung, tron, xuất delta 14 núm x 4 hệ số, 4 tổ hợp x 4 hệ số, 3 co giãn, đầu vào xấu)",
+  "python -u scratchpad/kiem_dot5/ptv.py ; ptv2.py (xuyên không nhãn, canh x tam giac, vung 40 mm quanh dinh dong, 3 phut) ; ptv3.py (mi-nhan cau, moi, diem giai phau, co gian) ; ptv4.py (chi tiet 2 cap)",
+  "wc -l ; python hamdai.py ; awk cắt phần #[cfg(test)] rồi grep unwrap/expect/panic!/unsafe/todo!"
+]
+
+[so_do]
+test_unit = "mui: chay_tren_dau_gia, canh_mui_len_doi_xung, dau_vao_xau_tra_loi passed (trong 13 passed)"
+test_that = "vung_that 1 passed"
+bien_do_mm = "cánh mũi lên 3,83; dài 4,00; lùi 1,15 (sàn 2,5)"
+doi_xung = "p95 0,0000, max 0,00028 mm"
+ro = "0 ngoài 17,1 mm; 0,0765 mm ở R = 15 mm; ≤ 0,0002 ở R ≥ 20 mm"
+xuyen_them = "0 cặp mới ở 0,25–1 (đơn núm); tổ hợp cau mày + nhăn mũi 0"
+co_gian = "biên độ 4,0 mm giữ nguyên ở x0,8/1,25/1,5 (tuyệt đối)"
+luat_code = "mui.rs 99 dòng, hàm dài nhất dung_mui 8 dòng; dùng chung vung_chung.rs 142, vung_truong.rs 202 (xem MAT-5.1); 0 unsafe/unwrap ở mã sản xuất. => chat_luong dat"

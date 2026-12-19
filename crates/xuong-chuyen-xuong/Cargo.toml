@@ -1,0 +1,13 @@
+[package]
+name = "xuong-chuyen-xuong"
+version.workspace = true
+edition.workspace = true
+description = "Sinh lại xương: chép khung, bảng gắn da và nút gạt từ nhân vật có xương sang lưới cùng hình khác số đỉnh"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+
+[dev-dependencies]
+# Chỉ để test cặp tệp thật (tests/cap_that.rs) đọc GLB thành NhanVat.
+xuong-glb = { path = "../xuong-glb" }

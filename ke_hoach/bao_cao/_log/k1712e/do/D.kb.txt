@@ -1,0 +1,7 @@
+cho_xong 300
+cho 6
+the Quần áo
+bam Bộ công sở
+cho_xong 600
+cho 3
+thoat

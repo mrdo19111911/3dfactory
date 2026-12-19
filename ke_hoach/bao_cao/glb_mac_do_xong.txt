@@ -1,0 +1,47 @@
+DAT
+(17/12, agent G. Log: ke_hoach/bao_cao/glb_mac_do_{1..6}.log, glb_mac_do_test_{vai,app}.log; app: kiem/anh_moi/giao_dien_2026-12-15/dot6/glb_mac_do/)
+
+KẾT LUẬN: thân nguoi_lot.glb mặc được Bộ công sở (hết rách). Đồ chiến vẫn KHÔNG mặc: báo một lần, câu dễ hiểu, nút tự tắt, không thử lại.
+
+1. NGUYÊN NHÂN RÁCH
+Tệp GLB do app xuất gộp sẵn đồ lót (6.824 tam giác) vào lưới thân. Đó là vải hở hai đầu; bộ tính khoảng cách (KcHop) bịt lỗ rồi coi là khối đặc
+của cơ thể, nên khoảng cách sai tới 49–125 mm quanh ngực và hông, áo bị đẩy rách. Bỏ đúng nhóm đồ lót thì kết quả trùng Antonia (lệch 0,0 mm).
+| Bộ công sở, đường cũ     | mảnh | 1 % cạnh giãn nhất | giãn max | cạnh giãn > 2 lần | nếp lật | lệch so Antonia (p95) |
+| Antonia                  | váy  | 2,54 | 4,2  | 2,88 %  | 0,67 %  | -       |
+|                          | áo   | 2,79 | 5,5  | 2,92 %  | 4,69 %  | -       |
+| GLB TRƯỚC                | váy  | 7,50 | 56,1 | 14,70 % | 12,47 % | 88,5 mm |
+|                          | áo   | 7,48 | 48,3 | 13,64 % | 15,50 % | 63,9 mm |
+| GLB SAU                  | váy  | 2,54 | 4,2  | 2,88 %  | 0,67 %  | 0,0 mm  |
+|                          | áo   | 2,79 | 5,5  | 2,92 %  | 4,69 %  | 0,0 mm  |
+Giày giống nhau ở mọi thân. Mảnh quần (LowerBody) đổi số đỉnh khi mặc nên không so cạnh được. Thời gian mặc 6,1 -> 4,2 s.
+
+2. ĐÃ SỬA (dòng thêm/bớt; tệp dài nhất 299 dòng)
+- xuong-vai/src/mac_nghi.rs (+92/-1, gồm 2 test): `than_tran` bỏ mọi khối rời ôm sát NGOÀI khối thân lớn nhất (dùng mốc 2 cm đã có); `do_rach` đo độ rách.
+- ghep/vai_that.rs (+33/-19): đường cũ dùng `than_tran`; riêng thân GLB chặn cả bộ khi có mảnh rách; nhớ lần từ chối theo (món, thân).
+- ghep/toc_vai.rs, kieu_ghep.rs, ung_dung_lenh.rs, ung_dung_trang_thai.rs, ung_dung_xem.rs: bỏ chữ "do_chien:", bỏ dòng báo thừa, món bị từ chối thì bỏ chọn.
+  Món lạ (không còn trong app) vẫn giữ để người dùng tự cởi, như cũ.
+- Test: de_dung_trang_thai.rs (+1 bài, +1 câu kiểm), glb_mac_do.rs (mới, 5 bài đo --ignored).
+
+3. CHẶN BỘ RÁCH: mốc 5,0 (1 % cạnh giãn nhất / cạnh giữa). Đo công sở: lành ≤ 3,67 trên 4 thân, rách ≥ 7,33; lấy giữa.
+Mốc CHỈ rút từ bộ công sở. Đồ chiến vượt mốc ngay cả trên Antonia khi đi đường cũ (equipment_metal 10,73; panties 8,21, giãn max 58,6), tức là
+đường cũ tự làm rách bộ này, không phải do tệp GLB. Vì thế Đồ chiến bị chặn dù trường khoảng cách đã đúng. Antonia trong app không bị ảnh hưởng:
+dùng đồ may sẵn, và đường lui của nó không áp mốc này.
+Đồ chiến bị chặn vì mảnh panties đo 7,96 (log app log2/f_chien.log).
+Mốc được thêm SAU khi bản đầu cho mặc Đồ chiến và ảnh e_chien_1truoc.png lộ chỗ hở; người điều phối nên xem lại lựa chọn này. Không có mốc này thì Đồ chiến được nhận, nhưng ảnh cho thấy áo không che đủ ngực, mà thân GLB
+không có đồ lót của app. Mốc chỉ đo độ rách, KHÔNG đo độ hở: thân GLB khác dáng có thể lọt (Antonia kéo hông rộng: 4,27, dưới mốc).
+
+4. THỬ LẠI SAU 12 s: do luồng nền dựng xong mặt Antonia rồi bắt tính lại mọi tầng. Chạy app ẩn: Đồ chiến thử 1 lần, chờ 40 s không thử lại,
+"Báo lỗi (1)", chữ trên thanh "Bộ Đồ chiến không vừa thân này nên không mặc.", nút "Cởi hết" không còn; bấm lại thì trả lời ngay, không mặc thử.
+
+TEST (profile thu): xuong-vai 159 qua / 0 trượt. xuong-app 335 / 3, đúng 3 bài đã biết (2 bài GD-8.1, khong_lot_ra_sau_ao).
+Antonia may sẵn: băm 2 bộ x 2 cỡ (1,00 và 1,02) trùng trước/sau: 10238d42d6b10099, 848ed53124f4f2b6, 445770f0e0e9c390, b2bf63123f415298.
+Ảnh đã xem: f_congso_1truoc.png (bản cuối, mặt trước) và e_congso_{1truoc,2ben,3sau}.png (bản trước khi thêm mốc): áo, áo khoác lành; còn vài đốm nhỏ ở mép nách áo.
+Sau lượt test trọn chỉ trả vai_that.rs về kiểu xuống dòng CRLF như gốc (không đổi chữ nào), chạy lại 1 test của tệp đó: qua.
+
+CHƯA LÀM / CÒN LẠI
+- App vẽ đồ lót nằm trong GLB bằng MÀU DA (thân GLB vẽ một lưới, một màu), nên khi không mặc đồ trông như không có đồ lót. Có sẵn từ trước, chưa sửa.
+- Đồ lót đó còn lòi nhẹ qua áo công sở: 120/5.874 đỉnh lòi ≤ 2 mm, 387 đỉnh ≤ 3 mm. Ảnh sau lưng có đốm màu da ở dây áo và giữa quần.
+  Đề xuất cho cả hai: khi mở GLB, tách đồ lót thành lưới riêng có màu và ẩn phần bị áo che, như Antonia.
+- Mới thử trên MỘT tệp GLB. Không viết lại thuật toán mặc áo.
+- Không mở: e_chien_2ben.png, e_chien_3sau.png (chụp trước khi có mốc rách; e_chien_1truoc.png đã xem, áo hở).
+- exe thử: target/thu/xuong-app-glb.exe.

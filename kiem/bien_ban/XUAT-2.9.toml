@@ -1,0 +1,22 @@
+id = "XUAT-2.9"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-xuat/src/vat_lieu.rs (159 dòng)", "crates/xuong-xuat/tests/vat_lieu.rs (144 dòng)"]
+chat_luong = "File 159 dòng, hàm mot_vat_lieu ~34 dòng; ảnh trùng byte chỉ ghi một lần (HashMap), texture tạo lười; kiểm mime, NaN, chỉ số ảnh ngoài; không unwrap/panic trong src."
+lenh = [
+  "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh test --offline -p xuong-xuat --test vat_lieu -- --nocapture",
+]
+ly_do = "Từng vế: gltf crate đọc ra ảnh đúng từng byte: test anh_nhung_dung_tung_byte_va_ghi_mot_lan ghi GLB, đọc bằng gltf::Gltf + import_buffers, so bytes từng ảnh với byte đầu vào (sai_byte = 0, assert_eq 0), kiểm mime, PNG khứ hồi từng điểm ảnh (doc_png == ảnh gốc), ảnh trùng dùng chung bufferView/image/texture, alphaMode MASK + cutoff 0.4, doubleSided. Không vật liệu -> 'da' (0.80, 0.62, 0.52, 1): mac_dinh_khop_python_moi_ca so với materials[0] của GLB Python cho 11 ca (tên, doubleSided, metallic, roughness, baseColorFactor), lệch lớn nhất 2.384e-8 (<= 1e-6), cộng assert trực tiếp mac_dinh() = ('da', [0.80,0.62,0.52,1.0], 0.0, 0.6). Thu nhỏ khi cạnh > tối đa kiểm 64x32 -> 16x8. Đạt mọi vế. Golden người thật cũ không ảnh hưởng (vật liệu mặc định)."
+loi_chan = []
+loi_khong_chan = [
+  "Golden Python chỉ có vật liệu mặc định, nên vật liệu có ảnh chỉ được kiểm với dữ liệu giả; hợp lý theo tiêu chuẩn.",
+]
+ghi_chu = []
+
+[so_do]
+cargo_test = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+anh_byte_sai = "0"
+vat_lieu_mac_dinh_lech = "2.384e-8 (gia, nguoi_phu); <= 1e-6 mọi ca"
+so_ca = "đã chạy 11/11 ca"

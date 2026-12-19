@@ -1,0 +1,125 @@
+id = "MAT-6.2"
+vong = 2
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (sua.rs, sua_dang.rs, khep_lech.rs, cap_khep.rs không đổi trong đợt này; 0 unwrap/expect ở mã sản xuất; test sua_that +println DO)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot17 (ban chep 2026-12-12 06:16; scratchpad/kiem_dot17/ws)"
+ghi_chu = '''
+ĐẠT vòng 2 (đợt 17; kéo theo từ MAT-6.1: khớp đổi nên chạy lại). sua_that (tác giả; 7,4 s): 24/24 núm; xương + sửa so L3 (đo độc lập trên đỉnh da): max lớn nhất 0,0103 mm (mouthPucker; Smile 0,0100; Frown 0,0059; eyeBlink 0,0061), RMS < 0,0001 mm (ngưỡng max 0,8 / RMS 0,2); chỉ xương (cột maxX) giữ đúng số 6.1: Smile 2,038 (đợt 16: 3,149). Răng dời 0,000004 mm / Kabsch 0,000004 (khoá), góc khép: bù lớn nhất 0,0061 mm (RMS 0,0005); khe mí ở Eyes big +1 / -1 và Eyes round +1: 0,000 mm (<= 0,3). Chỉ chấm ở w = 1 (quyết định 2026-12-11); các w trung gian chỉ chẩn đoán và không đổi so đợt 15 về bản chất. test sua_that so với đợt 16: chỉ thêm println DO; ngưỡng không đổi. Đo hình sửa của đường nguồn L3 (tron_that): đường L3 so golden max da <= 0,0103 mm, BoTron so L3 max 0,0001 mm RMS.
+Xác nhận lại đợt 18 (không vòng mới; lượt test chung scratchpad/test_dot18 + do_mat, bản chép 2026-12-12 10:23): do_mat dòng MAT-6.2 ĐẠT (RMS <= 0,2, max <= 0,8): không đổi so đợt 17.
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-6.2: xương + sửa vs L3: RMS <= 0,2 mm, max <= 0,8 mm; ở Eyes big +1 vẫn khép mí <= 0,3 mm; CHỈ chấm ở w = 1.
+'''
+ly_do = '''
+ĐẠT 24/24: max 0,0103 mm (<= 0,8), RMS < 0,0001 mm (<= 0,2), khe Eyes big +1: 0,000 mm (<= 0,3).
+'''
+diem_chan = []
+diem_nen_sua = []
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 06:16 (scratchpad/kiem_dot17/ws = xuong/crates hiện tại + mã đo riêng); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot17/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng đợt 17: kiem_dot17/b (kb.exe: hh.rs hình học riêng — khoảng cách điểm–tam giác Ericson, dấu chẵn lẻ 3 tia, cắt đoạn–tam giác Möller, khe cột 1 mm; lệnh xuyen/khe/dada/tong/nhin/xau; env NGAU/NN/SEED/NHO/NGHIA/SC); xuong-mat-khop/tests/kiem17_phoi.rs (bộ đếm cặp cạnh–tam giác riêng kiem16_do.inc; lưới MOC ∪ {1/16,1/8,3/16,5/16,5/8,15/16} + 48 điểm ngẫu nhiên mỗi combo + giãn núm đơn 52 núm × 8 mức + trộn xấu nhất), kiem17_thap.rs (điểm w < 0,125), kiem16_nuong.rs (7.2), xuong-mat-song/tests/kiem16_viseme.rs, xuong-mat-vung/tests/kiem12_a/b, kiem13_ma, kiem15_c/go, kiem16_f. Log scratchpad/kiem_dot17/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot17/t_khop_that.log"
+
+[vong_1]
+id = "MAT-6.2"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+ghi_chu = "đạt theo lời tiêu chuẩn ở w = 1 (có phép đo độc lập qua đường phát lại, mục [do_doc_lap]); hệ số trung gian 0,25/0,5/0,75 so L3 nội suy tuyến tính vượt (max 0,986 / RMS 0,289 mm, núm blink) nhưng tiêu chí không đòi; hình sửa = phần dư nên phép đo trên mặt gốc vẫn có tính vòng tròn"
+chat_luong = "dat"
+ngay = "2026-12-10"
+ket_luan_bang_24_nut = "dat_24_24_max_da_0_0154_rms_0_0002"
+ket_luan_khe_mat = "dat_0_000_mm_o_moi_dang_do"
+ket_luan_hien_nhien = "co_sai_so_bang_nguong_bo_0_005_khong_co_gioi_han_nao_cho_hinh_sua"
+ket_luan_xuyen_thong_tin = "khep_theo_dang_lam_da_da_0_5_0_82_mm_o_eyes_big_p1_va_lun_nhan_cau_0_48_mm_ngoai_tieu_chi"
+tieu_chi = "Theo 04_mat.md dòng MAT-6.2: xương + sửa vs L3 RMS <= 0,2 mm, max <= 0,8 mm (chấm trên đỉnh DA, RMS vùng đích |L3| >= 2 % max, như MAT-6.1); ở Eyes big +1 khép mí (eyeBlink = 1) <= 0,3 mm theo cột 1 mm; hình sửa chỉ đụng đỉnh da (răng đứng yên); luật chung (không hằng/chỉ số đỉnh riêng, co giãn đầu x0,8/x1,25); đầu vào xấu trả Err không panic; chất lượng code."
+
+ly_do = """
+KẾT LUẬN: ĐẠT theo lời tiêu chuẩn MAT-6.2 (24/24 núm, khe mắt Eyes big +1 = 0,000 mm), nhưng ĐẠT PHẦN LỚN LÀ HIỂN NHIÊN (xem (2)): hình sửa chính là phần dư L3 − xương nên sai số còn lại chỉ là phần bỏ theo ngưỡng. Chất lượng code đạt.
+Đo ĐỘC LẬP trên BẢN CHÉP (scratchpad/kiem_dot6/ws; mã riêng kiem_dot6/a/src/main.rs + khe.rs + hh.rs): LBS f64 tự viết (nen + Σ w (h + R (p − h) + t − p)), áp hình sửa tự viết (khung đỉnh vao_the_gioi, f64), khe mắt cột 1 mm tự viết (chiếu theo trục mắt, bước 0,02 mm, hai khoé), lún nhãn cầu theo tia từ tâm (cùng nguyên lý MatDo, tự cài), da–da bằng giao tam giác tự cài. Chỉ dùng của crate: khớp xương 6.1 (khop_nhieu), sua_tu_khop / cap_khep_tu_hinh / sua_theo_dang, khung_dinh. Test tác giả trên bản chép: sua_that 1 passed (24/24; khe Eyes big +1 0,000), lib 25 passed.
+
+(1) BẢNG 24 NÚM (mặt gốc, chấm trên đỉnh DA như MAT-6.1: max mọi đỉnh da, RMS vùng đích |L3| >= 2 % max): TÁI LẬP 24/24. Max da lớn nhất 0,0154 mm (Smile L/R; trước sửa 3,152), RMS lớn nhất 0,0002 (ngưỡng 0,8 / 0,2). Hình sửa chỉ chứa đỉnh DA (đỉnh ngoài da: 0 ở mọi núm, và 0 ở các hình sau sua_theo_dang ở gốc, Eyes big ±1, Eyes round +1). Răng / lưỡi / nhãn cầu: dời so với chỉ-xương 0,000000 mm (răng đứng yên đúng như khoá 6.1; dời so với lưới nghỉ 0,00000 mm). Cặp khép: 61 (blink), 21 (Pucker), 0 ở núm khác. Co giãn đầu x0,8 / x1,25 (nen, lệch khớp, delta L3 nhân hệ số, chạy lại cả khớp xương): max da 0,0119 / 0,0211 mm, RMS <= 0,0003 / 0,0010, 24/24, số cặp khép giữ 61/21 (TY_LE_GAN là tỉ lệ).
+LƯU Ý ngoài tiêu chí da: sai số trên răng (mảnh loại 2) của chỉ-xương = và sau-sửa vẫn là 9,13 mm (Smile), 6,02 (Pucker), 4,84 (Frown), 1,35 (UpperUp), 0,63 (LowerDown): hình sửa cố ý không đụng răng (khoá 6.1), nên 'max mọi đỉnh' không đạt nếu chấm cả răng; tiêu chí chốt chấm trên da.
+
+(2) CÂU HỎI CHÍNH: sai số gần 0 CÓ PHẢI HIỂN NHIÊN? CÓ. Hình sửa = (nen + L3) − LBS(xương) trên đỉnh da được chọn, bỏ đỉnh có |dư| < 0,005 x |dư| lớn nhất. Sau áp, sai số da chỉ còn là (a) các đỉnh bị bỏ (tối đa 0,005 x dư max = 0,0158 mm ở Smile) và (b) làm tròn f32 / vòng khung đỉnh. Đo: max da / (0,005 x dư max) = 0,995 (gốc), 0,999 (x0,8), 1,000 (x1,25): sai số đúng bằng ngưỡng bỏ. Đặt ty_le_bo = 0 cho max da <= 0,0001 mm. Vậy 6.2 'RMS 0,2 / max 0,8' không phân biệt hình sửa tốt xấu: bất kỳ hình sửa nào bằng phần dư đều đạt; con số chỉ kiểm bộ cộng và khung đỉnh.
+Lời tiêu chuẩn MAT-6.2 (04_mat.md dòng 135) KHÔNG đòi giới hạn nào cho bản thân hình sửa (độ lớn, số đỉnh, bộ nhớ, đối xứng); tôi ghi nhận xét này, và đo để người dùng thấy: độ lớn hình sửa (phần dư xương, max trên da, mm): Smile 3,152; Pucker 2,381; BrowInnerUp 1,555; Frown 1,426; BrowDown 1,362; Blink 1,331; Cheek 1,267; Nose 1,140; Wide 0,940; UpperUp 1,043; Squint 0,773; LowerDown 0,658; RMS phần dư trên da 0,035–0,148 mm. Số đỉnh sửa mỗi núm 614–1857 (tổng 24 núm 23 553; ~16 B/đỉnh = u32 + 3 f32 → ~368 KiB cho 24 núm, ~29 KiB lớn nhất). Phần dư đối xứng L/R: cặp trái/phải cho số giống nhau tới 4 chữ số (Smile 0,0154 cả hai; đỉnh sửa 1857/1857; nose 1399/1398 lệch 1 đỉnh do ngưỡng). Đề nghị tiêu chí có ý nghĩa hơn nếu muốn: giới hạn |hình sửa| / |L3| (vd <= 100 % hoặc theo núm), hoặc chấm hình sửa ở dáng KHÁC (như phần khe mắt) — đó mới là chỗ khép khó.
+
+(3) KHE MẮT khi eyeBlink = 1, đo bằng cột 1 mm riêng (max cột giữa hai khoé; bước 0,02 mm; không dùng do_mat của tác giả): sau khép theo dáng = 0,000 mm ở MỌI dáng đo, cả hai bên, cả 2 cột mỗi khoé: gốc, Eyes big +1, Eyes big −1, Eyes round +1, và dáng nội suy Eyes big +/−0,25 / 0,5 / 0,75 (lưới = nen + w (dáng − nen), đầu xương tính lại theo lưới) — ngưỡng 0,3. Bộ đo có độ nhạy: khe nghỉ 6,8–15,1 mm; chỉ-xương Eyes big +1 2,16 / 2,12 mm; xương + sửa theo khung (chưa khép) 2,64 mm (số tác giả 2,72/2,74 do cột 3 đường); Eyes big +0,25/0,5/0,75 chỉ-xương 0,10/0,78/1,42, + sửa theo khung 0,38/1,16/1,88 mm (tuyến tính theo hệ số, tăng đều) → khép theo dáng đưa cả ba về 0,000; Eyes round +1: 0,98 → 1,28 → 0,000. L3 đích (gốc) cũng 0,000. Ở x0,8: gốc 0,000 / Eyes big +1 0,000 / Eyes round +1 0,000; x1,25: 0,000 cả ba. Ghi chú: ở x0,8 'chỉ xương' bên phải ở gốc còn hở 0,98 mm (bên trái 0,000, bất đối xứng của nghiệm xương 6.1), sửa theo khung đóng 0,000.
+Khép theo dáng SINH XUYÊN? (thông tin, không thuộc tiêu chí 6.2; theo MAT-5.2): (a) Mí–nhãn cầu (đỉnh da ngoài/trên mặt lúc nghỉ, nay lún): L3 đích ở gốc ĐÃ lún 2 đỉnh sâu 0,233 mm; sau khép: gốc 2 đỉnh 0,233 (không đổi); Eyes big +1 6 đỉnh, sâu 0,477 / 0,477 mm (trước khép, chỉ theo khung: 0,638 / 0,622) — TÁI LẬP '6 đỉnh tới 0,48'; Eyes round +1 12 đỉnh 0,500 / 0,494 (trước khép 0,885). Tức khép theo dáng GIẢM lún so với chỉ-áp-khung nhưng vẫn sâu hơn đích gốc 0,233 và vượt chuẩn 0,2 mm / 0,001 mm của MAT-5.2 (MAT-5.2 chấm hình mí 5.2, không chấm hình sửa 6.2; ghi để biết). Eyes big −1: 0 đỉnh. x0,8: 0,374–0,587; x1,25: 0,668–0,675. (b) Da–da mới (giao tam giác da quanh mắt, so với lưới nghỉ, da nhìn thấy, ngưỡng MAT-5.2 0,1 mm): L3 đích ở gốc ĐÃ có 110 / 95 cặp, sâu 0,386 / 0,333 mm (mí L3 khép chồng) và sau khép ở gốc y hệt (110 / 95; 0,386 / 0,333). Eyes big +1: sau khép 82 cặp sâu 0,499 mm (trái) và 100 cặp sâu 0,824 mm (phải) — TỆ HƠN chỉ-xương (0,236 / 0,198) và hơn đích L3 gốc 0,386; Eyes big +0,25/0,5/0,75 sau khép 0,43/0,46/0,48 (trái), 0,43/0,56/0,70 (phải); Eyes round +1 0,18 / 0,18; Eyes big −1 0,34. KẾT LUẬN (3b): khép theo dáng đạt mục tiêu khe nhưng làm mí chồng nhau 0,5–0,82 mm ở Eyes big +1 (da–da > 0,1 mm ở nhiều ca; phần nào là cùng loại với đích L3 chồng 0,39). Tiêu chí 6.2 không chấm điều này; nếu MAT-5.2 / 7.x phải áp 'da–da <= 0,1 mm' cho hình sửa thì CHƯA ĐẠT.
+
+(4) LUẬT CHUNG: không có hằng/chỉ số đỉnh riêng Antonia trong sua*.rs, cap_khep.rs, khep_lech.rs (grep chỉ thấy chữ 'Antonia' trong 2 chú thích; không số 5 chữ số). Hằng chỉnh theo dữ liệu Antonia nhưng là TỈ LỆ: TY_LE_BO 0,005; TY_LE_GAN 0,15; TY_LE_DICH 0,02; TY_LE_LAN 0,8; HE_SO_GAN_MAT 1,5; TREN_MI 0,8 / TREN_KHAC 0,5 (tỉ lệ quãng thiếu) — đo x0,8 / x1,25: khe 0,000, sai số cùng bậc, không co đúng tỉ lệ (0,0119 / 0,0154 / 0,0211 = 0,77 / 1 / 1,37 x; x1,25 hơi lớn vì nghiệm xương 6.1 chạy lại ở cỡ khác), cặp 61/21 không đổi. TY_LE_GAN tỉ lệ theo |delta| lớn nhất của chính hình (không mm cố định). Đầu vào xấu (mã kiem a/xau, catch_unwind): KHÔNG PANIC ở mọi ca: sua_tu_khop dat / chon / khung ngắn, chỉ số L3 ngoài lưới, L3 NaN, dat Inf, lưới rỗng; cap_khep_tu_hinh ty_le_gan NaN / ≤0 / ≥1 / Inf, chon / khung ngắn, chỉ số ngoài, delta thiếu; sua_theo_dang dat_moi / khung ngắn, cặp chỉ số ngoài, cặp lệch thiếu / NaN, hình sửa chỉ số ngoài; khep_giu_lech bán kính Inf → Err. Trả Ok (lặng lẽ) với đầu vào xấu, nên sửa: ty_le_bo NaN và âm (coi như 0), ty_le_bo >= 1 (hình rỗng), cap_khep_tu_hinh delta NaN và nen NaN, sua_theo_dang dat_moi NaN / nhãn cầu NaN / nhãn cầu rỗng, hình sửa delta_khung ngắn hơn chi_so (zip cắt ngắn), khep_giu_lech bán kính âm / so_vong 0 / ty_le_tren 5 (kẹp).
+
+(5) THỜI GIAN / TẤT ĐỊNH (release, máy còn agent khác chạy): LBS tự viết + sua_tu_khop 24 núm 36–38 ms (5 lần); cap_khep_tu_hinh 24 núm 145–152 ms; sua_theo_dang một blink ở Eyes big +1 (kèm LBS tự viết) 8,6–9,3 ms. Tất định: dựng hình sửa + cặp hai lần bằng nhau bit (so sánh ==), sua_theo_dang hai lần bằng nhau; khớp xương 6.1 song song đã kiểm ở MAT-6.1. Không có tiêu chí thời gian cho 6.2.
+
+(6) chat_luong (đếm bằng script trên bản chép): xuong-mat-khop 22 file src + 4 file test; lớn nhất khop_l3_thu.rs 179 (test), bai_khop.rs 170, sua_that.rs 178; sua.rs 63, sua_dang.rs 88, cap_khep.rs 120, khep_lech.rs 107, kieu.rs 127; 0 file > 300. Hàm dài nhất: khop_l3_that 65 (test), sua_that 53; cap_khep_tu_hinh 47, khep_giu_lech 47, sua_theo_dang 38, sua_tu_khop 25; 0 hàm > 100. 0 unsafe / todo! / unwrap / expect / panic! ở mã sản xuất (ngoại lệ: gia.rs dòng 20 có một expect trong hàm tạo dữ liệu giả pub mod gia — mã dữ liệu giả, không nằm trên đường chạy thật). TRÙNG LẶP: khep_lech.rs dòng ~79–95 (vòng nội suy điều hoà Gauss–Seidel: tính trung bình láng giềng, đổi chỗ, dừng khi đổi <= thang x 1e-7) lặp ~17 dòng so với fn lan (khep_lan.rs dòng 124–145, private) của xuong-mat-hinh; tác giả đã nêu ~20 dòng; xác nhận. Chỉnh dễ: làm lan pub rồi gọi từ khep_lech (không đổi hành vi). Chấp nhận được, không chặn.
+"""
+
+diem_chan = []
+
+diem_nen_sua = [
+  "Tiêu chí MAT-6.2 hiển nhiên đạt (hình sửa = phần dư): nên thêm giới hạn có ý nghĩa cho hình sửa (|hình sửa| so |L3|, số đỉnh, bộ nhớ) và chấm hình sửa ở dáng khác (không chỉ khe blink).",
+  "Khép theo dáng ở Eyes big +1 tạo da–da 0,499 / 0,824 mm (đích L3 gốc đã chồng 0,386) và lún nhãn cầu 6 đỉnh sâu 0,477 mm (đích gốc 0,233): cần quyết có đòi da–da <= 0,1 / không lún thêm cho hình sửa ở dáng khác (MAT-5.2) hay không.",
+  "Đầu vào xấu trả Ok lặng lẽ: ty_le_bo NaN / âm, cap_khep_tu_hinh delta NaN, sua_theo_dang dat_moi NaN / nhãn cầu NaN / rỗng, hình sửa delta_khung ngắn hơn chi_so, khep_giu_lech bán kính âm / so_vong 0: nên trả Err.",
+  "Trùng ~17 dòng nội suy điều hoà (khep_lech.rs vs khep_lan::lan): làm lan pub và dùng lại.",
+  "khop_l3_that vẫn đỏ có chủ ý (22/24 chỉ xương); sau khi 6.2 gộp nên đổi thành chấm xương + sửa hoặc ghi rõ là test thông tin, để bộ test không đỏ vĩnh viễn.",
+  "Sai số trên răng của xương + sửa vẫn 9,13 mm (Smile) vì răng khoá: ghi rõ tiêu chí chỉ chấm da.",
+]
+
+diem_cho_nguoi_dung = [
+  "Có muốn hình sửa ở dáng khác (Eyes big +1) cũng phải đạt da–da <= 0,1 mm và không lún nhãn cầu thêm không (hiện 0,499 / 0,824 mm và 0,477 mm)? Nếu có, MAT-6.2 hoặc 6.3 cần thêm vòng sửa khep_giu_lech / khép theo dáng.",
+]
+
+lenh = [
+  "cp -r crates {xuong-mat-khop,xuong-mat-vung,xuong-mat,xuong-mat-hinh,xuong-mat-xuong,xuong-kieu,xuong-vang,xuong-loi,xuong-npz,xuong-nguon,xuong-luong,xuong-tien-trinh} + vang/mat + vang/nguon -> scratchpad/kiem_dot6/ws",
+  "cd scratchpad/kiem_dot6/a && CARGO_TARGET_DIR=../tgt_a cargo build --release --offline ; ../tgt_a/release/ka.exe bang|khe|dada|xau|dbg (SC=0.8|1.25 co giãn đầu)",
+  "cd scratchpad/kiem_dot6/ws && CARGO_TARGET_DIR=../tgt_a cargo test -p xuong-mat-khop --offline --release --test sua_that -- --nocapture ; --lib",
+]
+
+[vong_1.so_do]
+bang_24_nut = [
+  "eyeBlinkLeft: phần dư xương max 1.331 RMS 0.071 mm; sau sửa max da 0.0061 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0061; đỉnh sửa 614; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "eyeSquintLeft: phần dư xương max 0.773 RMS 0.040 mm; sau sửa max da 0.0037 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0037; đỉnh sửa 633; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "eyeWideLeft: phần dư xương max 0.940 RMS 0.039 mm; sau sửa max da 0.0044 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0044; đỉnh sửa 643; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "eyeBlinkRight: phần dư xương max 1.331 RMS 0.071 mm; sau sửa max da 0.0061 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0061; đỉnh sửa 614; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "eyeSquintRight: phần dư xương max 0.773 RMS 0.040 mm; sau sửa max da 0.0037 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0037; đỉnh sửa 633; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "eyeWideRight: phần dư xương max 0.940 RMS 0.039 mm; sau sửa max da 0.0044 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0044; đỉnh sửa 643; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "mouthPucker: phần dư xương max 2.381 RMS 0.148 mm; sau sửa max da 0.0116 RMS vùng đích 0.0000 mm; max mọi đỉnh 6.0205; đỉnh sửa 1591; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "mouthSmileLeft: phần dư xương max 3.152 RMS 0.119 mm; sau sửa max da 0.0154 RMS vùng đích 0.0002 mm; max mọi đỉnh 9.1342; đỉnh sửa 1857; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "mouthSmileRight: phần dư xương max 3.152 RMS 0.119 mm; sau sửa max da 0.0154 RMS vùng đích 0.0002 mm; max mọi đỉnh 9.1344; đỉnh sửa 1857; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "mouthFrownLeft: phần dư xương max 1.426 RMS 0.053 mm; sau sửa max da 0.0069 RMS vùng đích 0.0000 mm; max mọi đỉnh 4.8370; đỉnh sửa 1142; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "mouthFrownRight: phần dư xương max 1.426 RMS 0.053 mm; sau sửa max da 0.0069 RMS vùng đích 0.0000 mm; max mọi đỉnh 4.8370; đỉnh sửa 1142; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "mouthLowerDownLeft: phần dư xương max 0.658 RMS 0.035 mm; sau sửa max da 0.0029 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.6325; đỉnh sửa 694; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "mouthLowerDownRight: phần dư xương max 0.658 RMS 0.035 mm; sau sửa max da 0.0029 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.6325; đỉnh sửa 694; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "mouthUpperUpLeft: phần dư xương max 1.043 RMS 0.039 mm; sau sửa max da 0.0051 RMS vùng đích 0.0000 mm; max mọi đỉnh 1.3473; đỉnh sửa 1045; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "mouthUpperUpRight: phần dư xương max 1.043 RMS 0.039 mm; sau sửa max da 0.0051 RMS vùng đích 0.0000 mm; max mọi đỉnh 1.3473; đỉnh sửa 1045; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "browDownLeft: phần dư xương max 1.362 RMS 0.044 mm; sau sửa max da 0.0068 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0068; đỉnh sửa 693; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "browDownRight: phần dư xương max 1.362 RMS 0.044 mm; sau sửa max da 0.0068 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0068; đỉnh sửa 693; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "browInnerUp: phần dư xương max 1.555 RMS 0.079 mm; sau sửa max da 0.0063 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0063; đỉnh sửa 1193; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "browOuterUpLeft: phần dư xương max 1.313 RMS 0.050 mm; sau sửa max da 0.0065 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0065; đỉnh sửa 677; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "browOuterUpRight: phần dư xương max 1.313 RMS 0.050 mm; sau sửa max da 0.0065 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0065; đỉnh sửa 677; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "cheekSquintLeft: phần dư xương max 1.267 RMS 0.061 mm; sau sửa max da 0.0062 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0062; đỉnh sửa 988; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "cheekSquintRight: phần dư xương max 1.267 RMS 0.061 mm; sau sửa max da 0.0062 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0062; đỉnh sửa 988; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "noseSneerLeft: phần dư xương max 1.140 RMS 0.071 mm; sau sửa max da 0.0055 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0055; đỉnh sửa 1399; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+  "noseSneerRight: phần dư xương max 1.140 RMS 0.071 mm; sau sửa max da 0.0055 RMS vùng đích 0.0000 mm; max mọi đỉnh 0.0055; đỉnh sửa 1398; răng dời 0.00000 mm; đỉnh sửa ngoài da 0",
+]
+tong = "đỉnh sửa 23553 (~368 KiB); max da lớn nhất 0,0154 mm; RMS lớn nhất 0,0002; x0,8: 0,0119 / 0,0003; x1,25: 0,0211 / 0,0010"
+khe_blink_sau_khep = "0,000 mm ở gốc, Eyes big +/-1, Eyes round +1, Eyes big +/-0,25/0,5/0,75; x0,8 và x1,25 cũng 0,000"
+da_da_sau_khep_eyes_big_p1 = "trái 82 cặp / 0,499 mm; phải 100 cặp / 0,824 mm (chỉ-xương 0,236 / 0,198; đích L3 gốc 0,386 / 0,333)"
+lun_nhan_cau_eyes_big_p1 = "6 đỉnh, 0,477 mm (trước khép 0,638; đích L3 gốc 2 đỉnh 0,233)"
+thoi_gian = "sua_tu_khop 24 núm 36-38 ms; cap_khep 24 núm 145-152 ms; sua_theo_dang 1 blink 9 ms"
+
+[do_doc_lap]
+ngay = "2026-12-10"
+mo_ta = "Mã riêng kiem_dot6/a/src/khe.rs::doclap. (a) ĐỘC LẬP: bảng lái dựng bằng xuong_mat_khop::bang_tu_khop (bỏ xương < 1 µm), tư thế xương trộn bằng xuong_mat::tron::lai_theo_bang (log-quat, trọng số w), kích hoạt hình sửa bằng xuong_mat::tron::kich_hoat, LBS (kể cả co giãn s) và cộng hình sửa theo khung đỉnh tự viết f64 (không dùng ap_hinh_sua / sua.rs), hình sửa được lượng tử hoá như lưu thưa (f16 mô phỏng và int16 theo max/32767); đối chiếu L3 trên da (max mọi đỉnh da, RMS vùng đích |L3| >= 2 % max). Hình sửa vẫn do sua_tu_khop sinh từ phần dư (nên vẫn có phần vòng tròn: xương dùng để tính dư là lbs_gia f32, xương dùng để phát lại là đường trộn thật; hai đường khác nhau). Lưu ý: xuong_mat::tron::tron hiện là GIẢ (coi delta hình sửa là hệ thế giới, chờ MAT-7.1), nên không dùng nó; khung đỉnh do mã đo áp. (b) hệ số trung gian w = 0,25/0,5/0,75 (chỉ núm đó = w) so L3 nội suy tuyến tính nen + w (L3 − nen): phép thử thật vì xương quay không tuyến tính còn hình sửa tuyến tính."
+tieu_chi_theo_loi = "04_mat.md dòng MAT-6.2 chỉ nói xương + sửa vs L3 (L3 xác định ở w = 1): kết luận theo w = 1; w trung gian ghi để biết."
+a_w1_f32 = "max da 0,0154 mm (Smile L), RMS 0,0003 mm (Smile R): ĐẠT"
+a_w1_f16 = "max da 0,0154 mm, RMS 0,0003 mm: ĐẠT (lượng tử f16 không đổi số)"
+a_w1_i16 = "max da 0,0154 mm, RMS 0,0003 mm: ĐẠT (lượng tử int16 không đổi số)"
+a_co_gian = "x0,8: w = 1 max 0,0119 / RMS 0,0004; x1,25: 0,0211 / 0,0010"
+b_w025 = "max da 0,754 mm (eyeBlinkRight; chỉ xương 0,845), RMS 0,216 mm (eyeBlinkLeft; chỉ xương 0,256): max <= 0,8 đạt, RMS > 0,2 vượt"
+b_w05 = "max da 0,986 mm (eyeBlinkRight; chỉ xương 1,257), RMS 0,289 mm (eyeBlinkLeft; chỉ xương 0,403): vượt cả hai"
+b_w075 = "max da 0,724 mm (eyeBlinkRight; chỉ xương 1,221), RMS 0,214 mm (eyeBlinkLeft; chỉ xương 0,478): max đạt, RMS vượt"
+b_co_gian = "x0,8 w = 0,5: 0,661 / 0,179 (Pucker); x1,25 w = 0,5: 1,224 / 0,389"
+b_nhan_xet = "Vượt ở w trung gian đến từ núm blink (xương quay không tuyến tính, hình sửa tuyến tính theo w); hình sửa vẫn giảm sai số so chỉ-xương ở mọi w. Tiêu chí không đòi w trung gian; nếu muốn đòi thì 6.2 TRƯỢT ở w = 0,25/0,5/0,75 (cần hình sửa theo mốc hoặc phi tuyến)."
+

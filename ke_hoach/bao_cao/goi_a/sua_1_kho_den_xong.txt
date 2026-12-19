@@ -1,0 +1,54 @@
+SUA 1 - KHO GOI + LUAT TEN + DEN (2026-12-17)
+
+Ca 8 muc da lam xong, test deu qua.
+
+1. Goi vang 2 nhip lien moi tinh la xoa: DA LAM.
+   - crates/xuong-goi/src/kho.rs: TrangThai co them co `vang`.
+   - Nhip dau thay vang: chi danh dau, giu ban dang dung, khong sinh thay doi.
+   - Nhip ke tiep van vang: khoi_phuc (ra Mat, hoac Sua neu co ban nhung).
+   - Thay lai tep: xoa co, xu ly nhu thuong.
+   - Luc `mo` va luat goi hong giu nguyen. Ghi chu luat moi o dau lib.rs.
+2. Hai goi den trung `ten` -> hien "<ten> (<ma>)": DA LAM.
+   - crates/xuong-app/src/goi/anh_sang.rs, ham ap. Ten khong trung giu nguyen.
+3. kiem_ten chan ky tu dieu khien (char::is_control), loi mot dong: DA LAM (crates/xuong-goi/src/lib.rs).
+4. XUONG_GOI va XUONG_SHADER_DIR doc bang var_os, chuoi rong coi nhu chua dat: DA LAM (crates/xuong-app/src/ung_dung_chay.rs).
+5. nhip_kho chi tra true khi `mo` hoac co thay doi khong phai Loi: DA LAM (crates/xuong-app/src/goi/mod.rs).
+6. Mot noi duy nhat cho luat doc tep goi: DA LAM.
+   - doc_toml, kiem_ten, TEN_TOI_DA chuyen sang xuong-goi (lib.rs), la ham cong khai.
+   - crates/xuong-goi/Cargo.toml: them serde, toml dang { workspace = true }.
+   - goi/mod.rs chi con `use xuong_goi::{doc_toml, kiem_ten};`; mau.rs va bo_do.rs bien dich khong can sua.
+   - crates/xuong-toc/src/goi.rs dung hai ham nay. Cargo.toml cua xuong-toc them xuong-goi; bo `toml` vi khong con dung truc tiep.
+   - Doi hanh vi cua goi toc: tu choi `ten` toan dau cach. Loi toml nay dang "toml dong N: ...", truoc la "goi.toml loi: ...".
+7. Test: DA LAM.
+   - Ca moi o tep MOI crates/xuong-goi/tests/kho_luc_chay.rs, vi kho.rs se vuot 300 dong. Gom 7 ca:
+     vang 1 nhip / 2 nhip (ca thu muc <goc>/<loai> mat); xoa roi tao lai; hong kieu khac bao lan hai dung mot lan;
+     dia che nhung bi hong -> giu ban dia; tep > 1 MiB luc chay; thu muc loai xuat hien sau; kiem_ten.
+   - kho.rs: sua cac ca cho dung 2 nhip; tim_goc_bon_nhanh doi sang &Path.
+   - crates/xuong-app/tests/goi_luc_chay.rs:
+     + xoa_goi_dang_chon_ve_deu kiem them nhip dau van giu "toi".
+     + 3 ca moi: hai_goi_trung_ten_hien_kem_ma; tep_vang_mot_nhip_roi_co_lai_giu_lua_chon;
+       doi_nguon_giu_den_dang_chon_va_bang_mau (dung moi_ghep(NguonGhep::gia()) roi doi_nguon).
+   - goi_mau.rs xoa_goi_dia_ve_ban_nhung: goi nhip 2 lan; nhip dau kiem van la ban dia.
+   - crates/xuong-toc/tests/goi_toc.rs: them ten_toan_dau_cach_la_loi. Ca cu giu nguyen.
+8. TODOS.md: DA LAM. Them de muc "Chang A — de sau" gom 4 muc:
+   lib.rs:54, kho.rs:110, ghep/mac_san_glb.rs:63, ghep/vai_that.rs:237.
+
+CHU KY CONG KHAI MOI / DOI CUA xuong-goi:
+- pub const TEN_TOI_DA: usize = 40;
+- pub fn doc_toml<T: serde::de::DeserializeOwned>(noi_dung: &str) -> Result<T, String>
+- pub fn kiem_ten(ten: &str) -> Result<(), String>
+- DOI: pub fn tim_goc(bien: Option<&Path>, goc_du_an: Option<&Path>). Truoc la Option<&str>, doi de nhan var_os.
+  Chi ung_dung_chay.rs va tests/kho.rs goi ham nay; ca hai da sua.
+
+LENH TEST + KET QUA:
+- cargo test --offline -p xuong-goi --profile thu
+  kho.rs: 12 qua, 1 bo qua (do toc do); kho_luc_chay.rs: 7 qua.
+- cargo test --offline -p xuong-toc --profile thu: tat ca qua, 0 truot (goi_toc 8 qua).
+- cargo check --offline -p xuong-app --profile thu --tests: sach, khong loi, khong canh bao.
+- cargo test --offline -p xuong-app --profile thu --lib --test goi_luc_chay --test goi_anh_sang --test goi_mau --test anh_sang --test shader_nong
+  Ket qua: lib 20 qua (1 bo qua); anh_sang 3; goi_anh_sang 3; goi_luc_chay 8; goi_mau 5; shader_nong 9. 0 truot.
+
+CHUA LAM / CHUA KIEM:
+- Khong chay goi_toc.rs, goi_do.rs cua xuong-app (ngoai phan giu). Hai tep nay khong goi tim_goc hay kiem_ten truc tiep.
+- Thu muc symlink va dau tep cung tich dong ho moi ghi vao TODOS, chua sua (dung pham vi).
+- Luc chay lenh xuong-goi dau tien, may dang co 2 cargo.exe. Cac lenh sau deu cho dem < 2 roi moi chay.

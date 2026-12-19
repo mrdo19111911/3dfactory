@@ -1,0 +1,28 @@
+# Mẫu biên bản kiểm (KIEM-5.1). Sao thành kiem/bien_ban/<ID>.toml rồi điền; file bắt đầu bằng "_" bị bỏ qua khi tổng hợp.
+id = "MIEN-N.M"                 # đúng ID mục, trùng tên file
+ket_luan = "dat"                # CHỈ "dat" | "truot" | "khong_dat"
+vong = 1                        # số vòng kiểm (bỏ nếu 1)
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-xxx/src/abc.rs (120 dòng)"]   # tuỳ chọn: file thuộc mục và cỡ
+chat_luong = "Một đoạn nhận xét ngắn: code rõ, luật chung, test phủ ca xấu, chỗ yếu nếu có."
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-xxx",
+  "target/debug/xuong-kiem.exe cong --muc MIEN-N.M",
+  "target/debug/xuong-kiem.exe co crates/xuong-xxx",
+]
+ly_do = "Vì sao đạt/trượt, trích số đo tự lấy so với tiêu chuẩn pass. Nêu rõ phần chưa kiểm được (nếu có)."
+
+loi_chan = []                   # lỗi bắt buộc sửa; khác rỗng thì ket_luan phải là "truot"
+loi_khong_chan = [
+  "Nhắc nhở nhỏ không chặn (file 230 dòng, tên chưa nhất quán...).",
+]
+ghi_chu = [
+  "Điều tác giả khai đã tự đo lại và đúng/sai.",
+]
+
+[so_do]                         # số tự đo, nguyên văn; khoá = đại lượng
+cargo_test = "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+xuong_kiem_co = "0 lỗi, 0 cảnh báo"
+file_dai_nhat = "src/abc.rs 120 dòng"
+ham_dai_nhat = "abc::xyz 40 dòng"

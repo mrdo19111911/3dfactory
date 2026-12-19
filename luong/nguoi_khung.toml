@@ -1,0 +1,22 @@
+ten = "nguoi_khung"
+mo_ta = "Người sinh từ thanh trượt → bộ khung 54 xương tên VRM + xương phụ + nút gạt mặt → động tác → GLB + VRM (Rust, không cần Python)"
+xem = ["nguoi.mesh"]
+
+# GD-9.2: bước `nguoi` đã chuyển sang plugin Rust nội bộ `khung_rs.nguoi` (crates/xuong-cli/src/khung_rs.rs).
+# Bản Python cũ (plugin `khung`, kèm bước vẽ ảnh bằng jolteon) giữ ở luong/nguoi_khung_py.toml để đối chiếu.
+# Ảnh xem thử không còn là bước của luồng: chụp bằng `xuong kiem chup <glb> <png>` (xuong-xem) hoặc mở bằng `xuong xem`.
+# du_lieu: "-" = biến XUONG_NGUON_MAC_DINH nếu có, không thì NGƯỜI GIẢ (tầng giả, có cảnh báo trong bao_cao);
+#          hoặc đường dẫn tệp .npz nhân vật.
+
+[bien]
+thanh = "-"
+dong_tac = "di_bo"
+phu = "1"
+k = "8"          # số xương mỗi đỉnh: 8 cho viewer/xem_song_b.html (Babylon); 4 cho xem_song.html (three.js)
+du_lieu = "-"
+
+[[buoc]]
+id = "nguoi"
+dung = "khung_rs.nguoi"
+ra = { mesh = "nguoi_khung.glb", vrm = "nguoi_khung.vrm", bao_cao = "nguoi_khung.json" }
+tham_so = { thanh = "${thanh}", dong_tac = "${dong_tac}", phu = "${phu}", k = "${k}", du_lieu = "${du_lieu}" }

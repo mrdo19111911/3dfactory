@@ -1,0 +1,6 @@
+OK [31.3ms cpu:fast] 640x640 hash=2540504ad8b38892 strict=PASS
+cam: pos=(1.24,-1.98,1.49) fov=40 clear=2.27m clip=0 nan=0
+photo: Y_p05=0.39 p50=0.43 p95=0.76 | black=0.0% blown=0.0% stdev=0.11 | noise_p95=0.000 (100.0% conv)
+objs(1):
+  ghe: uv=[0.34..0.67,0.17..0.84] fill=33x66% vis=83% border=0 dom=#c5c2c1
+lights(3): key_area=26% rim_area=5% env=68% (shadow_cov=3%)

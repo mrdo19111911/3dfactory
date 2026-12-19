@@ -1,0 +1,37 @@
+# Handoff: miền MẶT (MAT) của app Rust `D:\single-person-v4\xuong` (sau đợt kiểm độc lập 20, 2026-12-13)
+
+Phiên con của phiên điều phối `local_83d665ac-96da-4739-967e-b536bdfbbc13`. File riêng của miền Mặt.
+
+## Mục tiêu
+Làm đủ 44 mục MAT (`xuong/ke_hoach/04_mat.md`); mục xong khi `xuong/kiem/bien_ban/MAT-<ID>.toml` có `ket_luan = "dat"` ở đầu file. Báo cáo tổng: `xuong/ke_hoach/bao_cao/mat.md` (dòng đầu, khối "ĐỂ TỐI ƯU SAU", mục "Đợt 20").
+
+## Quyết định đã chốt
+- Gỡ cài môi do code; giãn há hàm 5x (trượt/phía trước 2x); lúm theo pháp tuyến thô; xuyên chỉ đếm cặp THÊM > 0,1 mm; mouthClose theo ARKit (BoTron, j0 = 0,05).
+- Tiêu chuẩn hàm–lưỡi 2026-12-12 (người dùng): lưỡi mềm khi há, hạ tách 4,8 mm khi trượt, vùng hàm 3 xương; lưỡi biến dạng chỉ ở vùng chạm (jawForward <= 2 mm, jawLeft/Right <= 1 mm); `ham_xuyen_that` miễn đếm cặp (tam giác nối x răng trên), in `DO ham_noi_mien_*`; trần |dời y|/dời 0,81/0,47. Không nới ngưỡng nữa.
+- 10.1 chỉ đạt khi dòng `ham_xuyen_that` xanh.
+- "Bỏ" 5.7/10.1 (2026-12-12) đã bị thay bằng "làm thôi": chạy lại và chấm theo lời cũ. Bản ghi bỏ giữ ở `[vong_5_bo]` (lịch sử). Biên bản không còn dòng `bo_theo_loi_nguoi_dung` (dong_bo.sh sẽ ghi 5.7/10.1 là xong).
+
+## File sửa đợt 20 (tác giả, `crates\xuong-mat-vung\src\`)
+`ham_luoi_cham.rs` (jawForward: hướng phụ -z -> -y, trần 1,9/0,95 mm giữ), `ham_da_cham.rs` (MỚI 48 dòng: 6 hình sửa da jawLeft/Right, dùng lại `da_gan_rang_tren`), `ham.rs` (nối `sua_da`), `ham_nhap.rs` (chú thích), `lib.rs` (+`pub mod ham_da_cham`). Test không đổi.
+
+## Kết quả đợt 20 (kiểm độc lập, tôi tự chạy)
+- MAT-5.7 v6 ĐẠT, MAT-10.1 v6 ĐẠT. `ham_that` 2 test xanh; `ham_xuyen_that`: jawForward 0 cặp (cũ 21/0,352 mm), jawLeft/Right <= 1 cặp sâu 0,028 mm (cũ 4/0,368), jawOpen <= 4 cặp sâu 0,052; miễn 110/115 cặp không đổi. `do_mat` thoát 0, 1153 s, 28 đạt / 0 trượt / 0 chưa chạy; 3 đỏ TỒN mí không đổi; mọi crate 0 đỏ (vung 97 xanh/7 ignored).
+- Quét w mịn (0,1…1 bước 0,05): 0 cặp > 0,1 ở jawForward/Left/Right. w <= 0,0475: còn cặp răng dưới–trên (0,44–0,51 mm, y hệt đợt 19; NGOÀI lời).
+- Giãn jawLeft/Right 1,93x (cũ 1,36x; trần 2x): sát trần.
+
+## Lỗi / cách sửa
+Cặp răng trên–lưỡi (jawForward) hết nhờ đầu lưỡi lách theo -y; cặp da–răng trên (jawLeft) hết nhờ hình sửa da chỉ cho phần trượt (đổi trọng số xương làm jawOpen giãn 5,38x nên không dùng).
+
+## Việc dở
+- Tệp tạm của người kiểm, chờ người dùng quyết xoá: `xuong\crates\xuong-mat-vung\tests\_kiem20_tam.rs`.
+- `ke_hoach/04_mat.md` mục 9 còn số đợt 18 (điều phối cập nhật; tôi không được sửa).
+- Tồn: giãn jawLeft/Right sát trần; hằng mm tuyệt đối (R_DA_RANG 5 mm...) chưa đo lại ở đầu x0,8/x1,25; tổ hợp nhiều núm hàm; C1 của jawLeft/Right; chưa xem ảnh trong app; w nhỏ răng dưới–trên; `ham_luoi_lui.rs` mồ côi (cần người dùng cho phép xoá); chú thích `ham_da_cham.rs` nhắc `MOC_DA` không có; tách cổng nặng (phoi_that ~1057 s, do_mat ~1153 s).
+- Câu người dùng còn mở (đợt 19): hình sửa tổ hợp jawOpen x mouthClose cho MatGame; trần giãn núm đơn môi; Funnel x Close và răng/lưỡi–da môi 108 ca có vào lời không.
+
+## Bước tiếp
+1. Điều phối: chạy dong_bo.sh, cập nhật 04_mat.md mục 9, quyết xoá `_kiem20_tam.rs`.
+2. Cho người dùng xem ảnh jawForward/jawLeft trong app; nếu muốn biên an toàn thì giảm giãn da jawLeft/Right.
+3. Các mục còn lại của miền: xem mat.md mục "TỒN CHƯA GIAO".
+
+## Cách chạy
+cwd `D:\single-person-v4\xuong`; `$env:XUONG_VANG_BAT_BUOC='1'`; `cargo test -p <crate> --offline --release --test <ten> -- --nocapture`; một lệnh cargo mỗi lúc; không `--workspace`, không `cargo clean`. Log đợt 20: `scratchpad\test_dot20\`, `scratchpad\kiem_dot20_*.log`; sao lưu: `scratchpad\kiem_dot20\bak\`.

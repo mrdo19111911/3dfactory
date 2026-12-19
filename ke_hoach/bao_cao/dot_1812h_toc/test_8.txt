@@ -1,0 +1,20 @@
+TEST 8 (G-10): sua cach do cong G-9, test 2 crate, dung exe thu
+VIEC 1: sua crates/xuong-app/tests/om_dau/cong_g9.rs (243 -> 253 dong; sao luu o ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/toc_day_mat_6/).
+ - p_day = pre; day_va_do(&mut p_day,&c.kc,1e-3); loai(&dm,&pre,&p_day) thay cho loai(&dm,&pre,p9).
+ - Them truong Dong.nang = (so dinh p_day != p9, xt.mat.so_dinh_nang); dong tom "(d')" + cong "(d') so dinh nang day_mat khop".
+ - Ket qua: khop 67/67 kieu. Cong DAT het (log _log/dot_1812i/test_g10/cong_g9.log).
+ So lieu (truoc G-10 = g9_truoc/cong_g9_tom.txt  ->  nay):
+  da dau tv 0.64 / p90 1.71 / max 3.01 mm (khong doi); Lip max 0.475 (khong doi)
+  lat G-9: 2213 -> 2602 (<= G-5b 3249); lat that 1501 -> 1811 (G-5b 2074)
+  day a/b/c G-9: [5140,66585,8004] -> [5140,66585,8004] (a ve dung 5140; nguong 6762)
+  ho_fit >=1%: 1 -> 0; >=3% ngoai von ho: 0 -> 0; lon nhat 0.22% (truoc 1.54%)
+  ap tv 0.55 -> 0.33 ms, max 11.54 -> 7.93 ms (<=30); dung tron tv 447.7 -> 343.1 ms, max 1647.5 -> 1806.0 ms
+  kho trung bit dat_xuyen_tam 67/67; lech ma that - ban thu max 0.0000 -> 8.0001 mm (so voi ban thu cu; day_mat nang manh, khong phai cong)
+  Luu y: lat tang ~390 tam giac do day_mat (van <= G-5b).
+VIEC 2 (tai CPU luc bat dau: toc 4%, app 3%):
+ xuong-toc: 84 qua / 0 truot / 16 bo qua (moc cu 74/0-1/16)
+ xuong-app: 566 qua / 0 truot / 129 bo qua (moc cu 566/0/119; so bo qua tang 10 do cong ignore so cac dich test, khong truot)
+ Khong bai nao truot, khong can chay rieng.
+VIEC 3: cargo build thu xong ngay (0,43 s, exe da moi).
+ D:\single-person-v4\xuong\target\thu\xuong-app.exe, 26007552 byte, sua 2026-12-19 13:20:41 +0700. Khong chay exe.
+Chua kiem: cac than khac (OM_THAN dau_to / dau_nho) cua cong G-9 khong chay lai; bai --ignored khac khong chay; exe khong mo.

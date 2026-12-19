@@ -1,0 +1,26 @@
+TEST-1 dot 1812d (log: _log/dot_1812d/test_1/*.log, chay.sh). TRUOT MOI: 0 (1 chap chon, qua 2/2 lan chay lai)
+crate        | nen (qua/truot/bo)  | nay
+xuong-chia   | 16/0/1              | 16/0/1
+xuong-bang   | 193/0/1             | 197/0/1  (+4 qua)
+xuong-ve     | 279/0/3             | 282/0/3  (+3 qua)
+xuong-app    | 434/1/82            | 471/2/87 (+37 qua; 2 truot: 1 cu + 1 chap chon)
+xuong-cli    | 70/0/0              | 70/0/0
+xuong-toc    | (khong co nen)      | 60/0/8
+xuong-anh-sang | (khong co nen)    | 5/0/0
+GD-8.1 (kich_ban,kiem_gd_8_1,7_1,7_5): 17/0/0 (nen 17/0/0); lech 0,0000 % da kiem log gd81
+--include-ignored: chia_xuat 5/0/0 ; do_lot_manh 4/0/0 ; toc_trung_bit 1/0/0 (31 s). Khong chay toc_xuyen_than, toc_do_gio_khung.
+
+TRUOT CU
+1) do_lot::khong_lot_ra_sau_ao (tests/do_lot.rs:218). Nen truot o phan moc tam giac (1787 "lot bi bo qua nhieu"); nay truot o phan "con N dinh lot ma ao nam ngay duoi". Nguyen van:
+   DO_LOT2 do_chien goc: con 2179/6824 tam giac; dinh lot co ao trong 1/2/3/4/6/10 mm duoi no [18, 18, 18, 18, 18, 18]; trong khoang lui 18
+   DO_LOT2 bo_cong_so goc: khong con luoi do lot (moi manh bi che > 50 %)
+   panicked at crates\xuong-app\tests\do_lot.rs:218:5:
+   ["do_chien goc: 18 đỉnh lót còn lại mà áo nằm ngay dưới", "do_chien hong_rong_100: 18 đỉnh lót còn lại mà áo nằm ngay dưới"]
+   (N = 18 o Do chien, ca goc va hong_rong_100; Cong so het luoi lot nen qua.) Nguon lien quan: crates/xuong-app/src/ghep/do_lot.rs, do_lot_manh.rs.
+2) de_dung_toc_song::antonia_duoi_ngua_di_bo_dung_dua: co #[ignore = "cần Antonia + tóc thật"] (de_dung_toc_song.rs:42). Nen C va D: "ignored"; nay cung "ignored" -> KHONG phai truot (khong chay, khong co bang chung truot cu hay moi). Neu muon biet that, can chay rieng --ignored.
+
+CHAP CHON (khong tinh truot moi)
+- tre::keo_thanh_200_khung_tang_gia_3ms (tests/tre.rs:118): lan 1 trong lượt đầy đủ truot "trễ p99 62.6 ms > 55.7 ms"; chay rieng 2 lan: QUA, QUA (nen C cung ghi "QUA lan 1" = bai do thoi gian, nhay tai may).
+
+CANH BAO cargo check --tests: chia 0, bang 1 (da biet kiem_gd_3_5.rs:63:13), ve 0, toc 0, app 0, cli 0, anh-sang 0. Canh bao moi: 0.
+TEP > 300 DONG (sua tu 11:00 hom nay): khong co. Lon nhat: tests/do_lot.rs = 300, ghep/do_lot.rs 257, tests/chia_nho_lap_lai.rs 257, tests/chia_xuat.rs 270, ghep/xuat.rs 215.

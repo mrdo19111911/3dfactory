@@ -1,0 +1,17 @@
+# Màu lông mày, lông mi (hàng "Màu tóc" của phần Màu sắc cũng dùng bảng này). Mỗi [[mau]] là một ô (1–24 ô, theo thứ tự hiện): `ten` 1–40 ký tự, `rgb` 3 số RGB tuyến tính 0..1.
+
+[[mau]]
+ten = "Đen"
+rgb = [0.012, 0.010, 0.009]
+
+[[mau]]
+ten = "Nâu đen"
+rgb = [0.035, 0.021, 0.014]
+
+[[mau]]
+ten = "Nâu"
+rgb = [0.10, 0.055, 0.03]
+
+[[mau]]
+ten = "Vàng sẫm"
+rgb = [0.24, 0.15, 0.07]

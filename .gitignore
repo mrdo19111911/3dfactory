@@ -1,0 +1,44 @@
+# thu muc dung, nhat ky, nhap
+/target/
+/target-*/
+/_log/
+/_thu/
+/xuong_ra/
+/scratch_run.log
+*.bak
+# tai ve cua ben thu ba va ban phat hanh (xet rieng)
+/ngoai/
+/phat_hanh/
+/Microsoft/
+# nhi phan
+*.exe
+*.pdb
+*.dll
+*.blend
+*.blend1
+__pycache__/
+*.pyc
+.pytest_cache/
+# anh thu, du lieu nang, tai san (cho kiem ke giay phep roi moi quyet)
+/kiem/anh_moi/
+/vang/
+/0/
+/.gstack/
+/ke_hoach/bao_cao/giao_dien_sao_luu_*/
+*.png
+*.bmp
+*.jpg
+*.jpeg
+*.webp
+*.glb
+*.vrm
+*.npz
+*.npy
+*.bin
+*.pt
+*.out
+*.log
+*.gan
+*.f32
+*.zip
+*.7z

@@ -1,0 +1,71 @@
+"""Bước 2 + 3: MỘT trường dời trơn đưa mặt thân gốc trùng da Antonia, áp y hệt cho đồ; rồi đẩy nhẹ và đo phủ da."""
+from __future__ import annotations
+
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.spatial import cKDTree
+
+from hinh import bi_che, canh_bien, lun, phap_dinh, tron
+
+BAC = (0.08, 0.06, 0.045, 0.035, 0.025, 0.02, 0.015, 0.015)  # bán kính làm mượt, mét
+
+
+def truong_doi(th, S, TS, WS, P, WP, bac=BAC):
+    """S, TS: thân gốc đã về dáng Antonia; P: mọi đỉnh đồ. Trả đỉnh đồ sau khi dời."""
+    S, P = S.copy(), P.copy()
+    GT, GS, GP = th.nhom(), th.nhom(WS), th.nhom(WP)
+    mep = canh_bien(S, TS)
+    _, dai_dien = np.unique(np.round(S / 0.004), axis=0, return_index=True)  # đỉnh thân gốc thưa bớt còn ~4 mm
+    _, dt = np.unique(np.round(th.V / 0.006), axis=0, return_index=True)
+    cayT = cKDTree(np.hstack([th.V, 0.06 * th.N, 0.06 * GT]))
+    for s in bac:
+        N = phap_dinh(S, TS)
+        k = dai_dien[~mep[dai_dien]]
+        d1, i = cayT.query(np.hstack([S[k], 0.06 * N[k], 0.06 * GS[k]]), workers=-1)
+        d2, j = cKDTree(np.hstack([S, 0.06 * N, 0.06 * GS])).query(np.hstack([th.V[dt], 0.06 * th.N[dt], 0.06 * GT[dt]]), workers=-1)
+        tot = ~mep[j]  # da Antonia ứng với chỗ thân gốc bị khuyết thì bỏ, để trường tự nội suy
+        goc = np.concatenate([S[k], S[j[tot]]])
+        dich = np.concatenate([((th.V[i] - S[k]) * th.N[i]).sum(1)[:, None] * th.N[i], ((th.V[dt] - S[j]) * th.N[dt]).sum(1)[tot][:, None] * th.N[dt][tot]])
+        tin = np.concatenate([np.exp(-(d1 / (2 * s + 0.02)) ** 2), np.exp(-(d2 / (2 * s + 0.02)) ** 2)[tot]])
+        G = np.concatenate([GS[k], GS[j[tot]]])
+        xa = cKDTree(S).query(P, workers=-1)[0]
+        P += tron(P, goc, dich, np.hypot(s, 0.5 * xa), GP, G, tin)
+        S += tron(S, goc, dich, s, GS, G, tin)
+    return P, S
+
+
+def gan_ket(th, P, WP, k=64, thua=0.008):
+    """Ma trận thưa B (đỉnh đồ × đỉnh thân): trọng số đồ = B·W, kéo thanh trượt thì đồ dời B·ΔV. Càng xa da càng trải rộng."""
+    G = th.nhom()
+    xa, i = cKDTree(th.V).query(P, workers=-1)
+    GP = tron(P, th.V, G, 0.004 + 0.7 * xa, G[i], G)
+    c = np.unique(np.round(th.V / thua) * [1, 1000, 1000000], axis=0, return_index=True)[1]
+    d, j = cKDTree(th.V[c]).query(P, k=k, workers=-1)
+    s = 0.006 + 0.5 * xa[:, None]
+    w = np.exp(-0.5 * ((d - d[:, :1]) * (d + d[:, :1])) / s ** 2) * (np.einsum("ng,nkg->nk", GP, G[c[j]]) + 1e-4)
+    w /= w.sum(1, keepdims=True)
+    return csr_matrix((w.ravel(), c[j].ravel(), np.arange(0, w.size + 1, k)), (len(P), len(th.V)))
+
+
+def day_nhe(th, P, WP, khe, vong=12):
+    """Đẩy phần đồ cách da < khe ra ngoài, bằng trường trơn nên các lớp dời cùng nhau. Trả (P, độ dời lớn nhất)."""
+    G, GP, P0 = th.nhom(), th.nhom(WP), P.copy()
+    for k in range(vong):
+        d, q, n = lun(P, th.V, th.tam, th.N)
+        thieu = np.clip(khe - d, 0, None)
+        if (thieu > 2e-4).sum() == 0:
+            break
+        gan = d < 0.03
+        keo = tron(P, P[gan], thieu[gan][:, None] * n[gan], 0.012, GP, GP[gan], 0.05 + (thieu[gan] > 0))
+        P = P + keo
+    return P, np.linalg.norm(P - P0, axis=1)
+
+
+def bi_phu(V, N, do: list[tuple[np.ndarray, np.ndarray]], mep=0.01):
+    """Đỉnh da bị vải đục che và cách mép vải > `mep` → ẩn được. do = [(đỉnh, tam giác đục)]."""
+    o = np.cumsum([0] + [len(x) for x, _ in do])
+    X, T = np.concatenate([x for x, _ in do]), np.concatenate([t + k for (_, t), k in zip(do, o)])
+    T = T[np.isfinite(X[T]).all((1, 2))]
+    che = bi_che(V, N, X, T)
+    ho = cKDTree(V[~che]).query(V, distance_upper_bound=mep, workers=-1)[0]
+    return che & (ho > mep)

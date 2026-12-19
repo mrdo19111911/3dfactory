@@ -1,0 +1,47 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running unittests src\lib.rs (target\debug\build\xuong-npz/2b90a66c4a4111c5\out\xuong_npz-2b90a66c4a4111c5.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\khu_hoi.rs (target\debug\build\xuong-npz/4c8a1482578ec766\out\khu_hoi-4c8a1482578ec766.exe)
+
+running 5 tests
+test moi_tu_choi_sai_co ... ok
+test npy_khu_hoi ... ok
+test npz_stored_khu_hoi ... ok
+test npz_loi_nen_ten_khoa ... ok
+test npz_deflate_khu_hoi ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\npy_tu_dung.rs (target\debug\build\xuong-npz/d6020d36ffee2d4d\out\npy_tu_dung-d6020d36ffee2d4d.exe)
+
+running 8 tests
+test loi_big_endian ... ok
+test chuoi_utf32_cat_nul ... ok
+test dtype_gop_va_ep_kieu ... ok
+test bay_dtype ... ok
+test loi_fortran ... ok
+test header_v2 ... ok
+test loi_header_hong ... ok
+test mang_khong_chieu ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\numpy_that.rs (target\debug\build\xuong-npz/f1470f9ccfd606f5\out\numpy_that-f1470f9ccfd606f5.exe)
+
+running 3 tests
+test do_nap_antonia ... ignored
+test numpy_savez_stored_zip64 ... ok
+test numpy_savez_compressed ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xuong_npz
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

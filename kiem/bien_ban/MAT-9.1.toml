@@ -1,0 +1,43 @@
+id = "MAT-9.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+
+[so_do]
+cargo_test_xuong_mat_nep = "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+so_vung = 8                                  # tran_ngang, giua_may, duoi_mat.L/R, song_mui, ranh_mui_ma.L/R, cam
+vung_co_mat_na_uv = 8
+browInnerUp_1 = [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+so_num_lai_moi_vung = [3, 4, 3, 3, 4, 4, 4, 4]   # thứ tự VungNep::TAT_CA
+so_num_co_tac_dung = 19                      # 33/52 núm không lái vùng nào
+num_lai_vung_vo_ly = 0                       # không núm miệng nào lái trán/mày; núm mày không lái cằm
+doi_ben_lech_bit = 0                         # 20 000 bộ w ngẫu nhiên (LCG khác tác giả), so to_bits
+w0 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+dau_ra_ngoai_0_1 = 0
+mat_na_trong_0_1_binh_phuong = "8/8"
+mat_na_LR_guong_u_0_5 = "8/8 (tâm, bán trục, hình, mem); lệch lấy mẫu lưới 401² ≤ 4,5e-6 (sai số float của 1 − u)"
+lay_mau_tam = "1 ở cả 8 vùng"
+lay_mau_xa_3_ban_truc = "0 ở cả 8 vùng"
+chong_lan_cac_vung = "chỉ giua_may × song_mui chạm biên (max min = 0,000); lõi không chồng"
+so_dong = "vung_nep.rs 108, trong_so_nep.rs 144, kieu.rs 45"
+
+ly_do = """
+Tự đo bằng crate nháp ngoài dự án: browInnerUp = 1 → trán ngang = 1, 7 vùng còn lại = 0 (≤ 0,1). Quét 52 núm = 1:
+19 núm có tác dụng, mỗi vùng có 3–4 núm lái, bảng hợp giải phẫu (mày → trán/giữa mày/sống mũi, nheo mắt/má/cười → đuôi mắt,
+sneer/cười/môi trên → rãnh mũi–má, shrug/roll/press môi dưới → cằm). Đổi bên toàn bộ 52 núm → hoán vùng L/R trùng bit (0/160 000 lệch),
+doi_ben tự nghịch. w = 0 → 0; đầu ra ∈ [0,1]. 8 mặt nạ UV nằm trong [0,1]², cặp L/R gương chính xác qua u = 0,5, tâm = 1, xa = 0.
+Luật: file < 200 dòng, hàm ngắn, không todo!/unimplemented!/panic!/unsafe/unwrap ngoài test, lib.rs chỉ pub mod, không crate ngoài;
+mat_na_uv giữ chữ ký cũ, không crate nào khác dùng xuong-mat-nep. File đổi lúc 14:34 chỉ kieu.rs, vung_nep.rs, trong_so_nep.rs (đúng phạm vi).
+"""
+
+ghi_chu = [
+  "Mặt nạ UV là DỮ LIỆU GIẢ (tâm/bán trục ước lượng trên UV chuẩn hoá mặt nhìn thẳng, quy ước u > 0,5 = trái nhân vật). Phải thay bằng toạ độ UV da thật trước khi nướng ảnh nếp; đúng quy ước L/R cần kiểm lại trên UV thật.",
+  "Hệ số bảng là ước lượng FACS, chưa hiệu chỉnh (MAT-9.2 sẽ đo tương quan với độ nén cạnh).",
+  "browOuterUpLeft/Right lái trán ngang 0,5 nhưng không có vùng trán L/R riêng — chấp nhận được với 8 vùng của kế hoạch.",
+  "nep() đổi NaN → 0 và kẹp [0,1]; w ngoài [0,1] vẫn cho đầu ra hợp lệ.",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-nep",
+  "cd <scratch>/kiem_mat82 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release && D:/single-person-v4/xuong/target/release/kiem_mat82.exe",
+  "scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad",
+]

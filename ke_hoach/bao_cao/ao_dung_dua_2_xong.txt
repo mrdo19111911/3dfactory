@@ -1,0 +1,82 @@
+DAT
+Áo đung đưa, lượt 2 (agent S, 17/12). Mọi số dưới đây là số tôi vừa đo; đường dẫn tính từ D:\single-person-v4\xuong\.
+Thư mục ảnh + đo: kiem\anh_moi\giao_dien_2026-12-15\dot6\ao_dung_dua_2\  (viết tắt: A\)
+
+1. VĂNG ÁO
+Nguyên nhân thật KHÔNG phải clip nhảy tư thế. Clip Ngồi lặp trơn: ở 60 khung/s, đúng khung quay về đầu thân chỉ dời 1,1 mm
+(A\_thu\muc_nhay.log). Lỗi là mỗi khung app chỉ cho vải tiến 1/60 s dù khung đó dài bao nhiêu. Lúc chụp ảnh app chạy 12-24
+khung/s và có lần khựng, nên thân chạy nhanh hơn vải 3-5 lần và hất áo đi. Ảnh lỗi gốc rơi vào đoạn 12 khung/s
+(dot6\ghep_1712\log\dd_ngoi_song.log). Vì vậy đi bộ ở máy chậm cũng bị, không riêng lúc lặp.
+Đã sửa:
+- Vải nhận đúng giờ đã trôi của chính tư thế vừa về (giờ đi theo lượt gửi thợ, tư thế về trễ 2 khung vẫn khớp); khung dài chia thành nhiều bước ~1/60 s (tối đa 4, như tóc), thân đi dần qua từng bước.
+- Đặt lại áo khi thân nhảy nhanh hơn 10 m/s (nhân theo ô Tốc độ). Luật chung, không theo tên clip.
+- Ngồi, Đi bộ, Chạy: không bị đặt lại ở vòng nào, đo ở 60/45/41/30/20/12 khung/s (chỉ khung đầu). Quay người bị đặt lại
+  3-6 lần trong 7 s, vì có cú xoay làm thân dời 0,6-1,1 m trong một khung.
+
+Áo dời lớn nhất mỗi khung / lệch lớn nhất so với áo theo xương (mm), 0,2 s tính từ lúc clip lặp (A\_thu\l_f*_{cu,moi}.log):
+  clip     khung/s   cách cũ          bản mới         (thân dời mỗi khung)
+  Ngồi     60        13,3 / 105,2     11,3 / 104,4    11,5
+  Ngồi     20        41,3 / 277,9     31,8 / 104,7    30,2
+  Ngồi     12        107,7 / 516,8    66,7 / 119,0    55,2
+  Đi bộ    20        154,9 / 501,9    114,4 / 218,7   140,7
+Một khung khựng 0,25 s, đo 0,2 s sau đó, app 22 khung/s (A\_thu\g_*_{cu,4x4}.log):
+  Ngồi, khựng ở giây 3,75 (vắt qua lúc lặp): 48,8 / 231,5 -> 49,2 / 111,0
+  Ngồi, khựng ở giây 2,30 và 0,35: lệch 478,5 -> 452,2 và 353,3 -> 398,2 (giây 0,35 KHÔNG tốt hơn: kém 13 %)
+  Đi bộ, khựng ở giây 0,30: 469,5 / 603,8 -> 114,1 / 163,9; ở giây 0,80: 138,9 / 439,8 -> 104,9 / 254,5
+
+2. NẶNG HƠN TRƯỚC: 9,05 -> 4,94 ms/khung (đạt mục tiêu 5, sát mức)
+4 ms thêm nằm ở chỗ hai bản mô phỏng hai mảnh khác nhau. 1612e: mảnh MI_Skirt 1285 đỉnh (lưới mô phỏng 1141 đỉnh, 3343 cạnh
+kéo, 3263 uốn). 1712: mảnh MI_LowerBody 4971 đỉnh (2269 / 6706 / 6578), gấp đôi tới gấp bốn. lop_duoi, ghép lưới và pháp tuyến
+không đáng kể. ms/khung, đi bộ, đo trong test (A\_thu\do_nen_kieu_cu.log, do_nen_lai.log, t_cuoi_do.log):
+                         kiểu 1612e   1712     bản mới
+  vật + chuẩn bị ghim    0,33         0,46     0,32
+  bộ giải (gồm va chạm)  3,76         6,61     3,14
+  giới hạn giãn          0,21         1,81     0,58
+  đẩy lưới khỏi thân     0,50         2,05     0,99
+  ghép lưới              0,02         0,04     0,04
+  pháp tuyến             0,17         0,17     0,17
+  tổng                   4,99         11,14    5,24     (Ngồi: 6,89 / 12,27 / 5,84)
+App thật, F5, 3 lượt xen kẽ, không có cargo chạy, nhật ký đủ dòng "OK ... bam Áo đung đưa" (A\do\log_C_*.txt, 18 mẫu 2 giây mỗi bản):
+  1712:    ao_song tb 9,05 (max 9,15) ms, app tb 11,12 ms
+  bản mới: ao_song tb 4,94 (max 5,21) ms, app tb 7,17 ms.  Cả hai 60 khung/s, khung dài nhất khi đang đi 17-20 ms.
+  Lúc mới bấm Đi bộ có một khung dài do đặt lại áo: 1712 204-209 ms, bản mới 182-185 ms (mục này không nằm trong yêu cầu, chưa xử lý).
+Cách làm: bớt việc trước. Bỏ truy vấn va chạm khi biết chắc đỉnh còn xa thân, không dựng lại nhóm ghim hai lần mỗi khung,
+bớt vòng thừa ở bước giới hạn giãn và bước trượt. Sau đó giải cạnh kéo, uốn và va chạm bốn cái một lúc (SSE2).
+
+3. RÀNG BUỘC (test ao_dung_dua_lop, cùng một cách đo; A\_thu\t_nen_lop.log -> t_cuoi_lop.log)
+                       Ngồi trước -> sau     Đi bộ trước -> sau
+  đỉnh lòi tb (max)    3,6 (12) -> 3,5 (11)  0,6 (3) -> 0,6 (4)
+  lệch tb mm (biên độ) 96,1 -> 96,3          47,0 -> 48,0
+  lệch max mm          449,1 -> 448,4        282,4 -> 285,7
+  hở tb                74,9 -> 74,6          23,8 -> 24,5
+  giãn p99,9 tb %      254,4 -> 254,1        113,3 -> 114,7
+Tắt tính năng: 3 ảnh trước/bên/sau trùng từng điểm với 1712 (0 điểm khác): A\truoc\tat_*.png, A\sau\tat_*.png.
+
+4. ẢNH (chưa ai duyệt đẹp/xấu; hàng trên = 1712, hàng dưới = bản mới)
+- A\ghep_lap_truoc_tren_sau_duoi.png: Ngồi, 16 ảnh liền qua lúc lặp. 1712: hai vạt xoè ra ở giây 0,25-0,46. Bản mới: buông sát hông hơn.
+- A\ghep_dibo_truoc_tren_sau_duoi.png: Đi bộ nhìn bên. 1712: dải thắt trước bật ngang. Bản mới: buông xuống ở 7/8 ảnh,
+  chếch ra ở giây 0,88.
+- A\ghep_ngoi_truoc_tren_sau_duoi.png: kịch bản dd_ngoi_song, 4 góc.
+- Cú văng 30 cm đúng như ảnh gốc: tôi KHÔNG dựng lại được ở cả hai bản. Hôm nay app chạy ~25 khung/s, tạo tải giả cũng không
+  hạ xuống 12 (A\ghep_cham_*.png, chụp trước lần sửa giờ cuối). Bằng chứng cho ca 12 khung/s và ca khựng là số đo trong test ở mục 1.
+
+5. TEST (--offline --profile thu --no-fail-fast, A\_thu\test_ca3.log)
+xuong-pbd 68 đạt / 0 trượt; xuong-va-cham 50/0; xuong-vai 160/0; xuong-app 337/3. Ba bài trượt đúng là ba bài đã biết: hai bài
+GD-8.1 và khong_lot_ra_sau_ao. Thêm hai bài ignored, đạt: dinh_nhanh_trung_bit_that, antonia_ao_di_bo_dung_dua (A\_thu\test_ign2.log).
+
+6. TỆP ĐÃ SỬA (+thêm -bớt so với bản sao lưu; tệp dài nhất 276 dòng, hàm dài nhất trong src 62)
+xuong-app/src: ung_dung_ao_song +20 -8, ung_dung_vo +1, ung_dung_gui +1
+xuong-vai/src: rong_nhanh +40 -17, vat_nang +57 -20, day_dep_nhanh +39 -25, day_truot_nhanh +27 -17, buoc_nhanh +19 -9,
+  day_truot_buoc +14 -3, ghim_khung +10 -7, vai_rong +5 -3, gioi_han_nhanh +5 -4, day_truot +2, ao_nhanh +1 -1
+xuong-pbd/src: keo_bon (mới, 202), uon_bon (mới, 197), nhom_luong +98 -113, buoc +49 -38, buoc_phu +29 -18, va_cham_vai +28 -3,
+  vi_tri +8, goi +5 -3, lib +2;  xuong-va-cham/src: kieu +9
+test: xuong-app/tests/ao_dung_dua_do.rs (mới, test đo, ignored), xuong-vai/tests/ao_nhanh_dat_lai.rs +24 (bài khung_dai_buoc_bu)
+Tổng cộng mã TĂNG, chủ yếu ở hai tệp SSE2. Sao lưu: ke_hoach\bao_cao\giao_dien_sao_luu_2026-12-15\ao_dung_dua_2\
+(lib_pbd.rs ở đó đã có sẵn dòng keo_bon, muốn về bản gốc thì bỏ dòng ấy). Exe thử: target\thu\xuong-app-dung-dua2.exe.
+
+7. CHƯA LÀM / CẦN BIẾT
+- App chậm thì áo tốn hơn mỗi khung, vì phải bước bù: đi bộ 9,1 ms ở 30 khung/s, 12,6 ở 20, 16,7 ở 12 (A\_thu\l_f*_moi.log).
+  Dưới 15 khung/s vải vẫn chậm hơn thật vì chặn ở 4 bước.
+- Chỉ đo Bộ công sở. Chưa đo Đồ chiến, váy xanh và thân đã chỉnh dáng với tính năng này.
+- Hàm keo_sau_va_cham trong xuong-pbd/src/buoc_phu.rs không ai gọi, có từ trước; tôi không xoá.
+- Tệp nháp còn để lại, không xoá: A\_thu\ (log, script, do_nen.exe).

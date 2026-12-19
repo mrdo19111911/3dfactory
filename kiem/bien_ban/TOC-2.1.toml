@@ -1,0 +1,36 @@
+id = "TOC-2.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-lo-xo --test verlet --test do_dai --test xoay --test dong_ho -- --nocapture",
+  "crate nhap doc lap scratchpad/kiem_toc2 (cargo run --offline, CARGO_TARGET_DIR rieng): phan_a",
+]
+ly_do = """
+Cong thuc dung VRMC_springBone 1.0 / three-vrm: nextTail = hien + (hien - truoc)*(1 - drag) + huong_nghi*stiffness*dt
++ gravityDir*gravityPower*dt; giu do dai lam SAU (do_dai.rs / buoc). Dau va thu tu so hang dung.
+huong_nghi = normalize(m_cha.transform_vector3(cb.r*truc)): doi chieu doc lap voi rot(cha)*cb.r*truc tren 200 ca cha xoay
++ ti le deu ngau nhien: lech < 1e-5 rad. Test 300 buoc cua tac gia la mo phong that (khong tu thoa); test 1 buoc 'tinh tay'
+chep lai cong thuc nhung la cong thuc dung dac ta nen chap nhan.
+Tu do: 1e5 ca ngau nhien (dt 1..50 ms, |hien|<=2 m) so voi cong thuc f64 tu viet: loi max 9.7e-7 m (< 1e-6, sat nguong
+vi lam tron f32 cua toa do ~2 m; o toa do <= 1.5 m nhu test cua tac gia la 7e-8).
+Trong luc + drag (cung 0), drag 0.2/0.4/0.8, luc 0.5/1/3, gravityDir -Y va 3 huong xien, xuat phat vuong goc 90 do:
+lech cuoi <= 1e-5 do. Chi cung, cha ngau nhien, cung 0.5..2, drag 0.2/0.4/0.8, lech dau 45/90/135 do: lech cuoi max
+4.0e-4 / 4.8e-4 / 4.5e-4 do (< 0.5). File 25 dong, ham ngan, khong todo!/unimplemented!, thu tu cong co dinh (lap lai bit).
+"""
+ghi_chu = """
+Rui ro cho TOC-2.6/2.7: (1) huong_nghi bo co gian cuc bo cb.s - chi khop three-vrm khi cb.s deu; xuong co scale
+khong deu se lech golden. (2) Bo center space (ChuoiLoXo::tam bi bo qua) - neu golden sinh_toc.py dung center thi lech.
+(3) Sai so 1 buoc phu thuoc do lon toa do (f32): nhan vat o xa goc (> 2 m) se vuot 1e-6; nen doi chieu golden o goc gan 0.
+"""
+
+[so_do]
+test_result = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+tac_gia_lech_1_buoc_m = 6.99e-8
+tac_gia_trong_luc_lech_do = 0.0
+tac_gia_do_cung_lech_do = 1.37e-4
+tu_do_1_buoc_1e5_ca_loi_max_m = 9.71e-7
+tu_do_trong_luc_15_ca_lech_max_do = 1.0e-5
+tu_do_do_cung_lech_max_do_45_90_135 = [3.97e-4, 4.78e-4, 4.53e-4]
+tu_do_huong_nghi_vs_rot_cha_rad_max = "< 1e-5 (assert, 200 ca)"
+so_dong_src = 25
+so_dong_test = 103

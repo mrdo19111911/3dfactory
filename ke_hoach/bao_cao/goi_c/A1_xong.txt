@@ -1,0 +1,63 @@
+A1 — chặng C §6 "Nối trong app": XONG (còn 1 mục CẦN MAIN làm test xuong-toc xanh lại)
+
+TỆP (số dòng sau sửa; sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_c2/<đường dẫn gốc>)
+- crates/xuong-app/src/goi/tham_so.rs 149: khoa_day_du, cua_goi (gỡ #[allow(dead_code)]); MỚI: struct DaAp (bản đã áp),
+  ghi_de<T>(kho, tat_ca, loai, ma, goc, nk) -> Option<T>, kep, xem_cua, do_xem_toc, do_xem_den, nhip_tham_so thật; thêm test kep_nhu_kho.
+- crates/xuong-app/src/goi/mod.rs 167: Goi thêm trường riêng `da_ap: tham_so::DaAp`.
+- crates/xuong-app/src/goi/toc.rs 86 (CRLF giữ): chep ghi đè từng gói qua ghi_de; ap thành pub(super), đổ bảng tham số trước khi chép.
+- crates/xuong-app/src/goi/anh_sang.rs 127: den_cua (lay + ghi_de); ap + chon_anh_sang dùng den_cua; ap đổ bảng đèn;
+  GoiDen thêm trường riêng `_tham_so: ()` (serde rename "tham_so", bỏ qua giá trị) — xem "Lệch".
+- 3 gói đèn + 5 gói tóc mặc định (bảng dưới). crates/xuong-app/tests/tham_so_goi.rs 202 (MỚI, 7 test).
+- Không đụng xuong/goi/, cong_cu*, xuong-bang, xuong-goi, xuong-toc/src.
+
+THAM SỐ ĐÃ KHAI (khoá | tên | min | max | bước)
+anh_sang/deu:     moi_truong | Độ sáng | 0.0 | 2.0 | 0.05
+anh_sang/mot_den: moi_truong | Sáng nền | 0.0 | 2.0 | 0.05;  den.0.cuong_do | Đèn chính | 0.0 | 3.0 | 0.05;  den.0.bong | Đổ bóng | bật-tắt
+anh_sang/hai_den: như mot_den + den.1.cuong_do | Đèn phụ | 0.0 | 2.0 | 0.05
+5 gói tóc:        y_ngon | Ngọn tóc cao thấp | -1.8 | 0.2 | 0.01;  phong | Độ phồng | 0.0 | 0.05 | 0.001;  so_lon | Số lọn | 20 | 600 | 10 (nguyên)
+sinh_dai_song:    + song.0 | Gợn sóng | 0.0 | 0.05 | 0.001
+sinh_mai_ngang:   + mai | Mái | 0.0 | 90.0 | 1.0
+Khoá ghi thêm (đúng NEN): so_lon = 400 vào ngang_cam, mai_ngang, dai_thang, bui_cao; y_ngon = 0.0 vào bui_cao.
+Mọi khoảng nằm trong khoảng hàm đọc cho phép (tóc: y_ngon -2..1, phong 0..0.1, so_lon 1..1000, song[0] 0..0.1, mai 0..90; đèn ≥ 0).
+Không đổi giá trị nào sẵn có; khối [[tham_so]] nối ở cuối tệp (trước đó 1 dòng chú thích).
+
+CÁCH PHÁT HIỆN "CÓ GÌ ĐỔI" (nhip_tham_so)
+- Goi.da_ap = { tham_so: BTreeMap (bản đã áp), toc: Option<String>, den: String }.
+- du_an.tham_so != da_ap.tham_so (so BTreeMap, không cấp phát) ⇒ clone_from, toc::ap + anh_sang::ap (cả hai tự đổ lại bảng).
+- du_an.toc != da_ap.toc ⇒ đổ lại bảng Tóc; xem.goc_nhin.anh_sang != da_ap.den ⇒ đổ lại bảng đèn. Không gì đổi: 3 phép so, 0 cấp phát.
+- Nạp nóng: nhip_goi → toc::ap / anh_sang::ap → chep / den_cua đã mang ghi đè (kẹp theo khoảng mới của kho); đổi nguồn: noi_goi → chep.
+- ghi_de: tham_so rỗng hoặc gói không có khoá ⇒ None ⇒ đường cũ `lay` (trùng từng bit). Err ⇒ None + MỘT LoiApp::Tep
+  ("tham số gói không áp được, dùng giá trị trong tệp: …"); chỉ gọi khi có gì đổi nên không lặp mỗi khung (NhatKy cũng gộp dòng trùng).
+- gia_tri trong bảng = giá trị đã kẹp như kho áp (nguyen → làm tròn; bật-tắt → 1/0), chỉ khi có khoá và số hữu hạn.
+
+TEST (nguyên văn)
+cargo test --offline -p xuong-app --profile thu --lib --test tham_so_goi --test goi_toc --test goi_anh_sang --test goi_luc_chay --test goi_mau --test goi_do --test anh_sang
+  lib:          test result: ok. 22 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.80s
+  anh_sang:     test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+  goi_anh_sang: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+  goi_do:       test result: ok. 4 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.03s
+  goi_luc_chay: test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+  goi_mau:      test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+  goi_toc:      test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.06s
+  tham_so_goi:  test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+cargo check -p xuong-app --tests: 0 lỗi, 0 cảnh báo.
+cargo test --offline -p xuong-toc --profile thu --no-fail-fast: mọi bộ ok TRỪ
+  goi_toc:   test result: FAILED. 8 passed; 1 failed (mac_dinh_trung_moc_kieu_sinh, goi_toc.rs:29)
+  sinh_kieu: test result: FAILED. 0 passed; 2 failed; 1 ignored (bang_kieu_va_anh_soi, moi_kieu_dung_tren_dau_that, sinh_kieu.rs:15)
+  Lý do: các test này gọi `xuong_toc::goi::doc` THẲNG trên nội dung gói nhúng; `Tho` có deny_unknown_fields nên báo khoá lạ
+  `tham_so`. App không bị (app luôn đọc qua Kho, kho tách [[tham_so]] trước). Xem CẦN MAIN.
+
+LỆCH SO VỚI §6
+- nhip_tham_so là `pub` (không pub(crate)) để test tích hợp gọi thẳng, như nhip_goi.
+- goi/anh_sang.rs::doc bỏ qua khoá gốc `tham_so` (trường riêng `_tham_so: ()`): BẮT BUỘC vì AnhSangCanh::default (src/anh_sang.rs)
+  và test goi_anh_sang/anh_sang gọi doc thẳng trên gói nhúng; không làm thì app panic lúc khởi động. Kiểu () nên so sánh/clone không đổi.
+- Bảng tham số hiển thị bật-tắt dưới dạng 1/0 (chuẩn hoá như kho áp), số nguyên làm tròn.
+- Khoá ghi đè của gói đèn KHÔNG đang chọn / khoá không khai: lưu trong dự án, không tác dụng, không lỗi (đúng yêu cầu).
+
+CẦN MAIN
+1. crates/xuong-toc/src/goi.rs, struct `Tho`: thêm một trường
+     #[allow(dead_code)] // [[tham_so]]: kho tách riêng; gọi `doc` thẳng trên tệp (test) thì bỏ qua
+     tham_so: Option<serde::de::IgnoredAny>,
+   (cùng cách đã làm cho đèn) ⇒ 3 test xuong-toc trên xanh lại, không sửa test. Cách khác: sửa 2 test đọc qua Kho::tu_noi_dung.
+   Nếu không muốn sửa xuong-toc: gỡ khối [[tham_so]] + dòng so_lon/y_ngon thêm khỏi 5 gói tóc (bản sao lưu ở goi_c2/).
+2. Thư mục xuong/goi/ (bản chép cho người dùng) chưa có [[tham_so]] — main chép lại nếu muốn.

@@ -1,0 +1,59 @@
+ÁNH SÁNG ĐỀU + BỘ CHỌN 3 CHẾ ĐỘ (Đều | 1 đèn | 2 đèn) — XONG 2026-12-17 ~18:45
+Exe thử: D:\single-person-v4\xuong\target\thu\xuong-app-anh-deu.exe (18:31). Mở app = "Đều".
+Ảnh: D:\single-person-v4\xuong\kiem\anh_moi\giao_dien_2026-12-15\dot6\anh_deu\  (nháp, kịch bản, log, đo: _thu\)
+
+1. CÁCH LÀM
+- xuong-ve: quyết định ánh sáng TÁCH khỏi nền. Thêm trường tường minh `Canh::moi_truong: f32` (0 = tắt; > 0 = ánh môi
+  trường SH9 phòng chụp, độ rọi TB = giá trị đó). `den::ghi_moi_truong(k, ..)` ghi cờ + hệ số; `dong_goi` không còn tự
+  bật môi trường theo NEN_APP/NEN_MOI. `kieu_moi(canh)` = có đèn HOẶC moi_truong > 0 (cảnh chỉ môi trường vẫn đi ống mới).
+  `Den::default()` về cường độ 3 (trùng bản trước đợt môi trường). Bóng tiếp xúc (nen.rs) chỉ khi có đèn.
+- xuong-app: `src/anh_sang.rs` (mới) `AnhSangCanh::moi(che_do)` → (đèn, moi_truong); `Canh.anh_sang` thay `Canh.den`.
+  Lệnh `LenhXem::AnhSang(CheDoAnhSang)` → đổi đèn; KHÔNG vào dự án, KHÔNG vào hoàn tác (test kiểm).
+    Đều  : 0 đèn, môi trường 1      → không bóng đổ, không bóng tiếp xúc.
+    1 đèn: đèn chính Den::default ×4/3 (có bóng) + môi trường 2/3  (= bản "hiện tại" trước đó; đo khớp).
+    2 đèn: đèn chính 1 (có bóng) + đèn phụ 0,5 KHÔNG bóng, tia (0,7, −0,2, −0,7) chuẩn hoá (đèn ở phía −x đối diện đèn
+           chính, chếch trước, hơi cao) + môi trường 0,625. Cả 3: độ rọi TB trên cầu = 1, cùng phơi sáng 0,7232.
+- xuong-bang: enum `CheDoAnhSang` (kieu.rs, Default = Deu), `XemGocNhin.anh_sang`, gia.rs; dải Góc nhìn thêm MỘT hộp chọn
+  "Ánh sáng: Đều ▾" ở CUỐI dải (popup Đều / 1 đèn / 2 đèn; chọn khác chế độ đang dùng mới phát lệnh).
+  Ghi chú bố cục: 3 nút rời làm dải 2 dòng và trượt bài vùng 3D ≥ 50 %; hộp chọn ở giữa làm "Lệch pháp tuyến" rơi xuống
+  dòng 2. Bản cuối: hộp chọn ở cuối → ở 1280×800 trong app thật nó riêng một dòng 2 (vùng 3D thấp đi 29 px, 670→641),
+  các ô cũ giữ nguyên dòng 1. Font app rộng hơn font mặc định egui của test nên test (một dòng, 709,7 px) không thấy việc này.
+- CHE_TROI 0,5 (chung.wgsl): GIỮ, không sửa. Chỉ tác dụng khi có môi trường VÀ có đèn có bóng; Đều (0 đèn) không bị ảnh
+  hưởng; 1 đèn / 2 đèn cần nó để bóng sàn đậm (0,47 thay vì 0,65).
+- Hệ số nâng tóc (toc.wgsl `select(3.5, 1.0, so.y > 0.5)`): GIỮ. Cả 3 chế độ app bật môi trường → 1,0; cảnh thử (so.y = 0) → 3,5 như cũ.
+- Đều không có đốm sáng mắt / vệt gương (mat.wgsl và gương cần đèn hướng) — có chủ đích, theo "không bóng, đều phòng".
+
+2. TỆP ĐÃ SỬA (sao lưu: ke_hoach\bao_cao\giao_dien_sao_luu_2026-12-15\anh_deu\)
+  xuong-ve/src: kieu.rs, den.rs, ve_vl.rs, nen.rs, vat_lieu.rs (Den::default 3); tests/moi_truong.rs (viết lại).
+  xuong-bang/src: kieu.rs, kieu_xem.rs, gia.rs, goc_nhin.rs; tests/anh_sang.rs (MỚI).
+  xuong-app/src: anh_sang.rs (MỚI), canh.rs, ung_dung_lenh.rs, ung_dung_xem.rs; tests/anh_sang.rs (MỚI).
+  NGOÀI phạm vi (tối thiểu): xuong-ve/src/canh_ve.rs (1 dòng: kieu_moi(canh)); xuong-app/src/lib.rs (pub mod anh_sang);
+  thêm `moi_truong: 0.0` vào literal Canh: xuong-ve/src/gia_ung_dung.rs, xuong-ve/examples/so_cu.rs,
+  xuong-ve/tests/kiem_xem_1_4.rs, xuong-app/tests/chup_mat.rs, xuong-app/tests/chup_toc.rs.
+  chung.wgsl, toc.wgsl, mat.wgsl… KHÔNG sửa.
+
+3. SỐ ĐO (ảnh 1280×800, chụp ẩn; _thu\do_anh.log)       hiện tại | Đều  | 1 đèn | 2 đèn
+  sáng TB trên người  Công sở trước                       131,7   | 128,4 | 132,4 | 138,9
+                      Công sở bên / sau                 123,1/97,1|122,9/113,2|124,2/98,1|119,0/96,7
+                      cận mặt / Đồ chiến trước          184,2/114,2|187,0/108,1|185,4/114,8|190,7/121,4
+                      TB 6 ảnh                            140,6   | 143,2 | 141,4 | 144,3
+  % điểm người có kênh 255 (6 ảnh)                         0,000  | 0,000 | 0,000 | 0,000
+  khuất/sáng theo độ rọi: eo Công sở / eo Chiến / má     0,47/0,63/0,75 | 0,82/0,91/0,86 | 0,47/0,64/0,76 | 0,84/0,97/0,97
+  Đều: lệch nhẹ, bên phải ảnh sáng hơn (theo HDRI); theo byte chỉ 0,94–0,99 → không lệch rõ.
+  Lệch pháp tuyến: màu tô đều ở cả 3 chế độ (ghep_lpt_1truoc.png), sáng TB 193–200.
+  Thời gian khung (cửa sổ thật ngoài màn hình, máy chưa rảnh hẳn): vẽ ≈ 0,45 ms (Đều) / 0,58 (1 đèn) / 0,56 (2 đèn).
+
+4. TEST
+  xuong-ve  : 271 qua / 1 trượt / 3 bỏ qua — chỉ trượt cũ kho_anh::tai_4096_duoi_150ms. 7 ảnh chuẩn (xem_4_1_den_3,
+              xem_4_2_bong, xem_4_2_bong_tren, xem_4_3_tiep_xuc, xem_4_3_nen, xem_4_3_nen_khong_bong, xem_6_2_gizmo) QUA;
+              4 ảnh XEM-1.1 (so_cu, cửa sổ ẩn) TRÙNG TỪNG BYTE kiem\anh_chuan\xem\*.bmp.
+  xuong-bang: 171 / 0 / 1 (kiem_gd_3_2 600 thanh từng trượt khi chạy song song, chạy riêng 2 lần qua: p99 6–7 ms).
+  xuong-app : 353 / 6 / 78 (trước: 352 / 5 / 78). Trượt: do_lot::khong_lot_ra_sau_ao (cũ), tre::keo_thanh… (cũ),
+              GD-8.1 hai bài kiem_gd_8_1 + kich_ban::gd_8_1 lệch 34,0492 % (trước đợt môi trường 9,2391 %, sau 33,6262 %;
+              ảnh chuẩn app đổi vì ánh sáng — KHÔNG ghi đè), kiem_gd_2_2::lut_gui_20000 + thu_vien::quet_100_mau_nhanh
+              (đo giờ, trượt lúc máy bận; chạy lại riêng QUA). kiem_gd_5_1::quet_100_mau_thoi_gian (cũ, lúc qua lúc trượt).
+              kiem_gd_xuat_nut, anh_sang (2 bài mới), kiem_dot6_app: QUA.
+
+5. ẢNH NÊN XEM (cột: hiện tại | Đều | 1 đèn | 2 đèn; cột "hiện tại" cắt cùng khung nên to hơn chút vì dải 1 dòng)
+  ghep_congso_1truoc.png, ghep_congso_4mat.png, ghep_congso_2ben.png, ghep_congso_3sau.png, ghep_chien_1truoc.png,
+  ghep_lpt_1truoc.png; dải nút: dai_nut_dong.png, dai_nut_mo.png (ảnh đầy đủ moi_dai_*.png).

@@ -1,0 +1,158 @@
+id = "MAT-7.1"
+vong = 4
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (tron.rs không đổi lần này; số liệu chấm theo test thật.)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot19 (ban chep 2026-12-12 13:00; scratchpad/kiem_dot19b/ws)"
+ghi_chu = '''
+ĐẠT vòng 4 (đợt 19; vòng 3 ở [vong_3]). CHẤM LẠI vì vùng hàm và môi đổi. tron_that chạy lại (1 passed, bản chép 13:00, release, 1 luồng):
+(1) 52/52 núm lái được ở mức phim (>= 1 mm ở w = 1); lái hai lần: [] (mouthClose và tongueOut chấm so với jawOpen = 1 như lời); biên độ mouthLeft/Right 6,521 mm.
+(2) Tốc độ: mặt thật (BoTron 299 xương: 8 vùng 68 + nguồn L3 231; 303 hình sửa: vùng 294, nguồn L3 4, phối hợp 5; 369 650 mục da; dựng 9,1 ms) 300 khung 1 luồng: trung vị 0,270 / p95 0,394 / max 1,137 ms (<= 1,5; đợt 18 0,233 / 0,421 / 1,410). Rig cỡ chuẩn (xuong-mat toc_do_rig_tong_hop, nhóm A, 15 751 đỉnh, 170 xương, 60 hình sửa): trung vị 0,571 / p95 0,794 / max 0,925 ms (<= 1,5). TRỘN với 22 hình phối hợp (kiem18_phoi): worst 52 núm 0,203 / p95 0,271 / max 0,533 ms; 14 núm mắt w=1 0,074 / max 0,326 ms. Máy tải 100 % khi đo; số vẫn thấp xa trần.
+(3) Số xương/hình sửa mặt thật tăng so đợt 18: 298 -> 299 xương (xương ham.luoi.goc mới), 296 -> 303 hình sửa (mí 230 không đổi; vùng 287 -> 294); phần vượt 60 báo riêng như lời.
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-7.1: 52/52 núm lái được (dời max >= 1 mm ở w = 1; mouthClose, tongueOut so với dáng jawOpen = 1); <= 1,5 ms/khung (release, 1 luồng) cả mặt thật (36 030 đỉnh, 298 xương, 64 hình sửa; phần vượt 60 báo riêng) và rig cỡ chuẩn (15 751 đỉnh, 170 xương x 8, 60 hình sửa).
+'''
+ly_do = '''
+ĐẠT: 52/52 núm lái được; mặt thật 0,270 ms trung vị (max 1,137) và rig cỡ chuẩn 0,571 ms (max 0,925) đều <= 1,5 ms; 299 xương / 303 hình sửa (phần vượt 60 báo riêng).
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Mặt thật 303 hình sửa (mí 230) so 64 trong lời: số vượt 60 báo riêng; thời gian vẫn thấp.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 13:00 (scratchpad/kiem_dot19b/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot19b/b (kb.exe, lệnh bam = băm toàn RaVung) + b18 (cùng mã trên bản chép đợt 18), xuong-mat-vung/tests/kiem18_close.rs (thêm env NN/SEED/FUN) + kiem12_lib.inc (thêm env SC co giãn đầu), xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, xuong-mat-song/tests/kiem16_viseme.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot19b/tgt_t (kb: tgt_b; b18: tgt_b18); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; máy 100% CPU do nhóm test B chạy song song nên số ms/s chỉ tham khảo.'''
+bao_cao_chi_tiet = "ke_hoach/bao_cao/mat_dot19_moi_mi.md; scratchpad/kiem_dot19b/ (log *.log); test_dot19/KET_QUA_A.md"
+
+[vong_3]
+id = "MAT-7.1"
+vong = 3
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (tron_bo.rs 247 dòng (<= 300), tron_doi.rs 131; hàm dài nhất tron_bo::moi 36; 0 unsafe/todo!/unwrap/expect ở mã sản xuất; luật chung, không chỉ số đỉnh riêng nhân vật)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot18 (ban chep 2026-12-12 10:23; scratchpad/kiem_dot18/ws)"
+ghi_chu = '''
+ĐỔI ĐỊNH NGHĨA mouthClose sang quy ước ARKit (2026-12-12, điều phối quyết): C_hd = s(clamp(C/ĵ,0,1)), s(x) = 2x − x², ĵ = √(j0² + (1−j0²)·jaw²), j0 = 0,05 (BoTron, bật mặc định). 
+ĐẠT vòng 3 (đợt 18; vòng 2 ĐẠT ở [vong_2]); chạy lại vì BoTron đổi biến mouthClose. Chạy tron_that (tác giả, 1 passed, 74 số DO) + tron_toc_do + kiem18_nuong (mã riêng) trên bản chép.
+52/52 núm lái được (dời max >= 1 mm ở w = 1; mouthClose và tongueOut so với dáng jawOpen = 1): mouthClose 29,304 mm (so jawOpen = 1; tôi cũng đo: jawOpen 1 một mình khe 55,766 mm, + Close 1 khe 12,799), tongueOut 59,992 mm, nhỏ nhất mouthPress 1,601 mm (>= 1; eyeSquint 2,635, eyeWide 2,735). BoTron vs tron tham chiếu lệch 0,0004731 mm (đổi biến: lệch 2,4e-7 m so tron(C_hd)); đường L3 qua BoTron: Smile max 0,010 mm, Frown 0,006 mm, RMS 0,0001.
+TỐC ĐỘ (release, 1 luồng, 300 khung): MẶT THẬT 36 030 đỉnh, 298 xương, 296 hình sửa (vùng 287 gồm mí 230; nguồn L3 4; phối hợp 5; phần vượt 60 hình báo riêng): trung vị 0,227 (do_mat) / 0,265 (lượt test) / 0,248 ms (máy tôi, bận), p95 0,246 / 0,379 / 0,527, max 0,331 / 0,747 / 2,612 ms (<= 1,5 trung vị; đợt 17: 0,157); rig cỡ chuẩn (15 751 đỉnh, 170 xương x 8, 60 hình sửa): trung vị 0,4216 (do_mat; p95 0,765, max 1,239) / 0,625 ms (tron_toc_do lúc bận; p95 0,977) (<= 1,5; đợt 17: 0,418-0,525). Dựng BoTron 8,1-10,7 ms. Nướng game 13,7-14,7 ms.
+Không dùng Close nào khác: viseme/đồng phát KHÔNG dùng mouthClose (grep xuong-mat-song/src: chỉ có chú thích viseme.rs); chỉ BoTron + nướng + vùng môi.
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-7.1: 52/52 núm lái được (dời max >= 1 mm ở w = 1; mouthClose, tongueOut so với dáng jawOpen = 1); <= 1,5 ms/khung (release, 1 luồng) cả mặt thật (36 030 đỉnh, 298 xương, 64 hình sửa; phần vượt 60 báo riêng) và rig cỡ chuẩn (15 751 đỉnh, 170 xương x 8, 60 hình sửa).
+'''
+ly_do = '''
+ĐẠT: 52/52 lái (nhỏ nhất 1,601 mm); mặt thật 0,227-0,265 ms trung vị, rig chuẩn 0,42-0,63 ms (<= 1,5).
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Mặt thật 296 hình sửa (mí 230) so 64 trong lời: số vượt 60 báo riêng; thời gian vẫn thấp.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 10:23 (scratchpad/kiem_dot18/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot18/b (kb.exe + cmd_c.rs), xuong-mat-vung/tests/kiem18_close.rs + kiem18_rang.rs, xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot18/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; lượt test chung scratchpad/test_dot18.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot18/e_tron1.log, e_tron2.log, e_nuong.log; test_dot18/do_mat.log, xuong-mat.log, xuong-mat-khop.log"
+
+[vong_2]
+id = "MAT-7.1"
+vong = 2
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (xuong-mat/src/tron.rs 95, tron_bo.rs 227 dòng; không đổi trong đợt này; tests/tron_mat/mod.rs khop 127 / song 117 dòng (test); 0 unwrap/expect ở mã sản xuất)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot17 (ban chep 2026-12-12 06:16; scratchpad/kiem_dot17/ws)"
+ghi_chu = '''
+ĐẠT vòng 2 (đợt 17; vòng 1 đạt ở [vong_1]; chạy lại vì khớp 6.1 và lớp nền gỡ cài đổi). tron_that (tác giả) 1 passed + tron_toc_do 1 passed trên bản chép. 52/52 núm lái >= 1 mm ở w = 1 (mouthClose / tongueOut so với dáng jawOpen = 1, theo cách chấm đã xác nhận), 0 núm lái hai lần; lệch BoTron so tham chiếu 4,7e-4 mm; đường L3 mọi núm = 0 so lưới đã gỡ 3,7e-9 m (<= 1e-6; NenGo); BoTron so L3 (4 núm nguồn: Smile/Frown) RMS 0,0001 mm.
+TỐC ĐỘ (release, một luồng): (a) MẶT THẬT 36 030 đỉnh, 298 xương, 307 hình sửa (vùng 295 gồm 238 của mí, nguồn L3 4, phối hợp 8; phần vượt 60 hình BÁO RIÊNG theo lời: mí mang 238 hình, đợt 16 chỉ 64): 300 khung trung vị 0,157 / p95 0,246 / max 0,386 ms (tham chiếu 4,118 ms); do_mat (máy rảnh) 0,239 / 0,288 / 0,64 ms; tác giả đợt 17 0,192 (đợt 16: 0,133). Đo thêm bằng mã riêng (kiem17_phoi.rs, BoTron 8 vùng + 43 hình phối hợp): 400 khung 6 núm ngẫu nhiên trung vị 0,045 / p95 0,074; 52 núm dày ngẫu nhiên (kích hoạt nhiều hình sửa nhất) 0,185 / p95 0,216 / max 0,233 ms; 14 núm mắt w = 1 (kích hoạt 238 hình mí): 0,098 / 0,117 / 0,155 ms. (b) RIG CỠ CHUẨN (15 751 đỉnh, 170 xương x 8, 60 hình sửa): do_mat (máy rảnh) trung vị 0,4178 / p95 0,638 / max 0,683 ms; tron_toc_do khi máy chạy song song nhiều lượt kiểm khác: trung vị 0,525 / p95 1,924 / max 5,268 ms (p95 vượt 1,5 chỉ vì máy bận; lời chấm trung vị 1 luồng). Mọi số <= 1,5 ms.
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-7.1: 52/52 núm lái được (dời max >= 1 mm ở w = 1; mouthClose, tongueOut so với dáng jawOpen = 1); <= 1,5 ms/khung (release, 1 luồng) cả mặt thật (36 030 đỉnh, 298 xương, 64 hình sửa; phần vượt 60 báo riêng) và rig cỡ chuẩn (15 751 đỉnh, 170 xương x 8, 60 hình sửa).
+'''
+ly_do = '''
+ĐẠT: 52/52 lái; mặt thật 0,157 ms (307 hình sửa, <= 1,5), rig chuẩn 0,418-0,525 ms (<= 1,5).
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Mặt thật nay có 307 hình sửa (mí 238) so với 64 trong lời: số vượt 60 báo riêng; thời gian vẫn rất thấp (0,157 ms); nếu lời muốn cập nhật cỡ "mặt thật" thì ghi 307.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 06:16 (scratchpad/kiem_dot17/ws = xuong/crates hiện tại + mã đo riêng); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot17/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng đợt 17: kiem_dot17/b (kb.exe: hh.rs hình học riêng — khoảng cách điểm–tam giác Ericson, dấu chẵn lẻ 3 tia, cắt đoạn–tam giác Möller, khe cột 1 mm; lệnh xuyen/khe/dada/tong/nhin/xau; env NGAU/NN/SEED/NHO/NGHIA/SC); xuong-mat-khop/tests/kiem17_phoi.rs (bộ đếm cặp cạnh–tam giác riêng kiem16_do.inc; lưới MOC ∪ {1/16,1/8,3/16,5/16,5/8,15/16} + 48 điểm ngẫu nhiên mỗi combo + giãn núm đơn 52 núm × 8 mức + trộn xấu nhất), kiem17_thap.rs (điểm w < 0,125), kiem16_nuong.rs (7.2), xuong-mat-song/tests/kiem16_viseme.rs, xuong-mat-vung/tests/kiem12_a/b, kiem13_ma, kiem15_c/go, kiem16_f. Log scratchpad/kiem_dot17/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot17/t_tron.log, t_mat.log, t_phoi17.log; test_dot17/do_mat.log"
+
+[vong_1]
+id = "MAT-7.1"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-11"
+ghi_chu = "ĐẠT theo MỌI cách chấm hợp lý, một điều kiện: 'lái được' chấm theo đề nghị (Close/tongueOut so với dáng jawOpen = 1). Theo cách thuần túy so với lưới nghỉ, mouthClose và tongueOut ở một mình dời 0,000 mm (bị chặn theo hàm: thiết kế của 5.7/5.8 và ARKit), nên chỉ 50/52 — kết luận phụ thuộc cách chấm này, chờ điều phối xác nhận đề nghị. Tốc độ: mặt thật 0,14–0,18 ms, rig cỡ chuẩn (b) 0,40–0,45 ms, đều ≤ 1,5 ms; ca xấu nhất do tôi dựng (60 hình sửa phủ 100 % đỉnh) 2,5 ms vượt, nhưng ca đó không nằm trong lời tiêu chuẩn và xa dữ liệu thật (1,6 % đỉnh/hình sửa); phủ 20 % đỉnh: 0,77 ms, 50 %: 1,4 ms. Mọi số tác giả tái lập bằng mã riêng; phát hiện của tác giả về MatGhep::dang_vao TÁI LẬP (combo 18: 50 → 85 cặp, giãn 2,38 → 3,15)."
+tieu_chi = "04_mat.md dòng MAT-7.1, đúng lời: '52/52 núm lái được ở mức phim; 15 751 đỉnh đầu, ~170 xương, ≤ 60 hình sửa: ≤ 1,5 ms/khung (release, 1 luồng)'. 'Lái được' đo cả hai cách (vs lưới nghỉ; Close/tongueOut vs jawOpen = 1) với ngưỡng dời max ≥ 1 mm ở w = 1 (ngưỡng do điều phối đề nghị). Tốc độ đo cả mặt thật và rig tổng hợp cỡ chuẩn."
+
+ly_do = """
+KẾT LUẬN: ĐẠT. Đo trên BẢN CHÉP các crate (scratchpad/kiem_dot9/ws, chép đầu đợt 9; trong bản chép `BoTron` thêm cờ `bo_qua` và hàm đếm để đo, không đụng crate gốc). Mã đo riêng: `scratchpad/kiem_dot9/ws/crates/xuong-mat-khop/tests/kiem9.rs` (tham chiếu f64 tự viết, bộ đếm cấp phát toàn cục, hình sửa kích tự tính) và chạy lại `tron_that`, `tron_toc_do`, `phoi_that`, `moi_that`, test của xuong-mat.
+
+(1) ĐÚNG VỚI THAM CHIẾU ĐỘC LẬP (không dùng `tron`/`BoTron`): LBS + hình sửa viết lại bằng f64 (tư thế xương lấy từ `VungMat::lai` của chính vùng, phần còn lại tự viết; kích hình sửa = tích clamp(w/mốc) tính f64, núm lặp trong `kich` nhân lặp). 250 bộ w trên mặt phim thật (8 vùng + nguồn L3 + 16 hình sửa phối hợp; 64 hình sửa): lệch BoTron tối đa 8,3e-4 mm với w ∈ [0,1] ngẫu nhiên đủ 52 núm, 4,0e-4 thưa (3–6 núm), 8,7e-4 w ∈ [-0,5; 1,5] (ngoài [0,1]), 3,2e-4 jawOpen × mouthClose {0; 0,25; 0,5; 0,75; 1; ngẫu nhiên} (+ Press), 5,5e-4 w nhỏ 1e-7..1e-3. Trong 48 hình sửa vùng có 2 hình kích núm lặp (jawOpen^2, jawOpen^3 × Close của vùng môi) — đều khớp. Rig xấu nhất (60 hình sửa phủ mọi đỉnh): lệch f64 3,3e-3 mm (cộng 945 060 delta f32). Tác giả báo lệch `tron` cũ ≤ 4,8e-4 mm: tái lập 4,774e-4.
+
+(2) BỎ QUA XƯƠNG Ở TƯ THẾ ĐƠN VỊ: điều kiện bỏ là t = 0 và R·S − I = 0 ĐÚNG TỪNG BIT, nên xương gần-đơn-vị vẫn được tính. 100 bộ w (cả w nhỏ 1e-7..1e-3, ngoài [0,1]) chạy hai lần, có và không bỏ: lệch 0,000 mm. Không làm sai.
+
+(3) RIG TỔNG HỢP (b) KHÔNG DỄ: mọi 170/170 xương động ở mỗi khung (w ngẫu nhiên đủ 52 núm, mỗi xương 2 dòng bảng), 126 008 mục da, cả 60 hình sửa kích > 0 — chỉ delta hình sửa thưa (5 % đỉnh, 47 220 delta). Trung vị 0,405–0,447 ms (tác giả 0,435). Ca xấu nhất do tôi dựng thêm (60 hình sửa, mỗi hình phủ 100 % đỉnh = 945 060 delta, kích 3 núm luôn = 1): trung vị 2,51 / p95 2,6 / max 2,9–3,2 ms (VƯỢT 1,5, tốn ở hình sửa: ~2,2 ns/delta); phủ 50 % đỉnh: 1,41 ms (p95 1,47, max 1,77); phủ 20 %: 0,77 (p95 0,95). Lời tiêu chuẩn chỉ nói '≤ 60 hình sửa', không chặn độ phủ; mặt thật có 36 465 delta cho 64 hình sửa (~570 đỉnh/hình = 1,6 %). Không kết luận trượt từ ca xấu nhất; ghi để điều phối biết ngưỡng độ phủ.
+
+MẶT THẬT (a): 36 030 đỉnh, 298 xương, 64 hình sửa, 368 701 mục da: trung vị 0,137–0,176 ms trong năm lần chạy (tác giả 0,138); p95 ≤ 0,215, max ≤ 0,238. Nguyên nhân nhanh: random w đủ 52 núm chỉ làm 135/298 xương động, 20 735 / 368 701 mục (5,6 %) bị tính — 163 xương còn lại (54 xương thân của nguồn L3 + xương phim không có núm) đứng yên bị bỏ. TẮT bỏ-qua (tính hết 368 701 mục): trung vị 1,02–1,06 ms, vẫn ≤ 1,5. w = 1 mọi núm và w = 0,5 mọi núm: 0,137–0,173 ms.
+
+(4) ĐO LẠNH/NÓNG VÀ CẤP PHÁT: khung đầu ngay sau dựng 0,163–0,168 ms; xoá cache (ghi 128 MB giữa các khung) 30 khung: trung vị 0,22 ms, max 0,28. Dựng 5,8 ms (tác giả 6). Số khung đo ĐÃ gồm `lai` của cả 9 vùng (chạy bên trong `chay`); `lai` một mình ~0,017 ms/khung (kể cả vec tạm của tôi). Cấp phát: 32 lần/khung trong `chay` mặt thật, TOÀN BỘ nằm trong `VungMat::lai` (4 Vec mỗi `lai_theo_bang`; Máy/Mi/NhanCau/Mui/Ma/Moi/Ham/L3 mỗi vùng 4; vùng Lưỡi tự viết `lai` = 0); phần của BoTron = 0. Tác giả đã ghi 'trừ lai'; đúng. Không chặn (nên đổi `lai_theo_bang` sang bộ đệm dùng lại nếu cần luồng không cấp phát).
+
+(5) NGUỒN L3 CHỈ LÁI ĐÚNG 4 NÚM: bộ trộn có / không có vùng L3 (8 vùng + cùng hình sửa phối hợp), 300 w ngẫu nhiên với 4 núm Smile/Frown = 0: lệch 0,000 mm đúng bit (nguồn L3 không cộng gì cho 48 núm còn lại, kể cả hình sửa phối hợp có Smile ở mức 0); 48 núm w = 1 riêng lẻ: 0 núm khác nhau giữa có/không L3; bật 4 núm: 300/300 khác (tối đa 14,2 mm). Bảng của test tác giả (8 vùng không dời 4 núm; nguồn L3 dời 0 ở 48 núm) tái lập. Smile qua BoTron so L3: max da 0,0154 / RMS 0,0003 mm; Frown 0,0069 / 0,0001 (đúng tác giả).
+
+(6) 'LÁI ĐƯỢC' — bảng dời max ở w = 1, tham chiếu f64 tự viết: so với LƯỚI NGHỈ: 50/52 ≥ 1 mm (mouthClose 0,000 và tongueOut 0,000 vì chỉ có tác dụng khi hàm há); theo đề nghị (Close và tongueOut so với dáng jawOpen = 1): 52/52; nhỏ nhất mouthPressLeft/Right 1,271 mm (kế: mắt squint 2,64; Close 25,68 mm ở mặt, 27,35 ở 8 vùng; tongueOut 59,99). Tác giả báo mouthClose 26,3 mm: số tôi tái lập là 25,679 (đúng cả bảng in của test tác giả trong bản chép) — chênh nhỏ, không đổi kết luận. Press chỉ dư 1,27 mm so ngưỡng 1.
+
+(7) GIỚI HẠN CỦA LỜI TIÊU CHUẨN: lời ghi 15 751 đỉnh / ~170 xương / ≤ 60 hình sửa; mặt phim thật có 36 030 đỉnh / 298 xương (8 vùng 67 + nguồn L3 231) / 64 hình sửa — VƯỢT cả ba, nhưng vẫn 0,14–0,18 ms (không bỏ qua xương 1,0–1,06 ms). Không giới hạn nào của lời bị phá để làm số đẹp. Rig (b) đúng cỡ chuẩn; số mặt thật cho cả hai.
+
+(8) ĐẦU VÀO XẤU: `out` sai độ dài → Err; số vùng lệch, xương/đỉnh vượt, delta lệch, nền ngắn hơn da → Err (đều có test). Độ dài w sai không xảy ra được (kiểu mảng [f32; 52]). KHÔNG panic ở mọi ca thử. NHƯNG w = NaN: `chay` trả Ok và lưới có 7 076 đỉnh NaN (không báo lỗi); w = +Inf: Ok. Nên kiểm hữu hạn hoặc ghi hợp đồng 'người gọi bảo đảm w hữu hạn' (nhẹ, không chặn).
+
+(9) TẤT ĐỊNH: 60 khung w ngẫu nhiên, hash FNV bit lưới e071d4f6e721c09b — giống hệt ở hai bộ BoTron trong một tiến trình và ở tiến trình thứ hai.
+
+(10) PHÁT HIỆN CỦA TÁC GIẢ VỀ MatGhep::dang_vao — TÁI LẬP. Đổi `dang_vao` sang BoTron (bản chép, bộ đệm BoTron theo luồng; lệch cỡ 5e-7 m so cách cũ) rồi chạy lại `phoi_that` (14 s sinh, giống thời gian cũ): combo 18 hàm+môi trái: 50 → 85 cặp thêm, > 0,1 mm 34 → 62, sâu 0,640 → 0,667 mm, giãn 2,38 → 3,15×, 5 → 8 cạnh > 2×, lật 92 → 94 (ĐÚNG số tác giả 50 → 85 và 2,38 → 3,15). Combo 0 há + ngậm môi (trên code hiện tại, đã có vùng môi vòng 7): 33 → 42 cặp, > 0,1: 17 → 25, sâu 0,326 → 0,269, giãn 1,88 → 1,91, khe 0,463 → 0,471. Kết luận: bộ sinh hình 6.3 nhạy với sai số làm tròn; 'giữ cách cũ' của tác giả là hợp lý nhưng chỉ che đi độ nhạy. Ghi thêm: số MAT-6.3 TRƯỚC đã đổi so biên bản MAT-6.3 vì vùng môi vòng 7 (Close mới): combo 0 hiện 33 cặp / 17 > 0,1 / 0,326 mm / giãn 1,88 / khe 0,463 (biên bản: 47 / 23 / 0,552 / 1,92 / 0,477); combo 18 không đổi (50 / 34 / 0,640 / 2,38). MAT-6.3 vẫn trượt 2/20 theo cách (ii).
+
+(11) TEST CHẠY LẠI TRÊN BẢN CHÉP: `tron_that` 1 passed (52/52 theo test tác giả, 0 lái hai lần, Smile/Frown 0,0154 / 0,0069); `tron_toc_do` 1 passed; xuong-mat lib 32 passed; `moi_that` 6 passed; `phoi_that` ĐỎ có chủ ý (MAT-6.3).
+
+chat_luong = ĐẠT: tron_bo.rs 217 dòng (thử ở tron_bo_thu.rs 137), nguon_l3 104, phoi_ghep 83, gia_tron 97, tron.rs 95; tests tron_that 151, tron_mat/mod 96, tron_toc_do 48 (≤ 300); hàm dài nhất < 50; lib.rs chỉ mod + pub use (+ doc); 0 unsafe / todo! / unimplemented! / panic!; unwrap/expect chỉ trong khối test và test tích hợp; không hằng/chỉ số đỉnh riêng nhân vật (NUT_NGUON_L3 là bốn núm ARKit; mọi chỉ số xương/đỉnh đến từ dữ liệu). Ghi chú nhỏ: chú thích đầu `xuong-mat-khop/src/lib.rs` nói 'phoi_ghep ghép toàn mặt qua BoTron' nhưng `dang_vao` giữ cách cũ (chỉ `dang_vao_bo_tron` dùng BoTron).
+"""
+
+diem_chan = []
+
+diem_nen_sua = [
+  "Chốt cách chấm 'lái được' (Close/tongueOut so với dáng jawOpen = 1) — xem câu chờ quyết; nếu đòi so với lưới nghỉ thì 50/52 (hai núm này một mình dời 0 do thiết kế).",
+  "w = NaN trả Ok với 7 076 đỉnh NaN: kiểm hữu hạn trong `chay` (Err) hoặc ghi hợp đồng.",
+  "`lai_theo_bang` cấp phát 4 Vec mỗi lần gọi (32 lần/khung): đổi sang bộ đệm tái dùng nếu cần phát lại không cấp phát.",
+  "Ca xấu nhất (60 hình sửa phủ 100 % đỉnh) 2,5 ms: nếu muốn bảo đảm ở mọi độ phủ thì cần ngưỡng độ phủ trong lời (hoặc xếp hình sửa theo khối đỉnh liên tục).",
+  "Bộ sinh hình 6.3 nhạy làm tròn (combo 18: 50 → 85 cặp khi đổi sang BoTron): nên sửa cùng lúc xử lý combo 0/18 của 6.3; sửa doc đầu lib.rs của xuong-mat-khop cho khớp.",
+  "Test của tác giả nên thêm ca w ngoài [0,1] và núm lặp trên mặt thật, và ca đo tốc độ có độ phủ hình sửa lớn.",
+]
+
+diem_cho_nguoi_dung = [
+  "'52/52 núm lái được': chốt đề nghị dời max ≥ 1 mm ở w = 1 với mouthClose và tongueOut so với dáng jawOpen = 1 (so với lưới nghỉ: 50/52).",
+  "'≤ 1,5 ms': chấm cả mặt thật (0,14–0,18 ms) và rig cỡ chuẩn (0,40–0,45 ms) — hay chỉ một trong hai.",
+]
+
+lenh = [
+  "cd scratchpad/kiem_dot9/ws && CARGO_TARGET_DIR=../tgt XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-khop --offline --release --test kiem9 -- --nocapture",
+  "cargo test -p xuong-mat-khop --offline --release --test tron_that -- --nocapture ; cargo test -p xuong-mat --offline --release --test tron_toc_do -- --nocapture ; cargo test -p xuong-mat-khop --offline --release --test phoi_that -- --nocapture",
+  "log: scratchpad/kiem_dot9/k9_1.log, tron_that.log, phoi_base.log (cách cũ), phoi_bo.log (dang_vao qua BoTron)",
+]
+
+[vong_1.so_do]
+tai_lap_tac_gia = "52/52 theo test tác giả; Close 25,68 mm (tác giả 26,3), tongueOut 59,99; 0 lái hai lần; Smile 0,0154/0,0003, Frown 0,0069/0,0001; lệch tron cũ 4,77e-4 mm"
+lech_f64_doc_lap = "tối đa 8,7e-4 mm trên 250 bộ w (kể cả ngoài [0,1], núm lặp)"
+bo_qua_xuong = "135/298 xương động, 5,6 % mục da; có/không bỏ qua: lệch 0,000"
+toc_do_mat_that = "0,137-0,176 ms (1 luồng, 300 khung); lạnh 0,22; tắt bỏ-qua 1,02-1,06"
+toc_do_rig_chuan = "0,405-0,447 ms (170/170 xương động, 60 hình sửa hoạt động)"
+toc_do_xau_nhat = "60 hình sửa phủ 100 % đỉnh: 2,51 ms; 50 %: 1,41; 20 %: 0,77"
+cap_phat = "32/khung, toàn bộ trong VungMat::lai; BoTron 0"
+nguon_l3 = "4 núm = 0 → lệch 0,000 đúng bit; 48 núm lẻ → 0 khác"
+lai_duoc = "so lưới nghỉ 50/52; theo đề nghị 52/52; nhỏ nhất Press 1,271 mm"
+dau_vao_xau = "out sai/vùng lệch/chỉ số vượt → Err; NaN → Ok (7 076 đỉnh NaN); không panic"
+tat_dinh = "e071d4f6e721c09b hai tiến trình"
+phat_hien_matghep = "tái lập: combo 18 50→85 cặp, giãn 2,38→3,15; combo 0 33→42"
+

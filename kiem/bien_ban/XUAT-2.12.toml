@@ -1,0 +1,20 @@
+id = "XUAT-2.12"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả) — subchat XUAT"
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-xuat  → tests/dang_ky.rs 7 passed (kho_rong_tra_none, tim_theo_ten, tim_theo_duoi_khong_phan_biet_hoa_thuong_va_dau_cham, cung_duoi_tra_bo_dang_ky_truoc, trung_ten_bao_loi_va_kho_khong_doi, ten_tat_ca_theo_thu_tu_dang_ky, goi_xuat_qua_dyn)",
+  "cargo test (crate nháp thu_rieng) k212_kho_rieng → ok: bộ khai đuôi '.glb' vẫn tra được bằng 'glb'; ' .Vrm ' → vrm; đăng ký 'Glb' khi đã có 'glb' → Err(DauVaoSai); lỗi QuaGioiHan của bộ truyền nguyên ra qua &dyn BoXuat; KhoBoXuat là Send+Sync; 'glb.' và '..glb' → None",
+]
+
+ly_do = "Tra theo tên và theo đuôi đúng (không phân biệt hoa thường, bỏ một dấu chấm đầu, bỏ khoảng trắng); trùng tên (kể cả khác hoa thường) → Err(DauVaoSai) và kho giữ nguyên; xuat gọi qua &dyn BoXuat chạy, cả với BoXuatGia. Đạt tiêu chuẩn 07."
+ghi_chu = [
+  "dang_ky so trùng bằng theo_ten(ten) có trim, nên bộ tên ' glb ' cũng bị coi là trùng 'glb' (Err) — hợp lý; nhưng một bộ tên có khoảng trắng mà chưa trùng thì vẫn được đăng ký nguyên văn (không chuẩn hoá) — vô hại vì tên là &'static str do code đặt.",
+  "Nhiều bộ cùng đuôi (glb và web) → theo_duoi trả bộ đăng ký TRƯỚC; quy ước này ghi trong doc của module, GD cần đăng ký 'glb' trước 'web'.",
+  "Không có hàm bỏ đăng ký / thay thế — 07 không đòi.",
+]
+
+[so_do]
+test_crate_qua = 7
+ca_rieng_qua = 1
+ten_tat_ca_sau_trung = ["glb", "vrm"]

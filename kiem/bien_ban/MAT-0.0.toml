@@ -1,0 +1,22 @@
+id = "MAT-0.0"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "Không có mã Rust mới; bo_xuong/arkit.py 182 dòng, tests/test_arkit.py 141 dòng (<= 300); 7 test không bị bỏ qua (0 skipped)."
+ngay = "2026-12-12"
+nguoi_kiem = "dot17 (ban chep 2026-12-12 06:16; scratchpad/kiem_dot17)"
+ghi_chu = '''
+ĐẠT. Tự chạy đúng lệnh cổng ở xuong/kiem/cong/mat.toml (cwd = D:/single-person-v4; PYTHONIOENCODING=utf-8, OPENBLAS_NUM_THREADS=1, PYTHONPATH và SP4_GOC = cwd): `python -m pytest -q -p no:cacheprovider bo_xuong/tests/test_arkit.py` -> "7 passed in 1,23s", mã thoát 0 (log scratchpad/kiem_dot17/pytest.log, pytest.exit). `--collect-only`: đúng 7 test (test_52_ten_khong_trung_dung_chinh_ta, test_cap_doi_xung_du, test_moi_num_co_mo_ta_va_dac_ta, test_khong_co_du_lieu_goc_thi_khong_num_nao_ngay, test_lai_ngay_va_bien_dang_tren_du_lieu_gia, test_antonia_goi_khong_co_bieu_cam_nhung_du_lieu_goc_co, test_antonia_tung_num_ngay_dung_huong_va_doi_xung); chạy không có "s" (skip) nào, kể cả 2 test cần dữ liệu Antonia thật. Trùng đợt 16/test chung: lượt test đợt 17 cũng 7 passed.
+Xác nhận lại đợt 18 (không vòng mới; lượt test chung scratchpad/test_dot18 + do_mat, bản chép 2026-12-12 10:23): pytest bo_xuong/tests/test_arkit.py: 7 passed trong 1,08 s (không skip), đúng lệnh cổng.
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-0.0: "Khảo sát + lái ngay 37 núm bằng Python"; tiêu chuẩn pass: `pytest bo_xuong/tests/test_arkit.py` 7/7.
+'''
+ly_do = '''
+ĐẠT 7/7 theo đúng chữ lời. Biên bản này là biên bản đầu tiên của MAT-0.0 (trước đó kế hoạch ghi "xong" nhưng chưa có biên bản kiểm; MAT-0.3 chỉ xác nhận lại 7/7).
+'''
+diem_chan = []
+diem_nen_sua = []
+diem_cho_nguoi_dung = []
+lenh = '''cd D:/single-person-v4 && set PYTHONIOENCODING=utf-8&& set OPENBLAS_NUM_THREADS=1&& set PYTHONPATH=%CD%&& set SP4_GOC=%CD%&& python -m pytest -q -p no:cacheprovider bo_xuong/tests/test_arkit.py'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot17/pytest.log"

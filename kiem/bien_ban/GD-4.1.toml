@@ -1,0 +1,67 @@
+id = "GD-4.1"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot8/"
+chat_luong = "Tệp cũ (không có cai_dat) vẫn mở; tệp cũ có khoá '@' được di trú; giá trị lạ bị từ chối có kiểu (LoiApp::DinhDang), không im lặng về mặc định."
+ly_do = "kiem_gd_4_1.rs: du_an_day() có cai_dat khác mặc định; thieu_khoa_sai_kieu_phien_ban_la coi cai_dat là khoá TUỲ CHỌN cạnh toc/clip/may_quay — gỡ riêng khoá cai_dat là đủ để mở được tệp (ra cài đặt mặc định) và KHÔNG khoá nào khác của DuAn mới gây đỏ; sai kiểu 'x'/true/[1,2,3] ở cai_dat vẫn Err. 6/6 qua (khứ hồi từng bit f32 giữ). Phép thử mới (kiem_gd_cai_dat.rs, 8 qua): cach_gan = 'xyz' / 'LBS' / '' / 1 / 0 / null / true / [..] / {} → DinhDang; mo_phong_vai = 'true'/1/null → DinhDang; cai_dat = 'lbs' / 7 / null → DinhDang; khoá cũ @da.cach_gan = 0,5 / 3 / -1 / 1e30 / '1' / 'NaN' / null / true → DinhDang kèm tên khoá; NaN trần (không phải JSON) → 'JSON hỏng'; @vai.mo_phong tương tự; tệp có cả khoá cũ lẫn cai_dat: cai_dat thắng, ô vắng lấy từ khoá cũ, khoá @ biến mất khỏi than; di trú 0/1/2 × 0/1 đúng; lưu → mở → lưu trùng TỪNG BYTE (cả đường tệp cũ di trú, hai lần lưu sau di trú trùng byte, không còn '@' trong tệp). Ghi nhận lỗi nhẹ: serde nhận MẢNG cho struct: \"cai_dat\": [] mở được (mặc định) và [\"dqs\", true] mở theo vị trí — lỏng hơn đặc tả nhưng vô hại."
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_4_1 --test kiem_gd_cai_dat",
+  "  kiem_gd_4_1: 6 passed; kiem_gd_cai_dat: 8 passed",
+]
+loi_chan = []
+loi_khong_chan = [
+  "crates/xuong-app/src/cai_dat.rs (CaiDatTang, derive Deserialize): `\"cai_dat\": []` / `[\"dqs\", true]` (mảng thay vì đối tượng) được nhận theo vị trí. Sửa nếu muốn chặt: deserialize qua serde_json::Value rồi bắt buộc object.",
+]
+ghi_chu = [
+  "Tệp cũ có khoá '@' được di trú một chiều khi mở; tệp mới không ghi lại khoá '@'.",
+]
+
+[so_do]
+kiem_gd_4_1 = "6 passed (0,90 s)"
+kiem_gd_cai_dat = "8 passed"
+
+[vong_1]
+id = "GD-4.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-app/tests/kiem_gd_4_1.rs (292 dòng) + kiem_gd_4_1_b.rs (121 dòng)."
+chat_luong = "Tốt. tep.rs 139 dòng, hàm dài nhất ~25 dòng, lib.rs chỉ khai báo. Ghi an toàn đúng: tệp tạm cùng thư mục + sync_all + rename, dọn tệp tạm khi lỗi. Đọc kiểm cú pháp → nâng phiên bản → kiểu → số hữu hạn. 120 000 mục: lưu 226 ms, mở 433 ms (debug)."
+ly_do = """
+Khứ hồi: 12 hạt x 400 mỗi loại (24 000 f32 chọn NGẪU NHIÊN THEO BIT, cả quaternion tuỳ ý) lưu→mở: DuAn == và từng bit f32 trùng (kể cả giá trị biên f32::MAX/MIN/MIN_POSITIVE/dưới chuẩn/-0.0); chuỗi có dấu nháy, xuống dòng, tab, backslash, emoji; thư mục/tệp tên có dấu và khoảng trắng; JSON xác định (lưu 2 lần ra cùng chuỗi); tên mẫu + băm nguồn khứ hồi. Tệp hỏng: MỌI tiền tố của một tệp hợp lệ (cắt từng byte) đều lỗi DinhDang (0 ca mở được ngầm mất dữ liệu); tệp rỗng, '{', '[]', 'null', số, chuỗi, nhị phân/không UTF-8, thư mục, tệp không tồn tại đều Err (Tep hoặc DinhDang) không panic; lồng 200 000 tầng '[' → Err không tràn ngăn xếp; 3 000 đột biến 1 byte: 0 panic, ca mở được thì mọi số hữu hạn; mo_vao khi lỗi giữ nguyên DuAn đang giữ. Thiếu khoá: gỡ từng khoá bắt buộc (phien_ban, than, mat, do_mac, giay, xoay_tay, nut_gat_tay) → Err(DinhDang) và thông báo NÊU TÊN khoá (7/7); sai kiểu từng khoá (chuỗi/bool/mảng) và null ở khoá không-Option → Err; phien_ban 0, 2, 99, -1, 1.5, '1', 2^32, null → Err; số 1e39/1e400 → Err; quaternion 1e39 hoặc 3 phần tử → Err; khoá lạ bị bỏ qua.
+Tắt ngang: tôi mở 30 tiến trình con (chính tệp test này chạy lại) ghi liên tục 2 bản DuAn ~vài trăm KB vào cùng một tệp, GIẾT ở thời điểm ngẫu nhiên (250-550 ms): 30/30 lần tệp chính mở được và đúng 1 trong 2 bản đã ghi (không bao giờ dở dang/trộn); tệp tạm dư lại 33 (chỉ tệp *.tam*, không ảnh hưởng). Ghi lỗi: thư mục đích không tồn tại, đích là thư mục, đích chỉ-đọc → Err(Tep) và tệp cũ còn nguyên, tệp tạm được dọn; 100 lần ghi thành công không để rác. Đa luồng: 4 luồng ghi + 2 luồng đọc cùng tệp 4 s: 876 lần ghi OK/0 lỗi, 148 lần đọc OK/0 lần thấy dở dang hay trộn, 0 lỗi hệ thống, 0 tệp tạm còn lại.
+
+"""
+lenh = [
+  "cargo test -p xuong-app --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot2/log/app.txt)",
+  "  tests\\kiem_gd_4_1.rs    test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.81s",
+  "  tests\\kiem_gd_4_1_b.rs  test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.95s",
+  "  tests\\tep.rs            test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+]
+ghi_chu = """
+- Tệp thử ghi vào xuong/kiem/anh_moi/kiem_dot2/tep_* (không xoá; có tệp tạm mồ côi do giết tiến trình và 1 tệp dở do chính test cố ý đặt).
+- Đột biến 1 byte vẫn có thể ra JSON hợp lệ khác nghĩa (168/1 532 ca): tệp không có tổng kiểm tra, không phải lỗi mục này.
+- Doc đầu tep.rs ghi 'thiếu khoá của DuAn → lỗi' nhưng toc, clip, may_quay (kiểu Option) vắng thì mở được và ra None — cố ý hay không nên ghi rõ.
+
+"""
+
+[vong_1.so_do]
+khu_hoi_f32_ngau_nhien = "24 000 giá trị, 0 lệch bit"
+cat_cut_tung_byte = "mọi tiền tố đều lỗi; 0 mở được"
+dot_bien = "3 000 ca (1 532 hợp lệ UTF-8): 168 mở được hữu hạn, 1 364 lỗi, 0 panic"
+giet_tien_trinh = "30 lần, tệp chính hợp lệ 30/30, tệp tạm dư 33"
+da_luong = "4 ghi (876 OK, 0 lỗi) + 2 đọc (148 OK, 0 dở dang)"
+du_an_120k_muc_ms_luu_mo = "226 / 433 (debug), 4143 KB"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/tep.rs:75"
+mo_ta = "Tệp có BOM UTF-8 (Notepad/Windows hay thêm) bị từ chối: 'JSON hỏng: expected value at line 1 column 1'. Nên bỏ BOM trước khi parse nếu muốn người dùng sửa tay được."
+tai_hien = "cargo test -p xuong-app --offline --test kiem_gd_4_1 goc_la_rac -- --nocapture → '[GD-4.1] tệp hợp lệ có BOM UTF-8 → Err(...)'"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/tep.rs:1"
+mo_ta = "Doc nói thiếu khoá DuAn → lỗi, thực tế toc/clip/may_quay (Option) vắng thì mở được (None). Nên sửa doc hoặc thêm #[serde(default)] có chủ ý."
+tai_hien = "cargo test -p xuong-app --offline --test kiem_gd_4_1 thieu_khoa -- --nocapture → \"khoá vắng mà vẫn mở được (Option): [clip, may_quay, toc]\""

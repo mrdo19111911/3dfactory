@@ -1,0 +1,41 @@
+{
+  "_mo_ta": "Mốc hiệu năng XUAT (KIEM-3.2), đo lại THẬT 2026-12-11 (lượt test 2), cargo test --release, 5 lượt riêng, trung vị, cả 3 bài trên NGƯỜI THẬT nguoi_k8 (36030 đỉnh). Đơn vị: giây.",
+  "ngay": "2026-12-11",
+  "may": "Windows 10, đang có miền khác chạy cargo song song (nhiễu); 1 lượt khởi động bỏ đi",
+  "ban": "release",
+  "ti_le_truot": 1.2,
+  "bai": {
+    "glb_ghi_nguoi_k8": {
+      "moc_giay": 0.0139,
+      "du_lieu": "nguoi_k8 thật (36030 đỉnh, 54 xương), BoXuatGlb, trung vị 7 lần/lượt",
+      "tieu_chuan_cung_ms": 300,
+      "trung_vi_p90_giay": [
+        0.0139,
+        0.0143
+      ],
+      "nguon": "xuong-xuat/tests/bo_glb.rs::thoi_gian_ghi_nguoi_that, dòng DO ghi_ms_nguoi_k8"
+    },
+    "vrm_ghi_nguoi_k8": {
+      "moc_giay": 0.0166,
+      "du_lieu": "nguoi_k8 THẬT, BoXuatVrm ghi (kể cả ráp mở rộng)",
+      "tieu_chuan_cung_ms": 400,
+      "trung_vi_p90_giay": [
+        0.0166,
+        0.0211
+      ],
+      "nguon": "xuong-vrm/tests/tu_the_t_nguoi.rs::nguoi_that_ghi_vrm_doc_lai, dòng DO nguoi_k8_vrm_ghi_ms"
+    },
+    "web_xuat_nguoi_k8": {
+      "moc_giay": 0.0191,
+      "du_lieu": "nguoi_k8 THẬT, xuat_web K=8 (rút khoá theo sai số lưới)",
+      "tieu_chuan_cung_ms": 1500,
+      "trung_vi_p90_giay": [
+        0.0191,
+        0.0196
+      ],
+      "nguon": "xuong-xuat-web/tests/rut_nguoi_that.rs::nguoi_k8_lech_luoi, dòng DO xuat_web_that_ms"
+    }
+  },
+  "so_lan": 5,
+  "ghi_chu": "Bài giả cũ vrm_ghi_khung_gia (1,5 ms) và web_xuat_k8_gia (0,54 ms) đã bỏ vì < 2 ms nằm trong nhiễu. Mốc cũ glb 18,4 ms đo lúc máy tải hơn."
+}

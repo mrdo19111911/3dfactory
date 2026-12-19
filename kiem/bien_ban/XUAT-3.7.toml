@@ -1,0 +1,46 @@
+id = "XUAT-3.7"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = [
+  "crates/xuong-vrm/src/tu_the_t.rs (162 dòng)",
+  "crates/xuong-vrm/src/tu_the_t_cd.rs (54 dòng)",
+  "crates/xuong-vrm/src/tu_the_t_luoi.rs (28 dòng)",
+  "crates/xuong-vrm/src/bo_vrm.rs (108 dòng; gọi ve_chu_t)",
+  "crates/xuong-vrm/tests/tu_the_t.rs (163 dòng)",
+]
+chat_luong = "Cả crate xuong-vrm: xuong-kiem co 0 lỗi 0 cảnh báo; file dài nhất tu_the_t.rs 162 dòng, hàm < 100 dòng; không unwrap/panic trong mã chạy thật (thiếu xương/đỉnh trùng → LoiXuat). Phương án mới (không nướng lại lưới, giữ IBM cũ, chỉ đổi nghỉ của nút) đơn giản hơn nhiều và độ phức tạp O(xương + khung × xương đổi), không phụ thuộc số đỉnh (ve_chu_t 0,7 ms người thật release); chú thích đầu module giải thích rõ vì sao nướng lại không khứ hồi được. Rủi ro còn lại là về tương thích trình nhập (xem ly_do), không phải chất lượng mã."
+lenh = [
+  'crate nháp kiem_dot2\vrm_dc2 (chép vrm_dc vòng 1 + src/xoay.rs mới; CARGO_TARGET_DIR riêng; cargo build --release --offline): vrm_dc.exe (ghi nguoi_k8/nguoi_phu/3 ca giả → out/*.vrm, kiem-vrm, ve_chu_t) ; vrm_dc.exe xoay',
+  'python kiem_dot2\lbs_vrm.py + lbs_so.py <ca> out/<ca>.vrm (bộ đọc glTF + LBS viết mới bằng numpy, KHÔNG dùng mã Rust: đọc POSITION/JOINTS_k/WEIGHTS_k/IBM/hoạt ảnh từ chính file, so với vang/xuat/<ca>.glb mọi khung; và LBS ở tư thế nghỉ TRS mặc định của nút)',
+  'target/debug/xuong-kiem.exe co crates/xuong-vrm ; target/debug/xuong-kiem.exe cong --muc XUAT-3.7',
+]
+ly_do = """ĐẠT (vòng 2). Vòng 1 trượt: khứ hồi lưới 13,1 mm ở 951/291 đỉnh trộn vai (nướng lại lưới không thể khứ hồi). Tác giả đổi phương án: giữ nguyên đỉnh/da/IBM, chỉ đổi tư thế nghỉ của nút sang chữ T và đổi chuyển động sang độ lệch so với nghỉ mới.
+Tự đo vòng 2 trên người thật (nguoi_k8 36030 đỉnh 54 xương; nguoi_phu 174 xương; 16 khung):
+(a) Tay ngang: trước 43,257° → sau 0,0000° (do_lech_chu_t); từng đoạn upperArm→lowerArm, lowerArm→hand, upperArm→hand đều 0,00° lệch X (vòng 1: 16,22°/17,69° trước khi sửa phương án). Đo độc lập lại bằng Python trên TRS nút của file .vrm: 0,000° cả sáu đoạn hai bên, so với file gốc 53,3°/36,4°/43,3°. (b) Mặt +Z: người thật vốn 0,000°; thêm ca MỚI quay cả người 30°, 90°, −145° quanh Y: mat trước 30,000°/90,000°/145,000° → sau 0,0000° mọi ca, tay trước 59,6°/104,4°/137,7° → 0,0000°. (c) Hoạt ảnh khứ hồi theo LƯỚI (đại lượng vòng 1 trượt): lệch lớn nhất 0,00051 mm (Rust, 16 khung, lưới (cũ,cd cũ) vs (T,cd mới)); 0,00065 mm so với lưới đọc lại từ file .vrm bằng bộ khứ hồi của xuong-xuat; và 0,000239 mm theo LBS Python viết mới trực tiếp từ file .vrm vs GLB gốc (cả hai người, mọi 16 khung, mọi 36030 đỉnh) ≤ 0,05 mm. Ca quay 30/90/−145° có khứ hồi 0,00069/0,00052/0,00068 mm (ca quay này tự dựng, chỉ có ý nghĩa 'trước/sau ve_chu_t cùng đầu vào'; phép kiểm 'LBS(quay) = q·LBS(gốc)' của tôi sai 22–81 mm vì quy ước hệ xoay gốc nên không dùng làm bằng chứng riêng). Ma trận thế giới mọi khung trước/sau lệch 5,36e-7. (d) 'Lưới T': lưới LƯU trong file vẫn là tư thế A (đúng thiết kế); lưới HIỂN THỊ ở tư thế nghỉ của file (LBS với TRS mặc định của nút, Python) là chữ T thật: 3728 (k8) / 3636 (phu) đỉnh cẳng tay-bàn có hướng đỉnh xa vai nhất lệch +X 1,50° (gốc glb 39,80°), |y| trung bình so với vai 2,01 cm (gốc 33,61 cm), tầm với 68,0 cm. Phép 'lưới T = LBS' của vòng 1 (so moi.dinh) không còn nghĩa vì đỉnh không bị nướng: tôi đo 467 mm giữa đỉnh lưu (A) và lưới hiển thị (T), đúng thiết kế, không phải lỗi.
+Cổng XUAT-3.7: 7 ĐẠT, 0 TRƯỢT (hoat_anh 0,00017881393 ≤ 0,05; nguoi_hoat_anh 0,0005057622 ≤ 0,05; nguoi_doan_tay 8,5377366e-7 ≤ 3).
+PHÁN VỀ ĐẶC TẢ (chỉ dựa trên hiểu biết glTF 2.0 / VRMC_vrm-1.0, KHÔNG tải mạng, CHƯA kiểm bằng three-vrm/UniVRM): glTF 2.0 không buộc inverseBindMatrices = nghịch đảo ma trận thế giới của nút ở tư thế mặc định; thế giới của đỉnh là Σ w·W_khớp·IBM·v, nên lưới lưu ở tư thế A, nút nghỉ ở T cho ra lưới T khi dựng hình — HỢP LỆ theo glTF. VRM 1.0 (khác 0.x) cho phép xoay cục bộ nghỉ khác đơn vị và chỉ đòi T-pose của nút. Tôi không chắc VRM 1.0 có điều khoản cấm IBM lệch nghỉ hay không; ghi là vế CHƯA KIỂM bằng three-vrm/UniVRM (cấm tải/không có). RỦI RO có đo được: Blender glTF importer (5.3) dựng khớp từ IBM (bind), nên với file .vrm này, sau khi xoá action và đặt lại pose, xương và lưới hiển thị vẫn ở tư thế A: hand.L đầu (0,506, −0,040, 1,106) giống file gốc, rong_x 1,3141 m, không phải T (trong khi chiều cao 1,7468 m và 54/174 xương, 18 nút gạt, 1 hoạt ảnh khớp). Các trình nhập dựng bind từ IBM (Blender, công cụ retarget lấy bind từ IBM) sẽ thấy A; trình dựng skin trực tiếp (three.js/Unity) sẽ thấy T. Không dùng làm điều kiện trượt, nhưng cần ghi nhận trong tài liệu XUẤT."""
+loi_chan = []
+loi_khong_chan = [
+  "Lưới lưu trong file .vrm vẫn là tư thế A; chữ T chỉ xuất hiện khi dựng hình bằng skin (TRS nút × IBM). Blender glTF importer hiển thị A (đo ở ly_do). Nên ghi vào tài liệu XUAT-3.8/XUAT-7 và kiểm bằng three-vrm/UniVRM khi được phép.",
+  "Tiêu chuẩn 07 'lưới T = LBS ≤0,05 mm' không còn đo được theo nghĩa cũ (đỉnh không nướng); nên sửa chữ của tiêu chuẩn (ví dụ 'lưới hiển thị ở nghỉ T trùng LBS(lưới A, nghỉ T)' hoặc bỏ vế) để khỏi gây hiểu lầm.",
+  "Hướng +Z chỉ được thử trên người thật bằng ca quay tự dựng của người kiểm và khung giả 25° của test tác giả; người thật vốn đã +Z.",
+]
+ghi_chu = [
+  "Crate nháp: C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\607002077361\\scratchpad\\kiem_dot2\\vrm_dc2 (src/xoay.rs mới), lbs_vrm.py, lbs_so.py, blender\\do_nghi.py, do_nghi2.py. File ghi: vrm_dc2\\out\\*.vrm.",
+  "KIEM-2.2 đỏ (đáp án nguoi_k8/nguoi_phu không tái lập): mục này dùng dữ liệu vào vang/xuat/*.npz/glb đang có trên đĩa; các phép đo tự lập từ chính GLB nên không phụ thuộc đáp án.",
+]
+
+[so_do]
+tay_ngang_do = "43.257° → 0.0000° (nguoi_k8 và nguoi_phu); từng đoạn 0.00° (Rust) và 0.000° (Python, từ file .vrm)"
+mat_z_do = "0.000° trước/sau (người thật); quay 30°/90°/−145° → 0.0000° sau, tay 59.595/104.434/137.692 → 0.0000"
+hoat_anh_khu_hoi_luoi_rust_mm = "0.00051 (cu vs T), 0.00065 (cu vs lưới đọc lại từ file .vrm); nguoi_k8 và nguoi_phu như nhau"
+hoat_anh_khu_hoi_luoi_python_mm = "0.00023944414 (LBS Python độc lập, file .vrm vs GLB gốc, 16 khung × 36030 đỉnh, cả hai người)"
+ma_tran_the_gioi_lech_max = "5.36e-7"
+luoi_hien_thi_nghi_T = "k8: 3728 đỉnh cẳng/bàn, hướng đỉnh xa nhất lệch +X 1.50° (gốc 39.80°), |y| TB 2.01 cm (gốc 33.61 cm); phu: 3636 đỉnh, 1.50°, 2.00 cm (gốc 33.91 cm)"
+dinh_tron_ranh_gioi = "951/36030 (k8), 291/36030 (phu): lệch 0.000 mm (vòng 1: 13.1 mm)"
+ve_chu_t_ms = "0.7 (release, người thật)"
+blender_5_3_nghi_sau_xoa_action = "rong_x 1.3141 m (= lưới A), hand.L đầu (0.506, −0.04, 1.106) = file gốc → hiển thị A; chieu_cao 1.7468 m; so_xuong 54/174; so_hinh 18; so_hoat_anh 1 (blender_nhap.py: OK)"
+cong_xuat_3_7 = "Tổng 7 cổng: 7 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+xuong_kiem_co = "0 lỗi, 0 cảnh báo"

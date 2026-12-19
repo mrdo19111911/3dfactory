@@ -1,0 +1,19 @@
+ten = "nguoi_di"
+mo_ta = "Người sinh từ thanh trượt → BoneDry dựng xương, gắn da, cho đi bộ"
+xem = ["di.mesh"]
+
+[bien]
+thanh = "-"
+dong_tac = "walk_cycle(speed=1.2, stride=0.65)"
+
+[[buoc]]
+id = "nguoi"
+dung = "humancreator.sinh_xuong"
+ra = { mesh = "nguoi_A.glb", ma = "nguoi.bd" }
+tham_so = { thanh = "${thanh}", dong_tac = "${dong_tac}" }
+
+[[buoc]]
+id = "di"
+dung = "bonedry.chay_tep"
+vao = { mesh = "${nguoi.mesh}", ma = "${nguoi.ma}" }
+ra = { mesh = "nguoi_di.glb", anh = "nguoi_di.png" }

@@ -1,0 +1,9 @@
+SỬA 2 — TÓC + BỘ ĐỒ (phía app)
+Mục 1 (bo_do.rs): XONG. `chep(u)->bool` (so tập id đang mặc CÓ MẶT trong danh sách trước/sau), `ap_nhip` (đánh dấu Vai + gui_tho khi true, dùng ở `nhip`), `ap(u)` giữ chữ ký cũ = chỉ chép, không đánh dấu/gửi thợ (noi_goi vẫn gọi `ap`; muốn đồng bộ với tóc thì đổi noi_goi sang `bo_do::chep`, tệp ngoài phần giữ).
+Mục 2 (toc.rs): XONG. danh_muc_tu tính trước khi lấy khoá ghi; khoá chỉ bọc so kiểu + gán.
+Mục 3 (vai_that.rs, 270 dòng): XONG. (a) co_do_may nhận bản chép danh sách, nhả khoá trước khi hỏi đĩa; (b) tên bộ chỉ tính khi `hong` không rỗng (chữ ký chan_manh_loai giữ nguyên vì thu.rs gọi).
+Mục 4 test: goi_toc +1 (sua_goi_dang_doi_ban_toc_con_lai_khong), sửa ca xoa_goi_dang_doi (2 nhịp); goi_do +4 (bo_dang_mac_xoa_them_lai_ban_vai, bo_khong_mac_xoa_goi_khong_ban_vai, doi_nguon_van_thay_goi_do_dia, ignore: mac_xoa_goi_them_lai_ao_tro_ve dùng gói "kimono" trên Antonia thật).
+Ca cần dữ liệu thật (#[ignore]): mac_xoa_goi_them_lai_ao_tro_ve.
+Lưu ý: thân giả không mặc nổi, tầng Vai tự bỏ chọn món không mặc được => ca giả đặt thẳng du_an.do_mac.
+Lệnh: cargo test --offline -p xuong-app --profile thu --lib --test goi_do --test goi_toc --test ghep_vai_that --test ghep_toc_that => 31 qua/0 trượt; thêm `-- --ignored` => 7 qua/0 trượt. cargo check --tests sạch (chỉ cảnh báo sẵn có ở xuong-ve).
+Chưa làm: không có. Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_a_sua/.

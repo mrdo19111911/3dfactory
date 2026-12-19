@@ -1,0 +1,44 @@
+KS-hinh (khao sat, khong sua ma, khong chay cargo). 2026-12-18.
+Anh: kiem/anh_moi/giao_dien_2026-12-15/dot_1812d/hinh/{do_chien,cong_so}_{truoc,ben,sau}.png (toan than, mac du bo + toc duoi ngua dai, Anh sang Deu);
+ toc_*.png = cat dau+co+vai tu SAU / BEN (luat cho phep). Kich ban: _log/dot_1812d/hinh/.
+
+0. BOI CANH
+- "Ao lot" = do lot MAC SAN cua Antonia (bra + panties), KHONG nam trong crate xuong-vai. Xu ly rieng o xuong-app/src/ghep/do_lot*.rs.
+- Test do_lot.rs::khong_lot_ra_sau_ao (do_lot.rs:218) do 2 thu: (a) so dinh lot con lai "chim" duoi ao ngoai trong khoang lui = 0 (QUA, log ao_khung_2_test.log:216-219),
+  (b) so tam giac lot con lai >= 90 % moc cu (do_chien 2083, bo_cong_so 1492; moc do 2026-12-16 voi ao ngoai cu bi meo). Nay con 1787/6824 (85,8 %) va 1312/6824 (87,9 %) -> (b) truot.
+  Nghia la: ao moi om kin hon nen che THEM lot (khong phai lot ro ra nhieu hon). Moc (b) lac thoi; (a) van 0. Da biet va dang cho nguoi dung quyet moc (handoff "Hoi sau").
+  Cung test vai_kin_khong_lo_da (da lo qua lot) qua.
+- Da thu: Lot_che bang tia (do_lot_che.rs), LUI 10 mm (ao om sat hon lot thi mat ao nam DUOI dinh lot), han dinh trung (han_trung.rs, GOP_TRUNG 0,1 mm),
+  mac_do_theo_than_goc (ke_hoach/mac_do_theo_than_goc_2026-12-16.md, ban thu Python, chua vao app). Loi "day ao lot trang lo o lung" da ghi "CON" tu ao_mau_xong.txt:61 va ao2_xong.txt:110,130; chua co lan sua rieng.
+
+A. TOC DUOI NGUA XUYEN NGUOI
+- Do cu: khong co so trong app cho truong hop dung yen. toc_vai.md (Q-TOC-A): chi lo xo = 0 dinh xuyen o A/T/squat/ngoi, gio tay 160 do = 27 dinh/8,7 mm, cui 40 do + quay 70 = 38 dinh/16,2 mm (ponytail);
+  lo xo + day dinh trong app = 0 o ca 6 tu the (do tren 40 chuoi, collider 45). Can (chua day) sau cang dau: 92,47 % dinh ngoai da, sau nhat -45,4 mm; day dich 8-9 % dinh toi da 46,4 mm.
+- Anh moi (A-pose, dung yen, tu sau/ben): KHONG thay xuyen o co toan than; duoi roi sat lung nhung khong vao. Loi chi co the hien khi dong (di bo, cui, ngoi) -> "khong thay ro o co toan than", chua tai hien duoc bang so.
+- Thuat toan: duoi ngua = THE (card) tu GLB voluminous_long_ponytail_with_bones.glb (ToC the, ~chuoi 6 khop, anh nho tai ghep/toc_that.rs:20-35), tac gia zHairezt CC-BY.
+  Lo xo theo xuong tu khop + day dinh moi khung (xuong-toc/src/day_nhanh.rs, toc_khung.rs) ra it nhat toi_thieu khoi da.
+- Nguyen nhan nghi ngo (gia thuyet, chua do): bo day chi bao PHAN THAN gom Head/Neck/UpperChest/Chest/2 vai (+ 4 xuong tay) = xuong-toc/src/vung_than.rs:13 (XUONG_VUNG),
+  collider lo xo chi 8 xuong den Chest = va_cham_toc.rs:19 (XUONG_VA_CHAM). Duoi ngua dai xuong y~0,88 m (toc_khao_sat_kho.md:73) tuc qua LUNG DUOI/HONG (Spine, Hips): khong co collider, khong co vung day.
+  Phu: SAU_MAX 8 cm (day_nhanh.rs:36) bo khong day dinh sau hon 8 cm (nghi bam nham mat); XET 3 mm.
+  Kieu khac khong xuyen vi ngan (sinh_ngang_cam, bui_cao) hoac ngan hon vung; ponytail la kieu dai duy nhat qua Chest.
+
+B. AO LOT LO DUOI DO CHIEN
+- So: lot con 1787/6824 tam giac (26,2 %); 0 dinh lot nam duoi ao (khoang lui 10 mm, do 1/2/3/4/6/10 mm = 0). Tuc KHONG phai xuyen/xep lop sai: do la phan lot nam o cho ao ngoai HO.
+- Anh toan than (sau/ben): mot dai trang manh o lung giua day deo xanh va yem den (vung lung tren/sau nguc), thay ro ca nhin ben.
+- Nguyen nhan: do_lot_che.rs:19-58 che_boi: dinh lot bi che neu tia theo phap tuyen than (lui 1 cm, dai 25 cm) cat 1 tam giac ao ngoai; do_lot.rs:178 chi bo tam giac khi CA 3 dinh bi che.
+  Bo Do chien ho lung (day deo + yem), nen tia khong gap ao -> bra mac san lo ra. Khong co dieu kien "ca mieng bra co phan lon bi che thi an het mieng".
+
+C. DAY AO LOT LO O BO CONG SO
+- So: 1312/6824 tam giac (19,2 %) con lai, 0 dinh duoi ao. Anh sau: hai day trang tu vai xuong, bat cheo, cham dinh ao trang ngan (mep tren ao nam giua lung) -> day nam TREN mep ao, khong co ao che.
+- Nguyen nhan cung co che: day lot la dai hep di qua vai noi khong co ao ngoai (ao khong tay/khong vai); chi doan co ao nam duoi bi an (do_lot_che.rs:19, do_lot.rs:178).
+
+DE XUAT (luat chung, khong theo ten bo do)
+B+C: an theo MANH LOT (thanh phan lien thong cua lot: bra la mot manh, panties mot manh): neu >= 50 % dinh cua manh bi che (cung tia hien co) thi an CA manh (ke ca day, dai lung).
+  Tep chinh: ghep/do_lot.rs (quanh :172-190, them ham ~20 dong dem thanh phan lien thong + ti le che), do_lot_che.rs giu nguyen. Khoang 25-30 dong, khong tep moi.
+  Test truoc (viet roi sua): xuong-app/tests/do_lot.rs them test: do_chien & bo_cong_so goc => so tam giac lot thuoc manh bra con lai = 0 khi >= 50 % bra bi che; va 'khong an qua tay': ao 1 manh nho (che < 50 %) thi bra giu nguyen. Va do bang so: so tam giac bra con = 0.
+  Moc cu: doi moc khong_lot_ra_sau_ao (b) thanh tinh theo ti le che (nguoi dung can quyet moc moi, khong tu noi).
+  Rui ro: ao ngoai ho lung that (vay ao crop/yem) se mat bra hoan toan -> Dan den thay da tran thay vi bra; panties giu nguyen. Neu bra bi an het ma ao ngoai khong ho nguc thi OK. Cung kem: tat ao ngoai van du nhu cu (test assertion lai).
+  Phuong an thay the (nhieu ma hon): vung an theo tam giac mo rong (dilate 2-3 hang vong quanh vung bi che). Khong khac phuc day dai vai.
+A: them Spine (va Hips tren) vao XUONG_VUNG (vung_than.rs:13, mang 6->7/8) va Spine vao XUONG_VA_CHAM (va_cham_toc.rs:19, mang 8->9). Chi sua 2 mang, khong tep moi.
+  Test truoc: do dinh toc xuyen > 3 mm cho ponytail o cac tu the cui 40+quay 70, ngoi, di_bo (dung ham do cua test TOC-3.6 trong de_dung_toc_song.rs / toc_that tests) -> hien nghi >0, sau sua = 0. Rui ro: them phan day lam tang chi phi moi khung (bo kiem 0,16-0,26 ms, tran 0,3 ms) va tren lung nho voi toc khac (it tac dong). Can do lai TOC-3.8.
+Diem can nguoi dung quyet: (1) co chap nhan "an ca manh bra" khi ao ngoai che >= 50 % (mat day deo bra truoc vai khi ao het vai khong?) hay chi an day khi ao ngoai co mat o vai; (2) moc moi cho khong_lot_ra_sau_ao; (3) A: xac nhan duoi ngua xuyen xay ra khi nao (di bo/cui/ngoi/dung yen) vi A-pose dung yen khong tai hien duoc.

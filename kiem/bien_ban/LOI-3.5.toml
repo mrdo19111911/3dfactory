@@ -1,0 +1,65 @@
+id = "LOI-3.5"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1 — gồm LOI-3.5 + bổ sung đợt dọn 1 (loi_interface.md §6, yeu_cau/loi_tra_loi.md)"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-kieu",
+  "cargo test -p xuong-kieu --features serde --lib",
+  "cargo clippy -p xuong-kieu --all-targets -- -D warnings",
+  "cargo doc -p xuong-kieu --no-deps ; rồi RUSTDOCFLAGS='-D warnings' cargo doc -p xuong-kieu --no-deps (ép dựng lại tài liệu để chắc không có cảnh báo bị ẩn do bộ đệm)",
+  "cargo run -p xuong-kieu --example vi_du",
+  "cargo check -p xuong-xem -p xuong-cli",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-kieu --test vang_fk --test vang_da --test vang_toan -- --nocapture (so bảng lệch với biên bản LOI-3.4)",
+  "đọc khop_tn.rs, khop_tn_toi_thu.rs, nhom_dinh.rs, da.rs; đối chiếu bo_xuong/_dong_khop.py (hiện tại = vòng 2) và bản vòng 1 lưu ở scratchpad 778102701058/vai2/goc/_dong_khop_v1.py, _dong_khop_v2.py (CHỈ ĐỌC, không import)",
+]
+ly_do = "Mọi lệnh EXIT 0. Thay đổi chỉ cộng thêm: chữ ký cũ giữ; bảng lệch golden FK/LBS/da_cat/toan TRÙNG từng số với biên bản LOI-3.4 (cùng lệch max, ô lệch max, rms) nên lbs, the_gioi, ma_tran_da, cat_k không đổi hành vi. Luật trục mới khớp sua_vai_truc.md §2 và _dong_khop truc_ban_le/quay_toi_goc (v1 = v2) từng biểu thức. nhom_dinh có kiem bắt 7 kiểu dữ liệu sai. serde tuỳ chọn chạy. File dài nhất 176 dòng. vi_du chạy. 3 doc-test. cargo doc (ép dựng lại, -D warnings) 0 cảnh báo của crate."
+loi = []
+ghi_chu = """
+Kết quả lệnh nguyên văn:
+- test (bắt buộc golden): unittests `test result: ok. 76 passed; 0 failed; 2 ignored`; vang_da `1 passed`; vang_fk `3 passed; 0 failed; 1 ignored`; vang_toan `1 passed`; Doc-tests `test result: ok. 3 passed; 0 failed` (kieu.rs dòng 22, 39, 55); EXIT=0.
+- `--features serde --lib`: `test result: ok. 77 passed; 0 failed; 2 ignored` (thêm chuyen_dong::thu::co_serde); EXIT=0.
+- clippy: `Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.29s` EXIT=0.
+- doc: `Documenting xuong-kieu v0.1.0` … `Finished … in 0.89s` / `Generated D:\\single-person-v4\\xuong\\target\\doc\\xuong_kieu\\index.html` EXIT=0, 0 cảnh báo (chỉ cảnh báo manifest gốc `unused workspace dependency xuong-nguon`).
+- vi_du: `nhân vật 'gia': 300 đỉnh, 576 tam giác, 4 xương` … `t = 0.517 s: khuỷu  89.75°, nút gạt 1.00` … `băm lưới cuối 5380eb3984be7650` EXIT=0.
+- `cargo check -p xuong-xem -p xuong-cli`: `Finished … in 0.33s` EXIT=0 (người dùng của lõi vẫn dựng được).
+
+Giữ hành vi cũ:
+- Bảng golden chạy lại trùng LOI-3.4: gia_fk dinh 3.771e-7 (ô 2385, rms 1.200e-7), antonia_fk dinh 6.476e-7 (ô 121080, rms 1.447e-7), the_gioi 3.858e-7/4.907e-7 rad, ma_tran_da 8.165e-7/6.344e-7 rad, da_cat k4 1.987e-8, k8 9.934e-9, k0 0; toan 9/9.
+- khop_tn: test LOI-2.5 cũ (truc_vuong_goc_hai_doan, gap_90_do_tuyet_doi, thang_hang_dung_truc_x_va_co_dau) vẫn qua; nhánh `toi = None` đúng luật cũ của `_phu_tu_the.truc_ban_le` (gập sẵn ≤ 2° → trục X nghỉ, không thì (u×w)/‖·‖).
+- LƯU Ý: các test 'trùng tuyệt đối' mới (`lbs_vao_trung_lbs`, `lay_mau_nghi_trung_lay_mau`, `khong_toi_bang_luat_cu_va_du_phong`) gần như TỰ SO, vì hàm cũ nay gọi sang hàm mới. Bằng chứng giữ hành vi thực sự là golden (trùng số với LOI-3.4) và test cũ. Không có bản nguồn cũ (dự án không có git) nên người kiểm KHÔNG chứng minh được trùng từng bit cho `truc_ban_le_tu_nhien`, `goc_gap`, `lay_mau`: chỉ biết test cũ còn qua. `lay_mau` không có golden.
+
+Luật `toi` (đối chiếu từng biểu thức với _dong_khop_v1.py/_v2.py, giống nhau ở hai hàm này):
+- truc_ban_le: f = chuẩn hoá(û×toi); n = û×ŵ (không chuẩn hoá, |n| = sin g0); s = +1 nếu n·f ≥ 0, không thì −1; k = sin 12,5°·(1 − bước mượt(g0; 0; 31°)); t = chuẩn hoá(s·n + k·f). Trùng, kể cả hằng GOC_DU_PHONG_DO = 12.5, GAP_TIN_DO = 31.
+- quay_toi_goc: C = (t·w)(t·u), A = u·w − C, B = u·(t×w), θ = atan2(B, A) + acos(kẹp((cos α − C)/max(R, 1e-12))). Trùng.
+- Khác Python (có ghi trong doc, chấp nhận được): (a) Python ném ValueError khi đoạn trên ∥ toi; Rust rơi về luật cũ. (b) Rust lấy đoạn dưới = cột Y nghỉ của xương i; Python lấy đầu(duoi) − đầu(giua). Hai cách trùng nhau khi đuôi xương giữa = đầu xương con (Antonia/rigify); bộ xương mà cẳng tay có đuôi lệch đầu bàn tay sẽ cho trục khác Python.
+- bo_xuong/_dong_khop.py HIỆN TẠI (vòng 2) không còn truc_ban_le/quay_toi_goc; đã thay bằng phan_ra/q_gap. Lõi đang bám bản vòng 1, như loi_tra_loi.md đã nói. Điều phối cần chốt có chép q_gap không.
+- Test khop_tn_toi_thu.rs chép đúng ca của test_dong_khuyu.py (9 hướng gập sẵn × 6 mục tiêu, trục ⟂ đoạn trên, đổi mượt < 5° mỗi 1°).
+
+Khác:
+- Da::cat_k doc ghi rõ 'k = 0 nghĩa là KHÔNG cắt…, phần cắt trả về = 0' (da.rs:104).
+- nhom_dinh: NhomTrongSo::kiem bắt con_tro sai độ dài, không bắt đầu 0/giảm, dinh/trong_so lệch độ dài, đỉnh ngoài, NaN, đỉnh không tăng nghiêm ngặt; KhopRigify::kiem bắt ten/khop lệch độ dài và KhopDinh sai. Test kiem_bat_sai gồm 7 ca.
+- serde: 9 chỗ cfg_attr(feature = "serde"); mặc định tắt, lõi chỉ cần glam.
+- Kích thước: src dài nhất khung.rs 176 dòng, tests/vang_fk.rs 152 (trước 216), tests/chung/mod.rs 85; không todo!/unimplemented!.
+
+Đề nghị (không chặn):
+- Nếu muốn thật sự 'trùng bit' với bản trước, giữ một bản chụp đầu ra cũ (ví dụ npz trục/góc của khop_tn trên nhan_vat_gia + lay_mau vài thời điểm) trước mỗi đợt dọn, rồi test so bằng to_bits.
+- Có thể ghi chú cho DONG: `truc_ban_le_toi` dùng cột Y của xương i, khác `_hai_doan` Python (đầu xương con).
+"""
+
+[so_do]
+test_bat_buoc = "unittests 76 passed 2 ignored; vang_da 1; vang_fk 3 passed 1 ignored; vang_toan 1; doc-tests 3; EXIT 0"
+test_serde_lib = "77 passed; 0 failed; 2 ignored; EXIT 0"
+clippy = "EXIT 0"
+cargo_doc_canh_bao_crate = 0
+vi_du = "EXIT 0; băm lưới cuối 5380eb3984be7650"
+check_xem_cli = "EXIT 0"
+so_doc_test = 3
+dong_max = 176
+golden_trung_LOI_3_4 = true
+bang_gia_fk_dinh = 3.771e-7
+bang_antonia_fk_dinh = 6.476e-7
+bang_da_cat = { k4 = 1.987e-8, k8 = 9.934e-9, k0 = 0.0 }
+luat_toi_khop_python_v1 = true
+nhom_dinh_ca_sai_bat_duoc = 7
+trung_bit_ban_cu_chung_minh_duoc = false

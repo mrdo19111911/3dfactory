@@ -1,0 +1,55 @@
+id = "DONG-5.4"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = [
+  "crates/xuong-dong-tron/src/lop.rs (201 dong)",
+  "crates/xuong-dong-tron/tests/lop.rs (189 dong)",
+]
+file_kiem = "crates/xuong-dong-tron/tests/kiem_5_4.rs (263 dong, cua agent kiem, giu lai)"
+chat_luong = "Kha-tot. Quyet dinh thiet ke ghi ro dau file (thu tu nhan g*l^w, duong tat tung bit, f64 trong -> f32 ra); ham dai nhat cong_lop 38 dong; khong todo!. Diem yeu: doc noi 'Khong bao gio panic' nhung lop vi pham bat bien ChuyenDong (mang ngan) lam lay_mau (noi_suy.rs) panic; xu ly NaN khong nhat quan giua w = 1 va w != 1. Test tac gia bao phu tot (6 test) nhung khong co ca lop hong/NaN."
+lenh = [
+  "cargo test -p xuong-dong-tron --test kiem_5_4 -- --nocapture --test-threads=1",
+  "cargo test -p xuong-dong-tron   (tat ca: gia 1, khung 2, kiem_5_1 6, kiem_5_4 7, lop 6, noi_suy 8 -- 0 failed)",
+  "grep todo!/unimplemented!/panic! trong lop.rs -> 0; do ham: cong_lop 38 dong, lam_mem_bien 15, mat_na_nhom 12",
+]
+
+[so_do]
+test_tac_gia = "6/6 qua (lop)"
+test_kiem = "7/7 qua (kiem_5_4)"
+lop_nghi_giu_tung_bit = "dung cho w in {1; 0,3; 2,5; -1; 1e6}, lop 13 khung 24 fps len goc 40 khung 30 fps"
+mat_na_0_giu_xuong = "bang tung bit (xoay + tinh_tien) cho xuong mat na 0; xuong mat na 1 doi; fps/so_khung/lap/ten/meta cua goc duoc giu"
+cong_bien_do_nguc = "goc 0.198904 + lop 0.059671 -> 0.258576 = tong (lech tuong doi < 1e-5; tieu chuan +-1%)"
+g_nhan_l_mu_w_lech_f64 = "5.2e-8 (w = 0,5; 1; 2; -1), tinh tien/hinh = g + w*l lech < 1e-6"
+khac_fps_lap = "lap 17 khung 24 fps tren goc 30 fps: khop lay_mau tung bit; khung 39 -> 0.142 (quan); khong lap -> 0.160 (ket cuoi)"
+nhom = "7 nhom co kich thuoc 5,3,9,4,4,15,15 (=55); moi TenVrm dung 1 nhom (so voi bang ten viet doc lap); 4 khung (co ngon / khong ngon / thieu Shoulder,Toes,ngon / thieu Spine,Chest,Hand,Foot): tong 7 mat na = 1.0 moi xuong"
+clip_rong = "goc 0 khung, lop 0 khung, 0 xuong, fps 0/-3/NaN/inf (goc va lop): khong panic"
+mat_na_xau = "rong / NaN / 9 / -4 / inf / ngan 3 / dai hon: khong panic; rong,NaN,am = 0; 9 = kep 1"
+lop_hong_panic = "5/6 ca PANIC (xem loi_khong_chan)"
+file_dai_nhat = 201
+
+ly_do = "Dat 3 tieu chuan: (1) lop nghi -> khong doi, giu tung bit (<= 1e-12 dat voi 0); (2) mat na 0 -> xuong khong doi (tung bit); (3) di + tho cong: bien do nguc = tong (sai < 1e-5, tieu chuan 1%). Them: quy uoc g*l^w trung tich f64 doc lap, tinh tien/hinh cong tuyen tinh, khac fps/lap dung lay_mau, partition nhom xuong dung tren 4 dang khung. Ghi nhan KHONG chan: ca lop hong (mang ngan) panic -- coi la vi pham tien dieu kien ChuyenDong::kiem va noi_suy.rs (da dat o DONG-5.1) la noi panic; nhung doc lop.rs dong 'Khong bao gio panic' sai."
+
+loi_chan = []
+loi_khong_chan = [
+  "lop.rs:15 (doc dau file, dong 'Khong bao gio panic') SAI voi clip vi pham bat bien: lop co xoay ngan hon F*B, tinh_tien ngan, kenh hinh ngan hon F, so_xuong lon hon du lieu, xoay/tinh_tien rong nhung so_khung > 0 -> panic index out of bounds o noi_suy.rs:107, :108, :121 (goi tu lop.rs:37 lay_mau). Goc hong (xoay ngan) khong panic nho kiem o >= len. De xuat: kiem lop.xoay.len() >= F*B (hoac goi ChuyenDong::kiem) o dau cong_lop, hoac sua doc 'voi dau vao hop le'. Test: kiem_5_4.rs::lop_hong_nan_va_clip_rong_khong_panic (khoa so ca panic = 5 de bao khi doi).",
+  "lop.rs:44-60 / :87-91 NaN khong nhat quan: lop co quaternion NaN voi w = 1 cho dau ra NaN (cong_xoay nhan thang), voi w != 1 thi luy_thua(NaN) -> `!(s > 1e-300)` tra IDENTITY nen NaN bi nuot im lang; tinh_tien NaN lan sang ra o ca hai. De xuat: bo qua xuong khi lop khong huu han (nhu mat na NaN = 0) o ca hai nhanh.",
+  "lop.rs:24-27 mat na 0 van cong kenh `hinh` (nut gat) cua lop (theo doc: 'nut gat khong co mat na xuong') -- dung doc, nhung noi goi can biet: tieu chuan 'mat na 0 -> xuong khong doi' chi ap cho xuong.",
+  "lop.rs:84 kenh hinh lop dung trong_so thang (khong clamp), tinh_tien ngoai suy duoc khi w>1 -- hop le, ghi de phong.",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-tron --test kiem_5_4 -- --nocapture --test-threads=1
+running 7 tests
+cong_bien_do_va_luy_thua: bien do nguc: goc 0.198904 + lop 0.059671 -> 0.258576 (tong 0.258576); g.l^0.5/1/2/-1: lech toi da 5.2e-8 ... ok
+khac_fps_lap_va_khong_lap: lap=true khung 39 = 0.1420, lap=false khung 39 = 0.1600 ... ok
+lop_hong_nan_va_clip_rong_khong_panic: lop hong [xoay ngan / tinh_tien ngan / kenh hinh ngan / so_xuong lon / xoay rong]: PANIC x5; goc hong [xoay ngan]: khong panic; lop NaN w=1 -> dau ra huu han = false, w=0.5/NaN/inf/-0 -> true ... ok
+lop_nghi_giu_tung_bit_moi_trong_so_va_fps, mat_na_0_giu_xuong_va_cong_xuong_con_lai, mat_na_nhom_va_lam_mem, moi_xuong_dung_mot_nhom ... ok
+test result: ok. 7 passed; 0 failed
+"""
+
+[sua_sau_kiem]
+ngay = "2026-12-11"
+da_het = "lop.rs: lop hong (xoay/tinh_tien/hinh ngan, so_xuong lon hon du lieu, xoay rong) nay KHONG panic va tra GOC nguyen tung bit (kiem_5_4.rs khoa: 0/6 panic + giong_bit(ket qua, goc) cho ca 5 lop hong); NaN nhat quan: lop NaN cho dau ra huu han o w = 1, 0.5, 2 (truoc: w=1 ra NaN, w khac 1 nuot NaN)."
+con_lai = "mat na 0 van cong kenh hinh (dung doc); khong con loi khong chan nao cua muc nay."
+kiem_lai = "7/7 kiem_5_4 xanh nguyen nguong (cong bien do 0.258576 = tong; g.l^w lech 5.2e-8; nghi/mat na 0 tung bit); 6/6 lop."

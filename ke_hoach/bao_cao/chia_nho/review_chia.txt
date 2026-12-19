@@ -1,0 +1,86 @@
+REVIEW "Chia nhỏ" (Review-chia, 2026-12-18) — CHỈ ĐỌC, không chạy cargo / exe.
+Phạm vi: crates/xuong-chia/**, xuong-app/src/{chia_nho_canh.rs, canh.rs, ung_dung_lenh.rs, ung_dung_xem.rs, lech_phap_tuyen.rs, lib.rs},
+xuong-bang/src/{chia_nho.rs, kieu.rs, kieu_xem.rs, goc_nhin.rs, gia.rs, lib.rs}, test mới của ba crate. So với bản sao lưu
+ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/chia_nho/ (diff --strip-trailing-cr; canh.rs khác cả tệp chỉ vì đổi đuôi dòng).
+
+TỔNG: NẶNG 0 · VỪA 2 · NHẸ 7.
+
+==================================================================== VỪA
+V1. Kéo thanh "Ngưỡng góc": mỗi khung kéo lập lại TOÀN BỘ bảng của mọi lưới được chia.  [CHẮC]
+  Chỗ: xuong-bang/src/chia_nho.rs:23-26 (phát ChiaNhoGoc mỗi khung con trỏ đổi chỗ; hang_thanh trả `moi` mỗi khung
+       giá trị khác) → ung_dung_lenh.rs:71 (đổi ts.goc_do) → chia_nho_canh.rs:48-51 (ts ≠ ts_cu ⇒ bo_het) → :65-66 `lap`
+       cho da + MỌI lưới Vai, rồi tai_luoi mới.
+  Kịch bản: bật Chia nhỏ, mở "Chỉnh chia nhỏ", kéo "Ngưỡng góc" từ 15° xuống 5° trong ~1 s (≈60 khung) → ~60 lần lap_bang
+       (32–89 ms mỗi lần chỉ riêng da 120k tam giác theo số đo CN1, cộng các lưới áo) + 60 lần bo/tai_luoi bộ đệm GPU.
+       Khung kéo rơi xuống ~5–15 fps; ở 2° / 4 lượt (lưới chạm trần 1,5 triệu tam giác) mỗi khung có thể mất cỡ giây.
+       Test tests/chia_nho.rs::keo_thanh_phat_lenh_trong_khoang xác nhận đúng hành vi "mỗi khung kéo một lệnh".
+  Sửa nhỏ nhất: chỉ phát ChiaNhoGoc khi THẢ tay: giữ giá trị đang kéo trong `ui.data` (hiện trên thanh), khi `r.giu`
+       chuyển true→false thì phát một lệnh. (Hoặc phía app: chỉ lập lại khi ts không đổi ≥ 1 khung VÀ chuột không giữ.)
+
+V2. `dat_dinh` đặt đỉnh mới theo vị trí của đỉnh ĐẠI DIỆN đã hàn, không theo đỉnh thật của cạnh.  [NGHI — cần test]
+  Chỗ: xuong-chia/src/dat.rs:325-327 (`c = cha.map(|c| han[c])`, rồi pos[a], pos[b] của đại diện).
+  Bảng hàn lập theo vị trí lượng tử 1e-5 m ở TƯ THẾ LÚC LẬP (chia_nho_canh.rs:104 lập trên vị trí hiện tại). Nếu lúc lập
+  có hai đỉnh KHÁC tấm trùng ô 10 µm (mi mắt khép, môi khép, ngón chạm nhau, hai mảnh áo khâu tách đỉnh mà mô phỏng
+  sau đó kéo lệch), thì ở tư thế sau (`dat_lai` → dat_dinh, bảng giữ nguyên) hai đỉnh tách ra nhưng đỉnh mới trên cạnh
+  (a', b) của tấm 2 vẫn tính từ pos[a] của tấm 1 → tam giác con bị kéo dài thành gai nối hai tấm. Với đường may UV
+  thật (đỉnh tách cùng trọng số da) thì vô hại vì hai đỉnh luôn trùng bit.
+  Sửa nhỏ nhất: trong dat_luot dùng chỉ số THẬT `cha[v-n]` (đổi chỗ hai đầu nếu han[c0] > han[c1] để khớp thứ tự danh
+  sách na/nb), không map qua `han`. Đỉnh không-đại-diện vẫn chép pos[r] nên kín khe từng bit không đổi; lap_bang và
+  dat_dinh vẫn dùng chung dat_luot nên vẫn trùng bit. Thêm test: hai tấm chạm nhau một đỉnh lúc lập, dịch một tấm, kiểm
+  mọi đỉnh mới nằm trong hộp bao của tấm của nó.
+
+==================================================================== NHẸ
+N1. Màu / `hien` mới trễ một khung khi Chia nhỏ bật.  [CHẮC]
+  ung_dung_vo.rs:64 cap_nhat (dựng chia.vat từ vat) chạy TRƯỚC :79 dat_ngoai_hinh (đổi vat_lieu/hien, kể cả tep.ap ẩn
+  phần GLB) → canh() khung đó trả chia.vat cũ. Vòng lặp Poll nên chỉ 1 khung (~16 ms). Sửa: dựng chia.vat trong canh()
+  không được (mượn &), nên đơn giản nhất là gọi dat_ngoai_hinh trước cap_nhat, hoặc trong dat_ngoai_hinh chép lại
+  vat_lieu/hien sang chia.vat theo chỉ số khi chia.bat.
+
+N2. Khi bật và nhân vật chuyển động: mỗi khung mỗi lưới được chia làm clone_from vị trí nguồn + dat_dinh cả lưới (cấp phát
+  mảng tạm `x`, dat.rs:348) + ghi_dinh từ 0 cả lưới con (bộ vẽ thật, dong=true, so lại cả bản CPU `ban`). Mặc định ~vài
+  trăm µs/lưới, nặng (5°/2 lượt) 6,4 ms riêng dat_dinh da. Lưới đang ẨN mà đã có bảng vẫn bị dat_lai mỗi khung
+  (chia_nho_canh.rs:63-64) dù không vẽ. Đứng yên: chỉ so vị trí (~1 MB/lưới da, ~0,1 ms) + clone VatVe — chấp nhận được.
+  Khi TẮT: không thêm gì (cap_nhat trả ngay, iterator lười, lpt không collect) — đạt hợp đồng/tre.rs.
+  Sửa rẻ: bỏ qua dat_lai khi !v.hien (đánh dấu bẩn, đặt khi hiện lại); giữ `x` trong Mem.
+
+N3. Bật cả Lệch pháp tuyến + Chia nhỏ khi đang phát chuyển động: LptCanh dựng lại (tai_luoi ~21 lưới con) mỗi khung trên
+  lưới ĐÃ CHIA (lớn hơn nhiều). Hành vi cũ của Lpt, nhưng giờ nhân theo số tam giác sau chia. [CHẮC] Chỉ ghi nhận.
+
+N4. Test app doi_hinh_cung_cau_truc_chi_ghi_dinh (xuong-app/tests/chia_nho.rs:159) chỉ kiểm `so_ghi_dinh >= ghi + 2`:
+  nếu lưới nguồn được ghi ≥ 2 lần qua các kết quả trung gian thì test vẫn qua khi lưới con KHÔNG được ghi. [NGHI] Sửa: đếm
+  ghi_dinh theo id (BoVe Dem đã có map) và kiểm id con được ghi, vị trí ghi = dat_dinh mới trên vị trí nguồn hiện tại.
+
+N5. Thiếu test quan trọng (app): (a) có tầng Vai thật + tóc/mắt (NguonGhep::gia chỉ một ống tay ⇒ `duoc_chia(t,i)` với
+  i>0, tầng Toc, tầng Vai chưa được thử; chia nhầm/không chia đều không lộ); (b) id nguồn đổi (mặc/cởi → doi_tam cấp id
+  mới) phải bo lưới con cũ và lập lại; (c) số lưới đổi (thêm tóc làm lệch chỉ số Vai). Đọc mã: cả ba đường đều đúng
+  (chia_nho_canh.rs:60-73), chỉ thiếu test giữ.
+
+N6. xuong-bang/tests/chia_nho.rs:132-136 dai_khong_tran_o_240 dùng `if let Some` → nhãn "Chia nhỏ" biến mất (không vẽ)
+  thì test vẫn qua. Sửa: expect cho "Chia nhỏ" luôn có; "Chỉnh chia nhỏ" expect khi xem = bat().
+
+N7. goc_nhin.rs:56 `item_spacing.x = 2.0`: chỉ áp cho ui con của horizontal_wrapped (dải Góc nhìn); popup Chỉnh đèn /
+  Chỉnh chia nhỏ / hộp Ánh sáng mở Area riêng lấy style của ctx nên không bị lan. Nhưng đổi luôn khi Chia nhỏ TẮT: mọi ô
+  của dải sát nhau 2 px (trước 8 px) — người viết đã khai (CNgd_xong.txt). Ghi nhận, không phải lỗi.
+
+==================================================================== MỤC ĐÃ SOI, KHÔNG THẤY LỖI
+1. Kín khe: đã soi, không thấy. Quyết định chia đặt trên nhóm cạnh đã hàn (han.rs dung_canh), mọi mục của nhóm được dấu
+   cùng lúc (luot.rs:234); cạnh 3+ tam giác và cạnh biên → trung điểm thẳng; đường may UV: mỗi cạnh thật một đỉnh, đỉnh
+   không-đại-diện chép pos[r] (dat.rs:316-318, r < v luôn đặt trước) ⇒ trùng bit cả ở lap_bang lẫn dat_dinh tư thế khác;
+   tam giác hỏng/suy biến hàn (cua = KHONG) không bao giờ bị dấu; luật đóng (2 cạnh → 3; xanh + 1 → 3) lan qua hàng đợi
+   tới ổn định nên không còn tam giác 2 cạnh; con của chia 2 mang cờ xanh đúng; NaN chỉ hàn với chính nó.
+2. Tất định: đã soi, không thấy (không HashMap/HashSet trong xuong-chia ngoài lech::BangKe — chỉ dùng thứ tự chèn).
+3. dat_dinh / noi_suy / chỉ số: đã soi, không thấy (ds trỏ trong [t0,t1) của lượt; tam_dong chỉ chứa đỉnh < v0 của lượt;
+   chuan/dat_mot chặn 0 và không hữu hạn; noi_suy dùng cha THẬT nên UV đúng phía đường may; u32 không tràn với trần 1,5 tr;
+   so_luot 0 / goc NaN → không chia). Ngoài V2.
+4. Vòng đời GPU: đã soi, không thấy rò / bo hai lần / dùng id đã bo (tắt: bo_het một lần nhờ ts_cu.take; đổi tham số:
+   bo_het; id nguồn đổi / không còn thuộc diện: bo(m.take()); số lưới giảm: drain(k..); id cấp tăng dần ở KhoLuoi nên không
+   tái dùng; Lpt chỉ giữ id con để SO, không bo/ghi nó; tắt Chia khi Lpt bật → Lpt thấy id khác, dựng lại, bo con của nó).
+5. Ghép (tầng, chỉ số): đã soi, không thấy (canh.rs:608 cùng thứ tự với dung_lai; GLB phần 0 luôn là Da theo BTreeMap khoá 0;
+   Toc, mắt, răng, móng, lông không chia; vat thay chép từ vat mỗi khung, chỉ đổi `luoi`; DuLieuCanh.vat không đổi).
+   Ngoài N1.
+7. Khung dây / lớp phủ: đã soi, không thấy lệch (khung dây dựng từ `tam` của lưới đang vẽ = lưới con; ma_chon giữ nguyên;
+   hộp bao theo lưới gốc, phồng Hermite cỡ mm — không đáng kể).
+8. Lệnh: đã soi, không thấy (NaN/vô cực bị bỏ, kẹp theo CHIA_NHO_*, đi nhánh xu_ly_xem không vào lịch sử/dự án;
+   Số lượt chỉ phát khi nấc đổi).
+10. Trái hợp đồng không khai: không thấy (các chỗ lệch — ghi cả lưới con, pháp tuyến không theo khi vị trí giữ nguyên,
+   bảng đóng băng khi đổi thân, item_spacing — đều đã khai trong CNapp_xong / CNgd_xong).

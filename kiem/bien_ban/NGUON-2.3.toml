@@ -1,0 +1,63 @@
+id = "NGUON-2.3"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 2"
+pham_vi = "xuong/crates/xuong-nguon/Cargo.toml (float_roundtrip), src/tham_so.rs (157 dòng) + tham_so_thu.rs (119 dòng), golden mới xuong/vang/nguon/tham_so.npz + KHOA_THAM_SO.md, script xuong/vang_py/sinh_nguon_tham_so.py (104 dòng). Hồ sơ vòng 1 ở mục [vong_1]."
+lenh = [
+  "md5sum xuong/Cargo.lock; grep serde_json -A10 Cargo.lock; đếm [[package]]   (cwd D:\\single-person-v4\\xuong)",
+  "XUONG_VANG=<scratchpad>/k71v3/r1 và /r2 python xuong/vang_py/sinh_nguon_tham_so.py   (cwd D:\\single-person-v4; env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4); md5sum r1, r2, đĩa",
+  "python -c … newcharmorph.tham_so.nap_tham_so trên 9 tệp theo vao.tep, so từng bit f64 với ra.<ca>.* của golden trên đĩa (đọc độc lập, không dùng script tác giả)",
+  "cargo check -p xuong-nguon",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "cargo test --release -p xuong-nguon --lib -- --ignored do_nap --nocapture",
+]
+ly_do = "Đạt: lỗi vòng 1 đã sửa đúng. (1) xuong-nguon/Cargo.toml dòng 10: serde_json = { workspace = true, features = [\"float_roundtrip\"] }; Cargo.lock md5 c3b3cd0788687d7a9035e572aee5f42d (trùng lúc kiểm vòng 1), 417 package, serde_json vẫn 1.0.157 cùng phụ thuộc (itoa, memchr, serde, serde_core, zmij) — không thêm crate (feature không đổi lock). (2) Script golden chạy 2 lần vào XUONG_VANG riêng: cả 2 bản md5 b15359c6cb74a6742d614c2f9c35c31b = bản trên đĩa (tất định nhờ cố định giờ zip theo ngày nguồn 2026-12-09); chỉ ghi <XUONG_VANG>/nguon/tham_so.npz, không ghi chỗ khác; 104 dòng. (3) Tự đọc 9 JSON bằng newcharmorph.tham_so.nap_tham_so: 5 243 số thực trùng golden từng bit (lệch 0), tên/kieu trùng. (4) Test Rust vang_gia_tri_python nạp golden bằng xuong_vang::nap (không tự so với chính nó), duyệt vao.tep thật, so to_bits: in '0/5252 số lệch Python' (5 243 số thực + 9 phien_ban), qua. Test file tạm nay có pid trong tên."
+loi = []
+de_nghi_khong_chan = [
+  "KHOA_THAM_SO.md viết tay (script không sinh) — khi đổi script nhớ sửa tay.",
+  "ghi(): vẫn kiểm p.exists() rồi ghi (TOCTOU) — như vòng 1, không chặn.",
+]
+ghi_chu = """
+- Cả bộ test xuong-nguon: 59 qua / 0 trượt / 3 ignored (debug, XUONG_VANG_BAT_BUOC=1); clippy mã thoát 0.
+- Golden có 96 khoá trong npz (92 vao/ra + 4 khoá _dinh_dang/_phien_ban/_truc/_mo_ta), _truc = "py", tep_nguon 9 mục.
+"""
+
+[so_do]
+cargo_lock_md5 = "c3b3cd0788687d7a9035e572aee5f42d"
+cargo_lock_so_package = 417
+crate_moi = 0
+golden_md5 = "b15359c6cb74a6742d614c2f9c35c31b"
+golden_chay_lai_trung_md5 = "2/2 trùng nhau và trùng đĩa"
+golden_mb = 0.618
+golden_khoa_vao_ra = 92
+python_tu_doc_so_thuc = 5243
+python_tu_doc_lech_bit = 0
+rust_so_bit = 5252
+rust_lech_bit = 0
+cargo_test_xuong_nguon = { qua = 59, truot = 0, bo_qua = 3 }
+clippy_ma_thoat = 0
+dong = { tham_so = 157, tham_so_thu = 119, sinh_nguon_tham_so = 104 }
+
+[vong_1]
+ket_luan = "truot"
+ly_do = "Số đọc từ file Python KHÔNG bằng giá trị Python: serde_json không bật float_roundtrip → 593/5 252 số (11,3 %) lệch đúng 1 ULP so với Python float() (vd 'Athletic head only' Python 0.11367329920309707, Rust 0.11367329920309709). Bật float_roundtrip trong crate nháp → 0. Đếm đạt (385/709/385/385/709/709/385/198/208), khứ hồi Rust→Rust bằng tuyệt đối, lỗi dinh_dang/phien_ban đúng loại, test 4/4, clippy sạch — nhưng test chỉ so đếm nên không bắt được lỗi."
+loi = [
+  "tham_so.rs đọc số JSON lệch 1 ULP so với Python ở 593/5 252 giá trị (serde_json mặc định). Sửa: bật feature float_roundtrip, không thêm crate.",
+  "Thêm test so GIÁ TRỊ với Python (golden), so từng bit.",
+]
+de_nghi_khong_chan = [
+  "File tạm cố định %TEMP%/xuong_nguon_tham_so_thu.json có thể đua khi nhiều agent chạy test (đã sửa ở vòng 2: thêm pid).",
+  "ghi(): TOCTOU exists→write.",
+  "phien_ban chấp nhận 1.0 (như Python).",
+]
+
+[vong_1.so_do]
+so_file = 9
+so_so_json = 5252
+so_lech_python = 593
+lech_ulp_max = 1
+so_lech_khi_float_roundtrip = 0
+cargo_test_tham_so = { qua = 4, truot = 0 }
+clippy_ma_thoat = 0

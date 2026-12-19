@@ -1,0 +1,5 @@
+1. Phụ thuộc thừa: grep `toml::` / `use toml` trong xuong-app/{src,tests,benches,examples} không có kết quả -> đã xoá dòng `toml.workspace = true` (kèm chú thích) ở crates/xuong-app/Cargo.toml:23.
+2. Tên thư mục sai báo hai lần: crates/xuong-goi/src/kho.rs:126-128, `self.ten_sai = ten_sai_nay` dời vào trong `if let Ok(rd)`, chỉ cập nhật khi đọc được thư mục.
+3. Test thêm (tests/kho_luc_chay.rs, 173 dòng): vang_mot_nhip_co_lai_hong_giu_ban_tot_bao_mot_lan; ten_thu_muc_sai_loai_vang_mot_nhip_khong_bao_lan_hai (đã xác nhận trượt trên kho.rs cũ, qua trên mã mới).
+Kiểm: cargo test --offline -p xuong-goi --profile thu: 12+9 qua, 0 trượt. cargo check --offline -p xuong-app --profile thu --tests: sạch, không cảnh báo.
+Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_a_sua2/

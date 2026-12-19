@@ -1,0 +1,31 @@
+id = "KIEM-1.6"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-kiem/src/chup.rs (141 dòng)", "crates/xuong-kiem/src/chup_thu.rs (142 dòng, test)"]
+chat_luong = "Gọn (141 + 142 dòng, hàm <=45 dòng); lib.rs chỉ khai báo; exe/ngưỡng/hạn giờ tách bạch, test dùng exe giả .cmd; chống nhận ảnh cũ còn sót (so giờ sửa file); hết giờ có giết tiến trình qua chay_lenh_han; không unwrap trên đầu vào ngoài. Yếu: test thật là #[ignore] nên cargo test thường không đo vế chính (chỉ chạy tay hoặc qua cổng nếu có)."
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-kiem --lib chup   (4 qua, 1 ignored)",
+  "XUONG_XEM_EXE=target/release/xuong-xem.exe XUONG_GLB_CHUP=vang/xuat/gia.glb ... test --lib hai_lan_chup_that -- --ignored --nocapture   (exe release cũ)",
+  "XUONG_XEM_EXE=target/debug/xuong-xem.exe XUONG_GLB_CHUP=vang/xuat/gia.glb ... test --lib hai_lan_chup_that -- --ignored --nocapture",
+  "như trên với vang/xuat/ng_g1_b300_k4.glb",
+  "target/debug/xuong-kiem.exe chup vang/xuat/ng_g1_b300_k4.glb <scratch>/kiem_dot/k16/a.bmp  (+ python đếm màu ảnh)",
+]
+ly_do = "Tiêu chuẩn: chụp 2 lần cùng GLB: <=0,1% px lệch, PSNR >=40 dB; <=10 s/ảnh. Đã chạy THẬT bằng xuong-xem.exe (debug, build 15:52 ngày 11/12, có XUONG_XEM_AN_CUA_SO/DT): gia.glb -> lệch 0, PSNR inf, 2,10 s (lần đầu, gồm khởi động); ng_g1_b300_k4.glb -> lệch 0, PSNR inf, 0,99 s. Ảnh không rỗng: 512x512, 2797 màu khác nhau (chống đạt giả kiểu 2 ảnh trắng giống nhau). Exe release (10/12 14:03) CŨ: thiếu XUONG_XEM_AN_CUA_SO/DT -> chạy treo, hết giờ 10 s bị giết đúng (test 'hết giờ' của tác giả cũng khẳng định) -> không dùng được; cần build lại release khi miền XEM cho phép (tôi không build/ghi đè theo luật). Phần độc lập có test thật: biến môi trường đủ, thứ tự tìm exe, mã thoát !=0, không ra ảnh, ảnh cũ sót không nhận, hết giờ, ngưỡng so (0,2% đạt ở 0,5% nhưng trượt ở 0,1%)."
+loi_chan = []
+loi_khong_chan = [
+  "target/release/xuong-xem.exe là bản cũ (thiếu các biến chụp tất định) -> tim_exe ưu tiên release trước debug nên mặc định sẽ chọn exe cũ và báo hết giờ; nên build lại release hoặc đổi thứ tự tìm.",
+  "hai_lan_chup_that_cung_glb là #[ignore]: không có gì tự chạy vế chính trong cargo test thường; kiểm cổng kiem.toml (KIEM-4.1) xem có cổng gọi nó không.",
+  "Mới chụp 2 GLB giả (không phải người thật, không có hoạt ảnh): đủ cho tiêu chuẩn ghi trong 07 nhưng chưa chứng minh tất định với cảnh đổi theo thời gian.",
+]
+ghi_chu = [
+  "chup_hai_lan chạy lần 1 + lần 2 tuần tự rồi so; giây lâu nhất = max hai lần.",
+  "Tôi không build/ghi đè xuong-xem.exe; chỉ dùng exe debug có sẵn.",
+]
+
+[so_do]
+cargo_test = "test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 18 filtered out; finished in 1.76s"
+that_gia_glb = "DO chup_ti_le_lech=0; DO chup_psnr_db=inf; DO chup_giay_max=2.10"
+that_ng_g1_glb = "DO chup_ti_le_lech=0; DO chup_psnr_db=inf; DO chup_giay_max=0.99"
+anh_khong_rong = "512x512, 2797 màu khác nhau"
+exe_release_cu = "hết giờ (10 s) khi chụp ...gia.glb (đúng hành vi hạn giờ; exe thiếu biến tất định)"

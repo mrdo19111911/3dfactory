@@ -1,0 +1,69 @@
+G-12 VẼ MÉP HAI LƯỢT: báo cáo cài đặt (2026-12-19, xong 15:03)
+Hợp đồng: dot_1812d/GIAO_DIEN_TOC_TEP.md mục G-12. Thiết kế: vien_hai_luot_thiet_ke.txt.
+Sao lưu trước khi sửa: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/toc_vien_hai_luot/ (9 tệp).
+Log: _log/dot_1812i/vien2_cai/ (moc_truoc.log, ve_sua1.log, ve_toan_bo2.log, app_toan_bo.log, build.log; ảnh mốc truoc/, sau/).
+
+1. TỆP ĐÃ SỬA / TẠO (số dòng)
+xuong-ve/src:
+- vat_lieu.rs (181): VlToc thêm `hai_luot: bool` (mặc định false).
+- bang_vl.rs (117): MoTaVl thêm `luot_2`; mo_ta() có nhánh `Toc(t) if t.hai_luot => MO_TA_DAC`; ghep_wgsl_nguon: ống trong
+  `toc_the::HAI_LUOT` thì đoạn vật liệu đi qua `toc_the::them_hai_luot`. TAT_CA GIỮ 6 mục (xem lệch 1).
+- toc_the.rs (120): NGUONG_MEP = 0.5, MO_TA_DAC, MO_TA_MEP, TRON_MEP, HAI_LUOT, alpha_mep(), them_hai_luot(); 2 bài thuần mới.
+- ve_vl.rs (243): vật có luot_2 ⇒ thêm một mục lớp 2 cùng the_hien; nhóm 1 đánh chỉ số theo the_hien; ống lượt 2 dựng
+  bằng bố cục + nhóm 1 của ống lượt 1 (chi_so_ong_2); dung_san dựng sẵn thêm toc_dac (không dựng sẵn toc_mep).
+- toc.wgsl (106): TRÙNG TỪNG BYTE với bản gốc (xem lệch 1).
+- toc_hai.wgsl (26, MỚI): const NGUONG_MEP: f32 = 0.5; fs_dac; fs_mep.
+- NGOÀI DANH SÁCH, sửa tối thiểu: shader_nong.rs (108; 1 dòng: tep_vl "toc_dac" | "toc_mep" => "toc", để nạp nóng
+  toc.wgsl áp cả cho hai ống mới); ve_vl_nong.rs (54; +2 dòng: dung_lai dựng lại cả ống hai lượt ĐÃ có).
+xuong-ve/tests: toc_hai_luot.rs (264, MỚI): 1 bài #[ignore] so mốc đường cũ (10 ảnh) + 3 bài GPU hai lượt.
+xuong-app:
+- src/lam_sac.rs (40): thêm `anh_len_gpu(&AnhToc) -> Cow` (luôn Borrowed ảnh gốc; kiểu danh mục ⇒ một dòng nhật ký
+  "vẽ mép hai lượt: ảnh gốc W×H lên GPU (không làm sắc), ngưỡng đặc 0,50, mép trộn a/0,50"); bang_tra/lam_sac/chon giữ.
+- src/canh.rs (300, không thêm dòng): dòng 114 `hai_luot: anh.is_some_and(|(_, a)| a.lam_sac)`; dòng 209 gọi anh_len_gpu.
+- tests/lam_sac.rs (272): nửa "lên máy vẽ" của anh_xuat_khong_doi_khi_bat_lam_sac viết lại (ảnh lên GPU = ảnh gốc, đúng
+  1 lần); nửa tệp xuất giữ. Thêm anh_len_gpu_anh_goc_va_mot_dong_nhat_ky, vl_toc_bat_hai_luot_theo_co.
+
+LỆCH THIẾT KẾ / HỢP ĐỒNG VÀ LÝ DO
+(1) QUAN TRỌNG. Hợp đồng ghi "toc.wgsl: tách phần tô thành hàm to_toc; fs cũ gọi lại hàm ấy", thiết kế ghi "TAT_CA tăng
+    lên 8". Cả hai làm TRƯỢT bài mốc từng bit tests/moc_b0.rs (băm văn bản WGSL đã ghép của TAT_CA; cấm sửa), dù ảnh
+    vẫn trùng byte (bản tách đầu tiên: 10/10 ảnh mốc 0 byte khác, nhưng moc_b0 trượt: 9 ống ≠ 7, và băm toc_the đổi).
+    Cách đã làm (sửa mã, không sửa bài): toc.wgsl giữ nguyên từng byte; TAT_CA giữ 6; ống hai lượt nằm ở
+    toc_the::HAI_LUOT. Mã của ống hai lượt = toc.wgsl + hàm `to_toc` SINH LÚC GHÉP từ chính thân `fs` (chép thân, bỏ
+    `discard` theo alpha làm sắc, đổi `return ra_man_a(s, a)` thành `return vec4(s, a0)`) + toc_hai.wgsl. Như vậy vẫn
+    MỘT nguồn tô/đèn/Kajiya-Kay (thân fs), fs cũ không đổi. Đánh đổi: dựa vào khớp chuỗi đầu fs / khối discard /
+    dòng return; nếu sau này ai sửa ba chỗ đó trong toc.wgsl thì không sinh được to_toc ⇒ dựng ống toc_dac lỗi rõ
+    ràng (bài hai_luot_dung_mo_ta_va_wgsl + bài GPU sẽ trượt, nạp nóng bắt lỗi), không vẽ sai lặng lẽ. Bản tách kiểu
+    hợp đồng lưu tại _log/dot_1812i/vien2_cai/toc_wgsl_ban_tach_vao_toc.txt nếu muốn đổi mốc B0 sau này (cần người quyết).
+(2) Ống toc_mep không dựng sẵn; dựng đồng bộ lần đầu gặp, dùng chung bố cục ống toc_dac (đúng hợp đồng). Nạp nóng chỉ dựng
+    lại ống hai lượt đã có ⇒ không có trường hợp toc_mep mang bố cục riêng.
+(3) toc_hai.wgsl KHÔNG nạp nóng được (nhúng); sửa toc.wgsl thì nạp nóng áp cho cả ba ống tóc thẻ.
+(4) Bài lam_sac.rs::lam_tam (#[ignore], giữ nguyên) nay vẽ hai lượt vì đi qua vl_toc. Chú thích "đủ 6 ống" ở ve_vl_nong đã chỉnh.
+
+2. CỔNG
+(a) test thuần: QUA. toc_the: alpha_mep_lien_tuc_don_dieu, hai_luot_dung_mo_ta_va_wgsl (mo_ta theo hai_luot; WGSL có
+    fs_dac, fs_mep, fs, to_toc; "const NGUONG_MEP: f32 = 0.5;" trùng hằng Rust). App: vl_toc_bat_hai_luot_theo_co,
+    anh_len_gpu_anh_goc_va_mot_dong_nhat_ky (Borrowed đúng con trỏ; 1 dòng khi cờ bật, 0 khi tắt).
+(b) đường cũ không đổi: QUA. toc.wgsl trùng byte gốc; moc_b0 qua; 10/10 ảnh mốc đường cũ 0 byte khác (thẻ 512 ×2,
+    xoay 256 ×4, tấm phẳng ×4); vl_toc 3/3; ảnh chuẩn xem_5_2_toc.png lệch 0,0000 % (ngưỡng 8/255 và 0) = như trước;
+    xoay 360° đường cũ 0,006 % = như trước; kiem_xem_5_2 3/3; mau_toc qua (trong lượt app).
+(c) bài GPU hai lượt: QUA.
+    - vẽ hai lần 512²: trùng từng byte. (Khác đường A2C: 12,31 % điểm lệch > 8/255, như mong đợi.)
+    - xoay 360°, 36 ảnh 256²: ảnh kề lệch lớn nhất 0,613 % (>0), 0,237 % (>2/255), 0,111 % (>8/255) — ngưỡng 3 %.
+    - đảo thứ tự 73 vật: màu lệch > 8/255 ở 0,479 % điểm (ngưỡng 0,5 %; SÁT ngưỡng, mô phỏng dự đoán 0,27 %);
+      độ phủ (tóc đen trên nền trắng, không đèn): lệch 0 điểm, tổng phủ trùng (28.708.190 = 28.708.190).
+    - alpha 255: trùng đường cũ 0 byte khác (thẻ đặc); alpha 0: 0 điểm khác nền; alpha 64/255: độ phủ 0,5010
+      (mong đợi alpha_mep = 0,5020; sai ≤ 0,02).
+    - so_loi_gpu = 0.
+(d) toàn bộ: xuong-ve 288 qua / 0 trượt / 4 bỏ qua (mốc 283/0/3; +5 bài mới, +1 bỏ qua = bài so mốc).
+    xuong-app 568 / 0 / 130 (mốc 566/0/130; +2 bài mới). Không cảnh báo mới từ tệp của tôi.
+(e), (f): không phải việc của lượt này (chưa đo ảnh app thật, chưa đo thời gian khung).
+
+3. BẢN THỬ
+target/thu/xuong-app.exe — 26.026.496 byte, 2026-12-19 15:00:19 (+07), SHA-256 9b803bc8…0c15a4. KHÔNG chạy app.
+
+4. CHƯA KIỂM / ĐÁNG NGỜ
+- Đảo thứ tự: 0,479 % sát ngưỡng 0,5 % trên cảnh thử 73 thẻ chồng nhau; cảnh thật nhiều thẻ hơn có thể vượt (đây là
+  nợ đã biết của hợp đồng: màu chỗ hai mép chồng phụ thuộc thứ tự).
+- Cách sinh to_toc bằng khớp chuỗi (lệch 1) cần agent chính / người dùng chấp nhận, hoặc quyết đổi mốc B0.
+- Ống mép: bố cục dùng chung với ống đặc nhờ chi_so_ong_2; chưa có bài GPU riêng cho đường nạp nóng của hai ống mới.
+- Mép thẻ mặt sau + depth bias, trộn trong sRGB: chưa kiểm trên GPU (nợ hợp đồng).

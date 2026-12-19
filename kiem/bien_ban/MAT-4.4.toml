@@ -1,0 +1,235 @@
+id = "MAT-4.4"
+vong = 3
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "Sửa đúng chỗ, gọn: trường φ liên tục (he_cam, 0,3·L, thước theo cỡ mặt), tên xương rigify không hằng riêng nhân vật, 0 unwrap ngoài test, file ≤ 215 dòng, hàm < 100; test hồi quy gian_ham_that mới. Còn nhỏ: trong_so_mat.rs 213 dòng mã (cảnh báo > 200 của công cụ co), thiếu dấu cách ở `y_duoi,so_dinh_qua_k`, ngưỡng CUI_GOC=56 trong test là số của bản trước hạ mép."
+ngay = "2026-12-11"
+nguoi_kiem = "dot14 (ban chep 2026-12-11 sau 18:57, sau sua cua tac gia; scratchpad/kiem_dot14/ws; ban goc so sanh scratchpad/tg73/goc -> kiem_dot14/wsg)"
+ghi_chu = """
+ĐẠT (vòng 3). Hồi quy của vòng 2 đã hết, người kiểm tự đo (mã kiem13_b1.rs đợt 13 chạy lại trên bản mới, cộng kiem14.rs / kiem14_phi.rs viết thêm): chỉ há hàm 25 độ: 0 cạnh > 1,5x (vùng gáy/họng 1 038 cạnh), tệ nhất 1,315x (đợt 13: 30 cạnh > 2x, 4,74x); 11,63 độ: 0 cạnh, 1,149x (đợt 13: 11 cạnh, 2,46x) — bằng hệt bản gốc. Số trong lời: tổng hàng lệch 1 max 4,56e-8; âm 0; ảnh hưởng max 8; mất khi cắt 8 trên 16 526 đỉnh vùng đầu trung bình 0,323 % / tệ nhất 12,01 % (đỉnh 19308); bù 64 đỉnh; 0 đỉnh da y >= y_tren còn xương thân khác head; cổ cao nhất viền - 15,91 mm (lời >= 15). Khớp số tác giả, không lệch.
+Xoay đầu (hàm 0), gáy/họng, số cạnh > 2x: cúi 35: 56 (gốc 56; vòng 2: 118); ngửa 30: 0 (gốc 0; vòng 2: 84); nghiêng 20: 9/8 (như gốc); xoay 45: 53/62 (như gốc); tư thế phối ngửa30+nghiêng20+xoay45: 72 (gốc 69, +4,3 %).
+Kiểm riêng đợt 14: (a) bước nhảy trọng số trong dải chuyển tiếp (21 143 cạnh y menton-60..viền): |Δ w cổ| max 0,6614 (gốc 0,6614), |Δ L1| max 1,499 (như gốc), L1/mm max 0,414 (như gốc); cạnh |Δ w cổ| > 0,3: 68 (như gốc), > 0,2: 126 (gốc 123). φ liên tục: |Δφ| max 0,147 / mm cạnh; mặt nạ m max 0,139 / mm (giải tích gốc 0,075 / mm); y_tren 1542,24, y_duoi 1501,16: 0 đỉnh y < y_duoi mà m > 0, 0 đỉnh y >= y_tren mà m < 1 (nghĩa mới của y_duoi đúng). Đối xứng trái/phải (ghép gương 35 576 cặp): max |φ_L - φ_R| 1,8e-5, max |m_L - m_R| 8,1e-6. (b) há hàm 0/5/10/15/20/25 độ x 8 tư thế đầu x 3 vùng (144 ca): vùng gáy/họng và vùng trước bản lề: không ca nào vượt gốc quá 5 % (tổng gáy 1 928 vs 1 915 gốc, +0,7 %; trước bản lề 0 vs 0); chỉ tư thế phối ngửa30+nghiêng20+xoay45 cao hơn gốc 2–4 cạnh (72/73 vs 69/71 = +4,3 % / +2,8 %). Vùng rộng hơn tự đặt (|x| <= 100 mm, menton-60..viền): cùng tư thế phối vượt 5 % ở 6/144 ca (74 vs 69 = +7,2 % ở há 0; 75 vs 71 = +5,6 % ở há 5–25); tổng 144 ca 3 868 vs 3 830 gốc (+1,0 %). Không tiêu chuẩn nào của lời 4.4 nói về giãn nên ghi là điểm nên sửa, không chặn. Dưới cằm (z >= bản lề) vài số nhích xấu hơn bản trước nhưng < 2x: ngửa 30 max 1,50x (gốc 1,30x), xoay 45 1,355x (1,27x), phối 1,884x (1,603x).
+Cái không đổi nhưng cần biết: đỉnh da có cổ > 0 mà y >= menton: 91 (đợt 13 vòng 2: 0; gốc 103) — đều ngoài tập môi–cằm (sau bản lề hoặc |x| > khoé), nên không vi phạm lời 4.4 ('0 đỉnh da mặt có trọng số cổ' = y >= y_tren: 0) hay 7.3.
+"""
+tieu_chi = "04_mat.md dòng MAT-4.4: tổng = 1 +- 1e-5; <= 8 ảnh hưởng; mất trọng số trung bình < 1 %, tệ nhất < 15 %; 0 đỉnh da mặt có trọng số cổ; dải chuyển tiếp dưới cằm >= 15 mm dưới môi dưới; điều kiện điều phối đợt 13 (quyết 2026-12-11): giãn cạnh khi há hàm không tệ hơn bản trước khi hạ mép (0 cạnh > 2x); người kiểm thêm: bước nhảy trọng số, đối xứng, nghĩa mới của y_tren/y_duoi."
+ly_do = "ĐẠT. Mọi số của lời đạt và khớp tác giả; điều kiện giãn hàm (hồi quy đợt 13) đã sạch: 0 cạnh > 2x khi há 25 độ và 11,63 độ (tệ nhất 1,315x / 1,149x = bản gốc), cúi 35 về 56 cạnh (= gốc), ngửa 30 về 0. Bước nhảy trọng số không tệ hơn gốc. B1 vẫn 0,00036 mm (xem MAT-7.3). Trường BaoCaoTrongSo.y_tren / y_duoi đổi nghĩa nhưng trong repo chỉ có hai chỗ dùng (trong_so_mat_thu.rs kiểm y_tren, tests/trong_so_that.rs in số) cùng crate và đã đúng; các y_tren / y_duoi ở xuong-mat-vung (MatNaHam) là kiểu khác, không liên quan. Giới hạn đã biết: tư thế phối ngửa30+nghiêng20+xoay45 giãn > 2x nhiều hơn gốc 2–6 cạnh (gáy/họng, nằm trong dải chuyển tiếp cổ)."
+diem_chan = [
+]
+diem_nen_sua = [
+  "Tư thế phối ngửa30+nghiêng20+xoay45: 72–75 cạnh > 2x so với gốc 69–71 (vùng rộng +5,6..+7,2 %); nếu muốn chặt hơn thì thêm vào gian_ham_that.rs một ca phối với ngưỡng bằng gốc + 5 % (hiện test chỉ giữ há hàm và cúi 35).",
+  "trong_so_mat.rs 213 dòng mã (cảnh báo > 200): tách khối báo cáo cắt ra hàm riêng; sửa `y_duoi,so_dinh_qua_k` thiếu dấu cách (rustfmt).",
+  "Hằng CUI_GOC = 56 trong gian_ham_that.rs ghi nguồn 'bản trước vòng hạ mép (đợt 13)'; nên ghi rõ đó cũng là bản gốc (tg73/goc) để lần sau không hiểu nhầm.",
+]
+diem_cho_nguoi_dung = [
+]
+lenh = "XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 CARGO_TARGET_DIR=scratchpad/kiem_dot14/tgt cargo test -p xuong-mat-xuong --offline --release --test <kiem13_b1|kiem14|kiem14_phi|gian_ham_that|b1|trong_so_that> -- --nocapture (ban chep scratchpad/kiem_dot14/ws; ban goc scratchpad/kiem_dot14/wsg, target rieng tgt_g). Toan crate: 52 unit + 11 test that, deu ok."
+bao_cao_chi_tiet = "scratchpad/kiem_dot14/ (log k_b1.log, k_b1_goc.log, k14_moi.log, k14_goc.log, ktest_all.log; ma do kiem13_b1.rs, kiem14.rs, kiem14_phi.rs, cmp.py)"
+
+[so_do]
+tong_hang = "lệch 1 max 4,56e-8; âm 0; ảnh hưởng max 8"
+mat_khi_cat_8 = "16 526 đỉnh: trung bình 0,323 %, tệ nhất 12,01 % (đỉnh 19308); bù 64 đỉnh; qua k 1870"
+gian_ham_25 = "1 038 cạnh gáy/họng: 0 cạnh > 1,5x, max 1,315x (gốc 1,315x; đợt 13: 30 cạnh > 2x, 4,74x)"
+gian_ham_11_63 = "0 cạnh > 1,5x, max 1,149x (gốc 1,149x; đợt 13: 11 cạnh > 2x, 2,46x)"
+gian_xoay_dau_gay_hong = "cúi 35: 56 cạnh > 2x (gốc 56); ngửa 30: 0 (0); nghiêng 20: 9/8 (9/8); xoay 45: 53/62 (53/62); phối ngửa30+nghiêng20+xoay45: 72 (69)"
+do_tron = "|Δ w cổ| max 0,661 (gốc 0,661); 68 cạnh > 0,3 (68); 126 cạnh > 0,2 (123); L1/mm max 0,414 (0,414); |Δφ|/mm 0,147; m/mm 0,139 (gốc giải tích 0,075)"
+gian_5_goc_x_8_tu_the = "144 ca: gáy 1 928 vs gốc 1 915 (+0,7 %); trước bản lề 0 vs 0; vùng rộng 1 940 vs 1 915; 6/144 ca vùng rộng vượt gốc +5 % (đều là tư thế phối)"
+y_tren_y_duoi = "1542,24 / 1501,16 mm; 0 đỉnh y<y_duoi có m>0; 0 đỉnh y>=y_tren có m<1"
+doi_xung = "35 576 cặp gương: max |Δφ| 1,8e-5; max |Δm| 8,1e-6"
+test_toan_crate = "52 unit ok; b1, doi_xung_that, duong_that, gian_ham_that, lop_that, rigify_that, trong_so_that đều ok (XUONG_VANG_BAT_BUOC=1)"
+chat_luong_code = "file lớn nhất src 213 dòng mã (trong_so_mat.rs; tổng 215), test 181; hàm dài nhất < 90; 0 unwrap/expect/panic ngoài test; tên 'chin'/'jaw'/'lip.'/'neck' là tên xương rigify; hằng 0,7 / 0,3 là tỉ lệ theo L, không có chỉ số đỉnh hay số riêng nhân vật"
+
+[vong_2]
+id = "MAT-4.4"
+vong = 2
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "Số trong lời đều đạt và khớp tác giả; nhưng nhánh 'chuyển trọng số thân gỡ đi sang xương hàm/môi' tạo bước nhảy trọng số ở góc hàm. Test trong_so_that vẫn có hàm 107 dòng (công cụ co báo LỖI > 100)."
+ngay = "2026-12-11"
+nguoi_kiem = "dot13 (ban chep 2026-12-11 18:28; scratchpad/kiem_dot13/ws)"
+ghi_chu = "TRƯỢT vòng 2: mọi con số của lời 4.4 ĐẠT (xem so_do) nhưng thay đổi đợt 13 (hạ mép mặt nạ xuống đáy cằm + chuyển trọng số thân bị gỡ sang xương hàm/môi) gây HỒI QUY ở góc hàm: khi chỉ há hàm, cạnh da giãn > 2x (thước giãn <= 2x của dự án, MAT-5.7/6.3): 25 độ: 30 cạnh > 2x, tệ nhất 4,74x (p99 3,03); 11,63 độ: 11 cạnh > 2x, tệ nhất 2,46x; bản cũ cùng mã đo: 0 cạnh > 2x, tệ nhất 1,315x / 1,149x. Nếu điều phối coi giãn nằm ngoài phạm vi lời 4.4 thì 4.4 đạt theo chữ; người kiểm không có thẩm quyền đổi tiêu chuẩn nên ghi TRƯỢT kèm số."
+tieu_chi = "04_mat.md dòng MAT-4.4: tổng = 1 +- 1e-5; <= 8 ảnh hưởng; mất trọng số trung bình < 1 %, tệ nhất < 15 %; 0 đỉnh da mặt có trọng số cổ; dải chuyển tiếp dưới cằm >= 15 mm dưới môi dưới; (người kiểm thêm theo yêu cầu điều phối) độ trơn trọng số qua mép mới, không âm, giãn cạnh dưới cằm khi há 25 độ."
+ly_do = """
+Chữ của lời (người kiểm đo lại bằng mã riêng kiem13_b1.rs, bản chép 18:28): tổng hàng lệch 1 max 4,66e-8; trọng số âm 0; ảnh hưởng max 8; mất khi cắt 8 trên 16 526 đỉnh vùng đầu: trung bình 0,323 %, tệ nhất 12,01 % (đỉnh 19308), bù phân tán 64 đỉnh (đúng số tác giả, không đổi so bản cũ); đỉnh da vùng đầu có y >= y_tren mà còn xương thân khác head: 0; đỉnh có cổ cao nhất viền - 36,52 mm. Tổng đỉnh có cổ 963 (cũ 1080).
+Độ trơn qua mép: |Δ w cổ| max trên một cạnh 0,577 (cũ 0,661), 80 cạnh > 0,3 (cũ 68); |Δ L1 trọng số| / mm: p99 0,215 (cũ 0,211), max 0,414 (như cũ) => không xấu đi.
+HỒI QUY (cùng mã đo chạy trên bản cũ và mới, hệ đầu nghỉ): (1) chỉ há hàm 25 độ: cạnh > 2x: 30 (cũ 0); tệ nhất 4,74x (cũ 1,315x); 11,63 độ: 11 cạnh > 2x, tệ nhất 2,46x (cũ 1,149x, 0 cạnh). Vị trí: góc hàm / sườn dưới hàm, |x| 44–51 mm, y -59..-34 mm, z -19..+25 mm, cạnh nghỉ dài 6–11 mm; hai đầu cạnh: một đỉnh jaw.L.001 0,86–0,92 (+ jaw 0,08), đỉnh kề head 0,94 (hoặc head 0,60–0,80 + neck). Nguyên nhân: nhánh 'phần thân bị mặt nạ gỡ đi theo xương hàm/môi' trong hang_voi nhân hệ số he = 1 + chuyen/ham lên mọi trọng số hàm sẵn có; đỉnh chỉ có 0,06–0,08 hàm mà cổ lớn bị đẩy lên ~0,9 hàm, trong khi đỉnh kề không có phần chuyển nên giữ head 0,94 -> hàm xoay kéo cạnh. (2) Dưới cằm đúng nghĩa (z >= bản lề, y menton-40..viền-15): giãn max 1,014 ở 25 độ (cũ 1,032): KHÔNG vấn đề. Cằm -> viền môi: 1,185 như cũ.
+(3) Xoay đầu (hàm 0), vùng gáy/họng sau bản lề y menton-40..viền-15: cạnh > 2x: cúi 35: 118 (cũ 56), tệ nhất 4,01x (cũ 3,39x); ngửa 30: 84 (cũ 0), 2,87x (1,99x); xoay 45: 96 và 88 (cũ 53, 62), 3,83x (3,17x); cúi35+xoay45L: 132 (66), 5,27x (4,63x). Không có tiêu chuẩn riêng nên chỉ báo: dải chuyển tiếp nằm thấp hơn (trong cổ hẹp) nên da cổ giãn hơn khi cúi/ngửa.
+Lỗi cỡ code do công cụ co: tests/trong_so_that.rs hàm trong_so_that 107 dòng > 100 (LỖI), trong_so_mat.rs 213 dòng (cảnh báo > 200); các lượt trước đã bỏ qua.
+
+"""
+diem_chan = [
+  "Nhánh chuyển trọng số thân gỡ đi sang xương hàm/môi (trong_so_mat.rs::hang_voi) làm góc hàm giãn tới 4,74x khi há 25 độ (30 cạnh > 2x; bản cũ 0).",
+]
+diem_nen_sua = [
+  "Chuyển phần trọng số thân bị gỡ liên tục theo khoảng cách tới hàm (vd trọng số hàm hiện có chỉ được nhận phần chuyển tỉ lệ theo (hàm/(hàm+head)) làm mượt, hoặc chỉ áp ở đỉnh mà hàm đã chiếm ưu thế) thay vì nhân he = 1 + chuyen/ham cho mọi đỉnh có hàm > 0; rồi chạy lại cả b1 (7.3) và kiem13_b1.",
+  "Tách trong_so_that thành hàm <= 100 dòng; trong_so_mat.rs 213 dòng, nên dưới 200.",
+]
+diem_cho_nguoi_dung = [
+  "Giãn cạnh da khi há hàm / cúi đầu có thuộc phạm vi MAT-4.4 không (hiện lời không có ngưỡng; người kiểm dùng thước 2x của MAT-5.7/6.3)?",
+]
+lenh = "XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 CARGO_TARGET_DIR=scratchpad/kiem_dot13/tgt cargo test -p <crate> --offline --release --test <ten> -- --nocapture (bản chép scratchpad/kiem_dot13/ws, 18:28). Mã đo riêng kiem13_b1.rs chạy trên cả bản chép mới và bản cũ đợt 12 (kiem_dot12/ws) để so."
+bao_cao_chi_tiet = "scratchpad/kiem_dot13/ (log k_b1_new.log, k_b1_old.log, k_92_*.log, k_ma.log, k_cong.log)"
+
+[vong_2.so_do]
+tong_hang = "lệch 1 max 4,66e-8; âm 0; ảnh hưởng max 8"
+mat_khi_cat_8 = "16 526 đỉnh: trung bình 0,323 %, tệ nhất 12,01 % (đỉnh 19308); bù 64 đỉnh; qua k 1870"
+gian_ham_25 = "góc hàm/gáy-họng: 30 cạnh > 2x, max 4,74x, p99 3,03 (cũ 0; 1,315x)"
+gian_ham_11_63 = "11 cạnh > 2x, max 2,46x (cũ 0; 1,149x)"
+gian_duoi_cam_25 = "max 1,014 (cũ 1,032)"
+gian_xoay_dau_gay_hong = "cúi 35: 118 cạnh > 2x max 4,01x (cũ 56; 3,39x); ngửa 30: 84 (0); xoay 45: 96/88 (53/62); cúi35+xoay45L: 132 (66)"
+do_tron = "|Δ w cổ| max 0,577 (cũ 0,661); 80 cạnh > 0,3 (cũ 68); L1/mm p99 0,215 (cũ 0,211)"
+
+[vong_1]
+id = "MAT-4.4"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+ngay = "2026-12-10"
+tieu_chi = "tổng = 1 ± 1e-5; ≤ 8 ảnh hưởng; mất trọng số trung bình < 1 %, tệ nhất < 15 %; 0 đỉnh da mặt có trọng số cổ; dải chuyển tiếp ≥ 15 mm dưới môi dưới (04_mat.md dòng 125; luật B1 dòng 182-183; MAT-7.3 dòng 139: 'đỉnh có trọng số cổ nằm thấp hơn môi dưới ≥ 15 mm')"
+ly_do = """
+ĐẠT, kèm 4 điểm CHỜ NGƯỜI DÙNG / NÊN SỬA (ghi_chu 1-4) vì kế hoạch không nói rõ quần thể đo, dáng, hay vùng gáy. Đo bằng mã riêng kiem_mat44/src/kt44.rs (+ kt44b.rs cho đầu vào xấu), dữ liệu thật Antonia; không dùng hàm đo của tác giả (mất mát tự sắp từ truoc_cat, môi dưới tự lấy từ mốc moi_duoi_giua / sublabiale và từ xương môi, đối xứng/mượt/LBS tự viết).
+- Tổng hàng lệch 1 tối đa 4,66e-8 (sau cắt; 4,84e-8 trước cắt), ngưỡng 1e-5. Ảnh hưởng tối đa 8 (trước cắt tối đa 22; 1 865 đỉnh bị cắt). 36 030 đỉnh: 0 hàng rỗng, 0 trọng số âm, 0 NaN/Inf, 0 chỉ số xương ngoài phạm vi, 0 xương trùng trong một hàng.
+- Mất khi cắt 8 (tự tính từ truoc_cat): quần thể 'đỉnh đầu' = đỉnh có head > 0 trong da thân gốc = 15 751 đỉnh (đúng số 15 751 ở MAT-7.1): trung bình 0,355 % (< 1 %), tệ nhất 12,28 % (< 15 %; đỉnh 19308 tại (-26,7; 1640,7; 58,4) mm, cách xương mày 0,7 mm). Vùng tác giả 16 526 đỉnh: 0,338 % (khớp báo cáo). 0 đỉnh ≥ 15 %; 8 đỉnh > 10 %; 477 đỉnh ≥ 5 %; 1 150 đỉnh ≥ 1 %. Mọi đỉnh mất đều là đỉnh da (đỉnh không phải da mất 0).
+- Cổ: định nghĩa tác giả (da, vùng đầu, y ≥ y_xương_môi − 15 mm) = 5 248 đỉnh: 0 có cổ, 0 có xương thân khác head; m = 1 ở 15 351 đỉnh vùng đầu đều chỉ còn head + xương mặt. Đỉnh có cổ cao nhất (toàn thân, sau cắt) y = 1541,73 mm: thấp hơn y_xương_môi (1557,24) 15,51 mm; thấp hơn môi dưới theo mốc moi_duoi_giua (1556,95) 15,22 mm (ngưỡng 15 mm; biên chỉ 0,2-0,5 mm). 192 đỉnh trong dải chuyển tiếp 0 < m < 1, đều thấp hơn môi dưới ≥ 15,22 mm.
+- Bảo toàn: với mọi đỉnh vùng đầu, xương thân khác head = (1 − m) × gốc (lệch max 6e-8); head + xương mặt = head gốc + m × (tổng xương thân khác) (lệch max 7e-8): head nhận đúng phần cổ bị bớt.
+- Mắt/răng/lưỡi: 10 103 đỉnh không phải da trong vùng đầu: 0 đỉnh có trọng số lên xương lớp mới, lệch 0,0000 so với trọng số rigify thuần; không có Gauss lan sang. Ngoài vùng đầu 19 504 đỉnh giữ nguyên da thân (lệch max 1,7e-8).
+- 5 dáng: tổng/≤ 8/'0 đỉnh da mặt có cổ'/biên 15,22 mm đều giữ ở cả 5 dáng (mất trung bình quần thể 15 751: 0,27-0,65 %); riêng 'tệ nhất' vượt 15 % ở eyes_big_p1 27,89 %, eyes_big_m1 27,91 %, eyes_round_p1 15,43 % (xem ghi_chu 2).
+- Test: unit 40, duong_that 1, lop_that 1, rigify_that 1, trong_so_that 1 passed, cả khi XUONG_VANG_BAT_BUOC=1. dung_trong_so ~ 280-340 ms.
+
+
+"""
+ghi_chu = [
+  "(a) ĐỊNH NGHĨA 'DA MẶT' — CHỜ NGƯỜI DÙNG. Tác giả đặt da mặt = đỉnh da vùng đầu cao hơn y_xương_môi − 15 mm; nhờ mặt nạ cắt đúng ở y đó nên 0 đỉnh có cổ là đúng theo cấu tạo (hợp nguyên văn dòng 125: 'trong mặt nạ chỉ head + xương mặt', dải chuyển tiếp ≥ 15 mm dưới môi dưới). Cách đọc khác, đo cùng trọng số: (i) đỉnh da có nhóm rigify mặt (83 xương): 234 / 4 199 đỉnh có cổ (cổ max 0,857; 78 đỉnh nằm trên y của menton 1522,6 mm, 156 dưới; 232/234 đỉnh có xương mặt trội nhất là jaw.*, tức đường hàm/góc hàm phía sau); (ii) đỉnh da có tổng trọng số xương mặt ≥ 0,5: 56 / 3 433 có cổ (max 0,491); (iii) da nửa trước (z > 0) cao hơn menton: 28 / 7 358 (max 0,365); (iv) da cao hơn sublabiale − 15 mm (môi dưới đọc là nếp cằm-môi y 1546,5): 54 đỉnh có cổ (max 0,464), cổ cao nhất chỉ cách sublabiale 4,8 mm. Mọi đỉnh này nằm trong dải chuyển tiếp (m < 1), nên không trái dòng 125 nếu 'môi dưới' = viền môi (y 1557) như tác giả dùng; sẽ trái nếu người dùng muốn 'môi dưới' = rãnh dưới môi hoặc muốn cả cằm nằm trong mặt nạ. Phần cằm trước (|x| < 30 mm, z > 20 mm, từ menton đến sublabiale, 118 đỉnh) chỉ 10 đỉnh có cổ, max 0,107 (đúng bằng da thân gốc, mặt nạ không thêm). Mép dải chuyển tiếp rơi vào chính cằm (y 1522-1542; menton 1522,57; 'dải chuyển tiếp dưới cằm' trong dòng 183 có thể đọc là dải nằm dưới menton): cần người dùng chốt.",
+  "(b) 'TỆ NHẤT < 15 %' CHỈ ĐẠT Ở DÁNG GỐC; QUẦN THỂ CỦA 'TRUNG BÌNH' — CHỜ NGƯỜI DÙNG. Quần thể 'trung bình < 1 %': dùng 15 751 đỉnh đầu (khớp MAT-7.1) thì 0,355 % đạt; nếu chỉ tính da mặt (m = 1, 5 248 đỉnh) thì 1,065 %, da có nhóm mặt (4 199) 1,331 % > 1 % (kế hoạch cũ 'cắt 4: 2 %/57 %' tái lập được con 57 % (56,6 %) trên mọi quần thể, còn 2 % gần nhất với da có nhóm mặt: 1,70 %). Đổi dáng (dựng lại trọng số trên lưới dáng, cùng bộ xương): eyes_big_p1 tệ nhất 27,89 %, eyes_big_m1 27,91 % (bù 313 đỉnh, trung bình da mặt 1,96 %), eyes_round_p1 15,43 %; lips_full_p1 12,28 % đạt. Tức là ở các dáng này bù phân tán không với tới nổi một số đỉnh (rigify thuần cũng 27,9 % ở các đỉnh đó). Nếu trọng số được tính một lần ở dáng gốc rồi dùng cho mọi dáng thì không ảnh hưởng; nếu dựng lại theo từng dáng thì tiêu chí 15 % sẽ trượt ở 3/5 dáng.",
+  "(c) BƯỚC 'BÙ PHÂN TÁN' (66 đỉnh, 62/66 có đỉnh gương cũng bù): hợp lệ về ý (đưa 66 đỉnh về mất ≈ 10 %, không bù thì 38 đỉnh ≥ 15 %, max 29,2 %) và hình học phần lớn hợp lý: 66 đỉnh đều là da quanh mắt/mày (42 gần eye, 12 mi, 8 brow, 2 may, 1 lip, 1 lid); khoảng cách trung bình có trọng số tới xương giảm 14,76 → 13,20 mm, xương xa nhất (w > 0,05) 31,8 → 23,8 mm; trọng số chuyển từ ~14 xương mỗi cái ~0,1 (lót hốc mắt rigify) sang 2-3 xương bờ mí mi.bo_* 0,4-0,66. Cái giá: lệch so với rigify thuần trung bình 0,68 (TV, 0-1) ở 66 đỉnh; cạnh giữa hai đỉnh bù/không bù có chênh trọng số tới 0,85 (TV) trên 3-7 mm. SAI THẬT NHỎ 1 đỉnh: v27336 tại (-9,8; 1560,6; 65,6) mm là đỉnh môi dưới (dưới stomion 2,3 mm) bị bù: jaw 0,97 (rigify) → 0,79 (Gauss không bù) → 0,22 (có bù), trọng số rơi vào moi.trong.R.10-13 (bị xếp cha = đầu); đỉnh gương v33459 jaw 0,74 không bù. Hệ quả LBS jaw 15°: cạnh môi dưới giãn 7,67 mm (cùng cạnh khi không bù 3,68 mm). Nên chặn bù ở đỉnh nằm trong vùng môi (hoặc không cho bù đổi tỉ lệ jaw/head), nên bù đối xứng L/R.",
+  "(d) MẶT NẠ CẮT NGANG Y Ở GÁY — NÊN SỬA (không chặn; kế hoạch chỉ ràng buộc da mặt). Đỉnh vùng đầu có cổ gốc: 1 516; 545 đỉnh mất một phần cổ, 436 mất hết (314 phía sau z < -41,6 mm [gáy/sau đầu], 122 phía trước/hai bên dưới tai; y 1543,2-1691,8 mm; cổ gốc bị bỏ lớn nhất 0,862; đều là da). Trái tiêu chí nào: không (0 da mặt có cổ; cổ cao nhất vẫn cách môi ≥ 15,2 mm). Nhưng biến dạng LBS cúi đầu 20° (head quay quanh tâm giao thoa head/neck gốc (0; 1556,6; -41,6)): vùng m = 1 cứng đúng (giãn cạnh ≤ 0,001 mm); dải chuyển tiếp 707 cạnh giãn/nén tối đa 9,74 mm (p99 8,25) so với 2,56 mm (p99 2,16) của da thân gốc (3,8 lần; 144 cạnh > 1 mm so với 55); ngửa 30°: 9,16 so với 4,39 mm. Cạnh xấu nhất ở gáy (-18,3; 1535,1; -93,0) mm: đỉnh cổ 0,54/head 0,41 cạnh đỉnh head 0,97 trên đoạn 9,7 mm. Nguyên nhân: da thân gốc ở gáy là cổ trội ngay cả ở y 1543-1556, mặt nạ y ép sang head trong 20 mm. Gợi ý: chỉ áp mặt nạ ở nửa trước (z > tâm đầu) hoặc làm dải chuyển tiếp rộng hơn ở gáy.",
+  "(e) ĐỐI XỨNG TRÁI/PHẢI (không có trong kế hoạch 4.4; MAT-5.* sẽ đòi đối xứng): vị trí đỉnh đối xứng 0,0002 mm; trọng số rigify thuần đối xứng tuyệt đối (lệch 0). Trọng số của tác giả (da mặt m = 1, 5 248 đỉnh, ghép đỉnh gương, ghép xương gương theo hình học vì tên moi.ngoai.* L/R đánh số khác chiều): trung bình 0,035, p95 0,183, p99 0,380, max 0,643 (TV 0-1; sau cắt: p95 0,18-0,45 tuỳ cách ghép xương); 1 109 đỉnh > 0,05. Gauss không bù đã lệch p95 0,170 / max 0,507 (nguồn: tam giác hoá lưới không gương nên trắc địa khác; thêm ngẫu nhiên khi hoà điểm), bù thêm 0,64 tại v27336. Tâm xương có trọng số lệch qua gương p95 0,58 mm, p99 2,13 mm, max 8,74 mm. Nên sửa trước 5.1-5.4 (đối xứng p95 ≤ 0,1 mm): trộn trọng số với đỉnh gương (đối xứng hoá) hoặc dùng khoảng cách trắc địa đối xứng.",
+  "(f) ĐỘ TRƠN (TV = nửa tổng |chênh trọng số| giữa hai đỉnh kề, 0-1): da thân gốc mặt trung bình 0,005; da mặt m = 1 (không bù) trung bình 0,123, p99 0,454, max 0,794 (sau cắt); dải chuyển tiếp 707 cạnh trung bình 0,239, max 0,750 (gốc 0,038); cạnh có bù: 292 cạnh trung bình 0,448, p99 0,930, max 0,956; bậc bù/không bù 188 cạnh trung bình 0,477, max 0,854. Cạnh TV > 0,5: 232 (66 trong mặt, 56 ở dải chuyển tiếp, 110 liên quan đỉnh bù); TV > 0,8: 16, toàn ở viền mi/mày (đỉnh bù cạnh nhau, vd (30; 1637; 39) mm). Bậc đột ngột thật ở 66 đỉnh bù: có (bù thay trọng số rộng ~14 xương bằng 2-3 xương); ở mép mặt nạ: dải mượt (smoothstep) nhưng xem ghi_chu 4. Do các xương lớp mới/rigify mặt đều đi theo head (trừ nhánh jaw) nên bậc này không gây rách ở cúi đầu (xem LBS bên dưới); sẽ lộ khi núm mi/mày (MAT-5.1/5.2) kéo từng xương.",
+  "(g) LBS tự viết (xương jaw quay quanh đầu xương jaw (0; 1518,4; 24,4) mm; head quanh (0; 1556,6; -41,6); xương mặt đi theo head hoặc jaw theo cây cha của tác giả; da thân khác đứng yên). KHÔNG làm rách: không có đỉnh NaN; vùng m = 1 khi cúi/ngửa đầu giãn cạnh ≤ 0,001 mm (cứng); jaw 15°: vùng miệng 2 142 cạnh giãn > 1 mm 226, > 3 mm 9, max 7,67 mm (4 cạnh > 3 mm, max 3,68 mm nếu bỏ bù; rigify thuần 84 cạnh > 3 mm, max 7,11 mm); phần mặt còn lại (góc hàm) 133 cạnh > 1 mm, max 6,03 mm tại (56,0; 1563,9; 12,2), đây là dốc jaw 0,59 → 0,09 trên cạnh 12 mm (hợp lý: hàm quay 15° dời ~16 mm; rigify thuần không có dốc vì jaw.L/R, cheek.B bị xếp cha = đầu). Da trên stomion + 10 mm không bị hàm kéo (lệch khỏi head cứng 0,000 mm); da môi trên cạnh khoé jaw tối đa 0,08 (hợp lý). Đây là đo tham khảo (thuộc MAT-7.3), không phải tiêu chí 4.4.",
+  "(h) RỦI RO CHO MAT-7.3 (không phải lỗi 4.4, báo cho người làm 4.1/4.3/7.3): đỉnh cằm trước (118 đỉnh) lệch khỏi biến đổi cứng head∘jaw ở jaw 15° trung bình 1,9 mm, p95 8,9 mm (96/118 > 0,05 mm; trọng số rigify thuần cũng y hệt p95 8,8 mm) vì chin.L/chin.R (trọng số 0,8-0,86 ở cằm bên), jaw.L/R(.001), cheek.B.* bị xếp cha = đầu trong cây của tác giả chứ không đi theo jaw; ở cúi đầu 20° 10 đỉnh cằm dưới (y ≤ 1528,7) còn cổ 0,04-0,11 (max lệch 2,9 mm). Yêu cầu 7.3 (≤ 0,05 mm) sẽ trượt nếu không sửa cây cha hoặc mở rộng mặt nạ tới hết cằm.",
+  "(i) ĐẦU VÀO XẤU (kt44b.rs, lưới nhỏ 6 đỉnh + catch_unwind): dung_trong_so KHÔNG panic ở: mọi mảng rỗng (n = 0 → Ok 0 đỉnh); da_than lệch số đỉnh, trọng số da NaN/âm, chỉ số xương ngoài, con_tro hỏng, ten_than rỗng / thiếu head, so_rigify > số xương → Err; ke_da nhỏ hơn / rỗng / lớn hơn n → Ok (không panic); đỉnh NaN/Inf → Ok (hàng hữu hạn, kiem đạt); trọng số nhóm NaN/Inf, chỉ số đỉnh nhóm ngoài phạm vi, xương dau.chi_so ngoài phạm vi hoặc trọng số NaN, cha = chính nó → Ok không NaN (da.kiem đạt); k = 0, sigma/sigma_phu ≤ 0 hoặc NaN, ty_le_lop NaN/ngoài [0,1], mat_muc_tieu NaN, duoi_moi NaN/âm, dai_chuyen âm/Inf, y_moi_duoi NaN/Inf → Err; k = 1, k = usize::MAX, mat_muc_tieu = 0, dai_chuyen = 0, sigma = 1e9 → Ok. Có PANIC (nên sửa, không chặn vì đầu vào của dung_trong_so tự kiểm hết trừ nhóm): (1) NhomTrongSo hỏng cấu trúc (con_tro vượt dinh.len hoặc ngắn hơn số tên) → panic cắt lát ở trong_so.rs dòng 95-96 (hang_rigify, và qua dung_trong_so; dung_trong_so không gọi NhomTrongSo kiểm tra); (2) trong_so_gauss (pub, không nơi nào dùng ngoài test; cùng tron_rigify) với dinh rỗng hoặc chỉ số khớp ngoài phạm vi → panic ở KhopDinh::vi_tri; (3) mat_na::y_moi_duoi với dinh rỗng/ngoài phạm vi → panic cùng chỗ. Ke::tu_tam (crate xuong-mat-hinh/xuong-kieu) panic khi tam giác chứa chỉ số ≥ n (xuong-kieu ke.rs dòng 12): ngoài phạm vi crate này. cat::cat_k với trọng số NaN trả mat_trung_binh NaN (không panic).",
+  "(j) LUẬT CODE (5 file nguồn): trong_so.rs 146, trong_so_mat.rs 151, mat_na.rs 76, cat.rs 44, kieu.rs 184 dòng (< 200); file test trong_so_mat_thu.rs 171, trong_so_that.rs 163; hàm dài nhất < 60 dòng (đo thô bằng awk, không hàm nào > 60); 0 unsafe/todo!/unimplemented!/panic!; unwrap/expect chỉ trong *_thu.rs, mod thu và tests/. NÊN SỬA nhẹ: trong_so_gauss và tron_rigify là mã chết (không dùng ngoài test).",
+  "NÊN SỬA, KHÔNG CHẶN (tóm tắt): (1) mặt nạ gáy (ghi_chu d); (2) bù không nên động vào đỉnh môi, nên đối xứng (c, e); (3) đối xứng hoá trọng số trước 5.*; (4) kiểm hợp lệ NhomTrongSo trước hang_rigify; (5) xoá/đưa vào test mã chết trong_so_gauss, tron_rigify; (6) test trong_so_that nên khẳng định thêm biên 15 mm theo mốc (hiện chỉ 0,2 mm dư), và thử 5 dáng; (7) chốt quần thể 'mất trung bình' (b) và 'da mặt'/'môi dưới' (a) với người dùng; (8) biên 15 mm dư rất mỏng (0,22 mm theo mốc moi_duoi_giua; mốc/đỉnh môi dưới khác có thể ra < 15 mm).",
+  "Mã đo độc lập: C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat44/src/kt44.rs (chế độ a-m: a = cơ bản/cổ/gáy, b = đối xứng/trơn, c = bù/mắt-răng-lưỡi/hàm, d-f-l = LBS, g-h-i = định nghĩa da mặt/quần thể, j = 5 dáng, k = hàm lên môi trên, m = bảo toàn) và kt44b.rs (đầu vào xấu); log a.log ... l.log cùng thư mục. Nạp golden bằng tests/nap_mat + tests/chung của tác giả, KHÔNG dùng hàm đo của tác giả.",
+]
+lenh = [
+  "cd D:/single-person-v4/xuong && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-xuong --offline --release",
+  "XUONG_VANG_BAT_BUOC=1 CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-xuong --offline --release",
+  "cd C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat44 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin kt44 --bin kt44b",
+  "D:/single-person-v4/xuong/target/release/kt44.exe a|b|c|d|e|f|g|h|i|j|k|l|m",
+  "D:/single-person-v4/xuong/target/release/kt44b.exe",
+]
+
+[vong_1.so_do]
+test_unit = "test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s"
+test_duong_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.85s"
+test_lop_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.43s"
+test_rigify_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+test_trong_so_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.24s"
+vang_bat_buoc = "XUONG_VANG_BAT_BUOC=1: 40 passed (0.38s); duong_that 1 passed (2.69s); lop_that 1 passed (3.09s); rigify_that 1 passed (0.02s); trong_so_that 1 passed (2.30s)"
+tong_hang_lech = "4.657e-8 sau cắt; 4.843e-8 trước cắt (ngưỡng 1e-5)"
+anh_huong_max = "8 sau cắt; 22 trước cắt; 1 865 đỉnh bị cắt"
+am_nan_rong = "0 âm; 0 NaN/Inf; 0 hàng rỗng; 0 chỉ số ngoài; 0 xương trùng trong hàng (36 030 đỉnh)"
+mat_15751_dinh_dau = "trung bình 0.355 %, tệ nhất 12.28 % (ngưỡng < 1 % / < 15 %); vùng tác giả 16 526: 0.338 %"
+mat_da_mat_m1 = "5 248 đỉnh: trung bình 1.065 % (> 1 %: xem ghi_chu b); da có nhóm mặt 4 199: 1.331 %"
+mat_phan_bo = "≥ 1 %: 1 150 đỉnh; ≥ 5 %: 477; > 10 %: 8; ≥ 15 %: 0; đỉnh không phải da: 0"
+mat_khong_bu = "Gauss không bù: trung bình 0.365 %, tệ nhất 29.23 %, 38 đỉnh ≥ 15 %; rigify thuần: 0.04 %, 27.89 %; rigify thuần cắt 4 (15 751): 0.47 %, 56.6 %"
+co_da_mat_tac_gia = "0 / 5 248 đỉnh có cổ; 0 có xương thân khác head; m = 1: 15 351 đỉnh còn head + xương mặt"
+co_cao_nhat = "y 1541.73 mm; thấp hơn y_xương_môi 15.51 mm, môi dưới mốc 15.22 mm, sublabiale 4.79 mm (ngưỡng ≥ 15 mm)"
+co_cach_doc_khac = "da có nhóm mặt 234/4 199 (max 0.857); tổng xương mặt ≥ 0.5: 56/3 433 (max 0.491); nửa trước trên menton 28/7 358; da trên sublabiale−15: 54/5 350 (max 0.464)"
+dai_chuyen_tiep = "192 đỉnh 0 < m < 1; 707 cạnh; mép mặt nạ y 1542.24, mép dưới 1522.24 mm"
+gay_mat_co = "1 516 đỉnh có cổ gốc; 545 mất ≥ một phần; 436 mất hết (314 sau z < −41.6 mm, 122 trước); cổ gốc bỏ max 0.862; y 1543.2–1691.8"
+bao_toan = "xương thân khác head = (1−m)×gốc lệch max 6e-8; head+xương mặt = head gốc + m×Σ thân khác lệch max 7e-8 (16 526 đỉnh)"
+mat_rang_luoi = "10 103 đỉnh không phải da trong vùng: 0 có trọng số xương lớp mới; lệch so rigify thuần 0.0000; ngoài vùng 19 504 đỉnh: lệch ≤ 1.7e-8"
+bu_phan_tan = "66 đỉnh (42 gần eye, 12 mi, 8 brow, 2 may, 1 lip, 1 lid); 62/66 có gương cũng bù; khoảng cách TB tới xương 14.76 → 13.20 mm; lệch so rigify thuần TV trung bình 0.68; mất 9.9 % (rigify) / 16.9 % (không bù) / 10.1 % (bù)"
+bu_loi_moi = "v27336 (−9.8; 1560.6; 65.6) mm môi dưới: jaw 0.97 → 0.79 → 0.22; cạnh môi giãn 7.67 mm (không bù 3.68 mm)"
+doi_xung_trong_so = "da mặt m=1 (ghép xương gương theo hình học): trung bình 0.035, p95 0.183, p99 0.380, max 0.643; Gauss không bù p95 0.170, max 0.507; rigify thuần 0"
+doi_xung_tam_xuong = "p50 0.005 mm; p95 0.58; p99 2.13; max 8.74 mm"
+tron_tv_da_mat = "da mặt m=1 không bù: trung bình 0.123 p99 0.454 max 0.794; gốc 0.005; dải chuyển tiếp 0.239/0.750 (gốc 0.038); cạnh bù 0.448/0.956; bậc bù-không bù 0.477/0.854; TV>0.5: 232 cạnh; >0.8: 16"
+lbs_cui_dau_20 = "m=1: giãn cạnh ≤ 0.001 mm; dải chuyển tiếp max 9.74 mm (p99 8.25) so với gốc 2.56 (2.16); 144 cạnh > 1 mm so với 55; m=0: 3.67 = gốc"
+lbs_ngua_dau_30 = "dải chuyển tiếp max 9.16 mm (gốc 4.39); m=1: 0.000"
+lbs_jaw_15 = "miệng 2 142 cạnh: > 1 mm 226, > 3 mm 9, max 7.67 mm (không bù 3.68; rigify thuần 84 cạnh > 3 mm, max 7.11); mặt còn lại 133 cạnh > 1 mm, max 6.03 (góc hàm)"
+lbs_cam_vs_cung = "jaw 15°: cằm trước 118 đỉnh lệch khỏi head∘jaw p50 1.9 p95 8.9 max 9.2 mm (rigify thuần p95 8.8); cúi 20°: p95 1.06 max 2.89 mm (10 đỉnh)"
+nam_dang = "gốc: mất 0.355 %/12.28 %; eyes_big_p1 0.267 %/27.89 %; eyes_big_m1 0.654 %/27.91 %; eyes_round_p1 0.400 %/15.43 %; lips_full_p1 0.345 %/12.28 %; mọi dáng: tổng 4.7e-8, ≤ 8, 0 da mặt có cổ, cổ cao nhất cách môi 15.22 mm; 224-337 ms"
+dau_vao_xau = "dung_trong_so: rỗng/lệch/NaN/k=0/tham số xấu: không panic (Ok hoặc Err); PANIC: NhomTrongSo con_tro hỏng (trong_so.rs 95-96), trong_so_gauss & y_moi_duoi với dinh rỗng/chỉ số ngoài (khop_dinh.rs 40)"
+luat_code = "file nguồn ≤ 184 dòng; hàm < 60 dòng; 0 unsafe/todo!; unwrap/expect chỉ trong test"
+
+[vong_1.sua_nho_1]
+ket_qua = "dat"
+chat_luong = "dat"
+ngay = "2026-12-10"
+ket_luan = """
+ĐẠT. Cả 4 tiêu chí MAT-4.4 giữ nguyên số đạt; đối xứng trọng số được sửa thật (p95 0,183 -> 0,0000; max 0,643 -> 0,0094); panic do NhomTrongSo hỏng, y_moi_duoi và mã chết đã hết; bù phân tán không còn đụng vùng môi. Hai điểm KHÔNG đổi (cây cha cằm/hàm; 3/5 dáng tệ nhất > 15 %) và một số đo của tác giả sửa chưa tái lập được (cạnh môi giãn 2,10 mm; người kiểm đo 3,75 mm) nằm ở ghi_chu_sua_nho, không chặn. Đo bằng mã riêng kiem_mat56/src/kt44n.rs (bản sửa của kt44.rs cho API mới; ghép xương gương theo hình học, tự viết lại trong kt44n) và kt44bn.rs (đầu vào xấu), dữ liệu thật Antonia.
+
+
+"""
+ghi_chu_sua_nho = [
+  "(1) BỐN TIÊU CHÍ: tổng hàng lệch 1 tối đa 4,56e-8 sau cắt (4,86e-8 trước cắt; ngưỡng 1e-5); ảnh hưởng tối đa 8 (trước cắt 22; 1 870 đỉnh bị cắt, tác giả/trước: 1 865); 36 030 đỉnh: 0 hàng rỗng, 0 âm, 0 NaN/Inf, 0 chỉ số ngoài, 0 xương trùng. Mất trọng số khi cắt: quần thể 15 751 đỉnh đầu trung bình 0,352 % (< 1 %), tệ nhất 12,01 % (< 15 %; tác giả báo 12,01 %: khớp); vùng tác giả 16 526 đỉnh: 0,336 % (tác giả báo 0,336 %: khớp); da mặt m = 1 (5 248 đỉnh): 1,057 % (> 1 %, câu MAT-M không đổi). 0/5 248 đỉnh da mặt có trọng số cổ; đỉnh có cổ cao nhất toàn thân y = 1541,73 mm, thấp hơn y_xương_môi 15,51 mm, thấp hơn mốc moi_duoi_giua 15,22 mm (ngưỡng 15 mm, biên vẫn mỏng 0,22 mm), thấp hơn sublabiale 4,79 mm (đúng như bản trước). 0 < m < 1: 192 đỉnh; m = 1: 15 351 đỉnh còn head + xương mặt; bảo toàn trọng số cổ -> head lệch max 6,4e-8.",
+  "(2) ĐỐI XỨNG TRÁI/PHẢI (da mặt m = 1, 5 248 đỉnh, ghép đỉnh gương 16 526/16 526 lệch vị trí max 0,0002 mm; ghép xương theo hình học 177/177 xương lớp mới, cùng họ, đầu gần gương < 2,5 mm, ưu tiên tên đổi bên): TRƯỚC cắt trung bình 0,0000, p50 0, p95 0,0000, p99 0,0000, max 0,0000 (tác giả báo 3,3e-7: khớp); SAU cắt trung bình 0,0000, p95 0,0000, p99 0,0000, max 0,0094 (tác giả báo 9,4e-3: khớp). Bản trước: p95 0,183, p99 0,380, max 0,643. Nguyên nhân 10 đỉnh lệch sau cắt: TÌM RA. 14 đỉnh da mặt lệch > 1e-4 sau cắt, tất cả là đỉnh nằm TRÊN mặt phẳng giữa (gương của chính nó, vd 653, 3759, 597, 654, 668...). Ở mỗi đỉnh này trọng số xếp hạng 8 và 9 BẰNG NHAU tuyệt đối (hiệu 0,00e0, vd đỉnh 3759: w8 = w9 = 0,00923) vì hai xương trái/phải đối gương nhau (hoà), nên cắt giữ đúng một xương trong hai; không thể đối xứng. Lệch tối đa = trọng số bị cắt (0,0094). Không phải lỗi thuật toán đối xứng; có thể coi là giới hạn của cắt 8; muốn 0 thì phá hoà đối xứng (giữ cả hai bên rồi bỏ xương thứ 7, hoặc bỏ cả hai). Vùng đầu 6 423 đỉnh có gương (gồm cổ/dải chuyển tiếp): trước và sau cắt max 0,1563 (p99 0,039): lệch có sẵn ở dữ liệu da thân/đáy dải chuyển tiếp, chưa tìm nguyên nhân (ngoài da mặt, không thuộc tiêu chí 4.4). Tâm xương có trọng số lệch qua gương p95 0,28 mm, p99 0,55 mm, max 0,86 mm (bản trước p95 0,58, max 8,74 mm): đỡ hơn nhưng còn lệch đầu xương gương ~0,86 mm ở moi.ngoai.* (đúng như 'lệch gương thật 1,9 mm' tác giả ghi ở doi_xung.rs).",
+  "(3) CA v27336 VÀ ĐỈNH GƯƠNG v33459 (đỉnh môi dưới (∓9,8; 1560,6; 65,6) mm, bản trước bị bù làm jaw 0,97 -> 0,22): nay KHÔNG bù ở cả hai (bu = false, 0/64 đỉnh bù ở môi: 42 gần mắt, 12 mí, 8 mày, 2 hõm mày). Hàng trọng số tác giả = Gauss không bù: v27336 lip.B.R.001 0,48, lip.B.R 0,17, teeth.B 0,11, moi.trong.R.11 0,07, .12 0,06, .13 0,06; gương v33459: lip.B.L.001 0,48, lip.B.L 0,17, teeth.B 0,11, moi.trong.L.06 0,07, .04 0,06, .05 0,06 (đối xứng, khớp ghép gương). Rigify thuần ở đỉnh này: lip.B.R.001 0,60, lip.B.R 0,21, teeth.B 0,14, chin.R 0,03: tức Gauss lấy ~0,19 sang moi.trong.R/L (các xương này cha = đầu theo cây hiện tại), cùng kiểu với bản trước nhưng nhẹ (không còn bù tăng thêm).",
+  "(4) BÙ PHÂN TÁN (64 đỉnh): khoảng cách trung bình có trọng số tới xương mặt giảm đúng chỗ bù: 64 đỉnh bù: rigify thuần 14,60 mm, Gauss không bù 14,21, có bù 12,72 mm (xương xa nhất w > 0,05: 21,31 -> 19,67 -> 14,54 mm trung bình; max 29,56 -> 23,77). Trên 3 870 đỉnh da mặt m = 1 có hàng xương mặt: 10,94 mm (tác giả) / 10,96 (rigify) / 10,96 (Gauss không bù): bù KHÔNG làm tệ nơi nào đo được (tăng khoảng cách trung bình không xảy ra). Cái giá vẫn là bậc trọng số: TV 0,446 trung bình ở 278 cạnh có bù, 0,476 ở 174 cạnh bù/không bù (max 0,821); 221 cạnh vùng đầu TV > 0,5, 14 cạnh > 0,8 (bản trước 232 và 16). Chưa đổi đáng kể.",
+  "(5) HÀM QUAY 15° (LBS tự viết): cạnh miệng (2 142 cạnh) giãn/nén > 1 mm 217 cạnh, > 3 mm 6 cạnh, max 3,75 mm (bản trước 7,67; rigify thuần 7,11); phần mặt còn lại (13 487 cạnh): > 1 mm 132, > 3 mm 27, max 6,03 mm ở góc hàm (56,0; 1563,9; 12,2) (đúng như bản trước). Tác giả báo 'cạnh môi giãn tối đa 2,10 mm': người kiểm KHÔNG tái lập (đo 3,75 mm trên cùng 2 142 cạnh trong vùng miệng; có thể tác giả đo tập cạnh khác hoặc cạnh da môi chứ không cả đường đỉnh); chưa kết luận nguyên nhân chênh. Da trên stomion + 10 mm không bị hàm kéo: lệch khỏi head cứng p99 0,000 mm, max 0,000, 0/2 487 đỉnh > 0,05 mm. Cằm 118 đỉnh (|x| < 30 mm, z > 20 mm, y từ menton tới sublabiale): lệch khỏi biến đổi cứng head∘jaw ở hàm 15° p50 1,890 mm, p95 8,913 mm, max 9,204 mm, 96/118 đỉnh > 0,05 mm; rigify thuần p95 8,817 mm. KHÔNG ĐỔI so với bản trước (p95 8,9): câu (O) trong mat_cau_hoi.md; MAT-7.3 (≤ 0,05 mm) sẽ trượt nếu không sửa cây cha. Cúi đầu 20°: cằm p95 1,056 max 2,894 mm (10/118 đỉnh), không đổi.",
+  "(6) ĐẦU VÀO XẤU (kt44bn.rs, catch_unwind): dung_trong_so, hang_rigify, y_moi_duoi, gauss_lop, mat_na_y, cat_k, da_tu_hang: KHÔNG panic ở 57/58 ca (trừ Ke::tu_tam) (mảng rỗng, lệch số đỉnh, NaN/Inf/âm, con_tro hỏng, chỉ số xương ngoài, so_rigify sai, k = 0/1/MAX, sigma ≤ 0/NaN, y_moi_duoi NaN/Inf/rỗng/chỉ số ngoài): trả Err có thông báo hoặc Ok hữu hạn. Đã sửa so với bản trước: NhomTrongSo con_tro hỏng trả Err('NhomTrongSo hỏng: con_tro giảm hoặc vượt mảng'); hang_rigify trả Result (con_tro hỏng -> Err; so_dinh = 0 -> Ok(0)); y_moi_duoi trả Result (dinh rỗng/chỉ số ngoài -> Err ChiSoNgoai); trong_so_gauss và tron_rigify đã xoá khỏi mã. Còn panic MỘT chỗ ngoài phạm vi crate: Ke::tu_tam (xuong-mat-hinh/xuong-kieu ke.rs dòng 12) khi tam giác chứa chỉ số >= n; cat_k với trọng số NaN trả mat_trung_binh NaN (không panic). dung_trong_so với đỉnh NaN/Inf trả Ok hữu hạn.",
+  "(7) 5 DÁNG (dựng lại trên lưới từng dáng, cùng bộ xương): mọi dáng giữ tổng 4,6–4,8e-8, ≤ 8 ảnh hưởng, 0 đỉnh da mặt có cổ, cổ cao nhất cách môi 15,22 mm; mất TB(15 751) 0,266–0,653 %; tệ nhất: gốc 12,01 %, eyes_big_p1 27,89 %, eyes_big_m1 27,59 %, eyes_round_p1 15,82 % (> 15 %), lips_full_p1 12,01 %; 64 / 42 / 310 / 84 / 64 đỉnh bù; 280–312 ms. Không đổi so với bản trước (câu MAT-N).",
+  "(8) KHÔNG ĐỔI, NÊN SỬA: mặt nạ gáy (cạnh gáy giãn khi cúi 20°, mục 16a mat.md), bước 'quần thể mất trung bình' (câu MAT-M) và 'môi dưới/da mặt' (câu MAT-L) vẫn chờ người dùng; biên 15 mm chỉ dư 0,22 mm.",
+  "(9) LUẬT CODE (lệnh: wc -l; python hamdai.py ghép ngoặc đo độ dài hàm; grep unsafe/todo!/unimplemented!; awk tách phần test rồi tìm unwrap/expect): doi_xung.rs 113 dòng (mới), doi_xung_thu.rs 56, trong_so.rs 112, trong_so_mat.rs 180, trong_so_mat_thu.rs 180, mat_na.rs 88, lib.rs 23; tests/doi_xung_that.rs 122, tests/trong_so_that.rs 167. Hàm dài nhất: guong_dinh 32 (doi_xung.rs), gauss_lop 32, dung_trong_so 29, hang_voi 28; trong test: trong_so_that 99 dòng (sát trần 100), doi_xung_that 80. 0 file > 200 dòng, 0 hàm nguồn > 60 dòng, 0 hàm > 100 dòng; 0 unsafe/todo!/unimplemented!; unwrap/expect chỉ trong *_thu.rs và tests. lib.rs chỉ doc + pub mod (đủ 20 mod). Trùng lặp: ho_xuong/doi_ben trong doi_xung.rs lặp lại logic đổi tên bên trái/phải đã có ở cay.rs/cap_guong (xuong-mat); guong_dinh tự viết lưới băm trùng chức năng cap_guong của xuong-mat nhưng dung sai khác (1e-4 m, ghép hai chiều, an toàn hơn): nên gộp khi dọn cuối đợt. -> chat_luong dat.",
+]
+lenh_sua_nho = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-xuong --offline --release",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-xuong --offline --release",
+  "cd C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat56 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin kt44n --bin kt44bn",
+  "D:/single-person-v4/xuong/target/release/kt44n.exe a|b|c|d|e|f|g|h|i|j|k|l|m|n > n_<chế độ>.log ; D:/single-person-v4/xuong/target/release/kt44bn.exe > kt44bn.log",
+  "wc -l xuong-mat-xuong/src/doi_xung*.rs xuong-mat-xuong/src/trong_so*.rs xuong-mat-xuong/src/mat_na.rs xuong-mat-xuong/src/lib.rs xuong-mat-xuong/tests/doi_xung_that.rs xuong-mat-xuong/tests/trong_so_that.rs ; python kiem_mat56/hamdai.py <các file>",
+]
+
+[vong_1.sua_nho_1.so_do]
+test_unit = "test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s"
+test_doi_xung_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.28s"
+test_duong_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.72s"
+test_lop_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.44s"
+test_rigify_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+test_trong_so_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.16s"
+vang_bat_buoc = "XUONG_VANG_BAT_BUOC=1: unit 42 passed (0.40s); doi_xung_that 1 passed (2.53s); duong_that 1 passed (2.61s); lop_that 1 passed (2.50s); rigify_that 1 passed (0.02s); trong_so_that 1 passed (1.99s)"
+bon_tieu_chi = "tổng lệch 4,56e-8; ≤ 8 ảnh hưởng; mất 0,352 % / 12,01 % (15 751 đỉnh đầu); 0/5 248 đỉnh da mặt có cổ; cổ cao nhất cách môi 15,22 mm (mốc) / 15,51 mm (xương)"
+doi_xung_da_mat = "trước cắt p95 0,0000 max 0,0000; sau cắt p95 0,0000 p99 0,0000 max 0,0094 (14 đỉnh > 1e-4, đều là đỉnh trên mặt phẳng giữa, w8 = w9 hoà tuyệt đối)"
+v27336 = "không bù; hàng tác giả = Gauss không bù; gương v33459 đối xứng; moi.trong.* 0,19 tổng"
+bu = "64 đỉnh (42 mắt, 12 mí, 8 mày, 2 hõm mày), 0 ở môi; khoảng cách TB tới xương: 14,60 -> 14,21 -> 12,72 mm (rigify / không bù / bù); 3 870 đỉnh da mặt: 10,96 / 10,96 / 10,94"
+ham_15 = "miệng 2 142 cạnh: > 1 mm 217, > 3 mm 6, max 3,75 mm (trước 7,67; tác giả báo 2,10: chưa tái lập); mặt còn lại max 6,03 mm; cằm 118 đỉnh p95 8,913 mm (không đổi)"
+dau_vao_xau = "57/58 ca không panic; còn panic duy nhất Ke::tu_tam (ngoài crate)"
+
+[vong_1.sua_nho_2]
+ket_qua = "dat"
+chat_luong = "dat"
+ngay = "2026-12-10"
+ket_luan = """
+ĐẠT. Bốn tiêu chí MAT-4.4 giữ; luật mới là luật chung; đối xứng trọng số vẫn đạt (max 0,0094 do hoà hạng 8/9). Đo bằng mã riêng kiem_dot5/new/src/kt44n.rs (bản của kt44n cho API hiện hành) chạy trên hai bản: bản hiện hành và bản 'cu' (kiem_dot5/mx_cu: sao chép xuong-mat-xuong với MỘT dòng bỏ: bo_trong_mieng) để so trước/sau; tái lập đúng số cũ (cạnh môi hàm 15°: 3,75 mm).
+
+
+"""
+ghi_chu_sua_nho_2 = [
+  "(1) BỐN TIÊU CHÍ (sau luật mới; trước luật trong ngoặc): tổng hàng lệch 1 tối đa 4,56e-8 sau cắt (4,56e-8); ảnh hưởng tối đa 8 (8); 1 870 đỉnh bị cắt (1 870). Mất khi cắt 8: quần thể 15 751 đỉnh đầu trung bình 0,339 % (0,352 %), tệ nhất 12,01 % (12,01 %); vùng tác giả 16 526: 0,323 % (0,336 %); da mặt m = 1 (5 248): 1,018 % (1,057 %); da có nhóm mặt (4 199): 1,273 % (1,331 %). 0/5 248 đỉnh da mặt có trọng số cổ; đỉnh có cổ cao nhất y = 1541,73 mm, thấp hơn môi dưới theo mốc 15,22 mm / theo xương môi 15,51 mm (biên vẫn mỏng 0,22 mm, không đổi). 5 dáng (dựng lại theo dáng): tệ nhất gốc 12,01 %, eyes_big_p1 27,89 %, eyes_big_m1 27,59 %, eyes_round_p1 15,82 %, lips_full_p1 12,01 %; không đổi so với trước (câu MAT-N vẫn mở).",
+  "(2) LUẬT CÓ PHẢI LUẬT CHUNG: có. bo_trong_mieng chọn xương theo GỐC TÊN (hằng GOC_TRONG_MIENG = teeth, tongue; hàm la_trong_mieng), chọn đỉnh theo la_da (có cạnh da trong lưới), chia lại trọng số theo tỉ lệ; không có chỉ số đỉnh, toạ độ, hay tên đỉnh riêng. Hạn chế: phụ thuộc quy ước tên rigify (teeth*/tongue*), cần đổi hằng nếu nhân vật khác đặt tên khác.",
+  "(3) ẢNH HƯỞNG LÊN TRỌNG SỐ (so bản cu và bản mới trên cùng đầu vào): 101 đỉnh đổi (TV > 1e-4), toàn là đỉnh DA (0 đỉnh không phải da; lưới răng/lưỡi/mắt không đổi); mức đổi TV trung bình 0,145, lớn nhất 0,301 (đỉnh 2034 tại (−26,1; 1565,3; 49,3) mm: teeth.B 0,239 + teeth.T 0,060 chuyển sang cheek.B.R 0,275→0,398, lip.B.R.001 0,19→0,276, lip.T.R.001 0,153→0,222); 2 đỉnh TV > 0,3, 0 đỉnh > 0,5. Không đỉnh da nào mất hết xương (0 hàng rỗng; 0 đỉnh da chỉ có xương răng/lưỡi). Đổi không đột ngột: trên 814 cạnh quanh vùng đổi, TV giữa hai đỉnh kề tăng tối đa 0,273, 0 cạnh tăng > 0,3. Đối xứng: 0 đỉnh đổi không gương. Số đỉnh da còn trọng số teeth/tongue: 98 → 6; 6 đỉnh này (|x| 26,5–29,5 mm, y 1560–1562 mm, z 36–44 mm) mang nhãn 'da' nhưng không thuộc tam giác da nào (không có cạnh da) nên luật không áp; trọng số teeth còn 0,32. Vùng đổi: y 1519–1581 mm, |x| ≤ 26 mm (môi dưới–cằm–khoé).",
+  "(4) ĐỐI XỨNG TRỌNG SỐ: da mặt (5 248) sau cắt trung bình 0,0000, p95 0,0000, p99 0,0000, max 0,0094 (14 đỉnh trên mặt phẳng giữa, w8 = w9 hoà tuyệt đối), trước cắt max 0,0000; vùng đầu 6 423 đỉnh max 0,1563 (không đổi, ngoài da mặt).",
+  "(5) HÀM QUAY 15° (MAT-7.3 tham khảo; LBS tự viết trên cùng cây cha tác giả): TRƯỚC luật (bản cu, tái lập số cũ): cạnh miệng 2 142 cạnh > 1 mm 217, > 3 mm 6, max 3,75 mm; SAU: > 1 mm 221, > 3 mm 6, max 3,72 mm. Phần mặt còn lại 13 487 cạnh: > 1 mm 132, > 3 mm 27, max 6,03 mm (góc hàm) cả hai bản. Cằm 118 đỉnh lệch khỏi head∘jaw: p50 1,890, p95 8,913, max 9,204 mm, 96/118 > 0,05 mm CẢ HAI BẢN. Da trên stomion + 10 mm lệch khỏi head 0,000 mm (0/2 487). Kết luận: luật mới KHÔNG làm tốt hơn hay xấu đi (cạnh môi max −0,03 mm, số cạnh > 1 mm +4); MAT-7.3 (≤ 0,05 mm ở cằm) vẫn trượt vì cây cha (câu MAT-O), không liên quan luật mới.",
+  "(6) ĐẦU VÀO XẤU (kt44bn): không panic trong các ca đã có; hang_rigify/bo_trong_mieng chạy với trong_mieng ngắn hơn số xương (get → false) và la_da ngắn hơn số hàng (zip) không panic.",
+  "(7) LUẬT CODE: trong_so.rs 138 dòng (bo_trong_mieng 12 dòng, la_trong_mieng 3 dòng), trong_so_mat.rs 184 dòng (dung_trong_so 32 dòng), trong_so_thu.rs 82, trong_so_mat_thu.rs 180; 0 hàm > 60, 0 unsafe/unwrap/expect ở mã sản xuất. Test unit xuong-mat-xuong 43 passed + 5 test thật passed (thường và XUONG_VANG_BAT_BUOC=1).",
+]
+
+[vong_1.sua_nho_3]
+ket_qua = "dat"
+chat_luong = "dat"
+ngay = "2026-12-10"
+ket_luan = """
+ĐẠT, KHÔNG ĐỔI so [sua_nho_2]. Kiểm lại sau khi thêm rang_cung (răng cứng, VaoTrongSo.manh) và khoá xương răng (MAT-6.1). Mã riêng kiem_v4/b61/src/kt44n.rs (kt44n vòng trước dựng lại với trường manh), phần a–e; so log từng dòng với kiem_dot5/n_new_*.log: giống hệt, chỉ khác BaoCaoTrongSo có thêm so_dinh_cung = 8 075.
+
+
+"""
+ghi_chu_sua_nho_3 = [
+  "(1) Tổng hàng lệch 1 tối đa 4,563e-8 sau cắt (4,56e-8 trước); ảnh hưởng tối đa 8 (trước cắt 22); 1 870 đỉnh bị cắt; không hàng rỗng, không NaN, không trùng xương trong hàng.",
+  "(2) Mất khi cắt 8: quần thể 15 751 đỉnh đầu trung bình 0,339 %, tệ nhất 12,01 % (< 15 %); vùng tác giả 16 526: 0,323 %; da mặt m = 1 (5 248): 1,018 %; da có nhóm mặt (4 199): 1,273 %. Không đổi so sua_nho_2.",
+  "(3) 0/5 248 đỉnh da mặt có trọng số cổ; đỉnh có cổ cao nhất y = 1541,73 mm, thấp hơn môi dưới 15,5 mm theo xương môi (15,2 mm theo mốc). Không đổi.",
+  "(4) Đối xứng trọng số da mặt (5 248): p95 0,0000, max 0,0094 (hoà hạng 8/9 trên mặt phẳng giữa); vùng đầu 6 423 đỉnh max 0,1563; gương 16 526/16 526 lệch vị trí max 0,0002 mm. Không đổi.",
+  "(5) Hàm quay 15° (tham khảo MAT-7.3): cạnh miệng 2 142 cạnh > 1 mm 221, > 3 mm 6, max 3,72 mm; phần mặt còn lại max 6,03 mm; cằm 118 đỉnh lệch khỏi head*jaw p50 1,890, p95 8,913, max 9,204 mm (96/118 > 0,05 mm); da trên stomion + 10 mm lệch 0,000 (0/2 487). Không đổi (MAT-7.3 vẫn trượt vì cây cha, câu MAT-O, không do rang_cung).",
+  "(6) rang_cung là luật chung (cạnh da quyết định mảnh da; xương gốc tên 'teeth' có tổng trọng số lớn nhất của mảnh không phải da thì mảnh đó chỉ nghe xương ấy, trọng số 1); không chỉ số đỉnh/toạ độ. trường manh là đầu vào của VaoTrongSo (caller). Đầu vào xấu: manh sai độ dài (ngắn 1, dài 1, rỗng) -> Err(KichThuoc), không panic; 5 dạng manh khác (toàn 0, u32::MAX, id lớn, mỗi đỉnh một mảnh, đổi mảnh da) -> Ok không panic. Số '527 đỉnh trọng số đổi' của tác giả chưa kiểm riêng.",
+  "(7) Code: rang_cung.rs 94 dòng; xuong-mat-xuong 47 unit + 5 test thật passed; 0 unsafe/todo!/unwrap/expect ở mã sản xuất.",
+]

@@ -1,0 +1,31 @@
+ten = "Ngắn ngang cằm"
+thu_tu = 1
+y_ngon = -0.04
+lech_ngon = 0.03
+phong = 0.014
+cup = 0.8
+ngoi = 0.018
+so_lon = 400
+
+# Tham số tự vẽ: thanh trượt trong app chỉnh các khoá trên (giá trị chỉnh lưu ở dự án, không ghi vào tệp này).
+
+[[tham_so]]
+khoa = "y_ngon"
+ten = "Ngọn tóc cao thấp"
+min = -1.8
+max = 0.2
+buoc = 0.01
+
+[[tham_so]]
+khoa = "phong"
+ten = "Độ phồng"
+min = 0.0
+max = 0.05
+buoc = 0.001
+
+[[tham_so]]
+khoa = "so_lon"
+ten = "Số lọn"
+min = 20
+max = 600
+buoc = 10

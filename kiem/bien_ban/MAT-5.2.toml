@@ -1,0 +1,182 @@
+id = "MAT-5.2"
+vong = 4
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (mi*.rs đổi lần này: mi_khe 208, mi_kin 61, mi_tiep 239, mi_tiep_ho 283, mi_truoc 248 dòng (<= 300); hàm dài nhất mi_khe::do_khe_nho 64, mi_tiep::giai 50, mi_tiep_ho::sua_tiep 42 (<= 100); 0 unsafe/todo!/unwrap/expect ở mã sản xuất (quét tự viết, cắt khối #[cfg(test)]); mi_tiep_ho 283 sát trần 300.)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot19 (ban chep 2026-12-12 13:00; scratchpad/kiem_dot19b/ws)"
+ghi_chu = '''
+ĐẠT vòng 4 (đợt 19; vòng 3 ở [vong_3]). Lời tác giả: mí chỉ tối ưu tốc độ, TRÙNG BIT. XÁC MINH bằng hai cách riêng:
+(1) Băm TOÀN BỘ RaVung (xương + trọng số da + bảng lái + hình sửa, qua định dạng {:?} của f32 = vòng tròn bit) của VungMi và VungNhanCau, dựng từ bản chép đợt 18 (kiem_dot19b/b18 trỏ kiem_dot18/ws) và bản mới (kiem_dot19b/b): VungMi toàn 0db9db5f8c634c4c (độ dài 1 803 930 ký tự), hình sửa 9a9541ba1d74d816 (230 hình), bảng lái 370 dòng; VungNhanCau 5a3072d6878b0ce5 (531 112 ký tự; 0 hình, 8 dòng) — GIỐNG HỆT từng bit ở cả hai bản. Băm hình sửa tác giả in khi đặt XUONG_MI_DO = 6362217c2f5620b2: TRÙNG lời tác giả.
+(2) Chạy lại mã đo riêng đợt 18 (kb xuyen, khe, dada, khenhin, gian): mọi dòng kết quả GIỐNG HỆT đợt 18 (diff từng dòng, bỏ thời gian): khe blink 0,040/0,140 mm nhìn thẳng; đỉnh sạch 0,210; lún thêm 0; da-da 0/252 ca > 0,1; giãn nhắm 1,965x, lật <= 4; đối xứng 0,0002 mm; 5.2 giữ ĐẠT, không cần đo lại toàn bộ.
+Test sẵn của crate (xuong-mat-vung, bản chép): mat_that + mi_xuyen_that xanh (5 passed, 3 #[ignore] TỒN ngoài lời 5.2 đỏ sẵn như đợt 18: khe_nham_theo_nhin, mi_khong_xuyen_w_nho, mi_ngau_nhien_co_nghia); mi_gian_lat in giãn eyeBlink 1,902x, squint 1,348, wide 1,786, nhắm xuống 1,965x; lật 0 ở núm đơn.
+THỜI GIAN DỰNG MÍ: KHÔNG đo sạch được — máy 100% CPU suốt đợt (nhóm test B chạy cùng lúc). kb tgian 5 lần: 3,1–5,5 s (lần đo đầu 4,9–5,4 s); trong test chung 4,3–12,9 s khi 3 job chạy song song; một lần kb b18 (bản đợt 18) lên 20,5 s khi máy kẹt. Lời tác giả 2,5–3,3 s tuần tự là khớp mức đợt 18 (2,6–3,3 s). Vì trùng bit và cùng thuật toán, không có chứng cứ hồi quy; tồn "dựng mí ~3 s (đợt 17: 1,1–1,4 s)" vẫn mở. 230 hình sửa.
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-5.2: blink/squint/wide: khe mắt blink <= 0,3 mm; mí không xuyên nhãn cầu (khoảng cách >= 0,2 mm; đỉnh 0-0,2 mm ở nghỉ không lún thêm; không chấm đỉnh lót lún sẵn trong nhãn cầu ở lưới nghỉ) ở mọi giá trị và mọi hướng nhìn; da-da mới <= 0,1 mm trên da nhìn thấy; GHI TỒN da-da sâu nhất 0,285 mm (người dùng 2026-12-10) và 2 đỉnh/bên lún thêm (GHI TỒN lưới nguồn, quyết định 2026-12-11); khe blink khi nhìn lên chỉ ghi số; mọi xuyên chỉ đếm cặp THÊM so lưới nghỉ, sâu > 0,1 mm.
+'''
+ly_do = '''
+ĐẠT: RaVung mí + nhãn cầu trùng bit giữa đợt 18 và đợt 19 (băm 0db9db5f8c634c4c / 5a3072d6878b0ce5), kb xuyen/khe/dada/khenhin/gian giống hệt đợt 18 (khe 0,040/0,140; sạch 0,210; da-da 0/252; giãn 1,965x). Thời gian dựng không đo sạch (máy tải 100%).
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Dựng mí ~2,5–3,3 s tuần tự (đợt 17: 1,1–1,4 s), chưa đo sạch ở đợt 19 vì máy tải; vẫn tồn, chưa có trần trong lời.''',
+  '''Khe blink + NHÌN LÊN 0,50–0,52 mm (> 0,3); đã ghi tồn theo quyết định 2026-12-11 (chỉ ghi số).''',
+  '''Khai báo mi_len/mi_gian/mi_cat/mi_kin trong lib.rs (hiện #[path] trong mi.rs) cho đồng nhất; mi_tiep_ho 283/300 dòng sát trần.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 13:00 (scratchpad/kiem_dot19b/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot19b/b (kb.exe, lệnh bam = băm toàn RaVung) + b18 (cùng mã trên bản chép đợt 18), xuong-mat-vung/tests/kiem18_close.rs (thêm env NN/SEED/FUN) + kiem12_lib.inc (thêm env SC co giãn đầu), xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, xuong-mat-song/tests/kiem16_viseme.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot19b/tgt_t (kb: tgt_b; b18: tgt_b18); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; máy 100% CPU do nhóm test B chạy song song nên số ms/s chỉ tham khảo.'''
+bao_cao_chi_tiet = "ke_hoach/bao_cao/mat_dot19_moi_mi.md; scratchpad/kiem_dot19b/ (log *.log); test_dot19/KET_QUA_A.md"
+
+[vong_3]
+id = "MAT-5.2"
+vong = 3
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (xuong-mat-vung/src/mi*.rs: 16 file, lớn nhất mi_tiep_ho 259 dòng (<= 300); hàm dài nhất mi_cat::cat_cap_nhanh 77 dòng (<= 100), sau đó mi_day::day_ra 63; 0 unsafe/todo!/unwrap/expect ở mã sản xuất (unwrap chỉ trong mi::thu); 0 chỉ số đỉnh 4-6 chữ số riêng nhân vật (chỉ 1024 = cỡ ô lưới); 'Antonia' chỉ trong comment/doc; hằng khe theo bán kính lòng trắng, bất biến cỡ (x0,8 và x1,25 đạt). Lệch phong cách nhỏ: mi_len/mi_gian/mi_cat/mi_kin nạp bằng #[path] trong mi.rs, không khai trong lib.rs như 12 file mi_* còn lại (không phải lỗi).)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot18 (ban chep 2026-12-12 10:23; scratchpad/kiem_dot18/ws)"
+ghi_chu = '''
+ĐẠT vòng 3 (đợt 18; vòng 2 ĐẠT ở [vong_2]). CHẤM LẠI theo yêu cầu điều phối vì mí viết lại (mi_len/mi_kin/mi_gian/mi_cat mới; nhắm kín khi liếc; chống giãn/lật trong bộ giải; ghép tuyến tính từng đoạn qua mốc). Đo bằng mã RIÊNG (kiem_dot18/b: kb.exe + cmd_c.rs; hình học hh.rs của người kiểm; bản chép 2026-12-12 10:23), KHÔNG dùng do_mat/do_vung của tác giả.
+(1) KHE BLINK nhìn thẳng (cột 1 mm): trái/phải 0,040/0,140 mm (<= 0,3; đợt 17: 0,140/0,240; tác giả 0,04/0,16 cách chọn cột khác); đầu x0,8: 0,04/0,04; x1,25: 0,06/0,06; blink 0,25/0,5/0,75: 7,14/4,66/2,02 mm. THEO MỌI HƯỚNG NHÌN (blink 1, lưới w 0,25..1 và chéo): xuống 0,000/0,000; ra 0,02/0,14; vào 0,000/0,14; xuống+ra, xuống+vào 0,000/0,000 (đợt 17: 0,46-0,86 -> nay <= 0,16: lời tác giả đúng); LÊN 0,52/0,50, lên+ra, lên+vào 0,52/0,50 (đợt 17: 1,66). Khe > 0,3 chỉ khi NHÌN LÊN; x0,8: lên 0,36-0,48; x1,25: lên 0,78-0,96. Quyết định 2026-12-11: khe chỉ chấm ở dáng blink thẳng, nhìn lên chỉ ghi số -> không chặn.
+(2) KHÔNG XUYÊN NHÃN CẦU: đỉnh sạch nhỏ nhất 0,210 mm (>= 0,2; x0,8: 0,219; x1,25: 0,205); lún thêm đỉnh tồn trên lưới 255 tư thế/bên: 0 (lời tác giả đúng). Mẫu ngẫu nhiên CÓ NGHĨA (w trung gian, đầu x0,8/x1,25 như đợt 17): sạch 0,264/0,262; lún thêm tối đa 0,014 (trái, đỉnh 31966) / 0,020 (phải, 28202) mm; (đợt 17: 0,038) << 0,1 của lời. Test tác giả (mẫu U² thiên về w nhỏ): 0,0425 mm, cũng < 0,1.
+(3) DA-DA: 252 ca: 0 ca > 0,1 mm (mọi cặp kể cả tam giác lót: 0 ca, sâu 0,055; đợt 17: 25 ca lót, 0,417); x0,8/x1,25: 0/0. Ngẫu nhiên có nghĩa 642 ca: 0 ca > 0,1 (sâu 0,011; mọi cặp 1 ca 0,160; đợt 17: 2/642, 0,232). VÔ NGHĨA (tổ hợp các núm cực, ngoài tập có nghĩa) 2358 ca: 35 ca > 0,1 sâu nhất 0,444 (đợt 17: 83 ca, 0,292): ít ca hơn nhưng sâu hơn; chỉ ghi.
+(4) GIÃN/LẬT (mã riêng, cạnh da quanh mí trong 70 mm: 4842 tam giác, 7334 cạnh): nhắm x 8 hướng nhìn (lưới 8x8 w 1/8..1): giãn max 1,965x (xuống; cạnh nghỉ >= 0,3 mm: 1,942x), hướng khác 1,902-1,915x; lật max 4 (xuống+vào, trái và phải, ở (0,125; 1)). Núm đơn: eyeBlink 1,902x (đợt 17: 2,98x), squint 1,348, wide 1,786, lên 1,50-1,54, xuống 1,776, ra 1,181, vào 1,32; lật 0 mọi núm đơn. Squint/wide x nhìn 1,81/1,90x, lật 0. = đúng lời tác giả (1,965x, lật <= 4, eyeBlink 1,90x); không vượt trần 2x của lời 5.7/6.3 ở núm mí nào.
+(5) ĐỐI XỨNG L/R: vị trí p95 0,0000, max 0,0002 mm; rò 0,00012; tất định true. Biên độ squint 1,859 / wide 2,569 / blink -9,024 mm; nhìn lên 24,90°, xuống 29,88°, ra/vào 35,000° như cũ. Lật L 1/1/2/4 vs R 0/0/2/4 (lưới nguồn không đối xứng tam giác; ngoài lời).
+(6) THỜI GIAN DỰNG MÍ: kb 5 lần min 2629 / trung vị 3069 / max 3252 ms (đợt 17: 1,08-1,39 s) => HỒI QUY ~2,4-2,8x; trong do_mat/test chung 3,0-5,4 s (máy bận). 230 hình sửa (đợt 17: 238), 22 628 đỉnh sửa (đợt 17: 12 136). Lời 5.2 KHÔNG có trần thời gian dựng -> không chặn, ghi TỒN. Trộn 14 núm mắt 0,97 ms/khung lúc máy bận (đợt 17: 0,81).
+(7) BA TEST #[ignore = 'TỒN ngoài lời 5.2'] (quyết định điều phối 2026-12-12): diff với bản đợt 17 cho thấy KHÔNG số ngưỡng nào bị đổi (KHE_MM 0,2; DUNG_SAI 1e-3; 0,3 trong mat_that giữ nguyên; chỉ thêm hậu tố tên số liệu, tham số hóa quet_nhan_cau, thêm 4 hàm/test). Chạy --ignored: khe_nham_theo_nhin ĐỎ (0,58 mm > 0,3 ở eyeBlinkRight 1 + eyeLookUpRight 1 + eyeLookOut...; mọi ca hỏng đều có nhìn lên); mi_khong_xuyen_w_nho ĐỎ (lún thêm eyeBlinkLeft 0,0267, Right 0,0346 mm > 1e-3; sạch 0,2104 OK); mi_ngau_nhien_co_nghia ĐỎ (lún thêm 0,0425 mm > 1e-3; sạch 0,273; da-da 0 ca, sâu 0,0579). Cả ba đều ĐỎ vì ngưỡng nghiêm hơn lời (1e-3 mm lún thêm; khe mọi hướng nhìn), không vì lời. Phần THEO LỜI vẫn chạy thường và xanh: lib -- mi 9 passed; mat_that 2 passed + 1 ignored; mi_xuyen_that 3 passed + 2 ignored (mi_khong_xuyen_nhan_cau: tăng xuyên 0,0000, sạch 0,2104; mi_xuyen_them_da 0 ca; mi_nhan_cau_theo_loi sạch >= 0,2101, lún thêm 0).
+(8) do_mat (lượt test chung): dòng MAT-5.2 'xuyên THÊM = 0, khe blink' ĐẠT; mi_ca_hong 0; mi_gian_*: eyeBlink 1,902x ... ; 3 dòng 'TỒN ngoài lời' (3 test trên) đỏ, không tính cổng.
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-5.2: blink/squint/wide: khe mắt blink <= 0,3 mm; mí không xuyên nhãn cầu (khoảng cách >= 0,2 mm; đỉnh 0-0,2 mm ở nghỉ không lún thêm; không chấm đỉnh lót lún sẵn trong nhãn cầu ở lưới nghỉ) ở mọi giá trị và mọi hướng nhìn; da-da mới <= 0,1 mm trên da nhìn thấy; GHI TỒN da-da sâu nhất 0,285 mm (người dùng 2026-12-10) và 2 đỉnh/bên lún thêm (GHI TỒN lưới nguồn, quyết định 2026-12-11); khe blink khi nhìn lên chỉ ghi số; mọi xuyên chỉ đếm cặp THÊM so lưới nghỉ, sâu > 0,1 mm.
+'''
+ly_do = '''
+ĐẠT: khe blink 0,040/0,140 mm (<= 0,3); đỉnh sạch 0,210 (>= 0,2); lún thêm 0 (lưới) / <= 0,020 mm (ngẫu nhiên, < 0,1); da-da 0/252 và 0/642 ca > 0,1; giãn nhắm x 8 hướng 1,965x (<= 2x), lật <= 4; đối xứng 0,0002. 3 test ngoài lời đỏ có chủ ý (điều phối), ngưỡng không đổi.
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Dựng mí 2,6-3,3 s (đợt 17: 1,1-1,4 s): hồi quy thời gian ~2,5x, 230 hình sửa. Lời không có trần; nên tối ưu (ví dụ cache nghiệm theo lưới nghỉ).''',
+  '''Khe blink + NHÌN LÊN 0,50-0,52 mm (> 0,3), x1,25 tới 0,96 mm; đã ghi tồn theo quyết định 2026-12-11 (chỉ ghi số).''',
+  '''Tổ hợp vô nghĩa (núm cực): da-da 35/2358 ca > 0,1 sâu nhất 0,444 mm (đợt 17: 83 ca, 0,292): ít ca hơn nhưng sâu hơn; ngoài tập có nghĩa.''',
+  '''Khai báo mi_len/mi_gian/mi_cat/mi_kin trong lib.rs (hiện #[path] trong mi.rs) cho đồng nhất 12 file mi_* còn lại.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 10:23 (scratchpad/kiem_dot18/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot18/b (kb.exe + cmd_c.rs), xuong-mat-vung/tests/kiem18_close.rs + kiem18_rang.rs, xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot18/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; lượt test chung scratchpad/test_dot18.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot18/bao_mi.md, k_*.log, n_*.log, t_*.log, cl.log; test_dot18/do_mat.log"
+
+[vong_2]
+id = "MAT-5.2"
+vong = 2
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (xuong-mat-vung/src/mi*.rs: mi 199, mi_cap 133, mi_cau 174, mi_day 158, mi_gia 66, mi_khe 107, mi_khuat 17, mi_sua 44, mi_tiep 146, mi_tiep_ho 168, mi_truoc 170, mi_truong 178 dòng (<= 300); hàm dài nhất 63 dòng (mi_day::day_ra); 0 unsafe/todo!/unwrap/expect ở mã sản xuất; 0 chỉ số đỉnh 4-6 chữ số trong mã chạy; "Antonia" chỉ trong comment (hằng khe 0,022 x r và 0,0167 x r tính theo bán kính r của lòng trắng, bất biến cỡ: co giãn x0,8 và x1,25 đạt); mi_gia.rs (đầu giả) chỉ biên dịch khi test (cfg(test) trong file)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot17 (ban chep 2026-12-12 06:16; scratchpad/kiem_dot17/ws)"
+ghi_chu = '''
+ĐẠT vòng 2 (đợt 17; vòng 1 TRƯỢT ở [vong_1]). Đo bằng mã RIÊNG kiem_dot17/b (kb.exe: hình học hh.rs của người kiểm, KHÔNG dùng do_mat/do_vung của tác giả), trên bản chép; tác giả tái lập đúng: mat_that 1 passed, mi_xuyen_that 2/2, lib mi 5 passed.
+(1) KHE BLINK (cột 1 mm, khoé trong -> khoé ngoài; hai cột mỗi đầu 0,000): blink 1: trái 0,140 / phải 0,240 mm (<= 0,3; tác giả 0,08 / 0,18; khác nhau do cách chọn cột; phải còn lề 0,06 mm); blink 0,25/0,5/0,75: 7,14 / 4,68 / 2,04 mm; blink 1 + nheo 1: 0,000; co giãn đầu x0,8: 0,040/0,020; x1,25: 0,040/0,040. Blink 1 + hướng nhìn (ngoài lời: khe chỉ chấm ở dáng blink thẳng; quyết định 2026-12-11 chỉ ghi số khi nhìn lên): nhìn lên 1: 1,66 mm; nhìn xuống 0,5/1: 0,46/0,72 (trái), 0,74/0,70 (phải); xuống 1 + vào 1: 0,84/0,86; xuống 1 + ra 1: 0,54/0,56; vào 1: 0,00; ra 1: 0,02/0,10 — TĂNG so đợt 16 (0,00-0,06 khi nhìn xuống/vào) vì mí nay giữ khe 0,2 mm với lưới nhãn cầu đã quay thật; ghi số, không chấm.
+(2) KHÔNG XUYÊN NHÃN CẦU. Lưới cầu kín (0 cạnh không đúng 2 mặt). 163 đỉnh/bên lún sẵn (luật hình học chung, bất biến cỡ), bỏ. LƯỚI lời (255 tư thế/bên: 17 hướng nhìn x blink/squint/wide x 0,25..1 + nhắm+nheo): đỉnh sạch (d0 >= 0,2) nhỏ nhất 0,210 mm (ngưỡng 0,2; lề 10 micromet; tác giả 0,2102), đỉnh tồn (0 <= d0 < 0,2) lún thêm: 0 đỉnh > 0,001 mm (đợt 16: 0,338). x0,8: sạch >= 0,219, lún thêm 0; x1,25: sạch >= 0,205, lún thêm 0. MẪU NGẪU NHIÊN (mỗi núm mí/nhìn xác suất 0,6, w ~ U[0,1]; 1500 + 6000 + 6000 tư thế mỗi bên, hạt khác nhau, một bộ thiên về w nhỏ w = U^2): tổ hợp CÓ NGHĨA (không có mở to + nhắm/nheo, không nhìn lên+xuống, không vào+ra): sạch nhỏ nhất 0,262-0,270 mm; tổ hợp VÔ NGHĨA: sạch nhỏ nhất 0,181 mm (phải; blink 0,495 + wide 0,459 + lookDown 0,97 + lookIn 0,98; ngoài tập có nghĩa, ghi số). Lún thêm của đỉnh tồn trên mẫu ngẫu nhiên: tối đa 0,031 (trái) / 0,038 (phải) mm — ở eyeBlink đơn w 0,17-0,21 (đỉnh 31966 / 28202, chính hai đỉnh tồn đã ghi, d0 0,002 / 0,013) và 6-7 đỉnh khác mỗi bên 0,001-0,025 mm ở nhìn ra/xuống w nhỏ (6291, 6305, 19853, 12736, 1983, 1997, 14269...). Chấm: lời 5.2 "mọi xuyên chỉ đếm cặp THÊM so lưới nghỉ, sâu > 0,1 mm" và quyết định 2026-12-11 "2 đỉnh/bên đó GHI TỒN" (0,338 mm) bao trùm: 0,038 mm << 0,1 mm << 0,338 mm; dung sai 0,001 mm của test tác giả (sai số f32) chặt hơn lời. KHÔNG nới ngưỡng nào; ghi số để điều phối biết (xem diem_nen_sua).
+(3) DA-DA MỚI (4842 tam giác da quanh mắt; 0 cặp cắt sẵn; 583 tam giác lót khuất): bảng 252 ca: 0 ca > 0,1 mm trên da nhìn thấy (đợt 16: 29 ca, 0,285); tính cả cặp có tam giác lót khuất: 25 ca, sâu nhất 0,417 mm (bỏ theo lời); x0,8 0 ca; x1,25 0 ca. Mẫu ngẫu nhiên CÓ NGHĨA: 2/642 ca > 0,1 (sâu nhất 0,232) và 2/2604 (0,266): <= 0,285 đã GHI TỒN (quyết định 2026-12-10); VÔ NGHĨA: 83/2358 ca, sâu nhất 0,292 mm (nhắm + nheo + mở to + nhìn xuống + vào: ngoài tập có nghĩa, vượt mốc tồn 0,285 thêm 7 micromet).
+(4) Biên độ/đối xứng/rò: squint mí dưới dời y 1,859 mm (>= 1,5), wide mí trên 2,569 (>= 2,0), blink mí trên -9,024 / mí dưới +1,805; đối xứng L/R 4132-4211 đỉnh có cặp: p95 0,0000, max 0,0002 mm; rò 0,00012 mm (<= 0,05); tất định (hai lần dựng bit-giống). MÍ THEO NHÌN (5.3 không đổi): nhìn lên 24,90 / xuống 29,88 / ra, vào 35,000 độ; mí trên theo nhìn xuống 71,8 % (quanh tâm khớp 59,7 %).
+(5) TEST ĐÃ SỬA mi::thu::nham_tren_dau_gia (đối xứng ghép theo cặp gương thay vì cùng chỉ số cột): KHÔNG phải nới. Tôi chạy cả hai cách trên mã mới: cặp CŨ (cột 8 trái với cột 8 phải) lệch 6,4e-5 m vì đầu giả có hai mắt ở x = +0,0333 / -0,0307 (vỏ mí phải là bản tịnh tiến, cột cùng chỉ số không phải ảnh gương); cặp GƯƠNG THẬT (xuong_mat::doi_xung::cap_guong): lệch 0e0 và, trên cả 1392 đỉnh đầu giả có cặp, lệch lớn nhất 8,3e-9 m. Ngưỡng giữ 1e-5 m: bản mới chấm đúng hơn, chặt hơn.
+(6) THỜI GIAN. Lời 5.2 không có tiêu chí thời gian; 04_mat.md không đặt trần dựng vùng (chỉ: trộn <= 1,5 ms/khung 7.1; nướng <= 300 ms 7.2; khớp <= 10 s 6.1; nén cạnh 9.2; sinh phối hợp chỉ cảnh báo > 20 s 6.3). Dựng vùng mí 1,08-1,39 s (mat_that tác giả 1265 / 1306 ms; đợt 16: 181 ms), 238 hình sửa mí (đợt 16: 4; 12136 đỉnh), nhãn cầu 53-94 ms. Trộn 14 núm mắt 0,806 ms/khung (36 030 đỉnh, một luồng; đợt 16: 0,89), BoTron mặt thật cả 8 vùng + 238 hình mí: trung vị 0,157 ms (tron_that), 52 núm dày ngẫu nhiên 0,185 / p95 0,216 / max 0,233 ms (<< 1,5): chi phí dựng chuyển sang một lần lúc nạp, không vi phạm mục nào; ghi số.
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-5.2: blink/squint/wide: khe mắt blink <= 0,3 mm; mí không xuyên nhãn cầu (khoảng cách >= 0,2 mm; đỉnh 0-0,2 mm ở nghỉ không lún thêm; không chấm đỉnh lót lún sẵn trong nhãn cầu ở lưới nghỉ) ở mọi giá trị và mọi hướng nhìn; da-da mới <= 0,1 mm trên da nhìn thấy; GHI TỒN da-da sâu nhất 0,285 mm (người dùng 2026-12-10) và 2 đỉnh/bên lún thêm (GHI TỒN lưới nguồn, quyết định 2026-12-11); khe blink khi nhìn lên chỉ ghi số; mọi xuyên chỉ đếm cặp THÊM so lưới nghỉ, sâu > 0,1 mm.
+'''
+ly_do = '''
+ĐẠT: khe blink 0,140 / 0,240 mm (<= 0,3); đỉnh sạch nhỏ nhất 0,210 mm (>= 0,2), 0 đỉnh tồn lún thêm > 0,001 mm ở lưới 255 tư thế/bên (mẫu ngẫu nhiên có nghĩa: <= 0,038 mm, << 0,1); da-da 0/252 ca > 0,1 mm trên da nhìn thấy (mẫu ngẫu nhiên có nghĩa 0,266 <= 0,285 đã ghi tồn); đối xứng 0,0002 mm; test sửa là chấm đúng hơn, không nới. Điểm cần biết ở diem_nen_sua.
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Lề mỏng: đỉnh sạch 0,210 mm (ngưỡng 0,2) ở lưới, 0,205 ở co giãn x1,25, 0,181 ở tổ hợp vô nghĩa (blink + wide + nhìn xuống + vào); khe phải 0,240 (ngưỡng 0,3). Thêm mẫu ngẫu nhiên (có hạt cố định) vào mi_xuyen_that.''',
+  '''Đỉnh tồn lún thêm trên mẫu ngẫu nhiên ở w nhỏ: tối đa 0,038 mm (eyeBlink đơn w 0,17-0,21 ở đỉnh 31966/28202, và 6-7 đỉnh/bên khác 0,001-0,025 mm ở nhìn ra/xuống w nhỏ): vượt dung sai 0,001 mm của test nhưng << 0,1 mm của lời; nếu muốn bắt: thêm điểm w nhỏ (0,03-0,2) vào lưới quét của mi_xuyen_that hoặc tăng lề LE ở mi_day.''',
+  '''Hồi quy nhỏ ngoài lời: khe blink khi nhìn xuống/vào tăng từ 0,00-0,06 (đợt 16) lên 0,46-0,86 mm (xem (1)); 5.2 chỉ chấm khe ở dáng blink thẳng (lời 5.2 + quyết định 2026-12-11): nếu thấy mắt nhắm còn hở khi nhìn xuống thì thêm tiêu chí.''',
+  '''Giãn cạnh núm đơn eyeBlink 2,98x ở w = 1 (2,44x ở 0,75): lời 5.2 không có trần giãn; ghi ở mục TỒN (liên quan 6.3 điểm w < 0,125).''',
+  '''Dựng vùng mí 1,1-2,6 s (trước 181 ms) và 238 hình sửa: nếu muốn nhanh hơn khi nạp, đo lại mi_tiep_ho/mi_day (hiện không có trần).''',
+]
+diem_cho_nguoi_dung = [
+  '''Có đặt trần giãn cạnh cho núm đơn mí (eyeBlink 2,98x) không, hay chỉ ghi số?''',
+  '''Khe blink 0,46-0,86 mm khi nhắm + nhìn xuống/vào: chấp nhận (chỉ ghi số như nhìn lên) hay thêm tiêu chí?''',
+]
+lenh = '''Bản chép 2026-12-12 06:16 (scratchpad/kiem_dot17/ws = xuong/crates hiện tại + mã đo riêng); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot17/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng đợt 17: kiem_dot17/b (kb.exe: hh.rs hình học riêng — khoảng cách điểm–tam giác Ericson, dấu chẵn lẻ 3 tia, cắt đoạn–tam giác Möller, khe cột 1 mm; lệnh xuyen/khe/dada/tong/nhin/xau; env NGAU/NN/SEED/NHO/NGHIA/SC); xuong-mat-khop/tests/kiem17_phoi.rs (bộ đếm cặp cạnh–tam giác riêng kiem16_do.inc; lưới MOC ∪ {1/16,1/8,3/16,5/16,5/8,15/16} + 48 điểm ngẫu nhiên mỗi combo + giãn núm đơn 52 núm × 8 mức + trộn xấu nhất), kiem17_thap.rs (điểm w < 0,125), kiem16_nuong.rs (7.2), xuong-mat-song/tests/kiem16_viseme.rs, xuong-mat-vung/tests/kiem12_a/b, kiem13_ma, kiem15_c/go, kiem16_f. Log scratchpad/kiem_dot17/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot17/k_*.log, k2_*.log, t_mat_that.log, t_nham_cu.log"
+
+[vong_1]
+id = "MAT-5.2"
+vong = 1
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-10"
+ket_luan_khe = "dat"
+ket_luan_dinh_sach = "dat_sat_nguong_0_204_o_mau_ngau_nhien"
+ket_luan_dinh_ton = "truot_0_338_mm_nguong_0_001"
+ket_luan_da_da = "truot_29_252_ca_sau_nhat_0_285"
+tieu_chi = "Theo 04_mat.md dòng MAT-5.2 và cách chấm người dùng đã đồng ý: khe blink <= 0,3 mm (cột 1 mm); mí không xuyên nhãn cầu (đỉnh sạch d0 >= 0,2 mm giữ >= 0,2 mm; đỉnh 0 <= d0 < 0,2 mm không lún thêm, dung sai 0,001 mm; BỎ đỉnh lún sẵn d0 < 0 trong nhãn cầu ở lưới nghỉ) ở mọi giá trị và hướng nhìn; da-da MỚI <= 0,1 mm trên da nhìn thấy (bỏ tam giác lót khuất: cả 3 đỉnh lún sẵn); luật chung; chất lượng code."
+
+ly_do = """
+KẾT LUẬN: TRƯỢT (vòng 1 kiểm độc lập; tác giả đã tự sửa 2 vòng). Đo trên BẢN CHÉP workspace (scratchpad/kiem_dot6/ws) bằng mã riêng kiem_dot6/b (hh.rs: khoảng cách điểm-tam giác Ericson, dấu bằng chẵn lẻ 3 tia, cắt tam giác bằng đoạn-tam giác Möller, cắt lát x = const; KHÔNG dùng do_mat/do_vung của tác giả để đo, chỉ dùng chung bộ nạp dữ liệu và `tron`). Tái lập ĐÚNG mọi số tác giả: khe 0,020 (trái); đỉnh sạch nhỏ nhất 0,273 mm; 163 đỉnh lún sẵn mỗi bên; da-da 29/252 ca, sâu nhất 0,285 mm; tồn lún thêm 0,338 mm. Hai test: mat_that 1 passed; mi_xuyen_that 0 passed / 2 failed (xác nhận; chạy với XUONG_VANG_BAT_BUOC=1 sau khi chép đủ vang/loi, vang/nguon, vang/mat).
+
+(1) KHE BLINK: ĐẠT. Cột 1 mm từ khoé trong đến khoé ngoài (khoé = khớp joint_lid.T.{B}_head và .003_tail, thêm cột ở đúng khoé; hai cột mỗi đầu đều 0,000 mm). Blink 1: trái 0,020 mm, phải 0,100 mm (tác giả 0,02 / 0,04; khác 0,06 mm do tôi lấy cột bằng x khớp và gộp mống mắt vào lưới mắt; cùng bậc, đều << 0,3). Nghỉ 9,48; blink 0,25 / 0,5 / 0,75: 7,14 / 4,70 / 2,12 mm (mat_that của tác giả in 7,16 / 4,70 / 2,14). Co giãn đầu x0,8: 0,000 / 0,040; x1,25: 0,020 / 0,020. Nhắm 1 + nheo 1: 0,000 mm. Blink 1 + nhìn xuống / vào / ra (w 0,5 và 1): 0,00-0,06 mm. NGOÀI tiêu chí (ghi để biết): blink 1 + EyeLookUp 1: khe 1,68 mm (cột -5,4 so tâm; w 0,5: 0,76), x0,8 1,34, x1,25 2,06 mm — mí trên theo nhìn lên chỉ 0,6 và mí dưới 0,3 góc nhãn cầu nên không khép lại khi nhìn lên; kế hoạch chỉ đòi khe blink <= 0,3 ở dáng blink, không đòi cùng hướng nhìn. Blink 0,5 + nheo 1: khe 3,82 mm (hợp lý, mới nhắm nửa).
+
+(2) KHÔNG XUYÊN NHÃN CẦU. Lưới cầu mỗi bên 1024 tam giác, kín (0 cạnh không đúng 2 mặt). Đỉnh da trong 20,2 mm tâm cầu: 508 / bên; LÚN SẴN (khoảng cách có dấu < 0) 163 / bên (trong 25,2 mm cũng 163, tức mọi đỉnh lún sẵn nằm trong 20,2 mm), sâu nhất -4,210 mm; 8 đỉnh tồn 0 <= d0 < 0,2 mm / bên. Luật bỏ là HÌNH HỌC CHUNG: dấu của khoảng cách tới lưới cầu (mi_khuat.rs: đỉnh gần tâm hơn điểm trúng xa nhất trên tia tâm -> đỉnh), không chỉ số đỉnh riêng; số 163 do hình học, không do hằng. Hai cách đo độc lập (dấu theo chẵn lẻ tia của tôi; tia xa nhất của mi_khuat) cho cùng 163. Co giãn đầu x0,8 / x1,25: vẫn 163 (luật bất biến cỡ). Tập chấm: 17 hướng nhìn x (không núm; blink/squint/wide x 0,25..1) + nhắm+nheo = 255 tư thế / bên (tác giả cũng 255 vì thêm combo).
+ - Đỉnh sạch (d0 >= 0,2): nhỏ nhất 0,273 mm (chỉ nhìn, đỉnh 14436 L / 13753 R) -> ĐẠT; theo núm 0,294 (blink 0,25), 0,301 (squint), 0,303 (wide). Mẫu 1500 tư thế NGẪU NHIÊN mỗi bên (núm mí+nhìn, mỗi núm xác suất 0,6, w ~ U[0,1], seed cố định): nhỏ nhất 0,204 mm (L), 0,241 (R) -> vẫn ĐẠT nhưng chỉ lề 4 micromet ở trái. Co giãn x0,8: 0,219; x1,25: 0,205 mm (lề rất mỏng; khe đích mi_day.khe = 0,022 x r = 0,277 mm, đã chỉnh theo Antonia r = 12,59 mm).
+ - Đỉnh tồn (0 <= d0 < 0,2) lún thêm: TRƯỢT. Lưới chuẩn: lớn nhất 0,338 mm (đỉnh 6302 trái / 1994 phải, d0 = 0,017 mm, ở EyeLookIn 1 + blink 0,25); chỉ riêng chỉ nhìn: 0,326 / 0,309; squint 0,273, wide 0,261. Chỉ 4 đỉnh trái / 3 phải vượt 0,001 mm: 6302 (0,338), 31966 (d0 0,002; lún thêm 0,123), 6291 (0,005), 19853 (0,004); phải 1994 (0,338), 28202 (0,134), 1983 (0,005). Tức không phải 8 đỉnh mà 2 đỉnh đáng kể mỗi bên (0,338 và ~0,13 mm) + vài đỉnh <= 0,005 mm. Mẫu ngẫu nhiên: 0,165 (L) / 0,250 (R). Co giãn x0,8: 0,270; x1,25: 0,421 mm. Ngưỡng tác giả 0,001 mm: TRƯỢT. Đỉnh sạch lẫn đỉnh tồn d0 = 0,017 mm thực chất đã chạm mặt nhãn cầu ở nghỉ nên về mặt vật lý lún 0,32 mm là xuyên thật nhưng nông.
+
+(3) DA-DA MỚI (tam giác da quanh mắt trong 70 mm tâm mắt: 4842 tam giác, 0 cặp cắt sẵn ở nghỉ, 583 tam giác lót khuất, 326 đỉnh lún sẵn). Cắt tam giác-tam giác bằng 6 phép đoạn-tam giác (Möller), tương đương cạnh-tam giác của tác giả; độ sâu = min hai chiều phía lấn ít hơn của mặt phẳng tam giác kia (đúng định nghĩa do_sau). Bảng 252 ca (tác giả): TRÊN DA NHÌN THẤY 29 ca > 0,1 mm, sâu nhất 0,285 mm ở (LookDown 1, LookIn 1, Blink 1) phải; đếm MỌI cặp (không bỏ tam giác lót): 35 ca > 0,1, sâu nhất 0,285. Khớp 100 % số tác giả (29 / 0,285 và 35 / 0,285). Mẫu 3000 tư thế ngẫu nhiên (cả hai bên): 151 ca > 0,1 mm (da nhìn thấy), sâu nhất 0,271; 171 ca theo mọi cặp. Co giãn x0,8: 43 ca, sâu 0,203; x1,25: 44 ca, sâu 0,351 mm. Số cặp mới lớn nhất một ca 34-47. Mọi ca hỏng đều có blink (hoặc nheo/mở to) + nhìn xuống/vào: nhắm 1 + nhìn xuống 1 + vào 1 cùng chỗ. => TRƯỢT ngưỡng 0,1 mm (0,285 = 2,85 lần).
+
+(4) Tiêu chí còn lại. Biên độ: squint mí dưới dời y 1,850 mm (>= 1,5 đạt), wide mí trên 2,579 mm (>= 2,0 đạt); blink mí trên -8,789 / dưới +1,800 mm. Đối xứng L/R (gương băm riêng, 36 030 / 36 030 đỉnh có cặp): p95 0,0000, max 0,0002 mm (ngưỡng 0,1 / 0,3). Rò (đỉnh xa > 40 mm cả hai tâm mắt): 0,00012 mm (<= 0,05). Tuyến tính: blink lệch so với w x dời(1) 0,50 / 0,68 / 0,51 mm tại w 0,25 / 0,5 / 0,75 (mí quay, không tuyến tính theo thiết kế; kế hoạch MAT-5.2 không đòi tuyến tính), squint 0,04-0,05, wide 0,05-0,06. Tất định: hai lần dựng và nạp riêng cho bit-giống nhau, RaVung == RaVung. Thời gian: dựng Mi 181 ms, NhanCau 55 ms (một lần); trộn 14 núm mắt 0,89 ms / khung (36 030 đỉnh, một luồng). Hình sửa: 4 (nhắm x nheo 2 + mặt trước 2), 512 đỉnh. Đầu vào xấu (chạy cả hai vùng, catch_unwind): đỉnh mắt NaN, đỉnh da Inf, khớp rỗng, không tam giác / không nhóm, thiếu nhóm mắt, chỉ số tam giác vượt biên, mọi đỉnh trùng 0, không đỉnh: đều trả Err, 0 panic. Riêng nen_goc ngắn (100 đỉnh) trả Ok vì vùng chỉ dùng luoi.dinh (không kiểm độ dài nen_goc; nhỏ).
+
+(5) Luật chung. Không có chữ 'antonia' trong mã chạy, không chỉ số đỉnh 4-5 chữ số; tham số DatDay / DatTruoc / DatTruongMi tính theo r lòng trắng (trừ khe đích 1e-4 m và BUOC_X 2,5e-4 m cố định, nhỏ). Hằng chỉnh theo Antonia nhưng ở dạng tỉ lệ: mi_day.khe 0,022 x r (chú thích nêu r = 12,59 mm -> 0,277 mm) — một hằng hiệu chỉnh, bất biến theo cỡ nhờ nhân r. Co giãn x0,8 / x1,25 chạy trọn vẹn (khe blink đạt; xuyên sạch >= 0,205 mm). Mã chỉnh tay theo nhân vật không thấy.
+
+(6) chat_luong: ĐẠT. wc -l: mi.rs 192, mi_day.rs 141, mi_gia.rs 66, mi_khe.rs 107, mi_khuat.rs 17, mi_sua.rs 44, mi_truoc.rs 170, mi_truong.rs 178, nhan_cau.rs 114, nhan_cau_hinh.rs 140; tests/mat_that.rs 128, mi_xuyen_that.rs 155, do_mat 141, do_vung 130, nap_mat 36, chung_mat 95: 0 file > 300. Hàm dài nhất 54 dòng (day_ra); 0 hàm > 100. 0 unsafe / todo! / unwrap / expect ở mã sản xuất (unwrap/expect chỉ trong mod thu cfg(test) và thư mục tests). Lib test xuong-mat-vung: 32 passed (mi::thu, nhan_cau::thu ok). Ghi chú: mi_gia.rs (đầu giả test) khai báo pub mod ở lib.rs, nằm trong mã thư viện không cfg(test) — nhỏ.
+"""
+
+diem_chan = [
+  "Đỉnh tồn (0 <= d0 < 0,2 mm ở nghỉ) lún thêm tối đa 0,338 mm (đỉnh 6302 / 1994; thêm 0,13 mm ở 31966 / 28202), ngưỡng 0,001 mm: TRƯỢT. x1,25 đầu: 0,421 mm.",
+  "Da-da mới trên da nhìn thấy: 29/252 ca > 0,1 mm, sâu nhất 0,285 mm (ngưỡng 0,1); mẫu ngẫu nhiên 151/3000 ca, 0,271 mm. Đều thuộc nhắm/nheo/mở to + nhìn xuống hoặc vào.",
+]
+
+diem_nen_sua = [
+  "Blink 1 + nhìn lên 1: khe 1,68 mm (1,34 ở x0,8; 2,06 ở x1,25) vì mí theo nhìn lên chỉ 0,6 / 0,3 góc nhãn cầu; ngoài tiêu chí nhưng nên có test khe theo hướng nhìn (tiêu chí hiện chỉ khe ở dáng blink thẳng).",
+  "Lề đỉnh sạch rất mỏng: nhỏ nhất 0,204 mm ở mẫu ngẫu nhiên (ngưỡng 0,2), 0,205 ở x1,25; test chỉ quét lưới 17 hướng nên chưa thấy; thêm mẫu ngẫu nhiên vào test.",
+  "mi_day.khe = 0,022 x r là hằng chỉnh theo Antonia (r = 12,59 mm); nên tự điều chỉnh bằng vòng lặp đo (như mi_truoc) thay vì hằng.",
+  "mi_gia.rs (đầu giả test) là pub mod trong lib không cfg(test); nen_goc ngắn không báo Err (vùng bỏ qua nen_goc).",
+  "Sai lệch nhỏ khe phải 0,04 (tác giả) so 0,10 (tôi): thống nhất cách chọn cột/khoé khi chốt chuẩn.",
+]
+
+diem_cho_nguoi_dung = [
+  "Đỉnh tồn d0 = 0,017 mm (6302 / 1994) lún 0,32 mm khi nhìn vào / nhắm 0,25: ghi tồn của lưới nguồn (nâng ngưỡng, ví dụ 0,35 mm ở x1; 0,45 mm ở x1,25) hay thêm vòng sửa để về <= 0,001 mm.",
+  "Da-da mới 0,285 mm (ngưỡng 0,1): ghi tồn (nâng ngưỡng 0,3; x1,25 cần 0,36) hay thêm vòng sửa (các ca blink + nhìn xuống/vào).",
+  "Có đòi khe blink <= 0,3 mm cả khi nhìn lên không (hiện 1,68 mm)?",
+]
+
+lenh = [
+  "cp -r crates (xuong-mat-khop, xuong-mat-vung, xuong-mat, xuong-mat-hinh, xuong-mat-xuong, xuong-kieu, xuong-vang, xuong-loi, xuong-npz, xuong-nguon, xuong-luong, xuong-tien-trinh) + vang/mat, vang/nguon, vang/loi -> scratchpad/kiem_dot6/ws",
+  "cd scratchpad/kiem_dot6/ws && CARGO_TARGET_DIR=../tgt_b XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-vung --offline --release --test mat_that -- --nocapture ; --test mi_xuyen_that -- --nocapture --test-threads=1 ; --lib",
+  "cd scratchpad/kiem_dot6/b && CARGO_TARGET_DIR=../tgt_b2 cargo build --release --offline ; ../tgt_b2/release/kb.exe xuyen|khe|dada|nhin|tong|xau ; NGAU=1 (mẫu ngẫu nhiên: xuyen, dada) ; SC=0.8|1.25 (co giãn đầu)",
+  "python scratchpad/kiem_dot6/cl.py (đếm dòng / hàm / unsafe-unwrap)",
+]
+
+[vong_1.so_do]
+khe_blink = "trái 0,020 / phải 0,100 mm (tác giả 0,02 / 0,04); 2 cột mỗi khoé 0,000; x0,8 0,000/0,040; x1,25 0,020/0,020"
+dinh_sach_nho_nhat = "0,273 mm (lưới chuẩn) ; 0,204 (ngẫu nhiên) ; 0,219 (x0,8) ; 0,205 (x1,25) ; ngưỡng 0,2"
+dinh_lun_san = "163 / bên (326 đỉnh), luật hình học chung, bất biến cỡ đầu"
+dinh_ton_lun_them = "0,338 mm chuẩn (ngưỡng 0,001) ; x0,8 0,270 ; x1,25 0,421 ; ngẫu nhiên 0,165/0,250"
+da_da_252_ca = "thấy: 29 ca > 0,1 sâu 0,285 ; mọi cặp: 35 ca, 0,285 ; ngẫu nhiên 3000 ca: 151 / 0,271 ; x0,8 43 / 0,203 ; x1,25 44 / 0,351"
+bien_do = "squint 1,850 mm (>= 1,5); wide 2,579 mm (>= 2,0)"
+doi_xung_ro = "p95 0,0000 max 0,0002 mm; rò 0,00012 mm"
+tuyen_tinh = "blink lệch 0,50 / 0,68 / 0,51 mm (quay, theo thiết kế)"
+thoi_gian = "dựng Mi 181 ms; trộn 14 núm mắt 0,89 ms/khung"
+chat_luong = "file lớn nhất 192 dòng; hàm dài nhất 54; 0 unsafe/todo/unwrap/expect ở mã sản xuất"
+
+[nguon_quyet_dinh]
+ngay = "2026-12-10"
+loi_nguyen_van = "okie, accepted, please keep going"
+kenh = "người dùng, qua phiên điều phối"
+diem_4 = "MAT-5.2 da–da 0,285 mm: ghi tồn, CHỈ KHI kiểm độc lập xác nhận được số đó."
+xac_nhan = "ĐÃ XÁC NHẬN bởi kiểm độc lập (biên bản này, mã đo riêng kiem_dot6/b): da–da mới trên da nhìn thấy 29/252 ca > 0,1 mm, sâu nhất 0,285 mm (đếm mọi cặp 35 ca; mẫu ngẫu nhiên 3000 ca: 151 ca, sâu nhất 0,271). Số tái lập khớp tác giả."
+ket_qua_da_da = "ghi_ton"
+pham_vi = "Quyết định chỉ áp cho da–da (ngưỡng 0,1 mm, sâu nhất 0,285 mm). KHÔNG bao gồm điểm đỏ ngưỡng 0,001 mm của đỉnh tồn lún thêm 0,338 mm (ket_luan_dinh_ton) và không đổi ket_luan tổng 'truot' của vòng này; điều phối cần hỏi người dùng riêng điểm đỏ đỉnh tồn (ghi tồn hay thêm vòng). Lưu ý co giãn đầu x1,25: da–da sâu nhất 0,351 mm (> 0,285 đã ghi tồn)."
+

@@ -1,0 +1,43 @@
+THỬ ẨN xuong-app-1812f.exe (24.212.480 B, dựng 19:26) — 18/12. Cửa sổ ẩn, ngoài màn hình; USERPROFILE/HOME riêng (mỗi lượt một nhà nháp nha_<tên>); LOCALAPPDATA/APPDATA thật.
+Kịch bản, log, ảnh: _log/dot_1812f/thu_an/ (chay.sh, kb_*.txt, run_*.log, nha_*/.xuong/nhat_ky/). Mọi lượt: bấm Bộ công sở trước ảnh đầu; không Cởi hết.
+
+KẾT LUẬN
+A. ĐẠT — tóc trắng có mặt (ảnh trang_0.png), run_trang.log "0 dòng lỗi"; nhật ký từng bước tự bật: 98 dòng. Nhóm: tang 68, lenh 15, tep 5, nguon 3, dong_app 3, mo_app 2, xem 1, nhat_ky 1.
+B. ĐẠT một phần: -20 hết thủng/nhàu, nhưng +40 thái dương VẪN trần (xem dưới). Không có lỗi lạ nặng.
+C. ĐẠT (có ghi): dựng lại tóc sau mỗi lần kéo (từ gửi → nhận Toc) tóc trắng 263–391 ms; đuôi ngựa 391–568 ms; dài thẳng 375–604 ms. (Trong đó phần "chân tóc" 110–210 ms.)
+D. ĐẠT — lượt 1: chạy 3,4 s xong → "CHỜ QUYẾT (không tự thay)", thẻ hiện, nhân vật vẫn 36.030 đỉnh/54 xương; Giữ nhân vật → "người dùng chọn GIỮ". Lượt 2: Thay → Hoàn tác trả nhân vật cũ.
+E. ĐẠT — cả 5 lượt rc=0, thoát đúng hạn (lượt dài nhất 162 s < hạn 200 s), tasklist chỉ còn xuong-app-1812e.exe (pid 44904 của người dùng).
+
+B. CHI TIẾT (tờ 4 ô: trái-trên −20, phải-trên 0, trái-dưới +20, phải-dưới +40; cắt cận đầu+vai, ảnh góc Trước)
+ Tờ: _log/dot_1812f/thu_an/cat_chan_toc_trang.png, cat_chan_toc_duoi_ngua.png, cat_chan_toc_dai_thang.png (ảnh gốc trang_m20/0/p20/p40.png…).
+ - Tóc trắng, −20: mái phủ kín trán, KHÔNG còn mảng thủng/nhàu như b05_m20_truoc.png của 1812e. Chỉ còn vài sợi mảnh/gai nhỏ ở mép mái phía trên chân mày trái và phải (rất nhỏ). 0, +20 sạch. +40: trán hở rộng, thái dương
+   hai bên hơi lộ da nhưng mép tóc đều, không rách.
+ - Đuôi ngựa: −20 mái bồng phủ trán gọn, đều (hơi dày, không thủng); +20 đẹp; +40 trán và thái dương hở, mép tóc gọn, không lỗi.
+ - Dài thẳng: −20 phủ trán kín, mép dưới thẳng như mái bằng, không thủng; 0 và +20 bình thường; +40: vùng trán–thái dương hở thành hình vòm, thái dương TRẦN
+   (mảng da sát mép mặt hai bên). So với cat_dai_thang.png cũ (1812e) mình thấy gần như y hệt — KHÔNG thấy cải thiện rõ ở +40 cho kiểu này.
+ - Lạ khác: răng cưa nhỏ ở mép tóc dài thẳng (sợi dựng đứng) có từ trước; một đốm trắng nhỏ ở ngực phải trong ảnh dài thẳng −20 (có thể là sợi tóc / thân áo, chưa rõ).
+C. Số đo: xem nhật ký "nhận Toc thế hệ…" ở nha_*/.xuong/nhat_ky/. Không có dòng "gửi lại vì đang lỗi" ở lượt nào (0).
+D. Bằng chứng lượt 2 (nha_d2 nhật ký): "CHỜ QUYẾT 81532 đỉnh, 102999 tam giác, 0 xương" → "chọn THAY (sinh lại xương: true)" → dựng nhân vật mới 651 ms → "chép xương: 81532 đỉnh, lệch p99 0,000 mm, max 0,456 mm, 60 đỉnh xa, 100 ms"
+   → "nhân vật (tầng Xuong): 54 xương, bảng gắn da CÓ, 81350 đỉnh" → Hoàn tác "TRẢ nhân vật cũ (ngăn còn 0)" → 54 xương, 36.030 đỉnh. 0 dòng lỗi (kịch bản "xong, 0 dòng lỗi"), 0 dòng "gửi lại vì đang lỗi". Sau Thay không chụp ảnh.
+   Ảnh lượt 1: d1_the_ket_qua.png (thẻ Kết quả), d1_sau_giu.png.
+
+15 DÒNG ĐẦU NHẬT KÝ (cắt 170 ký tự/dòng)
+1797596977.210 +0.000 [nhat_ky] mở nhật ký D:\single-person-v4\xuong\_log/dot_1812f/thu_an\nha_trang\.xuong\nhat_ky\buoc_1797596977_35764.log (UTC 2026-12-18 12:29:3
+1797596977.210 +0.000 [mo_app] exe=D:\single-person-v4\xuong\target\release\xuong-app-1812f.exe pid=35764 đối số=[] thư mục làm việc=D:\single-person-v4\xuong
+1797596977.210 +0.000 [mo_app] nhật ký=D:\single-person-v4\xuong\_log/dot_1812f/thu_an\nha_trang\.xuong\nhat_ky\buoc_1797596977_35764.log xuong.log=D:\single-person-v4
+1797596977.755 +0.545 [nguon] khởi động, nạp D:\single-person-v4\newcharmorph\du_lieu\antonia_e.npz (542 ms): NGUON: D:\single-person-v4\newcharmorph\du_lieu\anton
+1797596977.795 +0.585 [tang] gửi thế hệ 0: tầng [Than, Xuong, Da, Mat, Toc, Vai, Dong, GanDa, Ve]; lý do: không có lý do mới (lượt chờ rảnh / lượt
+1797596977.795 +0.585 [tang] gửi thế hệ 1: tầng [Toc]; lý do: tóc mở đầu Some("white_hair_arraged_to_one_side_with_bones") (XUONG_TOC)
+1797596977.795 +0.585 [tang] nhận Than thế hệ 0: 0.2 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797596977.837 +0.627 [tang] nhận Xuong thế hệ 1: 41.7 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797596977.837 +0.627 [tang] nhận Da thế hệ 1: 0.1 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797596977.837 +0.627 [tang] nhận Mat thế hệ 1: 0.0 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797596977.837 +0.627 [tang] nhận Dong thế hệ 1: 0.0 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797596977.840 +0.630 [tang] nhận GanDa thế hệ 1: 2.5 ms, 9 lưới, 56877 đỉnh, 81572 tam giác, 0 ghi chú
+1797596977.841 +0.631 [tang] nhận Ve thế hệ 1: 0.0 ms, tầng không có máy
+1797596978.050 +0.840 [tang] nhận Vai thế hệ 1: 212.9 ms, 1 lưới, 5874 đỉnh, 6824 tam giác, 0 ghi chú
+1797596978.124 +0.914 [tang] pha Toc white_hair_arraged_to_one_side_with_bones: dựng 286.9 ms (1 lưới, 7649 đỉnh); chân tóc 0 mm: 0.0 ms
+
+CHƯA KIỂM: không có lệnh thu phóng → ảnh là cả người, cắt cận bằng PIL (chữ nhỏ, độ phân giải thấp); góc Bên không chụp lượt này (không thấy trán nhìn nghiêng); tóc 4 kiểu còn lại
+(ngắn ngang cằm, ngang vai, gợn sóng, búi cao) không thử; nhân vật sau Thay không nhìn bằng mắt (theo luật); xuất GLB không thử; Làm lại (Ctrl+Y) không thử.
+Công cụ hullyeah.don ghi tệp vào xuong_ra/cong_cu/ (thư mục dự án, ghi đè hullyeah_don_mesh.glb như lượt trước).

@@ -1,0 +1,6 @@
+Do lot mac san: bra.glb (ao lot) va panties.glb (quan lot).
+Nguon: Antonia Polygon (CharMorph, data/characters/Antonia/assets/{bra,panties}.blend), tac gia Olaf Delgado-Friedrichs
+va cong su (phantom3D, MikeJ...). Giay phep Creative Commons Attribution 3.0 (CC-BY 3.0):
+http://creativecommons.org/licenses/by/3.0/ ; trang goc http://sites.google.com/site/antoniapolygon/
+Ghi cong tac gia khi phan phoi. Da xuat bang Blender nen (ap modifier Solidify/Bevel, glTF Y-up chuan):
+_thu/do_lot/xuat.py. Khong ghi vao nhan_vat_A, quan_ao, models.

@@ -1,0 +1,88 @@
+id = "NGUON-7.1"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 2"
+pham_vi = "Python vòng 2 (sinh_nguon_mat.py + _sinh_nguon_mat_*.py → xuong/vang/nguon/mat_*.npz, KHOA_MAT.md) + Rust xuong-nguon/src/doc_mat.rs, doc_mat_goi.rs, doc_mat_moc.rs, doc_mat_vl.rs, doc_mat_vang.rs (+ kieu_mat.rs). Tiêu chí: dữ liệu nguồn mặt đủ cho miền Mặt bắt đầu. Hồ sơ vòng 1: NGUON-7.1-py.toml (giữ nguyên)."
+lenh = [
+  "md5sum xuong/vang/nguon/mat_* KHOA_MAT.md   (đĩa thật)",
+  "XUONG_VANG=<scratchpad>/k71v2/r1 và /r2 python xuong/vang_py/sinh_nguon_mat.py   (cwd D:\\single-person-v4; env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4)",
+  "python <scratchpad>/k71v2/so_v1.py   (so từng khoá vao.*/ra.* với bản sao vòng 1 <scratchpad>/k71/r1; băm lại tep_nguon; runpy + audit hook 'open' → module/tệp dữ liệu thật sự dùng so với tep_nguon)",
+  "python -c zipfile …   (kiểu nén thật của 5 tệp nguồn)",
+  "cargo check -p xuong-nguon   (cwd D:\\single-person-v4\\xuong; lần 1 lỗi ở doc_bo_xuong.rs của agent khác → chờ, lần 2 sạch)",
+  "XUONG_VANG_BAT_BUOC=1 SP4_GOC=D:\\single-person-v4 cargo test -p xuong-nguon -- --nocapture   (lần 1 không biên dịch vì khung_luat.rs của agent khác thiếu khung_luat_vang.rs → chờ, lần 2 qua)",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings   (lần 1 lỗi doc ở khung_truc_vang.rs của agent khác → chờ, lần 2 mã thoát 0)",
+]
+ly_do = "Đạt. Python: 2 lỗi vòng 1 đã sửa thật. tep_nguon nay có CM/morphs/L1/Default.npy và đủ 7 module newcharmorph còn thiếu (11–13 → 18–21 mục mỗi ca); băm lại mọi mục lệch 0; audit: 15 module trong dự án được nạp và 8 tệp dữ liệu được mở, KHÔNG thiếu mục nào trong tep_nguon; không nạp bo_xuong. KHOA_MAT.md: câu nén đúng với file thật (L3 stored, weights/joints/mau deflate, antonia_e stored); có đủ 13 tên đầu chuỗi, bảng mảnh → LoaiBe → ô vật liệu (2/8/1/4) kèm số tam giác, ghi chú joints thô chưa chuẩn hoá (Σ 1…22), Rust không sinh lại ds_xuong/dau_suy, cặp mi_duoi_giua lệch 3,1 mm. Golden trên đĩa đúng md5 tác giả báo; 2 lần chạy vào thư mục tạm trùng md5 nhau và trùng đĩa (1,8 s/lần); mọi khoá vao.*/ra.* TRÙNG BYTE với vòng 1 (chỉ _mo_ta đổi). Rust: chữ ký nap(&NguonMat, &NcmNhanVat) -> Result<DuLieuMat, LoiNguon> và các kiểu khớp nguon_interface.md; test golden so 25/25 khoá với golden thật (không tự so), so_* trượt khi khác độ dài; 24 khoá lệch 0, khop.vi_tri max 2,384e-7 m (rms 6,75e-8) ≤ 1e-6; delta/trọng số so ngưỡng 0 (trùng bit); doc_mat::nap 68 ms. Test crate 30 qua, 1 ignored; clippy sạch; không thêm crate (serde_json, glam đã có ở workspace và đã dùng trong crate); file ≤ 146 dòng, hàm dài nhất ~74 dòng; tên không dấu, chú thích có dấu."
+loi = []
+nen_sua = [
+  "doc_mat_goi.rs doc_goi: kiểm `gia_tri.len() % k.max(1) != 0` cho qua trường hợp weights RỖNG khi k > 0 (0 % k = 0) → nhom_mat/trong_so cắt gia_tri[a..b] sẽ PANIC thay vì trả LoiNguon; cũng cho qua weights dài 2k. Nên kiểm đúng: weights = k ô, delta = 3k ô (doc_l3 đã kiểm 3k).",
+  "doc_mat_goi.rs ten_vat_lieu: tách config.yaml theo dòng giòn — cần dòng đúng 'materials:' ở cột 0 (thụt lề hoặc có chú thích sau → ThieuKhoa); mục phải dạng '  - x' (YAML hợp lệ '- x' ở cột 0 → ThieuKhoa); dòng trống/chú thích GIỮA danh sách cắt cụt IM LẶNG; tên có nháy giữ nguyên nháy. Với config.yaml Antonia hiện tại đọc đúng 16 ô. Nên báo lỗi khi danh sách bị cắt (vd so số ô với max vat_lieu dùng tới) hoặc ghi rõ giới hạn.",
+  "ten_nul: names không phải Chuoi được đọc i64 rồi `as u8` — dtype khác u1 sẽ bị cắt im lặng; nên kiểm dtype u1.",
+  "doc_mat_moc.rs: thiếu khoá meta.moc_uoc_luong → moc_uoc rỗng im lặng, không vào canh_bao.",
+  "khop_mat (doc_mat_moc.rs) và manh_dinh (doc_mat_vl.rs) chỉ số thẳng vào nv.xuong.k_* và nen[i] không kiểm độ dài — chỉ an toàn nếu NcmNhanVat đã được doc_ncm kiểm (cần doc_ncm::nap bảo đảm).",
+]
+con_mo_khong_chan = [
+  "Vật liệu thật: material_index của cm_antonia chỉ có trong CM/char.blend → cần một bước Blender ghi npz; hiện vat_lieu_suy = true, chưa có Loi (lợi/túi miệng) và chưa tách giác mạc/lòng trắng/đồng tử.",
+  "13 khớp đầu chuỗi chưa có đầu (brow.T.L/R, cheek.B.L/R, chin, chin.L/R, jaw.L/R, lid.B.L/R, nose.L/R): MAT suy theo quy ước rigify hoặc bước Blender đọc metarig.blend.",
+  "Đóng L3 + 93 nhóm đầu vào gói newcharmorph npz (hiện doc_mat đọc thẳng thư mục CharMorph gốc) — chờ chủ gói quyết.",
+  "Test golden tự dựng NcmNhanVat tối thiểu từ antonia_e.npz vì doc_ncm::nap (NGUON-2.2) chưa có thân: n_dinh lấy từ kho.n_dinh = số đỉnh nen. Không che lỗi của doc_mat (các trường dùng đọc thẳng từ tệp), nhưng đường doc_ncm::nap → doc_mat::nap CHƯA được thử; khi doc_ncm xong nên đổi test sang nv thật.",
+]
+ghi_chu = """
+- Lỗi build/clippy gặp trong lúc kiểm đều nằm ở file của agent khác đang viết dở, KHÔNG tính cho NGUON-7.1:
+  doc_bo_xuong.rs:174,178 (E0502 mượn t), khung_luat.rs:99 (thiếu khung_luat_vang.rs), khung_truc_vang.rs:3 (clippy doc list).
+  Mỗi lần chờ ~1 phút rồi chạy lại thì sạch. Không có cảnh báo/lỗi nào trong doc_mat*.
+- 25 khoá test: l3 {ten, con_tro, chi_so, delta}, nhom {ten, con_tro, chi_so, trong_so}, khop {ten, con_tro, chi_so,
+  trong_so, lech, vi_tri}, vl {thu_tu, nhom.bat_dau, nhom.ket_thuc, nhom.loai, nhom.vat_lieu, o_vat_lieu},
+  moc {ten, chi_so, vi_tri, uoc.ten, uoc.vi_tri}. Không so ra.manh_tam (đã ngầm đúng qua thu_tu + biên nhóm) và
+  uoc.chi_so (đã ngầm qua uoc.vi_tri). Thiếu golden khi XUONG_VANG_BAT_BUOC=1 → xuong_vang::nap báo lỗi → panic (đúng).
+- Lỗi dữ liệu ngoài: thiếu tệp npz → Npz::mo lỗi → LoiNguon qua `?`; khoá thiếu → LoiNguon; cnt âm → KhongHoTro;
+  idx ≥ N → ChiSoNgoai; JSON meta hỏng → LoiNguon::Json; config.yaml thiếu → Io; thiếu dòng 'materials:' → ThieuKhoa.
+  Ngoại lệ duy nhất tìm thấy là weights rỗng (xem nen_sua 1).
+- khop.vi_tri lệch 2,4e-7 m là do Rust cộng f32 (KhopDinh::vi_tri trên lưới f32) còn golden cộng f64 — hợp lý, dưới ngưỡng 1e-6.
+- KHOA_MAT.md ghi md5 các npz ngay trong tiêu đề mục ('đổi theo ngày sinh') — tự nhất quán vì viết sau npz.
+- tep_nguon theo ca: mỗi ca liệt kê dữ liệu chính ca đó đọc + Default.npy; các tệp chỉ đọc ở bước đối chiếu chung
+  (L3, joints, faces, antonia_e) không lặp lại ở mọi ca (vd mat_nhom) — đúng với câu chữ '(4) MỌI tệp dữ liệu ca đó đọc'.
+- Không ghi đè golden thật: chạy kiểm ghi vào <scratchpad>/k71v2 qua XUONG_VANG.
+"""
+
+[so_do]
+md5_dia = { mat_l3 = "d8aa69c35452e6fc37386f051463d0c6", mat_nhom = "bfe9db1bb32056523d54f79be79d09c6", mat_khop = "b89e5d9243cb290707eb6cb2d829bba1", mat_vat_lieu = "4cbec12409c8d2dd0cdb2128013022e1", mat_moc = "f5222b46eed6b2bad2572032703db04b", KHOA_MAT_md = "2134c68bd1e7303de54e38db2e00ff00" }
+md5_lan1_lan2_dia_trung = true
+thoi_gian_s = [1.8, 1.8]
+khoa_vao_ra_khac_vong1 = 0
+tep_nguon_moi_ca = { mat_l3 = 19, mat_nhom = 18, mat_khop = 20, mat_vat_lieu = 21, mat_moc = 19 }
+tep_nguon_lech_bam = 0
+module_nap_thieu_trong_tep_nguon = 0
+du_lieu_mo_thieu_trong_tep_nguon = 0
+bo_xuong_nap = false
+nen_zip_that = { L3 = "stored", weights_rigify = "deflate", joints_rigify = "deflate", mau = "deflate", antonia_e = "stored" }
+rust_khoa_dat = "25/25"
+rust_khop_vi_tri_lech_max_m = 2.384e-7
+rust_khop_vi_tri_rms_m = 6.751e-8
+rust_khoa_khac_lech = 0.0
+doc_mat_nap_ms = 68
+cargo_test = { qua = 30, truot = 0, bo_qua = 1 }
+clippy_ma_thoat = 0
+dong_max = { doc_mat = 101, doc_mat_goi = 122, doc_mat_moc = 69, doc_mat_vl = 112, doc_mat_vang = 146, kieu_mat = 48 }
+crate_moi = 0
+
+[vong_3]
+ngay = "2026-12-10"
+ket_luan = "dat"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 3 — sau sửa nen_sua"
+pham_vi = "doc_mat.rs (104), doc_mat_goi.rs (142), doc_mat_moc.rs (100), doc_mat_vl.rs (115), doc_mat_vang.rs (159), doc_mat_thu.rs (119, mới)."
+lenh = [
+  "cargo check -p xuong-nguon",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+]
+ly_do = "Giữ đạt; đủ 5 điểm nen_sua đã sửa thật (đọc mã + test): (1) doc_goi_npz kiểm cnt ≥ 0, |cnt| = |names|, |idx| = tổng cnt, |weights| = rong·k → SaiCo (weights rỗng khi k>0 nay là lỗi, không panic), idx ngoài [0,n) → ChiSoNgoai; test goi_kiem_do_dai_va_names. (2) tach_vat_lieu bỏ dòng trống/chú thích, dừng ở khoá cột 0, dòng thụt lề lạ → KhongHoTro, rỗng → ThieuKhoa; test yaml_vat_lieu. (3) ten_nul dùng u8::try_from (300 → KhongHoTro), kiểu khác (F32) → KhongHoTro, kiểm UTF-8. (4) meta.moc_uoc_luong bắt buộc (thiếu → ThieuKhoa, không phải số nguyên → KhongHoTro); test moc_uoc_bat_buoc. (5) khop_mat gọi kiem_bang_khop (k_con_tro J+1, không giảm, cuối = |k_chi_so|) trước khi cắt lát; manh_dinh dùng nen.get(kieu_mac_dinh) + kiểm độ dài = n; moc đổi qua dg.get + kiểm < n. Golden test nạp bằng doc_ncm::nap thật; 25/25 khoá đạt, khop.vi_tri max 2,384e-7 (ngưỡng 1e-6). Chữ ký công khai (GOC_MAT, GOC_KHOP_THEM, TIEN_TO, NGUONG_RANG_LUOI, goc_ten, la_nhom_mat, nap(&NguonMat,&NcmNhanVat)) khớp nguon_interface.md dòng 50."
+loi = []
+
+[vong_3.so_do]
+khoa_dat = "25/25"
+khop_vi_tri_lech_max = 2.384e-7
+test_duong_loi_doc_mat_thu = 5
+cargo_test_xuong_nguon = { qua = 59, truot = 0, bo_qua = 3 }
+clippy_ma_thoat = 0

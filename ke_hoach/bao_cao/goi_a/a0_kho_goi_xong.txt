@@ -1,0 +1,6 @@
+a0 kho goi xong (xuong-goi)
+Tep: crates/xuong-goi/src/lib.rs (dien than DauTep, ma_hop_le, tim_goc; chu ky giu nguyen), crates/xuong-goi/src/kho.rs (moi, ~175 dong, Kho<T>), crates/xuong-goi/tests/kho.rs (13 test).
+Test: cargo test --offline -p xuong-goi --profile thu: 12 qua, 0 truot, 1 ignore (do). Khong con todo!(), khong canh bao trong crate (chi canh bao workspace "unused workspace dependency xuong-goi" o Cargo.toml goc, se het khi crate khac dung no).
+So do: xem_lai khong doi, 20 goi tren dia, 1000 lan: 568,5 micro giay/lan (profile thu, may dang co nhieu cargo/agent khac chay).
+Khac mo ta: (1) mo() dung chung ham dò dia voi xem_lai (che do "luc mo"), ket qua giong luat da neu. (2) Kho luon giu <goc>/<loai> khi co goc, ke ca luc mo chua co thu muc, de goi moi xuat hien luc dang chay van duoc thay. (3) Thu muc la symlink bi bo qua. (4) Test them dau_tep_co_va_gio.
+Chua kiem: do tren thu muc mang/lon; ten thu muc khong phai UTF-8 (dung to_string_lossy).

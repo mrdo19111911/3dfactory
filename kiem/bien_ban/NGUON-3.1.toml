@@ -1,0 +1,39 @@
+id = "NGUON-3.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && cargo check -p xuong-nguon",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "python -X utf8 -I <scratchpad>/kiem_n21/n3/k_n3.py D:/single-person-v4/xuong/vang/nguon D:/single-person-v4/newcharmorph/du_lieu/antonia_d.npz   (numpy tự viết bước 1–3 + khớp/FK/LBS; không import newcharmorph)",
+  "đọc thanh.rs, thanh_thu.rs, thanh_vang.rs; đối chiếu newcharmorph/may_numpy.py (_tinh_vc, _tinh_w), _may_numpy_hinh.py (dung_truc)",
+]
+ly_do = "Mọi lệnh EXIT 0. Golden trong_so 4/4 khoá (ra.gia.vc, ra.gia.w, ra.antonia.vc, ra.antonia.w) lệch 0 (ngưỡng 1e-12), 2 chế độ kẹp × 20 bộ. Đầu vào: gia đọc thẳng vao.gia.nv.* bằng doc_ncm::doc_truong (không dùng gia.rs); antonia nạp đúng `vao.tep` = antonia_d.npz. Bộ ThamSo dựng từ vao.<nv>.bo.*, có assert độ dài; so qua xuong_vang::so_so (có kiểm độ dài). Numpy của người kiểm (bước 1–2 tự viết) cũng lệch 0 ở cả gia và antonia."
+loi = []
+ghi_chu = """
+Kết quả lệnh nguyên văn (15:29): check `Finished … in 0.13s` EXIT=0; clippy `Finished … in 0.25s` EXIT=0; test `test result: ok. 59 passed; 0 failed; 3 ignored` EXIT=0. Bảng `== ca vàng nguon/trong_so (thanh.rs): 4/4 khoá đạt ==`, mọi dòng `0.000e0`.
+
+Độ phủ: gia có đủ loại morph [DON, DUONG, AM, TO_HOP×4, DON (bản riêng Kieu2), TAT = −1], 1 meta, 2 kiểu thân. Antonia: 385 morph đều DON, 0 meta. Vì vậy meta, kiểu thân và TO_HOP/TAT chỉ được golden kiểm qua gia (12 đỉnh); đây là giới hạn của golden, không phải của code.
+
+Đối chiếu Python từng biểu thức: u = clip(meta, −1, 1); cộng dồn c1·u hoặc −c0·u; kẹp min(max(·)) giữ NaN như numpy; DON/DUONG/AM/TO_HOP (he_so 2/2^d, tong > 0); bat[kieu][m] = false → 0; dung_truc: morph không trục → TAT; phu[k] gồm TO_HOP mỗi thanh khác nhau một lần.
+
+(d): chữ ký `BangTruc::moi`, `gia_tri_cuoi`, `trong_so`, `trong_so_tham_so` trùng nguon_interface.md. Cộng thêm hợp lý:
+- `kep_np` (kẹp kiểu numpy, dùng lại ở may.rs);
+- `trong_so_mot` (w của một morph, để cập nhật gia tăng);
+- `giai_tham_so` (ThamSo → v/meta/kiểu, báo lỗi TenLa; dùng chung cho dat_tham_so).
+
+Dữ liệu hỏng (chỉ số thanh ngoài khoảng, thiếu hàng bat, thiếu tr_dau): ô thiếu coi là 0, morph tắt, tr_dau thiếu → 1. Python sẽ IndexError. Đây là che lỗi, nhưng chỉ xảy ra với NcmNhanVat đã hỏng sau doc_ncm. Đề nghị (không chặn): doc_ncm::nap kiểm chéo độ dài và chỉ số một lần khi nạp (tr_thanh < K, len(bat[l]) = M, meta.thanh < K) để chỗ này không bao giờ phải nuốt lỗi.
+
+(f): thanh.rs 189 dòng (dưới 200 nhưng sát), hàm dài nhất BangTruc::moi khoảng 36 dòng. Không unwrap/expect/panic ngoài test. Tên không dấu, chú thích có dấu, không thêm crate.
+"""
+
+[so_do]
+cargo = { check = "EXIT 0", test = "59 passed; 0 failed; 3 ignored; EXIT 0", clippy = "EXIT 0" }
+khoa_dat = "4/4"
+lech_golden = { gia_vc = 0.0, gia_w = 0.0, antonia_vc = 0.0, antonia_w = 0.0 }
+doc_lap = { gia_vc = 0.0, gia_w = 0.0, antonia_vc = 0.0, antonia_w = 0.0 }
+loai_gia = [0, 1, 2, 3, 3, 3, 3, 0, -1]
+loai_antonia = "385 × DON"
+dong = { thanh = 189, thanh_thu = 80, thanh_vang = 89 }

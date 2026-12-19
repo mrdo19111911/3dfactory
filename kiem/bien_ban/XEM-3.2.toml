@@ -1,0 +1,60 @@
+id = "XEM-3.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia, khong sua code)"
+file_kiem = "crates/xuong-ve/tests/kiem_xem_3_2.rs (199 dong, 4 test) + kiem/anh_moi/kiem_xem_3_2/ (xuat_mikk_2.py, xuyen_mikk.txt, ico_mikk.txt)"
+
+[so_do]
+cau_48x24 = "|T.N|max 5.96e-8, ||T|-1|max 0, goc thuong 0.0000 do, duong noi 3.7180 do (nua buoc 3.75), vanh sat cuc 0.0000 do, w sai 0, B=w(NxT) vs -dp/dv_glTF max 3.718 do"
+cau_96x48 = "|T.N|max 5.96e-8, ||T|-1|max 5.96e-8, thuong 0.0000, duong noi 1.8710 (nua buoc 1.875), vanh cuc 0.0000, w sai 0, B max 1.871 do"
+tru_64x8 = "|T.N|max 5.96e-8, thuong 0.0000, duong noi 0.0000, w sai 0, B max 0.0000 do"
+xuyen_72x36 = "|T.N|max 8.94e-8, thuong 0.0000, duong noi 2.5000 (nua buoc 2.5000), w sai 0, B max 2.5000 do"
+bat_bien_xuyen_40x20 = "xoay cung (quaternion + tinh tien) lech 2.08e-6 rad, w giu nguyen; dao mang tam 1.19e-7; xoay vong chi so trong tam giac 5.96e-8; u+0.3 lech 0; guong u: w doi dau 100%, T' vs -T 0 do"
+blender_suzanne = "555 dinh: 98.20% <= 5 do, trung vi 0.112, p95 2.609, max 15.39 do, w trung 99.46% (552/555)"
+blender_xuyen_meo = "697 dinh (Blender 5.3 tu sinh, torus 40x16 meo khong deu): 100% <= 5 do, max 0.02 do, w trung 100%"
+blender_ico_sphere = "205 dinh (ico subdiv 3, co duong noi UV): 100% <= 5 do, max 0.00 do, w trung 100%"
+quy_uoc_file_blender = "doi truc (x, z, -y) va v -> 1-v dung: 99.24% (Suzanne) / 100% (xuyen, ico) goc tam giac co T_bl cung chieu dp/du mat va w*(NxT_bl) cung chieu -dp/dv_glTF mat; |T_bl.N| <= 1.1e-5"
+ca_hong = "14 ca (rong, khong tam, phap ngan, uv ngan, chi so ngoai/u32::MAX, NaN vi tri/phap/uv, phap 0, UV toan 0, tam suy bien, co 1e-20, co 1e30, vo cung): khong panic, dung len, huu han, |T|=1+-1e-4, w=+-1; dinh mo coi -> [1,0,0,1]"
+dong_code = "src/tiep_tuyen.rs 156 dong, ham dai nhat tiep_tuyen/phap_hop_le ~25 dong; khong phu thuoc moi (glam qua xuong-kieu)"
+test_tac_gia = "tiep_tuyen 4/4, tiep_tuyen_blender 1/1 xanh"
+
+ly_do = '''
+Moi tieu chi deu dat voi phep do rieng cua kiem: tren cau UV (48x24, 96x48, tam giac hoa theo duong cheo khac tac gia,
+co dinh cuc that) T vuong goc N (5.96e-8 << 1e-4), lech dp/du 0.0000 do o dinh thuong va vanh sat cuc (<< 2 do);
+tru va xuyen co UV giai tich cung 0.0000 do, dau w dung 100% va B = w(NxT) trung -dp/dv_glTF (<= nua buoc o duong
+noi, 0 do noi khac). So Blender: Suzanne 98.20% <= 5 do (>= 95%), them 2 luoi tham chieu tu sinh bang Blender 5.3
+(xuyen meo, ico-sphere) khop 100%, max 0.02 do. Bat bien xoay/dao thu tu/tinh tien UV/guong u deu dung.
+
+Ve cach hieu tieu chi "duong noi": DUNG BAN CHAT. Dinh tren duong noi bi tach doi, moi ban chi thay tam giac mot phia,
+huong du/u mat la day cung lech dung Δφ/2 so voi tiep tuyen giai tich (do duoc 3.718 / 1.871 / 2.500 do sat nua buoc
+3.75 / 1.875 / 2.5). MikkTSpace that cung vay: ico-sphere va xuyen cua Blender deu co duong noi UV ma ban Rust khop
+Blender toi 0.02 do o MOI dinh, ke ca dinh duong noi. Nguong "<= nua buoc" la chan tren chat (tai xich dao bang dung
+nua buoc), nen test can dung sai so nho (tac gia +0.05 do, kiem +1e-3 do).
+Con vai loi nhe, khong chan.
+'''
+
+lenh = '''
+cargo check -p xuong-ve --offline
+  -> Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.35s
+cargo test -p xuong-ve --offline --test kiem_xem_3_2 --test tiep_tuyen --test tiep_tuyen_blender
+  -> test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s   (kiem_xem_3_2)
+  -> test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s   (tiep_tuyen)
+  -> test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s   (tiep_tuyen_blender)
+"C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --python kiem/anh_moi/kiem_xem_3_2/xuat_mikk_2.py -- xuyen|ico <out>
+  -> XONG xuyen 697 1280 / XONG ico 205 320
+'''
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/tiep_tuyen.rs"
+mo_ta = "Mot tiep tuyen moi dinh, khong tach dinh nhu MikkTSpace khi cac tam giac quanh cung dinh (cung UV) co huong tay nguoc nhau; Suzanne 3/555 dinh lech dau w, 1.8% dinh > 5 do (max 15.4 do). Chap nhan duoc vi glTF chi giu 1 tangent/dinh, nhung nen ghi trong doc la 'gan MikkTSpace, khong tach dinh'."
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/tests/tiep_tuyen.rs"
+mo_ta = "Nguong duong noi '<= nua buoc + 0.05 do' la chan tren chat (xuyen do dung bang nua buoc); dung sai 0.05 do du nhung nen ghi ro trong tieu chi checklist rang day la gioi han ly thuyet cua MikkTSpace, khong phai sai so cua thuat toan."
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/tests/dl/xuat_mikk.py"
+mo_ta = "Gop goc theo (dinh, u, v) lam tron 5 chu so va lay tangent cua goc dau tien; neu MikkTSpace tach dinh cung UV (huong tay khac) thi tham chieu chi giu 1 ban. Doi truc (x, z, -y) va v -> 1-v da kiem la dung."

@@ -1,0 +1,54 @@
+id = "VAI-3.1"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test --offline -p xuong-vai --release --test ghim_than   (6 passed, 0 failed)",
+  "crate nháp scratchpad kiem_v31: cargo run --release --offline -- 31 (hạt giống riêng, đích tự tính = M·vị_trí_gốc, góc quét quanh trục thân tự kiểm bằng cuộn góc atan2 trên đồ thị cảm sinh; 300 phép biến đổi cứng mỗi ca)",
+]
+ly_do = """ĐẠT. Lỗi vòng 1 đã sửa: ca 'váy chỉ có một cung gần thân' (72×41 đỉnh, hai hàng, chỉ cung 0–60° sát thân, ngưỡng 0,01) nay chọn 592 đỉnh ghim và CÓ vòng bao quanh trục thân (cuộn góc ≈ 2π: true; vòng 1: false, 533 đỉnh nằm trong cung). Số đo: váy nón chuẩn + 8 váy lưới không đều (24×8 … 64×30, nhiễu ±1,5–4 mm, xáo chỉ số, ngưỡng 0,01 và 0,02) + ca một cung = 11 cấu hình, 3 rồi 300 phép x nhiều (tổng 9600–177 600 phép mỗi cấu hình) gồm xoay +90°, −90° và góc tuỳ ý quanh trục ngẫu nhiên: đỉnh sau giải ghim cứng lệch đích đúng 0 ở mọi phép; đích lệch M·gốc max 4,97e-7 m ở các ca thường (ca một cung 1,14e-6 m — sai số f32 của phép nhân ma trận ở xa gốc, không phải lệch đỉnh ghim) ; mọi cấu hình 'vong_quanh_than = true'. Thân LBS xoắn/cong: ghim 32 đích hữu hạn, trùng M_hips·gốc (chỉ ghi nhận)."""
+ghi_chu = """
+- Chữ 'số đỉnh ghim ≥ 1 vòng kín' hiểu là vòng quanh thân (như vòng 1): nay được bảo đảm cả với váy chỉ sát thân một cung nhờ dự phòng 'vòng biên gần thân nhất'.
+- Test của tác giả có thêm ca cung 60° (vay_chi_cung_60_do_bao_khong_kin_roi_ghim_vong_om_than) và chu_trinh_tu_giac_nho_khong_tinh_la_vong: cùng hướng với lỗi vòng 1.
+- Không có đáp án độc lập cho thân LBS thật; chỉ ghi nhận.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: ghim_than.rs 162, ke_tam.rs 95, tests/ghim_than.rs 154 (không > 300); không hàm > 100 (quét thô); không todo!/unimplemented!; lib.rs chỉ khai báo."
+
+[so_do]
+test_tac_gia = "ghim_than: 6 passed"
+ca_mot_cung_so_dinh_ghim = 592
+ca_mot_cung_vong_quanh_than = true
+dinh_lech_dich_sau_giai_ghim = 0
+dich_lech_max_ca_thuong_m = 4.97e-7
+dich_lech_max_ca_mot_cung_m = 1.143e-6
+
+# ===== VÒNG TRƯỚC (giữ làm chú thích) =====
+# # ===== VÒNG 1 (2026-12-11, người kiểm độc lập, không phải tác giả) =====
+# id = "VAI-3.1"
+# ket_luan = "truot"
+# vong = 1
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "cargo test --offline -p xuong-vai --test ghim_than   (4 passed, 0 failed)",
+#   "cargo run --release --offline -- 31   (crate nháp C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\279084766631\\scratchpad\\kiem_v31; hạt giống riêng 0x31313177aa, không dùng XorShift/SEED của tác giả; đích tự tính = M·vị_trí_gốc; góc quét quanh trục thân tự kiểm bằng cuộn góc atan2 trên đồ thị cảm sinh)",
+# ]
+# ly_do = "TRƯỢT (chữ 'số đỉnh ghim ≥ 1 vòng kín' không được bảo đảm là vòng quanh thân). (1) Phần số đo ĐẠT: 300 phép biến đổi cứng mỗi ca (100 xoay +90° quanh trục ngẫu nhiên, 100 xoay −90°, 100 góc tuỳ ý ±3,14 rad; tâm quay ngẫu nhiên trên thân + tịnh tiến ±0,5 m), trên váy nón chuẩn và 8 váy lưới KHÔNG đều (24×8 … 64×30, đỉnh nhiễu ±1,5–4 mm theo bán kính/y/x, eo cách thân 4–8 mm, chỉ số đỉnh bị xáo trộn, ngưỡng 0,01 và 0,02): đích lệch vị trí đúng (M·gốc) max 4,97e-7 m (< 1e-6), đỉnh sau giải ghim cứng lệch đích đúng 0 ở mọi phép. Mọi ca đó có vòng quanh thân thật (cuộn góc ≈ 2π). Thân LBS 3 xương xoắn/cong: ghim 32 đích hữu hạn, trùng M_hips·gốc (0,0000 m, vì eo ở vùng trọng số Hips 100%) — chỉ ghi nhận. (2) LỖI: co_vong_kin chỉ tìm MỘT chu trình bất kỳ của đồ thị cảm sinh (union-find), nên chu trình tứ giác nhỏ cũng thoả và KHÔNG kích hoạt dự phòng 'vòng biên gần thân nhất'. Ca thử: váy 72×41 đỉnh (y 0,95–1,05, hai hàng/2,5 mm dày) chỉ cung 0–60° sát thân (r 0,105), phần còn lại xa (đến r 0,255), ngưỡng 0,01: chon_ghim trả 533 đỉnh nhưng toàn bộ nằm trong cung, KHÔNG có vòng bao quanh trục thân (cuộn góc: false); váy chỉ được ghim ở một cung. Số đo đích của ca này vẫn đúng (4,8e-7 m) nhưng tiêu chí 'vòng kín' quanh eo không thoả. Test tác giả chỉ dùng váy nón nơi mọi đỉnh eo cùng cách thân 5 mm nên không lộ lỗi."
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: ghim_than.rs 99, ke_tam.rs 95, tests/ghim_than.rs 85; hàm dài nhất thu_chon_ghim ~28 dòng; không todo!/unimplemented!/HashMap thật (chỉ trong chú thích); lib.rs chỉ khai báo mod."
+# ghi_chu = """
+# - Cách sửa gợi ý: thay co_vong_kin bằng kiểm 'chu trình có góc quét quanh trục thân ≠ 0' (hoặc yêu cầu đỉnh ghim phủ khe góc < ngưỡng), không thì chọn vòng biên gần thân nhất như dự phòng hiện có; thêm test cung-một-phần như ca của người kiểm.
+# - Nếu chữ 'vòng kín' của tiêu chí chỉ nghĩa là 'có chu trình đồ thị' thì ca này đạt; người kiểm áp 'đúng chữ' theo ngữ cảnh 'ghim eo' = vòng quanh thân.
+# - KHÔNG CHẶN: đo đích thân LBS chỉ ghi nhận, không có đáp án độc lập.
+# """
+#
+# [so_do]
+# test_tac_gia = "ghim_than: 4 passed"
+# tu_do_so_phep_moi_ca = 300
+# tu_do_dich_lech_max_m = 4.97e-7
+# tu_do_dinh_lech_dich_sau_giai_ghim = 0
+# tu_do_vay_ngau_nhien_co_vong_quanh_than = "8/8 + váy chuẩn"
+# tu_do_ca_cung_mot_phan_vong_quanh_than = false
+# tu_do_ca_cung_so_dinh_ghim = 533

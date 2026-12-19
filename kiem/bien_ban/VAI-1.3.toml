@@ -1,0 +1,35 @@
+id = "VAI-1.3"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-pbd --test tich_phan --test keo --test ghim -- --nocapture",
+  "wc -l crates/xuong-pbd/src/keo.rs crates/xuong-pbd/tests/keo.rs",
+  "grep -n 'todo!|unimplemented!|HashMap' (src + tests cua muc)",
+  "crate nhap doc lap: scratchpad/kiem_vai12 (cargo run) - keo w lech 1:10 (mem=0 va mem=3e-5) so nghiem dong f64; con lac 600 buoc",
+]
+
+[so_do]
+test_qua = 4
+test_truot = 0
+test_result = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+mem0_mot_vong_lech_l0 = 0.0                  # test tac gia, wa=1 wb=3
+mem_1e5_sai_x_lambda = 7.786e-8              # test tac gia, dt=1/240, alpha~0.576, 5 vong
+mem_1e5_sai_C = 5.133e-8
+lech_1_10_mem0_sai_x_lambda = 2.677e-8       # tu do: wa=1, wb=10, l0=0.8, 4 vong
+lech_1_10_mem0_C_cuoi = -1.783e-8
+lech_1_10_mem3e5_sai_x_lambda = 4.743e-8     # tu do: alpha~1.728, C cuoi 0.11323 = nghiem dong C0*a/(W+a)
+lech_1_10_bao_toan_tam_khoi = 2.8e-8
+con_lac_max_lech_do_dai = 1.003e-7           # 600 buoc, mem=0, 4 vong, neo w=0 giu nguyen
+nan_hai_diem_trung = false
+nan_tong_w_0 = false                         # mem=0 va mem=1e-3
+dong_file_lon_nhat = 107                     # tests/keo.rs; src 39
+ham_dai_nhat_uoc = 26                        # test mem_khop_nghiem_dong_xpbd; giai_keo ~24
+todo_unimplemented = 0
+
+ly_do = "Test cua muc xanh 4/4. Toan dung XPBD (Macklin 2016): C = |xa - xb| - l0, n = (xa - xb)/l, alpha~ = mem/dt^2 (dt buoc con), dlambda = (-C - alpha~*lambda)/(wa + wb + alpha~), lambda += dlambda, xa += wa*dl*n, xb -= wb*dl*n - dung dau (gradient C theo xa la +n). mem=0: 1 vong ve l0 (lech 0 o test, 1.8e-8 o ca 1:10). mem>0: vong 1 cho nghiem dong, cac vong sau dlambda = 0 do C tuyen tinh theo lambda doc n (C1 = -alpha~*lambda1 -> tu so = 0) - test va do doc lap deu < 1e-7. Bao toan tam khoi (xung luong trong). Suy bien: mau !(>0) bat ca 0 va NaN; l < 1e-12 bo qua; khong NaN, x khong doi tung bit. Dinh w=0 khong bi ghi (giu bit, ke ca dau so 0). Ham thuan -> xac dinh tung bit."
+
+ghi_chu = """
+- Hai diem trung nhau: rang buoc BO QUA (khong tach ra) -> neu hai dinh vai trung hoan toan (lap/hang chieu xuong san) thi keo khong lam gi buoc do; chap nhan, nhung VAI-1.8 nen co nhieu/khac biet nho hoac de uon/va cham tach.
+- lambda giu f32: voi alpha~ rat nho va nhieu vong co the lam tron, nhung o mem 1e-5 sai lambda < 1e-7.
+- Cho VAI-1.8: dat lambda = 0 dau moi buoc con la trach nhiem ben goi (buoc.rs); giai_keo khong tu dat lai.
+"""

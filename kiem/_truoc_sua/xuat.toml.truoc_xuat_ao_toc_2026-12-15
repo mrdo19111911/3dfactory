@@ -1,0 +1,625 @@
+# Cổng miền XUẤT (XUAT-*; KIEM-4.1). Chạy: `xuong-kiem cong --mien xuat` (cwd = xuong/). Định dạng: crates/xuong-kiem/src/doc_toml.rs.
+# Mỗi mục XUAT-* của ke_hoach/07_xuat_kiem.md có ≥1 cổng (id = ID mục); mục nhiều cổng phân biệt bằng `ten`.
+# Mục "bỏ"/ĐÃ GỘP không có cổng: XUAT-1.6 (gộp KIEM-1.5, xuong-anh).
+# CHƯA KIỂM / PHẠM VI HẠN CHẾ (KHÔNG viết cổng luôn-đạt):
+#  - XUAT-7.1..7.4 (đợt 5): mỗi mục một cổng TRƯỢT cho tới khi sản phẩm thật tồn tại (`phu_cong.py san-pham <ID>`:
+#    khung_rs.rs + luồng đổi; dong_goi.ps1 + zip ≤60 MB; HUONG_DAN.md ≤200 dòng; de_xuat_xoa.tsv đủ "cần người dùng cho phép").
+#    Cổng chỉ kiểm sự tồn tại/cỡ; "giải nén chạy không Python/cargo", "agent mới làm được 5 việc", "plugin Python song song" CHƯA KIỂM tự động.
+#  - XUAT-2.11/3.8/5.5 phần "mở bằng viewer/xem_song*.html 0 lỗi console, cỡ ≤15 MB có ảnh 2048": cần chạy viewer thật (cỡ ≤6 MB không ảnh đã có cổng).
+#  - XUAT-3.8 "kiem-vrm 0 lỗi trên người thật": ĐÃ có cổng `nguoi_kiem_vrm` (test gọi xuong-kiem-vrm trên .vrm người thật);
+#    cổng `nguoi_4_xuong`: .vrm luôn 4 xương/đỉnh (không JOINTS_1, Σw = 1). XUONG_VRM_RA ghi .vrm ra đĩa nếu cần xem tay.
+#  - XUAT-5.5 "K=4 báo số/cảnh báo >5%" trên người thật: chỉ có K=8; K=4 chưa kiểm trên người thật.
+#  - XUAT-4.x/3.x kiểm bằng UniVRM, Unity, Unreal: chưa có máy. glTF-Validator ĐÃ tải (ngoai/gltf-validator) → cổng XUAT-6.2 [gltf_validator]; three-vrm ở ngoai/three-vrm.
+#  - XUAT-6.1: Unity/Unreal chưa kiểm trên động cơ (chính tài liệu cũng ghi); cổng chỉ kiểm cỡ + số bước + có bảng.
+#  - XUAT-8.2 quan_ao: cổng `phu_cong.py quan-ao` trượt khi thiếu kho/dòng DO (không im lặng qua).
+# Cổng cargo gọi test sẵn của crate; golden dùng XUONG_VANG_BAT_BUOC=1 (thiếu file đáp án = trượt, không bỏ qua im lặng).
+# Cổng DO có dòng test kèm chữ phía sau số (ghi_ms...) đi qua kiem/do/lay_do.py (in lại `DO ten=<số>` sạch).
+# Cổng thời gian dùng `--release` (khác `xuong-kiem` đã build); cổng DO đọc số in bởi test (`--nocapture`).
+
+[[cong]]
+id = "XUAT-1.1"
+mo_ta = "khung xuong-glb: gltf crate đọc 3 GLB giả hợp lệ (validate) và đúng giá trị"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--test", "gia_gltf"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-1.2"
+mo_ta = "BoDem: byteOffset %4, NaN/inf → Err, min/max, 5 kiểu thành phần"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--lib", "--", "dem::thu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-1.3"
+mo_ta = "đóng gói GLB: header.length, JSON/BIN căn 4, gltf đọc Ok"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--lib", "--", "dong_goi::thu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-1.4"
+ten = "don_vi"
+mo_ta = "tach.rs: GLB hỏng → LoiGlb rõ; kiểm magic/độ dài/căn 4"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--lib", "--", "tach::thu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-1.4"
+ten = "vang"
+mo_ta = "tách các GLB Python golden (vang/xuat) ra JSON parse được + BIN đúng độ dài"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--test", "vang_python"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-1.5"
+mo_ta = "accessor thưa: 1000 mảng khứ hồi, gltf đọc khớp, cỡ BIN ≤ n_khác0×16+64"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--test", "thua"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.1"
+mo_ta = "khung xuong-xuat: thân giả không panic, interface dùng được từ ngoài"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "khung"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.1"
+ten = "gia"
+mo_ta = "BoXuatGia hợp lệ theo NhanVat::kiem (test đơn vị gia.rs)"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--lib"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.2"
+mo_ta = "cây nút: 11 ca golden tên+children+scene giống Python, TRS ≤1e-6"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "cay_nut"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.3"
+mo_ta = "skin: IBM lệch golden ≤1e-6, hàng cuối (0,0,0,1)"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "skin"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.4"
+mo_ta = "đóng gói Da CSR → K cố định: chỉ số 100%, trọng số ≤1e-7, phần cắt ≤1e-9, Σw=1±1e-5, u16 khi >255 xương"
+tang = "cham"  # KIEM-4.2: đo 17.1 s (dat) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 3-11%)
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "cat_da"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.5"
+mo_ta = "pháp tuyến: lệch golden ≤1e-6, ‖n‖=1±1e-5"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "phap_tuyen"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.6"
+mo_ta = "lưới nhiều primitive: gltf đọc đủ, u16 khi N<65536, TEXCOORD_0 lệch 0"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "luoi"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.7"
+mo_ta = "nút gạt thưa/đặc: dựng lại ≤1e-7 m, cỡ ≤1,1×Σ(đỉnh khác 0)×16 B"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "hinh"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.8"
+mo_ta = "hoạt ảnh: số kênh = golden, giá trị ≤1e-6, q_f·q_{f-1} ≥ 0, 1 trục thời gian"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "hoat_anh"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.9"
+mo_ta = "vật liệu + ảnh: gltf đọc ra ảnh đúng từng byte; mặc định 'da' (0.80,0.62,0.52,1)"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "vat_lieu"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.10"
+mo_ta = "khứ hồi: đọc lại GLB Python golden bằng xuong-glb + lbs, lưới khớp ≤0,01 mm mọi khung"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "khu_hoi"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.11"
+mo_ta = "bộ glb: khứ hồi ≤0,05 mm mọi khung (11 ca), thống kê trùng Python, cấu trúc JSON trùng"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "bo_glb"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "XUAT-2.11"
+ten = "ghi_ms"
+mo_ta = "người thật 36k đỉnh ghi ≤300 ms (trung vị 7 lần, release)"
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-xuat", "bo_glb", "thoi_gian_ghi_nguoi_that", "ghi_ms_nguoi_k8", "ghi_ms_nguoi_k8"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "DO ghi_ms_nguoi_k8"
+toi_da = 300
+qua_gio_giay = 1500
+
+[[cong]]
+id = "XUAT-2.12"
+mo_ta = "kho bộ xuất: tìm theo tên/đuôi, trùng tên → Err"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "dang_ky"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.13"
+mo_ta = "đổi tên xương: 55 tên VRM có đích Unity, khứ hồi 2 chiều"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat", "--test", "doi_ten"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-3.1"
+mo_ta = "khung xuong-vrm: test đơn vị với khung giả 55 xương"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--lib"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-3.2"
+mo_ta = "humanoid: dict trùng vrm_humanoid.json (Python); thiếu bắt buộc → Err nêu đủ tên"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "humanoid"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-3.3"
+mo_ta = "meta: enum ∈ tập đặc tả, mặc định bảo thủ, trùng vrm_meta.json"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "meta"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-3.4"
+mo_ta = "expressions: 18 preset ≥1 bind, 52 ARKit trong custom, bind trỏ đúng"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "bieu_cam"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-3.5"
+mo_ta = "spring bone: số chuỗi/collider = đầu vào, colliderGroups hợp lệ"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "lo_xo"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-3.6"
+mo_ta = "lookAt + firstPerson: kiểu bone khi có mắt, offset ở hệ xương đầu"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "nhin"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-3.7"
+mo_ta = "dựng lại tư thế T: các ca tay ngang/mặt +Z/lưới T/hoạt ảnh sau rebind"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "tu_the_t"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-3.7"
+ten = "tay_ngang"
+mo_ta = "cánh tay lệch ngang sau dựng ≤3°"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "tu_the_t", "--", "--nocapture"]
+doc = "DO tay_ngang_sau_do"
+toi_da = 3
+
+[[cong]]
+id = "XUAT-3.7"
+ten = "mat_z"
+mo_ta = "mặt hướng +Z lệch ≤2°"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "tu_the_t", "--", "--nocapture"]
+doc = "DO mat_z_sau_do"
+toi_da = 2
+
+[[cong]]
+id = "XUAT-3.7"
+ten = "luoi_t"
+mo_ta = "lưới T = LBS ≤0,05 mm"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "tu_the_t", "--", "--nocapture"]
+doc = "DO luoi_T_lech_mm"
+toi_da = 0.05
+
+[[cong]]
+id = "XUAT-3.7"
+ten = "hoat_anh"
+mo_ta = "hoạt ảnh sau rebind khứ hồi ≤0,05 mm"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "tu_the_t", "--", "--nocapture"]
+doc = "DO hoat_anh_the_gioi_lech_mm"
+toi_da = 0.05
+
+[[cong]]
+id = "XUAT-3.8"
+mo_ta = "bộ vrm: ráp mở rộng + gắn GLB giả + BoXuatVrm"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "bo_vrm"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-3.8"
+ten = "ghi_ms"
+mo_ta = "bộ vrm ghi ≤400 ms (release; cần BoXuatGlb thật, test in CHO_ nếu chưa)"
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-vrm", "bo_vrm", "bo_xuat_vrm_dau_vao_va_phu_thuoc_2_11", "bo_xuat_vrm_ghi_ms", "bo_xuat_vrm_ghi_ms"]
+doc = "DO bo_xuat_vrm_ghi_ms"
+toi_da = 400
+qua_gio_giay = 1500
+
+[[cong]]
+id = "XUAT-3.8"
+ten = "tu_the_t_phu"
+mo_ta = "xương phụ ở nghỉ T theo luật dẫn động: lưới không bậc thang (test tu_the_t_phu)"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "tu_the_t_phu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-3.8"
+ten = "thu_vrm_so_loi"
+mo_ta = "thử .vrm bằng three-vrm thật (trình duyệt headless): 0 tệp lỗi/trượt (người giả + k8 + phu)"
+tang = "cham"  # KIEM-4.2: đo 11.9 s (dat) >= 10 s; 3 lần, trung vị (11.3, 11.9, 11.9); đo sạch 2026-12-14f sau opt-level 3 (0-0 tiến trình cargo/rustc, CPU nền <= 25% theo bộ đếm hiệu năng; WMI do_cong ghi 1-99%, nhiễu)
+lenh = ["python", "kiem/thu_vrm/chay.py"]
+doc = "DO thu_vrm_so_loi"
+toi_da = 0
+qua_gio_giay = 900
+
+[[cong]]
+id = "XUAT-4.1"
+mo_ta = "khung xuong-kiem-vrm + 7 mẫu: 6 hỏng đúng 1 mã lỗi, mẫu đúng 0 lỗi (test đơn vị)"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem-vrm", "--lib"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-4.2"
+mo_ta = "quy tắc glTF lõi: mẫu đúng/hỏng, mỗi quy tắc 1 ca phá, 200 lần sửa ngẫu nhiên"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem-vrm", "--test", "qt_gltf"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-4.3"
+mo_ta = "quy tắc humanoid: 15 bắt buộc, phân cấp, tư thế T, hướng +Z"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem-vrm", "--test", "qt_humanoid"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-4.4"
+ten = "meta"
+mo_ta = "quy tắc meta"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem-vrm", "--test", "qt_meta"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-4.4"
+ten = "bieu_cam"
+mo_ta = "quy tắc biểu cảm"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem-vrm", "--test", "qt_bieu_cam"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-4.5"
+mo_ta = "quy tắc lò xo"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem-vrm", "--test", "qt_lo_xo"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-4.6"
+mo_ta = "bin kiem-vrm: 7 mẫu đúng kỳ vọng, --json parse được, người thật đọc được"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem-vrm", "--test", "bin_kiem_vrm"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-4.6"
+ten = "giay"
+mo_ta = "kiem-vrm trên người thật ≤0,5 s (bản dev)"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem-vrm", "--test", "bin_kiem_vrm", "--", "nguoi_that_thoi_gian", "--nocapture"]
+doc = "DO kiem_vrm_nguoi_that_giay"
+toi_da = 0.5
+
+[[cong]]
+id = "XUAT-5.1"
+mo_ta = "khung xuong-xuat-web: test đơn vị với gia"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat-web", "--lib"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-5.2"
+mo_ta = "nướng xương mặt → nút gạt: w=1 ≤0,1 mm, tổ hợp 2 biểu cảm ≤1 mm, bỏ |Δ|<1e-5"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat-web", "--test", "nuong_mat"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-5.3"
+mo_ta = "gỡ xương mặt: trọng số dồn tổ tiên, nghỉ lệch 0, số xương ≤ thân+phụ+4"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat-web", "--test", "go_xuong_mat"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-5.4"
+ten = "rut_khoa"
+mo_ta = "rút khoá: lệch mọi khung gốc ≤ ngưỡng, q≡−q"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat-web", "--test", "rut_khoa"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-5.4"
+ten = "anh_nho"
+mo_ta = "thu nhỏ ảnh: cạnh ≤2048, giữ tỉ lệ"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat-web", "--test", "anh_nho"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-5.4"
+ten = "quat_do"
+mo_ta = "khoá xoay bỏ đi lệch ≤0,1° (đo thật của test rút quat)"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat-web", "--test", "rut_khoa", "--", "--nocapture"]
+doc = "DO rut_quat_lech_max_do"
+toi_da = 0.1
+
+[[cong]]
+id = "XUAT-5.4"
+ten = "vec3_mm"
+mo_ta = "khoá tịnh tiến bỏ đi lệch ≤0,1 mm (đo thật của test rút vec3)"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat-web", "--test", "rut_khoa", "--", "--nocapture"]
+doc = "DO rut_vec3_lech_max_mm"
+toi_da = 0.1
+
+[[cong]]
+id = "XUAT-5.5"
+mo_ta = "bộ web trên dữ liệu giả: K=8 không cắt, K=4 báo số, ≤ thân+phụ xương"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat-web", "--test", "bo_web"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-5.5"
+ten = "cat_k8"
+mo_ta = "K=8 phần cắt = 0 (dữ liệu giả của crate, chưa phải người hiện tại)"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-xuat-web", "--test", "bo_web", "--", "chuoi_day_du_k8", "--nocapture"]
+doc = "DO xuat_web_phan_cat_k8"
+toi_da = 0
+
+[[cong]]
+id = "XUAT-5.5"
+ten = "ms"
+mo_ta = "xuất web ≤1,5 s (release, dữ liệu giả)"
+# KIEM-4.2: tầng nhanh: đo 0.3 s (dat) < 10 s; 3 lần, trung vị (0.3, 0.3, 0.4); đo sạch 2026-12-14f sau opt-level 3 (0-0 tiến trình cargo/rustc, CPU nền <= 25% theo bộ đếm hiệu năng; WMI do_cong ghi 0-16%, nhiễu)
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-xuat-web", "bo_web", "chuoi_day_du_k8", "xuat_web_ms", "xuat_web_ms"]
+doc = "DO xuat_web_ms"
+toi_da = 1500
+qua_gio_giay = 1500
+
+[[cong]]
+id = "XUAT-6.1"
+mo_ta = "HUONG_DAN_XUAT.md ≤150 dòng; Blender/Unity/Unreal mỗi mục ≤10 bước + bảng trục/tỉ lệ/tên"
+lenh = ["python", "-I", "kiem/phu_cong.py", "huong-dan"]
+doc = "DO dong_huong_dan"
+toi_da = 150
+
+[[cong]]
+id = "XUAT-6.2"
+mo_ta = "nhập GLB người vào Blender 5.3 nền: cao lệch ≤1 mm, số xương/shape key/action = thống kê xuất"
+lenh = ["python", "cau_hinh/chay_an_toan.py", "--gb", "4", "--min-free", "0.7", "--max-proc", "3", "--timeout", "600", "--lang", "1", "--log", "xuong/target/cong_xuat_6_2_blender.log", "--", "-b", "--python", "xuong/kiem/blender_nhap.py", "--", "xuong/vang/xuat/nguoi_k8.glb"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+thu_muc = ".."
+
+[[cong]]
+id = "XUAT-6.2"
+ten = "gltf_validator"
+mo_ta = "Khronos glTF-Validator 2.0.0-dev.3.10 (ngoai/gltf-validator) trên GLB/VRM đã xuất: 0 lỗi (thông báo ext VRM không hỗ trợ xếp riêng, không tính)"
+lenh = ["python", "-I", "kiem/thu_gltf/chay.py"]
+doc = "DO gltf_validator_so_loi"
+toi_da = 0
+qua_gio_giay = 300
+
+[[cong]]
+id = "XUAT-8.1"
+ten = "doc"
+mo_ta = "đọc GLB → NhanVat: ca đọc cũ chuyển sang API mới"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--test", "doc"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-8.1"
+ten = "hong"
+mo_ta = "đọc file hỏng/cắt cụt/ca biên: Err hoặc đúng, 0 panic"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--test", "doc_hong"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-8.1"
+ten = "vang"
+mo_ta = "đọc 11 GLB Python golden: thống kê, Σw=1, lưới gắn da mọi khung ≤2e-5 m"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--test", "doc_vang"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-8.2"
+ten = "doc"
+mo_ta = "đọc UV0 + ảnh nhúng + vật liệu PBR đúng 100%"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--test", "doc_vat_lieu"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-8.2"
+ten = "hong"
+mo_ta = "ca hỏng vật liệu/ảnh/texcoord: Err không panic, fuzz"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--test", "doc_vat_lieu_hong"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-2.11"
+ten = "python_doc"
+mo_ta = "Python bo_xuong.doc_glb đọc được bản Dac do Rust ghi (tự sinh bằng bo_glb::khu_hoi_golden_moi_ca, XUAT_B_RA), lưới mọi khung lệch ≤0,05 mm (ngưỡng = khứ hồi; kế hoạch không ghi số riêng)"
+lenh = ["python", "-I", "kiem/doc_dac_py.py"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+toi_da = 0.05
+qua_gio_giay = 1500
+doc = "DO doc_dac_py_lech_mm"
+
+[[cong]]
+id = "XUAT-3.7"
+ten = "nguoi_hoat_anh"
+mo_ta = "NGƯỜI THẬT: lưới hoạt ảnh trước/sau dựng chữ T ≤0,05 mm (mọi khung nguoi_k8+nguoi_phu)"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "tu_the_t_nguoi", "--", "nguoi_that_ve_chu_t", "--nocapture"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+toi_da = 0.05
+qua_gio_giay = 900
+doc = "DO tu_the_t_hoat_anh_lech_mm"
+
+[[cong]]
+id = "XUAT-3.7"
+ten = "nguoi_doan_tay"
+mo_ta = "NGƯỜI THẬT: từng đoạn tay sau dựng lệch ngang ≤3° (kế hoạch: ≤3°; test tự đòi ≤1°)"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "tu_the_t_nguoi", "--", "nguoi_that_ve_chu_t", "--nocapture"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+toi_da = 3
+qua_gio_giay = 900
+doc = "DO tu_the_t_doan_tay_lech_do"
+
+[[cong]]
+id = "XUAT-3.8"
+ten = "nguoi_doc_lai"
+mo_ta = "NGƯỜI THẬT: ghi .vrm bằng BoXuatVrm rồi đọc lại, lưới mọi khung ≤0,05 mm"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "tu_the_t_nguoi", "--", "nguoi_that_ghi_vrm_doc_lai", "--nocapture"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+toi_da = 0.05
+qua_gio_giay = 900
+doc = "DO vrm_doc_lai_hoat_anh_lech_mm"
+
+[[cong]]
+id = "XUAT-3.8"
+ten = "nguoi_kiem_vrm"
+mo_ta = "NGƯỜI THẬT: .vrm ghi bởi BoXuatVrm qua bộ kiểm độc lập xuong-kiem-vrm, 0 lỗi (cảnh báo cắt 4 xương/đỉnh không tính lỗi)"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "tu_the_t_nguoi", "--", "nguoi_that_kiem_vrm_khong_loi", "--nocapture"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+toi_da = 0
+qua_gio_giay = 900
+doc = "DO vrm_nguoi_that_so_loi"
+
+[[cong]]
+id = "XUAT-3.8"
+ten = "nguoi_4_xuong"
+mo_ta = "NGƯỜI THẬT: .vrm luôn 4 xương/đỉnh (không JOINTS_1/WEIGHTS_1, Σw = 1 ± 1e-6) dù người gọi đặt k = 8, có cảnh báo"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "vrm_4_xuong_nguoi", "nguoi_that_vrm_chi_4_xuong"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 900
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-3.8"
+ten = "nguoi_ghi_ms"
+mo_ta = "NGƯỜI THẬT 36k đỉnh: BoXuatVrm ghi ≤400 ms (release, ca nguoi_k8)"
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-vrm", "tu_the_t_nguoi", "nguoi_that_ghi_vrm_doc_lai", "nguoi_k8_vrm_ghi_ms", "nguoi_k8_vrm_ghi_ms"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+toi_da = 400
+qua_gio_giay = 1500
+doc = "DO nguoi_k8_vrm_ghi_ms"
+
+[[cong]]
+id = "XUAT-5.4"
+ten = "nguoi_k8"
+mo_ta = "NGƯỜI THẬT (k8): lưới sau rút khoá lệch mọi khung gốc ≤0,5 mm (release)"
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-xuat-web", "rut_nguoi_that", "nguoi_k8_lech_luoi", "rut_luoi_lech_mm", "rut_luoi_lech_mm"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+toi_da = 0.5
+qua_gio_giay = 1500
+doc = "DO rut_luoi_lech_mm"
+
+[[cong]]
+id = "XUAT-5.4"
+ten = "nguoi_phu"
+mo_ta = "NGƯỜI THẬT (phu): lưới sau rút khoá lệch mọi khung gốc ≤0,5 mm (release)"
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-xuat-web", "rut_nguoi_that", "nguoi_phu_lech_luoi", "rut_luoi_lech_mm", "rut_luoi_lech_mm"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+toi_da = 0.5
+qua_gio_giay = 1500
+doc = "DO rut_luoi_lech_mm"
+
+[[cong]]
+id = "XUAT-5.4"
+ten = "nguoi_121_khung"
+mo_ta = "NGƯỜI THẬT (121_khung): lưới sau rút khoá lệch mọi khung gốc ≤0,5 mm (release)"
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-xuat-web", "rut_nguoi_that", "nguoi_k8_121_khung_lech_luoi", "rut_luoi_lech_mm", "rut_luoi_lech_mm"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+toi_da = 0.5
+qua_gio_giay = 1500
+doc = "DO rut_luoi_lech_mm"
+
+[[cong]]
+id = "XUAT-5.5"
+ten = "nguoi_ms"
+mo_ta = "NGƯỜI THẬT nguoi_k8: xuất web K=8 ≤1,5 s (release)"
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-xuat-web", "rut_nguoi_that", "nguoi_k8_lech_luoi", "xuat_web_that_ms", "xuat_web_that_ms"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+toi_da = 1500
+qua_gio_giay = 1500
+doc = "DO xuat_web_that_ms"
+
+[[cong]]
+id = "XUAT-5.5"
+ten = "nguoi_mb"
+mo_ta = "NGƯỜI THẬT nguoi_k8: cỡ file web không ảnh ≤6 MB (release)"
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-xuat-web", "rut_nguoi_that", "nguoi_k8_lech_luoi", "xuat_web_that_mb", "xuat_web_that_mb"]
+env = { XUONG_VANG_BAT_BUOC = "1" }
+toi_da = 6
+qua_gio_giay = 1500
+doc = "DO xuat_web_that_mb"
+
+[[cong]]
+id = "XUAT-8.1"
+ten = "fuzz"
+mo_ta = "đọc GLB: fuzz (bit lật/cắt cụt ngẫu nhiên) → Err hoặc đúng, 0 panic"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--test", "doc_fuzz"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-8.1"
+ten = "hong_json"
+mo_ta = "đọc GLB: JSON hỏng/accessor không view/ngân sách → Err rõ, 0 panic"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-glb", "--test", "doc_hong_json"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "XUAT-8.2"
+ten = "quan_ao"
+mo_ta = "đọc 100% bộ quan_ao/ (≤40 MB, trừ danh sách loại) khớp _ket_qua.json; thiếu kho/dòng DO/lệch = TRƯỢT (phu_cong.py quan-ao)"
+lenh = ["python", "-I", "kiem/phu_cong.py", "quan-ao"]
+toi_thieu = 1
+qua_gio_giay = 900
+doc = "DO so_bo_khop_dat"
+
+[[cong]]
+id = "XUAT-7.1"
+mo_ta = "plugin khung_rs + luồng nguoi_khung.toml đổi sang khung_rs.nguoi (GD-9.2) + dòng XAC_NHAN_GD trong VAI_TRO_CLI_CU.md. CHỜ MIỀN GD: khung_rs, luồng đã đổi, xác nhận bảng vai trò (bảng đã viết) — TRƯỢT tới khi có thật"
+lenh = ["python", "-I", "kiem/phu_cong.py", "san-pham", "XUAT-7.1"]
+toi_da = 0
+doc = "DO san_pham_XUAT-7.1"
+
+[[cong]]
+id = "XUAT-7.2"
+mo_ta = "phat_hanh/dong_goi.ps1 + zip xuong-<ver>-win64.zip ≤60 MB; trong zip: GOI.json sạch (thieu/cho_mien rỗng, gd_ban_cuoi, thu_sach đạt), BANG_SHA256 khớp, giấy phép bên thứ ba. CHỜ MIỀN GD: exe giao diện bản cuối (GD-8.1) + lệnh xuong xuat (GD-9.1); CHỜ build kiem-vrm.exe release — TRƯỢT tới khi có thật"
+lenh = ["python", "-I", "kiem/phu_cong.py", "san-pham", "XUAT-7.2"]
+toi_da = 0
+doc = "DO san_pham_XUAT-7.2"
+
+[[cong]]
+id = "XUAT-7.3"
+mo_ta = "HUONG_DAN.md ≤200 dòng, đủ 5 mục Việc 1-5; mỗi chỗ còn [CHỜ MIỀN …] = 1 điều thiếu. CHỜ MIỀN GD/XEM (lệnh xuất, exe bản cuối) — TRƯỢT tới khi hết chỗ chờ"
+lenh = ["python", "-I", "kiem/phu_cong.py", "san-pham", "XUAT-7.3"]
+toi_da = 0
+doc = "DO san_pham_XUAT-7.3"
+
+[[cong]]
+id = "XUAT-7.4"
+mo_ta = "kiem/de_xuat_xoa.tsv tồn tại, MỌI dòng ghi \"cần người dùng cho phép\" — TRƯỢT tới khi làm xong"
+lenh = ["python", "-I", "kiem/phu_cong.py", "san-pham", "XUAT-7.4"]
+toi_da = 0
+doc = "DO san_pham_XUAT-7.4"

@@ -1,0 +1,96 @@
+CN1 — crate xuong-chia (thuật toán chia nhỏ) — XONG, theo hợp đồng GIAO_DIEN.md mục 1 + "Luật (bản 2)"
+==========================================================================================
+
+TỆP (số dòng)
+  crates/xuong-chia/Cargo.toml          8   (chỉ glam.workspace = true)
+  src/lib.rs     11  khai báo + re-export
+  src/kieu.rs    81  ThamSo, BangChia (khong_chia, so_tam_goc, so_dinh, dung_cho, noi_suy)
+  src/lech.rs   109  chép nguyên dòng 1–110 của xuong-app/src/lech_phap_tuyen.rs (BangKe, Tinh, SO_BAC, E_NHO, E_LON);
+                     chỉ đổi `xuong_ve::kieu::Vec3` → `glam::Vec3` và bỏ `use std::sync::LazyLock` (không dùng trong phần chép)
+  src/han.rs     93  hàn đỉnh (sắp xếp, không HashMap), gom cạnh đã hàn (đếm theo đỉnh nhỏ + sắp xếp trong xô)
+  src/chon.rs   162  lưới của một lượt: pháp tuyến mặt, e, phân loại cạnh biên/cứng/mềm, vòng tam giác quanh đỉnh, chọn + đóng
+  src/luot.rs   118  một lượt: tạo đỉnh, đóng băng danh sách đặt đỉnh, chia 4 / chia 2
+  src/dat.rs     77  dat_mot (Hermite), dat_luot (dùng chung lap_bang/dat_dinh), dat_dinh
+  src/lap.rs     32  lap_bang
+  tests/chung/mod.rs 123, tests/cau.rs 85, tests/cung.rs 112, tests/may.rs 131, tests/phang.rs 103, tests/do_gio.rs 58
+
+CHỮ KÝ CÔNG KHAI (nguyên văn)
+  pub struct ThamSo { pub goc_do: f32, pub so_luot: u8, pub canh_nho_nhat: f32, pub tam_toi_da: usize, pub goc_cung_do: f32 }
+      // #[derive(Clone, Copy, Debug, PartialEq)]; Default = 15.0, 2, 0.001, 1_500_000, 60.0
+  pub struct BangChia { pub so_dinh_goc: u32, pub cha: Vec<[u32; 2]>, pub tam: Vec<[u32; 3]>, pub goc: Vec<u32>, /* trường riêng */ }
+      // #[derive(Clone, Debug, Default, PartialEq)]
+  pub fn lap_bang(vi_tri: &[Vec3], tam: &[[u32; 3]], ts: &ThamSo) -> BangChia;
+  impl BangChia {
+      pub fn khong_chia(&self) -> bool;
+      pub fn so_tam_goc(&self) -> usize;
+      pub fn so_dinh(&self) -> usize;
+      pub fn dung_cho(&self, tam: &[[u32; 3]]) -> bool;
+      pub fn noi_suy<T: Clone>(&self, goc: &[T], tron: impl Fn(&T, &T) -> T) -> Vec<T>;
+      pub fn dat_dinh(&self, vi_tri: &[Vec3], phap: &[Vec3], ra_vi_tri: &mut Vec<Vec3>, ra_phap: &mut Vec<Vec3>);
+  }
+  pub mod lech { pub struct BangKe; pub struct Tinh; pub const SO_BAC, E_NHO, E_LON }   // y bản app dòng 1–110
+
+CÁCH LÀM (tóm tắt)
+  - Mỗi lượt: gom cạnh đã hàn (mảng phẳng, không HashMap) → e → phân loại cạnh → chọn → đóng (hàng đợi) → tạo đỉnh.
+  - Mỗi cạnh đã hàn bị dấu có MỘT đỉnh đại diện; cạnh thật khác (bên kia đường may) có đỉnh riêng (để uv nội suy
+    theo từng bên) nhưng vị trí CHÉP từ đại diện ⇒ trùng từng bit. Điểm giữa tính từ vị trí đỉnh đại diện hàn, thứ tự (nhỏ, lớn).
+  - Đóng băng trong bảng: phân loại cạnh + danh sách tam giác lọc (CSR, chỉ số vào `tam_dong` = tam giác của lưới
+    từng lượt). `dat_dinh` đi từng lượt, tính tích pháp tuyến cho `tam_dong` của lượt rồi đặt đỉnh; lap_bang gọi
+    đúng hàm đó (`dat_luot`) ⇒ cùng đầu vào cho cùng vị trí từng bit.
+
+LỆCH HỢP ĐỒNG
+  1. THÊM luật đóng chặn góc thoái hoá (≈15 dòng): tam giác "xanh" (sinh từ chia 2, hoặc chia 4 của tam giác xanh)
+     có ≥1 cạnh bị dấu thì dấu cả 3 (chia 4 thay vì chia 2 chồng chia 2). Test 10: không chặn (bản 1) góc nhỏ nhất
+     sau 3 lượt = 12,20°; có chặn = 18,19° (bản 1) / 17,85° (bản 2). Cần agent chính chốt có giữ luật này không.
+  2. e trong lap_bang tính bằng hàm riêng (cùng công thức `Tinh`, kề theo nhóm cạnh đã hàn) — khác `Tinh` ở thứ tự
+     cộng (lệch bit cuối) và cặp tam giác chung 2 cạnh bị đếm 2 lần (chỉ có ở lưới hỏng). Hàn: đỉnh NaN/vô cực chỉ
+     hàn với chính nó (BangKe hàn chúng vào ô (0,0,0)).
+  3. Tam giác có chỉ số ngoài phạm vi hoặc 2 đỉnh trùng sau hàn: giữ nguyên, không chia, không góp cạnh (cạnh
+     chung với nó có thể bị chia một bên ⇒ T-nối cạnh tam giác diện tích 0; vô hại khi vẽ).
+  4. Nhóm cạnh có 2 tam giác nhưng một tam giác suy biến (pháp tuyến 0) ⇒ coi là CỨNG (trung điểm thẳng).
+  5. dat_dinh cấp phát MỘT mảng tạm mỗi lần gọi (tích pháp tuyến của `tam_dong`, capacity cấp một lần); `ra_*` dùng lại.
+  6. Nhận xét luật bản 2 (không sửa, chỉ báo): lọc vòng tam giác theo n_f·n_c > cos(goc_cung_do) trên lưới THƯA
+     (góc nhị diện ~40°, ví dụ khối 20 mặt) chỉ giữ 2–4/5 mặt quanh đỉnh ⇒ n̂ nghiêng về phía cạnh, điểm giữa
+     phồng ít hơn: lệch bán kính 6,2% (bản 1: 3,2%). Lưới nhân vật mịn (nhị diện vài độ) không bị.
+  7. lech.rs chỉ chép phần BangKe/Tinh (dòng 1–110); bac/e_giua/goc_do/mau/chu_giai vẫn ở app (agent nối app cần biết).
+
+SỐ ĐO
+  Test 1 (khối 20 mặt bán kính 1, ngưỡng 1°, chia 4 toàn bộ; lệch bán kính lớn nhất của mọi đỉnh mới | e lớn nhất):
+    lượt 0: e 0,50929
+    lượt 1: 0,0617 | 0,19896   (80 tam giác)
+    lượt 2: 0,0650 | 0,09229   (320)
+    lượt 3: 0,0705 | 0,03935   (1280)
+    e giảm ~2,2–2,3 lần mỗi lượt. Lệch bán kính KHÔNG giảm theo lượt: đỉnh lượt 1 (đã lệch 6%) đứng yên, đỉnh lượt sau
+    nội suy giữa chúng. (Bản 1, lọc tất cả mặt: 0,0318 / 0,0352 / 0,0355.) Trung điểm thẳng sẽ lệch 0,149.
+  Trụ có nắp (16 cạnh): thân lệch bán kính 0,0067 (1 lượt), 0,0119 (2 lượt); nắp giữ cao độ đúng từng bit; vành kín.
+  Nửa cầu hở: 24 / 48 đỉnh mới trên mép hở, đều là trung điểm thẳng từng bit.
+  Test 5 (cầu 320 mặt, 1 đỉnh đẩy 1,3×, ngưỡng 20°): chia4 10, chia2 10, nguyên 300; diện tích −0,178%.
+  Test 8: sai so với cài đặt tham chiếu luật bản 2: vị trí 6,0e-8, pháp tuyến 8,9e-8 (120 đỉnh mới, 5 trên cạnh cứng).
+  Test 10 (cầu 320 mặt, chỏm z>0,8 đẩy 1,25×, ngưỡng 10°): góc nhỏ nhất vào 39,35°; lượt 1/2/3: 37,62° / 24,70° / 17,85°.
+  Test 11 (#[ignore], mặt lượn sóng 245×245 ô + nhiễu + 3 cột đường may: 120.050 tam giác, 61.254 đỉnh; profile thu,
+    một luồng, lấy lần nhanh nhất):
+    ngưỡng 15° (mặc định): 1 lượt lap_bang 19,2 ms, dat_dinh 0,15 ms, tam 120050 → 126633
+                           2 lượt lap_bang 31,8 ms, dat_dinh 0,16 ms, tam 120050 → 126729
+                           3 lượt lap_bang 42,2 ms, dat_dinh 0,16 ms, tam 120050 → 126729
+    ngưỡng 5° (chia nặng):  1 lượt lap_bang 37,4 ms, dat_dinh 3,36 ms, tam 120050 → 296542
+                           2 lượt lap_bang 89,0 ms, dat_dinh 6,41 ms, tam 120050 → 451848
+                           3 lượt lap_bang 148,4 ms, dat_dinh 6,53 ms, tam 120050 → 455102
+    ⇒ lap_bang 2 lượt < 150 ms: ĐẠT cả hai. dat_dinh < 5 ms: ĐẠT ở 15° (0,16 ms); KHÔNG ĐẠT khi chia nặng
+      (6,4 ms với 167.000 đỉnh mới, ~38 ns/đỉnh). Mọi trường hợp: 0 cạnh 3+ tam giác, 0 cạnh có hướng lặp;
+      số "cạnh mép" tăng chỉ vì mép ngoài của tấm vuông cũng bị chia.
+
+TEST RESULT (nguyên văn, lượt chạy cuối `cargo test --offline -p xuong-chia --profile thu --no-fail-fast`)
+  unittests: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  cau:       test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  cung:      test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  do_gio:    test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  may:       test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+  phang:     test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  doc:       test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  do_gio --ignored: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.68s
+
+CẦN MAIN
+  - Không cần sửa Cargo.toml gốc (crate tự vào workspace; glam đã có trong [workspace.dependencies]).
+  - Chốt lệch 1 (luật đóng "xanh") và xem nhận xét 6 (lọc bản 2 trên lưới thưa).
+  - Nếu cần dat_dinh < 5 ms cả khi chia nặng: tối ưu tiếp (ví dụ bỏ kiểm biên trong dat_luot, gộp hai danh sách).
+  - Một lần chạy cargo của tôi bắt đầu khi đếm được 2 cargo.exe (lệnh đếm không chặn); các lần sau đã chờ đúng luật.

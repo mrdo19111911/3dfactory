@@ -1,0 +1,36 @@
+id = "XUAT-5.5"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-xuat-web/src/bo_web.rs (138 dòng)", "crates/xuong-xuat-web/src/bo_web_buoc.rs (57 dòng)", "crates/xuong-xuat-web/tests/bo_web.rs (88 dòng)"]
+chat_luong = "bo_web.rs 138 dòng, xuat_web ~63 dòng (<100); ráp nuong -> go -> cắt K -> rút khoá -> thu ảnh qua module công khai của xuong-xuat/xuong-glb, không lặp lại logic; BoXuatWeb cài trait BoXuat (ten 'web', duoi 'glb'); tuỳ chọn kiểm trước (k thuộc {4,8}); không unwrap/panic trong mã chạy thật. Test trong repo CHỈ chạy trên dữ liệu giả 2 xương (cổng tự ghi 'chưa phải người hiện tại'); đo người thật phải làm ngoài repo (xem ly_do). Điểm yếu: thống kê so_khoa_sau tính trên trục chung nên không phản ánh lợi ích rút khoá (xem XUAT-5.4)."
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-xuat-web -- --nocapture --test-threads=1   (bo_web: 4 test + 2 test đơn vị)",
+  "crate nháp <scratchpad>/kiem_dot/kiem_web (bin kiem_web_nhap --release --offline): đọc vang/xuat/nguoi_k8.glb và nguoi_phu.glb (54 và 174 xương, 36030 đỉnh) bằng xuong_glb::kieu::doc, chạy xuat_web với bieu_cam=None, K=8 và K=4, hoạt ảnh 16 khung và 121 khung, 7 lần mỗi ca lấy trung vị; ghi GLB ra scratchpad",
+  "python -m http.server 8137 --bind 127.0.0.1 trong BẢN SAO viewer (xem_song.html, xem_song_b.html, three.min.js, babylon/*.js) đặt ở <scratchpad>/kiem_dot/vw (không động tới viewer/ thật); trình duyệt trong app mở ?kenh=web_k4 và ?kenh=web_k8; đọc console + chụp màn hình; đã tắt server sau khi xong",
+  "target/debug/xuong-kiem.exe co crates/xuong-xuat-web",
+]
+ly_do = "Tiêu chuẩn và số tự đo. (1) K=8 phần cắt = 0 với người: đo nguoi_k8 (54 xương) K=8 phan_cat=0.00000, 0 đỉnh bị cắt; nguoi_phu (174 xương) K=8 phan_cat=0.00000 -> đạt (đo trên người dựng lại từ GLB golden đang có, đại diện 'người hiện tại'; test trong repo chỉ đo trên gia). (2) K=4 báo số và cảnh báo khi >5%: nguoi_k8 K=4 phan_cat=0.02581, 77 đỉnh bị cắt, KHÔNG cảnh báo (đúng, 2,58% < 5%); nguoi_phu K=4 phan_cat=0.19484, 827 đỉnh, canh_bao=['cắt K = 4: phần trọng số bỏ lớn nhất 0.1948 (> 5 %), 827 đỉnh bị cắt'] -> cả hai nhánh đúng; test repo k4_bao_so_va_qua_box_dyn assert (canh_bao không rỗng) == (phan_cat > 0.05). (3) Cỡ <=6 MB không ảnh: nguoi_k8 K=8 2.649 MB (16 khung) / 2.726 MB (121 khung), K=4 1.961 / 2.038 MB; nguoi_phu K=8 2.769 / 3.145 MB, K=4 2.082 / 2.457 MB -> đạt. (4) <=1,5 s: release, trung vị 7 lần: nguoi_k8 K=8 17.4 ms (121 khung), 18.8 ms (16 khung); nguoi_phu K=8 36.9 ms (121 khung); tệ nhất 67.8 ms -> đạt xa (test repo gate ms đo đầu giả). (5) Viewer: bản sao xem_song.html (three.js, K=4 GLB 2.04 MB) nạp: '36030 đỉnh · 71980 tam giác · cao 1.747 m · hoạt ảnh \"di_bo\" 1.00 s', hiển thị người đi bộ, console chỉ có 1 cảnh báo deprecation 'THREE.Clock ... deprecated', 0 lỗi; xem_song_b.html (Babylon v9.39.0, K=8 GLB 2.86 MB): '54 xương, 8 xương/đỉnh · hoạt ảnh \"di_bo\" 1.00 s', hiển thị đúng, console 0 lỗi/0 cảnh báo -> đạt trên bản sao viewer. test repo: bo_web 4 passed (K=8 không cắt, so_xuong=thân, 3 nút gạt, 1 animation đọc lại bằng gltf crate; K=4 qua Box<dyn BoXuat>; không biểu cảm + thu ảnh; lỗi k=6/tên trùng). CHƯA KIỂM: (a) cỡ <=15 MB 'có ảnh 2048' - không có ảnh da thật của người hiện tại trên máy (GLB golden không có vật liệu); chỉ kiểm thu ảnh 4096x2048 -> 2048x1024 (XUAT-5.4) và ảnh giả bàn cờ; (b) người hiện tại thật có xương mặt + bảng biểu cảm (chưa có), nên 'nướng + gỡ' chưa chạy trên người thật; (c) viewer thật tại viewer/ và đường nạp song/hien_tai.glb (đo bằng bản sao, file GLB do người kiểm xuất). Mọi vế đo được đều đạt; các vế chưa kiểm (a)(b) là vế phụ/cần dữ liệu chưa có."
+loi_chan = []
+loi_khong_chan = [
+  "Rút khoá trong bộ web hiện KHÔNG làm nhỏ file và làm lệch lưới (2,3 mm): ThongKeWeb.so_khoa 5808->5808 (121 khung) trên người thật vì trục thời gian chung = hợp mốc của 54 kênh. Chi tiết và lỗi chặn ở XUAT-5.4.",
+  "Cổng 5.5 trong kiem/cong/xuat.toml (cat_k8, ms, cỡ) chỉ chạy trên dữ liệu giả; nên thêm một cổng dùng người thật (nguoi_khung / vang nguoi_k8 qua xuong_glb::doc) khẳng định K=8 cắt=0, cỡ <=6 MB, thời gian.",
+  "JPEG > 2048 làm cả xuat_web lỗi (anh_nho trả DauVaoSai) - ảnh hưởng ca có ảnh da JPEG lớn.",
+]
+ghi_chu = [
+  "Người kiểm dựng 'người hiện tại' từ vang/xuat/nguoi_k8.glb và nguoi_phu.glb (golden KIEM-2.2 đáp án không còn tái lập, nhưng GLB là file hợp lệ; da/skin không đổi theo dong_hoc) nên số đo K/cỡ/thời gian vẫn có giá trị; số đo hoạt ảnh phụ thuộc chuyển động đi bộ cũ.",
+  "Chưa kiểm: ảnh 2048 <=15 MB; người có xương mặt; viewer thật (đã đo bản sao).",
+]
+
+[so_do]
+cargo_test_bo_web = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+cat_k8 = "nguoi_k8 0.00000 (0 đỉnh); nguoi_phu 0.00000 (0 đỉnh)"
+cat_k4 = "nguoi_k8 0.02581 (77 đỉnh, không cảnh báo); nguoi_phu 0.19484 (827 đỉnh, có cảnh báo > 5 %)"
+co_tep_nguoi_k8 = "K=8: 2777476 B (2.649 MB) 16 khung; 2858212 B (2.726 MB) 121 khung; K=4: 2056576 B (1.961 MB); 2137312 B (2.038 MB)"
+co_tep_nguoi_phu = "K=8: 2.769 MB / 3.145 MB; K=4: 2.082 MB / 2.457 MB"
+thoi_gian_ms = "nguoi_k8 K=8: 18.8 (16 khung), 17.4 (121 khung); nguoi_phu K=8: 22.1 / 36.9; tệ nhất 67.8 (release, trung vị 7 lần)"
+viewer_xem_song = "three.js: 36030 đỉnh, hoạt ảnh di_bo 1.00 s, console 0 lỗi (1 cảnh báo THREE.Clock deprecated)"
+viewer_xem_song_b = "Babylon 9.39.0: 54 xương, 8 xương/đỉnh, hoạt ảnh di_bo 1.00 s, console 0 lỗi"
+xuong_kiem_co = "0 lỗi, 1 cảnh báo (tests/rut_khoa.rs 239 dòng)"
+file_dai_nhat = "src/bo_web.rs 138 dòng"
+ham_dai_nhat = "bo_web::xuat_web ~63 dòng"

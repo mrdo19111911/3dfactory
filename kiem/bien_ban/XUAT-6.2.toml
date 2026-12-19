@@ -1,0 +1,73 @@
+id = "XUAT-6.2"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng chốt glTF-Validator"
+file_muc = ["kiem/thu_gltf/chay.py (96 dòng)", "ngoai/gltf-validator/ (NGUON.md, gltf_validator.exe, zip)", "kiem/cong/xuat.toml (cổng XUAT-6.2 [gltf_validator])"]
+chat_luong = "chay.py 96 dòng, hàm dài nhất main 34 dòng; tách tim_file/chay_mot/phan_loai/in_bang; thiếu file cần kiểm hoặc validator không ra JSON đều tính +1 lỗi (không im lặng); UNSUPPORTED_EXTENSION xếp riêng và liệt kê, không tính lỗi (chấp nhận được vì validator không hiểu VRMC_*). Chỉ ĐỌC file nguồn; .vrm chép sang .glb trong thư mục tạm của hệ thống (tempfile, tự dọn), báo cáo JSON ghi đè chính các file kiem/thu_gltf/ra/<tên>.json của nó (không động tới file khác trong dự án)."
+lenh = [
+  "python -I -c sha256 ngoai/gltf-validator/gltf_validator-2.0.0-dev.3.10-win64.zip (+ kích thước)",
+  "python kiem/thu_gltf/chay.py   (DO gltf_validator_so_loi=0)",
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc XUAT-6.2   (2 cổng ĐẠT: mã thoát 0 và gltf_validator)",
+  "python -I <nháp scratchpad/kiem_v8/thu_gltf_pha.py>: chép nguoi_gia.vrm -> 3 bản hỏng (accessor count +100000, bufferView 9999, skins.joints[0]=99999) + 1 bản nguyên, chạy exe validator rồi chay.chay_mot/phan_loai",
+  "python -I <nháp thu_zip.py, thu_sp.py>: ca phá/ca sạch cho phu_zip.py, phu_san_pham.py (vòng 2b của XUAT-7.2/7.3, KIEM-3.1)",
+]
+ly_do = "Tự tính sha256 zip = c5068f51205deedc28acc3529ee7e11ee60e853454f673093398eba80142202c, 2 320 898 byte: khớp NGUON.md (nhà phát hành không công bố checksum nên không đối chiếu được với nguồn gốc, chỉ chứng minh file không đổi từ lúc tải). Chạy lại: 5/5 file 0 lỗi, 0 cảnh báo; chỉ UNSUPPORTED_EXTENSION (severity 2, info) cho VRMC_vrm (k8, phu) và VRMC_vrm + VRMC_springBone (gia). Báo cáo JSON là thật: validatorVersion 2.0.0-dev.3.10; info người = 36 030 đỉnh, 71 980 tam giác, 1 animation, 1 material, có skin, 1 draw call (khớp k8/phu .glb/.vrm); nguoi_gia.vrm 171 đỉnh, 57 tam giác. Ca phá: nguoi_gia.vrm chép sang nháp, làm hỏng JSON -> exe thoát mã 1 và chay.py đếm vào DO: accessor.count +100000 -> ACCESSOR_TOO_LONG (/accessors/0), bufferView=9999 -> UNRESOLVED_REFERENCE (/accessors/0/bufferView), skins.joints[0]=99999 -> UNRESOLVED_REFERENCE (/skins/0/joints/0); bản nguyên vẹn -> 0 lỗi. Vậy validator thật sự đọc nội dung và cổng bắt được lỗi cấu trúc. PHẠM VI CHƯA KIỂM: bản web nhẹ (không có file vang/xuat/*web* trên đĩa, chay.py chỉ in dòng 'bỏ qua'); vrm-validator, UniVRM, Unity, Unreal (glTF-Validator không hiểu VRMC_* nên KHÔNG kiểm tính đúng của phần mở rộng VRM, chỉ kiểm khung glTF 2.0)."
+loi_chan = []
+loi_khong_chan = [
+  "chay.py: FILE_CO_DINH là danh sách cố định 5 tệp; tệp mới (k4, người khác) không tự vào cổng. Bản web nhẹ chỉ in 'bỏ qua' mà không thêm vào số lỗi: khi bản web có file trên đĩa mới được kiểm (tìm theo mẫu *web*.glb/.gltf).",
+  "Cổng chỉ đếm severity 0 (lỗi); cảnh báo (severity 1) in ra nhưng không chặn: hiện 0 nên chưa ảnh hưởng.",
+  "kiem/thu_gltf/ra/*.json bị chay.py ghi đè mỗi lần chạy (đó là đầu ra của chính nó).",
+]
+ghi_chu = [
+  "Vòng 1 (Blender nhập) giữ nguyên ở [vong1]; vòng 2 chỉ thêm kiểm glTF-Validator, không đổi kết luận.",
+]
+
+[so_do]
+sha256_zip = "c5068f51205deedc28acc3529ee7e11ee60e853454f673093398eba80142202c (khớp NGUON.md), 2320898 byte"
+gltf_validator = "5 file: 0 lỗi, 0 cảnh báo, UNSUPPORTED_EXTENSION k8.vrm 1, phu.vrm 1, gia.vrm 2 (DO gltf_validator_so_loi=0)"
+cong_xuat_6_2 = "2 cổng ĐẠT, 0 TRƯỢT (mã thoát 0; gltf_validator)"
+info_nguoi = "36030 đỉnh, 71980 tam giác, 1 animation, validatorVersion 2.0.0-dev.3.10"
+ca_pha = "accessor count sai -> ACCESSOR_TOO_LONG; bufferView 9999 và joints 99999 -> UNRESOLVED_REFERENCE; mỗi ca DO lỗi = 1, exe thoát 1; bản nguyên 0"
+chua_kiem = "bản web nhẹ (không có file), vrm-validator, UniVRM, Unity, Unreal"
+file_dai_nhat = "kiem/thu_gltf/chay.py 96 dòng"
+ham_dai_nhat = "chay.main 34 dòng"
+
+[vong1]
+id = "XUAT-6.2"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["kiem/blender_nhap.py (127 dòng)"]
+chat_luong = "127 dòng, hàm dài nhất do_trong_blender ~25 dòng; tách rõ doc_tham_so / dap_an_tu_glb / do_trong_blender / so_sanh / chay; mã thoát 0 OK, 1 LECH, 2 lỗi; mọi lỗi nhập bị bắt và báo 'LOI ...', không panic; chỉ đọc 20 byte đầu + khối JSON của GLB (không nạp BIN); loại lưới Icosphere (hình hiển thị xương của bộ nhập glTF) khỏi phép đo. Chỗ yếu nhỏ: đáp án mặc định suy từ chính JSON của GLB (min/max POSITION, số joints/targets/animations) nên chỉ so 'Blender nhập' với 'GLB tự khai'; muốn đối chiếu thống kê xuất độc lập phải truyền --thong-ke <json>."
+lenh = [
+  "\"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" -b --python xuong/kiem/blender_nhap.py -- xuong/vang/xuat/nguoi_k8.glb   (timeout 300 s, chạy nền; thoát 0)",
+  "(như trên) với xuong/vang/xuat/ng_g1_k4_s4.glb và xuong/vang/xuat/gia.glb   (có shape key)",
+  "(như trên) ng_g1_k4_s4.glb --thong-ke <scratchpad>/kiem_dot/x62/sai.json   (ca phá: số xương 55, 0 hình, cao 1.7 m)",
+  "(như trên) xuong/vang/xuat/KHOA.md   (ca phá: không phải GLB)",
+  "python -I: đọc ra.thong_ke.* trong vang/xuat/{nguoi_k8,ng_g1_k4_s4,gia}.npz để đối chiếu độc lập với thống kê xuất",
+  "blender -b --python <nháp> in tên đối tượng sau nhập nguoi_k8.glb (kiểm câu chữ HUONG_DAN_XUAT.md)",
+]
+ly_do = "Chạy thật Blender 5.3 nền trên 3 GLB: cả 3 in dòng OK và thoát 0. nguoi_k8.glb: Blender cao 1.7468134474 m, GLB khai 1.7468133999 m (lệch 4.7e-5 mm, ngưỡng <=1 mm); 54 xương, 0 shape key, 1 action. Thống kê xuất trong npz (ra.thong_ke) tự đọc: so_xuong 54, so_hinh 0, so_hoat_anh 1 -> khớp 3/3. ng_g1_k4_s4.glb: Blender 12 xương / 2 shape key / 1 action, cao 1.5673561543 m vs 1.5673561692 m (lệch 1.5e-5 mm); npz: 12 / 2 / 1 -> khớp. gia.glb: 4 xương / 1 shape key / 1 action, cao 0.08000004 m cả hai phía; npz 4 / 1 / 1 -> khớp. Ca phá có thật: --thong-ke sai in 'LECH so_xuong: Blender 12 != xuất 55; so_hinh: Blender 2 != xuất 0; chieu_cao: lệch 132.644 mm > 1.0 mm', thoát 1; file không phải GLB in 'LOI ValueError: không phải GLB (thiếu magic glTF)'. Vậy script thực sự phân biệt được lệch, không đạt giả. Cả hai vế (cao <=1 mm; số xương/shape key/action = thống kê) đo được và đạt."
+loi_chan = []
+loi_khong_chan = [
+  "Đáp án mặc định lấy từ chính GLB nên cổng XUAT-6.2 (kiem/cong/xuat.toml) chạy không có --thong-ke chỉ chứng minh 'nhập Blender khớp khai báo trong file'; nên thêm --thong-ke <npz->json> vào cổng để đối chiếu với thống kê của bộ xuất.",
+  "Chưa kiểm ca nhiều primitive (thân/tóc/áo) và ca xương phụ (nguoi_phu.glb 174 xương) - script chỉ đọc primitive đầu của mesh đầu để lấy số target.",
+]
+ghi_chu = [
+  "Golden nguoi_k8/nguoi_phu hiện không tái lập được (KIEM-2.2 đỏ) nhưng GLB nguoi_k8.glb hiện có vẫn là file hợp lệ; kết quả trên là cho file đang nằm trong vang/xuat/, không phụ thuộc việc sinh lại.",
+  "Câu chữ HUONG_DAN_XUAT.md mục 3 đúng thực tế: sau nhập có đối tượng Icosphere, khung (ARMATURE), nhan_vat (con của khung), action di_bo.",
+]
+
+
+[vong1.so_do]
+blender_nguoi_k8 = "OK cao=1.7468 m xuong=54 hinh=0 action=1 (thoát 0)"
+cao_lech_nguoi_k8_mm = "4.7e-5 (Blender 1.7468134474 m vs GLB 1.7468133999 m)"
+blender_ng_g1_k4_s4 = "OK cao=1.5674 m xuong=12 hinh=2 action=1 (thoát 0); lệch cao 1.5e-5 mm"
+blender_gia = "OK cao=0.0800 m xuong=4 hinh=1 action=1 (thoát 0)"
+npz_thong_ke = "nguoi_k8 54/0/1; ng_g1_k4_s4 12/2/1; gia 4/1/1 (so_xuong/so_hinh/so_hoat_anh) - khớp Blender"
+ca_pha_thong_ke_sai = "LECH so_xuong: Blender 12 != xuất 55; so_hinh: Blender 2 != xuất 0; chieu_cao: lệch 132.644 mm > 1.0 mm (thoát 1)"
+ca_pha_khong_phai_glb = "LOI ValueError: không phải GLB (thiếu magic glTF)"
+file_dai_nhat = "kiem/blender_nhap.py 127 dòng"
+ham_dai_nhat = "do_trong_blender ~25 dòng"

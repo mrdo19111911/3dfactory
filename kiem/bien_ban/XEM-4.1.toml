@@ -1,0 +1,123 @@
+id = "XEM-4.1"
+vong = 4
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 12 (không phải tác giả). Dữ liệu GIẢ. Log/tệp thử: kiem/anh_moi/kiem_dot12/"
+chat_luong = "Ảnh chuẩn đã được người dùng duyệt; test so ảnh thật sự so."
+ly_do = "Người dùng duyệt ảnh chuẩn: \"Duyệt cả 13\" (2026-12-12, trả lời câu điều phối hỏi \"Bạn duyệt 13 ảnh vừa gửi làm ảnh chuẩn chứ?\"); ghi chú kèm: ảnh tóc sợi còn là khối đều chưa có lọn. Ảnh chuẩn kiem/anh_chuan/xem/xem_4_1_den_3.png sha256 3451b842c0518d9d9115e298c4460b42ac8938786887a554c711316b38cf9b93 (trùng byte bản cho_duyet trước và sau test). Lệch so ảnh vừa vẽ: 0,0000 % (ngưỡng 0,5 %). Cổng nay chạy cả test so ảnh. Test den.rs so_chuan: lệch 0,0000 %. Phản chứng: kiem_so_chuan_phan_chung.rs (crates/xuong-ve/tests) — ảnh chuẩn nhiễu 0,3 % điểm → đo 0,30 % và qua; 0,8 % → so_chuan panic; ảnh chuẩn khác hẳn / thiếu tệp / cảnh giả vẽ bằng bộ vẽ thật → panic. So ảnh có tác dụng."
+lenh = [
+  "cargo test -p xuong-ve --offline --test den --test vl_toc_soi --test vl_vai -- --nocapture --test-threads=1",
+  "cargo test -p xuong-ve --offline --test kiem_so_chuan_phan_chung -- --nocapture",
+  "target/debug/xuong-kiem.exe cong --goc D:/single-person-v4/xuong --mien xem → 31 ĐẠT, 1 TRƯỢT (chỉ XEM-8.1)",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "Ảnh chuẩn không bị ghi/sửa.",
+]
+
+[so_do]
+ket_qua = "dat"
+lech_phan_tram = 0.0
+
+[vong_3]
+id = "XEM-4.1"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 7 (không phải tác giả). Mở xem ảnh cho_duyet/xem_4_1_den_3_v3.png (không có test mới).
+"""
+chat_luong = """
+Ảnh v3 đạt yêu cầu duyệt.
+"""
+ly_do = """
+Ảnh xem_4_1_den_3_v3.png (640×400): nền dải xanh xám, sàn nay TỐI hơn bản v2 nên ba đèn màu (xanh trái, cam/đỏ phải) ngả màu RÕ trên sàn và lên vật (ống xanh, vải tím, tóc đỏ sẫm, cầu da); bóng đổ mềm dưới cầu, bóng tiếp xúc ở chân ống; không thấy răng cưa/chấm lỗi. Đã sửa đúng điều vòng trước chê (sàn gần trắng nên đèn màu chỉ ngả nhẹ). ĐỀ NGHỊ DUYỆT. (Cổng XEM-4.1 ĐẠT trong cong --mien xem.)
+"""
+lenh = [
+  "mở kiem/anh_moi/cho_duyet/xem_4_1_den_3_v3.png",
+  "target/debug/xuong-kiem.exe cong --mien xem → XEM-4.1 ĐẠT",
+]
+loi_chan = [
+]
+loi_khong_chan = [
+]
+ghi_chu = [
+  "Nhỏ: tóc đỏ sẫm hơi tối so với các vật khác; không chặn.",
+]
+
+[vong_3.so_do]
+anh_den_v3 = """
+nên duyệt
+"""
+
+
+[vong_2]
+id = "XEM-4.1"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = """
+agent kiểm độc lập đợt 6 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot6_ve_{a,b,c}.rs, xuong-app/tests/kiem_dot6_app.rs, xuong-bang/tests/kiem_dot6_bang.rs. Ảnh/log: kiem/anh_moi/kiem_dot6/.
+"""
+chat_luong = """
+Khá. ACES CPU và WGSL cùng kẹp ACES_TOI_DA=1e6.
+"""
+ly_do = """
+CPU: tong_aces(1e6,1e10,1e19,1e20,1e30,3e38,f32::MAX,∞)=1,0; NaN/-∞→0; vùng thường sai lớn nhất 2,2e-7 so với công thức Narkowicz gốc (ảnh thường không đổi). GPU (cầu đơn + da): độ rọi 1e6…3e38 → điểm giữa 255, 0 điểm tối (NaN) trong đĩa. Riêng cuong_do = ∞ thì đèn bị BỎ (den.rs:52 đổi số không hữu hạn thành 0) nên ảnh đen — cố ý, ghi nhận. Ảnh xem_4_1_den_3_v2.png: nay có nền/sàn/bóng thấy rõ, nhưng sàn gần trắng nên màu 3 đèn chỉ ngả nhẹ — nên chụp với độ rọi thấp hơn khi duyệt.
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_dot6_ve_a (aces_kep_cpu, aces_kep_gpu_den_cuc_manh)",
+  "  test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.58s",
+]
+ghi_chu = "Vòng cũ giữ trong [vong_1] trở xuống. Cổng đợt 6: xem 28/32 đạt, gd 18/27 đạt."
+
+[vong_2.so_do]
+aces_1e19_den_inf="1,0"
+sai_vung_thuong=2.2e-7
+gpu_den_1e6_den_3e38_diem_toi=0
+
+[[vong_2.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/den.rs:52"
+mo_ta = """
+cuong_do = ∞ bị đổi thành 0 → vật đen (không phải trắng như 1e30). Cố ý nhưng không nhất quán với ACES kẹp.
+"""
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_dot6_ve_a aces_kep_gpu -- --nocapture"
+
+[vong_1]
+id = "XEM-4.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Test của tôi: crates/xuong-ve/tests/kiem_xem_4_1.rs (4 test, ~210 dòng) + tests/kiem_chung/mod.rs (đồ dùng chung, ~230 dòng)."
+chat_luong = "Tốt. den.rs 108 dòng, tong_mau.rs 92 dòng, hàm ≤ 30 dòng, hằng PHOI_SANG_MAC_DINH có tên + chú thích cách suy ra + test khoá (cả ở tong_mau.rs::thu lẫn test của tôi). CPU và WGSL trùng công thức (GPU = CPU ±1 ở mọi ca đo)."
+ly_do = """
+Tiêu chí 'ô xám 18 % dưới đèn 1,0 ra 118 ± 3 ở phơi sáng MẶC ĐỊNH 0,7232': ĐẠT, ra [118,118,118] bằng cả 8 đường vào (albedo 0,18×đèn 1,0; 0,5×0,36; 1,0×0,18; đèn chếch 60° ×0,72; đèn điểm 4,0 cách 2 m; hai đèn 0,5; ánh trời 2 bán cầu 1,5/0,5; đèn màu → [118,73,41] đúng CPU). Nền kiểu mới cũng qua ACES+sRGB (nền 0,18 → 118).
+Hằng số: 0,7232 khớp lời giải f(k·0,18)=0,18 (|Δ| < 5e-4), đúng là mặc định của BoVeGia (canh_ve.rs:97), không nơi nào ngoài tests đặt lại (grep dat_phoi_sang). ACES/sRGB khớp tham chiếu f64 độc lập: sai số lớn nhất 2,1e-7 / 1,6e-7.
+Ca biên: > 8 đèn → 12 đèn ≡ 8 đèn từng byte, 8 đèn sáng hơn 7; 10 đèn hỏng đứng trước 3 đèn tốt không chiếm chỗ (dong_goi cho ra 3); 0 đèn → đường cũ (vẫn thấy vật, giữa ≈108); cường độ NaN/âm/−∞/hướng NaN/màu NaN → y hệt đèn tắt, không ảnh lạ; đèn xấu đứng cạnh đèn tốt = chỉ đèn tốt; phơi sáng/nền NaN → 0.
+Vật liệu: thiếu ảnh/id lạ xem các mục 3.3/5.x; 4 ảnh chuẩn cũ không đổi: kiem_xem_1_4 'ok. 4 passed' (lệch 0).
+Chưa chấm phần 'so ảnh chuẩn ≤ x %': ảnh chuẩn của mục này CHƯA được người dùng duyệt (ứng viên ở kiem/anh_moi/cho_duyet/). Ảnh ứng viên xem_4_1_den_3.png: cảnh giả vẽ bằng ĐƯỜNG CŨ (nền trời + lưới sàn cũ, không bóng) nên 3 đèn màu gần như không thấy — xem lỗi vừa XEM-4.3/6.2 (Nen::default() = NEN_KIEM_CU).
+"""
+lenh = [
+  "cargo test --offline -p xuong-ve --test kiem_xem_4_1 -- --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.80s",
+  "cargo test --offline -p xuong-ve --test kiem_xem_1_4 --test kiem_xem_4_1 --test kiem_xem_3_3 ... (cùng một lệnh gộp)",
+  "  kiem_xem_1_4: test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.74s",
+]
+ghi_chu = """
+- Quan sát (in ra, không khẳng định): đèn 1e25 → giữa ảnh [0,0,0] (đen), 1e18 → trắng; tong_aces(1e30)=NaN.
+- Đồ dùng chung tests/kiem_chung/mod.rs dùng cho mọi file kiem_xem_*.rs của lượt này.
+"""
+
+[vong_1.so_do]
+o_xam_18_8_duong_vao = "mọi ca [118,118,118] (±0 so với CPU)"
+sai_so_aces_srgb_f64 = "2,1e-7 / 1,6e-7"
+den_9_tro_di = "bỏ, 12 đèn ≡ 8 đèn (0 điểm lệch)"
+den_1e25 = "đen (tràn f32)"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/tong_mau.rs:30 + src/chung.wgsl (tong_aces)"
+mo_ta = "Độ rọi cực lớn (≥ ~2e19, vd Den.cuong_do = 1e25) làm x·(2,51x+0,03) tràn f32 → inf/inf = NaN → pixel ĐEN thay vì trắng (CPU: tong_aces(1e30) = NaN, ra_8bit → [0,0,0]). Nên kẹp x ≤ ~1e6 trước khi nhân."
+tai_hien = "cargo test --offline -p xuong-ve --test kiem_xem_4_1 -- --nocapture → '[4.1] QUAN SÁT đèn 1e25: giữa [0, 0, 0]'"

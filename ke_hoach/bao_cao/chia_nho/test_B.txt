@@ -1,0 +1,13 @@
+TEST-B (chia nho / B0 / D29) - log: _log/chia_nho_B/*.log (chay.sh)
+LENH -> qua/truot/bo qua (moc c2)
+app toan bo (145 s): 425/1/82  (moc 414/1/81; +11 qua, +1 bo qua do test moi) ; 1 truot = do_lot::khong_lot_ra_sau_ao (CU)
+GD-8.1 (kich_ban,kiem_gd_8_1,7_1,7_5 --nocapture): 17/0/0 (moc 17)
+  lech anh chuan 0,0000 % ; mo lai vs dung truc tiep 0,0000 % ; phan chung 8,2008 % (giong moc). (panic trong log 7_1 la co y, test qua)
+--ignored (5 tep, XUONG_XEM_NGOAI_MAN_HINH=1): 7/0/0 (moc 7)
+cong_cu_mau --ignored --nocapture: 1/0/0 (co tep mau)
+moc_b0: 1/0/0 ; chia_nho: 4/0/0 ; lech_phap_tuyen: 7/0/1 bo qua ; tre: 5/0/0 (4,88 s, lan 1 qua)
+xuong-cli: 70/0/0 (moc 70)
+cargo check app --tests: 0 canh bao
+TRUOT:
+- do_lot::khong_lot_ra_sau_ao (tests/do_lot.rs:218) CU, on dinh (chay lai: truot lai, khong chap chon). Thong bao: ["do_chien goc: lot bi bo qua nhieu 1787 (truoc khi lui 2083)", "bo_cong_so goc: ... 1312 (truoc 1492)", hai dong hong_rong_100 tuong tu]. Trung so c2.
+TRUOT MOI: 0

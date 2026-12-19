@@ -1,0 +1,272 @@
+id = "MAT-6.3"
+vong = 8
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "không đổi (chỉ sửa lệnh cổng trong mat.toml; không đổi mã/test)"
+ngay = "2026-12-14"
+nguoi_kiem = "người chẩn đoán ghi; ĐÃ kiểm độc lập (xem [kiem_doc_lap_vong_8])"
+ghi_chu = '''
+Lệnh cổng MAT-6.3 thiếu --release (như MAT-6.1) trong khi ngưỡng/biên bản vòng 5-7 đo bằng release (cargo test -p xuong-mat-khop --offline --release --test phoi_that). Lượt đo sạch 2026-12-14b: debug 1800,1 s = quá giờ (trần 1800 s của lượt chạy, không phải 3600 s của toml). Chạy lại ĐÚNG lệnh cũ (debug) lúc máy rảnh (CPU 2%, build sẵn 0,2 s): phoi_that xanh 2028,3 s, tổng 2029,3 s, thoát 0, 8/8 test lib phoi xanh. Debug chậm ~2,8x release.
+Sửa: thêm --release vào cả hai lệnh cargo trong mat.toml. Chạy lệnh mới: CPU nền 9%, build sẵn; phoi_that xanh (1 passed) 725,0 s, tổng 725,6 s, thoát 0, 8/8 test lib phoi xanh. Không đổi ngưỡng, hạn (3600 s), test hay mã. Sao lưu bản cũ: scratchpad/mat63/bak/.
+(Số 725 s thấp hơn mốc cũ 1060-1180 s vì mốc ấy là cả crate khop/do_mat lúc máy bận; chưa tách rõ.)
+'''
+lenh = '''cargo test -p xuong-mat-khop --offline --release --test phoi_that && cargo test -p xuong-mat-khop --offline --release --lib -- phoi   (XUONG_VANG_BAT_BUOC=1, thư mục xuong); log scratchpad/mat63/lan1.log (debug) và lan2.log (release)'''
+
+[kiem_doc_lap_vong_8]
+ket_luan = "dat"
+ngay = "2026-12-14"
+nguoi_kiem = "người kiểm độc lập (không phải người chẩn đoán)"
+lenh = '''cargo test -p xuong-mat-khop --offline --release --test phoi_that && cargo test -p xuong-mat-khop --offline --release --lib -- phoi (lệnh đọc từ kiem/cong/mat.toml; XUONG_VANG_BAT_BUOC=1; thư mục xuong); log scratchpad/mat63/kiem_doc_lap.log'''
+ghi_chu = '''
+(1) mat.toml: so bản cũ/mới chỉ khác dòng lenh của MAT-6.3 (thêm --release ở cả hai lệnh cargo); ngưỡng, qua_gio_giay = 3600, tang, mục khác không đổi; parse được.
+(2) Biên bản: vòng 1-6 giữ nguyên; số vòng 8 khớp lan1.log (debug 2028,31 s, 8/8) và lan2.log (release 724,99 s, 8/8). Vòng 3-5 ghi rõ lệnh --release; vòng 6-7 chỉ ghi bản chép + "lượt test chung", không ghi rõ release hay debug (không đối chiếu được).
+(3) Chống gian lận: phoi_that.rs sửa lần cuối 2026-12-12 08:02, phoi_do_that/mod.rs 12-12 08:01, các phoi_*.rs trong src 12-10..12-12; không file nào sửa 2026-12-14. Ngưỡng test (0,1 mm; giãn 2x / 5x há hàm; khe 0,5 mm) khớp biên bản cũ.
+(4) CHẠY LẠI ĐỘC LẬP lệnh cổng mới một lần: phoi_that xanh (1 passed, 0 failed) 694,01 s; lib phoi 8/8 xanh; tổng 702,6 s; mã thoát 0; trong hạn 3600 s. Tải máy lúc đo: lúc bắt đầu 4 tiến trình cargo/rustc khác + CPU 82%, lúc kết thúc 0 tiến trình, CPU 7% (có chờ khoá thư mục build ngắn lúc đầu) => số giây là đo lúc máy bận một phần.
+Kết luận: việc thêm --release vào lệnh cổng ĐẠT; không đổi ngưỡng, hạn, test, mã. Đã sửa chỗ xuống dòng thừa trong ghi_chu vòng 7 cho giống bản cũ.
+'''
+
+[vong_7]
+
+id = "MAT-6.3"
+vong = 7
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (phoi_*.rs không đổi lần này; phoi_o khai báo trong lib.rs của xuong-mat-khop (mod phoi_o; riêng tư), lib.rs chỉ mod + pub use (kèm một #[cfg(test)] mod); hình sửa môi mới moi_khep_hop.rs 62 dòng đạt chuẩn (xem MAT-5.6).)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot19 (ban chep 2026-12-12 13:00; scratchpad/kiem_dot19b/ws)"
+ghi_chu = '''
+ĐẠT vòng 7 (đợt 19; vòng 6 ở [vong_6]). CHẤM LẠI vì (a) vùng hàm đổi (lưỡi mềm khi há, hạ tách khớp khi trượt, 3 xương, hình sửa lưỡi) và (b) hình sửa khép môi mới (MAT-5.6). Mã đo riêng kiem18_phoi.rs (cấu hình THẬT, 20 combo, đếm cặp cắt tự viết: tam giác da ngoài, THÊM so lưới nghỉ, sâu > 0,1 mm; 3 lát: LƯỚI w mốc, W<0,125, NGOÀI lưới / ngẫu nhiên) và kiem18_thap.rs (75 điểm tháp w trung gian / combo), chạy lại trên bản chép 13:00.
+(1) 20/20 combo: cặp THÊM > 0,1 mm = 0 ở cả 80 hàng (20 combo x LƯỚI/W<0,125/NGOÀI x trước/sau); điểm TỆ HƠN đầu vào (sâu > 0,1 và tăng) = 0; thấp nhất lưới nghỉ 442 cặp cắt có sẵn (ghi tồn). kiem18_thap: xuyên > 0,1 max 0 ở 20 combo. Combo 0 (há + ngậm môi) và 18 (hàm + môi trái): cặp 0 trước/sau, giãn 3,733x / 1,707x (<= 5x vì có jawOpen).
+(2) GIÃN: lưới/ngoài lưới, combo KHÔNG có há hàm: max 1,970x (LƯỚI) / 1,978x (NGOÀI) (<= 2x); combo CÓ jawOpen: 3,733x / 3,722x (<= 5x). W<0,125: tổ hợp 2x max 2,374x và 5x max 2,114x; kiem18_thap max 2,375x (combo 10) và 2,449x (combo 19) = đúng giãn NÚM ĐƠN lớn nhất (tỉ lệ giãn/núm đơn <= 1,007) — không phải do hình sửa phối hợp; núm đơn: RollLower 2,072x, RollUpper 2,375x, UpperUp/LowerDown 2,441x, JawOpen 2,114x (jaw: <= 5x), JawForward 1,198x, JawLeft/Right 1,365x (đợt 18: 1,181/1,353).
+(2b) Combo có jawForward/Left/Right: bộ combo 20 không có; ba núm này chấm ở NÚM ĐƠN (NUTDON) và nướng 7.2.
+(3) SO ĐỢT 18: 144 dòng K18 của kiem18_phoi diff với đợt 18: chỉ lệch ở dòng SINH (thời gian), JawForward/Left/Right (hàm mới), combo 18 (giãn 1,705 -> 1,707, 1,618 -> 1,620, 1,699 -> 1,701), TRỘN (ms); mọi số cặp/lật/giãn của combo khác y hệt. Khe jawOpen + mouthClose 0,360 mm (<= 0,5) trước và sau hình sửa. Hình sửa 22 hình ([0,0,0,0,0,0,3,0,0,0,7,0,...,12] theo combo), tất định (bit-giống 2 lần: true). Hình sửa phối hợp không đổi núm đơn.
+(4) LẬT THÊM do hình sửa phối hợp (tồn ngoài lời, số mới): combo 6 lật 0 -> 1 (LƯỚI và NGOÀI); combo 10 lật 229 -> 236 (LƯỚI), 177 -> 181 (W<0,125), 220 -> 222 (NGOÀI); combo 19 lật 0 -> 3 (LƯỚI, NGOÀI). GIỐNG HỆT đợt 18 (+1 / +7 / +3). Hình sửa cũng GIẢM giãn: combo 10 LƯỚI 3,109x -> 1,804x (14 -> 0 cạnh > 2x), combo 19 LƯỚI 4,043x -> 1,952x (106 -> 0).
+(5) THỜI GIAN SINH hình sửa: kiem18_phoi đo 30,2 s / 39,8 s (đợt 18: 13,5 / 14,2 s) -> cảnh báo > 20 s theo lời, KHÔNG loại. Điều kiện đo: máy 100 % CPU với 3–4 job cùng lúc (test chung nhóm B + của tôi), nên không kết luận hồi quy; cần đo lại lúc máy rảnh. Số của tác giả (phoi_that, nhóm B): xem bổ sung dưới nếu có.
+(6) TRỘN với 22 hình: 400 khung 6 núm ngẫu nhiên trung vị 0,043 / max 0,173 ms; worst 52 núm 0,203 / max 0,533 ms (<= 1,5 ms).
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-6.3: combo 20: 0 cặp tam giác da ngoài tự cắt THÊM so lưới nghỉ, sâu > 0,1 mm; combo 0 và 18 giữ TRƯỢT tới khi sửa tầng hàm-môi; cạnh giãn: tổ hợp CÓ jawOpen <= 5x, không há hàm <= 2x, chấm CẢ ở w trung gian; jawOpen=1 + mouthClose=1 khe <= 0,5 mm; sinh hình sửa > 20 s chỉ cảnh báo.
+'''
+ly_do = '''
+ĐẠT: 0 cặp thêm > 0,1 mm ở mọi điểm (20 combo, LƯỚI + W<0,125 + NGOÀI + 75 điểm tháp), 0 điểm tệ hơn; giãn <= ngưỡng (1,978x không-há, 3,733x có-há); w<0,125 2,375–2,449x bằng đúng giãn núm đơn; khe jawOpen+mouthClose 0,360 mm. Sinh hình sửa 30–40 s khi máy tải 100 % (> 20 s: cảnh báo, không loại).
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Núm đơn giãn > 2x còn lại: UpperUp/LowerDown 2,441x, RollUpper 2,375x, RollLower 2,072x (phim = game): không lời nào đặt trần; xin điều phối xác nhận (hoặc thêm trần cho núm đơn).''',
+  '''Hình sửa phối hợp thêm lật ở combo 6 (+1), 10 (+7/+4/+2), 19 (+3) — số y hệt đợt 18, ngoài lời.''',
+  '''Thời gian sinh 22 hình 30–40 s (máy tải; đợt 18 13,5–14,2 s): đo lại lúc máy rảnh; vượt ngân sách cảnh báo 20 s nếu còn khi rảnh.''',
+]
+diem_cho_nguoi_dung = [
+  '''Điểm tổ hợp w < 0,125 > 2x do núm đơn (UpperUp/LowerDown 2,44x, RollUpper 2,38x): chấp nhận cách đọc 'không tính phần kế thừa núm đơn' hay thêm trần cho núm đơn? (đã hỏi đợt 17, 18)''',
+]
+lenh = '''Bản chép 2026-12-12 13:00 (scratchpad/kiem_dot19b/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot19b/b (kb.exe, lệnh bam = băm toàn RaVung) + b18 (cùng mã trên bản chép đợt 18), xuong-mat-vung/tests/kiem18_close.rs (thêm env NN/SEED/FUN) + kiem12_lib.inc (thêm env SC co giãn đầu), xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, xuong-mat-song/tests/kiem16_viseme.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot19b/tgt_t (kb: tgt_b; b18: tgt_b18); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; máy 100% CPU do nhóm test B chạy song song nên số ms/s chỉ tham khảo.'''
+bao_cao_chi_tiet = "ke_hoach/bao_cao/mat_dot19_moi_mi.md; scratchpad/kiem_dot19b/ (log *.log); test_dot19/KET_QUA_A.md"
+
+[vong_6]
+id = "MAT-6.3"
+vong = 6
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (phoi_ghep 98, phoi_luoi 120, phoi_sinh 170 dòng (<= 300); hàm dài nhất phoi_sinh::sinh_tu_dau_vao 54; 0 unsafe/todo!/unwrap/expect ở mã sản xuất; không chỉ số đỉnh riêng nhân vật; phoi_o.rs vẫn nạp bằng #[path] trong phoi_do.rs, nên khai báo trong lib.rs)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot18 (ban chep 2026-12-12 10:23; scratchpad/kiem_dot18/ws)"
+ghi_chu = '''
+ĐỔI ĐỊNH NGHĨA mouthClose sang quy ước ARKit (2026-12-12, điều phối quyết): C_hd = s(clamp(C/ĵ,0,1)), s(x) = 2x − x², ĵ = √(j0² + (1−j0²)·jaw²), j0 = 0,05 (BoTron, bật mặc định). 
+ĐẠT vòng 6 (đợt 18; vòng 5 ĐẠT ở [vong_5]). CHẤM LẠI vì rig phim Close đổi nghĩa (phoi_ghep thêm dang_doi) và mí viết lại. Đo bằng bộ đếm RIÊNG (kiem18_phoi.rs + kiem16_do.inc: cặp cạnh–tam giác, giãn/lật tự viết; chỉ mượn chuan_bi), trước/sau hình sửa ở cùng điểm, 20 combo, qua BoTron.
+XUYÊN: 0 cặp THÊM sâu > 0,1 mm sau hình sửa ở MỌI nhóm điểm: LƯỚI (MOC ∪ {1/16,1/8,3/16,5/16,5/8,15/16})², điểm w < 0,125, điểm NGOÀI lưới + 48 ngẫu nhiên/combo: 0 cặp (sâu lớn nhất 0,001 mm); 0 điểm TỆ HƠN đầu vào (sâu > 0,1 và tăng). Combo 0 (há + ngậm môi: nay là jawOpen x mouthClose theo ARKit) và 18 (hàm + môi trái): 0 cặp ở mọi điểm. Núm đơn: hình sửa phối hợp đổi 0,000 mm. Khe jawOpen 1 + mouthClose 1: 0,360 trước = sau (<= 0,5). Tất định: sinh hai lần bit-giống (true).
+GIÃN: LƯỚI: combo 0 3,733x (<= 5x, có jawOpen), các combo há 2,114x (<= 5x), 15 combo không há <= 1,970x (<= 2x; combo 6: 1,965 -> 1,970 sau hình sửa, tăng 0,005 nhưng còn <= 2x); NGOÀI lưới: 3,722x / 1,978x. Ở w < 0,125 (điểm thấp; thừa hưởng núm đơn): combo 10 (cuộn hai môi) tối đa 2,375x (2 cạnh > 2x) và combo 19 (nhe răng) 2,449x (25 cạnh > 2x), tỉ số so núm đơn lớn nhất 1,000 và 1,007 -> do NÚM ĐƠN (eyeBlink 1,902x đã hạ từ 2,98x và hết vượt; MouthUpperUp/LowerDown 2,441x và MouthRollUpper 2,375x, RollLower 2,072x VẪN > 2x) chứ không do hình sửa phối hợp; ở w < 0,125 combo 4, 6, 14 nay <= 1,903x (đợt 17: 2,08-2,69x).
+LẬT (ngoài lời 6.3; chỉ in): hình sửa thêm vài tam giác lật so đầu vào: combo 6 +1 (0 -> 1), combo 19 +3 (0 -> 3), combo 10 +7 (229 -> 236 ở lưới); các combo còn lại 0.
+BỘ SINH: 22 hình (combo 6: 3, 10: 7, 19: 12; đợt 17: 43 hình) - sinh 13,5 / 14,2 s (hai lần; tác giả 14,5-25,2 s, do_mat 17 s; mốc cảnh báo 20 s: GHI, không vượt ở máy tôi). Lưới nghỉ 442 cặp cắt sẵn (tôi đếm cạnh–tam giác; 583 tam giác lót).
+Cập nhật tồn núm đơn giãn > 2x (đợt 17): eyeBlink 2,98x -> 1,90x (HẾT); UpperUp/LowerDown 2,44x và RollUpper 2,38x VẪN còn, RollLower 2,07x còn; do_mat: phoi_combo_truot 0/20, phoi_diem_te_hon 0, phoi_nut_don_doi_mm 0.
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-6.3: combo 20: 0 cặp tam giác da ngoài tự cắt THÊM so lưới nghỉ, sâu > 0,1 mm; combo 0 và 18 giữ TRƯỢT tới khi sửa tầng hàm-môi; cạnh giãn: tổ hợp CÓ jawOpen <= 5x, không há hàm <= 2x, chấm CẢ ở w trung gian; jawOpen=1 + mouthClose=1 khe <= 0,5 mm; sinh hình sửa > 20 s chỉ cảnh báo.
+'''
+ly_do = '''
+ĐẠT: 0 cặp > 0,1 mm ở mọi điểm, 0 điểm tệ hơn; giãn <= ngưỡng ở mọi điểm LƯỚI/NGOÀI (3,733x / <= 1,978x); w < 0,125 còn 2,375-2,449x do núm đơn; sinh 22 hình, 13,5-14,2 s.
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Núm đơn giãn > 2x còn lại: UpperUp/LowerDown 2,441x, RollUpper 2,375x, RollLower 2,072x (phim = game): không lời nào đặt trần; xin điều phối xác nhận (hoặc thêm trần cho núm đơn).''',
+  '''Hình sửa phối hợp thêm 1-7 tam giác lật ở combo 6, 10, 19 (ngoài lời).''',
+  '''Khai báo phoi_o.rs trong lib.rs (hiện #[path] trong phoi_do.rs).''',
+]
+diem_cho_nguoi_dung = [
+  '''Điểm tổ hợp w < 0,125 > 2x do núm đơn (UpperUp/LowerDown 2,44x, RollUpper 2,38x): chấp nhận cách đọc 'không tính phần kế thừa núm đơn' hay thêm trần cho núm đơn? (đợt 17 đã hỏi; eyeBlink đã hết)''',
+]
+lenh = '''Bản chép 2026-12-12 10:23 (scratchpad/kiem_dot18/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot18/b (kb.exe + cmd_c.rs), xuong-mat-vung/tests/kiem18_close.rs + kiem18_rang.rs, xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot18/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; lượt test chung scratchpad/test_dot18.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot18/d_phoi2.log, d_thap.log, d_phoi.log (cắt dở khi app khởi động lại); test_dot18/do_mat.log"
+
+[vong_5]
+id = "MAT-6.3"
+vong = 5
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (xuong-mat-khop/src: phoi_sinh 168, phoi_sua 208, phoi_do 209, phoi_o 103, phoi_luoi 120, phoi_trang 115, phoi_ghep 83, phoi_hop 101, phoi_khep 96, phoi_kieu 90 dòng (<= 300); hàm dài nhất 72 dòng (phoi_sua::sua_dang_combo_cap, <= 100); 0 unsafe/todo!/unwrap/expect ở mã sản xuất; lib.rs 49 dòng chỉ mod + pub use. Nhận xét: phoi_o.rs không khai báo trong lib.rs mà nạp bằng #[path = "phoi_o.rs"] mod phoi_o trong phoi_do.rs — chạy được, nhưng ẩn khỏi bản đồ mod của lib.rs; nên khai báo trong lib.rs)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot17 (ban chep 2026-12-12 06:16; scratchpad/kiem_dot17/ws)"
+ghi_chu = '''
+ĐẠT vòng 5 (đợt 17; vòng 4 TRƯỢT ở [vong_4]). Đo bằng bộ đếm RIÊNG (kiem17_phoi.rs + kiem16_do.inc: cặp cạnh-tam giác -> cặp tam giác, độ sâu = quãng đẩy nhỏ nhất, giãn, lật; không dùng do_vung/phoi_do/BoDoPhoi) trên lưới RỘNG HƠN đợt 16: (MOC ∪ {0,0625; 0,125; 0,1875; 0,3125; 0,625; 0,9375})² (gồm các điểm 0,0625; 0,1875; 0,3125; 0,9375 mà điều phối yêu cầu thêm) + 48 điểm ngẫu nhiên mỗi combo (hạt cố định theo combo), cả 20 combo; trước/sau (mọi hình sinh cùng lúc bằng sinh_nhieu). Số tác giả tái lập: phoi_that 1 passed (957 s lúc máy bận), 43 hình, sinh 17,7 s.
+XUYÊN: 0 cặp THÊM sâu > 0,1 mm sau hình sửa ở MỌI điểm và 20/20 combo (tổng 0); 0 điểm có thêm cặp so trước; 0 điểm TỆ HƠN đầu vào (sâu > 0,1 và tăng) — đợt 16 còn 5 điểm tệ hơn <= 0,024 mm; combo 6 và 14 không còn cặp 0,158-0,167. Combo 0 (há + ngậm môi) và 18 (hàm + môi trái), vốn giữ TRƯỢT tới khi sửa tầng hàm-môi: nay 0 cặp, giãn 3,733x (<= 5x) và 1,705x (<= 2x). Sâu lớn nhất sau sửa 0,046 (lưới) / 0,051 (ngoài lưới) mm (combo 4, đầu vào 0,129/0,126).
+GIÃN: (i) lưới MOC² (a, b >= 0,25): max sau 1,991x (<= 2x) ở 15 combo không há, 3,733x (<= 5x) combo 0, 2,114x các combo há; (ii) điểm ngoài lưới có a, b >= 0,125 (kể cả ngẫu nhiên): max 1,978x (<= 2x; đợt 16: 2,04-2,90x); (iii) ĐIỂM w < 0,125 (a hoặc b nhỏ; thêm 0, 1/32, 1/16, 3/32, 0,115 trong kiem17_thap.rs): combo 4, 6, 10, 14, 19 có giãn 2,476 / 2,352 / 2,077 / 2,688 / 2,374 (> 2x) — nhưng ở MỌI điểm vượt đó giãn = giãn của NÚM ĐƠN trội cùng w (tỉ số combo / núm đơn lớn nhất 1,000; 1,007 ở combo 19: 2,067 so 2,052). Nguyên nhân: núm đơn giãn > 2x vì chính hình dạng núm: eyeBlink 0,5/0,75/1: 1,91/2,44/2,98x; mouthUpperUp/LowerDown 1: 2,44x (0,75: 2,05x); mouthRollUpper 2,38x, RollLower 2,07x; jawOpen 2,11x (<= 5x). Các núm khác <= 1,80x. Điều đó đúng với w nhỏ của tổ hợp: hình sửa phối hợp có trọng số -> 0 khi một nhóm -> 0 nên combo hội tụ về núm đơn; tác giả tự nhận (eyeBlink đơn 2,98x, UpperUp/LowerDown 2,44x, RollUpper 2,37x). Đối chiếu lời: KHÔNG lời nào đặt trần giãn cho núm đơn mí/môi (5.7 chỉ jaw*: jawL/R 1,353x, jawF 1,181x <= 2x; jawOpen 2,114x <= 5x; 5.2/5.6 không có), 7.2 chấm "game không tệ hơn phim" (bằng nhau). Lời 6.3 chấm tổ hợp trên lưới w trung gian của TỔ HỢP; điểm hội tụ về một núm đơn không do hình sửa phối hợp sinh ra (không thể giảm mà không đổi núm đơn, bị cấm). Nhận định: không coi là vi phạm 6.3; GHI TỒN số đã đo; điều phối nên xác nhận cách đọc này (xem diem_cho_nguoi_dung).
+KHÁC: khe jawOpen 1 + mouthClose 1: 0,360 mm trước = sau (<= 0,5). NÚM ĐƠN: 52 núm x 10 mức w: hình sửa phối hợp đổi 0,000000000 mm. TẤT ĐỊNH: hai lần sinh bit-giống (cả bộ đếm tác giả và của tôi). GƯƠNG: 1<->2 và 5<->7 giống hệt (0 hình); 4<->6: 11 / 8 hình, giãn 2,476 / 2,352 ở điểm w < 0,125 (đầu vào không đối xứng: sâu trước 0,129 / 0,184 mm do lưới tam giác không soi gương hoàn toàn) — ghi số. Số hình: 43 (11 + 8 + 7 + 5 + 12; đợt 16: 37). SINH: 18,4 / 16,7 s (hai lần của tôi), 17,7 s (phoi_that: chuẩn bị 7,0 + sinh 10,7), 24,7 s khi chạy trong do_mat (máy bận) — ngưỡng 20 s CHỈ CẢNH BÁO theo lời (ghi: do_mat 24,7 s vượt 20 s, máy bận; không loại). TRỘN: BoTron 8 vùng + 43 hình: 400 khung 6 núm ngẫu nhiên trung vị 0,045 / p95 0,074 / max 0,114 ms; 52 núm dày ngẫu nhiên 0,185 / 0,216 / 0,233 ms; 14 núm mắt w = 1: 0,098 / 0,117 / 0,155 ms (<< 1,5).
+'''
+tieu_chi = '''
+04_mat.md dòng MAT-6.3: combo 20: 0 cặp tam giác da ngoài tự cắt THÊM so lưới nghỉ, sâu > 0,1 mm; combo 0 và 18 giữ TRƯỢT tới khi sửa tầng hàm-môi; cạnh giãn: tổ hợp CÓ jawOpen <= 5x, không há hàm <= 2x, chấm CẢ ở w trung gian; jawOpen=1 + mouthClose=1 khe <= 0,5 mm; sinh hình sửa > 20 s chỉ cảnh báo.
+'''
+ly_do = '''
+ĐẠT: 0 cặp > 0,1 mm ở mọi điểm (lưới dày + ngoài lưới + ngẫu nhiên, 20 combo), 0 điểm tệ hơn; giãn <= ngưỡng ở mọi điểm có a, b >= 0,125 (1,991x / 3,733x); ở w < 0,125 giãn > 2x của 5 combo bằng chính giãn núm đơn (eyeBlink 2,98x...), không lời đặt trần cho núm đơn -> ghi tồn, xin điều phối xác nhận; núm đơn không đổi; tất định.
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Chốt cách đọc: điểm tổ hợp w < 0,125 hội tụ về núm đơn (eyeBlink 2,98x ở w = 1, UpperUp/LowerDown 2,44x, Roll 2,07-2,38x) có thuộc trần 2x của 6.3 không; nếu có thì phải giảm giãn của chính núm đơn ở vùng tương ứng (5.2/5.6) rồi mới ép được.''',
+  '''Sinh hình sửa 16,7-24,7 s (cảnh báo > 20 s khi máy bận); phoi_o.rs nạp bằng #[path]: khai báo trong lib.rs.''',
+  '''Hình sửa combo 4 và 6 (gương) không đối xứng (11 / 8 hình): do lưới tam giác không soi gương hoàn toàn; không phải lỗi lời.''',
+]
+diem_cho_nguoi_dung = [
+  '''Điểm tổ hợp w < 0,125 > 2x do núm đơn (eyeBlink 2,98x...): chấp nhận cách đọc "không tính phần kế thừa núm đơn" hay thêm trần cho núm đơn?''',
+]
+lenh = '''Bản chép 2026-12-12 06:16 (scratchpad/kiem_dot17/ws = xuong/crates hiện tại + mã đo riêng); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot17/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng đợt 17: kiem_dot17/b (kb.exe: hh.rs hình học riêng — khoảng cách điểm–tam giác Ericson, dấu chẵn lẻ 3 tia, cắt đoạn–tam giác Möller, khe cột 1 mm; lệnh xuyen/khe/dada/tong/nhin/xau; env NGAU/NN/SEED/NHO/NGHIA/SC); xuong-mat-khop/tests/kiem17_phoi.rs (bộ đếm cặp cạnh–tam giác riêng kiem16_do.inc; lưới MOC ∪ {1/16,1/8,3/16,5/16,5/8,15/16} + 48 điểm ngẫu nhiên mỗi combo + giãn núm đơn 52 núm × 8 mức + trộn xấu nhất), kiem17_thap.rs (điểm w < 0,125), kiem16_nuong.rs (7.2), xuong-mat-song/tests/kiem16_viseme.rs, xuong-mat-vung/tests/kiem12_a/b, kiem13_ma, kiem15_c/go, kiem16_f. Log scratchpad/kiem_dot17/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot17/t_phoi17.log, t4_thap.log, t_phoi_tg.log"
+
+[vong_4]
+id = "MAT-6.3"
+vong = 4
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = '''dat (phoi_sinh.rs 135, phoi_kieu.rs 91, phoi_hop.rs 102 dòng; sinh_tu_dau_vao 49 dòng; 0 unwrap/expect ngoài test; khong_te_hon/cho_combo có doc)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot16 (ban chep 2026-12-12 00:27; scratchpad/kiem_dot16/ws)"
+ghi_chu = '''
+TRƯỢT vòng 4 (đợt 16) — chỉ ở điểm NGOÀI lưới; lưới lời MOC² ĐẠT 20/20. Đo bằng bộ đếm riêng (kiem16_phoi.rs: cặp cạnh–tam giác → cặp tam giác, độ sâu = quãng đẩy nhỏ nhất, giãn, lật; 64 điểm w/combo: MOC² + ngoài lưới {0,125; 0,375; 0,625; 0,875} + lai; mọi hình sinh cùng lúc bằng sinh_nhieu; ngưỡng giãn theo combo canh_gian_toi_da). LƯỚI MOC² (khớp từng số với tác giả): 0 cặp thêm > 0,1 mm ở cả 20 combo (combo 4: 1 cặp 0,141 → 0; combo 6: 3 cặp 0,154 → 0; combo 14: 2 cặp 0,142 → 0); giãn max theo combo: 0 (có jawOpen, ≤ 5×) 3,733; 1/2/3/8/9 (há) 2,07–2,11; không há (≤ 2×): 4 1,856; 6 1,914; 10 1,934; 14 1,846; 19 1,824, còn lại 1,24–1,80; khe jawOpen 1 + Close 1: 0,360 mm (≤ 0,5); 37 hình (4: 8, 6: 10, 10: 6, 14: 4, 19: 9, còn lại 0); combo 0, 1, 2, 3, 8, 9 không còn hình; không có hình jawOpen_mouthClose. NÚM ĐƠN: 52 núm × 10 mức w (0,125…1, 0,01, 0,99): hình phối hợp đổi 0,000000000 mm. Tất định: hai lần sinh bit-giống. GƯƠNG 1↔2 và 5↔7 giống hệt (0 hình, cùng số); 4↔6: giãn 2,451/2,450 (điểm ngoài lưới), hình 8/10 và xuyên sau 0/1 (khác nhau vì chính eyeBlinkRight có cặp 0,141 mm; 5.2 tồn). ĐIỂM NGOÀI LƯỚI (lời: "chấm CẢ ở w trung gian, dày quanh cực trị"; điều phối giao quét): (i) giãn > 2× ở 5 combo không há hàm: 4 2,451 (9 cạnh), 6 2,450 (8), 10 2,035 (2), 14 2,896 (31), 19 2,373 (25) — trước sửa 3,0–4,1×; (ii) cặp > 0,1 mm: combo 6 còn 1 cặp 0,167 mm tại (1,000; 0,125), combo 14 còn 3 cặp 0,158 mm. TRẢ LỜI CÂU "luật nhận nới": luật mới (khong_te_hon: độ sâu điểm ≤ max(cũ; 0,1) + khe tách tach_ty_le × cạnh trung vị) KHÔNG làm tệ điểm lưới MOC² nào (0 điểm tệ hơn sau hình sửa, 0 cặp mới), NHƯNG cho phép tệ hơn ở điểm ngoài lưới: 5 điểm (combo 6 tại (1; 0,125): 0,143 → 0,167 mm; combo 14: 0,127 → 0,131, 0,141 → 0,158, 0,125 → 0,137, 0,138 → 0,151), mọi điểm đã > 0,1 mm từ đầu vào (cặp của chính eyeBlinkRight), tăng ≤ 0,024 mm. Tại 2 điểm số cặp > 0,1 mm tăng (vd combo 14 tổng 2 → 3 cặp). Không điểm lưới MOC² nào xấu đi. THỜI GIAN SINH: 20,1 s và 18,8 s (hai lần; tác giả 15,4 s; ngưỡng cảnh báo 20 s — chỉ ghi, một lần chạm 20,1 s đo trên máy dùng chung). TRỘN: BoTron 8 vùng + 37 hình, 400 khung 6 núm: trung vị 0,041 / p95 0,065 ms; mặt thật 9 nguồn (tron_that, 300 khung): trung vị 0,204 / p95 0,564 ms (≤ 1,5). Lật (chỉ ghi): combo 10 lật 229 → 235 (Roll quay quanh mép, thuộc 5.6), combo 19 lật 0 → 2. Hình học quét khớp bộ đếm tác giả ở lưới (cùng số).
+'''
+tieu_chi = '''
+04_mat.md MAT-6.3: combo 20: 0 cặp THÊM > 0,1 mm; giãn ≤ 5× (có jawOpen) / ≤ 2× (không há hàm); chấm CẢ ở w trung gian (lấy mẫu trung gian, dày quanh cực trị); khe jawOpen 1 + mouthClose 1 ≤ 0,5; sinh > 20 s chỉ cảnh báo.
+'''
+ly_do = '''
+TRƯỢT vì điểm ngoài lưới MOC² (5 combo giãn 2,04–2,90× > 2×; combo 6 và 14 còn cặp 0,158–0,167 mm) — nếu điều phối chốt "chỉ chấm lưới MOC²" thì ĐẠT 20/20.
+'''
+diem_chan = [
+  '''Điểm ngoài lưới: combo 4, 6, 10, 14, 19 giãn > 2× (2,04–2,90×); combo 6 và 14 còn cặp > 0,1 mm (0,167 và 0,158 mm).''',
+]
+diem_nen_sua = [
+  '''Thêm điểm trung gian (0,125…) vào lưới sinh hoặc làm mượt kích hoạt để giữa mốc không phục hồi; hoặc ràng chặt khong_te_hon: điểm có cặp > 0,1 thì độ sâu không được tăng (bien_mm = 0 khi cu.sau_them_mm > sau_cham).''',
+]
+diem_cho_nguoi_dung = [
+  '''Lưới chấm 6.3 chỉ MOC² ({0,25; 0,5; 0,75; 1}²) hay cả điểm ngoài mốc? Nếu chỉ MOC² thì 6.3 ĐẠT 20/20 ngay (đã đo).''',
+]
+lenh = '''Bản chép 2026-12-12 00:27 (scratchpad/kiem_dot16/ws = ws đợt 15 + crate xuong-mat* hiện tại); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture (K15_TUYET=1 = xuyên tuyệt đối). Mã đo riêng đợt 16: xuong-mat-khop/tests/kiem16_phoi.rs (+ kiem16_do.inc: bộ đếm cặp cắt cạnh–tam giác + độ sâu cặp tam giác + giãn + lật tự viết; quét 64 điểm w/combo gồm lưới MOC² và ngoài lưới 0,125…0,875), kiem16_nuong.rs (7.2), xuong-mat-song/tests/kiem16_viseme.rs (8.3, khe riêng Ctx::khe), xuong-mat-vung/tests/kiem16_f.rs (Funnel × Pucker/Roll); tái dùng kiem12_a/b, kiem13_ma, kiem15_c/go. Log scratchpad/kiem_dot16/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot16/k16_khop2.log, a_tac_gia_khop.log"
+
+[vong_3]
+id = "MAT-6.3"
+vong = 3
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = '''Chưa kiểm độc lập vòng này; số tác giả/lượt test chung.'''
+ngay = "2026-12-11"
+nguoi_kiem = "dot15 (cập nhật giấy tờ từ lượt test chung; KHÔNG đo lại)"
+ghi_chu = '''
+TRƯỢT. Số lượt test chung đợt 15 (chưa kiểm độc lập vòng này): phoi_that trượt 1/20 combo: combo 6 "nhắm + nhìn xuống phải" (13 cặp, 3 > 0,1 mm, sâu 0,154 mm, giãn 4,22×, 0 hình sửa; đối xứng của combo 4 đã đạt nhưng không có hình sửa). Combo 0 và 18 nay ĐẠT (0 cặp, giãn 1,82/1,71). Sinh hình sửa 55,4 s + 4,7 s chuẩn bị (CẢNH BÁO > 20 s; tổng 60,0 s, 38 hình sửa phối hợp). Giãn 4,22× ở combo 6 là ca không há hàm (ngưỡng 2×) nên vẫn trượt.
+'''
+tieu_chi = '''
+04_mat.md MAT-6.3 (combo 20: xuyên THÊM > 0,1 mm = 0; giãn ≤ 2× (có há hàm ≤ 5×); sinh ≤ 20 s cảnh báo).
+'''
+ly_do = '''
+TRƯỢT theo số lượt test chung 2026-12-11 (scratchpad/test_dot15/KET_QUA.md): 19/20.
+'''
+diem_chan = [
+  '''Combo 6 (nhắm + nhìn xuống phải): 13 cặp, giãn 4,22×, 0 hình sửa.''',
+]
+diem_nen_sua = [
+  '''Sinh hình sửa phối hợp cho combo 6 (đối xứng combo 4).''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-11 23:05 (scratchpad/kiem_dot15/ws trên nền ws đợt 14 + crate xuong-mat* hiện tại); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng: xuong-mat-vung/tests/kiem15_go.rs (gỡ cài), kiem15_c.rs (C1, giãn, khe), kiem12_a.rs/kiem12_b.rs (bộ đếm cặp cap_cat riêng, K15_TUYET=1 = tuyệt đối), kiem13_ma.rs (má); log scratchpad/kiem_dot15/*.log.'''
+bao_cao_chi_tiet = "scratchpad/test_dot15/KET_QUA.md"
+
+[vong_2]
+id = "MAT-6.3"
+vong = 2
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "Chưa kiểm độc lập vòng này; số tác giả/lượt test chung."
+ngay = "2026-12-11"
+nguoi_kiem = "dot13 (cập nhật giấy tờ từ lượt test chung; KHÔNG đo lại)"
+ghi_chu = "TRƯỢT. Số tác giả/lượt test chung, chưa kiểm độc lập vòng này: phoi_that 18/20 combo; combo 0 (há + ngậm môi): sau 24 cặp, sâu 0,083 mm, giãn 3,01x, 156 cạnh > 2x, khe 0,219; combo 18 (hàm + môi sang trái): xuyên 0,717 mm, 105 cặp, giãn 1,95x (kế thừa vùng hàm); sinh 53 hình mất 56,3 s (cảnh báo > 20 s; 52,4 s + 4,0 s chuẩn bị); nhóm còn lại 0 cặp, giãn 1,24–1,92x."
+tieu_chi = "04_mat.md dòng MAT-6.3 (combo 20: xuyên THÊM > 0,1 mm = 0, giãn <= 2x theo lưới w; sinh <= 20 s cảnh báo)."
+ly_do = "TRƯỢT theo số tác giả (lượt test chung đợt 13, scratchpad/test_dot13/xuong-mat-khop.log): 18/20; combo 0 giãn 3,01x (> 2x) và combo 18 xuyên 0,717 mm (> 0,1), cả hai kế thừa vùng hàm–môi; chờ quyết định gỡ cặp môi cài sẵn. Chưa kiểm độc lập vòng này."
+diem_chan = [
+  "Combo 0 giãn 3,01x (156 cạnh > 2x) và combo 18 xuyên 0,717 mm.",
+]
+diem_nen_sua = [
+  "Thời gian sinh 56,3 s (> 20 s): chỉ cảnh báo.",
+]
+diem_cho_nguoi_dung = [
+  "Quyết gỡ cặp môi cài sẵn (xem mat.md).",
+]
+lenh = "Không chạy; lấy từ scratchpad/test_dot13/KET_QUA.md."
+bao_cao_chi_tiet = "scratchpad/test_dot13/KET_QUA.md"
+
+[vong_1]
+id = "MAT-6.3"
+vong = 1
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-11"
+ghi_chu = "TRƯỢT theo lời hiện tại (0 cặp tam giác da ngoài tự cắt TUYỆT ĐỐI): lưới nghỉ đã có 583 cặp nên 20/20 combo có ≥ 442 cặp; không đạt được dù hình sửa thế nào. Nếu dùng cách (ii) (cặp THÊM so lưới nghỉ, sâu > 0,1 mm, bỏ tam giác lót khuất) thì 18/20 đạt, vẫn TRƯỢT 2/20 (combo 0 há+ngậm môi: 23 cặp / 0,552 mm; combo 18 hàm+môi sang trái: 34 cặp / 0,640 mm / giãn 2,38×). Ba câu cách chấm chờ điều phối (mục 0 mat.md). Bộ đếm của tôi tự viết, tái lập đúng số tác giả."
+tieu_chi = "Theo 04_mat.md dòng MAT-6.3, đúng lời hiện tại, không nới: combo 20: 0 cặp tam giác da ngoài tự cắt; cạnh giãn ≤ 2×; jawOpen=1 + mouthClose=1 khe môi ≤ 0,5 mm. Ngoài tiêu chí (đo thêm): hệ số trung gian, một núm bật, co giãn đầu ×0,8/×1,25, tất định, thời gian sinh."
+ly_do = """
+KẾT LUẬN: TRƯỢT theo lời hiện tại; theo cách đếm (ii) vẫn trượt 2/20. Đo bằng mã riêng `scratchpad/kiem_dot8/ws/crates/xuong-mat-khop/tests/kiem8.rs` trên BẢN CHÉP các crate (chép đầu đợt 8). Bộ đếm cặp cắt TỰ VIẾT, không dùng `phoi_do` hay `do_vung`: đoạn–tam giác bằng tích hỗn hợp f64 (cạnh nào của tam giác này xuyên tam giác kia, tính cả chạm biên), băm lưới ô = 2 × cạnh trung vị (5,364 mm), luồng song song; độ sâu D1 = lấn mặt phẳng nhỏ hơn của hai chiều (cùng định nghĩa tác giả, viết lại) và D2 = cạnh xuyên sâu nhất (đầu ngắn hơn). Mã dựng 8 vùng + sinh 12 hình sửa dùng chính mã sản xuất như `phoi_that`.
+
+(1) LƯỚI NGHỈ: 583 cặp cắt tuyệt đối, ĐÚNG số tác giả; 51 806 tam giác da; 583 tam giác lót khuất (đúng); cả 583 cặp đều là tam giác KHÔNG khuất (không cặp nào chạm lót), 141 cặp quanh miệng (< 30 mm tâm miệng), 0 quanh mắt, 442 chỗ khác. Vì vậy cách (i) "0 cặp tuyệt đối" không đạt được ở BẤT KỲ dáng nào còn mang lưới nghỉ: ở combo sạch nhất vẫn 442–583 cặp. Lời tiêu chuẩn hiện tại (chưa sửa) = TRƯỢT 20/20 combo, đúng bảng phoi_that (trước/sau 583…).
+
+(2) w = 1, sau hình sửa phối hợp (số tôi đo | tác giả): combo 0 há+ngậm môi: cặp tuyệt đối 584, thêm 47, sâu>0,1 23, D1 0,552 mm (D2 0,551), giãn 1,92× (0 cạnh > 2×), khe 0,477 mm | cùng số; chưa sửa: 0 cặp thêm, giãn 3,63× (176 cạnh > 2×), khe 0,487. Combo 18 hàm+môi trái: thêm 50, >0,1 34, D1 0,640 (D2 0,648), giãn 2,38× (5 cạnh > 2×), lật 92; chưa sửa 195/149/0,863, giãn 5,81×. 18 combo còn lại: 0 cặp thêm, giãn ≤ 1,90× (lớn nhất combo 4: 1,90; combo 1,2,3,8,9: 1,85). Tam giác lật sau sửa: 79–85 ở combo há (1,2,3,8,9), 225 ở cuộn môi: ĐÚNG số tác giả. Tập cạnh giãn đo: cạnh của MỌI tam giác da (77 732 cạnh, gồm cạnh lót khuất); chỉ cạnh nhìn thấy (76 890) cho cùng max/đếm. Hình sửa phối hợp đổi núm đơn: 0,000 mm (jawOpen, MouthClose... từng núm ở w = 1; kích = tích nên 0).
+
+(3) "DA NGOÀI" của tác giả = tam giác nhóm `LoaiBe::Da` mà cả 3 đỉnh thuộc mảnh da (51 806 / 71 980 tam giác lưới; 263 tam giác nối giữa mảnh khác nhau bị bỏ ra; mắt 2 816, răng 15 976, lưỡi 1 119 không tính). Không loại thêm lót khuất khỏi cách (i). Bỏ 263 tam giác nối là chỗ DUY NHẤT có thể gọi là "loại hơi quá tay" nhưng chúng không phải da ngoài; không đổi kết luận.
+
+(4) TRUNG GIAN (kích = tích min(w/mốc,1); chỉ tôi đo, ngoài tiêu chí): một núm bật: hình sửa đổi 0,000 mm (đúng). 0,5 / 0,5 và 0,75 / 0,75: hình sửa không gây cặp thêm > 0,1 mm mới ở combo nào (combo 18: 70→34 và 117→44 cặp; còn dư vì lưới thô bản thân đã hỏng), nhưng giãn cạnh KHÔNG ≤ 2×: combo 1,2,3,8,9: 5,85× ở 0,5 / 0,5 (không sửa 10,23×) và 4,99× ở 0,75 / 0,75; núm đầu 1 + còn lại 0,5: 10,69× (không sửa 19,53×; jawOpen MỘT MÌNH ở w = 1 đã 19,53× — lỗi của vùng hàm/môi MAT-5.7, hình sửa phối hợp chỉ dọn khi cả hai núm = mốc). Combo 0 (há + ngậm) ở 0,5 / 0,5: khe 10,90 mm, 0,75 / 0,75: 8,17; sửa vừa đủ kích 0,25 / 0,56 nên gần như không đổi (giãn 5,48 → 5,48). Tam giác lật có thể TĂNG nhẹ ở (1; 0,5) (58 → 61–62 ở combo há; 36 → 39 ở combo 0). Combo 18: hàm trái MỘT MÌNH w = 1 đã 148 cặp thêm > 0,1 mm (vùng hàm).
+
+(4b) TẤT ĐỊNH: hash FNV tất cả delta 12 hình sửa 68919088c9c9cba1 ở hai lần sinh cùng tiến trình và ở hai tiến trình khác (lần 1 và lần chạy lại); ×0,8: 0358d256bdd0939d; ×1,25: fc02f39866bfe490 (mỗi cỡ cũng tất định).
+
+(5) BẤT BIẾN CO GIÃN (đầu quanh tâm, ngưỡng tuyệt đối 0,1 mm / 0,5 mm giữ nguyên): ×0,8: cặp thêm > 0,1: combo 0 = 14 (0,384 mm), combo 18 = 32 (0,435), giãn combo 18 = 3,38× (17 cạnh > 2×), khe combo 0 = 1,063 mm (VƯỢT 0,5); ×1,25: combo 0 = 20 cặp (0,263), khe 0,625; combo 18 = 141 cặp (0,733), giãn 3,27×; ở cả hai cỡ vẫn đúng 2/20 trượt theo (ii) và combo 0 hỏng khe. Tức hình sửa của combo 0 đạt khe ≤ 0,5 CHỈ ở cỡ đo (0,477 sát ngưỡng), không bền theo cỡ đầu.
+
+(6) THỜI GIAN: sinh 12 hình sửa 13,3 – 13,9 s (tác giả 12,87; 4 lần của tôi: 13,29 / 13,91 / 13,43 / 13,83) (một luồng; phần lớn là đo cặp cắt của bộ sinh, 25 vòng ngoài). `04_mat.md` KHÔNG có ngân sách thời gian cho MAT-6.3 (chỉ MAT-6.1 ≤ 10 s cho khớp L3, MAT-7.1 ≤ 1,5 ms/khung); đây là công đoạn dựng một lần, ngoài khung hình. Không kết luận được 13 s là "nhanh hay chậm" vì không có ngân sách: ghi để điều phối quyết có cần ngân sách (MAT-6.1 10 s là lân cận gần nhất; sinh 12 hình sửa mất > 10 s).
+
+(7) TEST SẴN CÓ chạy lại trên bản chép (bản chép = bản gốc lúc chép): `phoi_that` ĐỎ (assert 0 cặp tuyệt đối, đúng lời; in 20/20 trượt, 2/20 theo cách thêm), in ra đúng số tác giả (lưới nghỉ 583; combo 0 sau: 584 / 47 / 23 / 0,552 / 1,92× / khe 0,477; combo 18: 492 / 50 / 34 / 0,640 / 2,38×; dựng 8 vùng 734 ms; 12 hình sửa 12,87 s; so phoi_khep: khe 0,567). Chất lượng: xem chat_luong.
+
+chat_luong = ĐẠT: phoi_*.rs: phoi_do 186, phoi_sua 153, phoi_khep 96, phoi_hop 93, phoi_ghep 69, phoi_kieu 75 dòng (≤ 300); tests/phoi_that.rs 229; hàm dài nhất < 40; lib.rs chỉ mod + pub use (kèm một `#[cfg(test)] mod`); 0 unsafe / todo! / unimplemented! / unwrap / expect / panic! ngoài khối test trong phoi_*.rs; không hằng/chỉ số đỉnh riêng nhân vật (mọi độ dài tính theo cạnh trung vị; hằng TREN 0,5 / SO_VONG_LAN 400 / 0,05 / 4,0 là tham số thuật toán).
+
+"""
+diem_chan = [
+  "Lời MAT-6.3 hiện tại ('0 cặp tam giác da ngoài tự cắt', tuyệt đối) không đạt được: lưới nghỉ đã có 583 cặp cắt (141 quanh miệng). Cần điều phối chốt cách chấm (câu 1 mục 0 mat.md); với cách (ii) vẫn trượt combo 0 (23 cặp / 0,552 mm) và combo 18 (34 cặp / 0,640 mm, giãn 2,38×).",
+]
+diem_nen_sua = [
+  "Combo 0 và 18 hỏng ở tầng vùng (jawOpen một mình giãn 19,5× ở khe môi; jawLeft một mình 148 cặp > 0,1 mm), không phải ở hình sửa phối hợp: nên sửa ở vùng hàm/môi, hoặc ghi tồn (câu hỏi cho điều phối).",
+  "Hình sửa combo 0 đạt khe 0,477 mm sát ngưỡng và hỏng khi đổi cỡ đầu ×0,8 (khe 1,063) / ×1,25 (0,625); hình sửa combo 18 hỏng giãn ở ×0,8/×1,25.",
+  "Hình sửa kích = tích nên ở hệ số trung gian (0,5 / 0,75) vẫn giãn 5–10× (combo há) và khe combo 0 hở 8–11 mm: nếu 'đạt ở mọi w' là yêu cầu thì cần đường gãy theo mốc như Close của MAT-5.6.",
+  "Thời gian sinh 13 s: chưa có ngân sách trong kế hoạch; sinh hình sửa là công đoạn một lần; đo cặp cắt 25 vòng ngoài là chỗ tốn.",
+  "`phoi_that` nên in thêm hai bảng (i)/(ii) và chỉ assert theo cách điều phối chốt.",
+]
+diem_cho_nguoi_dung = [
+  "MAT-6.3 chấm cặp cắt thế nào: (i) tuyệt đối (không đạt được, lưới nghỉ 583), (ii) THÊM so lưới nghỉ sâu > 0,1 mm bỏ lót khuất (18/20 đạt), hay (iii) chỉ trong vùng hình sửa chạm tới?",
+  "Combo 0 (há + ngậm môi) và combo 18 (hàm + môi trái): ghi TỒN hay sửa ở tầng vùng (hàm/môi)?",
+  "Giãn ≤ 2× chỉ ở w = 1 (đúng lời) hay cả hệ số trung gian?",
+]
+lenh = [
+  "cd scratchpad/kiem_dot8/ws && CARGO_TARGET_DIR=../../kiem_dot7/tgt XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-khop --offline --release --test kiem8 -- --nocapture   (SC=0.8 | 1.25 co giãn đầu)",
+  "cargo test -p xuong-mat-khop --offline --release --test phoi_that -- --nocapture   (đỏ đúng lời)",
+  "log: scratchpad/kiem_dot8/phoi_that.log, k8_1.log, k8_1.0.log, k8_0.8.log, k8_1.25.log",
+]
+
+[vong_1.so_do]
+luoi_nghi = "583 cặp cắt tuyệt đối (141 quanh miệng), 583 lót khuất; đúng tác giả"
+cach_i_tuyet_doi = "TRƯỢT 20/20 (≥ 442 cặp mỗi combo)"
+cach_ii_them = "18/20 đạt; combo 0: 47 cặp thêm, 23 > 0,1, D1 0,552 mm, giãn 1,92, khe 0,477; combo 18: 50 / 34 / 0,640 mm / giãn 2,38 (đúng tác giả)"
+gian_toi_da_sau_sua = "2,38× (combo 18); 18 combo còn lại ≤ 1,90×"
+tat_dinh = "hash 68919088c9c9cba1 hai lần/hai tiến trình"
+co_gian_08 = "combo 0 khe 1,063 mm, 14 cặp > 0,1 (0,384); combo 18 32 cặp, giãn 3,38"
+co_gian_125 = "combo 0 khe 0,625 mm, 20 cặp (0,263); combo 18 141 cặp (0,733), giãn 3,27"
+trung_gian = "một núm: sửa 0,000 mm; 0,5/0,5: giãn 5,85× (combo há), khe combo 0 10,9 mm"
+thoi_gian = "sinh 12 hình sửa 13,3–13,9 s; không có ngân sách trong kế hoạch"

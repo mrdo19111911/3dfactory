@@ -1,0 +1,37 @@
+id = "XUAT-1.5"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-glb/src/thua.rs (199 dòng)", "crates/xuong-glb/tests/thua.rs (198 dòng)"]
+chat_luong = "thua.rs 199 dòng, hàm dài nhất < 40 dòng, không unwrap/panic trên dữ liệu vào; doc_nen nay kiểm trần (2^26 khi không view) hoặc kiểm cỡ view bằng checked_mul TRƯỚC khi cấp phát, không còn try_reserve theo số khai. Còn một điểm yếu nhỏ: trần 2^26 vẫn cho cấp phát 805 MB từ file vài trăm byte (hằng số, không theo số khai)."
+lenh = [
+  'bash cargo_xh.sh test --offline -p xuong-glb (log: tests/thua.rs ok, 15 unit ok)',
+  'target/debug/xuong-kiem.exe cong --muc XUAT-1.5',
+  'crate nháp S\kiem_dot\fuzz_glb: bin thua (cargo build --release --offline; ./target/release/thua.exe) - bộ đếm cấp phát, từ chối > 12 GB',
+]
+ly_do = """VÒNG 2 = kiểm bản vá thua.rs sau lỗi vòng 1 (count = u32::MAX chiếm ~49 GB). Ba tiêu chuẩn của 07 đã đạt ở vòng 1 (khứ hồi 1200 mảng khớp bit, crate gltf đọc giống hệt, cỡ ≤ n_khác0×16+64) và test của tác giả vẫn xanh. Vòng 2 tự thử 9 giá trị count/sparse.count (u32::MAX, 2^32, 2^40, u64::MAX, i64::MAX, 2^26+1, 1e19 số thực, -1, chuỗi) trên 5 nhóm: nền không view (A), nền có view 12 byte (B), thưa + view (C), sparse.count khổng lồ (D), byteOffset khổng lồ nền và indices (E): TẤT CẢ trả Err ngay, 0,0 ms, 0,0 MB đỉnh bộ nhớ, 0 panic. Cấp phát trước khi kiểm: không còn. Ca biên: count = 2^26 → Ok, 223 ms, 805,3 MB; 2^24 → 52 ms, 201 MB; 2^20 → 3 ms, 12,6 MB (accessor không view cần mảng đặc, nên đây là chi phí bản chất, bị chặn bởi hằng số). Kết luận: lỗi vòng 1 đã sửa."""
+loi_chan = []
+loi_khong_chan = [
+  "Trần TRAN_DEM_KHONG_NEN = 2^26 vẫn cấp phát 805 MB cho một accessor thưa không view khai count=2^26 trong file ~300 byte (223 ms). Nên hạ trần (ví dụ 2^22 = 50 MB) hoặc cho tham số người gọi; hiện bị kiem.rs của bộ đọc doc/ chặn ở 2^24 (201 MB) nhưng thua_thanh_dac dùng độc lập vẫn 2^26.",
+  "Quyết định 0 phần tử khác 0 → Err (ghi chú vòng 1) giữ nguyên, không đổi.",
+]
+ghi_chu = [
+  "Vòng 1 (2026-12-10, dat): 1200 ca khứ hồi 0 sai bit, gltf crate 0/1200 sai, BIN ≤ 16 B/phần tử, 6000 ca fuzz 0 panic; nêu NÊN SỬA count u32::MAX ~49 GB RAM. Vòng 2 xác nhận đã vá.",
+  "Cổng xuong-kiem cong --muc XUAT-1.5: 1 ĐẠT (3,44 s).",
+  "Tệp nháp: C:/Users/Ryzen/AppData/Local/Temp/claude/s/607002077361/scratchpad/kiem_dot/fuzz_glb/src/bin/thua.rs",
+]
+
+[so_do]
+test_tac_gia_unittests_xuong_glb = "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+cong_xuat_1_5 = "1 ĐẠT, 0 TRƯỢT (3.44 s)"
+count_u32max_A_khong_view = "Err QuaLon 'count 4294967295 > trần 67108864', 0.0 ms, 0.0 MB"
+count_u32max_B_co_view = "Err 'nền cần 4294967295 phần tử bước 12 từ 0, view có 36 byte', 0.0 ms, 0.0 MB"
+count_u64max_tat_ca_nhom = "Err, 0.0 ms, 0.0 MB (A, B, C); sparse.count u64::MAX (D) Err 'phải trong 1..=3'"
+byteOffset_u64max = "Err (E nền và E indices), 0.0 MB"
+so_ca_count_lon_thu = 45
+so_ca_panic = 0
+ca_bien_2_26 = "Ok len=67108864, 223.4 ms, 805.3 MB"
+ca_bien_2_24 = "Ok, 52.4 ms, 201.3 MB"
+ca_bien_2_20 = "Ok, 3.1 ms, 12.6 MB"
+xuong_kiem_co = "0 lỗi, 1 cảnh báo (src/kieu.rs 202 dòng > 200 — không thuộc thua.rs)"

@@ -1,0 +1,163 @@
+id = "MAT-8.3"
+vong = 5
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (am_vi.rs/viseme.rs không đổi lần này.)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot19 (ban chep 2026-12-12 13:00; scratchpad/kiem_dot19b/ws)"
+ghi_chu = '''
+ĐẠT vòng 5 (đợt 19; vòng 4 ở [vong_4]). CHẤM LẠI vì vùng hàm đổi và hình sửa khép môi mới. Chạy lại kiem16_viseme + viseme_that + dong_phat_that + nhin_theo_that (xuong-mat-song, bản chép 13:00, 4 file, test-threads=1): xanh (1 + 1 + 2 + 1 passed).
+(1) 15 viseme: không viseme nào không lái được (< 1 mm): []; lật vùng tuyệt đối 0/15 (đợt 18: 0/15); lật HƠN jawOpen cùng mức ở w = 1: []; 21 mức x 15 viseme = 315 ca: 0 ca lật hơn jawOpen; chuỗi 91 khung: 0.
+(2) PP/BB/MM: khe PP w = 1 0,289 mm (<= 0,5; theo luật bỏ cột và mọi cột cùng 0,289 tại cột 11; 0 cột > 0,3); w = 0,75: 0,431; 0,5: 0,648; 0,25: 0,871 (khe tăng khi w giảm như thiết kế); P, B, M -> PP: lệch TrongNut 0,000000, jaw 0,000. Hình sửa phối hợp trong mặt phim 5; lưới nghỉ khe 1,108 mm; lật so chính nó 0.
+(3) Số y hệt đợt 18: diff toàn log c_song (bỏ thời gian) chỉ khác ns/khung nhìn theo (203 -> 283 ns, máy tải).
+'''
+tieu_chi = '''
+04_mat.md MAT-8.3: 15 viseme có TrongNut; PP/BB/MM khe ≤ 0,5 mm (luật bỏ cột MAT-5.6); không viseme nào lật hơn riêng jawOpen cùng mức; không cộng hàm hai lần.
+'''
+ly_do = '''
+ĐẠT: 15/15 viseme lái được, 0 lật hơn jawOpen ở 315 ca và 91 khung chuỗi; PP khe 0,289 mm (<= 0,5, mọi cột); P/B/M -> PP đúng. Không hồi quy so đợt 18.
+'''
+diem_chan = []
+diem_nen_sua = []
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 13:00 (scratchpad/kiem_dot19b/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot19b/b (kb.exe, lệnh bam = băm toàn RaVung) + b18 (cùng mã trên bản chép đợt 18), xuong-mat-vung/tests/kiem18_close.rs (thêm env NN/SEED/FUN) + kiem12_lib.inc (thêm env SC co giãn đầu), xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, xuong-mat-song/tests/kiem16_viseme.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot19b/tgt_t (kb: tgt_b; b18: tgt_b18); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; máy 100% CPU do nhóm test B chạy song song nên số ms/s chỉ tham khảo.'''
+bao_cao_chi_tiet = "ke_hoach/bao_cao/mat_dot19_moi_mi.md; scratchpad/kiem_dot19b/ (log *.log); test_dot19/KET_QUA_A.md"
+
+[vong_4]
+id = "MAT-8.3"
+vong = 4
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (không đổi mã viseme; viseme.rs, dong_phat.rs không dùng mouthClose (grep xuong-mat-song/src: chỉ chú thích)); 0 unsafe/todo!/unwrap/expect ở mã sản xuất'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot18 (ban chep 2026-12-12 10:23; scratchpad/kiem_dot18/ws)"
+ghi_chu = '''
+ĐỔI ĐỊNH NGHĨA mouthClose sang quy ước ARKit (2026-12-12, điều phối quyết): C_hd = s(clamp(C/ĵ,0,1)), s(x) = 2x − x², ĵ = √(j0² + (1−j0²)·jaw²), j0 = 0,05 (BoTron, bật mặc định). 
+ĐẠT vòng 4 (đợt 18; vòng 3 ĐẠT ở [vong_3]); chạy lại theo yêu cầu (Close đổi nghĩa). kiem16_viseme + viseme_that + dong_phat_that + nhin_theo_that (xuong-mat-song) 4 file xanh qua BoTron mới: 15 viseme 0 lật (da/vùng) và không lật hơn jawOpen riêng; PP khe 0,289 mm (<= 0,5; bộ đo riêng = bộ tác giả); viseme_khong_lai 0; 1 phút thoại 3601 khung 0,121 ms; một khung BoTron 0,079 ms. Viseme KHÔNG dùng mouthClose (và lệch cũ lời viseme.rs: 'jawOpen nhỏ + mouthClose' đã bị loại từ đầu), nên không bị đổi nghĩa ảnh hưởng.
+'''
+tieu_chi = '''
+04_mat.md MAT-8.3: 15 viseme có TrongNut; PP/BB/MM khe ≤ 0,5 mm (luật bỏ cột MAT-5.6); không viseme nào lật hơn riêng jawOpen cùng mức; không cộng hàm hai lần.
+'''
+ly_do = '''
+ĐẠT: 15 viseme 0 lật, PP 0,289 mm; viseme không dùng Close.
+'''
+diem_chan = []
+diem_nen_sua = []
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 10:23 (scratchpad/kiem_dot18/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot18/b (kb.exe + cmd_c.rs), xuong-mat-vung/tests/kiem18_close.rs + kiem18_rang.rs, xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot18/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; lượt test chung scratchpad/test_dot18.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot18/c_song.log; test_dot18/do_mat.log, xuong-mat-song.log"
+
+[vong_3]
+id = "MAT-8.3"
+vong = 3
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (không đổi mã viseme; moi_truong.rs 105 dòng, pheu 13 dòng; 0 unwrap/expect ngoài test)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot16 (ban chep 2026-12-12 00:27; scratchpad/kiem_dot16/ws)"
+ghi_chu = '''
+ĐẠT vòng 3 (đợt 16). Đo riêng (xuong-mat-song/tests/kiem16_viseme.rs, mặt phim thật 9 nguồn + 7 hình phối hợp, BoTron): (a) 15 viseme ở w = 1: lật tam giác da TOÀN DA 0 và vùng miệng/hàm (tâm tam giác ≤ 1,5 × rộng miệng) 0 ở cả 15 (kể "oh"; đợt 15: oh lật 1; tác giả từng báo 7/14 viseme lật tuyệt đối do jawOpen — nay riêng jawOpen cùng mức 0/0); lật HƠN jawOpen cùng mức: 0; 21 mức w (0…1 bước 0,05) × 15 viseme = 315 ca: 0 ca lật hơn jawOpen cùng mức; 91 khung mẫu của 1 phút thoại: 0. (b) PP khe: 0,289 mm theo CẢ hai bộ đo — bộ khe riêng (mọi cột 1 mm, u ∈ [−0,7; 0,7]) 0,289 mm, bộ khe tác giả (luật bỏ cột) 0,289 mm (≤ 0,5); không cột nào > 0,3 mm; PP w = 0,25/0,5/0,75: 0,871/0,648/0,431. P, B, M → PP: khung giữa chuỗi âm vị lệch TrongNut so PP = 0,000000 (jaw 0). (c) Không cộng hàm hai lần: jawOpen trong 3601 khung 60 fps của 1 phút thoại (600 âm vị) tối đa 0,200, w tối đa 0,400 (≤ 1); khung viseme "aa" jaw 0,60. (d) 15 viseme có TrongNut lái được: dời 1,6–28,9 mm (sil 0), 0 viseme < 1 mm. Chuyển âm vị → viseme 1 phút thoại 0,247 ms, một khung BoTron 0,102 ms. Khớp tác giả (PP 0,289; 0 viseme lật hơn jawOpen).
+Xác nhận lại đợt 17 (không vòng mới): kiem16_viseme 1 passed, viseme_that 1 passed: 15 viseme 0 lật (da/vùng), PP khe 0,289 mm theo cả bộ đo riêng và bộ tác giả; 1 phút thoại 0,162 ms (tác giả) / 0,235-0,259 ms.
+'''
+tieu_chi = '''
+04_mat.md MAT-8.3: 15 viseme có TrongNut; PP/BB/MM khe ≤ 0,5 mm (luật bỏ cột MAT-5.6); không viseme nào lật hơn riêng jawOpen cùng mức; không cộng hàm hai lần.
+'''
+ly_do = '''
+ĐẠT: 0 lật (cả 15 viseme × 21 mức), PP 0,289 mm, P/B/M → PP, jaw ≤ 1. Xem ghi_chu.
+'''
+diem_chan = []
+diem_nen_sua = []
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-12 00:27 (scratchpad/kiem_dot16/ws = ws đợt 15 + crate xuong-mat* hiện tại); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture (K15_TUYET=1 = xuyên tuyệt đối). Mã đo riêng đợt 16: xuong-mat-khop/tests/kiem16_phoi.rs (+ kiem16_do.inc: bộ đếm cặp cắt cạnh–tam giác + độ sâu cặp tam giác + giãn + lật tự viết; quét 64 điểm w/combo gồm lưới MOC² và ngoài lưới 0,125…0,875), kiem16_nuong.rs (7.2), xuong-mat-song/tests/kiem16_viseme.rs (8.3, khe riêng Ctx::khe), xuong-mat-vung/tests/kiem16_f.rs (Funnel × Pucker/Roll); tái dùng kiem12_a/b, kiem13_ma, kiem15_c/go. Log scratchpad/kiem_dot16/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot16/k16_viseme.log"
+
+[vong_2]
+id = "MAT-8.3"
+vong = 2
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = '''Chưa kiểm độc lập vòng này; số lượt test chung.'''
+ngay = "2026-12-11"
+nguoi_kiem = "dot15 (cập nhật giấy tờ từ lượt test chung; KHÔNG đo lại)"
+ghi_chu = '''
+TRƯỢT (trước ĐẠT vòng 1; nay viseme_that ĐỎ theo lượt test chung đợt 15, chưa kiểm độc lập): "oh" lật 1 mặt vùng và lật hơn riêng jawOpen cùng mức. Khe PP 0,289 mm (≤ 0,5) đạt; 1 phút thoại 3601 khung TrongNut 0,081 ms. Đợt 13 là 0 khung lật.
+'''
+tieu_chi = '''
+04_mat.md MAT-8.3: 15 viseme; PP/BB/MM khe ≤ 0,5 mm; không viseme nào lật hơn riêng jawOpen cùng mức.
+'''
+ly_do = '''
+TRƯỢT theo viseme_that đỏ: viseme lật hơn riêng jawOpen cùng mức: [("oh", 1)].
+'''
+diem_chan = [
+  '''Viseme "oh": lật 1 mặt, hơn riêng jawOpen.''',
+]
+diem_nen_sua = [
+  '''Xem tầng hàm–môi cho "oh" (có thể do gỡ cài đổi lưới nghỉ).''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-11 23:05 (scratchpad/kiem_dot15/ws trên nền ws đợt 14 + crate xuong-mat* hiện tại); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng: xuong-mat-vung/tests/kiem15_go.rs (gỡ cài), kiem15_c.rs (C1, giãn, khe), kiem12_a.rs/kiem12_b.rs (bộ đếm cặp cap_cat riêng, K15_TUYET=1 = tuyệt đối), kiem13_ma.rs (má); log scratchpad/kiem_dot15/*.log.'''
+bao_cao_chi_tiet = "scratchpad/test_dot15/KET_QUA.md"
+
+[vong_1]
+id = "MAT-8.3"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-11"
+ghi_chu = "ĐẠT theo cách chấm dùng tạm (mục 0 mat.md; điều phối chưa xác nhận). Kết luận phụ thuộc hai chỗ: (a) khe PP ≤ 0,5 mm: theo luật bỏ cột của MAT-5.6 = 0,415 mm (đạt); tính MỌI cột (cả 18/25 cột quanh cặp cắt sẵn của lưới nghỉ) = 0,537 mm (vượt 37 µm, TRƯỢT). (b) '178 mặt lật → 0': 7/14 viseme còn lật 1–34 tam giác vùng miệng/hàm nhưng KHÔNG viseme nào lật hơn riêng jawOpen cùng mức (đạt); đọc tuyệt đối 'lật = 0 mọi viseme' thì TRƯỢT 7/14 (lật do jawOpen một mình ở vùng hàm 5.7, không do bảng viseme). Mọi số tác giả TÁI LẬP bằng bộ đo riêng. Đo trên BẢN CHÉP chép lúc 02:05 ngày 2026-12-11 (đầu đợt 10; lúc đó xuong-mat-vung/src/moi*.rs mtime muộn nhất 01:34, tác giả khác đang sửa núm Close); bản chép biên dịch và chạy được; số khe PP/lật đúng với số tác giả báo nên chưa thấy ảnh hưởng của lần sửa Close sau đó."
+tieu_chi = "04_mat.md dòng MAT-8.3, đúng lời: '15 viseme có TrongNut; viseme PP/BB/MM: khe môi ≤ 0,5 mm; viseme đã chứa jawOpen nên không cộng hàm lần hai (lỗi m4 cũ: 178 mặt lật → 0)'. Đo cả cách dùng tạm lẫn cách hiểu chặt nhất của từng vế (xem ly_do)."
+
+ly_do = """
+KẾT LUẬN: ĐẠT theo cách dùng tạm; hai vế có chỗ phụ thuộc cách chấm (xem ghi_chu). Mã đo riêng: scratchpad/kiem_dot10/ws/crates/xuong-mat-song/tests/kiem10_that.rs (+ kt_inc.rs: bộ đo cột/khe/cặp cắt/lật tự viết, chép và sửa từ bộ đo MAT-5.6 của người kiểm đợt 9, KHÔNG dùng do_cat/do_mat của tác giả), kiem10_dp.rs (bảng). Mặt phim thật 36 030 đỉnh, 51 806 tam giác da, vùng miệng/hàm 5 345 tam giác, qua BoTron (9 nguồn + hình sửa phối hợp).
+
+(1) 15 viseme có TrongNut: ĐẠT. 21 âm vị đều ánh xạ, ra đúng 15 viseme; P/B/M → PP và chỉ ba âm vị đó. Bảng núm: 0 viseme có núm trái/phải lệch nhau (cặp Left/Right bằng nhau từng bit, kiểm trên mọi viseme). 14 viseme khác sil dời max 1,271 mm (PP) … 28,893 mm (aa) ở w = 1 (tác giả 1,271 … 28,89; tái lập). Hàm: đường âm vị → bảng → TrongNut; viseme() trả Vec<TrongNut>, không có kênh xoay hàm; jawOpen trong khung = đúng jawOpen trong bảng (test cấu trúc của tác giả chạy lại: ham_khong_cong_hai_lan passed).
+
+(2) Khe môi PP ≤ 0,5 mm. Bộ đo riêng (cột 1 mm theo trục miệng, u ∈ [-0,7; 0,7], khoảng cách đỉnh môi này tới tam giác môi kia, hai chiều, lấy min theo cột rồi max các cột; luật MAT-5.6 bỏ cột nằm trong ±2 % rộng miệng quanh điểm cắt của lưới nghỉ):
+- Lưới nghỉ: khe 1,108 mm (luật), 25 cột, bỏ 18.
+- PP w = 1: luật bỏ cột 0,415 mm (tác giả 0,415, TÁI LẬP); MỌI cột không bỏ 0,537 mm (tác giả 0,537); 0 cặp môi cắt mới, 0 tam giác lật.
+- Cột bị bỏ có chính đáng không: 18/25 cột (72 %) bị bỏ, đều quanh cặp cắt sẵn của lưới nghỉ (lưới nghỉ có răng lược môi cài nhau, khoảng cách đỉnh–tam giác ở đó không xác định rõ). Ở các cột đó PP KHÔNG tệ hơn nghỉ: cột 11 mm nghỉ 0,623 → PP 0,537; cột -12 nghỉ 0,598 → 0,498; cột 15: 0,302 → 0,304 (bằng); các cột khác PP ≤ nghỉ trừ vài cột sát 0 (cột 10: 0,021 → 0,067; -11: 0,024 → 0,034; 16: 0,026 → 0,015…). Nên việc bỏ có cơ sở (cùng luật đã dùng cho MAT-5.6), nhưng nó chính là thứ làm số từ 0,537 xuống 0,415: kết luận phụ thuộc điều phối xác nhận luật bỏ cột cho 8.3. Người kiểm KHÔNG kết luận được luật bỏ là bắt buộc; chỉ chứng minh PP không làm hở hơn lưới nghỉ ở các cột bỏ.
+- Cách đo khác (đỉnh–đỉnh trên→dưới, không bỏ cột): max theo cột 1,575 mm — thô vì đỉnh–đỉnh bị lưới thưa chi phối, không dùng để chấm.
+- Khe theo w (cùng luật bỏ cột / mọi cột): w 0,25 0,937; 0,5 0,763; 0,6 0,693; 0,7 0,624; 0,75 0,589; 0,8 0,554; 0,85 0,519; 0,9 0,485 / 0,546; 0,939 0,457 / 0,543; 1,0 0,415 / 0,537. Khe ≤ 0,5 cần w ≥ ~0,87 (xem MAT-8.4: ngưỡng 70 % của 8.4 chưa đủ cho khe 0,5).
+- PP + jawOpen: 0,02 → 1,144 mm; 0,05 → 2,30; 0,1 → 4,34 (độ dốc ~ 40 mm/đơn vị jaw): PP chỉ khép khi hàm ≈ 0; bảng đặt jawOpen = 0 cho PP là đúng.
+- Cặp môi cắt MỚI ở mọi w thử (0 … 1, bước nhỏ) = 0 kể cả > 0,1 mm; riêng PP + jawOpen 0,02: 21 cặp nhưng sâu max 0,037 mm (< 0,1; là cặp trượt do khe nhỏ, cùng cơ chế MAT-5.6 đang chẩn đoán), không phải viseme của bảng.
+
+(3) '178 mặt lật → 0'. Đếm tam giác da vùng miệng/hàm (tâm tam giác cách tâm miệng ≤ 1,5 × rộng miệng = 83,6 mm; pháp tuyến đổi dấu so lưới nghỉ), viseme ở w = 1 / riêng jawOpen cùng mức: sil 0/0, PP 0/0, FF 0/0, TH 1/10, DD 17/17, kk 20/20, CH 0/10, SS 0/0, nn 10/10, RR 0/10, aa 34/34, E 24/24, ih 0/17, oh 20/28, ou 0/17 — TÁI LẬP đúng số tác giả. Không viseme nào lật hơn riêng jawOpen (nhiều viseme lật ÍT hơn vì núm môi kèm theo kéo mặt lại). Lưới nghỉ so chính nó 0. Bản Python m4 (178) cộng hàm hai lần: ở đây không có đường đó. Đọc 'lật = 0 tuyệt đối' thì 7/14 viseme trượt (TH, DD, kk, nn, aa, E, oh) nhưng lỗi nằm ở vùng hàm 5.7 (jawOpen một mình đã lật ở 0,15–0,6), không sửa được từ bảng viseme trừ khi hạ jawOpen xuống dưới ngưỡng lật (sẽ làm viseme không há). Số 178 không tái lập được trong Rust (không có bản Python để chạy).
+
+(4) Tốc độ viseme(): 1 phút thoại 600 âm vị → 3 601 khung 0,195 ms (tác giả 0,234; cùng bậc), O(khung + âm vị); test nhanh_trung_ban_cham (so với bản dò từng khung, 400 âm vị ngẫu nhiên, fps 24/30/60) passed.
+
+(5) Đã chạy lại test của tác giả trên bản chép: lib 27 passed; viseme_that 1 passed; dong_phat_that 1 passed.
+
+chat_luong = ĐẠT: src am_vi 44, kieu 68, viseme 131, gia 57 dòng; tests viseme_that 171, tron_mat/mod 106 (≤ 300); hàm dài nhất < 50 dòng; lib.rs chỉ mod + pub use (+ doc); 0 unsafe / todo! / unimplemented! / unwrap / expect / panic! ngoài khối test; không hằng/chỉ số đỉnh riêng nhân vật (bảng viseme chỉ dùng tên núm ARKit; hệ số theo đo trên mặt phim, không chỉ số đỉnh).
+"""
+
+diem_chan = []
+
+diem_nen_sua = [
+  "Chốt luật bỏ cột cho khe PP (0,415 theo luật / 0,537 mọi cột) và cách chấm 'lật → 0' (tách phần jawOpen riêng) — xem câu chờ quyết.",
+  "Khe PP ≤ 0,5 chỉ giữ khi PP ≥ ~0,87 và jawOpen ≈ 0 (độ dốc 40 mm/đơn vị jaw): ghi vào doc của bảng viseme để 8.4/9.x không hạ PP xuống mức 70 % rồi tưởng vẫn ≤ 0,5.",
+  "Bảng viseme → núm do tác giả tự chỉnh theo đo, không có nguồn chuẩn; nên ghi nguồn tham khảo (OVR) và cách chỉnh vào doc `viseme.rs` hoặc một file bảng dữ liệu để người dùng sửa không cần biên dịch.",
+  "Test viseme_that nên in thêm khe 'mọi cột' ở PP (0,537) và số cột bỏ (18/25) để bản chấm không giấu số này.",
+]
+
+diem_cho_nguoi_dung = [
+  "Khe PP ≤ 0,5 mm: chấm theo luật bỏ cột của MAT-5.6 (0,415, đạt) hay mọi cột (0,537, trượt 37 µm). Đề nghị: luật bỏ cột, vì ở các cột bị bỏ PP không hở hơn lưới nghỉ.",
+  "'178 mặt lật → 0': chấm 'không viseme nào lật hơn riêng jawOpen cùng mức' (đạt) hay 'lật = 0 tuyệt đối' (trượt 7/14, do vùng hàm 5.7). Đề nghị: cách thứ nhất.",
+  "'PP/BB/MM': bộ OVR chỉ có viseme PP — chấm trên PP và kiểm P/B/M → PP (đã làm).",
+  "Bảng hệ số viseme → núm: chấp nhận bảng tự chỉnh của tác giả hay cần nguồn chuẩn.",
+]
+
+lenh = [
+  "cd scratchpad/kiem_dot10/ws && CARGO_TARGET_DIR=../tgt XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-song --offline --release --test kiem10_that -- --nocapture --test-threads=1 k10_bang_thuan k10_viseme",
+  "cargo test -p xuong-mat-song --offline --release --lib --test viseme_that --test dong_phat_that -- --nocapture",
+  "log: scratchpad/kiem_dot10/k10v.log (8.3 mặt phim), tacgia.log (test tác giả)",
+]
+
+[vong_1.so_do]
+tai_lap_tac_gia = "PP 0,415 / mọi cột 0,537; dời 1,271 … 28,893 mm; lật TH 1/10, DD 17/17, kk 20/20, nn 10/10, aa 34/34, E 24/24, oh 20/28; 0 viseme lật hơn jawOpen; 1 phút 3 601 khung 0,195 ms"
+khe_pp_theo_w = "0,25: 0,937; 0,5: 0,763; 0,75: 0,589; 0,9: 0,485; 1,0: 0,415 (luật bỏ cột)"
+cot_bi_bo = "18/25 (72 %), ở đó PP <= nghỉ trừ vài cột sát 0 (<= 0,05 mm lệch)"
+doi_xung_bang = "0 viseme lệch núm trái/phải"
+anh_xa = "21/21 âm vị; 15 viseme; P,B,M -> PP"
+cap_cat_moi = "0 ở mọi viseme w=1; PP + jaw 0,02: 21 cặp sâu 0,037 mm"
+

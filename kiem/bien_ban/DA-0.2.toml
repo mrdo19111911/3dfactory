@@ -1,0 +1,86 @@
+# ===== DA-0.2 vòng 2 (2026-12-14, người kiểm độc lập: cập nhật mã băm nguồn trong _mo_ta của 61 golden) =====
+vong = 2
+id = "DA-0.2"
+ket_luan = "dat"
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả; tự viết script so và tự chạy cổng)"
+ket_luan_chi_tiet = "ĐẠT sau khi cập nhật mã băm nguồn. Trước khi sửa cổng DA-0.2 trượt 3/3 lần: 61 lỗi `_mo_ta khác`, 0 mảng khác bit. Sau khi thay 61 golden bằng bản sinh lại, cổng chạy 3/3 lần mã thoát 0, dòng cuối OK, 61 file / 1 203 mảng / 0 lỗi."
+lenh = [
+  "python so.py   (script riêng: so từng cặp trong xuong/vang/da/_truoc_mo_ta_2026-12-14/ với golden hiện tại; np.load rồi tobytes(), cùng dtype + shape + khoá; _mo_ta bóc JSON so từng trường)",
+  "cong.py: đọc `lenh` của DA-0.2 trong kiem/cong/da.toml rồi subprocess.run (cmd /C ... sinh_da_phu.py && sinh_da_phu.py --f32 && sinh_da_so_lai.py; cwd D:\\single-person-v4; chạy 3 lần bằng subprocess, đọc lệnh từ file toml)",
+  "cargo test -p xuong-kiem --release --lib dap_an   (3 qua); xuong-kiem vang-cu (0 ca lbs_*/phu_* bị báo cũ)",
+  "cargo test -p xuong-da --release --test lbs --test da_cu --test khung (4+9+6 qua); cargo test -p xuong-phu --release --test luat --test chuoi (3+3 qua)",
+]
+loi_chan = []
+nguyen_nhan = "xuong/vang_py/_sinh_da_phu_tu_the.py bị sửa 2026-12-12 19:29 (7 690 → 13 851 byte; md5 9368ea93… → ec1291e5…): đợt 13 của miền Da thêm cờ `nam_tay_moi` và `vai_150_moi`, mặc định TẮT (False) nên tư thế sinh ra không đổi. xuong/vang_py/sinh_da_phu.py 8 226 → 9 577 byte (md5 6262a8f9… → 996814b2…, sửa 2026-12-10 17:44). Cả hai là tệp nguồn nằm trong `_mo_ta.tep_nguon` của golden, nên băm ghi trong 61 golden cũ không còn khớp. sinh_da_phu.py gọi TT.dung_chuan(nv.khung) không truyền cờ, tức tư thế cũ; không có chỗ nào trong sinh_da_phu.py bật cờ mới."
+cach_sua = "chỉ cập nhật mã băm nguồn: 61 golden lbs_*/phu_* được thay bằng bản sinh lại bằng đúng script. Mọi mảng (không kể _mo_ta) trùng từng bit với bản cũ: 1 203/1 203 (cùng dtype, shape, khoá). _mo_ta chỉ khác hai trường: `tep_nguon` (băm của hai tệp trên) và `ngay` (dấu thời gian sinh). Bản cũ sao lưu ở xuong/vang/da/_truoc_mo_ta_2026-12-14/ (61 file, 62 015 454 byte). Không có golden nào khác trong xuong/vang/da/ bị sửa hôm nay."
+ket_qua_cong = "3 lần chạy nguyên văn lệnh trong da.toml: mã thoát 0 / 0 / 0; thời gian 72,0 / 110,4 / 69,2 s (máy có tải khác); dòng cuối OK; `61 file golden, 61 file sinh lại, 1203 mảng so, 0 lỗi; bỏ qua băm nguồn: ['sinh_da_phu.py']`."
+
+[so_do]
+so_cap_so_sanh = 61
+so_mang_so_bit = 1203
+so_mang_khac_bit = 0
+so_file_mo_ta_khac = 61
+truong_mo_ta_khac = "tep_nguon, ngay"
+lan_chay_cong = 3
+ma_thoat_cac_lan = "0, 0, 0"
+dong_cuoi = "OK"
+cargo_xuong_kiem_dap_an = "3 qua; vang-cu: 0/61 ca lbs_*/phu_* bị báo cũ"
+
+[vong_1]
+vong = 1
+
+id = "DA-0.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "XUONG_VANG=<scratchpad>/vang_tam python xuong/vang_py/sinh_da_phu.py   (cwd D:\\single-person-v4; OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4)",
+  "python k1_so_bit.py      (cwd xuong/vang_py/kiem_da_0_2; so bit golden vs bản chạy lại + chung.doc_vang)",
+  "python k2_tinh_lai.py    (FK + ma trận da + LBS CSR numpy thuần, chỉ từ khoá trong file)",
+  "python k3_du_lieu.py     (CSR, cha<con, tam giác, NaN, bộ ba == CSR, hệ trục glTF, pháp tuyến/thể tích)",
+  "python k4_goc.py         (đo lại góc 17 tư thế từ ra.the_gioi + đối xứng gương)",
+  "python k5_python.py      (PYTHONPATH=D:/single-person-v4;. — đối chiếu bo_xuong.dong_hoc / bo_xuong.phu + md5)",
+  "python k6_luat_code.py   (số dòng file, độ dài hàm)",
+]
+ly_do = "Chạy lại 46,3 s, dòng cuối OK, ra đủ 40 file trùng bit 714/714 mảng với golden (_mo_ta chỉ khác 'ngay'). Tính lại độc lập FK/da/LBS lệch ≤ 3,1e-15 ở mọi tư thế của cả 6 ca. 17/17 tư thế bảng A có đủ, góc đo lại lệch ≤ 1,6e-13°. Đối chiếu Python gốc trùng ≤ 1,8e-15; số xương, khung, da CSR và chuyển động đã nướng trùng tuyệt đối. md5 phu.py/_phu_*.py hiện tại trùng _mo_ta. Còn một lỗi dữ liệu không chặn: lưới ống của phu_ong quay pháp tuyến vào trong. Lỗi này nằm ở nguồn bo_xuong/_phu_ong.py, không ở script sinh."
+loi = [
+  "[không chặn] phu_ong (vao.tam): 100% tam giác có pháp tuyến hướng VÀO trong, thể tích có dấu = −0,00575 m³. Lỗi có sẵn ở nguồn Python bo_xuong/_phu_ong.ong_thu() (thể tích −0,00575 m³ ngay ở hệ Python), nên golden vẫn đúng so với Python. Ba ống giả còn lại và Antonia đều có thể tích dương.",
+]
+ghi_chu = """
+- Nhóm LBS (lbs_ong.npz, lbs_antonia*.npz): ĐẠT. Bộ Rust có thể tính lại hoàn toàn từ vao.khung.{cha,nghi}, vao.xoay.<tt>, vao.tinh_tien.<tt>, vao.dinh và vao.da.{con_tro,xuong,trong_so}, không cần Python (lệch ≤ 3,1e-15).
+- Nhóm phụ (phu_ong/vai/hang/antonia*.npz): ĐẠT theo tiêu chuẩn DA-0.2, kèm ghi chú. _mo_ta có "tam": true, nghĩa là golden TẠM. md5 nguồn phu hiện tại trùng 14/14 file, nên golden chưa cũ; khi bo_xuong/phu.py hoặc _phu_*.py đổi thì phải sinh lại. Số xương: ống 4→22, vai 5→35, háng 5→35, Antonia 54→174. Phép tính lại dùng ra.khung_phu.*, ra.da_phu.*, ra.xoay/tinh_tien.<tt> (đã nướng) và vao.dinh.
+- Quy ước tịnh tiến (điều quan trọng cho Rust): cục_bộ = T(t0 + tinh_tien) · R0 · R(q), trong đó tinh_tien viết trong hệ của CHA và được cộng vào t0. Đây KHÔNG phải L0·[R(q)|t]. Với nhóm LBS, tinh_tien = 0 nên hai cách cho kết quả như nhau. Với nhóm phụ, tinh_tien đã nướng ≠ 0 (tới 8,3 mm): làm sai cách sẽ lệch thế giới 3,2–12 mm.
+- ra.dinh.<tt> của Antonia nằm ở các file tách <ca>_<tt>.npz (danh sách ở _mo_ta.tach_tu_the). Mỗi file tách có một bản sao vao.xoay.<tt>, đã kiểm là trùng với file gốc.
+- Hệ trục: đầu cao theo +y, mũi bàn chân về +z, mọi xương .L có x > 0, cánh tay trái chĩa +x. Cúi đầu là xoay quanh +x, xoay đầu quanh +y, nghiêng quanh +z, vặn thân quanh +y. Gối/hông ở hang_90 và ngoi_xom tiến về +z.
+- Đối xứng: 35 294/36 030 đỉnh có cặp gương chính xác. 736 đỉnh của lưới nguồn vốn lệch, tối đa 6,34 mm lúc nghỉ. Trên các cặp chính xác, lệch trái/phải ở 14 tư thế đối xứng ≤ 0,048 mm (lớn nhất ở vai_90), đạt ≤ 0,05 mm. Ba tư thế co_xoay, co_nghieng, van_than vốn không đối xứng.
+- Ghi chú về đặc tả: (1) vai_90/vai_150 KHÔNG chia góc cho xương đòn (đã ghi trong _mo_ta), khác với DA-3.13, nơi vai chia 1/3. Nếu tu_the_chuan.rs chia 1/3 thì sẽ không khớp golden. (2) Bảng A ghi 'vặn thân ±45°', golden chỉ có +45° (về trái). (3) Bảng B ghi tên lệnh 'sinh_phu.py', file thật là sinh_da_phu.py. (4) Bộ xương Antonia k=0 có 54 xương, gồm forearm_xoan.L/R và 52 tên VRM; đây không phải 110 xương của bản xem cũ (DA-1.2).
+- pytest -k phu do script sinh tự chạy: 53 passed. Luật code: mọi file < 200 dòng (dài nhất 168), mọi hàm < 100 dòng (dài nhất 45).
+"""
+
+[vong_1_so_do]
+thoi_gian_chay_s = 46.3
+thoi_gian_nhom_b_s = 43.1
+dong_cuoi = "OK"
+so_file = 40
+so_mang_so_bit = 714
+so_mang_khac_bit = 0
+lech_fk_the_gioi_max = 1.78e-15
+lech_ma_tran_da_max = 3.11e-15
+lech_lbs_dinh_max = 2.0e-15
+lech_python_goc_dinh_max = 1.78e-15
+lech_xoay_nuong_python = 0.0
+lech_tong_trong_so_max = 4.94e-8
+lech_goc_tu_the_max_do = 1.6e-13
+so_tu_the_antonia = 17
+lech_doi_xung_cap_chinh_xac_max_mm = 0.048
+lech_doi_xung_nghi_nguon_max_mm = 6.34
+so_xuong_antonia = 54
+so_xuong_antonia_phu = 174
+so_xuong_ong_phu = 22
+so_xuong_vai_phu = 35
+so_xuong_hang_phu = 35
+so_dinh_antonia = 36030
+so_tam_giac_antonia = 71980
+the_tich_phu_ong_m3 = -0.00575
+md5_phu_khac = 0

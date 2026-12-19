@@ -1,0 +1,39 @@
+TÓC CHÌA RA TRƯỚC TRÁN SAU KHI ĐỔI ĐỒ - XONG (2026-12-17)
+
+NGUYÊN NHÂN (có số, test crates/xuong-app/tests/toc_doi_do.rs):
+- Khi đổi clip (Đứng -> Đi bộ), app đặt lại tóc (dat_lai) ngay, nhưng lớp Dong (tư thế thân) mới chưa tính xong nên tóc được
+  đặt theo tư thế CŨ (log: "dat_lai true giay 0.733 clip di_bo" mà đỉnh tóc vẫn ở x=0,3475 = dáng đứng). Khung sau thân
+  nhảy sang dáng đi bộ (x=0,070): thân dời ~28 cm trong 1 khung (đo 16-26 m/s; đi bộ thường chỉ 3,53 m/s) nên gốc tóc ghim bị
+  kéo văng, 18.541/36.158 đỉnh lệch > 20 cm ở khung 2; phần lớn rơi lại sau ~12 khung, còn một lọn ~1.529 đỉnh kẹt
+  chìa ra trước trán cả giây (đây là lọn trong ảnh DDs.png). Có khi gặp, có khi không tuỳ thân về kịp hay chưa (race), nên
+  "Công sở một lần" thỉnh thoảng không thấy.
+- Đo (lệch tóc sống so với LBS-theo-đầu, 150 khung đi bộ): mã cũ 83,4 / 75,7 / 75,7 / 75,8 / 68,8 / 81,3 / 81,4 cm ở 7 kịch bản.
+
+SỬA (bản cuối, theo góp ý: sửa ở gốc, GỠ ngưỡng 8 m/s):
+- Gốc: crates/xuong-app/src/ung_dung_toc_song.rs. Cờ can_dat_lai đặt khi đổi clip/giây giờ ghi thêm cho_dong = do_thi.the_he() lúc đó;
+  chỉ đặt lại tóc khi kho[Dong].the_he >= cho_dong (kết quả Dong đã tính SAU lúc đổi, nên tư thế là của clip/giây mới; job bay từ
+  trước có thế hệ nhỏ hơn nên bị bỏ qua). Khi chưa về, tóc cứ mô phỏng tiếp theo dáng đang có. +1 trường cho_dong, +1 trường so_dat_lai
+  (đếm cho test), +hàm ra() cho test; ~6 dòng.
+- crates/xuong-toc/src/toc_khung.rs: đã trả về bản gốc (nhay_xa, VAN_TOC_NHAY, trường tam đã gỡ; bản có ngưỡng giữ ở _thu/toc_khung_co_nguong.rs.txt).
+  Vì vậy không còn rủi ro bắt nhầm tốc độ bàn tay/ngón ở Tốc độ 2 / Chạy; mục (a) đo tốc độ xương thành không cần.
+- Test mới crates/xuong-app/tests/toc_doi_do.rs (#[ignore], cần Antonia): toc_khong_chia_ra_sau_doi_do (7 kịch bản, trần 30 cm) và
+  toc_toc_do_2_khong_dat_lai (Chạy / Quay người / Đi bộ ở Tốc độ 2: đếm đặt lại ngoài lúc đổi clip + lệch tóc).
+
+TRƯỚC/SAU:
+- 7 kịch bản, lệch tóc max so LBS-theo-đầu: sau 7,5-8,7 cm, đạt 7/7 (1 lần chạy song song với test khác, máy tải nặng: doi_dong_tac 26,3 cm,
+  chạy riêng 2 lần lại 7,7). Bỏ điều kiện cho_dong (= mã cũ): trượt 7/7, 64,5-83,5 cm.
+- Tốc độ 2 (đặt lại ngoài lúc đổi clip / lệch max): Chạy 0 / 26,8 cm; Quay người 0 / 69,4 cm; Đi bộ 0 / 14,1 cm. Tóc vẫn đung đưa (>1 cm).
+  Quay người 69 cm là tóc dài văng theo lực ly tâm khi xoay, không do đặt lại (0 lần) nên test không đặt trần cho clip này.
+  (1 lần chạy song song báo 1 lần đặt lại do Dong về trễ hơn 20 khung; tăng chờ lên 60 khung, chạy lại: 0.)
+- Tóc đi bộ bình thường: đường mô phỏng không đổi (chỉ thời điểm đặt lại lúc đổi clip dời tới khi Dong về); không thêm việc mỗi khung
+  (chỉ một phép so số nguyên), chi phí mỗi khung không tăng.
+- Test: xuong-lo-xo 44/0, xuong-toc 51/0; xuong-app chỉ chạy lib 19/0 + de_dung_toc_song, gd_7_5_toc_vai, ghep_toc_that, toc_doi_do (đạt);
+  trọn xuong-app (345/3 cũ) đã chạy ở bản trước, sẽ chạy lại lúc ghép (tránh đụng phần app của agent khác).
+
+ẢNH: kiem/anh_moi/giao_dien_2026-12-15/dot6/toc_chia/truoc_sau.png (chụp lại với bản cuối; hàng trên = trước: 2 ảnh đầu có lọn chìa ngang;
+  hàng dưới = sau: không lọn nào chìa). Kịch bản DDsc1, dự án s_dai (Dài gợn sóng), chạy ẩn; exe target/thu/xuong-app-toc-truoc.exe
+  (mã cũ) và xuong-app-toc-chia.exe. Thư mục truoc/, sau/, chay.py, log.txt cùng chỗ. Nhân vật mặc đủ bộ.
+
+CÒN DỞ / GHI CHÚ:
+- Dong về chậm lúc máy tải nặng: tóc mô phỏng thêm vài khung theo dáng cũ rồi đặt lại, không văng.
+- Ảnh chỉ kiểm 1 kịch bản (Dài gợn sóng); biến thể kiểm bằng số.

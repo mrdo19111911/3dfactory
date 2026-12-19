@@ -1,0 +1,17 @@
+# Màu móng. Mỗi [[mau]] là một ô (1–24 ô, theo thứ tự hiện): `ten` 1–40 ký tự, `rgb` 3 số RGB tuyến tính 0..1.
+
+[[mau]]
+ten = "Hồng"
+rgb = [0.70, 0.30, 0.32]
+
+[[mau]]
+ten = "Đỏ"
+rgb = [0.45, 0.02, 0.03]
+
+[[mau]]
+ten = "Trắng"
+rgb = [0.80, 0.77, 0.74]
+
+[[mau]]
+ten = "Đen"
+rgb = [0.02, 0.02, 0.022]

@@ -1,0 +1,66 @@
+# ===== VÒNG 2 (2026-12-11, người kiểm độc lập, không phải tác giả) =====
+id = "TOC-2.4"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập vòng 2 (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-lo-xo   (39 passed, 0 failed, 1 ignored; gồm va_cham_khop 3, va_cham_chong)",
+  "cargo run --release --offline -- 24 / 24b   (crate nháp C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\279084766631\\scratchpad\\kiem_dot_3\\lx; mô phỏng 600 bước qua buoc() thật + fuzz trực tiếp va_cham_khop_d; khoảng hở tính lại bằng f64 độc lập; 'khả thi' = lấy mẫu 3000–4000 điểm Fibonacci + ngẫu nhiên trên mặt cầu bán kính l0 quanh đầu, có điểm hở ≥ 0)",
+]
+ly_do = "ĐẠT sau sửa va_cham_khop_d cho collider CHỒNG nhau (vòng 1: 547/3·10⁴ ca khả thi lấn tới 5,7 cm). Tiêu chí: gốc lắc biên 0,2 m, 600 bước, 0 hạt có kc < r + hitRadius − 1e-5. (1) Mô phỏng: 40 cảnh × 4 chuỗi × 8 khớp × 600 bước = 768 000 hạt-bước, collider CHỒNG nhau (2 cầu + 2 viên nang, vị trí ngẫu nhiên), gốc rung 3 trục 0,2 m, hitRadius 0–15 mm: hạt sát/chạm (hở < 1e-4) 37 627 lần; hạt có hở < −1e-5: 6 540 hạt-bước (hở min −7,8e-2) nhưng ĐỀU là ca BẤT KHẢ (đầu khớp nằm sâu trong collider, mặt cầu l0 nằm trọn trong hợp collider; lấy mẫu 3000 điểm không thấy điểm nào ngoài): ca KHẢ THI lọt = 0; dem.bat_kha = 6 544 (cờ báo khớp với số vi phạm, sai lệch 4 do mẫu thưa ở biên). (2) Một cầu đơn, 40 cảnh × 600 bước × 32 hạt: chạm 9 054 lần, hở < −1e-5 có 1 382 hạt-bước, tất cả bất khả (0 khả thi), bat_kha = 1 382. (3) Fuzz trực tiếp 3·10⁴ ca (1–5 collider cầu/viên nang chồng ngẫu nhiên, đầu trong/ngoài, l0 5–60 mm, hitRadius 0/5/10 mm): ca khả thi lọt = 0 (vòng 1: 547), bat_kha báo 4 207 ca (tất cả đúng bất khả), sai độ dài max 2,2e-15 (tương đối). Chấm ĐẠT: 0 hạt lọt ở mọi ca có nghiệm; ca vô nghiệm (đầu nằm sâu trong collider) được báo bằng cờ chứ không lọt thầm."
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: va_cham_khop.rs 93, tim_ngoai.rs 209, leo_cau.rs 65, phu_cau.rs 106, hinh_hoc.rs 82; hàm dài nhất phu_kin 57, tim 39, va_cham_khop_d 37 (< 100); mọi vòng lặp có trần (LUOT_TOI_DA, SO_VONG…); không todo!/unimplemented!/HashMap; lib.rs chỉ khai báo mod."
+ghi_chu = """
+- Cách đọc tiêu chí: 'không hạt lọt' chỉ có nghĩa khi tồn tại điểm hợp lệ trên mặt cầu l0; ca bất khả (đầu nằm sâu trong collider) là bất khả vật lý, thuật toán trả điểm ít lấn nhất + cờ bat_kha (như vòng 1 đã chấp nhận). Nơi gọi (TOC-3.6) phải đặt collider sao cho gốc chuỗi tóc không nằm sâu trong chúng.
+- KHÔNG CHẶN: bat_kha đếm cao trong cảnh thử vì chủ ý đặt gốc trong collider; dùng bat_kha làm tín hiệu chất lượng dữ liệu khi sinh tóc.
+- KHÔNG CHẶN: tim_ngoai.rs 209 dòng (> mốc ~200, < 300).
+"""
+
+[so_do]
+test_tac_gia = "xuong-lo-xo: 39 passed; 0 failed; 1 ignored"
+tu_do_mp_so_hat_buoc = 768000
+tu_do_mp_cham = 37627
+tu_do_mp_vi_pham_tho = 6540
+tu_do_mp_vi_pham_kha_thi = 0
+tu_do_mp_bat_kha_dem = 6544
+tu_do_mp_cau_don_vi_pham_kha_thi = 0
+tu_do_mp_cau_don_cham = 9054
+tu_do_fuzz_so_ca = 30000
+tu_do_fuzz_vi_pham_kha_thi = 0
+tu_do_fuzz_bat_kha_bao = 4207
+tu_do_fuzz_sai_do_dai_max = 2.2e-15
+
+# ===== VÒNG 1 (cũ, giữ để tra; đã chuyển thành chú thích để file là TOML hợp lệ) =====
+# id = "TOC-2.4"
+# ket_luan = "dat"
+# vong = 1
+# ngay = "2026-12-10"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "cargo test -p xuong-lo-xo --test va_cham_khop   (3 passed)",
+#   "cargo run --release --bin a   (crate nháp kiem_c; mô phỏng tự dựng 60 cảnh × 10 hạt × 600 bước + fuzz 3·10⁴ ca nhiều collider; khoảng hở tính lại bằng f64)",
+# ]
+# ly_do = "Đã đọc src/va_cham_khop.rs (81 dòng): đẩy (day_ra) rồi giu_do_dai, lặp ≤ 4 lượt, hết lượt thì chia đôi cung 24 bước giữa điểm trong và dau + n·l0. Tiêu chí: gốc lắc biên 0,2 m quanh cầu, 600 bước, 0 hạt có kc < r + hitRadius − 1e-5. Tự dựng 20 cảnh CẦU đơn (r 0,04–0,15, r_cham 0–0,02, l0 2–10 cm, tham số verlet ngẫu nhiên, gốc lắc 3 trục biên 0,2 m có pha/tần số ngẫu nhiên), 10 hạt, 600 bước: khoảng hở min (chỉ tính bước KHẢ THI) = −1,01e-6 ≥ −1e-5; 1631 lần hạt thật sự lấn trước khi va chạm; 0 cảnh vi phạm. 20 cảnh viên nang đơn: −1,05e-6, 2430 lần chạm, 0 vi phạm. Sai độ dài max 2,8e-6; lặp lại bit (băm toàn quỹ đạo 60 cảnh trùng). Ca bất khả (đầu sâu trong collider, l0 ngắn: |dau−tâm| + l0 < r + r_cham) loại khỏi thống kê: 31 bước (cầu) / 158 (viên nang), không treo/NaN. Chấm ĐẠT cho tiêu chí (collider đơn: cầu, viên nang)."
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: va_cham_khop.rs 81, tests/va_cham_khop.rs 102; hàm dài nhất ~25 dòng; mọi vòng lặp có trần (4 lượt, 24 bước); không todo!/HashMap."
+# ghi_chu = """
+# - LỖI KHÔNG CHẶN (nên sửa trước TOC-2.6/3.6): khi collider CHỒNG NHAU (hợp không lồi, đúng cấu hình đầu + cổ + vai thật) thuật toán có thể trả điểm lấn sâu dù tồn tại điểm hợp lệ trên mặt cầu bán kính l0. Cảnh tự dựng cầu + viên nang chồng nhau: 1/20 cảnh vi phạm, hở min −6,1 mm (hạt ở lại trong). Fuzz 3·10⁴ ca (1–5 collider chồng ngẫu nhiên, đầu trong/ngoài): 547 ca khả thi (tồn tại điểm ngoài, tìm bằng 3000 mẫu mặt cầu) nhưng kết quả vẫn lấn > 1e-5, hở min −5,7e-2 m (5,7 cm); 1119 ca còn lại bất khả. Gợi ý: chia đôi cung chỉ giữa 1 điểm trong và 1 điểm ngoài theo pháp tuyến collider gần nhất — thử thêm nhiều ứng viên (pháp tuyến của từng collider, hoặc lấy mẫu vài hướng trên cung) khi điểm ngoài đó cũng lấn.
+# - Tiêu chí 05 chỉ nói 'quanh cầu' nên không chặn mục này.
+# """
+#
+# [so_do]
+# test_tac_gia = "xuong-lo-xo va_cham_khop: 3 passed; 0 failed"
+# tu_do_canh_cau_ho_min = -1.0092e-6
+# tu_do_canh_cau_so_lan_cham = 1631
+# tu_do_canh_cau_so_canh_vi_pham = 0
+# tu_do_canh_vien_nang_ho_min = -1.0546e-6
+# tu_do_canh_vien_nang_so_lan_cham = 2430
+# tu_do_canh_vien_nang_so_canh_vi_pham = 0
+# tu_do_canh_chong_ho_min = -6.1456e-3
+# tu_do_canh_chong_so_canh_vi_pham = 1
+# tu_do_fuzz_chong_so_ca_vi_pham_kha_thi = 547
+# tu_do_fuzz_chong_ho_min = -5.72e-2
+# tu_do_sai_do_dai_max = 2.8e-6
+# tu_do_lap_bit = true
+#

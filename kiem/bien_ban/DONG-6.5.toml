@@ -1,0 +1,49 @@
+id = "DONG-6.5"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-nhap/src/sau_nhap.rs (41 dong)", "crates/xuong-dong-nhap/tests/sau_nhap.rs (96)"]
+file_kiem = "crates/xuong-dong-nhap/tests/kiem_6_5.rs (~110 dong, cua agent kiem, giu lai)"
+chat_luong = "Kha. Quy trinh ro (kep -> bam_san -> lap kep/bam_san toi 12 vong -> kep cuoi, ghep_cham giu 'de' theo lan do dau, got/ngon theo lan do moi); 0 khung vuot, 0 panic. Diem yeu: ket qua T-truot cua bo p3 phu thuoc vao KHOANG CHAM nao dung de do (0,5 mm tren khoang tra ve, 15,6 mm tren khoang that); sau_nhap rut khoang cham khi gap kep co chan."
+lenh = ["cargo test -p xuong-dong-nhap --test kiem_6_5 -- --nocapture --test-threads=1   (4 clip golden di bo phong 1,15x: BVH -> nhap -> gan_vrm -> sau_nhap; do ca 3 cach khoang cham)", "cargo test -p xuong-dong-nhap --test sau_nhap"]
+
+[so_do]
+test_kiem = "2/2 qua (khoa so do hien tai; khoa assert chi cho khoang tra ve, chim, 0 vuot)"
+cau_chu = "'di_bo xuat BVH tren khung phong 1,15x roi nhap ve khung gia: T-truot <= 3 mm, chim >= -1 mm, 0 khung vuot gioi han'"
+bang_so_do = "p1 (1,2/0,65/30, tai cho): truoc 0.061 mm (khoang do), sau 0.038 (khoang tra ve) / 0.038 (khoang do ban dau) / 0.020 (khoang THAT theo pha); p2 (0,9/0,55, tien): 0.008 / 0.008 / 0.004; p3 (1,6/0,75/24, tai cho va tien): truoc 0.125 mm, 6 (xuong·khung) vuot > 0,5 deg; SAU 0.512 (khoang tra ve) / 15.595 (khoang do ban dau) / 15.595 (khoang THAT theo pha)"
+chim = "DAT: -0.000 .. -0.008 mm (>= -1)"
+vuot_gioi_han = "DAT: 0 khung vuot > 0,5 deg VA 0 khung vuot > 1e-4 deg tren ca 4 clip (truoc sau_nhap p3 vuot 4.88 deg o co chan + dui)"
+t_truot_p1_p2 = "DAT trong moi cach do: <= 0.038 mm"
+t_truot_p3 = "TRUOT neu do tren khoang cham THAT (suy tu pha cua clip nguon, hoac khoang do ban dau tren clip nhap): 15.595 mm > 3 mm. Chi DAT (0.512 mm) tren khoang sau_nhap TRA VE, la khoang da duoc RUT (got/dau ngon do lai sau khi kep co chan: co chan khong con chong du de dat phang, chan nhac got nen khong con trong khoang cham)"
+phan_xu = "TRUOT theo chu cua ke hoach: T-truot la do trượt cua diem tì trong khoang cham cua clip; khoang cham o day phai la khoang cua clip nguon (di_bo sinh ra dung khoang that), khong phai khoang bi rut sau khi kep. Tren khoang that p3 trượt 15.6 mm. Nguyen nhan: bang giai han co chan 30 deg (khong nang tiep) vs clip p3 (sai buoc 0,75, 24 fps) can gap mu lon hon => kep co chan rồi bam_san khong giu duoc diem tì phang. Day la 'ton' da biet (gap mu co chan); neu nguoi dung/dieu phoi quyet coi khoang tra ve la khoang chuan thi muc dat."
+file_dai_nhat = 96
+
+ly_do = "TRUOT theo chu 'T-truot <= 3 mm' do tren khoang cham that cua clip: p1 0.020, p2 0.004 mm (dat), nhung p3 (sai buoc 0,75 m) 15.595 mm. Chim va 0 khung vuot gioi han DAT o ca bon clip. Chi dat T-truot cho p3 khi do tren khoang sau_nhap tra ve (0.512 mm) — khoang da bi rut. Cho phan xu cua dieu phoi neu chap nhan khoang tra ve la khoang chuan."
+
+loi_chan = [
+  "sau_nhap.rs (ghep_cham + kep_chuyen_dong) tren p3: T-truot 15.595 mm tren khoang chạm that / khoang do ban dau (tieu chuan <= 3 mm); chi 0.512 mm tren khoang da rut. Can quyet dinh: dinh nghia khoang cham chuan cho do T-truot sau nhap, hoac doi tieu chuan p3 sang 'ton'.",
+]
+loi_khong_chan = [
+  "tests/sau_nhap.rs assert truot <= 3 tren khoang sau_nhap tra ve (tu chon khoang) — de qua duoc ca khi chan truot tren khoang that; nen do them tren khoang that.",
+  "sau_nhap.rs: 12 vong kep -> bam_san, dung 0,01 deg; chap nhan duoc; nhung khong dam bao khong lam diem tì nhich khi kep cuoi (doc co ghi).",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-nhap --test kiem_6_5 -- --nocapture --test-threads=1
+p1 tai cho: truot 0.038 / 0.038 / 0.020 (tra ve / do ban dau / that); chim -0.000; vuot 0
+p2 tien: 0.008 / 0.008 / 0.004
+p3 tai cho & tien: truoc sau_nhap 6 vuot > 0,5 deg; sau: 0.512 (tra ve) / 15.595 (do ban dau) / 15.595 (that); chim -0.008; vuot 0
+test result: ok. 2 passed
+"""
+
+[vong_2]
+ngay = "2026-12-11"
+vong = 2
+nguoi_kiem = "agent kiem doc lap dot 5 (khong phai tac gia)"
+ket_luan = "dat"
+chat_luong = "Kha, giong vong 1 ve thuat toan (kep -> bam_san -> lap toi 12 vong -> kep cuoi). Theo tieu chuan MOI (2026-12-11) chi cham clip trong gioi han; p3 chi ghi ton."
+file_kiem = "crates/xuong-dong-nhap/tests/kiem_6_5.rs (91 -> ~105 dong: chi cham p1/p2 tren ca khoang tra ve va khoang do ban dau; p3 in ton)"
+lenh = "cargo test -p xuong-dong-nhap --offline --test kiem_6_5 -- --nocapture --test-threads=1  => 2 passed"
+tieu_chuan_moi = "(quyet dinh 2026-12-11) T-truot <= 3 mm, chim >= -1 mm, 0 khung vuot, cham tren clip TRONG gioi han: p1 (1,2/0,65/30, tai cho) va p2 (0,9/0,55, tien), ca khoang tra ve lan khoang do ban dau; p3 sai dai chi ghi 'ton'"
+p1_p2_cham = "DAT: p1 truot 0.038 mm (khoang tra ve) / 0.038 (khoang do ban dau) / 0.020 (khoang that theo pha); clip nhap da 0 vuot truoc sau_nhap (0 khung > 0,5 deg), truoc sau_nhap truot 0.061; chim -0.000 mm (>= -1); sau: 0 khung vuot > 0,5 deg VA 0 vuot > 1e-4 deg. p2 truot 0.008 / 0.008 / 0.004 mm; chim -0.000; 0 vuot."
+p3_ton = "TON (khong tinh): p3 (1,6/0,75/24 fps, tai cho va tien): truoc sau_nhap 6 (xuong x khung) vuot > 0,5 deg (4,88 deg), sau: 0 vuot; trượt 0.512 mm tren khoang tra ve, 15.595 mm tren khoang do ban dau va khoang that theo pha; chim -0.008 mm. Ton chung voi DONG-3.1 sai dai."

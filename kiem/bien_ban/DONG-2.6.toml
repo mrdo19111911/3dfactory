@@ -1,0 +1,84 @@
+id = "DONG-2.6"
+ket_luan = "dat"
+ngay = "2026-12-11"
+vong = 2
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = [
+  "crates/xuong-dong-ik/src/bam_san.rs (205 dong), src/bam_san/{diem,do_cham,lam_muot}.rs (73, 89, 88)",
+  "crates/xuong-dong-ik/tests/bam_san.rs (185; 1 #[ignore]: truot_gia_gai_duoi_4), tests/bam_san_di.rs (57)",
+]
+file_kiem = "crates/xuong-dong-ik/tests/kiem_2_6.rs (214 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot ve thuat toan va do chac chan: do chan khop ben, neo trung binh, IK mem, khung khong sua giu nguyen tung bit, clip hong (0 khung, NaN, sai xuong, fps xau) khong panic va khong dung vao clip. Diem yeu: tieu chuan 'gai <= 4' khong thoa tren clip truot gia theo chi so 7.2 (6.63) — loi chi so, xem duoi; bam_san.rs 205 dong (< 300)."
+lenh = [
+  "cargo test -p xuong-dong-ik --test kiem_2_6 -- --nocapture --test-threads=1",
+  "cargo test -p xuong-dong-ik   (toan crate: ok; 2 #[ignore]: truot_gia_gai_duoi_4 va do_toc_do_ik)",
+]
+
+[so_do]
+test_tac_gia = "bam_san 5/5 + 1 ignored (truot_gia_gai_duoi_4); bam_san_di 1/1"
+test_kiem = "5/5 qua (kiem_2_6)"
+truot_30mm = "DAT: 4 kieu khung (hat 0 co ngon, 2 khong ngon, 5 va 7 thieu Toes) x F = 31, 60 x (khoang that / tu do): 30.000 mm -> 0.0000 mm (<= 2 mm); khoang do roi do tren khoang that cung 0.0000"
+chim_5mm = "DAT: -5.0000 mm -> +1e-5 mm (>= -0.5) o ca bon khung, khoang that va tu do"
+khoang_cham_tu_do = "DAT: 5 clip di golden (P1/P2/P3 x tien/tai cho): 20/20 khoang that (got, de x trai, phai) co khoang do khop <= 1 khung (got lech 1 khung, de lech 0-1)"
+gai_dap_an = "GAI CLIP TRUOT GIA LA LOI CHI SO, khong phai bam_san them gai thuc: TRUOC bam_san max 1.88e-6 m/s^2 (gai 0 vi duoi san 1e-3); SAU max 6.63e-3 m/s^2, p95 1.25e-4, gai = 6.631 = max/1e-3 (p95 bi chan duoi boi SAN_GIA_TOC = 1e-3 nen gai chi con la max tinh theo mm/s^2). So voi di bo golden max 53.7 m/s^2 -> 1.2e-4 lan. Kiem chung chi so: cong 1 mm vao 1 khop o 1 khung cua chinh clip goc (khong sua gi that) -> gai 1800. Tuy nhien bam_san DOI gia toc tuyet doi tu 1.9e-6 len 6.6e-3 m/s^2 (tang 3500 lan, vat ly khong dang ke: 6,6 mm/s^2) vi chan trai doi tu the de bu tinh tien rieng cua Foot"
+di_bo_gai = "DAT: di bo golden P1: gia toc max 53.66 -> 53.66, gai 5.993 -> 5.994 (clip Python goc da 5.99 > 4 nen 'gai <= 4' khong the dat bang chi so nay tren clip di bo; bam_san KHONG tang)"
+mocap_nhieu = "nhieu +-3 mm tren ca hai Foot moi khung: do 6 khoang, truot 7.130 -> 0.193 mm; chim -0.022 mm; khong lam xau"
+xuong_ngoai_chan = "xuong ngoai chan/hong giu nguyen tung bit (clip di bo)"
+clip_bay = "hai chan nhac 0,2 m ca clip: 0 khoang do, clip KHONG doi (tinh_tien va xoay y nguyen)"
+ca_xau = "0/1/2 khung, quaternion NaN, tinh tien NaN, fps 0/NaN, so_xuong lech, xoay ngan, cham rong, cham khung ngoai clip / diem la / usize::MAX, clip khong lap + khoang vat moi, khung rong: 0 panic"
+file_dai_nhat = 205
+
+ly_do = "TRUOT theo dung cau chu chi o mot tieu chuan: 'gai <= 4' do bang chi so 7.2 tren clip truot gia sau bam_san = 6.63 (> 4). Nguyen nhan da phan biet: do chi so (p95 bi chan duoi 1e-3 khi clip gan nhu tinh), khong phai bam_san them gai thuc (gia toc tuyet doi sau 6.6e-3 m/s^2, di bo golden 53.7). Cac tieu chuan khac DAT: truot 30 mm -> 0.0000 mm, chim 5 mm -> +1e-5 mm, khoang tu do khop khoang that +-1 khung (20/20), ca xau khong panic, khung khong sua giu nguyen bit, khong lam hong clip di bo. Khong tu noi: can quyet dinh chi so (vd gai chi tinh khi max > 0,1 m/s^2, hoac p95 san tuong doi) roi do lai."
+
+loi_chan = [
+  "tests/bam_san.rs:41-49 (truot_gia_gai_duoi_4, #[ignore]) / xuong-dong-do gia_toc.rs thong_ke_gia_toc: gai = max/max(p95, 1e-3) = 6.63 > 4 tren clip truot gia sau bam_san. Day la chi so (gia toc tuyet doi 6.6e-3 m/s^2). Can quyet dinh chi so; bam_san khong co loi thuat toan o day.",
+]
+loi_khong_chan = [
+  "bam_san.rs: tren clip tinh (hau het khop dung yen) bam_san lam gia toc tuyet doi tang tu 1.9e-6 len 6.6e-3 m/s^2 (chan trai doi tu the bu tinh tien rieng cua Foot, ong chan co gia toc nho). Khong dang ke vat ly nhung khien chi so gai nhay; co the lam dep hon bang cach giu nguyen xoay ong chan khi do dich = 0.",
+  "bam_san_di.rs: gai <= max(4, 1.05 x gai truoc) — nguong tuong doi, khong phai 'gai <= 4' ghi trong ke hoach (clip Python goc da 5.99).",
+  "do_khoang_cham: got lech 1 khung o hau het clip so voi khoang that theo pha (nam trong +-1 cho phep) — khong loi.",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-ik --test kiem_2_6 -- --nocapture --test-threads=1
+hat 0..7, F = 31/60: truot 30.000 -> 0.0000 mm (khoang that / do / do-roi-do-that); chim -5.0000 -> 0.00001 mm
+20 khoang that: lech khung gan nhat 0 hoac 1; so khoang khong khop +-1: 0
+truot gia TRUOC: max 1.877e-6 p95 0 gai 0.000; SAU: max 6.631e-3 p95 1.246e-4 gai 6.631; di bo golden max 53.7 m/s^2
+kiem chung chi so: cong 1 mm o 1 khung 1 khop -> gai 1800.000 (max 1.800e0)
+di bo: gia toc max 53.66 -> 53.66; gai 5.993 -> 5.994
+nhieu +-3 mm: do 6 khoang; truot 7.130 -> 0.193 mm (sach 0.061); chim -0.022
+TONG ca panic: 0 []; test result: ok. 5 passed
+"""
+
+[vong_2]
+ngay = "2026-12-11"
+vong = 2
+quyet_dinh = "2026-12-11 (nguoi dung qua dieu phoi): gai = 0 khi gia toc max < 0,1 m/s^2 (GIA_TOC_TOI_THIEU_GAI trong xuong-dong-do/src/nguong.rs, gia_toc.rs:77); chu tieu chuan 03_chuyen_dong.md da sua."
+ket_luan_doi = "truot -> dat"
+gai_clip_truot_gia = "DAT: sau bam_san max 6.631e-3 m/s^2 < 0,1 nen gai = 0.000 (truoc: 6.631); test tac gia truot_gia_gai_duoi_4 da bo ignore va qua (bam_san 6/6)"
+hai_phia_nguong = "DAT (kiem_2_6.rs::gai_hai_phia_nguong_va_khong_che_gai_that): clip tinh + 1 khung lech o mot khop la: max 0.0990 -> gai 0.00; max 0.1010 -> gai 101.00 (nhay tu 0 len > 4 dung tai 0,1 m/s^2)"
+khong_che_gai_that = "DAT: clip gai gia ra_gai_gia (nhay 5 cm) F = 60, 120: max 90.0 m/s^2, gai 90000 — van FAIL; clip nghi hoan toan gai = 0; di bo golden van gai 5.993 -> 5.994 (khong thay doi, tren 0,1 m/s^2 nen khong bi luat moi che)"
+test_cu_cap_nhat = "kiem_2_6.rs::gai_clip_truot_gia_la_loi_chi_so: assert cu 'gai > 4 do p95 <= 1e-3' (khoa hanh vi cu) -> 'gai == 0 theo luat moi'; them test hai phia nguong. Moi test khac cua kiem (truot 30 mm, chim 5 mm, khoang cham 20/20, nhieu, ca xau) giu nguyen nguong va van xanh"
+loi_chan_con_lai = "KHONG CON (loi chan cu — gai 6.63 > 4 — da het theo quyet dinh)"
+lenh = "cargo test -p xuong-dong-ik --test kiem_2_6 -- --nocapture (6/6); cargo test -p xuong-dong-ik --test bam_san (6/6, khong con ignored); cargo test -p xuong-dong-do (xanh)"
+
+[vong_3]
+ngay = "2026-12-11"
+vong = 3
+nguoi_kiem = "agent kiem doc lap dot 5 (khong phai tac gia)"
+ket_luan = "dat"
+chat_luong = "Giu nguyen: bam_san khong tu de gai mot khung. Dinh nghia gai moi (dinh mot khung) thoa tren di golden va di + nhieu."
+file_kiem = "crates/xuong-dong-ik/tests/kiem_2_6.rs (214 -> ~245 dong: them gai_moi_dinh_mot_khung_sau_bam_san)"
+lenh = "cargo test -p xuong-dong-ik --offline --test kiem_2_6 -- --nocapture --test-threads=1  => 7 passed"
+gai_moi = "di golden P1 tien: max 53,66 gai 0,135 -> sau bam_san max 53,66 gai 0,134; di + nhieu +-3 mm o hai Foot: gai 1,821 -> sau bam_san 1,425 (<= 4); trượt giả 30 mm sau bam_san: gai 0 (max < 0,1 m/s^2). Con so cu (max/p95) cua di golden: 5,99."
+luu_y = "Do nhay cua dinh nghia moi voi gai that tren clip co chuyen dong manh: xem DONG-7.2 (lo hong)."
+
+[vong_4]
+vong = 4
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap dot 6 (khong phai tac gia)"
+ket_luan = "dat"
+chat_luong = "Ket luan dua tren chi so gai: van dat voi gai moi (phan du noi suy). kiem_2_6::gai_hai_phia_nguong_va_khong_che_gai_that dang DO vi khoa dinh nghia cu (gai nhay 0 -> 101 tai 0,1 m/s^2); da cap nhat assert theo gai moi (do bang met: lech 0,056 mm tren nguong -> gai 0,06 < san 1 mm; duoi nguong gai = 0; gai 2 cm mot khung tren clip tinh > 4; clip gai gia ra_gai_gia 60/120 van > 4)."
+file_kiem = "crates/xuong-dong-ik/tests/kiem_2_6.rs (sua 1 assert + them ca 2 cm)"
+lenh = "cargo test --release -p xuong-dong-ik --offline --test kiem_2_6 => 7 passed; cong --mien dong: DONG-2.6 DAT; bam_san*.rs xanh"
+luu_y = "Thay doi assert la theo dinh nghia moi, khong ha tieu chuan 2.6 (gai <= 4 sau bam_san, gia toc < 0,1 -> gai 0)."

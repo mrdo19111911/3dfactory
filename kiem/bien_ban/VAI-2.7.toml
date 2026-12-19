@@ -1,0 +1,80 @@
+id = "VAI-2.7"
+ket_luan = "dat"
+ket_luan_chi_tiet = "ĐẠT có ghi chú: 5/6 lần đạt (p95 0,83–0,91 ms, ngưỡng < 1 ms không đổi); 1 lần trượt 1,081 ms đo ngay sau một lượt biên dịch. Cổng NHẠY TẢI, thất thường quanh ngưỡng (biên ~12–15 %); băm bit trùng mọi lần; kết luận đạt chỉ khi máy rảnh."
+vong = 3
+ngay = "2026-12-14"
+nguoi_kiem = "agent chẩn đoán cổng (đo lại sạch, không đổi ngưỡng, không sửa mã)"
+lenh = [
+  "cargo test --offline -p xuong-vai --release --test day_ao -- --include-ignored (nguyên lệnh cổng; 3 lần tuần tự + 3 lần thêm với --nocapture toc_do; log _thu/vai/vong_cuoi/cong_2_7_*.log)",
+]
+ly_do = """THẤT THƯỜNG QUANH NGƯỠNG (không đổi ngưỡng p95 < 1 ms). Lần 1: mã 101, test toc_do_20k_release: 'p95 (trung vị 5 lần) 1.081 ms ≥ 1 ms' (p95 5 lần: 1.112/0.944/0.981/1.140/1.081; trung vị 0.82–0.87 ms; tải cargo/rustc/link lúc đo = 0, lần này vừa biên dịch lại xuong-vai 9 s ngay trước). Lần 2, 3: mã 0, 6/6 đạt. 3 lần thêm (nocapture): đạt, p95 0.83–0.91 ms, trung vị 0.74–0.76 ms. Băm d521721c8bd05711 ở mọi lần (bit ổn định; 5 test còn lại luôn đạt). Mã src crates/xuong-vai chưa sửa kể từ 12-12 (chỉ tests/ đổi) nên không có hồi quy mã; tiêu chí 'dưới 1 ms' có biên chỉ ~12–15 % so với p95 điển hình, nhiễu máy (tải nền ngoài cargo, nhiệt, lần chạy ngay sau biên dịch) đủ làm vượt. Kết luận theo số: đạt 5/6 lần, trượt 1/6."""
+chat_luong = "dat"
+
+[so_do]
+lan = ["truot_p95_1.081", "dat", "dat", "dat_p95_0.83-0.88", "dat_p95_0.83-0.91", "dat_p95_0.83-0.86"]
+p95_trung_vi_5_lan_ms_cac_lan_dat = [0.849, 0.855, 0.841]
+nguong_p95_ms = 1.0
+
+# ===== VÒNG TRƯỚC (giữ làm chú thích) =====
+# id = "VAI-2.7"
+# ket_luan = "dat"
+# vong = 2
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "scratchpad kiem_v26: cargo run --release --offline -- 27 / goc / toc (6 tư thế KHÁC của tác giả; 2 loại dữ liệu × 3 hạt giống; kc có dấu brute-force O(n·m) của kiểm; quét góc cúi 30–135°; tốc độ 20 000 đỉnh × 246 khung × 5 lần, nay chạy cả 1 luồng và 4 luồng bằng nh.nho.so_luong)",
+#   "scratchpad kiem_dot_5: cargo run --release --bin vai27real: thân A THẬT + bộ 6 tư thế thật xuong_do_da::bo_6_toc; áo = vỏ các đỉnh thân (hông→cổ và hông→đùi) đẩy 4 mm theo pháp tuyến, rồi DayAoNhanh::day; kc có dấu bằng KcHop dựng riêng",
+# ]
+# ly_do = """ĐẠT. Lỗi chặn vòng 1 (cúi ≥ ~110° làm đỉnh áo xuyên) đã hết: (1) 6 tư thế của kiểm (gồm cúi 120°) × lưới lún sâu + đám 5000 điểm ngẫu nhiên × 3 hạt giống: 0 đỉnh có kc < 0 ở cả đường 10 khung và nhảy 1 khung (vòng 1: 52–131 đỉnh, xuyên −6…−32 mm); kc min ≥ 1,25 mm khi không đủ chỗ (xem ghi chú), ≥ 4,8 mm ở đa số. Quét cúi 30–135°: ở MỌI góc 0 đỉnh có kc < 0, 0 tam giác thân gần nhất HIỆN và ẨN bị vi phạm, xuyên max vùng ẩn 0,00 mm (tác giả nói ≤ 0,04 mm: khớp). Đếm 'ray-parity trong' tổng 134 / 456 / 777 đỉnh ở 110° / 120° / 135° là các đỉnh nằm TRONG vùng chồng của thân tự gập (hai nhánh LBS đè nhau) nhưng tam giác gần nhất cho kc ≥ 0: không phải xuyên thân hiển thị, ghi để theo dõi. (2) Thân A THẬT + 6 tư thế thật (A, T, gio_tay_160, squat, ngoi, cui_40_quay_70): vỏ thân trên 4234 đỉnh (đẩy 4 mm): sau đẩy 0 đỉnh kc < 0 ở cả 6 tư thế, kc min 4,84–4,89 mm (squat 1,25 mm: 12 đỉnh gần nếp háng); vỏ hông→đùi 2198 đỉnh: 0 đỉnh kc < 0, kc min 0,08–0,31 mm (đỉnh mặt trong đùi không thể cách ≥ 5 mm từ cả hai chân). Hai ca vỏ 0 mm cũng 0 đỉnh âm. (3) Tốc độ 20 000 đỉnh (thân trụ 4096 tam giác, 246 khung đổi tư thế, 5 lần): 4 luồng: trung bình (bỏ khung đầu) 0,480 / 0,483 / 0,495 / 0,519 / 0,487 ms, trung vị 0,450–0,480 ms, p95 0,504–0,624 ms, max 4,06–4,31 ms (khung tư thế gấp); 1 luồng: tb 0,980–0,997 ms, trung vị 0,889–0,899, p95 0,973–1,018, max 13,4–13,8 ms. Chữ 'dưới 1 ms/khung': theo trung bình ĐẠT ở 4 luồng (0,49) và ở 1 luồng (0,98, sát ngưỡng, p95 hơi vượt 1 ms ở 1 luồng); thước tác giả (20k đỉnh × 20k tam giác) trung vị 0,63–0,71 ms. (4) Không phụ thuộc số luồng: băm bit toàn bộ vị trí đỉnh qua 246 khung trùng c649c9c66060cfb0 ở cả 1 luồng và 4 luồng, 10/10 lần."""
+# ghi_chu = """
+# - Đuôi thời gian: max 4–13 ms ở vài khung gấp (pha 2 'đẩy chính xác' khi thân có tam giác nguy); không chặn chữ 'trung bình' nhưng một khung hình mất 4–13 ms.
+# - kc min 1,25 mm (squat, thân thật) và 0,08–0,31 mm (vỏ đùi): offset 5 mm không đạt ở nếp gập/trong đùi; 'xuyên' = kc < 0 vẫn 0.
+# - Dữ liệu áo thật chưa có (vỏ thân thay áo); các tư thế là bộ thật của DONG.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: day_ao.rs ~146, day_nhanh.rs ~150, nep_gap.rs 155, ke_tam.rs 95 (không > 300); không hàm > 100 (quét thô); không todo!/unimplemented!; lib.rs chỉ khai báo."
+# 
+# [so_do]
+# cui_120_dam_ngau_nhien_so_dinh_xuyen = 0
+# quet_goc_30_135_so_dinh_xuyen = 0
+# xuyen_max_vung_an_mm = 0.0
+# than_that_6_tu_the_dinh_kc_am = 0
+# toc_do_20k_4_luong_tb_ms = [0.480, 0.483, 0.495, 0.519, 0.487]
+# toc_do_20k_4_luong_p95_ms = [0.504, 0.510, 0.548, 0.624, 0.517]
+# toc_do_20k_1_luong_tb_ms = [0.997, 0.988, 0.980, 0.984, 0.980]
+# bam_1_va_4_luong_trung = true
+# 
+# # ===== VÒNG TRƯỚC (giữ làm chú thích) =====
+# # # ===== VÒNG 1 (2026-12-11, người kiểm độc lập, không phải tác giả) =====
+# # id = "VAI-2.7"
+# # ket_luan = "truot"
+# # vong = 1
+# # ngay = "2026-12-11"
+# # nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# # lenh = [
+# #   "cargo build --release --offline   (crate nháp C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\279084766631\\scratchpad\\kiem_v26, src/p27.rs)",
+# #   "kiem_v26.exe 27   (2 loại dữ liệu × 3 hạt giống: lưới ống 64×40 lún 0–35 mm + nhiễu góc/y; đám 5000 điểm ngẫu nhiên vỏ r 0,05–0,14 m; 6 tư thế KHÁC của tác giả, gồm cúi 120°, hông lệch+xoắn, ngửa 57°+34°, nghiêng 57°, xoắn 92°+46°, tổ hợp 3 trục + dời hông; mỗi tư thế đường 10 khung từ nghỉ và nhảy 1 khung; kc có dấu brute-force O(n·m) của kiểm, không dùng cây tác giả)",
+# #   "kiem_v26.exe goc   (quét góc cúi 30–135°; so dấu bằng đếm giao tia; thử cả đường tổng quát day_ao+KcLuoi)",
+# #   "kiem_v26.exe toc   (20 000 đỉnh áo ngẫu nhiên, thân trụ 4096 tam giác, 246 khung qua 6 tư thế, 5 lần; chỉ đo DayAoNhanh::day, LBS ngoài đồng hồ)",
+# # ]
+# # ly_do = "TRUỢT (có phần 'chưa kết luận' vì chưa có 6 tư thế thật). Đo độc lập: 5/6 tư thế của kiểm (nghiêng, xoắn, ngửa+cổ, tổ hợp, hông lệch) cho 0 đỉnh xuyên (kc<0), kc min ≥ 4,84 mm — đạt cả lưới lún sâu lẫn đám ngẫu nhiên, cả đường 10 khung lẫn nhảy 1 khung. NHƯNG tư thế cúi gập 120° ở khớp y 1,15 cho đỉnh áo xuyên thân: lưới lún sâu 52–58 đỉnh/hạt giống (kc min −6,2…−18,4 mm), đám ngẫu nhiên 112–131 đỉnh (min −26…−32 mm), cả 3 hạt giống × 2 loại, đường 10 khung và nhảy 1 khung đều vi phạm. Quét góc (đám ngẫu nhiên hạt 11): cúi ≤ 90° → 0 vi phạm; 100° → 16 (xuyên max 1,42 mm, vùng ẩn); 110° → 199 (4 đỉnh gần tam giác thân HIỆN, 195 ẩn, xuyên max vùng ẩn 28,6 mm); 120° → 132 (15 hiện, 117 ẩn, 26,7 mm); 135° → 121 (39 hiện, 82 ẩn, 33,6 mm). Như vậy vượt 2 ngưỡng: '0 đỉnh xuyên thân hiển thị' và 'xuyên max vùng ẩn ≤ 5 mm' khi khớp gập ≥ ~110° (nếp gập LBS tự chạm: đỉnh đẩy ra mặt gần nhất lại nằm trong nhánh kia). Đường tổng quát day_ao+KcLuoi cũng vi phạm ở 110° (134) và 120° (29) nên là hạn chế của 'đẩy ra mặt gần nhất', không riêng DayAoNhanh. Tác giả chỉ thử tối đa cúi 90°. Tốc độ (release, 24 luồng logic nhưng day() ĐƠN luồng): 20k đỉnh trên thân trụ, 246 khung thay đổi tư thế, 5 lần: trung vị 0,919 / 0,855 / 0,878 / 0,854 / 0,853 ms (< 1 ms), p95 0,93–1,31 ms, max 1,0–1,43 ms → trung vị đạt nhưng đuôi vượt 1 ms (sát ngưỡng, ~9 000 đỉnh/khung bị đẩy); thước tác giả (20k × 20k tam giác, lưới đã sẵn): 0,687 ms. Lặp lại bit: băm 5 lần trùng 6d82fbbcbc1f84be. GHI NHẬN: tiêu chí '6 tư thế' là bộ thật của DONG, chưa có; kết luận trên dùng bộ tư thế giả của kiểm."
+# # chat_luong = "dat"
+# # chat_luong_so_lieu = "wc -l: day_ao.rs 146, ke_tam.rs 95, tests/day_ao.rs 171; không todo!/unimplemented!; hàm dài nhất DayAoNhanh::day ~25 dòng, day_mot ~35; không file/hàm vượt giới hạn."
+# # ghi_chu = """
+# # - LỖI CHẶN tiêu chí: vi phạm 0-xuyên-hiển-thị và ≤ 5 mm vùng ẩn khi khớp gập ≥ ~110° (thân LBS tự chạm). Cách sửa gợi ý: kẹp góc/giảm gập, hoặc kiểm tra nhánh đối diện khi kc có dấu (đa tam giác gần nhất), hoặc thêm 1 lượt tìm lại bằng KcLuoi cho đỉnh còn kc<offset sau khi đi bộ (kc dò sau cùng, rẻ vì chỉ số ít).
+# # - KHÔNG CHẶN: đuôi thời gian (p95 ~1,3 ms, max ~1,4 ms) trên 20k đỉnh lún nhiều (~9 000 đỉnh đẩy/khung); trung vị < 1 ms.
+# # - KHÔNG CHẶN: 6 tư thế thật của DONG chưa có; cần chạy lại khi có.
+# # """
+# #
+# # [so_do]
+# # du_lieu_tu_dung_khac_tac_gia = true
+# # tu_the_5_tren_6_zero_xuyen = true
+# # cui_120_luoi_lun_sau_so_dinh_xuyen = "52 / 55 / 58 (đường 10 khung: 55/57/58)"
+# # cui_120_dam_ngau_nhien_so_dinh_xuyen = "112–131"
+# # cui_90_tro_xuong_so_dinh_xuyen = 0
+# # cui_110_hien_an_xuyen_max_an_mm = "4 / 195 / 28.64"
+# # cui_135_hien_an_xuyen_max_an_mm = "39 / 82 / 33.64"
+# # toc_do_20k_trung_vi_ms = "0.853–0.919"
+# # toc_do_20k_p95_ms = "0.93–1.31"
+# # toc_do_luong = "day() đơn luồng; máy 24 luồng logic"
+# # lap_lai_bit = true

@@ -1,0 +1,53 @@
+id = "VAI-3.3"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+lenh = [
+  "kiem_dot_6: cargo run --release --bin vai33 (mac | non): thân giả than_tru đi bộ GIẢ (DiBoGia::tu_hat_giong, 10 s = 600 khung) sau 120 khung lắng; ThamSoVai::default() (12×1); BoMoPhongRong 1 và 8 luồng; hạt giống 0x3333, 7, 20261211",
+  "tự đo: xuyên = khoảng cách có dấu tới viên nang/cầu của thân giả ở khung hiện tại, mọi đỉnh mọi khung (proxy) và lưới đẹp (ap_proxy mỗi 4 khung); giãn = max (l−l0)/l0 theo cạnh mọi khung; vận tốc lắng = dịch chuyển lớn nhất giữa 2 khung cuối lắng",
+]
+ly_do = """ĐẠT theo chữ gốc (váy nón 544 đỉnh) và ĐẠT trên lưới dày. (1) Váy nón 544 đỉnh, 3 hạt giống: 0 đỉnh xuyên > 1 mm; giãn max 0,26 % đi / 0,14 % lắng; không NaN; lặp lại bit; 1 luồng == 8 luồng; lắng 120 khung xong dịch 0,037 mm/khung (< 1 mm). (2) Váy dày 6144 đỉnh qua proxy 5000 đỉnh (mặc định 12×1): lắng giãn 1,96 % (lưới proxy) / 1,40 % (lưới đẹp); đi 10 s hạt 0x3333 2,11 %, hạt 7 2,51 %, hạt 20261211 3,72 % (lưới đẹp 2,03–2,53 %); 0 xuyên >1 mm (proxy và lưới đẹp); lắng dịch 0,467 mm/khung; 1 luồng == 8 luồng từng bit ở cả 3 hạt. (3) Ống đều 4800 đỉnh (không proxy): lắng 1,58 %; đi 2,10 / 2,31 / 3,29 %; 0 xuyên; dịch 0,320 mm; bit 1==8. Tất cả < 5 %. Khớp số tác giả (1,96 % lắng; 1,6–3,7 % đi). Ghi chú: thân là thân GIẢ (đúng chữ); ca không có thân thật. Thời gian 10–18 ms/khung ở lưới dày (không thuộc tiêu chí)."""
+chat_luong = "dat"
+chat_luong_so_lieu = "nháp ngoài dự án."
+
+[so_do]
+non_gian_max_di_pt = 0.26
+vay_6144_gian_lang_pt = 1.96
+vay_6144_gian_di_pt = [2.11, 2.51, 3.72]
+ong_4800_gian_lang_pt = 1.58
+ong_4800_gian_di_pt = [2.10, 2.31, 3.29]
+xuyen_dinh_tren_1mm = 0
+bit_1_vs_8_luong = true
+lang_dich_max_mm = 0.467
+
+# ==== VONG CU (giu lai, khong phan tich) ====
+# id = "VAI-3.3"
+# ket_luan = "dat"
+# vong = 1
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "cargo test --offline -p xuong-vai --release --test vai_rong (3 passed, 2 ignored)",
+#   "scratchpad kiem_dot_5: cargo run --release --bin vai33 -- non: váy nón 544 đỉnh trên thân trụ giả, đi bộ GIẢ DiBoGia hạt giống 0x3333 / 7 / 20261211 (KHÁC SEED của tác giả), lắng 120 khung rồi đi 10 s (600 khung); đo viết lại: xuyên = −kc tới các hình viên nang/cầu trong tu_the().vc bằng công thức điểm–đoạn của kiểm (không dùng kc_hinh), giãn = max (l−l0)/l0 trên mọi cạnh proxy và trên cạnh lưới đẹp; 1 luồng, 8 luồng, chạy lại",
+#   "cargo run --release --bin vai33 (không tham số): váy dày 128×48 = 6144 đỉnh qua proxy (16 và 32 bước con, 8 luồng), đối chứng lưới đều 120×40 = 4800 đỉnh KHÔNG qua proxy",
+# ]
+# ly_do = """ĐẠT theo đúng chữ ('váy nón trên thân giả đi bộ 10 s: 0 đỉnh xuyên viên nang > 1 mm; giãn max < 5 %; không NaN; lặp lại bit; lắng 120 bước xong vận tốc < 1 mm/khung'): váy nón 544 đỉnh, 3 hạt giống × (lắng 120 + đi 10 s): 0 đỉnh-khung xuyên > 1 mm (proxy và lưới đẹp), xuyên max 0,000 mm; giãn max 1,15–1,18 % (lắng 0,11 %; trung bình phần bị kéo ≤ 0,057 %); lưới đẹp 1,14–1,17 %; NaN không; bit trùng giữa 1 luồng và 8 luồng và giữa hai lần chạy ở cả 3 hạt giống; lắng: dời khung cuối 0,066 mm/khung (< 1 mm); đùi thật sự chạm váy (4–14 đỉnh trong 1 cm của đùi) nên phép thử xuyên có nghĩa; 1,95 ms/khung (tác giả 2,7). Dữ liệu GIẢ đúng như chữ tiêu chí (thân trụ + viên nang đùi, đi bộ giả), nên mục đạt ở phạm vi chữ; không chứng minh gì về chuyển động/thân/váy thật. ĐO THÊM váy dày qua proxy (chữ tiêu chí không đòi, nhưng VAI-3.3 phụ thuộc VAI-3.2 và VAI-3.5 dùng váy thật dày): lỗi nặng xác nhận lời tác giả: váy 6144 đỉnh → proxy 5000 đỉnh, mô phỏng giãn max 23,21 % lúc lắng và 62,83 % lúc đi (16 bước con; 8 luồng, 11,5 ms/khung); 32 bước con: 18,47 % / 65,60 %, 23 ms/khung; lưới đẹp dựng lại 18,45 % / 65,68 % (16) và 14,39 % / 51,72 % (32); xuyên 0 ở mọi ca; dời khung cuối khi lắng 2,3 mm (16 bước con, > 1 mm) và 22 mm (32 bước con, không lắng xong). Đối chứng lưới đều cùng cỡ (120×40 = 4800 đỉnh, KHÔNG proxy): giãn lắng 1,25 %, đi 12,34 % (vẫn > 5 %); lưới đều thô méo 70×70: lắng 0,91 %, đi 18,75 %. Vậy proxy làm xấu rõ rệt khi lắng (23,2 % vs 1,25 %; ~18 lần) và khi đi (62,8 % vs 12,3 %; ~5 lần), và RIÊNG lưới dày ~5k đỉnh đã vượt 5 % lúc đi ngay cả không proxy (tác giả báo lưới đều 1,35 %: tôi tái hiện được số lắng ~1,25 %, không phải số đi)."""
+# ghi_chu = """
+# - Ca dày (váy thật dày, đi): KHÔNG đạt giãn < 5 % ở mọi cấu hình đã thử; nặng gấp ~5 lần bản không proxy → VAI-3.5 (gloria, tifa, capheny) sẽ trượt nếu dùng đường này. Gợi ý: tăng vòng/bước con thích ứng theo kích thước, hoặc proxy đều cạnh hơn, hoặc kẹp giãn.
+# - Chuyển động đi bộ do DiBoGia (giả, biên độ nhỏ: đùi vài cm/khung); mô phỏng khung 1/60 s, 16 bước con.
+# - Thời gian 1,95 ms/khung chỉ ca 544 đỉnh; ca dày 10–23 ms/khung.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: vai_rong.rs 118, do_rong.rs ~110, kieu_rong.rs ~100, di_bo_gia.rs ~70, tests/vai_rong.rs 117 (không > 300); không hàm > 100 (quét thô); không todo!/unimplemented!; lib.rs chỉ khai báo."
+#
+# [so_do]
+# vay_non_xuyen_1mm = 0
+# vay_non_gian_max_phan_tram = 1.18
+# vay_non_lang_dich_cuoi_mm = 0.066
+# vay_non_ms_khung = 1.95
+# bit_1_8_luong_lap_lai = true
+# vay_day_proxy_gian_lang_phan_tram = 23.21
+# vay_day_proxy_gian_di_phan_tram = 62.83
+# vay_day_proxy_32_buoc_gian_lang_di_phan_tram = [18.47, 65.60]
+# luoi_deu_4800_khong_proxy_gian_lang_di_phan_tram = [1.25, 12.34]

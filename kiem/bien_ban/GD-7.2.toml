@@ -1,0 +1,75 @@
+id = "GD-7.2"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = """
+agent kiểm độc lập đợt 6 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot6_ve_{a,b,c}.rs, xuong-app/tests/kiem_dot6_app.rs, xuong-bang/tests/kiem_dot6_bang.rs. Ảnh/log: kiem/anh_moi/kiem_dot6/.
+"""
+chat_luong = """
+Khá.
+"""
+ly_do = """
+(9) Nút góc nhìn Trước/Bên/Sau/Vừa khung × máy cũ xa ×0,5 / ×2: vòng 80,0 px, nắm 7/7 điểm (8/8 cấu hình). HẠN CHẾ CUỘN CHUỘT (app không nhận sự kiện khi máy đổi): zoom vào ×0,8 → vòng hiển thị 100,1 px, bấm vòng nắm 1/7 và các cú trượt làm BỎ CHỌN xương (gizmo biến mất); zoom ra ×1,3 → 61,5 px, 7/7; ×1,6 → 49,9 px, 7/7; sau sự kiện chuột kế tiếp vòng đúng lại 80 px. Mức NHẸ (cần chọn lại xương sau khi cuộn). (10) 256 lần nhấn-thả/kéo 0 px trên mọi điểm vòng: dự án không đổi, 0 bước hoàn tác mới; kéo thật = đúng 1 bước, hoàn tác về đúng trạng thái; kéo ra rồi đưa về đúng điểm nhấn vẫn tạo 1 bước với xoay_tay leftLowerLeg = Quat(4,5e-8,0,0,1) (dư số ~5e-6°, không đổi gì thấy được) — nhẹ. (12) app dùng NEN_APP, Canh.san = true (canh.rs:52-53), ảnh app: bật sàn lệch 73551 điểm so san=false, khác NEN_KIEM_CU 255615 điểm → sàn đặc + bóng tiếp xúc có thật.
+"""
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_dot6_app -- --nocapture --test-threads=1",
+  "  test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.05s",
+  "cargo test -p xuong-app --offline --test gizmo_may_hien_tai",
+  "  test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+]
+ghi_chu = "Vòng cũ giữ trong [vong_1] trở xuống. Cổng đợt 6: xem 28/32 đạt, gd 18/27 đạt."
+
+[so_do]
+nut_goc_nhin="80,0 px, 7/7 (8 cấu hình)"
+cuon_zoom_vao_0_8="100,1 px, 1/7, bỏ chọn xương"
+buoc_rong_256_lan=0
+san_va_nen_app="có"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/ung_dung_chon.rs:29 (theo_lenh_cam) / chon.rs:57"
+mo_ta = """
+Cuộn chuột đổi máy mà app không biết: gizmo lệch kích thước tới lần sự kiện chuột kế tiếp; bấm vòng hiển thị có thể bỏ chọn xương (zoom vào ×0,8: 1/7 nắm).
+"""
+tai_hien = "cargo test -p xuong-app --offline --test kiem_dot6_app cuon -- --nocapture"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/chon.rs:96 (da_xoay)"
+mo_ta = """
+Kéo ra rồi về đúng điểm nhấn vẫn tạo 1 bước hoàn tác chứa xoay dư ~1e-7.
+"""
+tai_hien = "cargo test -p xuong-app --offline --test kiem_dot6_app keo_ra_roi -- --nocapture"
+
+[vong_1]
+id = "GD-7.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Test của tôi: crates/xuong-app/tests/kiem_gd_7_2.rs (4 test, ~280 dòng). Chỉ phần tầng giả; phần 'xem GLB như cũ (xuong-app a.glb, nạp lại nóng)' phụ thuộc xuong-glb/XUAT-8.1 → CHƯA KIỂM."
+chat_luong = "Khá. chon.rs 154 dòng, ung_dung_chon.rs 72 dòng, gia_xuong.rs ~70 dòng; tách 'chọn' (thuần) khỏi 'app' tốt, test được không cửa sổ. Có 1 lỗi vừa về đồng bộ gizmo sau khi đổi góc nhìn (bên dưới)."
+ly_do = """
+Đạt các tiêu chí số: (a) CHỌN XƯƠNG: 30 góc máy ngẫu nhiên (hạt cố định) × 20 xương × 6 điểm, bấm cách đoạn 0/4/8/10,5 px về hai phía: 2962/2962 chọn đúng (chỉ tính ca không mơ hồ: xương khác cách xa hơn ≥ 3 px); bấm xa mọi đoạn > 16 px: 2474/2474 không chọn gì. Ngưỡng 12 px đúng. (b) CA XẤU của chon_xuong: ngoài vùng 3D, px NaN, vùng rộng 0, tên_đoạn thiếu/rỗng, danh sách rỗng, đoạn dài 0, đầu NaN → không panic, trả None; xương ẩn (hien_xuong=false) không chọn được; nút giữa/phải không chọn và không vào lịch sử; Kéo/Thả khi chưa nhấn → false, không lệnh. (c) KÉO GIZMO 90° ± 0,5°: 3 trục × 3 góc máy × cung 30°, 90°, −90°, 150°, 90° chỉ 1 sự kiện kéo: 30 ca kéo được (3 vòng nhìn gần ngang cạnh bị bỏ theo thiết kế COS_SONG_SONG) → mọi ca sai góc ≤ 0,5° và lệch trục ≤ 0,5°, ĐÚNG 1 bước hoàn tác mỗi lần kéo (kể cả 60 sự kiện kéo), hoàn tác 1 lần → DuAn == trước, làm lại → == sau.
+Phần chưa chấm: xem GLB như cũ (xuong-glb); 'test ung_dung cũ qua' không có file đó ở xuong-app (test mới tương đương nằm ở tests/ung_dung*.rs của tác giả, không chạy lại).
+"""
+lenh = [
+  "cargo test --offline -p xuong-app --test kiem_gd_7_2 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+]
+ghi_chu = """
+- Ca nhấn-thả không kéo trên vòng (không được tạo bước hoàn tác rỗng): test của tôi có nhánh này nhưng KHÔNG chạy được (không tìm được điểm nắm thoả điều kiện ở máy chính diện) → chưa kiểm.
+- Hằng NGUONG_XUONG_PX = 12 px.
+"""
+
+[vong_1.so_do]
+chon_ngau_nhien = "2962/2962 đúng; 2474/2474 trượt đúng"
+keo_gizmo_ca = 30
+sai_goc_toi_da_do = "≤ 0,5 (mọi ca)"
+buoc_hoan_tac_moi_lan_keo = 1
+gizmo_sau_nut_vua_khung_px = 159.2
+
+[[vong_1.loi]]
+muc = "vua"
+file = "crates/xuong-app/src/ung_dung_chon.rs:35 + chon.rs:60 (KeoGizmo.nhin)"
+mo_ta = "Gizmo được vẽ bằng máy quay của SỰ KIỆN CHUỘT gần nhất (keo_gizmo.nhin), chỉ cập nhật khi có chuột; app không biết máy quay hiện tại. Sau khi đổi góc nhìn bằng nút (Lenh::Xem(Goc(VuaKhung))) hoặc cuộn/zoom, các đoạn gizmo vẫn mang bán kính thế giới tính từ máy cũ: đo được 159,2 px thay vì 80 px (máy A xa gấp đôi → máy B vừa khung), tới khi có chuột kế tiếp. Trường hợp CHƯA có chuột nào thì dùng máy dự phòng đúng (80,00 px). Hệ quả lên thao tác (đo thử, chưa chặt): bấm lên 7 điểm của vòng đang hiện (159 px) dưới máy mới chỉ nắm được 1/7 (các lần trượt bỏ chọn xương nên các lần thử sau không độc lập) — vòng nhìn thấy to gấp đôi nhưng bấm trúng vòng đo theo 80 px ở máy mới."
+tai_hien = "cargo test --offline -p xuong-app --test kiem_gd_7_2 gizmo_sau_khi_doi -- --nocapture → '[GD-7.2] LỖI XÁC NHẬN: gizmo giữ bán kính thế giới tính từ máy cũ → 159.2 px thay vì 80 px'"

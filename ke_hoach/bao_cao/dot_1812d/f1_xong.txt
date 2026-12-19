@@ -1,0 +1,10 @@
+F1 xong (crate xuong-chia). Cả crate qua hết, 0 trượt, 1 bỏ qua (t11_do_gio, vốn ignored); so_do_tach 5 test (3 cũ + 2 mới).
+Tệp sửa: src/luot.rs (cham_tran = true khi bỏ lượt vì so_tam+them_tam > tam_toi_da; them_tam==0 vẫn false, tách nhánh),
+  src/chon.rs (gieo nhận canh_dai là closure FnOnce, thứ tự ngắn mạch giữ nguyên), src/so_do.rs (đổi chỗ gọi gieo),
+  tests/so_do_tach.rs (+2 test). Sao lưu: giao_dien_sao_luu_2026-12-15/sua_1812d_tach2/.
+N6: làm được, y từng bit (cùng biểu thức, chỉ tính lười; so sánh >= giữ nguyên).
+Test mới: e_tran_nho_cham_tran (trần = 3×gốc → cham_tran, số tam giác ≤ trần, đo lại còn vượt; trần mặc định → false;
+  ngưỡng góc 179° + trần 1 → false); f_tam_gap_nep_toi_het_tat_dinh (tấm gấp nếp có bump, cạnh gãy >60°, mép mở,
+  g=20° canh=0.03, 12 lượt: 648→6815 tam giác, còn vượt 0, hai lần chạy cùng tam/goc/cha, không chạm trần).
+Ghi chú: thử đầu với g=10°/0.01 ra 1,35 triệu tam giác (sát trần) nên nới ngưỡng cho test nhẹ; tấm gấp không bump thì không tách gì (đúng thiết kế: cạnh cứng).
+Chỉ số chạy cargo: lần đầu tasklist báo 2 cargo, vẫn chạy.

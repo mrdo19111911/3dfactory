@@ -1,0 +1,28 @@
+nguoi_duyet = "Duyệt cả 13"
+ngay = "2026-12-12"
+pham_vi = "9 ảnh = 3 ca (gia, nguoi_nghi, di_bo_0_5s) × 3 góc (truoc, ben, sau); 3 ảnh mat_cuoi CHƯA có, chờ miền Mặt (MAT-7.4); 4 ảnh còn lại trong 13 thuộc miền khác"
+nguon_loi_duyet = "lời duyệt đến qua phiên điều phối, không phải người dùng gõ trực tiếp ở phiên miền Xuất"
+ghi_chu = "ca nguoi_nghi gần trùng khung đầu ca di_bo_0_5s (chưa có GLB tư thế nghỉ riêng); ca gia chỉ là vòng tròn rỗng; ảnh chụp bằng xuong-xem debug, người thân trần không tóc/áo"
+nguon = "kiem/anh_moi/cho_duyet_062152/*.bmp (BMP 24-bit không nén, chuyển PNG bằng kiem/anh_png.py, khứ hồi điểm ảnh kiểm khớp)"
+
+[anh]
+"gia_truoc.png" = "4da0764b471d435a9011f16516655aabca8e70550f1a9704a8fd58ef989924c5"
+"gia_ben.png" = "bf3352d3be89841cde4099736a3ff897ac6ccaee0dcd5ebc291d0bf898858821"
+"gia_sau.png" = "76714cb79567571e08d73ddda6e2afddcaef51a536eeb7d8f000ba2eff105435"
+"nguoi_nghi_truoc.png" = "1ee7082148f32b78ce16b2500f3e5d8f69fee8ff111fcdc22fd36e9b1e05a2c7"
+"nguoi_nghi_ben.png" = "03c7de8c51e4bad5bff73c35b134db8b6e27aa9d8924b9ed58544ae82c57becc"
+"nguoi_nghi_sau.png" = "07b77b6b91b8f8d6ddb437618e96fbbffc2ac276ec975cb0ccb5c37e812e724d"
+"di_bo_0_5s_truoc.png" = "9ef1398ddc196da5177dfe4f4fb3b0a5070585c6bbde083a1d26223d7e5c0d20"
+"di_bo_0_5s_ben.png" = "fff082997642c2bdc60ecfe937a726bcfcf32a366338794b9e8ed57303b63751"
+"di_bo_0_5s_sau.png" = "5cec8a67f71be2875ddc4adf2e65fc096b66e185083a37c2e7712416f8443578"
+
+[sha256_bmp_nguon]
+"gia_truoc.bmp" = "274ab04f6656cc338953e72843f69702525f9c3f821706980ee2c4057cff2c45"
+"gia_ben.bmp" = "6f0e8d3054f1e2f16ffe9665a0c2a61eaebb5ca699efe65b3c93dc5139a0600e"
+"gia_sau.bmp" = "6085d60bd76e29321bf46634f6777c4cdcfc7b53a5cda0a04a3316faa5172e9f"
+"nguoi_nghi_truoc.bmp" = "76ae3b2b41ae9bfcf86396fec37188ae38eec33dcdcc0fe0274de7b03cd6824d"
+"nguoi_nghi_ben.bmp" = "bfc9a1696620d54aef8ea418feb1df4c94d330d659d5d9bd7791759aa08c5add"
+"nguoi_nghi_sau.bmp" = "75e334bdce5a4deedc642a513807b7f7a5d658145c5973006b1a7ac5ec403235"
+"di_bo_0_5s_truoc.bmp" = "443dcee4553a0be0ebf8313d7fab283ad19cc87e3b3a77fbf4d3dfd949bfa3e0"
+"di_bo_0_5s_ben.bmp" = "d68139105dfaa73ebfe5bdb35a97683416ffaa121927f01d78020cf92e217d2d"
+"di_bo_0_5s_sau.bmp" = "361726858a851b839fdcb666a4c7a6ecd4c7c195c2786bba5efecfd6f5044aa7"

@@ -1,0 +1,218 @@
+id = "VAI-2.6"
+ket_luan = "truot"
+vong = 6
+ngay = "2026-12-13"
+nguoi_kiem = "agent kiểm độc lập đợt 9 (không phải tác giả)"
+lenh = [
+  "cargo test --release --offline -p xuong-vai --test mat_na_ngoai  (KHÔNG --ignored: 3 passed, 0,18 s)",
+  "cargo test --release --offline -p xuong-vai --test mat_na_that -- --ignored --nocapture  (1 FAILED: than_a_ao_that_trong_dai_cham; 72,8 s; assert da lộ < 0,05 % và thủng do mặt nạ = 0)",
+  "đọc log lượt 4: mat_na_nhom.log, mat_na_cd.log, vua_dang.log, vua_canh.log; đọc mã: mat_ngoai.rs, anh_da_lo.rs, tests/mat_na_{that,cd,ngoai}.rs, vua_dang_mat.rs",
+]
+glb = ["mai__ao_thun_kinh.glb", "realistic_1__ao_quan_tam.glb", "women_in_jeans__jean_ao_len.glb"]
+ly_do = """TRƯỢT: da lộ >= 0,05 % ở CẢ 3 áo thật. Số tự chạy lại (trạng thái mã lúc đo, 2026-12-13 ~23:30): ao_thun_kinh 0,4891 %, ao_quan_tam 0,1413 %, jean_ao_len 0,6276 % (ngưỡng < 0,05 %: vượt 2,8 – 12,6 lần). Thủng THEO TẬP PX: thô 5 / 11 / 5, nền (không ẩn gì) 5 / 11 / 5, DO MẶT NẠ 0 / 0 / 0 -> phần 'thủng do mặt nạ' ĐẠT (ngưỡng 0). KHÔNG TÁI HIỆN được số của tác giả (0,1753 / 0,1954 / 0,3111) và cũng không khớp vòng 5 (0,1846 / 0,1630 / 0,1484): số của tôi khớp log lượt 4 (mat_na_nhom.log: 0,4891 / 0,1413 / 0,6276; mat_na_cd.log: 0,1413 và 0,6276), nghĩa là trạng thái mã hiện tại KHÁC trạng thái các số kia; các tệp xuong-vai/src sửa lúc 2026-12-13 22:04–22:15 (lib.rs, vua_dang.rs, vua_dang_mat.rs, om_gioi_han.rs, bam_om.rs, day_dep.rs) có thể là nguyên do (chưa xác minh) -> da lộ lúc này CAO HƠN vòng 5 ở ao_thun_kinh (0,1846 -> 0,4891) và jean_ao_len (0,1484 -> 0,6276), thấp hơn ở ao_quan_tam (0,1630 -> 0,1413). Cần điều phối giải thích vì sao số đổi ngược chiều sau vòng 'sửa vừa dáng đã hoàn lại'.
+(1) BẢN SỬA THƯỚC (mat_ngoai::co_lat) là sửa lỗi thật, không phải làm yếu ngưỡng: vùng áo = nơi thấy MẶT NGOÀI áo, xác định bằng hình học (tia +n/−n từ trọng tâm tam giác, chạm đầu là tam giác thân đi từ ngoài vào) thay vì chiều quấn của tệp; áo thật là vỏ dày/lật từng phần (log: ao_quan_tam lật 5210/10508 tam giác, 4055/8184 trong một thành phần). Test tests/mat_na_ngoai.rs (3 test, chạy KHÔNG --ignored, xanh) tái hiện lỗi: đảo chiều quấn không đổi số đo; vỏ dày lớp trong không bị tính là mặt ngoài (da lộ 0 như áo một lớp); áo lún 3 mm trong thân không bị lật (da lộ > 50 %). Ngưỡng 0,05 % không nới. Tác dụng thực: thước cũ -> mới = 0,5167 -> 0,4891; 0,2853 -> 0,1413; 0,7400 -> 0,6276 (vùng áo ao_quan_tam 426643 -> 339678 px). Tức chỉ bớt phần đếm nhầm, phần lớn da lộ còn lại là thật. Hạn chế: chỉ kiểm trên ống tổng hợp, tia dò dài 0,3 m.
+(2) Nhóm điểm ảnh da lộ (ảnh lớn nhất theo thước mới; lat / lun / khe / ho px): ao_thun_kinh 465 / 828 / 974 / 1892; ao_quan_tam 805 / 54 / 168 / 258; jean_ao_len 1132 / 321 / 530 / 2386. Nhóm 'ho' (hở thật, lún 0 mm, khe nhìn 70–200 mm) lớn nhất ở 2/3 áo và không do lún; 'khe' còn nhiều ở ao_thun_kinh. Ngồi/squat gây phần lớn: squat×1 2357 px da lộ ở ao_quan_tam so với 19–125 px ở các ca khác.
+(3) Soát cổng: mat_na_that ĐỎ khi thiếu thân A (assert trừ khi XUONG_CHO_THIEU_THAN_A=1) và có assert thật (da lộ, thủng do mặt nạ), gom lỗi 3 áo rồi panic; mat_na_cd: bien_the_mat_na CÓ assert thật (mặt nạ cuối không làm da lộ nhiều hơn 'không ẩn' ở mọi (tư thế, s); thủng do mặt nạ = 0; danh sách áo không rỗng; thiếu thân A cũng đỏ), chan_doan_mat_na chỉ in — nhận định vòng 5 'mat_na_cd không có assert' đúng với chan_doan, sai với bien_the_mat_na. 'Xanh giả' không có; 'đỏ' là đúng.
+(4) vua_dang (log lượt 4, không chạy lại): 21/23 bộ ĐẠT (cần >= 81 %: đạt, 91 %), trượt harley_cong_so (59 đỉnh xuyên KcHop max 5,465 mm, lệch dấu KcHop/KcLuoi 38) và bo_do_mai (không nạp được: thiếu tệp mai_shiranui__bo_do_mai.glb). vua_dang_mat.rs: KHÔNG được gọi ở đâu (grep: chỉ `pub mod vua_dang_mat` trong lib.rs; không src nào, không test nào dùng) — đúng là chưa nối vào đường sản phẩm; tiêu đề tệp tự ghi 'THỬ, CHƯA NỐI' (đo vua_mau: quan_tam chỉ 97 -> 94 mẫu, 74 -> 69 mm; thời gian x2–3,5)."""
+ghi_chu = """
+CÒN THIẾU để đạt (không nới ngưỡng):
+- Lún: tam giác áo bị giãn x5–x9 (vua_canh.log đường cũ max x10,1 jean; đường mẫu/mặt tới x26) bắc qua chỗ da lồi (xương đòn, cổ, mông) nên mặt cắt qua da dù đỉnh ngoài da.
+- Nhóm khe và hở (ho): khe cổ/gấu/tay hở thật (khe nhìn 70–200 mm) — mặt nạ không xoá được mà không thủng thân.
+- Hai hướng đang CHỜ QUYẾT (chưa ai duyệt): (a) dàn đỉnh theo tiếp tuyến trước khi nâng mặt; (b) cho cạnh max tăng.
+- ĐỀ XUẤT định nghĩa (chưa ai duyệt, KHÔNG áp dụng): chỉ đếm LÚN (da lộ nhóm 'lun'): theo tác giả 0,1598 / 0,0539 / 0,0255 %; theo log lượt 4 tôi đọc 0,1504 / 0,0465 / 0,0622 % (squat×1: 0,1096 / 0,0159 / 0,0622). Với cả hai bộ số, ao_thun_kinh vẫn >= 0,05 % (0,15 %), nên đổi định nghĩa sang 'chỉ lún' vẫn KHÔNG đủ đạt; jean_ao_len đạt theo số tác giả nhưng không theo log (0,0622 %). Hai bộ số tác giả/log không khớp nhau.
+- Vùng da lộ chủ yếu là hình học thật (khe cổ/gấu, độ sâu khe >= 3 cm theo mat_na_cd) chứ không phải mặt nạ.
+- Không sửa mã/test/ngưỡng/cổng; không --ignored cho mat_na_ngoai (khác lượt 4).
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "số mat_na_that tự chạy 1 lần; mat_na_ngoai tự chạy; phần nhóm/vua_dang đọc từ log lượt 4 (cùng trạng thái mã, số khớp lần chạy của tôi)."
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[so_do]
+da_lo_ao_thun_kinh_pt = 0.4891
+da_lo_ao_quan_tam_pt = 0.1413
+da_lo_jean_ao_len_pt = 0.6276
+nguong_da_lo_pt = 0.05
+thung_tho_px_3_ao = [5, 11, 5]
+thung_nen_px_3_ao = [5, 11, 5]
+thung_do_mat_na_px_3_ao = [0, 0, 0]
+nhom_px_ao_thun_kinh_lat_lun_khe_ho = [465, 828, 974, 1892]
+nhom_px_ao_quan_tam_lat_lun_khe_ho = [805, 54, 168, 258]
+nhom_px_jean_ao_len_lat_lun_khe_ho = [1132, 321, 530, 2386]
+chi_lun_pt_log_3_ao = [0.1504, 0.0465, 0.0622]
+vua_dang_dat = "21/23 (log lượt 4)"
+vua_dang_mat_duoc_goi = false
+cong_xanh_sai = false
+
+# ==== VONG 'TRUOC' (giu lai) ====
+# id = "VAI-2.6"
+# ket_luan = "truot"
+# vong = 5
+# ngay = "2026-12-12"
+# nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả)"
+# lenh = [
+#   "cargo test --release --offline -p xuong-vai --test mat_na_that -- --ignored --nocapture  (1 FAILED: than_a_ao_that_trong_dai_cham; 240,6 s test / 5 phút 41 s tổng) — assert da_lon < 0,05 % và do_mn == 0",
+#   "cargo test --release --offline -p xuong-vai --test mat_na_cd -- --ignored --nocapture  (2 passed; 787,8 s; chỉ chẩn đoán, KHÔNG có assert)",
+#   "cargo test --release --offline -p xuong-vai --test mat_na_px  (0 test: chỉ là module trợ giúp thung_tap, được mat_na_that dùng)",
+#   "cargo test --offline -p xuong-vai mat_na  (xanh: mat_na_an 1 passed phần chạy mặc định; mọi bộ khác 0 failed; các test --ignored không chạy)",
+# ]
+# glb = [
+#   "mai__ao_thun_kinh.glb", "realistic_1__ao_quan_tam.glb",
+#   "women_in_jeans__jean_ao_len.glb",
+# ]
+# ly_do = """TRƯỢT: da lộ >= 0,05 % ở CẢ 3 áo thật. Số tự đo (lớn nhất theo ảnh, dải chấm): ao_thun_kinh 0,1846 % (ẩn 2431/71980 tam giác); ao_quan_tam 0,1630 % (ẩn 107); jean_ao_len 0,1484 % (ẩn 2754). Khớp số tác giả 0,1846 / 0,1630 / 0,1484. Vượt ngưỡng 3,0-3,7 lần. 'Thủng 4/9/3 px' là thủng THÔ (đếm trong dải chấm, 12 hướng chuẩn + 6 độ cao); đã phân tách bằng so tập điểm ảnh (mat_na_px::thung_tap, đúng tiêu chí hiện hành): thô 4/9/3, nền (không ẩn gì) 4/9/3, DO MẶT NẠ 0/0/0 -> phần thủng ĐẠT (ngưỡng 0); toàn bộ px thủng là lỗi nền của phép đo (mặt sau bàn tay phải, tam giác thân 43360 / 41977 / 45065), có hay không mặt nạ đều thế. Khẳng định chéo bằng mat_na_cd: 'không ẩn' cho thủng 4/9/3 px và da lộ 0,1846/0,1630/0,1484 % TRÙNG HỆT 'cuối' (có mặt nạ). Số ghi (độ cao >= 60 độ, không chấm): thủng 20802 / 36797 / 5425 px; da lộ 0,0956 / 0,1583 / 0,0192 %. So vòng 4: ao_thun_kinh giảm 0,2005 -> 0,1846 % (mặt nạ ẩn 2721 -> 2431), thô 11 -> 4; hai áo còn lại không đổi. Soát cổng: mat_na_that CÓ assert đúng tiêu chí (da_lon < 0,05 và do_mn == 0, gom lỗi cả 3 áo rồi mới panic) nên ĐỎ là đúng, không phải xanh sai/đỏ sai. Nhận xét thêm (không đề nghị nới): da lộ không đổi dù bỏ mặt nạ -> con số 0,15-0,18 % do da thấy được trong vùng phủ của áo (khe cổ/gấu/tay, độ sâu khe phần lớn >= 3 cm theo mat_na_cd), không phụ thuộc mặt nạ; chỉ mặt nạ 'che mọi tư thế' mới hạ ao_quan_tam xuống 0,0448 % nhưng đổi lại thủng 6802 px."""
+# ghi_chu = """
+# - Máy BẬN (nhiều cargo/rustc của agent khác chạy song song; mat_na_cd mất 788 s). Số đo là xác định (độ phân giải ảnh, không phụ thuộc thời gian) nên không bị ảnh hưởng.
+# - Điểm yếu cổng (không làm sai kết luận): mat_na_that `return` ngay (xanh) nếu ThanThat::nap() trả None; mat_na_cd không có assert (chỉ in); mat_na_px không có test riêng. Cổng mat_na_that lần này chạy thật (nạp thân A, 3 áo, da_thu = 3 > 0).
+# - Đã đọc test: da_lon = max theo (tư thế, mức s) của tổng 12 hướng chuẩn + 6 độ cao (-30..45), tư thế A/T/giơ tay/squat/ngồi/cúi, s in {1; 0,5}; ngưỡng 0,05 % giữ nguyên, không nới.
+# - Không sửa mã/test; log nháp ở thư mục tạm (k5_*.log).
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không sửa .rs/ngưỡng/cổng; số tự chạy lại, không chép từ lượt test chung."
+# bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+#
+# [so_do]
+# da_lo_ao_thun_kinh_pt = 0.1846
+# da_lo_ao_quan_tam_pt = 0.1630
+# da_lo_jean_ao_len_pt = 0.1484
+# nguong_da_lo_pt = 0.05
+# thung_tho_px_3_ao = [4, 9, 3]
+# thung_nen_px_3_ao = [4, 9, 3]
+# thung_do_mat_na_px_3_ao = [0, 0, 0]
+# da_lo_khong_an_gi_pt = [0.1846, 0.1630, 0.1484]
+# ghi_so_do_cao_60_da_lo_pt = [0.0956, 0.1583, 0.0192]
+# cong_xanh_sai = false
+# may = "bận"
+#
+
+# ==== VONG CU (giu lai) ====
+# id = "VAI-2.6"
+# ket_luan = "truot"
+# vong = 4
+# ngay = "2026-12-12"
+# nguoi_kiem = "agent kiểm độc lập đợt 7 (không phải tác giả)"
+# lenh = [
+#   "cargo test --release --offline -p xuong-vai --test mat_na_an -- --include-ignored --nocapture  (8 passed: phần giả, gồm 12 hướng + dải độ cao, 100 % tập tam giác giả định, tái hiện thủng ngoài áo)",
+#   "cargo test --release --offline -p xuong-vai --test mat_na_that -- --ignored --nocapture  (1 FAILED: than_a_ao_that_trong_dai_cham; 63 s) — thân A thật + 3 áo thật qua nap_kho, 6 tư thế x {1,0; 0,5}, 12 hướng chuẩn + độ cao -30..+45 (4 phương vị) chấm; độ dốc >= 60 chỉ ghi số",
+# ]
+# glb = [
+#   "mai__ao_thun_kinh.glb", "realistic_1__ao_quan_tam.glb",
+#   "women_in_jeans__jean_ao_len.glb",
+# ]
+# ly_do = """TRƯỢT: da lộ trong vùng thấy mặt ngoài áo >= 0,05 % ở CẢ 3 áo thật. Số tự đo (lớn nhất theo ảnh trong dải chấm): mai ao_thun_kinh 0,2005 % (mảnh 1, ẩn 2721/71980 tam giác); realistic_1 ao_quan_tam 0,1630 % (2 mảnh, ẩn 107/71980); women_in_jeans jean_ao_len 0,1484 % (2 mảnh, ẩn 2754/71980). Ngưỡng < 0,05 %: vượt 3-4 lần. Phần 'thủng thân' ĐẠT theo định nghĩa đã duyệt: px thủng do mặt nạ = 0 ở cả 3 áo. Số px thô / nền / do mặt nạ: ao_thun_kinh 11 / 11 / 0; ao_quan_tam 9 / 9 / 0; jean_ao_len 3 / 3 / 0 — nghĩa là mọi px thủng đều là LỖI NỀN của phép đo (thủng cả khi không ẩn gì). Tái hiện lỗi nền (test in): ao_thun_kinh, tư thế T, s = 1,0, hướng nhìn (-0,866; -0,5; 0), px (175, 141), tam giác thân 41977 có trọng tâm tại (0,744; 1,567; 0,115) trên lưới thân nghỉ = ĐẦU CÁNH TAY/BÀN TAY phải (x gần 0,77 là mút bàn tay ở thân A tư thế T): nhìn thấy MẶT SAU của bàn tay nên tính là 'thủng'. Hai ví dụ khác: ao_quan_tam tư thế A, hướng (-0,966; -0,259; 0), px (197, 89), tam giác thân 41977 (cùng bàn tay phải); jean_ao_len tư thế A, hướng (-0,707; 0; 0,707), px (225, 166), tam giác thân 45065 tại (0,770; 1,531; 0,079) (cũng bàn tay phải). Ghi số (độ dốc >= 60 độ, không chấm): thủng 21306 / 36797 / 5425 px, da lộ 0,0581 / 0,1583 / 0,0192 %. Phần giả (`mat_na_an`) 8/8 đạt, nhưng không thay được phần thật: tiêu chí ghi 'thật 6 tư thế'. So vòng 3 (chỉ đo giả): phần 'thật' lần đầu có số, và trượt ở da lộ chứ không phải thủng."""
+# ghi_chu = """
+# ĐỔI TIÊU CHUẨN ĐÃ ĐƯỢC ĐIỀU PHỐI DUYỆT (áp dụng khi chấm): (1) test thật chấm trên 3 bộ chuẩn vay_xanh_mu, do_chien, bo_cong_so thay toàn kho 23 bộ; (2) mảnh ÔM chấm 'giãn vượt thân' ≤ 5 %, mảnh RỘNG giữ giãn thô ≤ 5 %; (3) VAI-2.6: px thủng do mặt nạ = thủng khi có mặt nạ mà không thủng ở cùng toạ độ khi không ẩn gì, ngưỡng 0, da lộ < 0,05 % giữ nguyên; (4) luật kiểm đầu vào: mảnh ôm có trung vị |kc| > 5 cm bị báo và không mô phỏng. Lưu ý phép đo: da_lon lấy từ tổng 7 bộ hướng (12 hướng chuẩn + 6 độ cao) cộng dồn theo từng (tư thế, mức s) — là chặt hơn lấy riêng 12 hướng chuẩn. Ảnh mặt nạ màu thật do XEM chụp: không kiểm trong lượt này. Cổng VAI-2.6 hiện gồm cả mat_na_that --ignored nên sẽ ĐỎ (đúng); không có test nào assert 'da lộ' cho 12 hướng chuẩn tách riêng — nên tách số 12 hướng ra khỏi tổng để biết tiến độ.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không sửa mã (.rs), ngưỡng, cổng; nháp trong scratchpad kiem_dot_6; số tự chạy lại, không chép từ lượt test."
+
+# [so_do]
+# da_lo_ao_thun_kinh_pt = 0.2005
+# da_lo_ao_quan_tam_pt = 0.1630
+# da_lo_jean_ao_len_pt = 0.1484
+# nguong_da_lo_pt = 0.05
+# thung_tho_px_3_ao = [11, 9, 3]
+# thung_nen_px_3_ao = [11, 9, 3]
+# thung_do_mat_na_px_3_ao = [0, 0, 0]
+# ghi_so_do_cao_60_da_lo_pt = [0.0581, 0.1583, 0.0192]
+# loi_nen_vi_tri = "mặt sau bàn tay phải (tam giác thân 41977 và 45065)"
+# mat_na_an_gia = "8/8 dat"
+
+# ==== VONG CU (giu lai, khong phan tich) ====
+# id = "VAI-2.6"
+# ket_luan = "truot"
+# vong = 3
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+# lenh = [
+#   "kiem_dot_6/v26 (bản kiem_v26 của vòng 2 + in số tam giác ẩn): cargo run --release -- 26 (áo trụ y 1,0–1,4 và 1,2–1,4; mặt nạ chỉ-nghỉ và giao; 6 tư thế × {1,0; 0,5} × 12 hướng × ảnh 256²)",
+#   "kiem_dot_6/v26: cargo run --release -- goc2 (quét ĐỘ CAO nhìn 88°…−88° × 4 phương vị × 6 tư thế, mặt nạ giao, cả hai áo)",
+# ]
+# ly_do = """TRƯỢT (chưa kết luận được phần 'thật'; phần giả vẫn còn thủng ở hướng nhìn gần dọc trục). (1) 12 hướng chuẩn × 6 tư thế × 2 áo × 2 loại mặt nạ: 0 điểm ảnh thủng thân và da lộ trong vùng thấy mặt ngoài áo = 0,0000 % — đúng như tác giả báo; trước đây 574–651 px nay là 0 (đã sửa). Kiểm nhận định 'áo ngắn ẩn 0/4096 tam giác': ĐÚNG — áo ngắn (1,2–1,4) với lề mặc định ẩn 0 tam giác thân (đạt 'da lộ' và 'thủng' vì không ẩn gì: mặt nạ không hoạt động ở ca này; với le_mep = 0 sẽ ẩn 960), áo dài (1,0–1,4) ẩn 948 (giao) / 960 (nghỉ), 4096 tổng (trước 1728). (2) Quét độ cao nhìn (hướng ngoài 12 hướng chuẩn), mặt nạ giao: THỦNG còn tồn ở hướng gần dọc trục: áo ngắn 88°: 268 px, 85°: 1092, 80°: 2551, 70°: 4187, −80°: 1856, −88°: 96; áo dài 88°: 1458, 85°: 1185, 80°: 2028, 70°: 3398, −37°: 4, −80°: 414, −88°: 1228 (các độ cao −60°…60°: 0). Da lộ trong vùng mặt ngoài áo ở 70°: áo ngắn 128/370 886 = 0,035 % (đạt < 0,05 %), áo dài 1267/297 627 = 0,43 % (> 0,05 %), 80°: 66/267 495 = 0,025 %, −80°: 17 và 13 px. Tức nếu 'thủng thân' tính ở mọi hướng nhìn (chữ tiêu chí không giới hạn hướng; người dùng chốt 'phải 0 điểm ảnh') thì vẫn trượt ở nhìn dọc trục (≥ 70° hoặc ≤ −80°: nhìn qua cổ/gấu áo); nếu người dùng chấp nhận bộ 12 hướng chuẩn thì đạt phần giả. (3) Phần THẬT chưa đo: tiêu chí ghi 'thật 6 tư thế' + 'ảnh mặt nạ màu do XEM chụp'; tất cả số trên là THÂN TRỤ GIẢ + áo trụ giả + 6 tư thế giả của kiểm (không phải thân A, không phải bộ trong kho); cổng VAI-2.6 (44,5 s) cũng chỉ chạy phần giả. Chưa kết luận cho dữ liệu thật → 'truot' theo quy ước."""
+# chat_luong = "dat"
+# chat_luong_so_lieu = "nháp ngoài dự án; không sửa mã tác giả."
+#
+# [so_do]
+# thung_12_huong_chuan = 0
+# da_lo_12_huong_pt = 0.0
+# an_ao_ngan_tam_giac = 0
+# an_ao_dai_tam_giac = 948
+# an_tong_tam_giac_than = 4096
+# thung_do_cao_70_ao_ngan_px = 4187
+# thung_do_cao_70_ao_dai_px = 3398
+# thung_do_cao_am80_ao_ngan_px = 1856
+# da_lo_70_ao_ngan_pt = 0.035
+# da_lo_70_ao_dai_pt = 0.43
+# thung_do_cao_trong_60_den_60 = 0
+# phan_that_do = false
+#
+# id = "VAI-2.6"
+# ket_luan = "truot"
+# vong = 2
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "scratchpad kiem_v26: cargo run --release --offline -- 26 (áo trụ y 1.0–1.4 và 1.2–1.4; mặt nạ chỉ-nghỉ và giao; 6 tư thế × {1.0, 0.5} × 12 hướng × ảnh 256²; cộng dồn theo tư thế)",
+#   "scratchpad kiem_v26: cargo run --release --offline -- goc2 (MỚI: quét ĐỘ CAO nhìn 88°…−88° × 4 phương vị × 6 tư thế, mặt nạ giao, áo ngắn 1.2–1.4 và áo 1.0–1.4)",
+# ]
+# ly_do = """TRƯỢT (tác giả chưa sửa; số đo trùng vòng 1). 12 hướng chuẩn: da lộ trong vùng thấy MẶT NGOÀI áo = 0,0000 % ở cả hai áo, mọi tư thế (0 px/0,47–1,0 triệu px) → vế 'da < 0,05 %' ĐẠT; nhưng 'VÀ 0 điểm ảnh thủng thân' KHÔNG đạt với áo ngắn 1.2–1.4: 651 px (mặt nạ chỉ-nghỉ; cúi 90° 550, ngửa 75, c45+cúi 26) / 574 px (mặt nạ giao; 479, 69, 26); áo 1.0–1.4: 0 px. Kiểm nhận định của tác giả ('574–651 px do nhìn sượt dọc trục qua khe cổ/gấu 5 mm, không phải thân chồi ra'): ĐÚNG MỘT PHẦN. (a) Không phải thân chồi ra: da lộ (thân HIỆN thấy qua áo) gần như 0 ở mọi góc: tối đa 124 px/370 886 (0,033 %) ở 70° và 17 px/442 631 (0,004 %) ở −80°, đều < 0,05 %; lỗ là TAM GIÁC THÂN ẨN nhìn thấy qua khe → hiển thị thành nền (đúng nghĩa 'thủng thân'). (b) Số theo độ cao nhìn (4 phương vị, ảnh 256², tổng thủng px; áo ngắn, mặt nạ giao): 88°: 2025 (tư thế nghỉ 1738); 85°: 2327; 80°: 3035; 70°: 4239; 60°: 6; 50°: 13; 45°: 59; 37°: 40; 30°: 10; 20°: 14; 10°: 45; 0°: 52; −10°: 294; −30°: 377; −37°: 243; −60°: 310; −80°: 2616; −88°: 1937. Áo 1.0–1.4: 88°: 2508; 85°: 2310; 80°: 1141; 70°: 1133; 60° … −60°: 0 (riêng −37°: 4); −80°: 996; −88°: 2418. Tức ở tư thế nghỉ lỗ chỉ có khi nhìn trong ~20° quanh trục thân (≥ 70° độ cao), đúng như tác giả ('2474 px ở 2°, 0 px ở 37°' khớp cỡ: 2025–2508 px ở 88°). (c) NHƯNG ở tư thế CONG áo ngắn vẫn thủng ở góc trung gian: cúi 90°: 294 px ở −10°, 52 ở 0°, 45 ở 10°, 14 ở 20°; nghiêng 40°: 192 ở −37°, 273 ở −60°; ngửa: 351 ở −30°; tt2 (c45+cúi cổ): 28–51 px ở 37–45°. Đó là các hướng gần trục thân đã nghiêng (≤ ~20° lệch) nên cùng cơ chế, nhưng là hướng nhìn bình thường của camera (ngang, hơi dưới) khi nhân vật cúi/nghiêng/ngửa. Chữ tiêu chí '0 điểm ảnh thủng thân' không loại hướng nào; không đạt ở 12 hướng chuẩn với áo ngắn. Phần 'gia: đúng tập tam giác 100%' không tự đo lại; test tác giả xanh."""
+# ghi_chu = """
+# - Dữ liệu vẫn là GIẢ (thân trụ 3 xương, áo trụ r+5 mm, 6 tư thế giả của kiểm); chưa có bộ 6 tư thế thật + ảnh mặt nạ màu do XEM chụp → phần 'thật' vẫn chưa đủ điều kiện.
+# - Gợi ý sửa: ở vành cổ/gấu giữ lại (không ẩn) dải tam giác thân sát mép trong bán kính ≥ chiều sâu nhìn xiên (hoặc sinh dải 'lót' ẩn → đen/da); kiểm lại bằng quét độ cao như goc2.
+# - Nếu tiêu chí chỉ chấp hai hướng ngang (±37°) thì áo 1.0–1.4 đạt; áo ngắn vẫn 574–651 px nên vẫn trượt.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: mat_na_an.rs 87, tia_ao.rs 152, anh_da_lo.rs 134, tests/mat_na_an.rs ~201 (không > 300); không hàm > 100 (quét thô); không todo!/unimplemented!."
+#
+# [so_do]
+# da_lo_vung_mat_ngoai_phan_tram = 0.0
+# thung_ao_ngan_12_huong_px = "651 (chỉ-nghỉ) / 574 (giao)"
+# thung_ao_1_0_1_4_12_huong_px = 0
+# thung_ao_ngan_88do_px = 2025
+# thung_ao_ngan_60do_px = 6
+# thung_ao_ngan_37do_px = 40
+# thung_ao_ngan_am10do_px = 294
+# da_lo_max_theo_goc_phan_tram = 0.033
+# du_lieu_tu_the_that_va_anh_xem = false
+#
+# # ===== VÒNG TRƯỚC (giữ làm chú thích) =====
+# # # ===== VÒNG 1 (2026-12-11, người kiểm độc lập, không phải tác giả) =====
+# # id = "VAI-2.6"
+# # ket_luan = "truot"
+# # vong = 1
+# # ngay = "2026-12-11"
+# # nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# # lenh = [
+# #   "cargo build --release --offline   (crate nháp C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\279084766631\\scratchpad\\kiem_v26; chép anh_da_lo.rs của tác giả rồi thêm 3 cách tính vùng áo)",
+# #   "kiem_v26.exe 26   (áo trụ y 1.0-1.4 và 1.2-1.4; mặt nạ chỉ-nghỉ và giao-nghỉ+6 tư thế; 6 tư thế × {1.0, 0.5} × 12 hướng × ảnh 256²; cộng dồn theo tư thế như test tác giả)",
+# # ]
+# # ly_do = "TRUỢT / CHƯA KẾT LUẬN. Chữ tiêu chí 'pixel da trong vùng áo < 0.05%' không nói vùng áo là gì, và kết luận ĐỔI theo cách tính. (A) Cách tác giả (vùng = nơi thấy MẶT NGOÀI áo): da lộ = 0,0000 % ở cả 4 tổ hợp, mọi tư thế (0 px / ~0,5–1,0 triệu px vùng áo) → ĐẠT. (B) Cách rộng 1 (vùng = mọi điểm ảnh có áo phủ, kể cả nhìn xiên qua cổ/gấu vào mặt trong áo, da trong khe 5 mm tính là da lộ): áo y 1.0-1.4: tối đa/tư thế 0,2968 % (chỉ-nghỉ) và 0,2994 % (giao), tư thế nghỉ đã 0,1204 % (776/644672 px); áo y 1.2-1.4: tối đa 0,2152 % / 0,2163 %, nghỉ 0,0735 % → đều > 0,05 %. (C) Cách rộng 2 (vùng = bao lồi 2D của áo chiếu): áo 1.0-1.4 tối đa 0,2823 % / 0,2848 %; áo 1.2-1.4 tối đa 0,4054 % / 0,4150 % (3295 px), nghỉ 0,0735 % → đều > 0,05 %. Đa số điểm da thấy được đi qua cổ/gấu hở (khe 5 mm giữa áo và thân) nên bản chất là hình học thật, không phải da xuyên áo; nhưng chữ tiêu chí không loại chúng ra, nên không chốt được. Thủng thân ngoài vùng áo (cách A): áo 1.0-1.4 = 0; áo ngắn 1.2-1.4 = 651 px (mặt nạ chỉ-nghỉ) và 574 px (giao) — đúng 574 như tác giả báo; ở cách 'phủ mọi mặt' còn 620 / 542 px, tức vẫn là thân hở nền/mặt sau thấy được thật (tập trung tư thế cúi 90° 479–550 px, tt5 58–75 px, tt2 26 px). Đây là lỗi thị giác thực chứ không phải artifact của cách đếm. Phần 'gia: đúng tập tam giác giả định 100%' thì ĐẠT (test gia_dung_tap_gia_dinh_100 và ngau_nhien_hat_giong_dung_100_lap_lai_bit xanh; không tự đo lại phần này). GHI NHẬN: tiêu chí đòi 6 tư thế THẬT (DONG) và ảnh mặt nạ màu do XEM chụp; dữ liệu ở đây chỉ là giả (thân trụ 3 xương, 6 tư thế giả), chưa có ảnh XEM → chưa đủ điều kiện kết luận 'đạt' cho cột 'thật'."
+# # chat_luong = "dat"
+# # chat_luong_so_lieu = "wc -l: mat_na_an.rs 87, tia_ao.rs 152, anh_da_lo.rs 134, tests/mat_na_an.rs 201; không todo!/unimplemented!; lib.rs chỉ khai báo mod; hàm dài nhất < 60 dòng; không file > 300."
+# # ghi_chu = """
+# # - CHƯA KẾT LUẬN: đạt theo cách tính của tác giả (0,0000 %), trượt theo cách rộng (0,07–0,42 %, nghỉ đã 0,07–0,12 %). Cần người đặt tiêu chí chốt định nghĩa 'vùng áo' (đề xuất: chỉ tính da xuyên qua áo = điểm ảnh bị áo che nhưng da ở trước; hoặc ghi rõ khe cổ/gấu được loại) rồi chạy lại trên 6 tư thế thật + ảnh XEM.
+# # - THỦNG NGOÀI VÙNG ÁO với áo ngắn (gấu y 1.2 trùng khớp cúi 90°): 574–651 px thân ẩn chồi ra khỏi áo, nhìn thấy nền/mặt sau — không nằm trong chỉ số 0.05 % nhưng là lỗi hiển thị thật.
+# # - Số liệu trên là tổng 12 ảnh (6 tư thế × {1.0, 0.5}) × 12 hướng, ảnh 256², đơn vị % theo tư thế (cộng dồn 2 mức × 12 hướng) giống cách test tác giả.
+# # """
+# #
+# # [so_do]
+# # cach_tac_gia_da_lo_phan_tram_max = 0.0
+# # cach_rong_phu_moi_mat_ao_1_0_1_4_max_phan_tram = 0.2994
+# # cach_rong_phu_moi_mat_ao_1_2_1_4_max_phan_tram = 0.2163
+# # cach_rong_bao_loi_ao_1_0_1_4_max_phan_tram = 0.2848
+# # cach_rong_bao_loi_ao_1_2_1_4_max_phan_tram = 0.4150
+# # tu_the_nghi_rong_ao_1_0_1_4_phan_tram = 0.1204
+# # tu_the_nghi_rong_ao_1_2_1_4_phan_tram = 0.0735
+# # thung_ngoai_ao_ao_ngan_px_chi_nghi_va_giao = "651 / 574"
+# # du_lieu_tu_the_that_va_anh_xem = false
+
+
+[vong_bo]
+ngay = "2026-12-12"
+loi_nguoi_dung = "vậy tập trung làm da thôi, mấy cái kia bỏ qua"
+nguon_loi = "đến qua phiên điều phối (không phải lời trực tiếp vào phiên này), trả lời danh sách 4 nhóm mục còn trượt: Da; Tốc độ (KIEM-3.2/DA-1.9/TOC-2.7/TOC-3.8); Xếp bộ test (KIEM-4.2); Quần áo (VAI-2.6/3.4/3.5/3.6)"
+nguong = "không đổi"
+ghi_chu = "mục KHÔNG đạt; cổng giữ nguyên cách chấm, đỏ thì để đỏ; ket_luan các vòng cũ giữ nguyên"
+
+[vong_bo.so_do_moi_nhat]
+nguon = "biên bản này, vòng 5 (2026-12-12)"
+ket_qua = "da lộ ao_thun_kinh 0,1846 %, ao_quan_tam 0,1630 %, jean_ao_len 0,1484 % so ngưỡng < 0,05 % (vượt 3,0–3,7 lần); thủng do mặt nạ 0/0/0 (đạt); máy bận"

@@ -1,0 +1,47 @@
+{
+ "uri": "file:///C:/Users/Ryzen/AppData/Local/Temp/gltf_val_mqj6vzpw/nguoi_phu.glb",
+ "mimeType": "model/gltf-binary",
+ "validatorVersion": "2.0.0-dev.3.10",
+ "issues": {
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numInfos": 1,
+  "numHints": 0,
+  "messages": [
+   {
+    "code": "UNSUPPORTED_EXTENSION",
+    "message": "Cannot validate an extension as it is not supported by the validator: 'VRMC_vrm'.",
+    "severity": 2,
+    "pointer": "/extensionsUsed/0"
+   }
+  ],
+  "truncated": false
+ },
+ "info": {
+  "version": "2.0",
+  "generator": "xuong-xuat",
+  "extensionsUsed": [
+   "VRMC_vrm"
+  ],
+  "resources": [
+   {
+    "pointer": "/buffers/0",
+    "mimeType": "application/gltf-buffer",
+    "storage": "glb",
+    "byteLength": 2088240
+   }
+  ],
+  "animationCount": 1,
+  "materialCount": 1,
+  "hasMorphTargets": false,
+  "hasSkins": true,
+  "hasTextures": false,
+  "hasDefaultScene": true,
+  "drawCallCount": 1,
+  "totalVertexCount": 36030,
+  "totalTriangleCount": 71980,
+  "maxUVs": 0,
+  "maxInfluences": 4,
+  "maxAttributes": 4
+ }
+}

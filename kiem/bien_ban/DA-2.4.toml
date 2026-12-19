@@ -1,0 +1,22 @@
+id = "DA-2.4"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-phu --no-fail-fast  (từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-phu --test kiem_da_2_dot3 -- --nocapture --test-threads=2; release: cargo test -p xuong-phu --release --test kiem_da_2_dot3 -- --nocapture --test-threads=1; đáp án Python-ép-f32: PYTHONIOENCODING=utf-8 python xuong/crates/xuong-phu/tests/kiem_dot3/sinh_f32.py (từ D:\\single-person-v4)"
+
+ly_do = "Khung (tên/cha/lớp trùng, nghi ≤1.19e-7, dai ≤7.5e-9), hệ số h trùng (1.99e-8), góc vặn mỗi khung trùng golden (nướng 0 rad; tinh 1 khung 4.2e-8 rad ≤ 1e-5), unwrap liên tục (quay xuôi 4.6 vòng + lật dấu q: 7.6e-7 rad; quay ngược qua ±π: 3.8e-7 rad). Da: so cùng-đầu-vào với Python ép f32 (đỉnh, nghi, dai) lệch ĐÚNG 0 ở mọi đỉnh/ô; so golden f64 trên 31394 đỉnh chưa bị bản lề/cầu chạm: 1.013e-6 — vượt 1e-6 của 02_da.md 1.3 %, nhưng chính Python f64→f32 đã lệch 1.073e-6 (xem điểm (a)): không phải lỗi thuật toán. Đọc code đối chiếu phu.them_xoan và _phu_nuong.goc_van: khớp (nút 0..n−1/xương xoắn vặn ngược h=−(1−(k/n−1/n)), nút 1..n h=k/n; t chia L; unwrap period 2π, chỉ lật q khung 0). Luật: file src < 300 dòng (lớn nhất can.rs 238), hàm < 100 dòng (lớn nhất khop_cau::them_khop_cau 72), không unsafe/todo!/unimplemented!/panic!/unwrap/expect trong src các mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "Ngưỡng da trong tests/xoan.rs (2e-6) nới so với 02_da.md (1e-6) — lý do đúng (f32) nhưng phải ghi vào 02_da.md (điều phối quyết) hoặc sinh golden từ đầu vào ép f32; ngưỡng 2e-6 chỉ rộng gấp đôi số đo 1.01e-6.",
+  "xoan_tinh::tinh_xoan (1 khung) không unwrap — vặn > 180° nhảy 2π khi xem thời gian thực (nướng cả đoạn thì liên tục); Python 1 khung cũng vậy, nên chỉ cần ghi chú trong doc.",
+]
+
+[so_do]
+test_ca_crate = "tests\\ban_le 4 passed, can 5 passed, chuoi 3 passed, ghi_chu 3 passed, gia 7 passed, khop_cau 5 passed, kiem_da_2_1 3 passed, kiem_da_2_dot3 17 passed, kieu 5 passed, luat 3 passed, trong_so 4 passed, xoan 4 passed (mọi dòng `test result: ok. N passed; 0 failed; 0 ignored; 0 measured; 0 filtered out`; hai test cũ kieu/ghi_chu đã được sửa song song, nay qua)"
+test_kiem_doc_lap = "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.91s (kiem_da_2_dot3.rs, debug)"
+da_vs_python_f32 = "0e0 (khác tập 0) trên mọi đỉnh"
+da_vs_golden_f64 = "1.0133e-6 (31394 đỉnh chọn, khác tập 0); Python thuần f64↔f32-in lệch 1.0729e-6"
+goc_van = "nướng 0 rad, tinh 1 khung 4.2e-8 rad, 17 tư thế × 24 xương xoắn"
+unwrap = "7.6e-7 / 3.8e-7 rad"
+tinh_chat = "Σw ≤ 4.5e-8; lưới nghỉ không đổi; luật trùng xương → LuatTrung, đã có xoắn → DaCoXuongPhu; k_toi_da 4 giữ Σw"
+tep_kiem = "tests/kiem_da_2_dot3.rs + tests/kiem_dot3/{mod.rs,chay.rs,t_a.rs,t_b.rs,sinh_f32.py,f32chain.npz} (agent kiểm đợt 3; không sửa file nào khác)"

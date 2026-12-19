@@ -1,0 +1,30 @@
+id = "GD-1.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-app/tests/kiem_gd_1_2.rs (265 dòng) + kiem_gd_1_2_b.rs (66 dòng)."
+chat_luong = "Tốt. lich_su.rs 118 dòng, hàm dài nhất < 30 dòng, lib.rs chỉ khai báo. Lịch sử chỉ lưu lệnh đảo (không chép cả DuAn mỗi bước), giới hạn bằng VecDeque O(1). Đo: 53 µs/lệnh kéo trên DuAn 170 khoá (debug) — có nhân bản DuAn mỗi lệnh để phát hiện lệnh vô hiệu, chấp nhận được."
+ly_do = """
+Tôi KHÔNG dùng cách lưu của LichSu: viết MÔ HÌNH THAM CHIẾU (ngăn xếp ảnh chụp DuAn) và so từng thao tác. 40 hạt x 2 500 thao tác ngẫu nhiên (lệnh trên không gian khoá nhỏ để nhiều lệnh trùng/vô hiệu, gồm NaN, vô cực, tầng lạ, ApMau, Phat, Xem, BatDauKeo/KetThucKeo lồng và lẻ, hoàn tác/làm lại xen kẽ): DuAn, giá trị trả về của hoan_tac/lam_lai, so_buoc_lui, so_buoc_toi, dang_keo khớp mô hình ở MỌI bước; DuAn không bao giờ chứa NaN/vô cực; xả hết hoàn tác khớp.
+Tiêu chí: N = 1..200 (dựng lại 200 bước cho mỗi N): hoàn tác N == trạng thái trước N bước, làm lại N == cuối, làm lại thừa = false — đạt cả 200 giá trị N. Một lần kéo 300 lệnh = 1 bước: đạt ở 4 loại (một thanh; xoay xương; xen Xem/Phat/lệnh vô hiệu; nhiều loại lệnh + BatDauKeo lồng); hoàn tác 1 lần về trước kéo, làm lại 1 lần về cuối kéo. Giới hạn 500: đẩy 700 bước (có 1 lần kéo 2000 lệnh = 1 bước) → so_buoc_lui = 500 đúng, hoàn tác 500 lần về đúng mốc sau bước 200, lần 501 = false, làm lại 500 lần về cuối, xen hoàn tác/làm lại 300 lần không phình. Ca biên: lịch sử rỗng 1000 lần, kéo rỗng, KetThucKeo lẻ, quên KetThucKeo rồi hoàn tác (đóng kéo), lệnh vô hiệu không xoá nhánh làm lại.
+"""
+lenh = [
+  "cargo test -p xuong-app --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot2/log/app.txt)",
+  "  tests\\kiem_gd_1_2.rs    test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s",
+  "  tests\\kiem_gd_1_2_b.rs  test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s",
+  "  tests\\lich_su.rs        test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+]
+ghi_chu = """
+- Quy ước đã kiểm khớp doc: kéo thuần thay đổi tổng bằng 0 (đổi rồi đổi lại) vẫn là 1 bước (không phải bước rỗng); BatDauKeo lồng bị bỏ qua nên KetThucKeo bên trong đóng luôn lần kéo ngoài.
+"""
+
+[so_do]
+hat_ngau_nhien = 40
+thao_tac_moi_hat = 2500
+lech_mo_hinh = 0
+n_kiem = "1..200, 0 lệch"
+keo_300_lenh = "1 bước (4 loại)"
+gioi_han = "500 đúng; bước 501 = false"
+us_moi_lenh_du_an_170_khoa_debug = 53.0
+
+# không có lỗi

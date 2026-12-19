@@ -1,0 +1,15 @@
+Sửa-2 xong (2026-12-18). Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812b/
+V1 ĐÃ SỬA: xuong-bang/src/chia_nho.rs (hàm thanh_tha, dùng ui.data giữ giá trị tạm; đang kéo không phát lệnh, thả tay phát đúng 1 lệnh; bấm rãnh cũng 1 lệnh ở khung nhả). Test keo_thanh_phat_lenh_trong_khoang: đang kéo 0 lệnh, thả 1 lệnh, giá trị = cuối khoảng.
+N6 ĐÃ SỬA: tests/chia_nho.rs dai_khong_tran_o_240: "Chia nhỏ" luôn phải có, "Chỉnh chia nhỏ" phải có khi bật (unwrap_or_else panic). Bỏ hàm Phien::keo không còn dùng.
+N1 ĐÃ SỬA: chia_nho_canh.rs `dong_bo_vat` (chép lại vật liệu/hiện/mã chọn, giữ luoi) gọi ngay sau dat_ngoai_hinh ở ung_dung_vo.rs:~80. canh.rs không đụng (298 dòng). Lưu ý: lpt.vat cũng chép vật ở cap_nhat nên có thể trễ 1 khung tương tự; ngoài phạm vi, chưa sửa.
+N2 ĐÃ SỬA (phần app): chia_nho_canh.rs cap_nhat: dat_lai chỉ chạy khi v.hien. Hiện lại: m.vi_tri lệch vị trí nguồn => dat_lai đặt lại đúng (đường "ẩn -> hiện" đã đúng, kiểm lại). Chưa có test riêng cho ẩn/hiện.
+N4 ĐÃ SỬA: tests/chia_nho.rs: Dem đếm ghi_dinh theo id; doi_hinh_cung_cau_truc_chi_ghi_dinh khẳng định id lưới con được ghi thêm và không có tai_luoi mới.
+N5 ĐÃ THÊM 2 test: chi_chia_da_va_vai_khong_chia_toc (da[0] và Vai chia; mắt/răng và tóc không); doi_id_nguon_mac_coi_bo_luoi_con_cu_va_lap_lai (cởi áo => con cũ bị bo, không trỏ id đã bỏ; mặc lại => id con mới được chia). (c) số lưới đổi: không thêm riêng, test (b) đã đổi số lưới Vai.
+Kết quả (dòng test result nguyên văn):
+- xuong-bang cả crate: mọi dòng "ok ... 0 failed"; tests/chia_nho: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+- xuong-app --test chia_nho: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+- --test lech_phap_tuyen: test result: ok. 7 passed; 0 failed; 1 ignored; ...
+- --test tre: test result: ok. 5 passed; 0 failed; 0 ignored; ...
+- --test do_may_canh: test result: ok. 5 passed; 0 failed; 0 ignored; ...
+- --lib: test result: ok. 35 passed; 0 failed; 1 ignored; ...
+canh.rs: 298 dòng.

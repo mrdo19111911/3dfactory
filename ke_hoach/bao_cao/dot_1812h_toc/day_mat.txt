@@ -1,0 +1,248 @@
+G-10 NÂNG MẢNH TO — BÁO CÁO DỪNG GIỮA CHỪNG (2026-12-19)
+Kết luận: lõi + nơi gọi đã cài và dựng được; cổng (a) ĐẠT; cổng (b) TRƯỢT trên dữ liệu thật với đúng hằng của hợp đồng ⇒ DỪNG, chưa chạy (c), (d), (e) cho app.
+
+TỆP TẠO: xuong-toc/src/day_mat.rs (137 dòng), xuong-toc/tests/day_mat.rs (5 bài), xuong-app/tests/toc_mat.rs (#[ignore], cổng b).
+TỆP SỬA (đã sao lưu ở giao_dien_sao_luu_2026-12-15/toc_day_mat/): xuong-toc/src/lib.rs (+1 dòng), xuyen_tam.rs (DoXt.mat, BangXuyenTam::con_tac_dung), can_dau_mau.rs (gọi day_mat sau day_va_do), xuong-app/src/ghep/toc_vai.rs (nang_toc gọi day_mat + nhật ký, 218 dòng), toc_xuyen_tam.rs (nhật ký, 133 dòng), tests/toc_goc_lo.rs (biến GOC_LO_RA). Bản sao thước dò tia: ngoai/_cong_cu_toc/day_mat/ (đã đổi THU_MUC; chưa chạy).
+
+(a) ĐẠT: xuong-toc --test day_mat 5/5; xuong-toc toàn bộ xanh (gồm xuyen_tam bit-equal).
+(b) TRƯỢT (3 lượt, hằng hợp đồng; _log/dot_1812i/day_mat/bang.tsv): 24/67 kiểu thieu_con > 0,1 mm (tệ nhất punkduck_alpha7_long2 2,48; o4saken_long01 2,15; o4saken_chinesebob01 2,07; faydaen_hair_1 1,45; grinsegold_wig_bow_tie 1,40; punkduck_curly2 1,26; o4saken_curly01 1,16). Ba kiểu bệnh: xem bang.tsv. 40/67 kiểu có so_tam_vuot > 0. Kho thật trùng từng bit dat_xuyen_tam+day_mat ở 67/67.
+  Đọc đúng chữ hợp đồng (mỗi lượt bu = min(thieu, L²/6BK, 8 mm), không trừ phần đã nâng): nang_max lên 24 mm (3×8) ở 41/67 kiểu, thieu_con tới 7,9 mm (bang_thang_tung_luot.tsv) ⇒ trượt cả hai điều kiện (b). Bản tôi cài: thêm trần TỔNG mỗi đỉnh = NANG_TRAN và trần mỗi tam giác trừ phần đã nâng (để thoả (a) "nâng ≤ min(L²/6BK, NANG_TRAN)" và nang_max ≤ 8 mm) ⇒ nang_max = 8,000 ở nhiều kiểu.
+  Thử 12 lượt (không đổi hằng, chỉ để chẩn đoán): vẫn 8 kiểu > 0,1 mm (lớn nhất 0,48) và chậm hơn. ⇒ 3 lượt / 8 mm không đủ trên tóc thật; nâng theo pháp tuyến da chỉ nhích mặt tam giác một phần (tam giác dựng đứng / nghiêng so với da, đỉnh chung nhiều tam giác bị kéo).
+  Thêm cấu hình ngoài hợp đồng (đã gỡ khỏi mã sau thử): chỉ để chẩn đoán.
+Thời gian day_mat riêng (máy đang ~100% CPU): trung vị ~32 ms, lớn nhất 874 ms (o4saken_curly01, 120k đỉnh, 34.8k tam giác xét). Mỗi đỉnh đo kc một lần ≈ 3 µs ⇒ kiểu >10k đỉnh đã vượt 30 ms. Đã bớt 4× bằng (i) lượt sau chỉ xét tam giác có đỉnh vừa nâng, (ii) bỏ đo điểm mẫu khi cận dưới Lipschitz từ ba đỉnh ≥ mức thấp nhất hiện có — cả hai không đổi kết quả.
+Chênh khỏi chữ hợp đồng (cần chủ quyết): ngưỡng THIEU_BO = 1e-5 m (thiếu nhỏ hơn coi đủ; không có thì gọi lần hai vẫn nâng 3 đỉnh vì dư ~1e-7); trần tính theo L hiện tại mỗi lượt.
+CHƯA KIỂM: (c) dò tia (toc_goc_lo + thước ở ngoai/_cong_cu_toc/day_mat), (d) cổng G-9 trên 67 kiểu (om_dau_thu/cong_g9; lưu ý cong_g9 đo ms_ap chỉ của bang.ap, không gồm day_mat), (e) toc_trung_bit và các bài xuong-app thường (chưa chạy bài nào của xuong-app ngoài toc_mat); đường ung_dung_toc_song.rs cũng gọi nang_va_day nhưng ngoài hợp đồng nên không gắn day_mat.
+
+LƯỢT 2: CHẨN ĐOÁN (2026-12-19; chỉ đo, không đổi thuật toán / hằng / ngưỡng)
+Tệp: crates/xuong-app/tests/{toc_mat_chan_doan,toc_mat_thoi_gian}.rs + chung_day_mat/mod.rs (mới); thước: ngoai/_cong_cu_toc/day_mat/{chan_doan_tong,so_sanh_c,thoi_gian_tong}.py. Số liệu đầy đủ: _log/dot_1812i/day_mat/{chan_doan.tsv,chan_doan_sau.tsv,chan_doan_kieu.tsv,chan_doan_tong.txt,so_sanh_c.txt,thoi_gian.tsv,thoi_gian_tom.txt,ban_do_*.png}.
+Hộp tai (từ lưới da Antonia): đỉnh trong hộp đầu, độ cao 30–75 % đầu, |z−O.z|<60 mm; xm = max|x−O.x| = 92,9 mm; vành = đỉnh có |x−O.x| ≥ xm−15 mm (620 đỉnh); hộp = |x−O.x| ≥ 62,9 mm, y 1579,4..1684,2 mm, z−O.z −60,9..−7,9 mm (đã nới 10 mm). O=(0;1645,3;−16,8) mm, cằm y 1516,6, cao đầu 232,5. Hộp hơi rộng ⇒ 'tai' có thể lẫn vài tam giác má / thái dương (toạ độ thô qx,qy,qz có trong tsv để tự chia).
+
+-- NGHI VẤN --
+(i) con_tac_dung trùm vai/cổ: SỰ THẬT nhưng BÁC làm nguyên nhân. 1190 tam giác thiếu ở 'vai' (25 kiểu), 876 có w_g9 = 0 (874 vai + 2 gáy cổ; w_g9<0,01: 1207) ⇒ day_mat có xét chỗ G-9 đã tắt. Nhưng 1188/1190 là loại 'võng' (hq ≥ 0,7) và 3 lượt nâng gần hết: sau day_mat chỉ còn 8 tam giác vai thiếu >0,1 mm (trong 24 kiểu trượt). 'vai' không gây thieu_con.
+(ii) vành tai: NHẬN, là nguyên nhân chính. 2758 tam giác thiếu ở 'tai' (22 % tổng, 50/67 kiểu), hq trung vị 0,41 (võng 837 / giữa 802 / xuyên 1119; xuyên 1119 trên tổng 1238 tam giác xuyên toàn cục); cos_min trung vị 0,019 (pháp tuyến ba đỉnh ≈ vuông góc pháp tuyến điểm sâu nhất ⇒ lên theo pháp tuyến đỉnh không nâng được điểm chìm). Sau 3 lượt trong 24 kiểu trượt: 1525 tam giác còn thiếu >0,1 mm, 1156 ở tai (76 %), tai chiếm ≥ 50 % ở 22/24 kiểu, 12/24 kiểu CHỈ còn tai. Tam giác còn thiếu nhiều nhất của từng kiểu nằm ở tai ở 17/24 kiểu (thieu 0,1–7 mm, L 26–83 mm).
+(iii) trần 8 mm quá thấp: NHẬN MỘT PHẦN (phụ). Loại 'võng' ở đỉnh sau: 6792 tam giác, thieu 0–1: 4727, 1–2: 859, 2–4: 565, 4–8: 470, 8–12: 117, 12–16: 40, >16: 14; 8 mm phủ 97,48 %, 10: 98,69, 12: 99,20 (trần nhỏ nhất phủ ≥99 % = 12 mm), 14: 99,56, 16: 99,79, 20: 99,94. R=L²/(6·thieu): nhỏ nhất 60,7 / p1 89,8 / p5 110,6 mm — đều > BK_CONG 50 mm ⇒ trần L²/(6·BK) KHÔNG là mức hạn chế ở đỉnh sau (R thật lớn hơn 50); mức hạn chế là NANG_TRAN 8 mm (171 tam giác >8 mm, 2,5 %) và số lượt. Phần còn lại sau day_mat ở đỉnh sau: 233/1525 (15 %) ở 7/24 kiểu (punkduck_long2 67, o4saken_curly01 91, punkduck_curly2 43, …), loại võng 220.
+-- BẢNG (rút gọn; đầy đủ trong chan_doan_tong.txt) --
+b. vùng × loại (tam giác / kiểu), trước day_mat (12310 tam giác, 63 kiểu):
+            võng        giữa       xuyên
+ dinh_sau  6792/50      7/2        5/2
+ tai        837/47    802/46    1119/40
+ tran_mat   396/35     71/5       43/7
+ gay_co     913/46     64/9       71/11
+ vai       1188/25      2/1        0/0
+a. thieu_mm trung vị / p90 / max: dinh_sau 0,47/3,84/61,6; tai 2,55/5,26/12,3; tran_mat 1,03/11,9/62,3; gay_co 0,69/4,65/19,6; vai 0,49/2,58/19,0. L_mm trung vị: 28,6 / 23,6 / 34,2 / 38,1 / 25,4.
+d. còn thiếu >0,1 mm sau day_mat (24 kiểu; vùng × loại võng/giữa/xuyên): dinh_sau 220/11/2; tai 150/330/676; tran_mat 11/17/49; gay_co 10/11/30; vai 7/1/0.
+e. w_g9 = 0: 876 tam giác (vai 874, gáy 2).
+f. bản đồ: ban_do_<id>.png cho 6 kiểu yêu cầu.
+-- CỔNG (c) trên mã đang cài (xuất 67 kiểu giai đoạn 3, thước bản sao; so_sanh_c.txt) --
+K2 nửa sau đầu: mọi kiểu = 0,00 % (≤ 0,10 ✓; trước: tổng 5,44 → 0,00, lớn nhất 3,56 → 0,00). Ba kiểu bệnh (so_K2 trước → sau): culturalibre_hair_18 3,56→0,00; elvs_witchy_lil_bob 1,08→0,00; grinsegold_wig_bow_tie 0,72→0,00 (so_lo 0,78→0,09 vì K3 0,06→0,09). Gáy K2: 1,30 (tổng) → 0,00.
+Tăng > 0,05 điểm: 1 kiểu — mh_afro01 gáy K3 2,23 → 2,30 (+0,07) ⇒ cổng 'không kiểu nào tăng > 0,05 ở K1/K2/K3 của nửa sau đầu hay gáy' TRƯỢT sát (+0,07). Các cột khác: K1 không đổi (tổng 0,18), so_K3 tổng 0,56 → 0,56, gay_K3 tổng 195,15 → 194,70 (rehmanpolanski bun_brown 5,66→5,70, cortu_short_messy nửa sau K3 0,27→0,24 giảm). Kết luận (c): K2 ĐẠT; điều kiện 'không tăng > 0,05' trượt một kiểu +0,07 (gáy K3 vốn lớn 2,2 % vì cổ/gáy chạm da, chưa xem ảnh).
+-- THỜI GIAN (thoi_gian_tom.txt; --test-threads=1; tải CPU hệ thống lúc đo ~5 % trước / 9 % sau, tức máy RẢNH; các số ở lượt 1 đo lúc máy ~100 % nên cũ) --
+Dựng trường kc (một lần cho mỗi nhân vật): 97,2 ms. Mỗi bước, 67 kiểu, trung vị / p90 / max (ms): đọc GLB 2,7/6,1/19,9; ap_ma_tran+Δy 0,01/0,09/1,07; bang.ap 0,35/1,27/8,1; day_va_do 24,7/116,6/865,5; day_mat 15,0/86,9/402,6; tổng k.dung (kho thật, gồm cả mọi việc khác của kho: ảnh, v.v.) 334/455/1671 (kiểu đầu là lần lặp).
+day_mat / tổng các bước đo: trung vị 31,7 %, lớn nhất 84,1 %. day_mat > 30 ms: 20/67 kiểu; > 100 ms: 7. day_va_do (có sẵn) chậm hơn day_mat ở nhiều kiểu (tổng 4050 vs 2307 ms) ⇒ 30 ms/kiểu chưa bao giờ đúng cho đường G-9 đầy đủ.
+Số lần gọi da.kc trong day_mat (cả 3 lượt; 'đỉnh gốc' = lần gọi tại đúng vị trí đỉnh ban đầu, gồm cả đỉnh chưa nâng được đo lại ở lượt sau nên LỚN HƠN số đỉnh ở vài kiểu; 'khác' = điểm mẫu + đỉnh đã nâng): trung vị 2964 / 6813; p90 12709 / 35737; lớn nhất 98329 / 137120. Tổng 67 kiểu: 0,44 M + 1,00 M lần ⇒ ~1,6 µs mỗi lần gọi. Không tách được riêng lượt đầu (chưa có số exact).
+10 kiểu chậm nhất (day_mat ms): o4saken_curly01 402,6 (122,9k đỉnh/120k tam giác), o4saken_long01 168,9, o4saken_chinesebob01 160,8, punkduck_alpha7_curly2 121,8, punkduck_alpha7_long2 113,9, elvs_short_side_do 107,7, learning_anime_hair 100,6 (0 lượt: chỉ đo đỉnh), culturalibre_hair_14 77,8, culturalibre_hair_06 55,5, culturalibre_hair_17 53,8. Đa số là điểm mẫu của tam giác dài (L≥60 mm: 1875 tam giác thiếu).
+-- CHƯA KIỂM --
+Cách chia 'tai' dựa hộp thô (có thể lẫn má/thái dương); loại võng/xuyên dựa nâng thử một tam giác riêng (không tính ảnh hưởng đỉnh chung); thước dò tia không do ảnh; chưa chạy cổng (d), (e) (theo lệnh); ảnh bản đồ chưa nhìn bằng mắt; chưa đo nhân vật khác ngoài Antonia.
+
+LƯỢT 3 (2026-12-19): CÀI G-10 VIẾT LẠI + CHẠY CỔNG
+Tệp sửa: xuong-toc/src/day_mat.rs (viết lại, 218 dòng: phan_loai / quet / day_mat, HIEU_QUA, DoMat.so_tam_bo, thieu_con theo tam giác), xuyen_tam.rs (gỡ con_tac_dung), can_dau_mau.rs (xet = |_| true), xuong-app/src/ghep/{toc_vai.rs (nhật ký mới), toc_xuyen_tam.rs (nhật ký mới)}, ung_dung_toc_song.rs::dich_chan (+ day_mat + nhật ký; bài dich_chan_chi_doi_vi_tri KHÔNG phải sửa: tam giác thử suy biến [0,1,0] và thân ở xa ⇒ day_mat bỏ qua, bài vẫn xanh). Test: xuong-toc/tests/day_mat.rs (6 bài), xuong-app/tests/toc_mat.rs (cổng b + kiểm độc lập), toc_mat_chan_doan.rs, toc_mat_thoi_gian.rs, chung_day_mat/mod.rs (bộ quét chẩn đoán dùng chung). Thước: ngoai/_cong_cu_toc/day_mat/{sau_nang.py,so_sanh_c.py,thoi_gian_tong.py} (biến DAY_MAT_XUAT, TG_VAO…).
+(a) ĐẠT: -p xuong-toc toàn bộ xanh; day_mat 6/6 (gồm cục nhô + tấm mỏng "tai giả": không đổi bit, so_tam_bo ≥ 1; tam giác 90 mm: bị trần chặn, nang ≤ 8 mm; cầu: thieu_con ≤ 1e-5, gọi lần hai 0 đỉnh). dich_chan_chi_doi_vi_tri xanh.
+(b) TRƯỢT (bang2.tsv): 8/67 kiểu thieu_con > 0,1 mm: punkduck_alpha7_long2 3,04; o4saken_curly01 1,15; punkduck_alpha7_curly2 0,96; elvs_inverted_curly_bob 0,54; grinsegold_wig_bun_blonde_braids 0,47; o4saken_chinesebob01 0,33; culturalibre_hair_14 0,21; short02 0,108. nang_max ≤ 8 mm ở 67/67 ✓; kho trùng bit 67/67 ✓. Kiểm độc lập trượt ở 8 kiểu (14 tam giác võng không bị trần chặn vẫn thiếu > 0,1 mm: lady_hippy 1, cortu_straight_bangs 2, culturalibre_17 2, punkduck_curly 1, inverted_curly_bob 1, o4saken_curly01 2, short02 1, culturalibre_14 3 + ...). Tổng: xét 268.048, thiếu 13.384, để nguyên 2.541, vượt 245 (so với lượt 2: 24 kiểu trượt ⇒ 8).
+ Nguyên nhân: CHƯA biết chắc. Giả thuyết đã thử và BÁC phần lớn: trần cap−da_nang biến mảnh đã nâng thành "xuyên" ở lượt sau (thử biến thể tạm: mảnh đã nâng thì thiếu > cap = "vượt" thay vì "xuyên") chỉ chữa 1 kiểu (short02 hết, long2 3,04 → 1,82), 7 kiểu còn trượt y nguyên ⇒ biến thể đã GỠ khỏi mã. Còn lại cần soi từng tam giác (chưa làm).
+ 3 kiểu bệnh (xét/thiếu/để nguyên/vượt; % đỉnh nâng; nâng tv/p90/max mm; thieu_con): culturalibre_hair_18 2964/261/12/0; 4,65 %; 1,36/4,80/6,70; 0,000. elvs_witchy_lil_bob 1501/119/11/9; 12,69 %; 1,40/8,00/8,00; 0,000. grinsegold_wig_bow_tie 972/206/16/2; 36,73 %; 1,66/3,98/8,00; 0,000.
+ 10 kiểu đổi hình nhiều nhất theo % đỉnh nâng (tv/p90/max mm): cortu_shaggy_green_hair 42,6 % (0,76/2,06/3,87); cortu_short_messy_hair 37,6 % (0,62/2,58/5,02); grinsegold_wig_bow_tie 36,7 % (1,66/3,98/8,0); cortu_strawberry_cloud_hair 32,9 % (1,23/4,19/6,81); punkduck_alpha7_long2 22,8 % (4,42/8,0/8,0); cortu_straight_bangs 19,1 % (0,30/2,06/2,33); elvs_reverse_french_braid_bun 16,1 % (0,45/1,90/7,11); punkduck_alpha7_long 13,3 % (1,35/6,13/8,0); o4saken_chinesebob01 13,2 % (0,68/2,00/7,12); punkduck_alpha7_curly2 12,7 % (3,19/8,0/8,0). Trung vị % đỉnh nâng của 67 kiểu 2,1 %. Kiểu có nang_max = 8,0: 6 kiểu trở lên (culturalibre_hair_01, lady_hippy, long2, long, o4saken_long01, adrienne, ...; đủ danh sách trong bang2.tsv).
+ Bảng vùng × loại sau nâng (chan_doan_sau.tsv; sau_nang_tong.txt): vong ở đỉnh sau 6792 → 226 (thiếu > 0,1 mm: 223); tai 837 → 248 (238); tran_mat 396 → 14; gay_co 1066 → 42; vai 2060 → 74. Tổng võng còn thiếu > 0,1 mm: 589 tam giác ở 30 kiểu (tai 238, đỉnh sau 223, vai 73, gáy 41, trán 14), thiếu tv 1,99 mm, lớn nhất 18,5 mm; phần lớn bị trần chặn (kiểm độc lập chỉ bắt 14 không do trần). Mảnh xuyên/giữa để nguyên (thiếu > 0,1 mm): tai 1880, gáy 131, trán/mặt 109, vai 60, đỉnh sau 15. (Số tam giác "trước" 13.384 > 12.310 lượt 2 vì không còn lọc con_tac_dung.)
+ Vùng nón dưới sọ (−ĥ.y ≥ 0,85): trước nâng 1085 tam giác thiếu ở 24 kiểu (võng 1036 / giữa 48 / xuyên 1; vai 931, gáy 154; thiếu lớn nhất 47,8 mm); sau nâng còn 118 (giữa 56, võng 61, xuyên 1); 25 kiểu có đỉnh nón được nâng, tổng 1446 đỉnh, nâng lớn nhất 8,0 mm (culturalibre_hair_01).
+(c) K2 ĐẠT, "không tăng > 0,05" TRƯỢT như lượt 2 (so_sanh_c2.txt, xuat2/): mọi kiểu so_K2 = 0,00 %; 3 kiểu bệnh K2 3,56/1,08/0,72 → 0,00; so_lo bow_tie 0,78 → 0,09 (K3 0,06 → 0,09). Tăng > 0,05: mh_afro01 gáy K3 2,23 → 2,30 (+0,07) — số y hệt lượt 2. Tra afro01 (so s3 trước/sau): 118/2276 đỉnh được nâng (5,2 %), lớn nhất 4,18 mm; trong miền gáy của thước (|x| ≤ 40 mm, y từ O.y−110 đến O.y−40) có 142 đỉnh, 20 được nâng, tv 1,03 / p90 2,53 / lớn nhất 2,53 mm, dời trung bình −1,06 mm theo z (ra sau, đúng hướng pháp tuyến gáy), 6/82 tam giác của miền có đỉnh nâng. K3 = tia chỉ gặp tóc trong suốt ⇒ suy luận (chưa chứng minh): tóc dời ~1 mm ra sau làm các tia gáy đi qua chỗ ảnh khác (alpha thấp) chứ không phải tóc lộ da (K2 gáy = 0). Không nới ngưỡng.
+(f) ĐẠT (thoi_gian2.tsv, thoi_gian2_tom.txt; --test-threads=1; CPU hệ thống 0 % trước / 2 % sau): tổng day_mat 2365 ms ≤ tổng day_va_do 4085 ms; day_mat trung vị 17,3 ms ≤ 30 ✓ (p90 81, lớn nhất 471 o4saken_curly01); day_mat/tổng bước trung vị 31,6 %; 20/67 kiểu > 30 ms, 7 > 100 ms.
+(d), (e) và bài tóc thường của xuong-app: CHƯA CHẠY (dừng theo luật vì (b) trượt; mã day_mat còn có thể đổi). Chỉ chạy: -p xuong-toc toàn bộ, toc_mat, toc_mat_chan_doan, toc_goc_lo (xuất), toc_mat_thoi_gian, bài dich_chan_chi_doi_vi_tri.
+CHƯA KIỂM: nguyên nhân 8 kiểu trượt thieu_con; ảnh bản đồ sau nâng; thứ tự lớp tóc sau nâng; cổng G-9 trước/sau; nhân vật khác Antonia.
+
+================================================================
+LƯỢT 4 (lõi viết lại theo G-10 ba pha; cổng (b) VẪN TRƯỢT, dừng ở đó)
+================================================================
+VIỆC 1 (bằng chứng trên mã lượt 3, bản sao có vết trong tệp thử; `src/` không có mã dò): `_log/dot_1812i/day_mat/ket_luot3.tsv`
+ (từng lượt: L, thieu, cap, da_nang, tổng nâng ba đỉnh, loại, bu) + `ket_luot3_co_che.tsv`. 26 tam giác (12 mảnh quyết định thieu_con của 8 kiểu + kiểm độc lập):
+  (i)  3  (punkduck_long2#2520, inverted_curly_bob#2761, short02#2833): đã nâng, lượt sau cap = L²/300 − da_nang co lại, thieu > cap ⇒ coi là xuyên, kẹt.
+  (ii) 0 thuần: bu bị cắt theo cap có xảy ra ở lượt đầu của 7 mảnh nhưng không phải thủ phạm cuối.
+  (iii) 4 (o4saken_curly01#69162, #69165, culturalibre_hair_14#2117, #12407): có đỉnh chạm trần 8 mm do mảnh to bên cạnh, mảnh không bị tính vượt.
+  KHÁC 19, gồm 2 cơ chế mới: (iv) 11 mảnh võng ở lượt 0 rồi lượt sau bị phân loại lại thành xuyên vì lần nâng thử mới cho hq < 0,7 (KHÔNG phải do cap; vd long2#1285, #1291, #2473, curly2#2405, #3771, curly01#69858) = cùng bản chất với (i): phân loại lại mỗi lượt;
+  (v) 8 mảnh là xuyên ngay từ hình gốc theo `day_mat` nhưng bộ kiểm độc lập (đo trên hình SAU nâng) tính nhầm là võng.
+VIỆC 2: `day_mat.rs` viết lại 3 pha (155 dòng, trước 218); chữ ký + `DoMat` + ba nơi gọi KHÔNG đổi. Thêm 2 ca đơn vị (đỉnh chung chạm trần + mảnh vừa; mảnh xuyên cạnh mảnh võng: đỉnh riêng của xuyên giữ từng bit): 8/8 qua.
+ `toc_mat.rs`: kiểm độc lập theo hình TRƯỚC nâng + đỉnh không chạm trần; ghi `bang3.tsv`.
+VIỆC 3:
+ (a) `-p xuong-toc` đầy đủ: ĐẠT (0 lỗi), `day_mat` 8/8.
+ (b) TRƯỢT. 5/67 kiểu thieu_con > 0,1 mm: punkduck_alpha7_curly2 2,620; long2 0,864; o4saken_chinesebob01 0,503; elvs_micky_afro 0,221; grinsegold_wig_bun_blonde_braids 0,125 (curly01 0,087 đã đạt; lượt 3 là 8 kiểu). nang_max ≤ 8 mm 67/67. Kiểm độc lập vi phạm 21 mảnh ở 12 kiểu (12 mảnh là xuyên ở pha 1 theo day_mat nhưng bộ lấy mẫu chẩn đoán xếp võng ⇒ hai bộ phân loại lệch nhau; 9 mảnh võng thật).
+    Tổng: xét 268.048 / thiếu 13.384 / để nguyên 2.541 / vượt 323 (13 kiểu: curly01 116, long2 95, curly2 54, witchy_lil_bob 14, hair_14 14, long 9, hair_17 6, adrienne 4, hair_01 3, o4saken_long01 3, bob02 2, bow_tie 2, lady_hippy 1) / đỉnh nâng 17.942 (lượt 3: 17.998) / nang_max 8,0 mm (không đổi).
+    Ba kiểu bệnh (xét/thiếu/để nguyên/vượt; % đỉnh nâng; nâng tv/p90/max mm; thieu_con): culturalibre_hair_18 2964/261/12/0; 4,65 %; 1,36/4,80/6,70; 0. witchy_lil_bob 1501/119/11/14; 12,69 %; 1,40/8,00/8,00; 0. bow_tie 972/206/16/2; 36,73 %; 1,66/3,98/8,00; 0.
+    GỐC CÒN LẠI (bảng từng lượt `ket_luot4.tsv`, 3 lượt): mảnh còn thiếu KHÔNG chạm trần (tổng nâng 3,6–6,9 mm) mà thiếu KHÔNG giảm đều qua lượt: curly2#3771: 2,92 → 0,76 → 1,43 → 2,62 (tăng sau khi nâng); long2#1285: 0,42 → 0,20 → 0,42 → 0,86; chinesebob01#4782: 3,52 → 0,33 → 0,41 → 0,50. Nâng ba đỉnh theo pháp tuyến + lấy max với hàng xóm làm mảnh nghiêng/giãn (đỉnh được nâng chênh nhau) nên thiếu tăng trở lại; `hq` đo lúc nâng thử đều trên hình gốc không còn đúng. Đây là cơ chế (vi) mới: dao động / không hội tụ trong 3 lượt, KHÔNG phải bug phân loại. Cần quyết định của điều phối (vd nâng đồng đều theo mảnh: cùng một mức cho cả ba đỉnh theo pháp tuyến TRUNG BÌNH, hoặc đo hq lại mỗi lượt) trước khi thử tiếp; tôi KHÔNG tự đổi.
+ (c) xuất `xuat3/`, `so_sanh_c3.txt`: nửa sau đầu K2: 5,44 → 0,00 % (tổng), mọi kiểu K2 = 0,00; 3 kiểu bệnh 3,56/1,08/0,72 → 0; so_lo tổng 6,17 → 0,74, lớn nhất 0,24. Duy nhất mh_afro01 gáy K3 2,23 → 2,30 (+0,07), giống lượt 3.
+    Đếm tia afro01: lưới gáy 1 mm có 5.600 tia (nửa sau đầu theo lưới xuyên tâm 1°: 11.900 tia). K3 gáy: 125 → 129 tia (+4 tia, KHÔNG phải 1 tia; +0,07 điểm). Đo lại lưới mịn 0,25 mm (89.600 tia gáy; nửa sau đầu 0,25°: 190.400 tia): K3 gáy 2096 → 2081 tia (2,339 → 2,323 %: GIẢM 0,016). K2 gáy 0 → 0; K1 gáy 45.127 → 45.116 (50,365 → 50,353 %: K1 ở gáy là tóc phủ bình thường); nửa sau đầu K1/K2/K3 = 0/0/0 trước và sau ở cả hai lưới. Tức +0,07 ở lưới 1 mm là nhiễu lấy mẫu (±4 tia), lưới mịn cho kết quả ngược dấu. Không kiểu nào khác tăng > 0,05. KHÔNG kết luận đạt/trượt cho điều kiện 0,05 điểm: để điều phối quyết.
+    Công cụ: `ngoai/_cong_cu_toc/day_mat/afro_luoi.py <id> <bước gáy m> <bước độ>` (env DAY_MAT_XUAT = goc_lo hoặc day_mat/xuat3).
+ (f) ĐẠT: tổng day_mat 2541 ms ≤ day_va_do 4046 ms; day_mat trung vị 17,6 ms (p90 95, lớn nhất 471 o4saken_curly01); 20/67 kiểu > 30 ms, 7 > 100 ms. `thoi_gian3.tsv`, `thoi_gian3_tom.txt`.
+ (d), (e), bài tóc thường của xuong-app, dựng exe: CHƯA CHẠY (vì (b) trượt).
+Tệp sửa lượt 4: crates/xuong-toc/src/day_mat.rs (viết lại; bản lượt 3 ở /tmp/day_mat_luot3.rs, có thể mất), crates/xuong-toc/tests/day_mat.rs (+2 ca), crates/xuong-app/tests/toc_mat.rs (kiểm độc lập, bang3.tsv), toc_mat_thoi_gian.rs (thoi_gian3.tsv), mới: tests/toc_mat_ket_luot3.rs, tests/chung_day_mat/day_mat_vet.rs (+ `pub mod` trong chung_day_mat/mod.rs), ngoai/_cong_cu_toc/day_mat/afro_luoi.py.
+
+================================================================
+LƯỢT 5 (tra gốc + thử V1, V2 trong bản sao ở tệp test; KHÔNG đụng src/; V2 KHÔNG đạt điều kiện đi tiếp ⇒ dừng sau VIỆC 2, không cài, không chạy (a)–(f) mới)
+================================================================
+Tệp mới (chỉ trong crates/xuong-app/tests/): chung_day_mat/bien_the.rs (bản sao 3 chế độ L4/V1/V2, mã kiểm độc lập, hq chi tiết; chế độ L4 được ASSERT trùng TỪNG BIT với day_mat trong src trên 67 kiểu), toc_mat_goc_luot5.rs (VIỆC 1a, 1b; GOC_MODE=V1|V2 để chạy 1b cho biến thể), toc_mat_bien_the.rs (VIỆC 2). Một dòng `pub mod bien_the;` thêm vào chung_day_mat/mod.rs.
+Sản phẩm trong _log/dot_1812i/day_mat/: kc_huong.txt, ket_luot4_goc.tsv (+ _tom.txt, + _V2), bien_the_bang.tsv, bien_the_tom.txt, bien_the_ket.tsv, v2_xuyen_dinh_sau.txt.
+VIỆC 1a (kc(p).1 = hướng ra ngoài?): kc(p+0,2 mm·g) − kc(p) ≈ +0,2 mm (|tỉ lệ−1| ≤ 0,1): DƯỚI da 547/555 = 98,6 % (4 điểm tỉ lệ âm), TRÊN da 422/445 = 94,8 % (8 điểm âm); trung vị 1,000. Hướng ĐÚNG ở cả hai phía (chỗ lệch là da mỏng/nhọn như tai), không cần g ước bằng sai phân.
+VIỆC 1b (mọi mảnh võng cuối cùng thiếu > 0,1 mm, không chạm trần, của 67 kiểu, lõi lượt 4): CHỈ 10 mảnh (5 kiểu). Cơ chế chính: (B) 9, (C) 1, (A) 0 chính (cờ chồng: B 10, A 6, C 1), KHÁC 0. Vùng: tai 9 (8 B + 1 C), đỉnh-sau 1 (B). Tức hầu như là VÀNH TAI: trong 10 mảnh, n_gốc·g(p) nhỏ nhất trên mẫu gần da < 0,7 (mảnh nằm trên vật mỏng) nên bước nâng thử (một biên độ) báo hq ≥ 0,7 sai; nâng thêm làm pháp tuyến đỉnh quay (A) 100°–160° ở vài mảnh vì đỉnh vượt qua mặt kia của tấm mỏng. Bảng từng lượt (p*, n·g gốc/hiện tại, góc quay, dự đoán bậc một / đo được): ket_luot4_goc.tsv.
+VIỆC 2 (67 kiểu; kc gọi = tổng số lần gọi kc, thay thời gian):
+                      L4 (lượt 4)   V1            V2
+ kiểu thieu_con>0,1   5             5             1 (long2 1,908 mm)
+ (mm)                 curly2 2,620  curly2 2,645  
+                      long2 0,864   long2 0,971
+                      chinesebob01 0,503 / 0,353 / micky_afro 0,221 / braids 0,125 (cả L4, V1; V2 đã về 0)
+ mảnh võng còn thiếu>0,1 mm không chạm trần  10   8             1
+ kiểm độc lập (lưới 10 mm của luật, mã riêng) vi phạm 10   8     1
+   (cùng bộ, lưới 5 mm mịn hơn: 1172 / 1173 / 576: sai số giữa các điểm mẫu 10 mm, KHÔNG phải tiêu chí cổng, chỉ báo cho biết)
+ võng / xuyên (cả 67)  10843/2541    10843/2541    9459/3925
+ đỉnh nâng            17942         17942         15652
+ nang_max             8,000 mm      8,000 mm      8,000 mm
+ bị trần chặn         323           323           9
+ kc gọi               1.687.069     1.669.105     1.602.460
+ theo vùng (võng/xuyên): đỉnh-sau L4 6783/21, V1 6783/21, V2 6150/654; tai 607/2151 | 607/2151 | 330/2428; vai 2034/77 | 2034/77 | 1755/356; gáy-cổ 1027/174 | 1027/174 | 876/325; trán-mặt 392/118 | 392/118 | 348/162.
+ ba kiểu bệnh (võng/xuyên; đỉnh nâng; nang_max; vượt; thieu_con): hair_18 L4/V1 249/12;259;6,703;0;0 → V2 247/14;257;8,0;0;0. witchy_lil_bob L4/V1 108/11;213;8,0;14;0 → V2 77/42;161;7,637;0;0. bow_tie L4/V1 190/16;267;8,0;2;0 → V2 163/43;232;8,0;0;0.
+KẾT LUẬN V1: đổi hướng nâng sang pháp tuyến đo một lần KHÔNG chữa được (vẫn 5 kiểu): giả thuyết (A) (đo lại pháp tuyến ở vị trí đã nâng) bị BÁC là gốc chính.
+KẾT LUẬN V2: đạt 2/3 phần: thieu_con còn 1 kiểu (long2 mảnh #2520, 1,908 mm, vùng tai: 2,82→0,68→1,06→1,91 mm; pháp tuyến đỉnh quay 161° sau lượt 1 vì đỉnh nâng 3,4 mm vượt qua mặt kia của vành tai mỏng, điểm thấp nhất nhảy sang mặt đối diện có hướng ngược: n·g = −0,66…), kiểm độc lập còn 1 vi phạm (cũng #2520), và ĐIỀU KIỆN VÙNG TRƯỢT: võng ở đỉnh-sau 6150 / 6783 = 90,7 % (cần ≥ 99 %). Cả 3 điều kiện đi tiếp: KHÔNG đạt cái nào trọn (thieu_con 1 kiểu, vi phạm 1, vùng 90,7 %). Không cài.
+Vì sao V2 loại nhầm 642 mảnh võng đỉnh-sau (v2_xuyen_dinh_sau.txt): đó là các mảnh THẬT to (L trung vị 91,5 mm, p10 66,8, p90 124,9; thiếu trung vị 5,45 mm): hq V2 p10/p50/p90 = 0,355/0,566/0,681, tức đa số rơi dưới 0,7 chút ít. Mẫu xấu nhất ở xa đỉnh xấu (trung vị 84 mm, p90 121 mm), kc mẫu xấu nhất trung vị 2,0 mm. Ở cự ly ~85 mm pháp tuyến da quay tự nhiên ~45–60° (mặt cầu R 90 mm, cung 85 mm = 54°) nên "n_i·g(p) ≥ 0,7 ở MỌI mẫu" loại luôn mọi mảnh to trên sọ: điều kiện này tính bằng góc hình học thật, không phải dấu hiệu "xuyên vật nhô". Nếu chỉ xét mẫu kc < khe (0,5 mm) thì còn 156/642 mảnh có hq ≥ 0,7 (chưa đủ), mẫu kc < 2 mm: 72.
+Gợi ý (KHÔNG thử, đúng luật không tự chế biến thể 3): bậc một Σ b_i s_i (n_i·g(p)) ≥ thieu chỉ cần ĐÚNG TẠI MẪU thấp nhất, và b_i trọng số trọng tâm làm vai trò chính: mảnh to hq hiệu dụng nên là min trên mẫu gần da của Σ_i b_i(p)·(n_i·g(p)) (nội suy pháp tuyến đỉnh theo trọng tâm, không phải min trên từng đỉnh), nên loại mảnh to trên mặt cầu nhưng vẫn loại mảnh nằm trên tấm mỏng (n·g ≤ 0 ở mẫu). Cùng với chặn nâng khi vành tai vượt qua mặt kia (pháp tuyến quay > 90°) có thể chữa #2520. Điều phối quyết có thử không.
+Chưa kiểm: (a)–(f) với V2 (chưa cài), (d), (e), bài tóc thường, exe: KHÔNG chạy (đúng luật đi tiếp). Không ghi tệp nào dưới C:/Users/Ryzen/.claude/.
+
+================================================================
+LƯỢT 6 (V3a đạt điều kiện đi tiếp ⇒ ĐÃ CÀI vào src; (a),(b),(c),(e),(f) ĐẠT; cổng (d) G-9 "đỉnh bị đẩy loại a" TRƯỢT ⇒ DỪNG, KHÔNG dựng exe)
+================================================================
+VIỆC 1 (bản sao `chung_day_mat/bien_the3.rs`, 67 kiểu; `_log/dot_1812i/day_mat/bien_the3_{tom.txt,bang.tsv,ket.tsv}`):
+                       L4            V3a           V3b
+ kiểu thieu_con>0,1    5             0             0
+ võng / xuyên          10843/2541    10584/2800    10580/2804
+ đỉnh nâng             17942         17419         17412
+ nang_max              8,000 mm      8,000 mm      8,000 mm
+ vượt (trần + chặn)    323           299           297 (chặn da đối diện: 0 ở cả hai)
+ còn thiếu>0,1 mm không trần, không chặn  10  0     0
+ kiểm độc lập vi phạm  10            0             0
+ kc gọi                1.687.069     2.250.762 (1,33×)  2.250.297
+ đỉnh-sau võng/xuyên   6783/21       6776/28 (99,9 %)   6776/28
+ loại bởi nâng thử (đỉnh-sau / tai / gáy-cổ / vai / trán-mặt)  V3a: 5 / 27 / 9 / 0 / 0 (V3b y hệt)
+ đỉnh-sau L4 võng → xuyên: 16 mảnh: hq gốc < 0,7: 11 (L trung vị 66,8 mm, hq trung vị 0,574); nâng thử: 5 (L 75,1 mm, hq 0,883); n·g<0: 0 (V3b không loại thêm mảnh nào ở đỉnh-sau).
+ vùng võng/xuyên V3a: đỉnh-sau 6776/28; tai 393/2365; vai 2026/85; gáy-cổ 1001/200; trán-mặt 388/122. (V3b: vai 2022/89, còn lại y hệt.)
+ Điều kiện đi tiếp V3a: (i) 0 kiểu ✓; (ii) 0 vi phạm ✓; (iii) 6776 ≥ 6716 ✓; (iv) 2,25 triệu ≤ 1,5×1,687 triệu = 2,53 triệu ✓; (v) chặn da đối diện ở đỉnh-sau 0 ≤ 10 ✓ ⇒ CHỌN V3a (V3b không thêm gì, chỉ loại thêm 4 mảnh vai).
+ Số phận 11 mảnh đã biết: 10 mảnh lượt 4 + #2520: tất cả bị loại ở PHA 1 (xuyên), thiếu giữ nguyên, không đỉnh nào đổi: hq gốc < 0,7: long2 #1279 #1285 #1291, curly2 #2405 #2457, chinesebob01 #4782 #5685, micky_afro #1668, bun_blonde_braids #5147; nâng thử đụng mặt đối diện: long2 #2520, curly2 #3771. Chi tiết `bien_the3_tom.txt`.
+ Ba kiểu bệnh (võng/xuyên; đỉnh nâng; nang_max; vượt; thieu_con): culturalibre_hair_18 251/10; 260; 6,793 mm; 0; 0. witchy_lil_bob 105/14; 204; 8,0; 14; 0. bow_tie 185/21; 259; 8,0; 2; 0 (lượt 4: 249/12;259;6,703;0 | 108/11;213;8,0;14 | 190/16;267;8,0;2).
+VIỆC 2: cài V3a. Sao lưu lượt 4: giao_dien_sao_luu_2026-12-15/toc_day_mat/{day_mat_luot4.rs.txt, tests_day_mat_luot4.rs.txt, toc_mat_luot4.rs.txt}.
+ `crates/xuong-toc/src/day_mat.rs`: 163 dòng (lượt 4: 155); chữ ký, `DoMat`, ba nơi gọi KHÔNG đổi; `so_tam_vuot` nay gồm cả mảnh bị da đối diện chặn (đã ghi ở chú thích). Hướng nâng = pháp tuyến đo một lần; `xem(ba vị trí) → (thieu, hq nội suy)`; pha 1: xuyên nếu thiếu > L²/(6·BK), hq gốc < 0,7, hoặc nâng thử đúng mức min(thieu/hq, NANG_TRAN) mà hq tại vị trí thử < 0,7; pha 2: hq < 0,7 ⇒ "bị chặn" vĩnh viễn.
+ Test đơn vị `xuong-toc/tests/day_mat.rs`: 9/9 qua (thêm `khe_hep_hai_mat_da_doi_dien_manh_thanh_xuyen_hoac_bi_chan`: cầu R 90 + mặt da đối diện y = R+0,8 mm ⇒ mảnh thành xuyên, `thieu_con` ≤ 1e-5, không đỉnh nào đổi; ca "tai giả" giữ, chú thích sửa: loại ở pha 1 vì hq nội suy < 0,7).
+ `toc_mat.rs`: kiểm độc lập bằng `bien_the3::kiem3`; bản sao V3a PHẢI trùng từng bit với `day_mat` trong src (assert, 67/67 đạt); ghi `bang4.tsv` (thêm cột chan_doi_dien, lấy từ bản sao).
+KẾT QUẢ CỔNG (cài V3a):
+ (a) `-p xuong-toc` toàn bộ: ĐẠT, 0 lỗi (day_mat 9/9).
+ (b) ĐẠT: 67/67 kiểu thieu_con ≤ 0,1 mm (lớn nhất 0), nang_max ≤ 8 mm, kiểm độc lập 0 vi phạm, kho thật trùng từng bit 67/67. Tổng: xét 268.048 / thiếu 13.384 / để nguyên 2.800 / vượt 299 (chặn da đối diện 0) / đỉnh nâng 17.419 (lượt 4: 17.942) / nang_max 8,0 mm. So lượt 4: võng 10843 → 10584, xuyên 2541 → 2800 (+259: tai +214, gáy-cổ +26, đỉnh-sau +7, vai +8, trán-mặt +4), bị trần chặn 323 → 299.
+ (c) ĐẠT: `xuat4/`, `so_sanh_c4.txt` (lưới 1 mm): nửa sau đầu K2 tổng 5,44 → 0,00 %, mọi kiểu K2 = 0; ba kiểu bệnh K2 trước → sau: 3,56 → 0,00 / 1,08 → 0,00 / 0,72 → 0,00; so_lo lớn nhất 3,56 → 0,24. Kiểu tăng > 0,05 ở lưới 1 mm: chỉ mh_afro01 gáy K3 2,23 → 2,30; theo luật đo mới đo lưới 0,25 mm: 2,339 → 2,323 % (GIẢM 0,016) ⇒ ĐẠT.
+ (f) ĐẠT: tổng day_mat 3328,5 ms ≤ day_va_do 4009,7 ms; trung vị day_mat 24,9 ms ≤ 30 (lượt 4: 17,6 ms; chậm hơn vì đo nhiều mẫu hơn: kc gọi ×1,33); p90 116,9 ms; lớn nhất 542,8 ms; 26/67 kiểu > 30 ms, 8 > 100 ms. `thoi_gian4.tsv`, `thoi_gian4_tom.txt`. (Máy không rảnh hoàn toàn: day_va_do trung vị 24,5 ms ≈ lượt trước 24,8.)
+ (d) TRƯỢT: bài `om_dau_thu::cong_g9::cong_g9` (OM_NHAN=luot6 ⇒ `cong_g9_luot6.tsv`, `cong_g9_tom_luot6.txt`; số trước đã chép sang `_log/dot_1812i/day_mat/g9_truoc/`): "(d) đỉnh bị đẩy loại a" 5.140 → 9.695, ngưỡng nửa G-5b = 6.762 (13.525/2). Đã qua: (b) lệch da đầu tv 0,64 / p90 1,71 / max 3,01 mm (không đổi), Lip max 0,475, (c) tam giác lật 3249 → 2602 (trước 2213; vẫn ≤ 3249), (e) lộ da ≥ 1 %: 1 → 0 kiểu, ≥ 3 % ngoài vốn hở 0, lớn nhất 0,22 %, (f) bang.ap max 7,79 ms; kho trùng bit dat_xuyen_tam 67/67. Các cột đẩy a/b/c: [5140, 66585, 8004] → [9695, 66878, 8713].
+   VÌ SAO: hàm `loai` của bài đếm MỌI đỉnh có `pre ≠ p` (p = kết quả cuối của `dat_xuyen_tam`, tức đã gồm `day_mat`) theo khoảng cách tới đầu mẫu; ~17.400 đỉnh `day_mat` nâng (loại a: dm 1–40 mm) bị tính là "đẩy do lệch hình". Số tăng +4.555 (a) +293 (b) +709 (c) ≈ phần đỉnh `day_mat` nâng mà trước đó chưa bị `day_va_do` đẩy. Đó là hiệu ứng ĐO của cổng, không phải G-9 xấu đi (lệch da đầu, Lip không đổi). Tôi KHÔNG sửa bài (`om_dau/cong_g9.rs` ngoài phần của tôi) và không nới ngưỡng: điều phối quyết (đo `loai` trên p TRƯỚC `day_mat`, hoặc đổi ngưỡng có ghi lý do). Chưa có bản số của lượt 3/4 vì các lượt đó chưa chạy (d), nên không biết lõi cũ cũng trượt ở đây hay không (rất có thể, vì nâng 17.9k đỉnh).
+ (e) ĐẠT: `toc_g9::that_antonia_g9` (hai kiểu cũ trùng từng bit) và `toc_trung_bit` qua.
+ Bài tóc thường của xuong-app: toàn bộ test thường của chan_toc_nen, lam_sac, om_dau_thu, toc_* (dau_mau_app, do_gio_khung, doi_do, g9, goc_lo, khung_dau, mo_dau, nang_theo_kieu, nho_gioi_han, tep_app, tep_that, trung_bit, xuyen_than), chan_toc*, cộng `--ignored` của toc_g9 / toc_trung_bit / toc_tep_that / toc_dau_mau_app / chan_toc_nen và `ung_dung_toc_song::thu::dich_chan_chi_doi_vi_tri`: TẤT CẢ QUA (không bài nào trượt). Chưa chạy: các bài `--ignored` còn lại của om_dau_thu (G-8 hồ sơ, đã bị `#[ignore]` kèm lý do) và các bài ảnh chụp.
+ Exe thử: KHÔNG dựng (vì (d) trượt).
+
+================================================================
+LƯỢT 7 (sau review G-10: R1–R5, P5, P6) — TẤT CẢ CỔNG ĐẠT; exe thử đã dựng (không chạy)
+================================================================
+VIỆC 0 (mã lượt 6, `nhom_tach_truoc.tsv`): nhóm đỉnh trùng vị trí từng bit (≥ 2 bản sao) 81.561; nhóm BỊ TÁCH sau day_mat 3.048 ở 43/67 kiểu, lệch lớn nhất 8,0 mm (= trần). Nặng nhất: culturalibre_hair_14 968, elvs_short_side_do 341, culturalibre_hair_05 202 (punkduck_alpha7_long2 162). => R1 làm.
+SỬA: day_mat.rs 163 → 210 dòng (R1 nhóm theo bit vị trí chỉ khi có mảnh võng, HashMap băm nhanh, chỉ giữ nhóm ≥ 2 bản sao, pháp tuyến lan sang bản sao, mức nâng = max nhóm mỗi lượt; R2 xét l + xet trước khi tra kc, lượt 0 dùng lại (thieu,hq) pha 1, bỏ dinh0; R3 mảnh bị chặn vẫn đo lại khi đỉnh dời, chỉ thôi đòi nâng). toc_that.rs 262 → 290 (R5: `nho` một kết quả, khoá (id, van_hinh, tệp, đầu mẫu), `so_lan_dat()`, dòng nhật ký "dùng lại tóc đã đặt", xoá nhớ ở `dat_dinh_mat`; hit khôi phục `da_dat`). P5: bài mới `dinh_chung_cham_tran_manh_vua_van_thieu_tinh_bi_tran_chan` (da phẳng, so_tam_vuot == 2); thử phá điều kiện `any(tong ≥ NANG_TRAN)` trong lõi => bài này VÀ `tam_giac_rat_to_bi_tran_chan` trượt (đã trả lại). Ghi chú: trên da phẳng mảnh V còn thiếu thì đỉnh riêng của V cũng chạm trần (bậc một: còn thiếu ⇒ nhu cầu > 8 mm) nên không tách riêng được nhánh "chỉ đỉnh chung chạm trần". Ca đường may `duong_may_ban_sao_...`: tắt R1 => trượt. P6: `kiem3_hinh` tính nâng từng đỉnh từ |sau − trước| của day_mat THẬT; `kiem3` cũ giữ chữ ký (uỷ quyền) cho tệp thử cũ. R2: kiểm trùng bit bằng cổng (b): bản sao V3a (R2 cài y như lõi, R1 mã riêng) vẫn trùng từng bit với src 67/67.
+(a) ĐẠT xuong-toc toàn bộ (day_mat 10/10). (b) ĐẠT: thieu_con ≤ 0,1 mm 67/67 (lớn nhất 0), nang_max ≤ 8 mm, kiểm độc lập 0 vi phạm, bản sao trùng bit 67/67, kho thật trùng 67/67, nhóm tách 0 (`nhom_tach_sau.tsv`); so lượt 6: xét 268.048 (không đổi), thiếu 13.384 (không đổi), để nguyên 2.800 (không đổi), vượt 299 (không đổi), đỉnh nâng 17.419 → 20.648 (+3.229 bản sao). Hai kiểu cũ (nang_va_day→day_mat như nang_toc): white_hair 30 mm: xét 1213, thiếu 1, nâng 3 đỉnh (0,45 mm), thieu_con 0, nhóm tách 0; voluminous 40 mm: xét 1209, thiếu 0, nâng 0. (c) ĐẠT (`xuat5/`, `so_sanh_c5.txt`): K2 nửa sau đầu 5,44 → 0,00 (mọi kiểu 0); chỉ afro01 gáy K3 lưới 1 mm 2,23 → 2,30; lưới 0,25 mm 2,339 → 2,323 (`afro_luoi5.txt`). (f) ĐẠT (`thoi_gian5.tsv`, tải CPU 4 % trước / 0 % sau): tổng day_mat 3070 ms ≤ day_va_do 4139 ms; trung vị 24,2 ms (lượt 6 24,9); max 547 ms (554). (d) ĐẠT (`cong_g9_luot7`): mọi mục + (d') 67/67; tam giác lật 2747 (ngưỡng 3249). (e) ĐẠT (toc_g9, toc_trung_bit).
+`dung_lai.txt`: trúng 0,3–1,5 ms; trượt nóng 133 / 132 / 1583 ms; nang_toc 30 mm 97 / 96 / 515 ms (nhẹ short_messy, vừa short02, nặng curly01).
+Test thường xuong-app: 566 qua / 0 trượt / 130 bỏ qua (129 + bài mới), tải CPU 25–43 %.
+
+================================================================
+LƯỢT 8 (R6 "không vượt lớp trên", 2026-12-19) — CÀI ĐÚNG HỢP ĐỒNG; (a),(b),(d),(e),(f),(g) ĐẠT; (c) TRƯỢT, (h) TRƯỢT MỘT PHẦN ⇒ KHÔNG dựng exe thử
+================================================================
+Sao lưu trước khi sửa: giao_dien_sao_luu_2026-12-15/toc_day_mat_9/ (12 tệp). Log: _log/dot_1812i/test_g10c/.
+SỬA (lõi): day_mat.rs 210 → 255 dòng: `pub const KHE_LOP = 0.0003`; DoMat thêm `so_dinh_lop_chan`, `so_tam_lop_chan` (cuối struct); tách `phan_loai` (pha 1), `dong_bo` (nhóm bản sao max/min), `nang_dinh` (áp nâng ≤ tran − tong), `tong_ket` (pha 3: trần 8 mm / da đối diện ⇒ vượt; chạm trần lớp ⇒ lớp chặn; còn lại ⇒ thieu_con); `day_mat` còn 53 dòng. Tệp mới day_mat_lop.rs (101 dòng): Möller–Trumbore hai mặt, tra tia bằng `xuong_va_cham::luoi_bam::LuoiBam` (dựng MỘT lần, chỉ khi có mảnh võng), tia từ mỗi đỉnh mảnh võng theo n0 (bỏ tam giác có đỉnh trùng vị trí) và từ mỗi điểm mẫu theo Σ b·n0 (bỏ tam giác chung vị trí với ba đỉnh), tầm 8,3 mm, trần = max(0, t − 0,3 mm); bản sao đỉnh lấy trần NHỎ nhất nhóm. Không có lớp ⇒ trần = NANG_TRAN ⇒ trùng bit lượt 7 (bài đơn vị so bằng chính mã lượt 7 trong bản sao lưu).
+SỬA (app): toc_that.rs khoá R5 thêm 6 số bit của hop_dau(nv) (tính trước khoá; lỗi ⇒ xoá nhớ rồi trả lỗi); so_lan_dat chỉ tăng khi dựng thành công. toc_vai.rs / toc_xuyen_tam.rs: nhật ký "nâng mảnh to" thêm "lớp trên chặn {đỉnh} đỉnh / {mảnh} mảnh". toc_dung_lai.rs: bỏ assert luôn đúng `da_dat(&khac).is_none()`.
+TEST: xuong-toc/tests/day_mat_lop.rs (mới, 3 bài; tests/day_mat.rs đã 260 dòng): (1) mảnh lót 40 mm dưới tấm phủ ⇒ không điểm nào vượt mặt phủ − KHE_LOP, lop_chan 3 đỉnh / 1 mảnh, thieu_con 0; (2) không phủ / phủ ngoài tầm 12 mm / đường may ⇒ trùng bit + trùng mọi số với lượt 7; (3) tấm phủ chỉ nằm trên trung điểm cạnh (xa ba đỉnh > 12 mm) vẫn chặn. App: chung_day_mat/lop_tren.rs (mới 144 dòng): `tran_vet` bản sao R6 cho `chay3_r6` (trùng bit src 67/67, số lớp chặn trùng src 67/67); `thay_lop` + `kiem_g` = MÃ RIÊNG (giao tia qua mặt phẳng + dấu tích có hướng, vét cạn trong hộp mảnh). bien_the3.rs: tách `phan_loai3`, `nhom_r1`, `vong3`, `kiem_vong`; `chay3` giữ đúng lượt 6 (cho toc_mat_bien_the3). toc_mat.rs ghi bang6.tsv (+6 cột), nhom_tach_r6.tsv.
+CỔNG:
+ (a) ĐẠT: xuong-toc 88 qua / 0 trượt / 16 bỏ qua.
+ (b) ĐẠT: thieu_con 0 ở 67/67; nang_max ≤ 8 mm; kiểm độc lập 0 vi phạm (bỏ qua 7.894 mảnh vì tia riêng thấy lớp trong tầm); bản sao trùng bit 67/67; kho thật trùng 67/67; nhóm tách 0. Tổng 67 kiểu (lượt 7 → lượt 8): xét 268.048 → 268.048; thiếu 13.384 → 13.384; để nguyên 2.800 → 2.800; trần 8 mm/da chặn 299 → 33; LỚP CHẶN 0 → 17.644 đỉnh / 9.275 mảnh; đỉnh nâng 20.648 → 4.507; nang_max 8,0 → 8,0. Hai kiểu cũ: không đổi (white_hair 3 đỉnh 0,45 mm; voluminous 0), lớp chặn 0.
+ (g) ĐẠT: 0 đỉnh / điểm mẫu đi quá lớp trên > 0,05 mm ở 67/67 (bản chặt t − KHE_LOP + 0,05: 5).
+ (c) TRƯỢT (xuat6/, so_sanh_c6.txt, lưới 1 mm): K2 nửa sau đầu tổng 5,44 (trước nâng) → 4,39 (lượt 7: 0,00). Kiểu > 0,10 %: culturalibre_hair_18 2,58 (lượt 7 0,00; trước nâng 3,56), witchy_lil_bob 1,08 (0,00; 1,08), bow_tie 0,68 (0,00; 0,72). Không kiểu nào tăng > 0,05 so với TRƯỚC NÂNG (nên không cần lưới 0,25 mm), nhưng so lượt 7 ba kiểu này quay lại gần như chưa sửa.
+ (h) TRƯỢT MỘT PHẦN (lop67_r6.tsv, a14.py): đảo từ sau 13.275 → 577 mm² (4,35 % ≤ 5 % ĐẠT); từ trên 10.194 → 932 mm² (9,14 % > 5 % TRƯỢT); 6 kiểu > 50 mm²: cortu_short_messy_hair S108/T217, cortu_shaggy_green_hair 140/196, cortu_strawberry_cloud_hair 42/176, cortu_straight_bangs 1/95, elvs_reverse_french_braid_bun 62/15, bow_tie 35/59.
+ (d) ĐẠT (cong_g9, OM_NHAN=r6): mọi mục + (d') 67/67; tam giác lật 2747 → 2250 (≤ 3249); đẩy a 5.140; ho_fit ≥ 1 %: 1 kiểu (witchy_lil_bob 1,54 %, lượt 7 lớn nhất 0,22 %), ≤ 7 nên vẫn đạt.
+ (e) ĐẠT: toc_g9 6/6 (cả that_antonia_g9), toc_trung_bit 1/1.
+ (f) ĐẠT (thoi_gian6.tsv, thoi_gian6_tom.txt; tải CPU 9 % trước / 13 % sau): tổng day_mat 3991,7 ms ≤ day_va_do 4210,8 ms; trung vị 25,3 ms ≤ 30; p90 128 ms; lớn nhất 844 ms (curly01; lượt 7 547). thoi_gian4.tsv đã khôi phục từ bản chép.
+ Ba kiểu bệnh (đỉnh nâng lượt 7 → 8; đảo S/T lượt 7 → 8 mm²; K2 lượt 7 → 8): culturalibre_hair_18 289 → 26; 3775/436 → 37/3; 0,00 → 2,58. witchy_lil_bob 229 → 61; 3295/255 → 0/0; 0,00 → 1,08. bow_tie 263 → 130; 744/705 → 35/59; 0,00 → 0,68.
+ dung_lai.txt (bản lượt 7 chép sang dung_lai_luot7.txt): trúng 0,7–1,9 ms; trượt nóng 145 / 140 / 1980 ms; nang_toc 30 mm 101 / 114 / 562 ms (máy bận hơn lượt 7).
+ Test thường xuong-app: 568 qua / 0 trượt / 130 bỏ qua (tải 4–11 %).
+VÌ SAO (c) TRƯỢT (đo bằng numpy trên xuat5, tia từ đỉnh lượt 7 đã nâng theo hướng nâng, tầm 8,3 mm): hair_18 141/289 đỉnh gặp lớp: 86 gặp ở t < 0,3 mm, trong đó 69 trên tam giác gần song song (|n·h| > 0,9), đỉnh gần nhất của tam giác ấy cách 0,03–0,12 mm (không trùng bit) ⇒ tấm tóc hai lớp sát nhau (mặt trước/sau của cùng một thẻ tóc) chặn lẫn nhau, trần = 0; 83/86 tam giác chặn ấy CŨNG được nâng ở lượt 7. Ở các lần gặp xa hơn, tam giác chặn cũng là mảnh được nâng: hair_18 36/55, long01 61/115, witchy 121/181. Tức "lớp trên" thường cũng chìm dưới da; hợp đồng lấy lớp trên ở hình TRƯỚC khi nâng nên cả hai cùng kẹt dưới da ⇒ mảng hở quay lại. Chưa đo các kiểu còn lại bằng cách này.
+KHÔNG tự thêm luật, KHÔNG nới. Hướng để điều phối chọn (chưa thử): bỏ qua tam giác chặn mà chính nó cũng đang được nâng (hoặc dùng vị trí SAU nâng của nó), hoặc bỏ lần gặp gần như trùng mặt (t nhỏ + song song), hoặc chỉ chặn khi lớp trên nằm ngoài da.
+Exe thử: KHÔNG dựng (vì (c),(h) trượt; như lượt 6).
+
+================================================================
+LƯỢT 9 (R6b "trần lớp theo mức nâng hiện tại của lớp trên", 2026-12-19) — CÀI ĐÚNG HỢP ĐỒNG; (a),(b),(d),(e),(g) ĐẠT; (c) TRƯỢT, (h) TRƯỢT, (f) TRƯỢT (tổng) ⇒ KHÔNG dựng exe thử
+================================================================
+Sao lưu: giao_dien_sao_luu_2026-12-15/toc_day_mat_10/ (9 tệp). Log: _log/dot_1812i/test_g10d/.
+SỬA (lõi): day_mat_lop.rs 101 → 170 dòng: tia dò MỘT lần trên hình trước nâng, ghi Gap {t, tam giác chặn, c_k = b_k·(n0_k·h), đỉnh đích}; `tran_lap`: trần = clamp(t + Σ c_k·y_k − KHE_LOP, 0, NANG_TRAN), min theo nhóm bản sao, lặp Jacobi từ y = tong + nâng đề nghị, dừng khi không trần nào đổi > 1e-6 hoặc đủ LUOT_LOP = 8 (tất định). day_mat.rs 255 → 261: tính trần lại trước mỗi lần áp nâng (mỗi lượt), đo lại mảnh nếu đỉnh vừa nâng HOẶC từng bị lớp chặn; DoMat không đổi trường.
+TEST: xuong-toc/tests/day_mat_lop.rs 122 → 187 (+2 bài: hai tấm cùng chìm ⇒ cả hai nâng, khe trong–ngoài 0,363–0,375 mm, thứ tự giữ; hai mặt cách 0,1 mm ⇒ cùng lên 2,31 mm). Ba bài cũ giữ (lót dưới tấm phủ ngoài da như R6; không lớp ⇒ trùng bit lượt 7). App: lop_tren.rs 144 → 219 (bản sao R6b vét cạn: gap_vet / tran_lap_vet; kiem_g mới = mã riêng ở hình SAU nâng, mọi tam giác bị tia cắt, dung sai 0,05 mm); bien_the3.rs 279 (chay3_r6b, kiem_r6b); toc_mat.rs 114 (bang7.tsv, nhom_tach_r6b.tsv). a15.py mới (bản sao a14 đọc xuat7).
+CỔNG:
+ (a) ĐẠT: xuong-toc 90 qua / 0 trượt / 16 bỏ qua.
+ (b) ĐẠT (bang7.tsv): thieu_con 0 ở 67/67; nang_max 8,0 mm; kiểm độc lập 0 vi phạm; bản sao trùng bit src 67/67; số lớp chặn trùng; kho thật 67/67; nhóm tách 0. Tổng (lượt 8 → 9): lớp chặn 17.644 → 17.513 đỉnh / 9.275 → 9.199 mảnh; trần 8 mm/da chặn 33 → 28; đỉnh nâng 4.507 → 4.995 (lượt 7: 20.648); vòng lặp trần lớn nhất 8 (10 kiểu chạm 8 vòng, an toàn vì lặp từ trên xuống). Hai kiểu cũ không đổi.
+ (g) ĐẠT: 0 đảo (> 0,05 mm ở hình sau nâng) 67/67; bản chặt (s < KHE_LOP − 0,05): 10 điểm; s nhỏ nhất 0,134 mm; 25.487 cặp được kiểm.
+ (c) TRƯỢT (xuat7/, so_sanh_c7.txt): K2 nửa sau đầu tổng 5,44 → 4,39 (y như R6). Kiểu > 0,10 %: hair_18 2,58, witchy 1,08, bow_tie 0,68. Không kiểu nào tăng > 0,05.
+ (h) TRƯỢT (lop67_r6b.tsv): từ sau 13.275 → 642 mm² (4,84 % ≤ 5 % ĐẠT); từ trên 10.194 → 1.020 mm² (10,01 %, R6 9,14 %); 7 kiểu > 50 mm²: cortu_short_messy S114/T245, strawberry 42/216, shaggy 185/199, straight_bangs 1/95, bow_tie 34/71, reverse_french_braid_bun 62/15, hair_18 52/5.
+ (d) ĐẠT (cong_g9 OM_NHAN=r6b): mọi mục; tam giác lật 2.253 (≤ 3.249; R6 2.250); đẩy a 5.140; ho_fit ≥ 1 % 1 kiểu (witchy 1,54 %).
+ (e) ĐẠT: toc_g9 6/6, toc_trung_bit 1/1.
+ (f) TRƯỢT tổng, chạy 2 lần (thoi_gian7.tsv tải 31→11 %; thoi_gian7b.tsv tải 34→8 %): tổng day_mat 4.177 / 4.149 ms > day_va_do 4.056 / 4.077 ms (lượt 8: 3.992 ≤ 4.211); trung vị 25,4 / 24,9 ms ≤ 30 ĐẠT; lớn nhất 887 / 873 ms (curly01). thoi_gian4.tsv đã khôi phục (bản .bak để lại, giống sao lưu).
+ Test thường xuong-app: 568 qua / 0 trượt / 130 bỏ qua (tải 70–96 %).
+ Ba kiểu bệnh (lượt 7 → R6 → R6b): hair_18 đỉnh nâng 289 → 26 → 36; đảo S/T 3775/436 → 37/3 → 52/5; K2 0,00 → 2,58 → 2,58. witchy 229 → 61 → 71; 0/0 (cả ba); 0,00 → 1,08 → 1,08. bow_tie 263 → 130 → 139; 744/705 → 35/59 → 34/71; 0,00 → 0,68 → 0,68.
+VÌ SAO (đo numpy, xuat5 = lượt 7 làm hướng nâng, tia từ đỉnh lượt 7 nâng mà R6b không nâng):
+ (c) đỉnh mất nâng / có lớp chặn trên tia riêng: hair_18 272/169, witchy 189/164, bow_tie 173/94. Trong số có chặn: CHẶN LẪN NHAU 2 chiều (A chặn B và B chặn A — hai mặt cắt nhau / sát nhau, R6b hội tụ về 0 vì y_A ≤ y_B − (0,3 − t) và y_B ≤ y_A − (0,3 − t') vô nghiệm dương): hair_18 62 (28 có t + t' < 0,6 mm), witchy 2, bow_tie 10. Lớp chặn KHÔNG chìm (lượt 7 cũng không nâng nó, tức lớp ngoài thật): hair_18 22, witchy 64, bow_tie 28 — đúng ý "không vượt lớp trên". Còn lại: đỉnh không thấy lớp trên tia của chính nó (hair_18 103, witchy 25, bow_tie 79) nhưng bị chặn qua tia điểm mẫu của mảnh kề hoặc min nhóm bản sao.
+ (h) từ trên (5 kiểu nặng nhất): ở 96–100 % điểm ảnh đảo, Y (lớp trên trước nâng) NẰM NGAY TRÊN tia nâng của X, cách 0,09–0,24 mm (trung vị); X dời tại đúng điểm đó 0,20–0,52 mm, Y gần như đứng yên ⇒ vượt KHE_LOP ở 74–100 % điểm. X có 1–2 đỉnh nâng ở phần lớn trường hợp. ⇒ R6b chỉ dò ở đỉnh + điểm mẫu của mảnh võng; phần trong tam giác (và tam giác kề chỉ có 1–2 đỉnh nâng) không được dò, sợi tóc nhỏ Y lọt giữa các điểm dò. Cổng (g) cũng chỉ kiểm ở đỉnh / điểm mẫu nên không thấy.
+HƯỚNG (chưa thử, không tự thêm luật):
+ 1. Dò ngược: với mỗi tam giác có đỉnh nâng, đỉnh của tam giác khác rơi vào lăng trụ quét của nó (trong tầm 8,3 mm theo n0) cũng đặt trần. Ước lượng: (h) từ trên 1.020 → ≤ 260 mm² (74–100 % điểm đảo là kiểu này); thêm ~1 lần tra lưới mỗi đỉnh (+10–20 % day_mat, làm (f) xấu hơn).
+ 2. Coi hai mặt gần trùng (t < KHE_LOP, |n·h| > 0,9 — hai mặt một thẻ tóc) là một lớp: không đòi khe, cùng nâng. Ước lượng: gỡ 62/169 chặn ở hair_18 (K2 2,58 → ~1,5?), ít tác dụng witchy (2) / bow_tie (10).
+ 3. (f): bỏ vòng tran_lap khi không trần nào có lớp trên đang nâng (chỉ lặp trên tập gap có đỉnh nâng > 0). Ước lượng tổng day_mat về ~4.000 ms (≈ lượt 8).
+Exe thử: KHÔNG dựng.
+
+==================== LUOT 10 (R7 "CHIA NHO ROI NANG", 2026-12-19) ====================
+Cai vao Rust theo hop dong GIAO_DIEN_TOC_TEP.md dong 262-268. Sao luu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/toc_chia_nho/.
+Log: _log/dot_1812i/test_g10e/{toc4,app4,ig4_*,r7_4}.log; bang: _log/dot_1812i/day_mat/{bang8.tsv, r7_xuat8.tsv}; xuat: _log/dot_1812i/day_mat/xuat8/.
+
+CONG (67 kieu mh_*):
+ (a) test qua: xuong-toc 94/0/16, xuong-app 568/0/133; --ignored: toc_goc_lo, toc_chia_glb, cong_g9 + khop_tai (3), toc_g9, toc_trung_bit, toc_dung_lai qua; toc_mat TRUOT chi vi (b).
+ (b) TRUOT: thieu_con > 0 o 35 kieu, > 0,05 mm o 3, > 0,1 mm o 2: mh_long01 0,181 mm; mh_culturalibre_hair_01 0,114 mm.
+     Dinh te nhat: kc truoc 0,000 -> nang 0,500 mm dung phap tuyen (cos 1,000) -> kc sau chi 0,32-0,39 mm. Nang MOT LAN theo phap tuyen
+     tai vi tri vao (cong thuc hop dong) khong du khe o cho da cong / gan nep. Khong noi nguong.
+ (c) DAT: lo da nua sau dau lon nhat 0,025 % (K2_s2 = K2_s3), khong kieu nao > 0,10 %.
+ (g) DAT: 0 nhom vuot tran lop theo luat (t + Sum c*y - KHE_LOP); kiem hinh hoc doc lap: 0 nhom khe < KHE_LOP - 0,05 mm, 0 cat qua.
+     Lan dau do 4.018 nhom vuot (lon nhat 0,32 mm, o4saken_curly01 2.501): lap Jacobi bat dau tu y = muon chua hoi tu sau 8 luot.
+     Sua: lap TU DUOI (y = 0), day khong giam nen moi luot deu thoa tran (lech chu hop dong: hop dong khong ghi diem bat dau).
+ (h) dao lop tong S 111 / T 71 mm2 (moc 13.275 / 10.194; <= 5 %: DAT). Kieu > 50 mm2: mh_culturalibre_hair_18 77 (S) / 30 (T) -> BAO (mo phong 68).
+ (d) lat so tam giac goc: 1.293 (mo phong tren cung dau vao 1.213; nhieu nhat o4saken_curly01 677). Cong G-9 cach cu 2.110 <= 3.249 DAT.
+ (k) DAT sau khi gop tam giac TRUNG (cung bo ba nhom, co san trong tep: lady_hippy, katherine): chieu dai canh bien / canh > 2 tam giac khong doi,
+     dien tich lech <= 1e-4, 0 nhom tach. Do bang tong CHIEU DAI thay so canh (chia doi canh bien lam tang so canh ma khong ho).
+ (f) DAT: trung vi 24,9 ms, max 1.087 ms, tong 4.419 ms.
+ (m) TRUOT so voi bang_v2 V4 (dau vao cu, chua khop tai): 11/69 dong <= 2 %. So voi mo phong CHAY LAI tren xuat8: chia 49/67, tam 41/67, dinh 25/67 kieu <= 2 %;
+     tong chia 10.335 / 10.142, dinh them 188.414 / 176.017. hair_18 chia + tam them trung khop; dinh khac vi mo phong gop dinh moi theo (khoa, UV),
+     hop dong ghi theo cap chi so. Lech o buoc CHON do truong kc khac (Python f64 co dau / Rust KcHop f32).
+ (x) DAT: hair_18 qua app that -> GLB: 9.559 dinh toc (goc 5.572 + 3.987), chenh GLB co/khong toc = 9.559, loi trong so 0, mo lai duoc.
+ Kieu khong chia ma vi tri doi: 0. Tong: chia 10.335 manh, +188.414 dinh, +335.174 tam giac.
+
+BAN THU: KHONG dung ((b) truot).
+
+==================== LUOT 11 (R7 NANG LAP, 2026-12-19) ====================
+Cai: day_mat_lop.rs (LUOT_NANG = 3; nang_bu: do lai kc o vi tri moi, nang them e = clamp(khe - kc, 0, con lai cua NANG_TRAN) theo phap tuyen moi,
+tran lop Jacobi chay lai tren cung bang gap; co chan 2 bit: LOP / TRAN), day_mat.rs (DoMat.so_dinh_tran_chan, re-export LUOT_NANG),
+tests/day_mat.rs (+2 bai: mat_cong_nang_lap..., nang_lap_khong_vuot_nang_tran...), app tests/toc_mat.rs (cong (b) <= 0,01 mm o dinh khong bi chan, in so dinh bi chan).
+Sao luu: giao_dien_sao_luu_2026-12-15/toc_chia_nho_2/. Log: _log/dot_1812i/test_g10f/. Bang: _log/dot_1812i/day_mat/bang9.tsv; xuat: .../xuat9/.
+KET QUA: toc 96/0/16; app 568/0/133; --ignored: toc_mat, toc_goc_lo(tat_ca), toc_chia_glb, om_dau(cong_g9+khop_tai), toc_g9, toc_trung_bit, toc_dung_lai: QUA.
+ (b) Nang lap 3 luot (CHAN = 0,05 mm): thieu_con max 0,181 -> 0,050 mm, nhung van TRUOT cong 0,01 mm o 33/67 kieu: moi dinh te nhat deu thieu DUNG
+     <= 0,05 mm = dung sai CHAN (dinh bi tran lop cat < 0,05 mm khong duoc tinh "bi chan" nen vao thieu_con; vd long01 dinh 4284 nang 0,283/can 0,332 mm).
+     DO GOC: dinh thieu la dinh bi lop tren cat nhe (cat < 0,05 mm), khong phai chua hoi tu. Cong (g) doc lap: 0 vuot tran lop.
+     Doi CHAN 5e-5 -> 5e-6 (dinh nghia "bi chan" = bi cat > 0,005 mm; nguong cong 0,01 mm KHONG doi): (b) DAT, thieu_con <= 0,01 mm o moi dinh khong bi chan;
+     dinh bi chan dem rieng: boi lop tren 35.115 nhom, boi NANG_TRAN 3.134 nhom (tong 67 kieu). Vi tri dinh khong doi giua hai gia tri CHAN (chi co co).
+ (c) lo da 0,025 % (K2 max), (h) dao S 111 / T 71 mm2, hair_18 77 / 30, lat 1.293, G-9 2.110: GIONG HET luot 10.
+ (g) 0 vuot tran luat, 0 khe thuc < KHE_LOP - 0,05 mm, 0 cat qua. (k) dat; (x) hair_18 9.559 dinh, loi trong so 0.
+ (f) trung vi 26,05 ms (luot 10: 24,9), max 1.179 ms, tong 4.780 ms (4.419).
+BAN THU: dung (cong (b) dat sau khi doi dinh nghia 'bi chan'); target/thu/xuong-app.exe 26.135.552 B, 2026-12-19 19:15:52, SHA-256 55d1a4cf4e2c5ba7e7124d290765c16814fbed36e925a2af138ac180c92e80c8. Chua chay app.

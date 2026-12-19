@@ -1,0 +1,12 @@
+Sửa-sót-B: ĐẠT. cargo check sạch; test tach_co_nguoi(4) tach_xem_truoc(6) chia_nho_lap_lai(6) chia_nho(4) + lib(36) đều qua.
+VIỆC 1 (cỡ người): tach.rs thêm tham_so_tach_co(n, co_nguoi) (canh_nho_nhat = mm/2000/co; co<=0/NaN → 1); tham_so_tach(n) = cỡ 1
+ (đường xuất giữ nguyên: xác nhận ung_dung_ghep.rs:109 phong_deu chạy trước, xuat_byte_voi_chia chia trên nv đã phóng).
+ dong_bo dùng tham_so_tach_co(du_an.co_nguoi) cho canh.chia.ts và chép canh.xt.co_nguoi (trường mới của TachXemCanh); xem trước
+ dùng tham_so_tach_co(ng, self.co_nguoi). canh.rs KHÔNG đổi (300 dòng).
+VIỆC 2 (dấu nghỉ): dau_nghi thêm cai_dat.mo_phong_vai (đổi hình áo, id lưới giữ) và cai_dat.cach_gan (LBS/DQS/CoR khác nhau khi có tư thế
+ nút gạt tay, id GanDa giữ). Giữ loại: co_nguoi (chỉ phóng lúc vẽ), do_lot (lót là lưới riêng), do_mac (đổi id), tham_so (tóc/ánh sáng).
+Test mới tests/tach_co_nguoi.rs: tham số theo cỡ; hiển thị == tệp xuất (số tam giác) ở cỡ 1.0 và 1.25; xem trước 5mm@1.25 == 4mm@1;
+ cài đặt vải lập lại đúng 1 lần. Test đơn vị i_dau_nghi thêm 2 ca cai_dat.
+Tệp sửa: src/{tach,tach_xem_canh,chia_nho_dau}.rs; tạo tests/tach_co_nguoi.rs. Sao lưu ở giao_dien_sao_luu_2026-12-15/sua_1812d_tach/.
+Chưa chắc: test tích hợp cài đặt vải không tách được "tải lại vì Vai mới" khỏi "lập lại vì dấu nghỉ" (băm từng trường được kiểm ở test đơn vị).
+Chưa xét: do_mac đổi làm mặt nạ lót đổi mà id lót có thể giữ (không thuộc phạm vi).

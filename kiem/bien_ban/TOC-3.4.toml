@@ -1,0 +1,24 @@
+id = "TOC-3.4"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo build --release --offline --bin toc31 / toc31b / toc345 (crate nháp scratchpad\\kiem_dot_4; thân A thật antonia_e qua xuong-nguon, 2 tóc thật chỉ đọc qua xuong-glb; không đọc GLB khác)",
+  "đường ống đủ (chan_dau::kc_chan → chan_va_do_sau → chia_cum → tom_cum → dung_chuoi → da_toc) trên 2 tóc thật đã căn + đẩy, thân A thật; 3 cách chia cụm (so_cum = 0 / 48 / 7) × so_dot = 1 / 4 / 8 = 9 cấu hình mỗi tóc; kiểm dung_toc cho cùng kết quả bước tay",
+]
+ly_do = """ĐẠT. Đo lại độc lập trên tóc thật (white_hair 7649 đỉnh, ponytail 21273 đỉnh), 18 cấu hình (so_cum 0/48/7 × so_dot 1/4/8). (1) Hộp bao: mọi khớp đầu và đuôi của mọi chuỗi nằm trong hộp bao đỉnh cụm (dung sai 1e-5): 0 chuỗi ngoài hộp ở cả 18 cấu hình (tối đa 1719 chuỗi/cấu hình). (2) Độ dài đốt đều: lệch lớn nhất so với trung bình chuỗi 0,000 % – 0,015 % (cao nhất 0,015 % ở ponytail, so_cum 0, so_dot 8) << 10 %. (3) Khung cha trước con: cha của đốt 0 = Head (chỉ số 5), đốt k cha = k-1, cha < con: 0 vi phạm; BoKhung::moi(khung thân + xương mới) thành công ở cả 18; tên xương toc_<cum>_<k> đúng theo test tác giả."""
+ghi_chu = """
+- Không chặn: chuỗi suy biến (cụm không có độ sâu dương: đốt dài 0, nằm tại một điểm): white_hair 2 chuỗi, ponytail 84 chuỗi khi so_cum = 0 (mỗi dải một cụm); ngoài phép đo 'đều ±10 %' (tb = 0). Với so_cum 48 / 7 không có.
+- Độ đều đốt gần như tuyệt đối vì chia dây cung bằng nhau theo cấu tạo.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: dung_chuoi.rs 182 dòng; hàm dài nhất dung_chuoi ~40; không todo!/unimplemented!/HashMap."
+
+[so_do]
+so_cau_hinh = 18
+so_chuoi_ngoai_hop = 0
+lech_dot_max_pct = 0.015
+so_cha_sai = 0
+BoKhung_ok = true
+chuoi_suy_bien_so_cum0 = "2 (white) / 84 (ponytail)"

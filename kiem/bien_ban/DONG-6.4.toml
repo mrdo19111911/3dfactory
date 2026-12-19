@@ -1,0 +1,25 @@
+id = "DONG-6.4"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-nhap/src/gan_vrm.rs (~120 dong)", "crates/xuong-dong-nhap/tests/gan_vrm.rs (3 test)"]
+file_kiem = "crates/xuong-dong-nhap/tests/kiem_6_4.rs (~150 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot. Gan theo HUONG DOAN the gioi (khong theo roll): D_dich = D_nguon * C voi C = cung ngan nhat t0 -> s0, chi xoay nen do dai xuong dich giu; goc theo ti le chieu cao hong; meta toc_do/quang_duong nhan cung ti le; clip khong khop tra clip nghi (khong panic)."
+lenh = ["cargo test -p xuong-dong-nhap --test kiem_6_4 -- --nocapture --test-threads=1", "cargo test -p xuong-dong-nhap --test gan_vrm (3/3)"]
+
+[so_do]
+test_kiem = "3/3 qua (kiem_6_4)"
+nguon_bang_dich = "DAT: xoay cuc bo lech 2.7e-16 rad (y nguyen); vi tri the gioi cac xuong VRM lech 1.09e-8 m (lam tron tinh tien f32 cua clip, khong dat 1e-9 theo nghia bit tuyet doi nhung tuong duong y nguyen tren du lieu f32). LUU Y: tinh tien cua xuong GOC khong-VRM ('dat') duoc DOI SANG Hips (VRM) nen xuong goc nguon khong con mang tinh tien (lech the gioi 0.345 m o xuong goc 'dat'; moi xuong VRM dung)"
+t_pose_sang_a_pose = "DAT: nguon khung gia (tay T), dich khung gia phong 1,15x co tay ha 35 deg quanh vai (A-pose), 12 khung xoay ngau nhien den 0,7 rad tren 11 xuong + tinh tien goc: huong 9 doan (Hips->Spine, Spine->Chest, Neck->Head, UpperArm->LowerArm, LowerArm->Hand (trai), UpperArm->LowerArm (phai), UpperLeg->LowerLeg, LowerLeg->Foot x2) lech TB 0.00000 deg, max 0.00000 deg (tieu chuan <= 1 deg TB, <= 3 deg max)"
+do_dai_xuong = "DAT: khoang cach dau cha -> dau con o moi khung lech nghi 8.2e-9 m"
+goc_theo_ti_le_hong = "DAT: ti le 1.1500; dich goc lech 1.2e-8 m; meta toc_do 1.2 -> 1.38, quang_duong_chu_ky 0.8 -> 0.92 dung ti le"
+ca_xau = "ban do thieu LowerArm, Spine; khung dich thieu Toes/Chest; 0 khung, xoay ngan, so_xuong lech, NaN, chi so anh xa ngoai pham vi (9999), anh xa rong: 0 panic"
+file_dai_nhat = 144
+
+ly_do = "Dat: huong doan lech 0 deg (<= 1 TB / 3 max), do dai xuong dich khong doi (8e-9), goc theo ti le hong, meta nhan ti le, ca xau khong panic. Ghi chu khong chan: (1) 1e-9 cho nguon = dich chi la 1e-8 m o vi tri the gioi vi du lieu f32; xoay y nguyen; (2) tinh tien xuong goc khong-VRM chuyen sang Hips."
+
+loi_chan = []
+loi_khong_chan = [
+  "gan_vrm: nguon = dich khong tra tinh tien tren xuong goc 'dat' (chuyen sang Hips). Hop ly cho VRM nhung 'y nguyen' khong dung theo tung xuong cd.tinh_tien; ghi vao doc neu can.",
+  "Khung dich A-pose do kiem tu dung bang HangKhung (hat 5, tay ha 35 deg quanh vai); khong co khung A-pose that (VRoid) trong repo de so.",
+]

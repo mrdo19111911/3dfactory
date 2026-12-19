@@ -1,0 +1,52 @@
+MO_DUOC
+(exe: target/release/xuong-app-1712c.exe, 21.944.320 B, SHA-256 15b75f40de56f3ef5c5eddfffbe97ddb773e85f8d9ed7b47dc417b159778d444, KHỚP nha_exe_1712c.txt. Không sửa mã, không cargo; chỉ chạy exe ẩn, chỉ tắt tiến trình tôi mở.)
+Thư mục: kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712c/ (ảnh *.png, ghép mont/, nhật ký log/, số đo do/tong_all.txt + do/log_*, kịch bản *.kb.txt, tệp xuất ra/). Đã xem từng ảnh ghép trong mont/.
+Không có lỗi người dùng dễ gặp mà 1712b không có. Có hai chỗ yếu mới thấy (mục 1 và 2 của "Lỗi còn lại") nhưng 1712b đều tệ hơn hoặc cũng y vậy.
+Ghi chú luật: lúc quét có vài ảnh "Cởi hết"/Hoàn tác (kịch bản cũ b1,b2,b4,b6) và 1 ảnh mở VRM chụp trần: đã chuyển hết vào ghep_1712c/_thu/, KHÔNG gửi, không phóng to. Trong thư mục log/ có tệp test_xuong-*.log do agent khác ghi (không phải của tôi).
+
+A. ÁO ĐUNG ĐƯA BẬT (mont/A1_dibo, A1_chay2, A1_ngoi, A12, A13b, A14_cs, A14_ch, A14_ngoi_chay, a9, a10, a11)
+ - Công sở và Đồ chiến đi bộ / chạy / ngồi, trước-bên-sau (A1_*): 0 dòng lỗi. Áo đủ, không rách, không xuyên người. Chạy: vạt áo khoác bay theo bước. Đồ chiến: dây đeo, túi, quần rách đủ, không thủng da.
+ - Lưu ý kịch bản: Ngồi và Chạy từ trạng thái chưa chạy clip thì đứng ở khung 0 (phải bấm "Phát"); lần đầu tôi quên nên ảnh A1 ngồi/chạy đầu là đứng/đóng băng; đã chụp lại có Phát.
+ - Đổi động tác dồn dập (a9_stress: Đi bộ→Chạy→Quay người, tua 2 chỗ, Tốc độ 2/0,25/1, Đồ chiến↔Công sở, Chiều cao 220/150/190, Hoàn tác, Cởi/mặc): 0 dòng lỗi, ảnh cuối đủ đồ.
+ - Dừng, tua tới ngồi thấp, chờ 2 s, 3 mặt (A12_cs_tua, A12_ch_tua): áo RỦ xuống, vạt caro đỏ buông trước đùi, mặt sau áo khoác rủ giữa hai chân; Đồ chiến mỏng bám nhưng không xuyên. Không bám da.
+ - Bật/tắt ô khi đã dừng ở dáng ngồi (A13b_cs_dung_tat_bat): tắt - bật - tắt: ảnh tắt lần 1 và lần 2 GIỐNG HỆT (0 điểm khác); bật khác tắt 17.539 điểm (áo bay tự do), bật lần 2 khác bật lần 1 (vải mô phỏng lại, bình thường). Bấm "Về đầu" lúc ô bật: về đứng, áo vẫn mô phỏng (không đứng yên bám da).
+   Khi ô bật, ở dáng ngồi có một dải đen (tay/vạt áo khoác buộc eo) chìa ngang ra trước đùi cỡ một gang, trông hơi cứng. 1712b cùng kịch bản cũng có, thậm chí vạt dựng cao hơn (mont/A13b_cmp.png: hai ảnh trái là 1712b, hai ảnh phải là 1712c).
+ - 0,25 s sau khi bấm động tác (A14_*: 8 khung liên tiếp cách ~0,1 s, đi bộ→ngồi, ngồi→chạy, chạy→đi bộ, cả hai bộ): áo theo kịp mượt, không giật, không xuyên đùi, không nổ. Chỉ thấy vạt áo khoác bay khá cao ở khung chạy (hợp chuyển động).
+ - a10/a11 (ngồi, tám khung quanh lúc lặp, sau + bên): không còn vạt văng ngang.
+B. ÁO TẮT, so với 1712b (dem.py: điểm khác > 8/255 trong khung 760x680; cặp ảnh 1/2/3 = trước/bên/sau): Công sở đứng 11/1/0, đi bộ 2/3/0 (cs_dung và cs_dibo); Đồ chiến đứng 0/0/0 và đi bộ 0/0/0; Tóc đung đưa Công sở đi bộ 0/0/0, ngồi 17/3/0 (vùng mắt do chớp mắt). Tức là trùng 1712b.
+C. NHÂN VẬT MỞ TỪ GLB (tệp do chính 1712c xuất: ra/x_notoc, x_dai, x_ngua, x_cao .glb/.vrm; nguồn app = du_an/s_*.json: không tóc, Dài gợn sóng xanh dương, đuôi ngựa dài vàng, dáng Chiều cao 185 cm; màu mắt xanh lá, mày đỏ, môi hồng đậm)
+ - kiem-vrm (target/release/kiem-vrm.exe) cả 7 VRM xuất: 0 lỗi 0 cảnh báo. Chiều cao tệp: x_cao.glb đỉnh đầu cao 1,852 m so 1,759 m (x_dai): kéo có hiệu lực trong tệp.
+ - Mở GLB rồi mặc Công sở, rồi Đồ chiến, đứng 3 mặt, đi bộ (dừng ở cùng giây), Áo đung đưa (mont/C1_*, C2_*, Cmat, Cdd): GLB và app trước khi xuất giống nhau; đứng: 4-34 điểm (không tóc), 160-2.700 (có tóc, tóc đung đưa), áo/găng/ủng đủ, không rách, tóc không kéo áo. Đi bộ lệch vài nghìn điểm là do nhịp bước khác chút. Màu: tóc xanh/vàng, mắt xanh lá, mày đỏ, môi hồng, giữ đúng sau khi mở lại (mont/Cmat.png). Đồ chiến mặc được cả với tóc đuôi ngựa.
+ - Xuất lại từ thân GLB (có tóc xanh): GLB 9.782.080 B, VRM 7.936.364 B (gốc 9.358.748 / 7.630.564: to hơn ~4 %, chưa rõ vì sao), đã mặc Công sở rồi xuất lại GLB 49.907.408 / VRM 47.755.528 B; kiem-vrm 0/0. Mở lại GLB đã xuất lại và mặc Công sở/Đồ chiến: giống bản đầu (mont/Q0.png hàng giữa, Q1.png hàng trên).
+ - VRM xuất lại (ra/r0v.vrm, r1v.vrm) mở lại: nếu tệp ĐÃ mặc sẵn (r1v, hoặc x_vrm_congso của 1712b) thì lành, đủ màu (mont/V3.png: 1712b tô cả thân màu hồng phấn, 1712c đủ màu). NHƯNG mở VRM CHƯA mặc rồi bấm mặc Công sở: bàn tay và găng tách khỏi cổ tay, trôi ra ngoài cỡ một gang (mont/Qhand.png hàng 3, V1.png, Q0.png hàng dưới, Q1.png hàng dưới các cột găng). Kiểm cả x_dai.vrm, x_notoc.vrm gốc: y vậy. 1712b cùng thao tác (V1b): nặng hơn, áo nhàu đè lên mặt và tóc (V1.png hàng 2).
+ - Ca lạ (mont/E1.png, E2.png, ảnh E1_2_baoloi.png, E2_2_baoloi.png): mở tệp ĐÃ mặc sẵn Công sở rồi bấm Đồ chiến: hai bộ CHỒNG lên nhau (áo trắng-đỏ + áo khoác caro của Công sở vẫn còn, thêm quần rách, dây đeo, túi, găng của Đồ chiến), thanh trên báo "Sẵn sàng", mục Báo lỗi "Không có lỗi", không cảnh báo. Bấm lại Bộ công sở: bộ Đồ chiến chồng bị bỏ, còn lại đúng bộ Công sở có sẵn trong tệp. Ngược lại (mở tệp Đồ chiến, bấm Công sở) y hệt: chồng, rồi bấm Đồ chiến thì còn Đồ chiến gốc. Không thấy lỗ thủng da ở cả hai ca (nhìn trước, bên, sau). Bộ có sẵn trong tệp không tắt được bằng nút bộ đồ (chỉ thấy mục "Cởi hết" nhưng tôi không bấm để khỏi chụp thân trần).
+D. BẤM THỬ NHANH: b1..b6 (mặc/cởi/đổi bộ, kéo Chân dài/Chiều cao rồi Hoàn tác, đổi bộ lúc đi bộ có áo đung đưa), a9, D2_toc_dibo (đổi Dài gợn sóng/Búi cao/đuôi ngựa/Ngắn ngang cằm/Dài thẳng/Ngang vai và màu Đỏ/Vàng/Đen/Bạch kim/Nâu đậm/Màu gốc lúc đi bộ, rồi bật Áo đung đưa): 0 dòng lỗi của app. Các "LOI" chỉ là kịch bản: b4 (không có nút "Làm lại", Hoàn tác lần 2 bấm sớm; y như 1712b), D2 dòng 41 (tôi gõ sai tên "Màu tóc: Xanh"), A13b ("Dừng" không có vì clip chưa chạy). Khung 3D D2: tóc đổi đúng kiểu và màu. Không panic ở mọi nhật ký log/*.log của lượt tôi.
+E. TỐC ĐỘ (3 lượt xen kẽ, bắt đầu sau nha_cay_1712c.txt 10:32; loop.log ghi cargo.exe/rustc.exe = 0 ở mọi lần chạy; do/tong_all.txt, do/log_*, do/mau_*.tsv; 1712b = "old", 1712c = "new"; CPU ngoài app 1,2-6 %, nhỉnh hơn lượt 1712b nên số tuyệt đối cao hơn nhẹ, so sánh vẫn công bằng vì cùng lượt)
+| Ca | 1712b | 1712c |
+| F5 Công sở + Áo đung đưa đi bộ: CPU ms/khung p50 (p95) | 8,71 (9,49) | 8,70 (9,42) |
+| F5 khung dài nhất mỗi lượt (ms) | 193 / 189 / 181 | 19 / 18 / 18  (mong đợi <= 35: ĐẠT) |
+| F5 khung/s p50 / thấp nhất | 60 / 54,8 | 60 / 60 |
+| F5 dòng "OK … bam Áo đung đưa" / dòng lỗi | 3/3 lượt, 0 lỗi | 3/3 lượt, 0 lỗi |
+| W đi bộ (tóc, áo tắt): CPU ms/khung p50 (p95) | 4,17 (4,96) | 4,21 (4,64) |
+| C Công sở+tóc mặc: CPU p50 (p95); dài nhất p95 | 1,48 (2,12); 20 | 1,59 (2,01); 20 |
+| D Công sở không tóc mặc xong (s) | 0,4 / 0,5 / 0,4 | 0,4 / 0,4 / 0,4 |
+| E Đồ chiến mặc xong (s) | 0,2 / 0,3 / 0,2 | 0,2 / 0,2 / 0,3 |
+| Mở app tới lúc thấy thân (s) | 1,21-1,66 (một lượt 1,66) | 1,20-1,63 (một lượt 1,63) |
+| RAM đỉnh MB: C / D / E / W / F5 | 439 / 382 / 353 / 354 / 380 | 468 / 377 / 349 / 354 / 376 (C: 468, 438, 429) |
+| G mở GLB có tóc rồi mặc Công sở | TREO: 3/3 lượt không mặc xong sau 68 s (cửa sổ phải đóng), RAM 1.542-1.544 | mặc xong sau 0,2-0,4 s (12,6→12,8-13,0 s); RAM đỉnh 360-364; CPU 1,37 (1,68) ms/khung; 0 lỗi |
+Kết luận số: 1712c bỏ hẳn khung dài 0,18 s lúc bấm động tác khi áo đung đưa bật (190 ms → 19 ms, mọi lượt); mọi ca còn lại bằng 1712b; ca mới (GLB có tóc + Công sở) 1712b treo, 1712c mượt và nhẹ RAM. Cần đọc cẩn thận: C RAM của 1712c có một lượt 468 (so 439), hai lượt kia 438/429: nhiễu.
+
+LỖI CÒN LẠI (nặng trước)
+1. Mở VRM chưa mặc rồi mặc Công sở/Đồ chiến: bàn tay và găng tách khỏi cổ tay. 1712b cũng hỏng (nặng hơn). Mở GLB và mở VRM đã mặc sẵn thì lành.
+2. Mở tệp đã mặc sẵn một bộ rồi bấm bộ khác: chồng hai bộ không cảnh báo, và không có nút bỏ bộ có sẵn trong tệp.
+3. Tóc Dài gợn sóng: sau chuỗi Công sở → Đồ chiến → Công sở rồi Đi bộ có Áo đung đưa, một sợi tóc dài chìa thẳng ra trước trán trong khoảng 1 s (1712c) đến 2,5 s (1712b), rồi tự hết (mont/DDs.png: hàng 1-2 = 1712b, hàng 3-4 = 1712c; lặp lại 2/2 lượt mỗi bản). Chuỗi chỉ có Công sở một lần (DDc_dai, mont/DD_all.png) thì không gặp.
+4. Dáng ngồi với áo đung đưa: dải đen chìa ngang ra trước đùi (có từ 1712b).
+5. File xuất lại to hơn gốc ~4 % (GLB, VRM) chưa rõ lý do.
+6. Không có nút "Làm lại" (có từ trước).
+7. Khung hình có lúc camera tự "Vừa khung" nên ảnh khác tỉ lệ giữa các mặt (không phải lỗi mô hình).
+CHƯA LÀM: không mở GLB/VRM bằng Blender hay three.js; không thử áo đung đưa trên thân GLB đã kéo Chiều cao; không thử nút "Cởi hết" trên tệp có sẵn bộ (tránh chụp thân trần); không so ảnh với 1712b cho các ca C (1712b treo ở GLB có tóc).
+
+3 ẢNH ĐÁNG GỬI NGƯỜI DÙNG (mặc đủ đồ, không lỗi)
+1. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712c/mont/C1_ngua.png (hàng trên app, hàng dưới thân mở lại từ GLB: Công sở và Đồ chiến, tóc đuôi ngựa vàng; trước/bên/sau, giống nhau)
+2. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712c/mont/A12.png (Công sở và Đồ chiến ngồi thấp, áo đung đưa rủ, trước/bên/sau)
+3. D:/single-person-v4/xuong/kiem/anh_moi/giao_dien_2026-12-15/dot6/ghep_1712c/mont/A1_dibo.png (Công sở và Đồ chiến đi bộ, áo đung đưa bật, 6 góc mỗi bộ)

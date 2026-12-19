@@ -1,0 +1,92 @@
+TÓC TỆP QUA DANH MỤC (G-3'' + G-5 điểm 3) — XONG, 1 chỗ lệch hợp đồng (cách đưa bảng tới kho, xem mục 3)
+
+1. KẾT LUẬN
+- App thật (dung_app) nạp `xuong/toc_tep/danh_muc.toml` (XUONG_TOC_TEP ghi đè, =0 tắt): bảng Tóc = 2 kiểu cũ → 67 kiểu mh_* → gói không nằm trong `an`
+  (danh mục thật ẩn đủ 5 sinh_* ⇒ không còn kiểu máy tạo). Dự án cũ toc="sinh_dai_thang" vẫn dựng (đã kiểm trong test).
+- 67/67 kiểu danh mục thật dựng OK qua đúng đường `dung`, ảnh màu PNG giải mã được cả 67; 1 kiểu > 2 s (mh_o4saken_curly01, 2,9 s, profile thu).
+- Đủ bộ: -p xuong-app 542 qua / 0 trượt / 96 bỏ qua; -p xuong-bang 212 qua / 0 trượt / 1 bỏ qua. Không sửa khẳng định nào trừ bài chan_toc đã giao.
+- Ảnh chụp: 4/6 kiểu ngồi đúng; mh_elvs_50s_updo thấp + hơi to (mái che mắt); mh_elvs_adrienne_hair to ~35 % và lệch phải (số ở mục 5).
+
+2. TỆP (sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812g_toc_tep/)
+- MỚI crates/xuong-app/src/ghep/toc_tep.rs (225 dòng, ~100 là unit test): TocTep{id,ten,tep,anh,dau_mau,tac_gia,giay_phep},
+  BangTocTep{toc,an} (+tim, an), doc(&str), doc_tep(&Path) (tham số là ĐƯỜNG TỆP danh mục), duong(goc) (đọc XUONG_TOC_TEP), BIEN, DUONG_MAC_DINH.
+  dau_mau: đọc + kiểm như tep (.glb, không "..") + test; CHƯA dùng ở dung (chờ can_dau_mau).
+- ghep/mod.rs: 1 dòng `pub mod toc_tep;`.
+- ghep/toc_that.rs: id_cua → pub(crate); danh_muc_tu(goi, tep, goc) (lọc `an`, ảnh nhỏ kiểu danh mục đọc goc/anh, hỏng → 1 dòng nhật ký);
+  KhoTocThat thêm `tep: Option<BangTocTep>` (đọc lười); dung: 2 cũ → gói → danh mục; lỗi "kiểu tóc \"id\": đọc <đường>: …"; nhật ký id+đường+ms.
+  kho.danh_muc() GIỮ như cũ (2 + gói) ⇒ mọi test cũ y nguyên.
+- goi/toc.rs: TrangThai.tep; dat_tep(u,b); dong_bo_xem (thay phép so ở chep, tổng quát hoá: so 2 cũ + danh mục + gói không ẩn; bảng rỗng ⇒ y như cũ);
+  nhip: khi có danh mục, khớp lại bảng (xem mục 3).
+- ung_dung_chay.rs: dung_app nạp danh mục sau dat_goc_goi, nhật ký "danh mục tóc tệp …: N kiểu, ẩn M mã[; LỖI …]", lỗi vào bảng lỗi.
+- MỚI tests/toc_tep_app.rs (danh mục tạm, chạy thường), MỚI tests/toc_tep_that.rs (2 bài #[ignore]: dựng mọi kiểu; số căn).
+- tests/chan_toc.rs (bài kiểm cũ), tests/chup_toc.rs (TOC_KIEU nhận danh sách phẩy + kiểu danh mục; --profile thu thay --release trong lệnh).
+
+3. CÁCH BẢNG TỚI KHO / TỚI chep (CHỖ LỆCH)
+- App: bảng nằm ở u.goi.toc.tep (chỉ dung_app đặt qua goi::toc::dat_tep). chep/dong_bo_xem dựng bảng Tóc từ đó + danh sách gói.
+- Kho (luồng thợ): KHÔNG có kênh app→kho trong các tệp được phép (DsGoi<GoiToc> không chở được đường tệp; nối kênh mới phải sửa
+  ung_dung_ghep.rs moi_ghep/noi_goi — ngoài danh sách). Nên kho tự đọc danh mục LƯỜI (toc_tep::duong(goc) + doc_tep) ở id lạ đầu tiên,
+  chỉ để tra id → tep. Hệ quả: kho trong test vẫn dựng được id mh_* nếu được hỏi (bảng của app test vẫn rỗng); XUONG_TOC_TEP được đọc ở 2 nơi.
+- Đổi nguồn (doi_nguon) ghi đè bảng bằng kho.danh_muc() (2+gói) SAU noi_goi; nhip của goi/toc.rs (mỗi CHU_KY) khớp lại ⇒ bảng sai tối đa 1 chu kỳ.
+  Muốn sạch: thêm trait KhoToc::dat_tep + 1 dòng ở noi_goi/moi_ghep (ung_dung_ghep.rs) và ung_dung_mo.rs gọi dong_bo sau khi gán xem — agent chính quyết.
+
+4. BẢNG BÀI 3 (danh mục thật 67 kiểu; id | kết quả | ms | đỉnh | tam giác | ảnh màu) — toàn bộ OK, ảnh 512–2048 px
+ mh_long01 338 3314/4108 | culturalibre_hair_01 398 | elvs_daisy_hair 260 | elvs_lady_hippy_hair 221 | cortu_straight_bangs 124 | elvs_katherine_hair 224
+ punkduck_alpha7_long2 229 | punkduck_alpha7_long 371 | elvs_hazel_hair 229 | culturalibre_hair_18 249 | o4saken_long01 724 (15033/13268)
+ elvs_ashley_may_hair 289 | elvs_adrienne_hair 376 | culturalibre_hair_17 382 | elvs_island_princess_hair 298 | punkduck_alpha7_curly2 256
+ punkduck_alpha7_curly 261 | elvs_inverted_curly_bob 385 | cortu_strawberry_cloud_hair 126 | o4saken_curly01 2879 (122901 đỉnh/120022 tg) >2 s
+ ponytail01 370 | elvs_50s_updo 203 | rehmanpolanski_hair_bun_brown 344 | braid01 372 | elvs_french_braid_variation 405 | elvs_double_mh_braid 372
+ elvs_lara_hair 589 | elvs_unkempt_french_braid 407 | elvs_reverse_french_braid_bun 375 | culturalibre_hair_13 724 | toigo_* (6 kiểu) 344–381
+ elvs_short_daisy_hair 216 | elvs_witchy_lil_bob 175 | o4saken_chinesebob01 561 | bob01 443 | bob02 325 | littleright_bobcut_hair 181 | short01–04 319–354
+ culturalibre_hair_02 374 | culturalibre_hair_05 212 | elvs_grump_hair 435 | elvs_maxwell_hair 161 | elvs_keylth_hair 204 | elvs_that_80s_babe_hair 242
+ sonntag78_blond_with_headband 341 | faydaen_hair_1 130 | elvs_braided_rows 496 | elvs_micky_afro 283 | afro01 342 | cortu_shaggy_green 134
+ cortu_short_messy 134 | sonntag78_junglebook_hair 391 | culturalibre_hair_06 344 | learning_anime_hair 841 | elvs_braid_bun 515
+ elvs_short_side_do 1634 (70146 đỉnh) | culturalibre_hair_14 1139 | grinsegold_wig_bun_blonde_braids 191 | grinsegold_wig_bow_tie 168
+ (đầy đủ từng dòng: chạy `cargo test --offline --profile thu -p xuong-app --test toc_tep_that dung_moi -- --ignored --nocapture`)
+
+5. ẢNH (_log/dot_1812g/toc_tep/<id>_{truoc,cheo,ben,sau,tren}.png; chụp ẩn, KHÔNG mặc đồ — chup_toc.rs chỉ vẽ da đầu+vai)
+ Hộp đầu Antonia x ±0,093, y 1,512–1,749, z −0,131–0,098 (m). Hệ số co (đều 3 trục) / dời của can_vao_than:
+ - mh_long01 0,108 / (−0,003; 0,905; −0,148): đúng đầu, đúng hướng; đỉnh sọ lộ một mảng "mũ" màu ô liu hơi khác màu tóc (lớp da đầu của tệp).
+ - mh_toigo_blunt_bob 0,105 / (0,011; 0,924; −0,081): khít, đẹp cả 3 hướng.
+ - mh_short01 0,105 / (−0,005; 0,761; −0,093): khít, đúng.
+ - mh_ponytail01 0,112 / (−0,004; 0,866; −0,086): khít, đuôi đúng chỗ; nhìn trên thấy khe nhỏ ở đỉnh (đường rẽ), chấp nhận được.
+ - mh_elvs_50s_updo 0,117 / (0,011; 0,812; −0,185): SAI — ngồi thấp/hơi to, mái phủ xuống tận sống mũi che hai mắt (đỉnh tóc y 1,771).
+ - mh_elvs_adrienne_hair 0,146 / (0,074; 0,622; −0,062): SAI CỠ — to hơn các kiểu khác ~35 %, lệch phải 7 cm, hộp tóc x −0,115…0,320, y 1,18–1,84.
+ Màu / trong suốt: đúng ảnh màu từng kiểu, mép sợi trong suốt mượt, không thấy mảng đặc / đen.
+
+6. BÀI KIỂM CŨ chan_toc::b_cong_20_dich_phan_truoc_dinh_va_gay_yen (qua)
+ cũ: phương vị ≤ 60° & dưới chân ≥ 20 mm ⇒ dời đúng 20 mm; phương vị ≥ 120° ⇒ 0.
+ mới: dưới chân ≥ 20 mm ⇒ dời = 20 mm × trọng số tính từ PV_GIU/PV_HET (smoothstep như nang_chan::do_dich), sai số 1e-6;
+      phương vị ≤ PV_GIU ⇒ đúng 20 mm (sai số cũ 1e-6); phương vị ≥ PV_HET ⇒ 0; thêm đòi có đỉnh ở vùng giữa (18) và ≥ PV_HET (195).
+ Ghi chú: công thức trọng số chép lại trong test từ hằng công khai (nang_chan không xuất hàm trọng số riêng).
+
+7. CHƯA LÀM / CHƯA KIỂM
+- dau_mau chưa nối vào dung (chờ can_dau_mau). Chưa mở app thật có cửa sổ (không được mở cửa sổ); dung_app chưa có test riêng.
+- Lỗi id trùng mã gói (không phải gói nhúng) chưa kiểm: gói thắng khi dựng, bảng hiện cả hai. Ghi công tác giả kiểu danh mục chưa đưa vào ghi_cong/xuất.
+- Đổi nguồn: bảng có thể sai ≤ 1 CHU_KY (mục 3). Ảnh chụp không mặc "Bộ công sở" như đề giao (chup_toc.rs không mặc đồ).
+
+== LƯỢT 2 (một nơi đọc danh mục) — ĐẠT ==
+- Kênh: trait `KhoToc::tep() -> Option<KenhTocTep>` (kieu_ghep.rs; `KenhTocTep = Arc<RwLock<BangTocTep>>`, như kênh `goi()`),
+  vì kho nằm ở luồng thợ ngay sau khi dựng app nên `dat_tep(&mut self)` không gọi được lúc `dung_app` đọc xong.
+  App nối kênh ở `moi_ghep` + `noi_goi` (ung_dung_ghep.rs); `goi::toc::chep` → `gui_tep` ghi bảng sang kho. ung_dung_mo.rs KHÔNG cần sửa:
+  `doi_nguon` gọi `noi_goi` (ghi bảng vào kho mới) TRƯỚC `ghep::danh_muc(&n)` ⇒ bảng đúng ngay, không nhịp sai.
+- Kho không còn đọc tệp / biến `XUONG_TOC_TEP`; `kho.danh_muc()` dùng bảng được đưa (rỗng ⇒ như cũ). Bỏ phép khớp lại trong `nhip`.
+- `dung_app` đọc danh mục TRƯỚC khi dựng app rồi đưa vào ngay sau khi dựng nguồn (`dung_app_voi`), trước tóc mở đầu / `--mo` dự án
+  ⇒ dự án đang đội kiểu danh mục không có lần dựng lỗi. Nhật ký lúc mở giữ nguyên.
+- Id trùng mã gói: `gui_tep` bỏ khối danh mục + MỘT dòng lỗi (khối đã bỏ không báo lại; gói thắng); bảng không trùng dòng.
+- Test (`toc_tep_app`): kho chưa được đưa bảng ⇒ "không có kiểu tóc \"mh_long01\""; trùng `sinh_ngang_cam` ⇒ đúng 1 dòng lỗi, tên gói thắng;
+  `doi_nguon` ⇒ bảng đúng ngay, không thêm lỗi. `chup_toc`, `toc_tep_that` tự ghi bảng vào kho. Qua: --lib 54, goi_* , chan_toc 7,
+  toc_tep_app, ghep_toc_that, toc_mo_dau, toc_trung_bit, toc_khung_dau (+ bài ignore thật của 4 tệp này).
+
+== LƯỢT 3 (nối `dau_mau`, G-5 điểm 4 / G-5b) — ĐẠT ==
+- `KhoTocThat::dung`: kiểu danh mục có `dau_mau` ⇒ lưới đầu mẫu (nhớ theo đường) → `ma_tran_dau_mau` → `dat_theo_dau_mau(.., 1e-3)` → `phap_khoi`.
+  Không `dau_mau` và 2 kiểu zHairezt: `can_vao_than` như cũ (toc_trung_bit, ghep_toc_that thật qua).
+- `ma_tran_dau_mau` = 21 ms (< 50) ⇒ KHÔNG thêm bộ nhớ đệm ma trận.
+- Nhật ký mỗi lần đặt tóc tệp: `đặt tóc "<id>": đường = đầu mẫu (ma trận N ms) | cũ, co X, đẩy N đỉnh (xa nhất M mm), T ms`.
+- Test mới `tests/toc_dau_mau_app.rs`: 3 kiểu glb_khop — lưới của kho = `dat_theo_dau_mau(tóc thô, CÙNG m)` từng bit; `dau_mau` không có
+  ⇒ lỗi 1 dòng nêu id + tệp, kiểu khác dựng tiếp. Qua.
+- Danh mục thật mới (67 kiểu, glb_khop + dau_mau): 67/67 OK, MỌI kiểu co 0,1066; chậm nhất mh_o4saken_curly01 1224 ms (< 2 s).
+  Đẩy xa nhất > 30 mm ở 21 kiểu (lớn nhất culturalibre_hair_01 75,7; punkduck_alpha7_long2 73,3; culturalibre_hair_18 70,5; o4saken_curly01
+  69,5 với 20004 đỉnh bị đẩy). Bảng đủ: `_log/dot_1812g/toc_khop/bang.txt`.
+- `chup_toc.rs`: cắt thân ở đầu xương LeftShoulder − 2 cm (y 1,409; cũ 1,372) và bỏ |x| > 0,2 m (tay chữ T che ảnh bên); `TOC_GOC=truoc,ben`.
+- Loạt ảnh: 69 kiểu (2 cũ + 67) × truoc/ben ở `_log/dot_1812g/toc_khop/<id>_{truoc,ben}.png`; 6 tờ `to_1..6.png` (12 kiểu/tờ, id + tên)
+  do `_log/dot_1812g/toc_khop/ghep_to.py` (script mới). Tôi chỉ xem to_1: 12 kiểu đều ngồi trên đầu, không thấy lệch/sai cỡ.

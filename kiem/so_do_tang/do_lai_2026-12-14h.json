@@ -1,0 +1,89 @@
+[
+{
+"mien": "kiem",
+"muc": "KIEM-1.8",
+"lan": 1,
+"gio_do": "2026-12-14T18:17:22",
+"tran_giay": 1200,
+"giay_tuong": 4.4,
+"rc": 0,
+"cong": [
+{
+"ten": "ca",
+"giay": 3.0058814,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "giay",
+"giay": 1.2963244,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 34,
+"cpu_sau": 86,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "kiem",
+"muc": "KIEM-1.8",
+"lan": 2,
+"gio_do": "2026-12-14T18:17:30",
+"tran_giay": 1200,
+"giay_tuong": 4.2,
+"rc": 0,
+"cong": [
+{
+"ten": "ca",
+"giay": 2.8805457,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "giay",
+"giay": 1.2289041,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 74,
+"cpu_sau": 70,
+"tien_trinh_sau": 0,
+"sach": true
+},
+{
+"mien": "kiem",
+"muc": "KIEM-1.8",
+"lan": 3,
+"gio_do": "2026-12-14T18:17:39",
+"tran_giay": 1200,
+"giay_tuong": 4.2,
+"rc": 0,
+"cong": [
+{
+"ten": "ca",
+"giay": 2.8479378,
+"trang_thai": "dat",
+"ma_thoat": 0
+},
+{
+"ten": "giay",
+"giay": 1.297701,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 94,
+"cpu_sau": 39,
+"tien_trinh_sau": 0,
+"sach": true
+}
+]

@@ -1,0 +1,131 @@
+id = "TOC-3.8"
+ket_luan = "dat"
+vong = 4
+ngay = "2026-12-13"
+nguoi_kiem = "agent kiểm độc lập v4 (không phải tác giả)"
+lenh = [
+  "bash _thu/vai/cargo_2khe.sh test --offline -p xuong-lo-xo -p xuong-toc -p xuong-va-cham --no-fail-fast  (debug, toàn bộ: xanh)",
+  "bash _thu/vai/cargo_2khe.sh test --offline -p xuong-toc --release --test dau_cuoi -- --nocapture  (đúng lệnh cổng; 3 lần, làm nóng bằng --no-run trước)",
+  "bash _thu/vai/cargo_2khe.sh run --offline -p xuong-kiem -- cong --mien toc  (TOC-3.8: ĐẠT, 8,40 s; miền 23 đạt / 1 trượt là TOC-1.4, ngoài phạm vi)",
+]
+glb = [
+  "models/white_hair_arraged_to_one_side_with_bones.glb",
+  "models/voluminous_long_ponytail_with_bones.glb",
+]
+ly_do = """ĐẠT, cả hai tóc thật đều được đo (2 passed mỗi lần: gia_dau_cuoi + that_dau_cuoi, in số cho cả white và ponytail, không dòng BỎ QUA). Số tự đo, min 5 lượt (ngưỡng 0,3 ms/khung; dựng < 2 s). White (7649 đỉnh, 40 chuỗi, 320 khớp, 45 collider): lần 1 min 0,2164, dựng 0,948 s; lần 2 0,2160, 0,956 s; lần 3 0,2313, 1,017 s. Ponytail (21273 đỉnh): lần 1 0,1635, 1,031 s; lần 2 0,1640, 1,038 s; lần 3 0,1683, 1,115 s. Ca giả: min 0,0266 / 0,0269 / 0,0274 ms, dựng 0,19-0,21 s. Tải trước mỗi lần: tiến trình cargo/rustc/link = 4; CPU tổng 99 / 76 / 57 % (chụp ngay khi khởi động, gồm chính test vừa chạy). Băm bit trùng cả 3 lần: white 530b7c5c5fa88bca, ponytail f622ac78ffa2e413, giả ddb1f39493971e55; băm mọi lượt trong từng lần bằng nhau (test assert). Cổng TOC-3.8 ĐẠT mã thoát 0. SOÁT MÃ dau_cuoi.rs: ngưỡng `ms < 0.3` và `t_dung < 2.0` giữ nguyên, assert dùng min 5 lượt đúng chữ tiêu chuẩn (có chữ sửa 2026-12-12); số khớp/chuỗi/collider in ra khớp ca cũ (320 khớp, 45 collider), 1200 khung, dựng tính cả nhuong_tu_the; gom lỗi của MỌI tóc rồi mới assert (ponytail vẫn được đo khi white trượt, sửa tồn vòng 3)."""
+ghi_chu = """
+- Biên an toàn: xấu nhất white 0,2313 so ngưỡng 0,3 -> dư ~23 % (ponytail dư ~44 %); dựng xấu nhất 1,115 s so 2 s -> dư ~44 %. Lần 3 white dao động 0,231-0,253 (CPU cao hơn): vẫn dưới ngưỡng.
+- XANH GIẢ TIỀM ẨN (không xảy ra lần này, 2 tệp có đủ): that_dau_cuoi `return` êm khi thiếu thân A (nap_than_a) và `continue` khi thiếu tệp tóc, chỉ in BỎ QUA, test vẫn xanh. Khuyến nghị (không sửa theo luật kiểm): cổng nên đỏ khi thiếu tệp, hoặc kiểm đếm số tóc đã đo = 2.
+- Tồn nhỏ: tên hàm/dòng chú thích vẫn còn chữ 'trung vị' ở một số chỗ, không ảnh hưởng assert.
+- Máy dùng chung có nền LDPlayer + python của người dùng (không đụng).
+- TOC-1.4 trượt trong cổng miền (mã thoát 101): ngoài phạm vi hai mục này.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "không sửa mã/test/cổng/ngưỡng; số tự đo; nhật ký thô: _thu/kiem_v4/ (t38_*.log, tong.log, cong.log). Dòng bo_theo_loi_nguoi_dung đã gỡ (kết luận đạt); mục [vong_bo] giữ làm lịch sử."
+
+[so_do]
+nguong_ms = 0.3
+white_min_ms_3_lan = [0.2164, 0.2160, 0.2313]
+white_dung_s_3_lan = [0.948, 0.956, 1.017]
+ponytail_min_ms_3_lan = [0.1635, 0.1640, 0.1683]
+ponytail_dung_s_3_lan = [1.031, 1.038, 1.115]
+gia_mo_phong_min_ms_3_lan = [0.0266, 0.0269, 0.0274]
+tien_trinh_cargo_rustc = 4
+cpu_phan_tram_truoc_moi_lan = [99, 76, 57]
+bam_white = "530b7c5c5fa88bca"
+bam_ponytail = "f622ac78ffa2e413"
+bam_gia = "ddb1f39493971e55"
+cong_ma_thoat = 0
+bien_do_so_nguong_pham_tram = 23
+
+# ==== VONG TRUOC (giu lai, da comment de khong trung khoa) ====
+# id = "TOC-3.8"
+# ket_luan = "truot"
+# vong = 3
+# ngay = "2026-12-12"
+# nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả)"
+# lenh = [
+#   "cargo test --offline -p xuong-toc --release --test dau_cuoi -- --nocapture  (đúng lệnh cổng toc.toml, 3 lần; mỗi lần 5 lượt x 1200 khung, assert lấy MIN 5 lượt)",
+#   "cargo test --offline -p xuong-lo-xo -p xuong-toc -p xuong-va-cham --no-fail-fast  (debug: toàn bộ ok, 0 failed)",
+# ]
+# glb = [
+#   "models/white_hair_arraged_to_one_side_with_bones.glb",
+# ]
+# ly_do = """TRƯỢT (máy bận, 9–21 tiến trình cargo/rustc, CPU 100 %), chờ đo lại lúc máy rảnh. Không thể kết luận 'trượt dứt khoát' vì không lúc nào có <= 2 tiến trình khác (chờ ~13 phút, tối thiểu 10). SOÁT TEST dau_cuoi.rs: chỉ đổi cách lấy số của assert thời gian sang min 5 lượt (`cac.iter().copied().fold(INFINITY, f64::min)` ở cả gia_dau_cuoi và that_dau_cuoi, kèm chú thích cũ->mới); ngưỡng giữ nguyên (dung_toc < 2.0 s, mô phỏng < 0.3 ms); nội dung đo (1200 khung, 5 lượt, A <-> cúi-quay-70, băm bit mọi lượt bằng nhau) không đổi. Tồn nhỏ: hằng SO_LUOT/hàm `trung_vi_mo_phong` và dòng in vẫn ghi 'trung vị' trong khi assert dùng min (chú thích cũ chưa sửa; không ảnh hưởng kết quả). SỐ ĐO tóc white (7649 đỉnh, 40 chuỗi, 320 khớp, 45 collider): lần 1 (13 tiến trình, 21 sau) lượt [1.2389, 4.0715, 0.9205, 0.6885, 0.7511] min 0.6885, dựng 4.055 s (> 2 s) -> trượt ở assert dựng; lần 2 (12 tiến trình) lượt [0.4368, 0.4828, 0.4378, 0.4200, 0.4918] min 0.4200, dựng 1.700 s -> trượt (0.42 > 0.3); lần 3 (9 tiến trình) lượt [0.4082, 0.4112, 0.4012, 0.4233, 0.4074] min 0.4012, dựng 1.343 s -> trượt. Tóc ponytail KHÔNG được đo: test dừng ở assert của white trước (vòng lặp tóc, white đứng đầu). Ca giả (gia_dau_cuoi) đạt cả 3 lần: dựng 0,26–0,31 s, mô phỏng min ~0,036–0,038 ms (30 chuỗi). So vòng 2 (white trung vị 0.2290 CPU 5–22 %, 0.2245 CPU 52–100 %): gấp ~1,8 lần ở tải 100 % + 9–13 tiến trình, 5 lượt cùng lần sát nhau (trừ lần 1 có lượt 4.07 ms) nên là tải nền. Kết luận: trượt (máy bận, 9–21 tiến trình), chờ đo lại lúc máy rảnh."""
+# ghi_chu = """
+# - Cách lấy số mới (min 5 lượt) không cứu được khi cả máy ở CPU 100 % (min vẫn 0.40–0.69 ms).
+# - Ponytail chưa có số vòng này (test chặn ở white); cần đo lại cả hai tóc lúc máy rảnh.
+# - Không đề nghị nới ngưỡng.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không sửa mã/test/cổng; số tự đo; cargo test -p xuong-lo-xo -p xuong-toc -p xuong-va-cham (debug) xanh toàn bộ."
+# bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+# [so_do]
+# white_min_ms_3_lan = [0.6885, 0.4200, 0.4012]
+# white_dung_s_3_lan = [4.055, 1.700, 1.343]
+# gia_mo_phong_min_ms_3_lan = [0.0377, 0.0355, 0.0359]
+# tien_trinh_cargo_rustc_3_lan = ["13-21", "12-14", "9"]
+# cpu_phan_tram = 100
+# nguong_ms = 0.3
+# cach_lay_so = "cu: trung vi/mot luot -> moi: min 5 luot"
+
+# ==== VONG CU (giu lai, khong phan tich) ====
+# id = "TOC-3.8"
+# ket_luan = "dat"
+# vong = 2
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+# lenh = [
+#   "kiem_dot_6/toc: cargo run --release --bin toc6 (3 lần): MoPhongToc::buoc trên thân A thật, 5 lượt × 1200 khung nội suy A ↔ cui_40_quay_70, 1 luồng, lấy TRUNG VỊ 5 lượt (đúng chữ test mới) cho từng tóc; dung_toc đo 5 lần mỗi tóc",
+# ]
+# glb = [
+#   "models/white_hair_arraged_to_one_side_with_bones.glb",
+#   "models/voluminous_long_ponytail_with_bones.glb",
+# ]
+# ly_do = """ĐẠT theo chữ mới (trung vị 5 lượt, trần 0,3 ms; dựng < 2 s), cả hai tóc, ở mức tải máy thấp/vừa. White (trung vị): 0,2290 (CPU 5–22 %), 0,2245 (CPU 52–100 %), 0,2506 (CPU 88–97 %). Ponytail (trung vị): 0,2609 (CPU 5–22 %), 0,1705 (CPU 52–100 %), 0,4035 (CPU 88–97 %: vượt trần do tải máy gần 100 % lúc đo; lượt lẻ 0,1757–0,5542). Chạy trên máy rảnh (lần 2, CPU 5 %) white 0,229 và ponytail 0,261 đều < 0,3; tác giả báo white 0,308–0,381 là lấy 1 lượt lúc CPU 76–94 %. Cảnh báo dư địa: ponytail 0,26 ms trên máy rảnh chỉ còn ~13 % so với trần; lúc tải ≥ 90 % thì trượt. Dựng dung_toc (5 lần/tóc): 1,16–1,39 s (1 ngoại lai 2,475 s khi CPU 88–97 %; trung vị ~1,3 s < 2 s)."""
+# chat_luong = "dat"
+# chat_luong_so_lieu = "nháp ngoài dự án; mã tác giả không sửa."
+#
+# [so_do]
+# white_trung_vi_ms = [0.2290, 0.2245, 0.2506]
+# ponytail_trung_vi_ms = [0.2609, 0.1705, 0.4035]
+# cpu_phan_tram = ["5-22", "52-100", "88-97"]
+# dung_toc_trung_vi_s = 1.3
+#
+# id = "TOC-3.8"
+# ket_luan = "dat"
+# vong = 1
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "scratchpad kiem_dot_5/toc: cargo run --release --bin toc36 (dung_toc x 5 lượt mỗi tóc; MoPhongToc::buoc 1200 khung A <-> cúi-quay x 5 lượt mỗi tóc, chu kỳ 120 khung, chỉ tính thời gian buoc, 1 luồng)",
+#   "cargo test -p xuong-toc --release --test dau_cuoi gia_dau_cuoi -- --nocapture (ca giả, 2 lần)",
+# ]
+# ly_do = """ĐẠT. Dựng dung_toc trên tóc thật: white 1,084 / 1,122 / 1,099 / 1,108 / 1,142 s (trung vị 1,108); ponytail 1,245 / 1,168 / 1,269 / 1,148 / 1,278 s (trung vị 1,245) — cả hai < 2 s (kể cả cộng nhuong_tu_the). Mô phỏng (lò xo + FK gộp + collider ra thế giới, 1 luồng, máy tải nền 50-66 %): white 5 lượt 0,238 / 0,233 / 0,276 / 0,290 / 0,274 ms => trung vị 0,274, max 0,290; ponytail 0,222 / 0,191 / 0,175 / 0,174 / 0,186 => trung vị 0,186, max 0,222. Mọi lượt của cả hai tóc < 0,3 ms/khung (mức nhỏ nhất dư 3,3 % ở lượt 0,290 white). Ca giả: dựng 0,19 s, mô phỏng 0,027 ms/khung (30 chuỗi). Ảnh trước/sau 3 tư thế (A, gio_tay_160, cui_40_quay_70) x 2 tóc: 12 tệp ppm có trong _thu/toc."""
+# ghi_chu = """
+# - Đánh giá cách đo mới của tác giả ('hai lượt lấy lượt nhanh'): lấy min thiên về có lợi, ít đại diện; với white (sát ngưỡng, lần đầu 0,30-0,37) cách đó có thể che sự trượt nhất thời. Khuyên đổi sang trung vị >= 5 lượt (như tôi); với white trung vị vẫn < 0,3 nên kết luận không đổi, nhưng dư địa mỏng (~9 % trung vị, 3 % ở lượt xấu nhất).
+# - Máy dùng chung: số mô phỏng dao động 0,238-0,290 giữa các lượt cùng cấu hình (±10 %), nên sát ngưỡng có thể rơi vào lúc tải cao hơn.
+# - Dựng đo gồm toàn dung_toc (không tính đọc GLB/can_vao_than ~0,7-1,4 s) — chữ tiêu chí chỉ nói dung_toc.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: dung_toc.rs, mo_phong.rs 74, tests/dau_cuoi.rs ~140 (không > 300); không todo!/unimplemented!."
+#
+# [so_do]
+# dung_s_white = [1.084, 1.122, 1.099, 1.108, 1.142]
+# dung_s_ponytail = [1.245, 1.168, 1.269, 1.148, 1.278]
+# mo_phong_ms_white = [0.238, 0.233, 0.276, 0.290, 0.274]
+# mo_phong_ms_ponytail = [0.222, 0.191, 0.175, 0.174, 0.186]
+# mo_phong_ms_gia = 0.027
+# dung_s_gia = 0.19
+
+[vong_bo]
+ngay = "2026-12-12"
+loi_nguoi_dung = "vậy tập trung làm da thôi, mấy cái kia bỏ qua"
+nguon_loi = "đến qua phiên điều phối (không phải lời trực tiếp vào phiên này), trả lời danh sách 4 nhóm mục còn trượt: Da; Tốc độ (KIEM-3.2/DA-1.9/TOC-2.7/TOC-3.8); Xếp bộ test (KIEM-4.2); Quần áo (VAI-2.6/3.4/3.5/3.6)"
+nguong = "không đổi"
+ghi_chu = "mục KHÔNG đạt; cổng giữ nguyên cách chấm, đỏ thì để đỏ; ket_luan các vòng cũ giữ nguyên"
+
+[vong_bo.so_do_moi_nhat]
+nguon = "biên bản này, vòng 3 (2026-12-12); hôm nay KHÔNG đo lại"
+ket_qua = "white min 5 lượt 0,69 / 0,42 / 0,40 ms so ngưỡng 0,3 ms (đo lúc 9–21 tiến trình, CPU 100%); dựng 4,055 / 1,700 / 1,343 s (ngưỡng < 2 s); ca giả đạt; ponytail chưa đo (test dừng ở white). Chưa đo lại lúc máy rảnh"

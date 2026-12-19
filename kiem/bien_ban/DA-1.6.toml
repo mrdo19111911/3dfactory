@@ -1,0 +1,30 @@
+id = "DA-1.6"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = "cargo test -p xuong-da --no-fail-fast (từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-da --test kiem_da_1_dot4 -- --nocapture; cargo test -p xuong-da --release --test kiem_da_1_dot4 -- --ignored --nocapture --test-threads=1"
+
+[ket_qua_nguyen_van]
+tac_gia_cor_rs = "test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.25s"
+kiem_debug = "test result: ok. 7 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 12.28s"
+kiem_release = "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 18.58s"
+
+[so_do]
+cong_thuc_tu_viet_f64 = "b1: CoR Rust − công thức Le&Hodgins viết lại f64 thuần (quaternion từ DMat3, cộng dấu s_j) trên ống 2 và 3 xương, 4 phép biến đổi (gập z 120, vặn x 180, vặn x 100, gập y 70): lệch 4,9e-8 … 1,74e-7 m (ngưỡng 2e-6)"
+van_180 = "b2: ống vặn 60/120/180°: r_min/r0 CoR 1,0000/1,0000/1,0000, LBS 0,866/0,500/0,000; (≥ 0,98 đạt)"
+gap_120 = "b6 (V tự viết: Σdet/6 + nắp quạt): gập 90°: CoR V/V0 0,9974 lồi 0,057·r; LBS 0,9824/0,010; DQS 0,9983/0,092. Gập 120°: CoR 0,9943 lồi 0,033·r; LBS 0,9736/0,003; DQS 0,9970/0,105 (đòi V ≥ 0,97, lồi ≤ 0,2·r: đạt)"
+bien_doi_cung = "b2: mọi xương cùng một biến đổi cứng M: |CoR − M·v| = 2,68e-7 (ống 2 xương), 2,38e-7 (3 xương) ≤ 1e-5"
+mot_xuong_lbs = "b3: ống cứng 1/2/3/5 xương × 30 hạt: 0 đỉnh khác BIT LBS"
+nghi = "ống 3 xương nghỉ lệch 2,2e-16; Antonia 54 và 174 xương nghỉ 2,39e-7 m (ngưỡng 1e-6)"
+da_luong = "b4 (release): lưới 66 049 đỉnh, tâm thật, 2/3/8 luồng == 1 luồng từng bit (so_luong_hieu_luc thật sự chia: n/32 768 ≥ 2). Lưu ý: Antonia 36 030 đỉnh < 2 × 32 768 nên cor_song_song LUÔN chạy 1 luồng trên Antonia"
+toc_do = "b5 (release, 1 luồng, 17 tư thế × 10): Antonia 54 xương 1,001 ms/khung; Antonia 174 xương 0,874 ms/khung (≤ 3 ms)"
+tuan_thu = "cor.rs 114 dòng, hàm dài nhất ~35 dòng; không unsafe/todo!"
+
+ly_do = "CoR trùng công thức tự viết f64 ≤ 1,8e-7 m; vặn 180° giữ bán kính 1,0000; gập 120° V 0,994 lồi 0,033·r; 1 xương/đỉnh = LBS từng bit; biến đổi cứng chung đúng; nghỉ đứng yên; đa luồng trùng bit; 0,9–1,0 ms/khung."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "cor_dinh chọn 'xương trội' bằng w lớn nhất (hoà → đứng trước) rồi định hướng nửa cầu theo xương đó: đúng bản Le&Hodgins §3 nhưng nếu hai xương trội đối cực (vặn > 180° giữa hai xương) kết quả phụ thuộc thứ tự hàng — nên ghi chú giới hạn.",
+  "Antonia (36 030 đỉnh) không bao giờ được chia luồng khi gắn CoR (ngưỡng 32 768 đỉnh/luồng) — 1 ms/khung nên không cần, nhưng so_luong trong GanCor dễ gây hiểu lầm.",
+  "tests/khung.rs (test cũ DA-1.1) bị sửa: xem DA-1.7 điểm (f).",
+]

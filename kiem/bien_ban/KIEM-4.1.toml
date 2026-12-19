@@ -1,0 +1,45 @@
+id = "KIEM-4.1"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["kiem/cong/xuat.toml (76 cổng, 578 dòng)", "kiem/cong/kiem.toml (18 cổng, 133 dòng)", "kiem/phu_cong.py (188 dòng)", "kiem/doc_dac_py.py (81 dòng)"]
+chat_luong = "Cổng viết trung thực và đã sửa chỗ yếu của vòng 1: DOT_SAU (danh sách miễn cứng) bị bỏ, XUAT-7.1..7.4 và KIEM-4.2 có cổng TRƯỢT-cho-tới-khi-xong (phu_cong.py san-pham <ID>) nên phu-id không còn che. Mọi cổng DO thoát mã ≠ 0 hoặc thiếu dòng 'DO ten=<số>' → LỖI CHẠY (không im lặng qua); golden dùng XUONG_VANG_BAT_BUOC=1; phu_cong.py không nuốt lỗi (golden-xuat, doc_dac_py in LỖI và thoát 1; quan-ao/san-pham thoát 0 nhưng in DO sạch nên thiếu/lệch = 0/≥1 = TRƯỢT). Điểm yếu nhỏ ghi ở loi_khong_chan (một cổng gần tautology, vài cổng 7.x chỉ kiểm sự tồn tại)."
+lenh = [
+  'python (tomllib + re): đọc ke_hoach/07_xuat_kiem.md (63 ID XUAT/KIEM) và kiem/cong/{xuat,kiem}.toml (94 khối [[cong]]) rồi đối chiếu; quét cổng có toi_thieu = 0 / toi_da rất rộng / python -I + ma_thoat',
+  'python -I kiem/phu_cong.py phu-id',
+  'bash cargo_xh.sh run --offline -p xuong-kiem -- cong --mien xuat   (MỘT lần, đo thời gian tường 19:19:29 → 19:21:46)',
+  'target/debug/xuong-kiem.exe cong --mien kiem --goc .',
+  'target/debug/xuong-kiem.exe cong --goc kiem_dot2/goc_gia --mien xuat   (bản sao file cổng đã bị phá, thu_muc tuyệt đối về xuong/)',
+  'python cau_hinh/chay_an_toan.py … -- -b --python xuong/kiem/blender_nhap.py -- xuong/vang/xuat/nguoi_k8.glb --thong-ke <json chieu_cao_m 9.0>   (phá cổng XUAT-6.2)',
+  'bash cargo_xh.sh test --offline -p xuong-glb --lib -- {dem::thu | dong_goi::thu | tach::thu} ; -p xuong-kiem --lib -- {dap_an:: | chup:: | do_hn:: | bien_ban:: doi_chieu:: lenh::}   (đếm số test thật chạy của các cổng có bộ lọc)',
+]
+ly_do = """ĐẠT. (a) Mọi mục XUAT/KIEM có ≥ 1 cổng: tôi tự đối chiếu 63 ID trong 07_xuat_kiem.md với 94 khối cổng (76 xuat + 18 kiem): 59 ID có cổng; 4 ID không cổng là đúng XUAT-1.6, KIEM-1.1, KIEM-1.3, KIEM-2.1 (dòng 'ĐÃ GỘP … | bỏ'); không cổng nào mang ID lạ. Cổng phu-id in 'DO so_id_thieu_cong=0 — so mục kế hoạch: 59, so mục có cổng: 59' (vòng 1: 54/59, thiếu XUAT-7.1..7.4 và KIEM-4.2; giờ cả 5 có cổng TRƯỢT-cho-tới-khi-xong). (b) `xuong-kiem cong --mien xuat` chạy 1 lần: 'Tổng 76 cổng: 72 ĐẠT, 4 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY', thời gian tường 137 s (~2 phút 17 giây; giới hạn 10 phút), mã thoát 1 vì 4 cổng XUAT-7.1/7.2/7.3/7.4 cố ý TRƯỢT (san_pham_XUAT-7.1=2, 7.2=2, 7.3=1, 7.4=1 điều còn thiếu) — đúng ý đồ, không tính là lỗi KIEM-4.1. Miền kiem: 'Tổng 18 cổng: 15 ĐẠT, 1 TRƯỢT, 0 BỎ QUA, 2 LỖI CHẠY' (KIEM-4.2 TRƯỢT đúng ý; KIEM-2.2 đỏ do golden nguoi_k8/nguoi_phu không tái lập; KIEM-3.1 đỏ vì chưa có ảnh chuẩn — cả hai đã biết).
+THỬ PHÁ trên bản sao cổng (thư mục nháp, thu_muc tuyệt đối về xuong/): ngưỡng không thể đạt (rut_luoi_lech_mm ≤ 0,1 với số đo thật 0,2721) → TRƯỢT; tên DO không tồn tại → LỖI CHẠY ('không thấy dòng DO khong_ton_tai=<số>'); toi_thieu = 1 với số đo 8,5e-7 → TRƯỢT; test không tồn tại (--test khong_co_test_nay) → TRƯỢT (mã 101); toi_da 10 cho HUONG_DAN (77 dòng) → TRƯỢT; XUAT-6.2 với chieu_cao giả 9,0 m → blender_nhap in LECH và chay_an_toan thoát 1 (cổng ma_thoat sẽ TRƯỢT). Bài đo KIEM-3.2 với moc = 0,001 → dat=false, mã thoát 1. Công cụ báo trượt đúng.
+Cổng có bộ lọc test không vô nghĩa: dem::thu 6 test, dong_goi::thu 4, tach::thu 5, dap_an:: 3, chup:: 4 (+1 ignore), do_hn:: 1, bien_ban:: doi_chieu:: lenh:: 8 → đều > 0, không 'chạy 0 test mà đạt'.
+Xét XUAT-7.x/KIEM-4.2 (trượt tới khi xong): kiểm tồn tại/cỡ hợp lý nhưng mỏng (xem loi_khong_chan)."""
+loi_chan = []
+loi_khong_chan = [
+  "XUAT-3.7 [luoi_t] (DO luoi_T_lech_mm ≤ 0,05, tests/tu_the_t.rs → chung_t::lech_luoi_nghi_mm) gần như tautology với phương án mới: so LBS(cũ, nghỉ mới) với LBS(mới, nghỉ mới) khi lưới/da/IBM của hai nhân vật giống hệt (ve_chu_t giữ nguyên) → chỉ đỏ nếu ai đó đổi IBM/da. Trên dữ liệu giả nhan_vat_a. Nên thay bằng phép đo lưới hiển thị ở nghỉ (đỉnh cẳng tay/bàn nằm ngang) hoặc ghi rõ ý nghĩa; vế tay ngang thật đã có cổng nguoi_doan_tay.",
+  "XUAT-3.7 [tay_ngang], [mat_z], [hoat_anh] đo trên dữ liệu giả của crate; vế người thật được cổng nguoi_hoat_anh/nguoi_doan_tay (assert thêm mat_z ≤ 2° trong test) bao.",
+  "XUAT-3.8 'kiem-vrm 0 lỗi trên .vrm người thật' vẫn KHÔNG có cổng tự động (ghi rõ ở đầu xuat.toml dòng 9-10); tôi đã đo tay 0 lỗi (xem XUAT-3.8). Nên thêm cổng (ghi .vrm bằng XUONG_VRM_RA rồi chạy bin kiemvrm --json, đòi so_loi = 0).",
+  "XUAT-5.5 'K=4 báo số/cảnh báo > 5 % trên người thật' và 'cỡ ≤ 15 MB có ảnh 2048' chưa có cổng (đầu xuat.toml dòng 8, 11); XUAT-5.5 [cat_k8] và [ms] trên dữ liệu giả của crate (người thật được nguoi_ms, nguoi_mb và assert phan_cat = 0 trong rut_nguoi_that).",
+  "XUAT-7.x chỉ kiểm sự tồn tại/cỡ (khung_rs.rs + luồng; dong_goi.ps1 + zip ≤ 60 MB; HUONG_DAN.md ≤ 200 dòng; tsv có cụm 'cần người dùng cho phép'). Khi file có mặt, một HUONG_DAN.md 1 dòng hay zip rỗng vẫn qua cổng: nên thêm kiểm nội dung tối thiểu (số dòng ≥ N, từ khoá 5 việc, giải nén thử). KIEM-4.2 chỉ kiểm có 6 cổng *-99.1 (LOI, DA, DONG, MAT, TOC, XEM), không kiểm ≤ 15 phút hay 100 % ĐẠT — đúng là trượt-cho-tới-khi-xong nhưng khi đủ file cổng sẽ đạt dù chưa chạy `xuong-kiem cong` toàn dự án.",
+  "phu_id (phu_cong.py) miễn cổng cho dòng có 'ĐÃ GỘP' hoặc kết thúc '| bỏ' bằng regex; một mục thật vô tình chứa cụm 'ĐÃ GỘP' trong tiêu chuẩn sẽ thoát. Nhỏ.",
+  "Cổng KIEM-1.6 chỉ chạy phần so ảnh (chup::, phần chụp thật là #[ignore]); đã ghi rõ ở đầu kiem.toml.",
+  "Số cổng thực là 94 (76 + 18), khớp mô tả; cổng cargo gọi qua `cargo` trực tiếp (không qua hàng đợi cargo_xh.sh) theo thiết kế cổng.",
+]
+ghi_chu = [
+  "Bản sao cổng đã phá: C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\607002077361\\scratchpad\\kiem_dot2\\goc_gia\\kiem\\cong\\xuat.toml (+ do_pha.toml, thong_ke_sai.json).",
+  "Toàn văn đầu ra cổng xuat: scratchpad\\kiem_dot2\\cong_xuat_full.txt.",
+]
+
+[so_do]
+so_id_trong_ke_hoach = 63
+so_id_co_cong = "59 (4 ID bỏ/ĐÃ GỘP không cần: XUAT-1.6, KIEM-1.1, KIEM-1.3, KIEM-2.1)"
+so_cong = "94 khối [[cong]] (76 xuat + 18 kiem)"
+phu_id = "DO so_id_thieu_cong=0 ; so mục kế hoạch: 59, so mục có cổng: 59"
+cong_xuat_chay_that = "Tổng 76 cổng: 72 ĐẠT, 4 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY ; giay_tuong=137 (19:19:29 → 19:21:46)"
+cong_kiem_chay_that = "Tổng 18 cổng: 15 ĐẠT, 1 TRƯỢT, 0 BỎ QUA, 2 LỖI CHẠY (KIEM-4.2 trượt ý đồ; KIEM-2.2, KIEM-3.1 đã biết)"
+pha_cong = "ngưỡng không thể đạt → TRƯỢT; tên DO sai → LỖI CHẠY; toi_thieu=1 → TRƯỢT; test không tồn tại → TRƯỢT (101); XUAT-6.2 chieu_cao giả → LECH, thoát 1; moc=0.001 → dat=false, mã 1"
+cong_loc_test = "dem::thu 6; dong_goi::thu 4; tach::thu 5; dap_an:: 3; chup:: 4 (+1 ignored); do_hn:: 1; bien_ban::/doi_chieu::/lenh:: 8"

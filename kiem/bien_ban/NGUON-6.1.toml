@@ -1,0 +1,45 @@
+id = "NGUON-6.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+lenh = [
+  "md5sum xuong/vang/nguon/*   (ghi md5 TRƯỚC khi chạy; thư mục thật không bị ghi lại: chạy bằng XUONG_VANG trỏ vào scratchpad)",
+  "XUONG_VANG=<scratchpad>/a python xuong/vang_py/sinh_nguon_hinh.py   (cwd D:\\single-person-v4; env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4)",
+  "XUONG_VANG=<scratchpad>/b python xuong/vang_py/sinh_nguon_hinh.py   (lần 2)",
+  "md5sum <a>/nguon/* <b>/nguon/* xuong/vang/nguon/*",
+  "python <scratchpad>/n6x/k_dinh_dang.py   (khoá _*, _mo_ta, băm lại MỌI tep_nguon sha256 + kích thước)",
+  "python <scratchpad>/n6x/k_mo.py xuong/vang_py/sinh_nguon_hinh.py <ca>   (runpy + audit hook 'open' từng ca: file dữ liệu mở/ghi, module cấm, module đã nạp)",
+  "python <scratchpad>/n6x/k_hinh.py   (numpy thuần của người kiểm, đọc thẳng antonia_d.npz + json: trọng số, lưới nghỉ, khớp/FK Rodrigues/LBS)",
+]
+ly_do = "Đạt mọi tiêu chí. Hai lần chạy 12,9 s và 9,9 s (≤ 90 s). 4 npz + KHOA_HINH.md trùng md5 giữa hai lần và với file thật; file thật không đổi mtime. File lớn nhất tu_the.npz 6,571 MB (≤ 8 MB). Đủ khoá _dinh_dang/_phien_ban/_truc=py/_mo_ta (lenh, ngay, seed, numpy, tep_nguon); băm lại mọi tep_nguon: 0 lệch. Không nạp bo_xuong; chỉ mở antonia_d.npz (+ tham_so_makima_chu_T.json ở ca tu_the); chỉ ghi vào thư mục golden. Tính lại độc lập: w/vc 40 lượt × 2 nhân vật lệch 0; lưới nghỉ 20 bộ (mẫu + 4 bộ đầy đủ antonia, 20 bộ gia) lệch 0; khớp lệch 0, G ≤ 1,25e-15, LBS ≤ 1,78e-15 cho 6 tư thế antonia + 5 gia."
+loi = []
+ghi_chu = """
+- Nguồn của 6.1 là antonia_d.npz (đúng 01_loi_nguon.md §1/§4, NGUON-2.2). 6.2 dùng antonia_e.npz — xem biên bản NGUON-6.2: đã đo d và e có nen/tam/xuong.* trùng bit, 385 morph của d nằm trong e với delta trùng bit, 324 thanh thêm của e đều DON, mặc định 0. Hai golden vì thế nhất quán, nhưng kế hoạch nên ghi rõ file nào cho mục nào.
+- Antonia chỉ có loại DON (385 thanh, 0 meta, 1 kiểu); DUONG/AM/TO_HOP/TAT, meta, 2 kiểu chỉ được phủ bởi nhân vật gia (vao.gia.nv.*, đủ để Rust dựng lại không cần file ngoài).
+- ra.antonia.luoi_chu_T_f32 khớp dinh[5]·ti_le + tinh_tien tới 5,96e-8 (do f32), đúng mô tả KHOA_HINH.
+- Góc tư thế ngẫu nhiên max 39,88° (≤ 40°); xương gốc có góc ≠ 0.
+- _mo_ta.tep_nguon ghi đường dẫn TUYỆT ĐỐI (D:/single-person-v4/...): băm vẫn đúng, nhưng Rust/máy khác phải so theo phần đuôi tương đối.
+- File code ≤ 128 dòng.
+- Scratchpad dùng chung với agent khác: thư mục a/, b/ có thêm mat_* do agent khác ghi cùng lúc; không ảnh hưởng 4 file của 6.1 (md5 trùng file thật).
+
+Tính đủ cho Rust:
+- NGUON-3.1: đủ (vao.*.bo.v/meta/kieu/kieu_ten, vao.kep; ra.vc, ra.w; gia đầy đủ trong vao.gia.nv.*).
+- NGUON-3.2: đủ cho so ≤ 1e-9 (gia 20 bộ đầy đủ; antonia 4 bộ đầy đủ + 2000 đỉnh mẫu × 20 bộ + tổng/chuẩn/max). Phần '1000 dat_thanh so dat_tham_so' và thời gian là test nội bộ Rust, không cần golden.
+- NGUON-3.3: đủ (luoi_nghi, khop, G (T,B,3,4), dinh; 5 ngẫu nhiên + chữ T; ti_le/tinh_tien cho bước 7).
+"""
+
+[so_do]
+thoi_gian_s = [12.9, 9.9]
+co_MB = { npz_tom_tat = 0.027, trong_so = 0.343, luoi_nghi = 4.543, tu_the = 6.571 }
+md5_lan1_lan2_that_trung = true
+md5 = { npz_tom_tat = "56be4a1e058a594a07bc90573796eede", trong_so = "d044c6a53666d7c0beedb858f5f0186d", luoi_nghi = "9e48256e6643505f4a1a0333336df3df", tu_the = "1db04e42c1d1346bfcf3349684fef8b3", KHOA_HINH_md = "6c22fd4ae15801833f45dc8ccecf407f" }
+so_tep_nguon = { npz_tom_tat = 5, trong_so = 11, luoi_nghi = 11, tu_the = 13 }
+tep_nguon_lech_bam = 0
+bo_xuong_bi_nap = false
+tep_du_lieu_mo = ["newcharmorph/du_lieu/antonia_d.npz", "newcharmorph/du_lieu/tham_so_makima_chu_T.json"]
+doc_lap_trong_so = { gia_w = 0.0, gia_vc = 0.0, antonia_w = 0.0, antonia_vc = 0.0, so_luot_moi_nv = 40 }
+doc_lap_luoi_nghi = { gia_day_du = 0.0, antonia_mau = 0.0, antonia_day_du_4_bo = 0.0, tong_chuan = 0.0 }
+doc_lap_tu_the = { gia_khop = 0.0, gia_G = 2.2e-16, gia_dinh = 4.4e-16, antonia_khop = 0.0, antonia_G = 1.25e-15, antonia_dinh = 1.78e-15, luoi_nghi_tu_json = 0.0, goc_chu_T_vs_json = 0.0, chu_T_f32 = 5.96e-8 }
+goc_max_do = 39.88
+dong_code_max = 128

@@ -1,0 +1,66 @@
+id = "MAT-3.3"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+ngay = "2026-12-10"
+tieu_chi = "tâm mat.L/R cách tâm cầu mắt ≤ 0,5 mm; quay mắt 35°: bán kính cầu giữ ±0,01 mm; răng dưới + lưỡi đi cứng theo hàm (lệch 0) (04_mat.md dòng 121)"
+
+ly_do = """
+Đạt cả ba tiêu chí, đo độc lập trên dữ liệu thật Antonia (tách theo vật liệu thật) và trên ca giả tự dựng.
+- Tâm mắt: người kiểm khớp cầu HÌNH HỌC (Gauss–Newton, min Σ(|p−c|−r)², khác cách đại số của tác giả và của test tác giả) trên 433 đỉnh
+  CHỈ thuộc ô 8 (lòng trắng thuần, loại đỉnh ranh với giác mạc): r = 12,6245 mm, rms 0,081 mm. Đầu xương mat.L/R lệch 0,0549 mm
+  (tác giả báo 0,025 mm theo cầu đại số; cả hai ≪ 0,5 mm). Khớp rigify joint_eye.*_head lệch 0,065 mm.
+  Đuôi: |đuôi − đầu| = 12,645 mm (≈ r), hướng trùng hướng tâm → trọng tâm mống (góc 0,000°).
+  Ca giả (cầu Fibonacci 400 đỉnh, tâm biết trước, giác mạc lồi 0,7 mm, mống 40 đỉnh): đầu xương lệch tâm thật 0,0002 mm, trong khi khớp cầu
+  KHÔNG cắt ngoại lai lệch 0,099 mm → bước cắt ngoại lai của tác giả có tác dụng thật.
+- Quay mắt ±35° quanh 300 trục ngẫu nhiên mỗi bên: Δr (khớp lại hình học trên lòng trắng đã quay) max 0,000006 mm; |đỉnh − đầu xương| đổi
+  ≤ 2,9e-4 mm; đỉnh ngoài mắt dời ≤ 1,2e-7 m (sai số f32). Head quay 30° + mắt 35°: Δr ≤ 0,000004 mm.
+- Hàm: 200 biến đổi ngẫu nhiên (quay ≤ 30° quanh joint_jaw_head, trục ngẫu nhiên, + dời ≤ 4 mm): răng dưới + lưỡi lệch khỏi biến đổi cứng
+  max 1,19e-7 m (làm tròn f32 — "lệch 0"); răng trên, cầu/mống mắt, da, lợi dời đúng 0. Head + hàm cùng lúc: theo hàm 1,2e-7, theo head 0.
+- Cây: 9 xương [mat.L, mat.R, rang_tren, rang_duoi, luoi.0..4]; mat.L/R, rang_tren treo head; rang_duoi, luoi.0 treo hàm; luoi.k cha luoi.{k−1};
+  cha luôn đứng trước con; da.kiem Ok; 6 031 đỉnh có da riêng, |Σw − 1| = 0.
+- Đối xứng: |đầu_L·(−x) − đầu_R| 0,0008 mm, đuôi 0,0004 mm; răng và 5 khớp lưỡi có x ≤ 2e-9 m; khớp lưỡi z tăng dần 5,1 → 51,0 mm.
+- Khớp đi theo dáng: biến đổi đồng dạng (quay 40°, co giãn 1,3, dời) toàn lưới → mọi đầu/đuôi xương lệch ≤ 4,7e-6 m so với ảnh của khớp cũ;
+  biến đổi affine có trượt ≤ 2,4e-6 m (tổ hợp affine đúng như thiết kế; lệch chỉ do f32).
+- Luật cứng: xuong_phu 129, cau 111, xuong_luoi 97, tu_the_phu 47 dòng; hàm dài nhất 41 dòng; 0 unsafe/todo!/unwrap/expect ngoài test.
+"""
+
+ghi_chu = [
+  "PANIC khi KetQuaTach có chỉ số đỉnh ≥ số đỉnh (dung_xuong_phu chỉ so dinh.len() với so_dinh_goc, rồi index thẳng dinh[i]). Kết quả từ tach() luôn hợp lệ nên không gặp trên luồng thật; nên kiểm và trả LoiMat::KichThuoc cho đồng bộ với các hàm khác (nên sửa, không chặn).",
+  "Chọn 'cầu = mảnh Mat nhiều đỉnh nhất mỗi bên': nếu cầu ít đỉnh hơn mống (ca giả cầu 3 đỉnh, mống 40) thì mống bị coi là cầu → Err('khớp cầu suy biến (40 đỉnh)'). Không panic, thông báo hơi gây nhầm (số đỉnh là của mống). Trên Antonia cầu 514 > mống 209 nên không ảnh hưởng.",
+  "Đầu vào xấu khác: cầu đồng phẳng / có NaN → Err('khớp cầu suy biến'); dinh lệch số → Err KichThuoc; ap_tu_the sai số đỉnh → Err; rieng dài hơn số xương → bỏ qua phần thừa (Ok). Chỉ thiếu mắt trái/phải → bỏ xương bên đó; lưỡi rỗng → không có luoi.*; lưỡi 1 đỉnh → vẫn 5 đốt (khớp trùng nhau, dài 0).",
+  "Tâm cầu dời 0,033 mm khi quay 35° là do đầu xương (tâm quay) lệch tâm cầu hình học 0,055 mm — trong giới hạn 0,5 mm; Δr không đổi.",
+  "Đuôi rang_tren/rang_duoi = trọng tâm nửa trước (z lớn hơn) → xương chỉ ra trước và hơi xuống (dài 10,45 / 10,09 mm). luoi.4 ngắn hơn (8,8 mm so với 10,3–13,1) vì khớp cuối là trọng tâm lát mép đầu lưỡi.",
+  "Mã đo độc lập: C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat32_33 (xp_kiem.rs: cầu hình học + quay/hàm ngẫu nhiên; xp_gia.rs: ca giả + đầu vào xấu); kết quả thật ở out_that.txt.",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-tach --offline -- --nocapture",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-tach --offline",
+  "cd <scratch>/kiem_mat32_33 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline",
+  "<target>/release/kiem_mat32_33.exe gia    # ca giả mắt/răng/lưỡi + đầu vào xấu",
+  "<target>/release/kiem_mat32_33.exe that   # dữ liệu thật Antonia",
+  "PYTHONIOENCODING=utf-8 python <scratch>/luat.py crates/xuong-mat-tach/src/*.rs",
+  "scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad ; target = D:/single-person-v4/xuong/target",
+]
+
+[so_do]
+test_xuong_phu_gia = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+test_xuong_phu_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s"
+test_lib = "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+tong_test_crate = "28 passed, 0 failed; XUONG_VANG_BAT_BUOC=1: 28 passed, 0 failed"
+in_tac_gia = "mat.L/R tâm cầu lòng trắng (465 đỉnh, đại số) lệch 0.0251 mm, r 12.636 mm; quay 35° Δr ≤ 0.000160 mm; rang_duoi lệch 0, luoi 1.193e-7 m; dựng 9.14 ms"
+xuong = "mat.L(head) mat.R(head) rang_tren(head) rang_duoi(hàm) luoi.0(hàm) luoi.1..4(chuỗi)"
+tam_mat_hinh_hoc = "433 đỉnh ô 8 thuần; r 12.6245 mm, rms 0.0812 mm; đầu xương lệch 0.0549 mm (L và R); rigify lệch 0.0648 mm"
+duoi_mat = "|đuôi − đầu| 12.6446 mm; góc với hướng trọng tâm mống 0.000°"
+quay_mat_35 = "±35° × 300 trục/bên: Δr max 0.000005 (L) / 0.000006 (R) mm; tâm cầu dời ≤ 0.0331 mm; |đỉnh − đầu| đổi ≤ 2.87e-4 mm; đỉnh khác dời ≤ 1.19e-7 m"
+head_va_mat = "head 30° + mắt 35°: Δr 0.000000 / 0.000004 mm"
+ham_ngau_nhien = "200 lần: răng dưới + lưỡi lệch cứng max 1.193e-7 m; mảnh khác dời 0"
+head_va_ham = "theo hàm 1.19e-7 m, theo head 0"
+doi_xung = "đầu 0.0008 mm, đuôi 0.0004 mm; x răng/lưỡi ≤ 1.9e-9 m"
+khop_luoi_z_mm = "5.1, 14.2, 25.7, 38.8, 51.0"
+theo_dang = "đồng dạng 4.67e-6 m; affine 2.45e-6 m"
+da = "6031 đỉnh có hàng da; |Σw − 1| max 0; da.kiem Ok"
+ca_gia = "tâm lệch 0.0002 mm (khớp không cắt ngoại lai: 0.0988 mm); quay 35° |đỉnh − tâm thật| đổi ≤ 0.0002 mm; khớp lưỡi z tăng"
+dau_vao_xau = "6/7 Err hoặc Ok đúng; 1 PANIC: chỉ số đỉnh trong Manh vượt số đỉnh (đầu vào hợp đồng hỏng, không từ tach)"
+luat_cung = "xuong_phu 129, cau 111, xuong_luoi 97, tu_the_phu 47, kieu 138 dòng; hàm dài nhất chuoi_luoi 41; 0 unsafe/todo!/unwrap/expect ngoài test"

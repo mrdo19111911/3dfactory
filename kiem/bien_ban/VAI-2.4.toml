@@ -1,0 +1,63 @@
+# ===== VÒNG 2 (2026-12-11, người kiểm độc lập, không phải tác giả) =====
+id = "VAI-2.4"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập vòng 2 (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-vai --test chuyen_trong_so   (7 passed, 0 failed, 1 ignored; gồm than_3_xuong_cong_45_45_giu_khoang_ho và mot_khop_90_do_khong_kem_ly_tuong_qua_3_diem)",
+  "cargo run --release --offline   (crate nháp C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\279084766631\\scratchpad\\kiem_dot_3\\lv; thân trụ tự dựng luoi_tron_xoay 80×48 đỉnh r 0,07–0,12, 3 tâm xương ngẫu nhiên, áo ống ngẫu nhiên r+5 mm, trục cong ngẫu nhiên; kc áo–thân sau LBS = vét cạn f64 (Ericson) tới mọi tam giác thân đã biến dạng; hạt giống 0xABCDEF)",
+]
+ly_do = "ĐẠT theo CHỮ MỚI của tiêu chí (nguồn quyết định: người dùng chấp nhận 2026-12-10, 'okie, accepted, please keep going'; chữ đã sửa ở ke_hoach/05_toc_vai.md dòng VAI-2.4 và ghi ở ke_hoach/bao_cao/toc_vai.md mục 'ĐÃ QUYẾT'): 'tổng cong 90° chia ≥ 2 khớp (ca chuẩn 3 xương, 45°+45°) → kc áo–thân 5±1,5 mm ở ≥ 95 % đỉnh; một khớp 90° → không kém mức trọng số giải tích lý tưởng quá 3 điểm %'. Tự đo 6 cảnh ngẫu nhiên (r 0,07–0,12 m; tâm 3 xương ngẫu nhiên; áo 1000 đỉnh): ca 3 xương 45°+45°: 100 % cả 6 cảnh (kc min 4,30–4,46 mm); 30°+60°: 100 % (min ≥ 3,77 mm); 60°+30°: 100 %; 50°+40°: 100 %. Một khớp 90° (xương 1 = xương 2): 92,6–95,7 % và TRÙNG ĐÚNG với trọng số giải tích lý tưởng (chênh 0,00 điểm %, ngưỡng ≤ 3) ở cả 6 cảnh; hai ca 0°+90° / 90°+0° cũng bằng lý tưởng (92,2–95,7 %). Ở cảnh r = 0,095 chuyển trọng số còn TỐT hơn lý tưởng giải tích (100 % so 99,0 %). Σw: lệch max 3,0e-8 (6 cảnh) và 5,3e-8 (60 thân da ngẫu nhiên 2–4 xương/đỉnh, 3–10 xương) ≤ 1e-5; mọi hàng ≤ 8 xương, giảm dần, không âm/NaN. Tốc độ release: 20 000 đỉnh áo × thân 20 000 tam giác 39,0 ms và 37,5 ms (< 1 s). Đầu vào hỏng (NaN, lưới suy biến, da thiếu đỉnh) trả Err (test tác giả)."
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: src/chuyen_trong_so.rs 187, tests/chuyen_trong_so.rs 221, lib.rs 17 (chỉ pub mod); hàm dài nhất laplace 45 dòng (< 100); không todo!/unimplemented!/HashMap. Lặp lại từng bit: test tác giả lap_lai_tung_bit đạt."
+ghi_chu = """
+- Ca một khớp 90° chỉ đạt 92–96 % tuyệt đối (hạn chế của LBS tuyến tính, bằng đúng mức lý tưởng); tiêu chí mới chấm tương đối với mức đó nên đạt, nhưng vải xuyên ở mặt trong khớp (kc min 2,0–3,1 mm, không chạm) vẫn là việc của VAI-2.7 (đẩy áo ra).
+- KHÔNG CHẶN: kiểm này dùng thân trụ giả; thân A thật chưa chạy (chờ VAI-2.1/2.3).
+- KHÔNG CHẶN: tại thời điểm kiểm, crate xuong-toc (phụ thuộc của xuong-vai) tạm không biên dịch vài phút do agent khác đang sửa lib.rs (mod gia_dai chưa khai báo); đã tự hết.
+"""
+
+[so_do]
+test_tac_gia = "xuong-vai chuyen_trong_so: 7 passed; 0 failed; 1 ignored"
+tong_w_lech_max = 5.3e-8
+than_3xuong_45_45_pct = 100.0
+than_3xuong_45_45_kc_min_mm = 4.30
+than_3xuong_30_60_pct = 100.0
+mot_khop_90_pct_khoang = "92.6 - 95.7"
+mot_khop_90_chenh_so_voi_ly_tuong_diem_pct_max = 0.0
+tg_20k_dinh_ms = 39.0
+
+# ===== VÒNG 1 (cũ, giữ để tra; đã chuyển thành chú thích để file là TOML hợp lệ) =====
+# id = "VAI-2.4"
+# ket_luan = "truot"
+# vong = 1
+# ngay = "2026-12-10"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "cargo test -p xuong-vai   (cwd D:\\single-person-v4\\xuong; do agent chính chạy: bam_truot 5 passed, chuyen_trong_so 5 passed, do_xuyen 6 passed, gia 5 passed, nap_kho 5 passed)",
+#   "cargo run --release --bin bend / tong (crate nháp scratchpad\\kiem_dot_ke\\e): thân trụ tự dựng da riêng, kc áo–thân sau LBS đo bằng vét cạn f64 (Ericson) không qua KcLuoi; so với trọng số GIẢI TÍCH lý tưởng của áo; 200 thân da ngẫu nhiên × 2 áo cho Σw",
+# ]
+# ly_do = "chua ket luan: tiêu chí 'thân trụ cong 90° giữ 95 %' mơ hồ. Một khớp cứng 90° chỉ đạt 84–93 % (cả trọng số giải tích lý tưởng cũng chỉ 87,7–92,6 % — hạn chế của LBS), nên chưa đạt theo nghĩa 1 khớp; đạt nếu hiểu là thân nhiều xương (chuỗi 6 xương 100 %, 45°+45° 100 %, 0°+90° 96 %). Cần người duyệt chốt nghĩa hoặc sửa chữ tiêu chí. Σw: tối đa |Σw−1| = 5,3e-8 (200 thân da ngẫu nhiên 2–11 xương/đỉnh × áo trụ + váy nón; 0 hàng > 8 xương/âm/NaN/không giảm dần) ≤ 1e-5. Cong 90° giữ 5±1,5 mm: chuỗi 6 xương (5 khớp × 18°) 100 % (min 4,69 mm, max 5,22); thân giả 3 xương nguyên bản chia 45°+45° 100 % (min 3,60); 30°+60° 97,2 %; 0°+90° 96,0 %; chỉ MỘT khớp cứng 90° dồn vào 1 xương 84,4 %. Với một khớp 90° (dải chuyển 0–0,6 m) trọng số GIẢI TÍCH lý tưởng cũng chỉ đạt 87,7–92,6 % (min 0,00 mm: LBS tự sập mặt trong khớp), còn chuyển_trọng_số đạt 89,9–92,6 % — luôn ≥ lý tưởng (kém nhất −0 %) → hụt 95 % ở ca 1 khớp là tính chất của LBS, không phải của việc chuyển trọng số; không thuật toán chuyển trọng số nào qua được. Chấm 'dat' theo cách hiểu 'thân trụ cong 90° bằng các xương của thân giả (3 xương) / chuỗi cột sống'; nếu người duyệt hiểu 'một khớp cứng 90° đạt 95 %' thì tiêu chí không thể đạt và cần sửa chữ. Tốc độ release: 19 881 đỉnh áo × thân 20 000 tam giác 41 ms; 50 000 đỉnh 86 ms (< 1 s)."
+# ghi_chu = """
+# - Cần người duyệt xác nhận cách hiểu tiêu chí 'cong 90°' (xem ly_do); tác giả tự báo 'chưa đạt' — người kiểm xác nhận số 1 khớp < 95 % nhưng quy cho LBS.
+# - Không chặn: test tác giả (a) chỉ assert ≥ lý tưởng − 0,5 %, không assert 95 % — nên thêm ca 3 xương 45°+45° (100 %) làm ca chính thức cho tiêu chí.
+# - Không chặn: min 0,00 mm ở ca 1 khớp (áo chạm thân ở mặt trong khớp) do LBS; mảnh Om thật cần day_ao (VAI-2.7) xử lý.
+# - Lặp từng bit: test tác giả lap_lai_tung_bit đạt (không tự đo lại).
+# - Luật code: chuyen_trong_so.rs 187 dòng, tests 192; hàm dài nhất laplace ~45 dòng; không todo!/HashMap; kiểm lỗi đầu vào trả Err, không che NaN.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: chuyen_trong_so.rs 187, tests/chuyen_trong_so.rs 192, lib.rs 17 (chỉ pub mod). Hàm dài nhất ~45 dòng. Không todo!/unimplemented!/HashMap."
+#
+# [so_do]
+# tong_w_lech_max = 5.3e-8
+# chuoi6_90_phan_tram = 100.0
+# chuoi6_90_min_mm = 4.69
+# than3xuong_45_45_phan_tram = 100.0
+# than3xuong_30_60_phan_tram = 97.2
+# than3xuong_0_90_phan_tram = 96.0
+# mot_khop_cung_90_chuyen_phan_tram = 92.6
+# mot_khop_cung_90_ly_tuong_phan_tram_thap_nhat = 87.7
+# mot_khop_dai_chuyen_90_chuyen_thap_nhat = 89.9
+# tg_20k_dinh_ms = 41.0
+# tg_50k_dinh_ms = 86.1
+#

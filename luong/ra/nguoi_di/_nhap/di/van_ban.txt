@@ -1,0 +1,26 @@
+{
+  "links": 14,
+  "joints": 13,
+  "loops": 0,
+  "total_mass_kg": 14.0,
+  "clip_name": "dong_tac",
+  "clip_frames": 17,
+  "max_loop_residual_m": 0.0,
+  "exported": [
+    "D:\\single-person-v4\\xuong\\luong\\ra\\nguoi_di\\nguoi_di.glb",
+    "D:\\single-person-v4\\xuong\\luong\\ra\\nguoi_di\\nguoi_di.png"
+  ],
+  "skin_refine": [
+    {
+      "mesh": "humancreator",
+      "applied": true,
+      "iterations": 32,
+      "fragility_reduction_pct": 34.17828001967486,
+      "arap_reduction_pct": 90.14510056399071,
+      "area_reduction_pct": 30.59485831656229,
+      "global_amplitude_ratio": 0.9998964440359921,
+      "high_motion_amplitude_ratio": 1.0000280614659738,
+      "reason": "gate passed at 32 iterations (lowest fragility in motion band)"
+    }
+  ]
+}

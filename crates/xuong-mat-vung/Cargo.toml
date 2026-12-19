@@ -1,0 +1,16 @@
+[package]
+name = "xuong-mat-vung"
+version.workspace = true
+edition.workspace = true
+description = "Miền MẶT: 8 vùng mặt cài trait VungMat"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-mat = { path = "../xuong-mat" }
+xuong-mat-hinh = { path = "../xuong-mat-hinh" }
+
+[dev-dependencies]
+xuong-vang.workspace = true
+# Ghi PNG ảnh lát cắt môi trước/sau gỡ cài (tests/anh_moi_that.rs); crate trong workspace, không thêm thư viện ngoài.
+xuong-anh = { path = "../xuong-anh" }

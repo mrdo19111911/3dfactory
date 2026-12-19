@@ -1,0 +1,41 @@
+REVIEW 1812g (chỉ đọc, không chạy cargo) - 18/12
+Kết luận: KHÔNG có phát hiện NẶNG. 2 VỪA, 6 NHẸ. Đã đọc kỹ mã nên các nhánh dưới đây KHÔNG hỏng (đã xác nhận):
+ - Hoàn tác / Làm lại ChonToc + ApMau với toc_theo_kieu::doi_kieu: đối xứng, đúng từng bit (ApMau không đụng toc_nang_mm vì tom_tat không có trường đó).
+ - Mọi chỗ gán du_an.toc: chỉ lenh.rs (qua doi_kieu), dat_toc_mo_dau (mm = 0, đúng), ap_tom_tat (đã bọc). Không lối nào lọt.
+ - Đường dẫn danh mục: chặn rỗng, "/", "\", ":" (ổ đĩa, UNC, luồng NTFS), ".." ở mọi dấu tách. `tep`/`dau_mau` phải .glb. Không thoát được thư mục dự án (trừ symlink - bỏ qua).
+ - PNG/GLB hỏng: doc_png có kiểm cỡ + trả Err, `doc` trả Err một dòng; lưới rỗng bị chặn ở "rỗng hoặc không hữu hạn". Không panic.
+ - RwLock: ghi ngắn (clone_from / một phép gán), không giữ khoá qua lúc đọc tệp; đọc tệp GLB chạy ở luồng thợ.
+ - Python mhclo.py: chỉ số ngoài base, d == 0, dòng sai số số -> LoiMhclo / lỗi bị bắt từng tệp, không ghi toạ độ .obj. tim() chỉ khớp tên trong thư mục -> không đọc ra ngoài.
+ - console_cha.rs / build.rs / main.rs / cua_so.rs: không thấy lỗi thật (tay cầm 0/-1 xử lý đúng; thiếu rc.exe chỉ cảnh báo).
+
+PHÁT HIỆN
+1. VỪA  toc_that.rs:92,110-118,155-158 (+ AnhToc ở toc_the_kieu.rs:98-118)
+   Tình huống: kiểu danh mục "nhớ mãi" `tho` (lưới + ẢNH RGBA ĐÃ GIẢI MÃ). Trước chỉ 2 kiểu; nay 67. Người dùng bấm lần lượt các kiểu tóc -> mỗi kiểu giữ thêm 1 ảnh RGBA đầy đủ (nếu ảnh nhúng 2048x2048 thì ~16 MB/kiểu; ~1 GB nếu duyệt hết 67) trong luồng thợ, không bao giờ nhả. Cỡ ảnh KHÔNG xác nhận (chưa mở GLB; chỉ suy từ tệp glb_khop trung bình 2,7 MB và thư mục anh_2048).
+   Sửa: giữ tối đa ~4 kiểu danh mục trong `tho` (bỏ kiểu cũ nhất, giữ id đang dùng), hoặc chỉ nhớ lưới và đọc lại ảnh khi cần.
+2. VỪA  goi/toc.rs:79-83 (gui_tep)
+   Tình huống: người dùng thả một gói tóc vào xuong/goi/toc/ mã trùng một kiểu danh mục (vd. mh_long01) -> khối danh mục bị `mem::take` + `partition` bỏ KHỎI t.tep.toc vĩnh viễn trong phiên. Xoá gói đi, kiểu danh mục không hiện lại (đến khi mở lại app); dự án đang dùng mh_long01 báo "không có kiểu tóc". Hợp đồng chỉ nói "không trùng mã gói", không nói mất hẳn.
+   Sửa: giữ bản gốc danh mục ở một trường riêng, mỗi lần chep lọc ra từ bản gốc (không sửa bản gốc).
+3. NHẸ  toc_that.rs:173-176 / can_dau_mau.rs:22-25
+   `ma_tran_dau_mau` chạy lại mỗi lần `dung` (mỗi lần dựng lại tóc khi thân đổi). Phần `cau_trong_toc(đầu mẫu)` bên trong `can_theo_hop_dau` là hằng theo đường đầu mẫu mà vẫn tính lại (đo: ~21 ms/lần theo báo cáo, không phải điểm nghẽn). Phần còn lại phụ thuộc da nên phải tính lại.
+   Sửa (nếu muốn): nhớ (c, r) của đầu mẫu cùng với lưới trong `dau_mau`.
+4. NHẸ  toc_tep.rs:77-102
+   Một khối [[toc]] sai (1 trong 67) -> cả danh mục bị bỏ (trả rỗng + 1 dòng lỗi): bảng Tóc quay về 2 kiểu cũ + 5 kiểu sinh, mọi dự án dùng mh_* báo "không có kiểu tóc". Có báo lỗi nên không phải nuốt thông báo; chỉ là mức hỏng rộng.
+   Sửa: bỏ riêng khối sai, giữ các khối còn lại, ghi lỗi từng khối.
+5. NHẸ  toc_tep.rs:94-96 + toc_that.rs:70-73,82
+   `anh` không kiểm đuôi và `anh_tep` đọc cả tệp bằng std::fs::read, không giới hạn cỡ, trên luồng giao diện lúc dựng bảng. Danh mục trỏ `anh` vào tệp lớn trong dự án (vd. .blend vài GB) -> app đứng. Danh mục do người dùng tự viết nên rủi ro thấp.
+   Sửa: bắt buộc `anh` kết thúc .png và kiểm metadata().len() <= vài MB trước khi đọc.
+6. NHẸ  kieu.rs:63-64 / toc_theo_kieu.rs:19
+   Giá trị trong `toc_nang_nho` đọc từ tệp dự án không bị kiểm hữu hạn / TOC_NANG_KHOANG. Tệp sửa tay {"toc_nang_nho":{"x":1e30}}: đổi sang kiểu x thì toc_nang_mm = 1e30, vượt rào của Lenh::DatNangToc (lenh.rs:133). (toc_nang_mm trong tệp cũng chưa kiểm - có từ trước; nho chỉ mở thêm một lối.) Hậu quả thật: nang_toc trả lỗi hay đẩy tóc đi xa - chưa xác nhận.
+   Sửa: trong doi_kieu lấy mức nhớ qua `.filter(|v| TOC_NANG_KHOANG.contains(v))`.
+7. NHẸ  ngoai/_cong_cu_toc/chuyen_khop.py:58-60
+   Nếu không có gltf-validator, validator() trả "khong co validator" -> điều kiện "loi=0 " not in ... luôn đúng -> MỌI tệp bị báo LOI và bị xoá khỏi glb_khop. Không sai dữ liệu đã giao (đã chạy khi có validator), chỉ bất ngờ khi chạy lại ở máy khác.
+   Sửa: coi "khong co validator" là cảnh báo, không phải lỗi.
+8. NHẸ  xuong/toc_tep/danh_muc.toml (dữ liệu, 10 khối)
+   giay_phep = "This asset was explicitly released as CC0 in september 2020. The license" (cắt giữa câu) và tac_gia là cả khối copyright dài. Chưa dùng ở đâu trong mã (ghi công VRM để sau) nên chưa hỏng gì; sửa ở sinh_danh_muc.py khi đến lượt ghi công.
+
+KHÔNG KỊP ĐỌC / KHÔNG XÁC NHẬN
+ - Không mở GLB/PNG thật nên cỡ ảnh (mục 1) chỉ là suy luận.
+ - Không đọc: tests/*.rs mới (toc_tep_app, toc_tep_that, chan_toc), sinh_danh_muc.py, obj_sang_glb.py, tệp .rc/.ico, ung_dung_mo.rs (chỉ biết có sao lưu), xuong-ve ngoài đoạn mở cửa sổ, ghep/mod.rs, ung_dung_thu_vien.
+ - Không đọc can_tinh() bên trong (lưới đầu mẫu rỗng hoặc suy biến đi tới đó chưa kiểm; cau_trong_toc và can_theo_hop_dau xử lý rỗng tử tế).
+ - Không so từng dòng sao lưu `luot1/luot2` với bản hiện tại (chỉ so ung_dung_ghep / ung_dung_lenh / goi/toc.rs / ung_dung_mo ở mức khác biệt cuối).
+ - Không kiểm mốc từng bit, ảnh chuẩn, và việc 2 kiểu cũ không đổi (chỉ đọc đường mã: kiểu cũ đi nhánh `can_vao_than` như trước, dau = None).

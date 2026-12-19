@@ -1,0 +1,18 @@
+id = "LOI-1.4"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = ["cd D:\\single-person-v4\\xuong && cargo test -p xuong-kieu", "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-kieu -- --nocapture", "python -B <scratchpad>\\kiem_np.py (numpy độc lập, chỉ đọc golden + bo_xuong)"]
+ly_do = "Khứ hồi bảng K ↔ CSR bằng nhau; cat_k(4) (và 8, 0) khớp golden loi/da_cat: chỉ số tuyệt đối, trọng số lệch 0, phần cắt ≤ 2e-8; sắp ổn định; Da::kiem dùng TONG_TRONG_SO."
+loi = []
+ghi_chu = "Không có."
+
+[so_do]
+cargo_test = "unittests: test result: ok. 65 passed; 0 failed; 1 ignored | vang_da 1 passed | vang_fk 3 passed, 1 ignored | vang_toan 1 passed | doc-tests 0"
+clippy = "EXIT 0, không cảnh báo của crate (chỉ cảnh báo manifest gốc: unused workspace dependency xuong-nguon)"
+khu_hoi = "da::thu::bang_k_khu_hoi ok; golden: ra.k4/k8/k0 khứ hồi con_tro lệch 0"
+vang_da_cat = "13/13 khoá đạt: k4.chi_so 0, k4.trong_so 0, k4.cat 1.987e-8; k8.chi_so 0, k8.trong_so 0, k8.cat 9.934e-9; k0 chi_so/trong_so/cat 0; k4.cat_k8 9.934e-9 (ngưỡng = 0 / ≤ 1e-6)"
+numpy_doc_lap = "argsort(kind='stable') của −w tôi tự viết: chi_so bằng tuyệt đối với golden k4/k8/k0, trọng số lệch 0"
+on_dinh = "cat_k dùng sort_by (ổn định) với total_cmp giảm dần; test cat_k_on_dinh_va_chuan_hoa (hoà 0,25×4 giữ thứ tự CSR) ok"
+nguong = "Da::kiem so |Σw−1| với nguong::TONG_TRONG_SO (=1e-5, da.rs:77); test 5e-6 qua, 0,01 bắt"

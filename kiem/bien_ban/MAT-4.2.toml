@@ -1,0 +1,153 @@
+id = "MAT-4.2"
+vong = 3
+ket_qua = "dat"
+ket_luan = "dat"
+ngay = "2026-12-10"
+tieu_chi = "7 đường mỗi bên + viền môi; mỗi đường nằm trên da (cách < 0,1 mm), đi qua mốc 48 điểm ±1 mm (04_mat.md dòng 123)"
+
+ly_do = """
+ĐẠT (vòng 3, sau khi dựng đường trên da HỞ bằng khe.rs). Đo lại bằng mã riêng kiem_mat43_v2/src/kt2.rs (khoảng cách điểm → tam giác tự viết, brute force 51 806 tam giác da; 13 mẫu/đoạn ở dáng nghỉ, 7 mẫu/đoạn ở 4 dáng khác).
+- Trên da: lớn nhất 16 đường 0,0274 mm ở dáng nghỉ (bo_mi_duoi.L); 4 dáng khác (eyes_big ±1, eyes_round +1, lips_full +1) lớn nhất 0,0466 mm (bo_mi_duoi.R). Ngưỡng 0,1 mm.
+- Qua mốc: 0,0000 mm mọi mốc, 16 đường (ngưỡng 1 mm); không mốc nào bị dời (moc_tren_da_ho).
+- Điểm trùng (< 0,05 mm): 0 ở 16 đường. Bước tối đa 0,980–1,000 mm. Nhảy qua khe (hai điểm liền nhau cách > 2 vòng kề): 0 ở 16 đường. Không điểm nào quay > 150 độ (kể cả điểm ghim; lớn nhất 144 độ tại khoé ngoài). Góc quay lớn nhất tại điểm KHÔNG ghim: 119 độ (vien_ham.L); viền ngoài 100, viền trong 93.
+- Vòng xuống đáy khe: viền trong 0 vòng; viền ngoài còn 1 'vòng' theo hàm vong_khe: (88, 96) cung 4,34 mm, dây 0,92 mm, chứa chính mốc khoé_p (điểm ghim 93) — đây là góc nhọn ~11,8 độ của khoé miệng, không phải vòng xuống đáy khe (vòng 2 có 3 vòng sâu 1,6–4,8 mm).
+- Đường có điểm nằm trong khe môi không: theo phép thử RIÊNG (điểm lấy mẫu có tam giác đối diện — pháp tuyến ngược, không chung đỉnh — cách <= 0,5 mm): 14 đường không phải môi 0 mẫu; viền ngoài 4/732 mẫu (2 tại chính mốc khoé_t/khoé_p, 2 sát khoé_t cách 0,12–0,25 mm); viền trong 8/412 mẫu (1 tại khoé_t, 2 sát khoé_p cách 0,13–0,25 mm, 5 ở điểm 4–5 cách khoé_t 3,2–3,9 mm, x ≈ 23 mm). Tất cả nằm ở sát hai khoé (nơi hai mép môi gặp nhau, đường buộc phải đi qua mốc khoé). Không vi phạm tiêu chí kế hoạch; xem ghi_chu 2.
+- 14 đường không phải môi so với dựng trên da đầy đủ (cách cũ): GIỐNG TỪNG BIT (số điểm, độ dài, vị trí) -> lời tác giả đúng. Hai đường môi đổi: viền ngoài 190 -> 183 điểm, 141,37 -> 133,16 mm, Hausdorff 2,82 mm; viền trong 99 -> 103 điểm, 69,17 -> 64,14 mm, Hausdorff 4,78 mm.
+- Test: unit 31, duong_that 1, lop_that 1, rigify_that 1 passed, cả với XUONG_VANG_BAT_BUOC=1.
+"""
+
+ghi_chu = [
+  "Vòng 3 thay đổi so với vòng 2: vòng qua khe hở (3 vòng sâu 1,6–4,8 mm) đã hết nhờ khe.rs (bỏ tam giác có đỉnh trong lòng khe trước khi dựng); 295 đỉnh bị loại trên cả thân (miệng 80, mắt 1, tay 84, chân 122, thân 8; mũi/tai/mí trên 0 — chi tiết ở MAT-4.3 ghi_chu 2).",
+  "Phép thử khe riêng (12 mẫu ở sát khoé): khác định nghĩa của tác giả (đỉnh trong khe theo tia ±pháp tuyến 0,5 mm) nên vài mẫu sát khoé và 5 mẫu ở x ≈ 23 mm trên viền trong vẫn có tam giác đối diện <= 0,5 mm: đường chạy ngay sát bờ khe, trên tam giác da hở thật (cách da <= 0,03 mm), không chui xuống đáy khe. Nên theo dõi ở 5.6 (môi): đường ở trên bờ khe nên khi môi khép chặt hơn có thể chạm. KHÔNG chặn.",
+  "Đầu vào xấu cấp thấp: BeMat::chieu với gợi ý ngoài phạm vi không còn panic (xét mọi tam giác); chieu_lan NaN không panic; tam_quanh ngoài phạm vi trả rỗng; BeMat::moi đỉnh NaN vẫn Ok (nên chặn, không chặn được tiêu chí). Chi tiết ở MAT-4.3 ghi_chu 8.",
+  "Điểm CHỜ NGƯỜI DÙNG: giữ từ vòng 1 (7 đường mỗi bên, mốc môi lấy từ khớp rigify, viền trong = khoé -> stomion -> khoé, 8 mốc ước lượng mày/má). Thêm: viền môi trong nay chạy trên da hở cạnh khe, không phải trong lòng khe; ở 8 mm cuối mỗi bên khoé nó gần viền ngoài (< 1 mm, 54/103 điểm) — hợp hình học nhưng người dùng nên xác nhận đó là ý 'viền môi trong'.",
+  "Ghi chú vòng 1 về đối xứng (nep_mi_tren 2,74 mm, bo_mi_duoi 1,38 mm do mốc nguồn) và ranh_mui_ma bị cắt góc 34 % vẫn còn nguyên (kế hoạch không có tiêu chí cho các mục này).",
+  "Mã đo độc lập: C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat43_v2/src/kt2.rs (log kt2.log).",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-xuong --offline --release",
+  "XUONG_VANG_BAT_BUOC=1 CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-xuong --offline --release",
+  "cd C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat43_v2 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin kt2 && D:/single-person-v4/xuong/target/release/kt2.exe",
+]
+
+[so_do]
+test_unit = "test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s"
+test_duong_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.09s"
+test_lop_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.15s"
+test_rigify_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+vang_bat_buoc = "XUONG_VANG_BAT_BUOC=1: 31 passed; 1 passed (duong_that); 1 passed (lop_that); 1 passed (rigify_that)"
+diem_trung = "0 ở 16 đường"
+cach_da_nghi_max = "0.0274 mm (bo_mi_duoi.L); ngưỡng 0.1 mm"
+cach_da_4_dang_max = "0.0466 mm (bo_mi_duoi.R); ngưỡng 0.1 mm"
+qua_moc_max = "0.0000 mm; ngưỡng 1 mm"
+buoc_toi_da = "0.980–1.000 mm"
+nhay_qua_khe = "0 cặp, 16 đường"
+goc_quay = "0 điểm > 150 độ; max 144 độ tại khoé ngoài (ghim); không ghim max 119 độ (vien_ham.L)"
+vong_khe = "viền ngoài 1: (88,96) cung 4.34 / dây 0.92 mm chứa khoé_p (góc 11.8 độ); viền trong 0"
+mau_trong_khe_0_5mm = "14 đường 0; viền ngoài 4/732; viền trong 8/412, đều sát khoé"
+mot_14_duong_so_voi_cu = "giống từng bit; Hausdorff 0.0000 mm"
+luat_cung = "file dài nhất be_mat.rs 199 dòng; 0 unsafe/todo!/unimplemented!; unwrap/expect chỉ trong test"
+
+[vong_2]
+vong = 2
+ket_qua = "dat"
+ket_luan = "dat"
+ngay = "2026-12-10"
+tieu_chi = "7 đường mỗi bên + viền môi; mỗi đường nằm trên da (cách < 0,1 mm), đi qua mốc 48 điểm ±1 mm (04_mat.md dòng 123)"
+
+ly_do = """
+Vòng 2 (sau sửa duong_sach.rs): ĐẠT, đo lại bằng mã riêng (kiem_mat43/src/kt.rs, khoảng cách điểm→tam giác tự viết, brute force 51 806 tam giác da, 9 mẫu/đoạn ở dáng nghỉ, 5 mẫu/đoạn ở 4 dáng khác).
+- Trên da: lớn nhất 16 đường = 0,0274 mm ở dáng nghỉ; 4 dáng khác (eyes_big ±1, eyes_round +1, lips_full +1) lớn nhất 0,0524 mm (lấy mẫu dày hơn số tác giả báo 0,035 nhưng vẫn < 0,1).
+- Qua mốc: 0,0000 mm mọi mốc ở cả 16 đường (ngưỡng 1 mm). Bước tối đa 0,980–1,000 mm. Nhảy qua khe (> 2 vòng kề giữa hai điểm liền nhau): 0 trên 16 đường.
+- Điểm trùng (< 0,05 mm): 0 ở cả 16 đường (vòng 1: 37 + 37 + lẻ). Tác giả đúng.
+- Đảo hướng: góc quay lớn nhất tại điểm KHÔNG ghim = 119° (vien_ham.L) ở 14 đường; vien_moi_trong 144°, vien_moi_ngoai 153° chỉ xuất hiện BÊN TRONG 3 "vòng qua khe hở" (xem ghi_chu 1). Số điểm quay > 150° kể cả ghim: vien_moi_ngoai 2 (một là đỉnh khoé miệng ghim `khoe_mieng_p`, một là điểm 102 trong vòng 98–106), các đường khác 0. Lời tác giả "119° ngoài vòng qua khe hở" đúng.
+- Lệnh `cargo test` 27 + 1 + 1 + 1 passed, kể cả với XUONG_VANG_BAT_BUOC=1.
+Vòng qua khe hở còn lại KHÔNG vi phạm tiêu chí kế hoạch (cả ba vòng nằm trên da ≤ 0,0117 mm, bước ≤ 1 mm, vòng khe 81–97 chứa chính mốc khoé miệng nên đường BUỘC phải xuống tới đỉnh khoé theo tiêu chí "đi qua mốc").
+"""
+
+ghi_chu = [
+  "Vòng qua khe hở còn lại (hàm vong_khe của rai.rs liệt kê, 3 vòng = 6 điểm đầu/cuối, đúng lời tác giả '6 cặp điểm'): vien_moi_ngoai (81,97) cung 9,50 mm / dây 0,995 mm, sâu 4,79 mm, chứa ghim khoe_mieng_p (điểm 89) = đỉnh khoé miệng phải, cách da 0,0117 mm; vien_moi_ngoai (98,106) cung 7,15 / dây 0,89 mm, sâu 3,57 mm, cách da 0,0001 mm, không ghim; vien_moi_trong (13,17) cung 3,21 / dây 0,75 mm, sâu 1,61 mm, gần khoé trái, cách da 0,0001 mm. Đây là đường đi xuống rồi quay lên trong rãnh môi/khoé (hai nhánh cách nhau ~1 mm). Hình học có lý với khoé miệng nhọn, nhưng nó làm cung dọc đường dài hơn thực tế và là nguyên nhân khiến MAT-4.3 phải dùng 'cung hiệu dụng' (xem MAT-4.3).",
+  "Panic API cấp thấp: đã sửa 2/3 (lam_muot với chỉ số đỉnh ngoài phạm vi và ghim không tăng nay trả Err; vi_tri_be_mat với lưới ngắn nay trả Err). CÒN: BeMat::chieu(p, goi_y ngoài phạm vi) vẫn PANIC (tác giả đã tự ghi nhận); BeMat::tam_quanh ngoài phạm vi trả rỗng, không panic. Nên sửa, không chặn.",
+  "Các ghi chú vòng 1 về đối xứng (nep_mi_tren 2,74 mm), ranh_mui_ma bị cắt góc 34 % vẫn còn nguyên (kế hoạch không có tiêu chí cho các mục này).",
+  "Mã đo độc lập: C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat43/src/kt.rs.",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-xuong --offline --release",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-xuong --offline --release",
+  "cd C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat43 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin kt && D:/single-person-v4/xuong/target/release/kt.exe",
+]
+
+[vong_2.so_do]
+test_unit = "test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s"
+test_duong_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.97s"
+test_lop_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.86s"
+test_rigify_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+vang_bat_buoc = "XUONG_VANG_BAT_BUOC=1: 27 passed; 1 passed (duong_that); 1 passed (lop_that); 1 passed (rigify_that)"
+diem_trung = "0 ở 16 đường (vòng 1: 37 + 37 + lẻ)"
+cach_da_nghi_max = "0.0274 mm (bo_mi_duoi.L); ngưỡng 0.1 mm"
+cach_da_4_dang_max = "0.0524 mm (bo_mi_duoi.R); ngưỡng 0.1 mm"
+qua_moc_max = "0.0000 mm; ngưỡng 1 mm"
+buoc_toi_da = "0.980–1.000 mm"
+nhay_qua_khe = "0 cặp, 16 đường"
+goc_quay_max_khong_ghim = "119° (vien_ham.L) ngoài 3 vòng khe; trong vòng: 144° (vien_moi_trong), 153° (vien_moi_ngoai)"
+vong_qua_khe = "3 vòng: ngoai (81,97) cung 9.50/dây 0.995, ngoai (98,106) 7.15/0.89, trong (13,17) 3.21/0.75 mm; cách da ≤ 0.0117 mm"
+dau_vao_xau = "lam_muot chỉ số ngoài phạm vi: Err; ghim không tăng: Err; vi_tri_be_mat lưới ngắn: Err; BeMat::chieu gợi ý ngoài phạm vi: PANIC (còn)"
+luat_cung = "file dài nhất be_mat.rs 190 dòng; 0 unsafe/todo!/unimplemented!; unwrap/expect chỉ trong #[cfg(test)]"
+
+[vong_1]
+ket_qua = "dat"
+ket_luan = "dat"
+ngay = "2026-12-10"
+tieu_chi = "7 đường mỗi bên + viền môi; mỗi đường nằm trên da (cách < 0,1 mm), đi qua mốc 48 điểm ±1 mm (04_mat.md dòng 123)"
+
+ly_do = """
+Đạt hai tiêu chí đo được; đo lại bằng mã riêng của người kiểm trên dữ liệu thật Antonia (không dùng tests/kc_da): khoảng cách điểm→tam giác tự viết (brute force, 51 806 tam giác da), mỗi đoạn lấy 9 mẫu (cả hai đầu và 7 điểm trong dây cung), kể cả đoạn khép của đường kín.
+- Trên da: cách da lớn nhất của 16 đường = 0,02737 mm (bo_mi_duoi.L), ngưỡng 0,1 mm (tác giả báo 0,00998 mm đo ở điểm + trung điểm; lấy mẫu dày hơn cho số lớn hơn nhưng vẫn < 0,03 mm).
+- Dáng khác (eyes_big +1, eyes_big −1, eyes_round +1, lips_full +1), vị trí đỉnh của chính dáng đó + mẫu 3 điểm/đoạn: cách da ≤ 0,03497 mm.
+- Qua mốc: khoảng cách từ từng mốc (nen[mốc]) tới đa tuyến dày = 0,000 mm cho cả 56+ mốc mọi đường (điểm ghim đúng tại đỉnh mốc), ngưỡng ±1 mm. Thứ tự mốc theo tham số cung của hình chiếu: đúng thứ tự ở 15/15 đường hở (14 + viền môi trong); đường kín vien_moi_ngoai không kiểm thứ tự. Dấu bên: mốc đầu của mọi đường .L có x > 0, .R có x < 0.
+- Không nhảy qua khe: với mọi cặp điểm liền nhau, khoảng cách theo vòng kề (BFS trên kề đỉnh da) giữa đỉnh của hai điểm ≤ 2 vòng: 0 cặp vi phạm trên 16 đường. Bước tối đa 0,980–1,000 mm (BUOC_DUONG = 1 mm).
+- Tất định: dựng hai lần cho kết quả bằng nhau từng bit; 16 đường 1,25 s (release).
+- Tự cắt: 14 đường bình thường không có hai đoạn không kề nhau (cách ≥ 2 đoạn) gần hơn 0,058 mm (chỉ ở chỗ rẽ gắt, chiều dài cung 3 mm). Hai đường viền môi có lỗi hình học (xem ghi_chu 1) nhưng không vi phạm hai tiêu chí trên.
+- MAT-4.1 không bị ảnh hưởng: `rigify_that` 1 passed; unit 21 passed, duong_that 1 passed; chạy lại với XUONG_VANG_BAT_BUOC=1 vẫn xanh.
+- Đầu vào xấu: 19 ca, 16 không panic (Err hoặc Ok đúng, kể cả đỉnh NaN trong lưới, lưới 2 mảnh rời, đỉnh lẻ, mốc trùng nhau, vòng kín 3 mốc thẳng hàng); 3 PANIC ở API công khai cấp thấp (ghi_chu 3).
+- Luật cứng: file dài nhất duong_tinh.rs 198, be_mat.rs 187, cay.rs 180 dòng (< 200); 0 unsafe/todo!; unwrap/expect chỉ trong #[cfg(test)].
+"""
+
+ghi_chu = [
+  "LỖI HÌNH HỌC viền môi (nên sửa trước MAT-4.3, không chặn MAT-4.2 vì tiêu chí 4.2 đo trên da + qua mốc đều đạt): (a) vien_moi_trong có 37 điểm trùng nhau (bước < 0,1 mm) tại (x 19,6; z 64,3 mm), rồi nhánh đi ra tới z = 59,1 mm và quay lại đúng đường cũ (đảo hướng 180° tại điểm 70, đoạn 34 và 36 sau khi gộp điểm trùng cách nhau 0,0000 mm): đường tự chồng lên chính nó khoảng 5 mm gần khoé miệng trái; (b) vien_moi_ngoai có 37 điểm trùng tại (x −21,05; z 64,4 mm) và 3 chỗ rẽ > 120° (2 chỗ là khoé miệng, đúng hình môi; chỗ còn lại cùng vùng lỗi), đoạn khoé phải → môi dưới phải tốn 82 điểm cho ~30 mm. Nguyên nhân gần đúng: đường thô đi men khe môi (tác giả đã ghi trong doc MOC_TU_KHOP: thiếu mốc ¼ môi) rồi làm mượt co về một điểm. Hệ quả: MAT-4.3 'khoảng cách đều ±15 %' sẽ sai nếu rải trên điểm trùng/nhánh quay lại; nên gộp điểm trùng (bước < 0,05 mm) và cắt nhánh quay lại, hoặc thêm mốc ¼ môi.",
+  "Điểm trùng lẻ ở đường khác: nep_mi_tren.R 6, ranh_mui_ma.R 4, vien_ham.L 6, vien_ham.R 2, bo_mi_duoi.R 2, bo_mi_tren.L 1, bo_mi_duoi.L 1. Vô hại về hình học, nên gộp.",
+  "PANIC ở API cấp thấp (đầu vào hợp đồng hỏng, không đến từ dung_duong vì noi_moc đã kiểm): (1) duong_muot::lam_muot / tu_chuoi với DuongMat.dinh chứa chỉ số ≥ số đỉnh → BeMat::tam_quanh index ngoài phạm vi; (2) lam_muot với ghim không tăng dần (vd [4, 0]) → panic; (3) duong::vi_tri_be_mat / KhopDinh::vi_tri với lưới ngắn hơn chỉ số khớp. Cũng BeMat::chieu/tam_quanh panic khi gợi ý/đỉnh ngoài phạm vi. Nên kiểm và trả LoiMat (nên sửa, không chặn).",
+  "Đối xứng trái/phải (kế hoạch KHÔNG đặt tiêu chí đối xứng cho MAT-4.2, nên không vi phạm): Hausdorff gương hai chiều (mm): bo_mi_tren 0,49; bo_mi_duoi 1,38; nep_mi_tren 2,74 (tác giả báo 2,57 một chiều); cung_may 0,49; ranh_mui_ma 0,47; go_ma 0,51; vien_ham 0,54. Lệch dài nep_mi_tren 0,86 mm (1,6 %). Giải thích: các mốc L/R đối xứng chính xác 0,000 mm (trừ mi_duoi_giua: mốc L/R tự lệch gương 3,24 mm trong dữ liệu NGUỒN → bo_mi_duoi 1,38 mm là do dữ liệu), nên 0,5 mm là độ lệch tam giác hoá lưới (không đối xứng) còn nep_mi_tren 2,74 mm là do định tuyến đường thô chọn hai nhánh khác nhau; nếp mí trên ở góc rẽ 65°–85° tại mốc nên nhạy. Rủi ro: xương nếp mí trái/phải ở MAT-4.3 có thể lệch tới ~2,7 mm; nếu cần đối xứng nên dựng bên trái rồi lật gương làm mốc cho bên phải.",
+  "Rủi ro ranh_mui_ma: đường mượt dài 33 mm so với thô 50 mm (ngắn đi 34 %); điểm vẫn trên da nhưng đã 'cắt góc' qua đáy rãnh mũi–má; nếu cần bám đáy rãnh thật thì cần mốc trung gian.",
+  "Điểm CHỜ NGƯỜI DÙNG (không tính lỗi): chọn 7 đường mỗi bên (bo_mi_tren, bo_mi_duoi, nep_mi_tren, cung_may, ranh_mui_ma, go_ma, vien_ham); mốc môi lấy từ khớp rigify (đỉnh da gần joint_lip.*; cách khớp 0,48–2,27 mm; dịch tới ~2,3 mm với moi_duoi_t/p); viền môi trong là đường hở khoé → stomion → khoé; 8 mốc ước lượng mày/má (dau_may, duoi_may, ma_tren, ma_duoi × 2 bên). Rủi ro: nếu người dùng đổi lựa chọn viền môi, lỗi hình học ở ghi_chu 1 phải được xử lý cùng lúc.",
+  "Lưới thật Antonia (36 030 đỉnh) không có hai đỉnh trùng vị trí (0 nhóm), nên không có đường may làm đường mượt dừng; xem ghi chú tương tự ở MAT-2.3.",
+  "Mã đo độc lập: C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat_dot3/src/duong.rs (nạp golden bằng chung/mod.rs của test tác giả nhưng KHÔNG dùng kc_da).",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-xuong --offline --release",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-xuong --offline --release",
+  "cargo test -p xuong-mat-xuong --offline --release --test duong_that -- --nocapture",
+  "cd <scratch>/kiem_mat_dot3 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin duong",
+  "D:/single-person-v4/xuong/target/release/duong.exe",
+  "scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad",
+]
+
+[vong_1.so_do]
+test_unit = "test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s"
+test_duong_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.98s"
+test_rigify_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+vang_bat_buoc = "XUONG_VANG_BAT_BUOC=1: 21 passed; 1 passed (duong_that); 1 passed (rigify_that)"
+cach_da_max_16_duong = "0.02737 mm (bo_mi_duoi.L); min trong 16 đường 0.01041 mm; ngưỡng 0.1 mm"
+cach_da_4_dang = "max 0.03497 mm (bo_mi_duoi.R, eyes/lips); ngưỡng 0.1 mm"
+qua_moc = "0.000 mm mọi mốc (ghim đúng đỉnh); thứ tự mốc đúng 15/15 đường hở"
+buoc_toi_da = "0.980–1.000 mm"
+nhay_qua_khe = "0 cặp điểm liền nhau cách > 2 vòng kề, 16 đường"
+dung_16_duong = "1.25 s release; hai lần chạy bằng nhau từng bit"
+diem_trung = "vien_moi_trong 37, vien_moi_ngoai 37 điểm trùng; 5 đường khác 1–6 điểm"
+tu_chong = "vien_moi_trong: khoảng cách đoạn không kề 0.0000 mm (nhánh quay lại 5 mm, đảo 180°); 15 đường còn lại ≥ 0.006 mm (vien_moi_ngoai, trùng) / ≥ 0.058 mm"
+doi_xung_hausdorff_mm = "bo_mi_tren 0.49, bo_mi_duoi 1.38 (mốc nguồn lệch 3.24), nep_mi_tren 2.74, cung_may 0.49, ranh_mui_ma 0.47, go_ma 0.51, vien_ham 0.54"
+dau_vao_xau = "19 ca: 16 ok, 3 PANIC (lam_muot chỉ số đỉnh ngoài phạm vi; lam_muot ghim không tăng; vi_tri_be_mat lưới ngắn)"
+luat_cung = "file dài nhất 198 dòng (duong_tinh.rs); 0 unsafe/todo!; unwrap/expect chỉ trong test"

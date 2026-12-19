@@ -1,0 +1,26 @@
+id = "XUAT-4.3"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiem doc lap"
+lenh = [
+  "bash <scratchpad>/cargo_xh.sh test --offline -p xuong-kiem-vrm",
+  "CARGO_TARGET_DIR=D:/single-person-v4/xuong/target bash <scratchpad>/cargo_xh.sh run --offline --manifest-path <scratchpad>/kiem_vrm/pha/Cargo.toml   # 51 ca phá riêng + fuzz tất định",
+  "python -I <scratchpad>/kiem_vrm/dung_glb.py <scratchpad>/kiem_vrm/glb; xuong/target/debug/kiem-vrm.exe <glb> [--json]   # 8 GLB dựng bằng Python thuần",
+]
+ly_do = "Bảng 55 tên và 15 xương bắt buộc khớp đặc tả VRMC_vrm-1.0 (neck không bắt buộc, thumb dùng Metacarpal/Proximal/Distal). Bảng cha chuẩn khớp đặc tả (shoulder → upperChest, neck → upperChest, ngón → hand/chuỗi ngón); cha vắng thì lấy tổ tiên humanoid gần nhất, upperChest cần chest. Có đủ: 15 bắt buộc (HUM_THIEU_XUONG), không trùng node (HUM_TRUNG_NODE), phân cấp (HUM_SAI_PHAN_CAP), tư thế T (HUM_KHONG_TU_THE_T, tính vị trí thế giới từ TRS/matrix), hướng +Z (HUM_SAI_HUONG). tests/qt_humanoid.rs: test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s. 10 ca phá riêng đều đúng: head nối thẳng spine khi có neck → SAI_PHAN_CAP; neck đúng chỗ → 0; chest+upperChest+leftShoulder đúng chỗ → 0; thumbDistal thiếu thumbProximal → SAI_PHAN_CAP; tên 0.x leftThumbIntermediate → TEN_LA; khuỷu gập 45° → KHONG_TU_THE_T; gương X → SAI_HUONG; rightFoot trùng node → TRUNG_NODE; leftToes phía −Z → SAI_HUONG. GLB Python: leftHand trùng node leftLowerArm → đúng 1 lỗi HUM_TRUNG_NODE."
+ghi_chu = [
+  "Diễn giải 'xương ngón/thumb vắng giữa chuỗi là sai' (vd thumbProximal không có thumbMetacarpal → SAI_PHAN_CAP) chặt hơn câu 'cha vắng thì lấy tổ tiên gần nhất'; hợp với UniVRM/Unity nhưng nên ghi rõ nguồn trong chú thích.",
+  "Tư thế T chỉ kiểm hướng đoạn tay/chân (ngưỡng 5°/15°); chưa kiểm bàn tay úp, ngón cái 45°, nút không xoay; hướng +Z chỉ dựa vào tay trái/phải, toes, eye.",
+  "File 247 dòng: dưới trần 300, trên mục tiêu 200.",
+]
+
+[so_do]
+test_qt_humanoid_qua = 14
+ca_pha_rieng = 10
+ca_pha_rieng_dung_ma = 10
+so_ten_xuong = 55
+so_xuong_bat_buoc = 15
+nguong_tay_do = 5.0
+nguong_chan_do = 15.0
+dong_qt_humanoid = 247
+fuzz_panic = 0

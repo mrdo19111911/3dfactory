@@ -1,0 +1,10 @@
+[package]
+name = "xuong-mat-hinh"
+version.workspace = true
+edition.workspace = true
+description = "Miền MẶT: toán tử bề mặt (trắc địa, khung đỉnh, trượt/phồng/xoay/khép, chuyển dáng)"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+

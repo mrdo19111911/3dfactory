@@ -1,0 +1,25 @@
+id = "XUAT-2.4"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-xuat/src/cat_da.rs (164 dòng)", "crates/xuong-xuat/tests/cat_da.rs (178 dòng)", "crates/xuong-xuat/tests/cat_da_do.rs (109 dòng, bài đo ignored, không phải tiêu chuẩn)"]
+chat_luong = "File 164 dòng, hàm dài nhất dong_bang ~22 dòng; dùng Da::cat_k của lõi đúng yêu cầu; một lượt O(nnz), kiểm CSR/chỉ số/NaN trước khi ghi; không unwrap/panic trong src, K sai (không bội 4, ngoài 4..64) trả DauVaoSai. Test đủ ca xấu: K lẻ, đỉnh rỗng, w âm, hòa thứ tự, u8/u16."
+lenh = [
+  "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh test --offline -p xuong-xuat --test cat_da -- --nocapture",
+]
+ly_do = "Từng vế: chỉ số khớp golden 100% - assert_eq sai_khop == 0, đo 0/800 .. 0/288240 mọi ca (nguoi_k8 0/288240). Trọng số <= 1e-7: đo 0.000e0 mọi ca. Phần cắt <= 1e-9: lech_phan_cat 0.000e0 mọi ca (ca bị cắt ng_g3_k8_s4 cat=0.441859, ng_g1_k12_s8_2cd cat=0.268061; bản f32 lệch 4.158e-9 và 1.217e-8 vẫn <= 1e-7 nên assert của test cho f32 ở ngưỡng 1e-7 là hợp lý). Σw = 1 ± 1e-5: lệch lớn nhất 4.470e-8. Ô 0 -> khớp 0 và hàng giảm dần: assert từng đỉnh. > 255 xương -> u16: ca ng_g1_b300_k4 và ng_g3_b260_k8_s0_2cd kiểm kieu_khop == ushort, thêm test đơn vị kieu_khop(255/256). Cắt dùng Da::cat_k của lõi: dong_goi gọi da.cat_k(kk), đường dong_goi_luat trùng bit xuong_da::cat_k. Đạt mọi vế. Hệ quả golden nguoi_k8/nguoi_phu cũ: da không phụ thuộc chuyển động nên không ảnh hưởng."
+loi_chan = []
+loi_khong_chan = [
+  "Test cat_da_do là bài đo (ignored), không nằm trong cổng; vế phụ chưa chạy lại.",
+]
+ghi_chu = [
+  "Nguoi_k8 và nguoi_phu không bị cắt (cat = 0), nên vế phần cắt trên người thật rỗng; ca cắt thật chỉ là 2 ca giả (0.44, 0.27).",
+]
+
+[so_do]
+cargo_test = "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+khop_sai = "0/288240 (nguoi_k8); 0 mọi ca"
+lech_trong_so = "0.000e0 mọi ca"
+lech_phan_cat = "0.000e0 mọi ca (f32: 4.158e-9, 1.217e-8)"
+lech_tong_w = "4.470e-8 lớn nhất (nguoi_k8)"

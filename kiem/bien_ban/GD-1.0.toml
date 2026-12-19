@@ -1,0 +1,112 @@
+id = "GD-1.0"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot8/"
+chat_luong = "Khung vẫn đúng sau đổi interface. Interface mới: DuAn::cai_dat (CaiDatTang {cach_gan: CachGanDa, mo_phong_vai: bool}, #[serde(default)]) + Lenh::DatCachGanDa / Lenh::BatMoPhongVai; bỏ khoá '@…' trong than."
+ly_do = "Test kiểm kiem_gd_1_0.rs của app sửa cho DuAn có trường cai_dat và dùng giá trị KHÁC mặc định (Dqs + mô phỏng vải bật) để khứ hồi serde có nghĩa: 4 qua (du_an_khu_hoi_serde khẳng định cai_dat khứ hồi và ≠ mặc định). Cổng GD-1.0 ĐẠT (xem tổng cổng)."
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_1_0",
+  "  test result: ok. 4 passed; 0 failed",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "Phép thử không bị làm yếu: thêm khẳng định, không bỏ khẳng định nào.",
+]
+
+[so_do]
+kiem_gd_1_0 = "4 passed"
+
+[vong_1]
+id = "GD-1.0"
+ket_luan = "dat"
+ngay = "2026-12-10"
+ly_do = """
+Khung hai crate xuong-bang + xuong-app đủ module theo cây mục 2 của 06_xem_giao_dien.md (kể cả ghep/{than,da,mat,toc_vai,dong}.rs),
+check 0 lỗi / 0 cảnh báo của hai crate, mọi test qua (kể cả phép kiểm độc lập mới), example `bang` chạy không cửa sổ với
+mọi tên bảng, đúng luật phụ thuộc và luật module. Các chỗ lệch interface so với mục 3 đều hợp lý; chỉ còn lỗi nhẹ/vừa,
+không chặn GD-1.0.
+
+"""
+
+[vong_1.so_do]
+canh_bao_xuong_bang = 0
+canh_bao_xuong_app = 0
+loi_check = 0
+test_xuong_bang = "lib 0 + khung 4 + kiem_gd_1_0 6 = 10 qua"
+test_xuong_app = "lib 0 + khung 4 + kiem_gd_1_0 4 = 8 qua"
+example_ten_bang = 13
+example_ma_thoat_ten_sai = 2
+file_lon_nhat_trong_pham_vi = "xuong-bang/src/kieu_xem.rs 186 dòng"
+ham_qua_100_dong = 0
+todo_unimplemented = 0
+thanh_than = 60
+nhom_than = 6
+num_arkit_chuan = 52
+toc = 8
+do = 12
+lop_do = 4
+clip = 5
+xuong_gia = 20
+bo_tang_gia = 9
+
+[[vong_1.lenh]]
+lenh = "cargo check -p xuong-bang -p xuong-app --offline --all-targets"
+ket_qua = "Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.86s (chỉ 1 cảnh báo của workspace: unused workspace dependency `xuong-nguon`, không thuộc hai crate)"
+
+[[vong_1.lenh]]
+lenh = "cargo test -p xuong-bang --offline"
+ket_qua = """
+lib:          test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+khung:        test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+kiem_gd_1_0:  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+doctest:      test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+"""
+
+[[vong_1.lenh]]
+lenh = "cargo test -p xuong-app --offline --lib --test khung --test kiem_gd_1_0"
+ket_qua = """
+lib:          test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+khung:        test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+kiem_gd_1_0:  test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+"""
+
+[[vong_1.lenh]]
+lenh = "cargo run -p xuong-bang --example bang --offline -- tao_than"
+ket_qua = "bảng: tao_than / khung 0: 1 hình, 0 lệnh [] / khung 1: 1 hình, 0 lệnh [] ; mã thoát 0; không mở cửa sổ"
+
+[[vong_1.lenh]]
+lenh = "cargo run -p xuong-bang --example bang --offline   (không tham số; rồi tên sai `khong_co`; rồi từng tên trong 13 tên)"
+ket_qua = "Các bảng: thong_tin, goc_nhin, nut_gat, cay_xuong, tao_than, tao_mat, chon_toc, chon_do, chuyen_dong, dong_thoi_gian, thu_vien, bao_loi, bo_cuc (mã 0); khong_co → mã 2; cả 13 tên → mã 0, không panic"
+
+[[vong_1.lenh]]
+lenh = "cargo tree -p xuong-bang / -p xuong-app --offline -e normal --depth 1"
+ket_qua = "xuong-bang: egui 0.38.0 + xuong-kieu (không wgpu/winit/xuong-ve/xuong-app). xuong-app: egui, serde, serde_json, xuong-bang, xuong-kieu, xuong-ve; không xuong-xem. Mọi crate ngoài đã có trong Cargo.lock. Bin: xuong-app, xuong, kiem-vrm, xuong-kiem, xuong-xem — không trùng."
+
+[[vong_1.loi]]
+muc = "vua"
+file = "crates/xuong-app/tests/khung.rs"
+mo_ta = "Test `module_gia_goi_duoc` khẳng định `ung_dung::chay(None).is_err()` — khi GD-7.2 làm thật, test này sẽ MỞ CỬA SỔ (hoặc treo) thay vì trượt sạch; và gọi `tep::luu(&da, \"x.xuong.json\")` theo đường tương đối — khi GD-4.1 làm thật sẽ ghi tệp rác vào thư mục chạy test. Hai mục sau phải sửa test này (dù chú thích nói 'không sửa file này') hoặc chuyển sang thư mục tạm."
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-bang/examples/bang.rs"
+mo_ta = "File miền ghi 'example bang -- tao_than mở được'; hiện example chạy KHÔNG cửa sổ (2 khung headless, in kết quả). Hợp với yêu cầu kiểm (không mở cửa sổ) và có ghi chú 'chế độ cửa sổ thêm khi xuong-ve có chay' — cần nhớ bổ sung."
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-bang/src/kieu_xem.rs"
+mo_ta = "Kiểu Xem* tách khỏi kieu.rs (luật KIEN_TRUC §3: kieu.rs = toàn bộ interface). Có `pub use crate::kieu_xem::*` trong kieu.rs nên người dùng không thấy khác; chấp nhận được, nên ghi vào bảng quyết định."
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-bang/src/kieu.rs"
+mo_ta = "Lệch mục 3 (đều hợp lý): `do`→`do_mac` (từ khoá Rust); DuAnTomTat toàn Option (để ApMau chỉ thay phần mẫu đụng, đảo chính xác); TangId đặt ở xuong-bang (Lenh::DatThanh cần, tránh vòng bang→app; app pub use lại — mở rộng KIEN_TRUC #35, nên ghi chính thức); LenhXem/GocNhin riêng (lệnh xem không vào lịch sử); Bang::ten trả &'static str (thêm); MayTang: Send, KetQuaTang, LoiApp, PHIEN_BAN_DU_AN thêm ở xuong-app::kieu (không có trong mục 3, cần cho GD-2.x)."
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-app/tests/{lenh,tang}.rs"
+mo_ta = "Ngoài phạm vi GD-1.0 (của agent GD-1.1/GD-2.1 đang làm): lúc kiểm dài 228 và 252 dòng (> 200, dưới trần 300). Báo để agent đó tự xử."

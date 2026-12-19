@@ -1,0 +1,37 @@
+id = "NGUON-3.3"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "cargo test --release -p xuong-nguon --lib -- --ignored do_ --nocapture",
+  "python -X utf8 -I <scratchpad>/kiem_n21/n3/k_n3.py …   (khớp, Rodrigues dạng I + sin·K + (1−cos)·K², FK, LBS tự viết)",
+  "đọc khop.rs, tu_the_ncm.rs, tu_the_ncm_thu.rs, tu_the_ncm_vang.rs; đối chiếu newcharmorph/_may_numpy_hinh.py",
+]
+ly_do = "Mọi lệnh EXIT 0. Golden tu_the 13/13 khoá: luoi_nghi (dựng lại bằng MayHinh) 0; khop 0; G gia 2,2e-16, antonia 8,0e-16; dinh gia 3,3e-16, antonia 1,33e-15 (ngưỡng 1e-9); góc chữ T, ti_le, tinh_tien đọc từ json trùng golden; luoi_chu_T_f32 (bước 4–7 trọn gói, ép f32) lệch 0. Đủ 6 tư thế antonia (5 ngẫu nhiên ≤ 0,70 rad, có xoay ở xương gốc, + chữ T) và 5 của gia. Test còn assert dat_tu_the = lbs∘fk∘khop. Numpy của người kiểm: khớp 0, G ≤ 1,1e-15, đỉnh ≤ 1,6e-15, chữ T f32 0. Release dat_tu_the 0,61 ms (≤ 25)."
+loi = []
+ghi_chu = """
+Kết quả lệnh nguyên văn: `== ca vàng nguon/tu_the (khop.rs, tu_the_ncm.rs): 13/13 khoá đạt ==` (ra.antonia.G 8.049e-16, ra.antonia.dinh 1.332e-15, ra.antonia.luoi_chu_T_f32 0.000e0 ≤1e-6), `test tu_the_ncm::vang::vang_tu_the ... ok`; release `do_tu_the_antonia: dat_tu_the (khớp + FK + LBS, N = 36030) tốt nhất 0.61 ms (≤ 25)`.
+
+Chất lượng test: lưới nghỉ dựng bằng MayHinh rồi so golden; các bước sau dùng lưới golden để thử riêng khop/fk/lbs (đúng hướng dẫn KHOA_HINH). Góc lấy từ vao.<nv>.goc, có assert độ dài chia hết B. So qua so_so (có kiểm độ dài). Không tự so.
+
+Đối chiếu Python: Rodrigues từng ô trùng `xoay_nhieu`, |g| < 1e-12 → I; NaN đi tiếp ra NaN. FK: h = khớp đầu (−1 → 0), t = h − R·h, G_b = G_cha∘T_b. LBS: trộn ma trận theo đỉnh rồi nhân một lần; hàng rỗng → 0, như ma trận dày của Python. Khớp: Σ w·x + lech.
+
+Rust thêm kiểm lỗi (Python không có): goc sai độ dài, cha/khop_dau sai độ dài, khop_dau ngoài c → SaiCo; cha ≥ b → CayVong (Python đọc G chưa tính); dat_tu_the với lưới sai N → SaiCo. Tốt. Ngược lại `khop_tu_luoi` và `lbs` bỏ qua ô chỉ số ngoài (không lỗi); cùng đề nghị kiểm một lần ở doc_ncm như NGUON-3.1.
+
+(d): `NGUONG_GOC`, `xoay_nhieu`, `fk`, `lbs`, `dat_tu_the`, `khop_tu_luoi` trùng nguon_interface.md. Cộng thêm `xoay(DVec3) -> DMat3` (một vectơ): hợp lý, xoay_nhieu gọi sang nó.
+
+(f): khop.rs 26, tu_the_ncm.rs 116, _thu 69, _vang 111 dòng; fk khoảng 35 dòng. Không unwrap/expect/panic ngoài test. Tên không dấu, chú thích có dấu, không thêm crate. Ghi chú nhỏ: test dùng `as_chunks` (Rust ≥ 1.88); workspace đang dựng được nên không sao.
+"""
+
+[so_do]
+cargo = { test = "59 passed; 0 failed; 3 ignored; EXIT 0", clippy = "EXIT 0", release_do = "3 passed; EXIT 0" }
+khoa_dat = "13/13"
+lech_golden = { khop = 0.0, G_gia = 2.220e-16, G_antonia = 8.049e-16, dinh_gia = 3.331e-16, dinh_antonia = 1.332e-15, luoi_chu_T_f32 = 0.0 }
+doc_lap = { khop = 0.0, G_max = 1.11e-15, dinh_max = 1.55e-15, chu_T_f32 = 0.0, tu_the_antonia_thu = [0, 3, 5] }
+goc_antonia_max_rad = 0.696
+goc_xuong_goc_khac_0 = true
+thoi_gian_ms = { dat_tu_the = 0.61, nguong = 25.0 }
+dong = { khop = 26, tu_the_ncm = 116, tu_the_ncm_thu = 69, tu_the_ncm_vang = 111 }

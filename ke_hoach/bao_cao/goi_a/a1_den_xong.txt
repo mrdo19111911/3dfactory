@@ -1,0 +1,46 @@
+A1 — ĐÈN ĐỌC TỪ GÓI: XONG (2026-12-17)
+
+TỆP MỚI
+- crates/xuong-app/goi_mac_dinh/anh_sang/{deu,mot_den,hai_den}/goi.toml (số đúng như 1712f; nhãn Đều / 1 đèn / 2 đèn)
+- crates/xuong-app/src/goi/mod.rs (khung chung: Goi, dat_goc_goi, buoc_goi, nhip_goi, nhip_kho, ghi_loi, so_trong_khoang riêng tư, test danh_sach_nhung_khop_thu_muc)
+- crates/xuong-app/src/goi/anh_sang.rs (GoiDen, DenGoi, doc, thu_tu, MAC_DINH, LOAI, MA_MAC_DINH, ap, UngDungXuong::chon_anh_sang)
+- crates/xuong-app/tests/goi_anh_sang.rs, crates/xuong-app/tests/goi_luc_chay.rs
+
+TỆP SỬA (sao lưu ở ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_a/)
+- xuong-app: Cargo.toml (+xuong-goi, +toml), src/lib.rs, src/anh_sang.rs (viết lại, bỏ mọi hằng cũ), src/ung_dung.rs (trường goi; gia() giữ goc_nhin), src/ung_dung_lenh.rs, src/ung_dung_xem.rs, src/ung_dung_vo.rs (buoc_goi cạnh buoc_tu_luu), src/ung_dung_chay.rs (dung_app đọc XUONG_GOI), src/ung_dung_ghep.rs + src/ung_dung_mo.rs (thay xem nhưng giữ goc_nhin), tests/anh_sang.rs, 5 test chạy exe (+XUONG_GOI trỏ thư mục trống %TEMP%/xuong_goi_trong_kiem)
+- xuong-bang: src/kieu.rs (gỡ CheDoAnhSang), src/kieu_xem.rs, src/goc_nhin.rs, src/gia.rs (+gia::ds_anh_sang()), tests/anh_sang.rs
+
+TEST (profile thu, offline) — tất cả QUA
+- xuong-bang --test anh_sang: 4/4
+- xuong-app --lib: 20 qua, 1 bỏ qua có sẵn (gồm goi::test::danh_sach_nhung_khop_thu_muc)
+- xuong-app --test goi_anh_sang 3/3, goi_luc_chay 5/5, anh_sang 3/3
+- cargo check -p xuong-app --tests: 0 lỗi, 0 cảnh báo. (check -p xuong-bang --tests: 1 cảnh báo có sẵn ở tests/kiem_gd_3_5.rs:63, không phải tệp của tôi)
+
+CHỮ KÝ MỚI
+- LenhXem::AnhSang(String)  (mã gói)
+- XemGocNhin { .., anh_sang: String /*mã đang chọn*/, ds_anh_sang: Vec<(String, String)> /*(mã, tên) theo ds_xep*/ }
+  XemGocNhin::default() có danh sách rỗng; app điền khi dựng. BangGocNhin thêm o_anh_sang: Vec<(String, Rect)> + lay_anh_sang(ten) (ViTri chỉ nhận &'static str nên ô mục gói ghi riêng; "Ánh sáng" vẫn trong vi_tri).
+- AnhSangCanh { den: Vec<Den>, moi_truong: f32 }; AnhSangCanh::tu_goi(&GoiDen); Default = gói nhúng deu.
+- UngDungXuong: pub goi: goi::Goi { pub goc: Option<PathBuf>, pub anh_sang: Kho<GoiDen>, .. };
+  dat_goc_goi(Option<PathBuf>) (mở lại mọi kho), buoc_goi(Instant) (mỗi 0,5 s), nhip_goi(mo: bool) (một nhịp, test gọi thẳng), chon_anh_sang(&str).
+- Chỉ ung_dung_chay::dung_app đọc XUONG_GOI (hằng BIEN_GOI) → tim_goc(bien, Some(goc_du_an())) → dat_goc_goi. dung_app_tai (test dùng) KHÔNG đọc biến → chỉ gói nhúng.
+
+THÊM MỘT LOẠI GÓI (tóc/màu/đồ)
+1. Tệp goi/<loai>.rs: kiểu T (serde, deny_unknown_fields), pub const LOAI, pub const MAC_DINH: [(&str,&str); N] (include_str!), pub fn doc(ma:&str, nd:&str)->Result<T,String> (dùng super::so_trong_khoang), pub fn thu_tu(&T)->Option<i32> nếu có danh sách, pub(super) fn ap(u:&mut UngDungXuong) áp kho lên app (gọi sau khi mở lại hoặc khi có thay đổi). Thêm `pub mod <loai>;` ở đầu mod.rs.
+2. Một trường trong Goi: `pub <loai>: Kho<T>` + khởi tạo trong Goi::nhung() bằng Kho::tu_noi_dung(&MAC_DINH, doc).
+3. Một dòng trong UngDungXuong::nhip_goi:
+   let g = &mut self.goi; if nhip_kho(&mut g.<loai>, mo, g.goc.as_deref(), <loai>::LOAI, &<loai>::MAC_DINH, <loai>::doc, &mut self.nhat_ky) { <loai>::ap(self); }
+   (mỗi dòng tự lấy `g` từ self, nên đứng sau lời gọi ap của loại trước vẫn biên dịch được.)
+4. Một dòng trong const LOAI của test goi::test (đồng bộ thư mục goi_mac_dinh/<loai>/).
+Lỗi gói (lúc mở và lúc chạy) tự vào nhật ký qua ghi_loi (LoiApp::Tep { duong: <tệp goi.toml>, "gói hỏng: …" }).
+
+KỊCH BẢN CỔNG
+- kiem/cong/*.toml không chạy exe xuong-app trực tiếp; chúng chạy `cargo test` (xuong-kiem crates/xuong-kiem/src/cong_chay.rs:52 Command::new(lenh[0])). Exe chỉ chạy trong 5 test đã sửa. Nếu muốn chắc cho mọi cổng: đặt XUONG_GOI (thư mục trống) ở cong_chay.rs:52 (env cho tiến trình con) — không sửa vì ngoài phần tôi giữ.
+- kiem/phu_zip.py chỉ kiểm có tệp xuong-app.exe, không chạy.
+- kiem_gd_4_1_b chạy chính exe test (không phải app); vẫn đặt XUONG_GOI cho đồng bộ.
+
+CHƯA LÀM / CHƯA KIỂM
+- Chưa chạy 5 test chạy exe (đúng yêu cầu) và các test khác của xuong-app ngoài 3 tệp trên (chỉ check biên dịch).
+- Chưa tạo thư mục xuong/goi/ cho người dùng (việc cuối chặng A).
+- Ảnh: không chụp (cấm mở cửa sổ); số đèn đúng từng bit đã chứng minh bằng mac_dinh_trung_moc_1712f.
+- Lỗi toml cú pháp mà thư viện không có thông điệp ngắn: dòng lỗi là "toml dòng N: TOML parse error at line N, column C" (không nêu khoá vì không có khoá).

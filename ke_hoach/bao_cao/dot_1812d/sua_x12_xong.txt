@@ -1,0 +1,20 @@
+Sửa-X12 — XONG (2026-12-18). cargo check -p xuong-app sạch; test chia_xuat (7) + chia_da_hinh (4) --include-ignored: tất cả qua.
+
+TỆP SỬA (sao lưu ở giao_dien_sao_luu_2026-12-15/sua_1812d_tach/): ghep/chia_xuat.rs, ghep/chia_xuat_rap.rs, tests/chia_xuat.rs. (tests/chia_da_hinh.rs không đổi: không dùng tên cũ.)
+
+1. VỪA-4 (tests/chia_xuat.rs, nhân vật thử thêm nút gạt "nhieu_nguon" chạm cả thân + 2 vải, delta không chỉ theo pháp tuyến):
+   a) vua4_morph_khop_tham_chieu_nhieu_nguon: dựng lại nguồn ĐỘC LẬP (lap_bang) rồi so từng đỉnh mới: vị trí xuất + delta xuất == dat_dinh(nghỉ+delta);
+      vị trí nghỉ đỉnh mới == dat_dinh(nghỉ). Sai số 1e-6 m: đỉnh mới chỉ giữ delta khi |Δ|>1e-7 m (phần nhỏ hơn bị bỏ) + làm tròn f32 (~6e-8). Mọi nút gạt, ≥3 nguồn.
+   b) bỏ `|| dang == "vrm"`: tên nút gạt VRM đọc lại đủ, qua.
+   c) vua4_k_du_dung_bang_k_goc: cat_da::k_du_dung(ra) == k_du_dung(vào); mỗi hàng ≤ K gốc, Σw = 1 ± 1e-5.
+2. Lỗi luồng: chia_xuat.rs lap_cac_bang join HẾT (Vec<Result>) rồi mới gom → Err tiếng Việt, không panic lan; chia_xuat_rap.rs rap_hinh cũng join hết trước khi `?`.
+3. Giới hạn luồng: lap_cac_bang dùng min(available_parallelism, số nguồn) luồng, lấy nguồn bằng bộ đếm nguyên tử (cân tải: da to, vải nhỏ), đặt kết quả lại theo CHỈ SỐ nguồn.
+   Tất định: mỗi bảng là hàm thuần của (nguồn, ts), không chia sẻ trạng thái; ghép theo chỉ số ⇒ không phụ thuộc số luồng / thứ tự lấy. Không có cách ép số luồng
+   mà không thêm API công khai ⇒ không thêm test hai mức luồng; test chạy hai lần == (nhân vật và byte GLB/VRM) vẫn còn (rap_hinh đã chia khúc liền, ghép theo thứ tự từ trước).
+4. Test đổi sang du_an.tach / tach::tham_so_tach(NguongTach): ts() = 20 mm/15° (nhỏ để test nhanh); (v) bật bằng u.du_an.tach = Some(..), đọc goc_nhin.tach.so_tam.
+   Không còn số mốc cũ; đo lại: thử đỉnh 345→1258, tam 532→2100; nhân vật giả hiển thị == xuất (576, 2304). Antonia (5 mm/15°, tới hết 12 lượt): thân tam 71.980→1.217.784,
+   792 ms, GLB 54 MB; nhóm da xuất 1.194.649 == da hiển thị (đã trừ vải) — assert qua.
+5. "Xương phụ không tên VRM bị gộp vào đầu": là voi_xuong_phu ở crates/xuong-toc/.../vung_than.rs:42-50 (ngoài tệp của tôi, không đụng). Trong chia_xuat*.rs không có
+   chỗ nào gộp xương theo tên; chia chỉ nội suy xương/trọng số theo chỉ số xương. ⇒ báo chủ vung_than, không sửa ở đây.
+
+CHỖ LỆCH: tests/chia_xuat.rs 347 dòng (>300): không được tạo tệp thứ ba nên để chung với nhan_vat_thu; nếu cần tách thì chuyển nhóm vua4_* sang tệp mới.

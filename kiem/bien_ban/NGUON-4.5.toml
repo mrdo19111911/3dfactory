@@ -1,0 +1,45 @@
+id = "NGUON-4.5"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "xuong/crates/xuong-nguon/src/dung.rs (97 dòng), dung_buoc.rs (115), dung_thu.rs (72), dung_vang.rs (159); golden vang/nguon/dung.npz"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "cargo test --release -p xuong-nguon --lib -- --ignored do_ --nocapture --test-threads=1",
+  "python <scratchpad>/kiem_dot/k_dot.py   (chạy lại bo_xuong.tu_ncm.tu_newcharmorph Python thật, so golden)",
+]
+ly_do = "Mọi lệnh EXIT 0. Golden nguon/dung: 158/158 khoá đạt. Lệch lớn nhất toàn bảng 5,96e-8 m (ra.*.dinh, làm tròn f32; tác giả báo 'đỉnh lệch 0' — thực tế 5,96e-8, vẫn ≪ 2e-5). nghi ≤ 5,93e-8 (≤ 1e-5); da chỉ số bằng tuyệt đối, trọng số lệch 0; tên/cha/vrm/bao_cao bằng. Release: trung vị 20,3 ms (h0 K0) và 21,1 ms (h45 K8), trần 150 ms. Đối chiếu riêng xác nhận golden là đầu ra Python THẬT và có nghĩa (hạ tay đổi lưới 0,45 m; hai tham số khác nhau 4,9 cm)."
+ket_qua_lenh = """
+- test: `== ca vàng nguon/dung (dung.rs): 158/158 khoá đạt ==`; `test result: ok. 81 passed; 0 failed; 4 ignored`; không có dòng 'BỎ QUA'. EXIT=0.
+- clippy: EXIT=0 (chỉ cảnh báo manifest 'unused workspace dependency xuong-nguon' ở cấp workspace, không thuộc crate).
+- release: `dung antonia_e makima h0 K0: trung vị 20.3 ms (min 19.6, max 20.7) — trần 150 ms`; `h45 K8: trung vị 21.1 ms`. `4 passed`.
+"""
+doi_chieu_rieng = """
+Script Python của người kiểm (kiem_dot/k_dot.py::kiem_45): nạp newcharmorph/du_lieu/antonia_e.npz bằng kho_tep.nap_nhan_vat_npz,
+gọi bo_xuong.tu_ncm.tu_newcharmorph(nv, gia_tri = vao.makima.*, ha_tay_do=45, so_xuong_moi_dinh=8), đổi trục (x,z,−y):
+- dinh h45 Python chạy lại vs golden ra.makima.h45.dinh: lệch 0.0 (golden không cũ).
+- da k8: chi_so bằng tuyệt đối, trọng số lệch 0.0.
+- golden h45 − h0: 0,451 m (cổng hạ tay có nghĩa); nv_giap − makima: 0,0486 m (hai tham số khác nhau thật).
+- cat_k4 = 0,0258, cat_k8 = 0 (K=8 không cắt gì trên Antonia E).
+"""
+chan = []
+nen_sua = [
+  "thanh_da_kep trên Antonia: cả makima và nv_giap_tim_canh đều 0 thanh bị kẹp → nhánh kẹp chỉ được thử trên nhân vật giả (dung_thu::bao_cao_va_truc). Nên thêm vào golden một tham số có giá trị vượt khoảng.",
+  "dung_vang::da_day cắt hàng da ở bề rộng golden (take(rong)): nếu Rust trả hàng dài hơn golden thì phần thừa không bị so. Hiện được che gián tiếp bởi so_xuong_moi_dinh_nguon = 6 bằng golden; nên so thêm độ dài từng hàng (con_tro).",
+  "dem_hang_da_rong chỉ in ra (BaoCaoDung chưa có trường) — nên đưa vào BaoCaoDung khi sửa kiểu.",
+]
+ghi_chu = """
+- Kiểm chỉ số MỘT lần (dung_buoc::kiem_chi_so) trước khi gọi khop/dau_duoi; test chi_so_ngoai_pham_vi_la_loi phủ khop_dau, khop_duoi, cha, d_xuong, thiếu khop_duoi, thiếu d_con_tro. Tốt.
+- Không unwrap/expect/panic ngoài test; unwrap_or(0) cho bảng rỗng. Dòng: dung 97, dung_buoc 115, dung_thu 72, dung_vang 159 (≤ 300); hàm dài nhất tu_newcharmorph ~52 dòng.
+- Chỉ dùng antonia_e mặc định (doc_ncm::tep_mac_dinh).
+"""
+
+[so_do]
+cargo = { test = "81 passed; 0 failed; 4 ignored; EXIT 0", clippy = "EXIT 0", release = "4 passed; EXIT 0" }
+khoa_dat = "158/158"
+lech_golden_max = { dinh = 5.96e-8, nghi = 5.93e-8, da_trong_so = 0.0, tam_xoay = 0.0 }
+thoi_gian_ms = { h0_k0 = 20.3, h45_k8 = 21.1, tran = 150.0 }
+doc_lap = { python_chay_lai_vs_golden_h45 = 0.0, da_k8_chi_so_bang = true, h45_tru_h0 = 0.451, so_thanh_kep_antonia = 0 }
+dong = { dung = 97, dung_buoc = 115, dung_thu = 72, dung_vang = 159 }

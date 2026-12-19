@@ -1,0 +1,35 @@
+id = "DONG-5.5"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap dot 5 (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-tron/src/dong_thoi_gian/{kieu_dtg 86, cat 87, ray 89, nuong 124}.rs", "crates/xuong-dong-tron/tests/dong_thoi_gian.rs (cua tac gia)"]
+file_kiem = "crates/xuong-dong-tron/tests/kiem_5_5.rs (~250 dong, MOI, cua agent kiem, giu lai; cong dong.toml da cho `--test kiem_5_5`)"
+chat_luong = "Tot ve cau truc (4 file nho, nuong tuyen tinh theo khung, bo qua doan hong/fps xau/nguon ngoai khong panic, mat na + ray de/cong ro). Diem yeu: cat() lam RUT tron_vao/tron_ra khi diem cat roi vao vung tron nen cat roi ghep lai khong tra ve dung goc va nuong doi; nuong khong chan tran so khung (toc do rat nho / so_lap rat lon se xin bo nho khong gioi han)."
+lenh = ["cargo test -p xuong-dong-tron --offline --test kiem_5_5 -- --nocapture --test-threads=1  => 6 passed, 1 FAILED (cat_trong_vung_tron_vao_ra: do co chu dich)", "CARGO_TARGET_DIR=<scratchpad>/target_dong cargo test -p xuong-dong-tron --release --offline --test kiem_5_5 -- --nocapture nuong_10  => ok (2,34 ms)"]
+
+[so_do]
+cat_ghep_clip_that = "DAT: di_bo va chay (3 lap, toc do 1,25, bat dau 0,2 s), cat 1 / 3 / 6 / 29 diem roi ghep het: tham so lech 0e0 (<= 1e-9), nuong sau ghep lech 0 (y het goc); nuong ngay sau cat (chua ghep) lech <= 4,2e-9 (f32)"
+cat_bien = "DAT: cat tai t = 0, dau/cuoi doan, ngoai khoang, am, NaN, +-inf, ray ngoai: khong doi; cat dung ranh gioi lap: khong sinh doan rong, ghep lai lech 0; cat 2 lan cung diem: khong doi; cat doan da cat: nuong lech <= 1e-6"
+cat_trong_vung_tron = "TRUOT: doan co tron_vao 0,5 / tron_ra 0,5, cat tai t = 0,2 (trong tron vao): nuong lech 0,166 (sai khac quaternion) ngay sau cat, sau khi ghep het van lech 0,166 va tham so tron_vao lech 0,3 (0,5 -> 0,2); cat tai t = 1,7 (trong tron ra): nuong lech 0,106, tron_ra lech 0,2; cat o giua (t = 1,0): 0. Tai lieu cat.rs noi ro 'duong doc tron bi rut ngan' nhung nhu vay 'cat roi ghep lai = goc (<= 1e-9)' khong dung khi diem cat roi vao vung tron. (Test cua tac gia chi cat o giua doan nen khong thay.)"
+toc_do = "DAT: toc do 2 / 0,5 / 1,5 / 3,7 x fps 24 / 30 / 60: thoi luong = goc / toc do (sai < 1e-12), so khung - 1 lech <= 1 khung; toc do 0, am, -0, NaN, +-inf bi tu choi (giu 1,0); doan toc do 0/am/NaN, so_lap 0, ra < vao, NaN, nguon ngoai kho bi bo qua; fps 0/am/NaN/inf va kho rong -> clip 0 khung"
+lap_t_lap = "DAT: lap n = 2 / 3 / 5 lan: di_bo 32 khung/lan ti so moi noi / lien ke 0,945; chay 18 khung/lan 1,000; tho 120 khung/lan 1,019 (<= 1,5; do bang vi tri va sai phan bac 2 tu viet)"
+nuong_10s_53 = "DAT: 10,00 s (301 khung) x 53 xuong, 2 ray (de: di lap 9 lan toc do 0,96 trộn vao 0,3 + doan chong tron cheo; cong: tho lap 2 lan toc do 0,8): RELEASE trung vi 2,34 ms (nho nhat 2,30; lon nhat 2,39) < 20; DEBUG trung vi 15,8 ms (nho nhat 15,4; lon nhat 20,3 — chi in, khong assert)"
+hai_ray_de_cong = "DAT: ray de w = 1 -> y clip b (lech < 1e-6); ray cong w = 1 -> q = q_b * q_c (sai khac 2,1e-8); mat na toan 0 -> khong doi (< 1e-12); hai doan chong tron cheo: quaternion chuan"
+
+ly_do = "TRUOT theo cau chu 'cat tai t roi ghep lai = goc (<= 1e-9)': dung khi t o giua doan (0e0) nhung khi t roi vao vung tron vao/ra cua doan (tron_vao/tron_ra > 0) cat() rut ngan duong doc nen nuong doi (lech 0,17 / 0,11) va ghep() khong khoi phuc tron_vao/tron_ra (lech 0,3 / 0,2). Cac tieu chuan khac (toc do 2x, lap n lan T-lap <= 1,5, nuong < 20 ms o release 2,34 ms) DAT."
+loi_chan = ["cat.rs tach(): tron_vao/tron_ra bi rut theo diem cat. De xuat: giu duong doc trong suot (luu tron_vao goc o ca hai nua va doan sau cat tinh trong so theo thoi gian tu dau doan goc), hoac ghep() khoi phuc tron_vao cua doan dau va tron_ra cua doan cuoi; neu giu thiet ke hien tai thi sua tieu chuan: 'cat ngoai vung tron'."]
+loi_khong_chan = ["nuong() khong chan tran so khung: toc_do rat nho (1e-6) hoac so_lap rat lon (u32::MAX) -> so khung hang ty -> het bo nho (khong thu de khong sap may; doc code: n = round(thoi_luong * fps) + 1 reserve n * so_xuong). De xuat kep thoi luong toi da / tra loi.", "di_bo tai_cho = false (di toi) lap nhieu lan: tinh_tien goc khong cong don quang duong chu ky -> tien lui ve mối noi; muc nay chi do clip tai cho (ghi o doc nuong.rs khong thay xu ly)."]
+
+[vong_2]
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap dot 6 (khong phai tac gia)"
+ket_luan = "dat"
+chat_luong = "Dau am cua tron_vao/tron_ra ma hoa 'doc noi tiep' chiu duoc thu pha: cat nhieu lan trong cung vung doc, cat roi xoa/doi cho mot nua, tron am nhap tay, JSON, ray cong cat dung bien khung, tran thu_nuong."
+file_kiem = "crates/xuong-dong-tron/tests/kiem_dtg_pha.rs (MOI, ~190 dong, 6 test); kiem_5_5.rs 7/7 xanh"
+lenh = "cargo test --release -p xuong-dong-tron --offline --test kiem_5_5 --test kiem_dtg_pha => 7 + 6 passed; cong --mien dong: DONG-5.5 DAT"
+cat_ghep = "Cat roi ghep = goc: tham so lech 0e0 (<= 1e-9), nuong sau ghep lech DUNG 0. Cat 4-5 diem trong vung doc vao/ra (0,05..0,5 / tong-0,45..tong), thu tu xuoi/nguoc, cat lai diem da cat (0,25 +1e-10), ray de lap 1/3 lan, toc do 1,0/1,3, ray cong: nuong hai nua CHUA ghep lech 0e0; ghep het ve dung 1 doan, tham so lech <= 1e-9. Ray cong cat o bien khung k/30 +-1e-8: lech <= 1,6e-10 (khong cong doi)."
+nuong_lech = "Do thuc: clip that di_bo/chay (3 lap, toc do 1,25, cat 1-29 diem) nuong chua ghep lech <= 4,19e-9 (di_bo) / 3,73e-9 (chay), = 1 ulp f32 cua thanh phan nho — KHONG phai 1e-6 nhu tac gia noi, va khong the <= 1e-9 vi dau ra f32 (sau ghep: 0 dung). Phan: dat theo nghia 'cat roi ghep = goc <= 1e-9' (tham so 0, nuong sau ghep 0); nuong chua ghep ghi ro <= 4,2e-9 (muc f32)."
+pha = "Cat roi xoa nua dau: vung t >= 0,5 = goc (lech 0); cat roi doi nua sau +10 s / dao thu tu vec: khong NaN, quaternion chuan, doan doi khong con doc (tron_vao am khi dung rieng -> khong doc: dung thiet ke). Tron am nhap tay tren doan dung rieng/lien ke: nuong = khong tron (lech 0), -1e300 / -0.0 / -1e-300 khong panic. JSON luu/doc giu dau am: ray doc lai == ghi (2 doan mang dau am), nuong y het."
+tran = "thu_nuong chan tran: toc do 1e-9 / 1e-300 / MIN_POSITIVE, so_lap u32::MAX, fps 1e12, 1e5 lap: deu Err trong < 5 ms tong; nuong() tra 0 khung; cat roi chan van Err. Thoi gian nuong 10 s x 53 xuong: trung vi 3,21 ms (release)."
+loi_chan = []

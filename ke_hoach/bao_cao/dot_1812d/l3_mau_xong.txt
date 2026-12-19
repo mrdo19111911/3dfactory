@@ -1,0 +1,15 @@
+L3 (màu xem trước + dòng trạng thái xuất) — 2026-12-18
+LỖI 1 NGUYÊN NHÂN: `VatLieu::Don` là màu TUYẾN TÍNH (don.wgsl: ra_man(albedo·khuech_tan) = ×phơi sáng 0,7232 → ACES → sRGB);
+  `tach_xem_canh` đưa 140/255 coi như sRGB ⇒ G ≈ 196 (vàng). Lệch pháp tuyến dùng màu tuyến tính tự chọn nên không gặp.
+  SỬA (tach_xem_canh.rs): `mau_cam()` đảo chuỗi sRGB→tuyến tính→đảo ACES (kênh 255 kẹp 0,9995, albedo R ≈ 9,9 vì ACES chỉ chạm 1 ở x≈7)→chia
+  phơi sáng; `TACH_MAU` giữ nghĩa "màu trên màn hình". Test: lib `mau_cam_ra_man_dung_srgb` (qua `tong_mau::ra_8bit` ra (255,140,0) ±2; màu thô cũ cho G>190);
+  tests/tach_xem_truoc.rs dùng `mau_cam()`.
+  CHỈ KIỂM ĐƯỢC BẰNG ẢNH: độ rọi môi trường "Đều" là SH9 theo pháp tuyến (TB = 1, không hằng) nên điểm ảnh chỉ xấp xỉ, mặt quay xuống/lên lệch vài chục
+  mức; chế độ 1 đèn / 2 đèn còn lệch hơn; tôi giả định phơi sáng 0,7232. Nếu ảnh vẫn lệch: chỉnh `mau_cam` theo độ rọi đo được. Muốn đúng tuyệt đối
+  phải có vật liệu "không tô sáng" (unlit) ở xuong-ve (don.wgsl / bang_vl.rs) — KHÔNG làm vì ngoài phạm vi.
+LỖI 2: dòng xuất chỉ còn TÊN TỆP (thêm `ten_tep` ở ung_dung_xuat.rs; áp ở cả 3 chuỗi "đã xuất"/"Đã xuất") và chữ "chia nhỏ:" → "tách:":
+  "Đã xuất: ten.glb (66,8 MB, tách: 107.226 → 489.750 tam giác (dừng ở trần))". tests/chia_nho_xuat.rs đã cập nhật.
+TEST: `--lib` 38 ok; `tach_xem_truoc` 7 ok; `chia_nho_xuat` 3 ok; `de_dung_xuat` 7 ok.
+2 TEST Ở TỆP KHÁC ĐANG TRƯỢT VÌ CHUỖI MỚI (không sửa, cần đổi "chia nhỏ: " → "tách: "):
+  - tests/tach_du_an.rs:199 (`format!("chia nhỏ: {a} → {b} tam giác")`)
+  - tests/tach_co_nguoi.rs:76 (`tb.split("chia nhỏ: ")` và chuỗi panic)

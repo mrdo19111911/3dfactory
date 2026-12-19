@@ -1,0 +1,4 @@
+OK [1.03ms] parts=1
+- ghe: V=46 F=88 WT=ok NM=0 B=0 g=0 vol=0.018 bbox=[-0.21,-0.21,0.00]..[0.21,0.21,1.09] size=[0.42,0.42,1.09]
+  tags: back(12) bottom(34) front(12) left(13) right(13) top(4)
+diff: +ghe (vol=0.018)

@@ -1,0 +1,25 @@
+id = "GD-6.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-app/tests/kiem_gd_6_1.rs (4 test, tệp log riêng trong kiem/anh_moi/kiem_dot3/, khoá chung vì hook panic là của cả tiến trình)."
+chat_luong = "Tốt. loi.rs 126 dòng, hook cài một lần (Once) và chỉ đổi tệp log, khoá chung nên dòng không xen nhau, không ghi hai lần cho một panic (NhatKy bỏ qua Panic vì hook đã ghi), lỗi trùng gộp và có trần 200 dòng."
+ly_do = """
+(1) Tầng giả panic 100 lần liên tiếp (ngủ 0 ms, panic dồn dập): đúng 100 dòng nhật ký mới (mỗi dòng 'PANIC', tên luồng xuong-tho-tang), nhận đúng 100 lỗi, tầng được gọi đúng 100 lần, không kết quả giả; tắt panic → luồng nền vẫn sống và trả kết quả; khung UI (gửi + nhận + gom lỗi) p99 0,025–0,035 ms, max 0,065 ms (ngưỡng 20 ms). (2) 4 thợ độc lập (4 luồng nền) x 25 panic ở tầng giữa (Than ok, Xuong panic, Da phía sau): đúng 100 dòng, mỗi dòng nguyên vẹn (không xen), tầng Xuong chạy 25 lần/thợ, tầng Da sau nó không chạy lần nào (đúng thiết kế bỏ tầng sau), tắt panic → cả bộ tầng chạy lại. (3) Panic lạ kiểu: chuỗi 1 MB, panic_any(Vec), thông điệp có xuống dòng/CRLF/NUL/emoji, panic lồng nhau (bắt trong rồi panic ngoài): mỗi panic đúng 1 dòng (5 dòng cho 5 panic), thông điệp 1 MB giữ nguyên; đường log là thư mục không tồn tại / là thư mục: panic vẫn bị bắt, không có panic thứ hai. (4) NhatKy: 100 panic liên tiếp → 3 dòng bảng lỗi, tổng lan = 100, tệp log 100 dòng; mỗi bước (panic + ghi + xem) p99 0,33 ms. Hồ sơ Cargo: không có panic = abort nên catch_unwind có hiệu lực ở cả release.
+"""
+lenh = [
+  "cargo test -p xuong-app --offline --no-fail-fast --test kiem_gd_4_2 --test kiem_gd_6_1 --test nang_cap --test tu_luu --test loi   (log: kiem/anh_moi/kiem_dot3/log/final_app2.txt)",
+  "  tests\\kiem_gd_6_1.rs   test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s",
+  "  tests\\loi.rs          test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s   (test của tác giả)",
+]
+ghi_chu = """
+- Chạy lại với --test-threads=1: 4 passed cả hai kiểu.
+- Panic của chính tác giả in ra stderr rất nhiều (hook cũ vẫn được gọi, đúng thiết kế).
+"""
+
+[so_do]
+dong_nhat_ky_100_panic = 100
+khung_ui_p99_ms = 0.035
+khung_ui_max_ms = 0.065
+nguong_ms = 20
+luong_nen_song_sau_panic = true

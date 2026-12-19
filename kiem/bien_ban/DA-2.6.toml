@@ -1,0 +1,23 @@
+id = "DA-2.6"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-phu --no-fail-fast  (từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-phu --test kiem_da_2_dot3 -- --nocapture --test-threads=2; release: cargo test -p xuong-phu --release --test kiem_da_2_dot3 -- --nocapture --test-threads=1; đáp án Python-ép-f32: PYTHONIOENCODING=utf-8 python xuong/crates/xuong-phu/tests/kiem_dot3/sinh_f32.py (từ D:\\single-person-v4)"
+
+ly_do = "Khớp cầu: ghi trùng (ghi lệch ≤ 2.6e-9 Antonia), da trùng, đỉnh 8 tư thế vai/háng giả + Antonia (vai/háng/cổ/vặn/nắm…) ≤ 4.3e-7 m. Bảng K cầu Antonia: 4 khớp, thigh.L/thigh.R trùng 0; upper_arm.L 1 ô lệch 1e-5 (lật làm tròn, thô −5918.4928 cách biên 7e-9); upper_arm.R hàng φ=180° 2 ô (ψ=45°,180°) lệch golden 0.165 (Rust 0.0334/−0.0152, golden 0.15) — nhưng Rust trùng 100 % bảng Python chạy với đầu vào ép f32 (0 ô khác) và chính Python f64↔f32 lệch 0.165 ở đúng 2 ô đó: hàng φ=180° suy biến (D quay đúng 180°, dấu w≈±1e-17 đổi hướng slerp) — là bản chất Python, không phải lỗi Rust. Điểm (f): _phu_khop_do không còn --gia; phép thay (so thể tích kín Rust và Python trên đỉnh golden) hợp lý NHƯNG phải đo như Python `do_da._the_tich_kin` (gốc ở tâm đỉnh, đóng nắp quạt vòng biên): vai giả là ống hở 2 đầu (40 cạnh biên). Đo lại đúng cách: |V/V0−1| Rust so Python từng tư thế 30–150°: lớn nhất 1.18e-7 (≪ 1e-4); phụ làm |V/V0−1| ≤ 6.4e-7 so LBS thuần 4.7e-2 → phép đo đủ nhạy. Điểm (d): xem loi_nen_sua. Luật: file src < 300 dòng (lớn nhất can.rs 238), hàm < 100 dòng (lớn nhất khop_cau::them_khop_cau 72), không unsafe/todo!/unimplemented!/panic!/unwrap/expect trong src các mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "(d) khop_cau_tinh::tinh_khop đoán 'chỉ lắc' bằng 'duoi có con lớp Xoan': đúng với luật mặc định (lệch 1.0e-7), SAI khi luật xoắn tuỳ chỉnh của UpperArm có duoi=Some (nướng/Python không chỉ-lắc, tinh_khop vẫn chỉ-lắc): lệch quaternion múi 0.362 khi UpperArm có vặn 0.9 rad. Sửa: lưu cờ chi_lac vào GhiPhu.bo_sung[KHOA_CHI_LAC] khi them_chuoi/them_khop_cau (cơ chế ghi đè đã có nhưng không ai ghi) hoặc cho tinh nhận ghi xoắn.",
+  "tests/khop_cau.rs::the_tich_vai_gia dùng tổng det/6 gốc (0,0,0) trên ống HỞ (không đóng nắp), khác Python _the_tich_kin; kết quả vẫn đạt vì cả hai phía dùng cùng công thức, nhưng không phải thể tích thật — nên thay bằng bản đóng nắp như tests/kiem_dot3/mod.rs::the_tich_kin.",
+  "Hàng φ=180° của bảng K bất ổn (đổi theo sai số f32 của Python) — nên coi là hàng suy biến (vd làm mượt từ hàng 150° hoặc dùng 175° thay 180°) để K khớp vai >150° không phụ thuộc may rủi; chưa ảnh hưởng tiêu chuẩn.",
+]
+
+[so_do]
+test_ca_crate = "tests\\ban_le 4 passed, can 5 passed, chuoi 3 passed, ghi_chu 3 passed, gia 7 passed, khop_cau 5 passed, kiem_da_2_1 3 passed, kiem_da_2_dot3 17 passed, kieu 5 passed, luat 3 passed, trong_so 4 passed, xoan 4 passed (mọi dòng `test result: ok. N passed; 0 failed; 0 ignored; 0 measured; 0 filtered out`; hai test cũ kieu/ghi_chu đã được sửa song song, nay qua)"
+test_kiem_doc_lap = "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.91s (kiem_da_2_dot3.rs, debug)"
+ghi = "lệch 2.63e-9 (Antonia), 4.3e-9 (vai), 8.5e-9 (háng)"
+bang_k_cau = "upper_arm.L 1 ô 1e-5 (tie); upper_arm.R φ=180° 2 ô 0.165 vs golden nhưng 0 ô vs Python-f32; thigh.L/R, vai/háng giả: 0"
+dinh = "vai giả 8 tư thế ≤ 2.9e-7 m; háng giả 8 tư thế ≤ 2.4e-7 m; Antonia 17 tư thế ≤ 4.3e-7 m"
+the_tich_vai = "V/V0−1 Rust vs Python: 3.3e-7/2.7e-7, −5.7e-7/−5.2e-7, 6.4e-7/5.2e-7, −5.0e-7/−4.6e-7, −2.5e-7/−3.6e-7 (30/60/90/120/150°); LBS thuần −3.4e-3…−4.7e-2"
+guong = "ống/vai/háng: gương x→−x: da lệch 0 (múi hoán 0↔2), bảng K cùng tập giá trị mỗi hàng φ<180° ≤ 1.6e-15"
+tep_kiem = "tests/kiem_da_2_dot3.rs + tests/kiem_dot3/{mod.rs,chay.rs,t_a.rs,t_b.rs,sinh_f32.py,f32chain.npz} (agent kiểm đợt 3; không sửa file nào khác)"

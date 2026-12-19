@@ -1,0 +1,21 @@
+id = "DA-3.8"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-do-da --no-fail-fast  (chạy từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot2 -- --nocapture"
+
+[so_do]
+test_kiem_doc_lap = "test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.35s (kiem_da_3_dot2.rs)"
+tep_kiem = "tests/kiem_dot2/bvh_xuyen.rs"
+vang_tat = "30 nhóm: danh sách cặp lúc nghỉ + lúc mới (chỉ số toàn cục) + số xuyên thêm trùng 100 %"
+vet_can = "7 soup ngẫu nhiên (kể cả đồng phẳng/chạm biên/thoái hoá), 2265 cặp: cap_tu_xuyen = vét cạn Moller-Trumbore tự viết"
+toan_than = "Antonia 71 980 tam giác, 3 lần lấy nhỏ nhất: RELEASE 18.8-20.0 ms/tư thế (<= 50 ms đạt); debug 281-297 ms (chỉ chạy debug thì không đạt 50 ms, kế hoạch ghi --release)"
+ong_gap_90 = "số cặp xuyên: 51 = quy ước Python (cặp KHÔNG chung đỉnh, f64, eps 1e-9; vét cạn = cap_tu_xuyen = hàm crate không loại sớm; ổn định với eps 1e-15..1e-7); 53 = hằng gia.rs (do hàm cat của test tác giả chia det thay vì nhân 1/a, hoặc đếm cả cặp chung đỉnh); 44 = dựng toạ độ f64 thuần hoặc eps >= 1e-6; 56 (ghi ở 02_da.md/DA-3.1): KHÔNG tái hiện được ở biến thể nào tôi thử. Nghỉ = 0 ở mọi biến thể"
+file = "xuyen.rs 103 dòng, hàm dài nhất 18 dòng"
+
+ly_do = "Đáp án trùng 100 %, trùng vét cạn tự viết, đạt tốc độ ở chế độ release. Phép thử khớp quy ước Python/02_da.md (không chung đỉnh) cho 51, không phải 56. Luật: file < 300 dòng, hàm < 100 dòng, không unsafe, không todo!/unimplemented! trong phần mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "gia::ONG_GAP_90_XUYEN = 53 không bằng cap_tu_xuyen (51) và không bằng 56 ghi ở 02_da.md: hằng nhạy phép thử, nên đổi thành 51 (hoặc bỏ hằng, ghi rõ phép thử) để mục tiêu ống giả đếm đúng của DA-3.8 so được.",
+  "xuyen_them bão hoà về 0 (Python giữ số âm) — đã ghi chú, đáp án không có ô âm.",
+]

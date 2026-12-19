@@ -1,0 +1,32 @@
+id = "XUAT-2.11"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+chat_luong = """Không đổi file; 6 test đạt, khứ hồi dư ngưỡng 26 lần, ghi người thật debug 139–147 ms (≤ 300), cổng 3/3 ĐẠT. Cảnh báo cỡ tests/bo_glb.rs 259 dòng như vòng 1."""
+lenh = [
+  "sha256sum xuong/vang/xuat/_cu_2026-12-10/* xuong/vang/xuat/nguoi_k8.glb nguoi_phu.glb; stat mtime 9 ca khác",
+  "OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC='D:\\single-person-v4' XUONG_VANG=<scratchpad>/kiem_dot3/vang_moi python xuong/vang_py/sinh_xuat.py   (mọi 11 ca, vào thư mục TẠM)",
+  "python tự viết: so từng mảng npz (dtype, shape, tobytes; bỏ _mo_ta) và byte GLB: bản TẠM vs xuong/vang/xuat",
+  "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh test --offline -p xuong-xuat --test bo_glb -- --nocapture",
+  "XUONG_VANG_BAT_BUOC=1 bash cargo_xh.sh run --offline -p xuong-kiem -- cong --mien xuat --muc XUAT-2.11",
+]
+ly_do = """Điều kiện golden: (a) thư mục cũ xuat/_cu_2026-12-10/ đủ 5 file (KHOA.md, nguoi_k8.glb/.npz, nguoi_phu.glb/.npz); sha256 glb cũ nguoi_k8 4e3beb80edf4ab1ce61a2892921d14deed3099a51484dcde040cfa4c03247efe, nguoi_phu e1d43b6a4aac71fddc05db7323e091007565df94e2ec90e7b874189740ed4abf khớp tiền tố ghi trong KHOA.md mục 'Sinh lại 2026-12-11' (4e3beb80…, e1d43b6a…); sha256 glb mới nguoi_k8 0ea877f8978c0b81…ca315 và nguoi_phu 4867535c7b3cb5d1…daebc khớp ĐỦ 64 ký tự với KHOA.md, tiền tố npz mới 5a9f3ce9…/9ab4d476… khớp file thật. (b) 9 ca còn lại (gia + 8 ng_*) mtime 2026-12-10 14:16, chưa bị đụng. (c) Tự sinh lại CẢ 11 ca vào thư mục TẠM (XUONG_VANG=kiem_dot3/vang_moi, 7,5 s, 35,660 MB): mọi mảng npz trùng bit (dtype, shape, byte; bỏ _mo_ta) và GLB trùng byte cả 11 ca: TONG_KHAC 0; riêng nguoi_k8/nguoi_phu cũng trùng khi sinh riêng hai ca (0ea877f8…, 4867535c…).
+Test bo_glb: 'test result: ok. 6 passed; 0 failed'. (1) Khứ hồi ≤ 0,05 mm: lớn nhất 0.00193 mm (ng_g1_b300_k4, Thua và Dac); nguoi_k8 0.00067, nguoi_phu 0.00067. (2) Thống kê trùng Python (trừ co_tep): truong_lech=0 cả 11 ca, cat_lech lớn nhất 1.22e-8; cau_truc_*=0 cả 11 ca. (3) Python doc_glb đọc bản Dac: cổng 'XUAT-2.11 [python_doc] doc_dac_py_lech_mm 0.00048 ≤ 0.05 ĐẠT' (3.83 s) - nay có cổng tự động (vòng 1 từng ghi chưa có). (4) Người thật 36030 đỉnh: ghi_ms_nguoi_k8 139.4, ghi_ms_nguoi_phu 146.7 (trung vị 7 lần, debug) ≤ 300; cổng 'XUAT-2.11 [ghi_ms] 13.9 ≤ 300 ĐẠT'. Cổng: 'Tổng 3 cổng: 3 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY'. Quyết định 'trùng Python HIỆN TẠI': ĐÃ xác nhận (golden = đầu ra Python hiện tại, trùng bit 11/11 ca), không còn là 'chỉ trùng Python lúc sinh golden'."""
+loi_chan = []
+loi_khong_chan = [
+  "tests/bo_glb.rs 259 dòng > 200 (cảnh báo xuong-kiem co, chưa chặn) - như vòng 1.",
+]
+ghi_chu = [
+  "Vòng 1 sao lưu ở kiem_dot3/XUAT-2.11_vong1.toml.bak; số release vòng 1 (9,1 ms) không đo lại ở vòng 2.",
+]
+
+[so_do]
+cargo_test = "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+khu_hoi_lon_nhat_mm = "0.00193 (ng_g1_b300_k4, Thua và Dac)"
+khu_hoi_nguoi_that_mm = "nguoi_k8 0.00067; nguoi_phu 0.00067"
+thong_ke_truong_lech = "0 cả 11 ca (cat_lech max 1.22e-8)"
+cau_truc_json_dac = "0 cả 11 ca"
+ghi_ms_nguoi_that_debug = "nguoi_k8 139.4; nguoi_phu 146.7 (trung vị 7 lần, 36030 đỉnh)"
+cong_xuat_2_11 = "ĐẠT 3/3: mã thoát 0; ghi_ms 13.9 ≤ 300; doc_dac_py_lech_mm 0.00048 ≤ 0.05"
+golden_vs_python_hien_tai = "trùng bit 11/11 ca"

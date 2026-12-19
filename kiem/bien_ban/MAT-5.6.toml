@@ -1,0 +1,639 @@
+id = "MAT-5.6"
+vong = 11
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (moi.rs 206 (mã sản xuất 177), moi_nut.rs 58, MỚI moi_khep_hop.rs 62 dòng (<= 300); hàm dài nhất moi::dung_moi 61, moi_khep_hop::sua_khep_hop 34 (<= 100); 0 unsafe/todo!/unwrap/expect ở mã sản xuất (quét tự viết: unwrap trong moi.rs chỉ ở khối #[cfg(test)] từ dòng 178); lib.rs xuong-mat-vung chỉ mod + pub use; moi_khep_hop nạp bằng #[path] trong moi.rs (cùng phong cách mi.rs/moi_*); không chỉ số đỉnh riêng nhân vật; luật chung: p·c, f·c, p·f, p·f·c theo hệ số khép K của nguồn, không theo đỉnh cụ thể.)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot19 (ban chep 2026-12-12 13:00; scratchpad/kiem_dot19b/ws)"
+ghi_chu = '''
+ĐẠT vòng 11 (đợt 19; vòng 10 ở [vong_10]). CHẤM LẠI vì lời tác giả: ba nguồn khép môi (Press, Funnel ngoài lỗ phễu, Close x em(jaw)) gộp theo phép hợp 1 - (1-p)(1-f)(1-c) bằng hình sửa tích (-p·c, -f·c, -p·f, +p·f·c; moi_khep_hop.rs mới), tổng khép <= K. Mã đo riêng kiem18_close.rs (BoTron, cấu hình THẬT VungHam + VungMoi, có răng/lưỡi) — thêm biến môi trường NN (số điểm), SEED (hạt), FUN (Funnel mỗi k điểm), SC (co giãn đầu quanh tâm, thêm vào kiem12_lib.inc); chạy lại cùng mã trên bản chép đợt 18 để so.
+(1) MẪU NGẪU NHIÊN HẠT KHÁC, NHIỀU ĐIỂM HƠN (lời tác giả: 33 -> 0 ở 320 điểm): k18_ngau và k18_ngau_cu với NN = 1200, hạt 1311768467463790320 (khác hạt đợt 18 0xA0761D6478BD642F), 1/4 jaw = 0, 1/4 jaw < 0,1, 1/3 có Press, 1/5 có Funnel (240 ca): môi–môi THÊM > 0,1 mm: 0 ca (sâu nhất 0,000); nghĩa mới 0, nghĩa cũ (C thô, tắt đổi biến) 0, không Close 0. Biến thể Funnel dày: FUN = 2 (600 ca Funnel), hạt 99991, 1200 điểm: mới 0 / cũ 0 / không-Close 0. Co giãn đầu: x0,8 (400 điểm, 80 Funnel) 0/0/0; x1,25 (400 điểm) 0/0/0. TÁI LẬP ĐÚNG SỐ ĐỢT 18 ở bản chép đợt 18 (hạt mặc định, 320 điểm, 64 Funnel): mới 33 (sâu 1,412) / cũ 9 (0,946) / không-Close 3 (0,929); nay cùng hạt ở bản mới: 0/0/0 => mã đo có sức phát hiện, lời tác giả đúng.
+(2) TEST TÁC GIẢ funnel_close_that (3 passed, chạy lại): lưới Funnel x Close 0/120 ô hỏng, Press x Funnel 0/96, ngẫu nhiên 320: mới 0 / cũ 0 / không-Close 0. moi_that 7 passed, moi_xuyen_that 4 passed, lat_moi_that 1 passed, lib 60 passed.
+(3) LƯỚI DÀY qua BoTron (k18_luoi, 1180 ca + lưới khe): môi–môi THÊM > 0,1: 0 ca ở cả 5 nhóm (chéo 58, dưới chéo 209, trên chéo 931, jaw=0 20, jaw (0;0,1] 838). Khe Close (C=1, jaw >= 0,05) 0,360 mm (<= 0,5), đường chéo C=jaw <= 0,474 mm; Press 0,289 / 0,260 (<= 0,3; moi_that, khe theo cột 1 mm, 0/12 cột bỏ). Từng dòng KHE của 36 mức jaw GIỐNG HỆT đợt 18 (diff 0 dòng); khe Close phim trên đường chéo jaw = Close (kiem18_nuong, |khe − nghỉ| ở jaw 0,25/0,5/0,75/1) 0,034/0,036/0,013/0,035 mm (0,192 ở jaw 0,05): y hệt đợt 18 (0,013–0,036).
+(4) C1 / giãn / lật: k18_muot GIỐNG HỆT đợt 18 từng dòng (dốc max 49–63 mm/đv; tỉ số nhảy như cũ; C1 ở các điểm kẹp, jaw=0 Close quét: 0); công thức C_hd lệch f64 1,53e-7. Giãn ngẫu nhiên max 3,642x (<= 5x có jaw); 0 ca > 5x có jaw; 0 ca > 2x ở jaw = 0. Lật núm môi đơn (lat_moi_that): 0 ở mọi núm trừ Roll (RollLower lật 177 / gập 14, RollUpper 52 / 4: đúng số đợt 18, do cuộn quanh mép theo thiết kế). Núm đơn giãn > 2x còn: RollLower 2,072x, RollUpper 2,375x, UpperUp/LowerDown 2,441x (như đợt 18). Roll giảm diện tích môi đỏ 68,66 % (>= 60).
+(5) BẤT BIẾN CỠ ĐẦU (mới ghi): x1,25: khe Close C=1 0,440 mm (<= 0,5), chéo 0,574; 0 xuyên môi–môi. x0,8: 0 xuyên môi–môi nhưng khe Close C=1 = 2,061 mm và chéo 2,190 mm (> 0,5) — SỐ Y HỆT Ở BẢN CHÉP ĐỢT 18 (đã đo cùng thủ thuật co giãn), nên KHÔNG phải hồi quy của đợt 19; có thể do hằng mm tuyệt đối trong dựng môi hoặc do thủ thuật co giãn của tôi (chỉ co đỉnh + lệch khớp) — ghi để điều phối quyết có chấm khe theo cỡ đầu không.
+(6) RĂNG/LƯỠI–DA MÔI: ngoài lời 5.6 (chưa chốt 'hàm–môi có gồm răng/lưỡi'): 122/1200 ca (10,2 %, sâu tối đa như cũ) khi Close x jaw; đợt 18 33/320 (10,3 %) => tỉ lệ KHÔNG đổi; không phải do hợp khép.
+(7) ĐỔI VÙNG HÀM (A+B) tới môi: các số trên đo ở cấu hình CÓ hàm mới (VungHam trong BoTron) nên đã bao hàm; 0 xuyên môi–môi, khe, C1 không xấu đi. PP viseme: xem MAT-8.3. Thời gian dựng vùng môi (ca.ms_dung trong test) 2,7–3,2 s khi máy tải 100% (bản chép đợt 18 đo cùng điều kiện 2,1 s; số ghi vòng 9 là 170–210 ms): so sánh không sạch, ghi để tác giả đo lại lúc máy rảnh. Hình sửa vùng môi 39 (bản chép đợt 18 in 43, tác giả nói 31 -> 39).
+'''
+tieu_chi = '''
+04_mat.md MAT-5.6 (vòng 9): 0 xuyên THÊM sâu > 0,1 mm ở mọi w cho núm đơn, Close × jaw, Press × jaw, Press × Close; khe Close ≤ 0,5 (Close=1, jawOpen ≥ 0,05), Press ≤ 0,3; Roll ≥ 60 %; xuyên vùng môi chấm TUYỆT ĐỐI trên lưới đã gỡ (quyết định 2026-12-11).
+'''
+ly_do = '''
+ĐẠT: 0 xuyên môi–môi THÊM > 0,1 mm ở 1200 + 1200 + 800 điểm ngẫu nhiên hạt khác (kể cả 600 ca Funnel, x0,8, x1,25) cho cả nghĩa mới/cũ/không Close; tái lập 33/9/3 ở bản đợt 18 -> 0/0/0; lưới dày 0 ca; khe Close 0,360 / chéo <= 0,474 (<= 0,5); Press 0,289/0,260 (<= 0,3); Roll 68,66 % (>= 60); C1 và giãn không tệ hơn đợt 18. Tồn mới ghi: khe Close ở đầu x0,8 2,06 mm (y hệt đợt 18, ngoài lời).
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Răng/lưỡi xuyên da môi khi Close x jaw: 122/1200 ca (10,2 %; đợt 18 10,3 %), ngoài lời, chờ điều phối trả lời 'hàm–môi có gồm răng/lưỡi không'.''',
+  '''Khe Close ở đầu co x0,8 = 2,06 mm (> 0,5) dù x1,25 chỉ 0,44; số y hệt đợt 18: tìm hằng mm tuyệt đối trong dựng môi (hoặc xác nhận do thủ thuật co giãn).''',
+  '''Dựng vùng môi 2,7–3,2 s (máy tải; số vòng 9: 170–210 ms): đo lại lúc máy rảnh.''',
+]
+diem_cho_nguoi_dung = [
+  '''Có chấm bất biến cỡ đầu cho khe Close (x0,8 2,06 mm) và răng/lưỡi–môi vào lời 5.6 không? (hiện ngoài lời; Funnel x Close đã hết.)''',
+]
+lenh = '''Bản chép 2026-12-12 13:00 (scratchpad/kiem_dot19b/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot19b/b (kb.exe, lệnh bam = băm toàn RaVung) + b18 (cùng mã trên bản chép đợt 18), xuong-mat-vung/tests/kiem18_close.rs (thêm env NN/SEED/FUN) + kiem12_lib.inc (thêm env SC co giãn đầu), xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, xuong-mat-song/tests/kiem16_viseme.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot19b/tgt_t (kb: tgt_b; b18: tgt_b18); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; máy 100% CPU do nhóm test B chạy song song nên số ms/s chỉ tham khảo.'''
+bao_cao_chi_tiet = "ke_hoach/bao_cao/mat_dot19_moi_mi.md; scratchpad/kiem_dot19b/ (log *.log); test_dot19/KET_QUA_A.md"
+
+[vong_10]
+id = "MAT-5.6"
+vong = 10
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (tron_doi.rs 131 dòng, tron_bo.rs 247 (<= 300), hàm dài nhất tron_bo::moi 36; 0 unsafe/todo!/unwrap/expect ở mã sản xuất (unwrap chỉ ở tron_bo_thu/nuong_thu = file test); không chỉ số đỉnh riêng nhân vật; công thức chỉ theo (C, jaw, j0): luật chung; lib.rs chỉ mod + pub use)'''
+ngay = "2026-12-12"
+nguoi_kiem = "dot18 (ban chep 2026-12-12 10:23; scratchpad/kiem_dot18/ws)"
+ghi_chu = '''
+ĐỔI ĐỊNH NGHĨA mouthClose sang quy ước ARKit (2026-12-12, điều phối quyết): rig PHIM đổi biến đầu vào trong BoTron (xuong-mat/src/tron_doi.rs, tron_bo.rs): C_hd = s(clamp(C/ĵ, 0, 1)), s(x) = 2x − x², ĵ = √(j0² + (1 − j0²)·jaw²), j0 = 0,05; bật mặc định (BoTron::dat_doi_bien(&[]) tắt). 
+ĐẠT vòng 10 (đợt 18; vòng 9 ĐẠT ở [vong_9]), CHẤM LẠI theo nghĩa mới của Close. Mã đo riêng kiem18_close.rs + kiem18_rang.rs (bộ đếm kiem12_lib.inc/kiem12_ctx.inc, cấu hình THẬT VungHam + VungMoi, có răng/lưỡi), mọi điểm QUA BoTron.
+(a) CÔNG THỨC: f64 của tôi so f32 của tác giả lệch 1,53e-7 (lưới 1001²); BoTron vs tron(C_hd) lệch 2,4e-7 m (đúng); C = 0 -> 0, C >= ĵ -> đúng 1 (bit); đường chéo C = jaw: C_hd 0,01 -> 0,354, 0,025 -> 0,695, 0,05 -> 0,915, 0,1 -> 0,989, >= 0,3 -> 0,9998+ (C = jaw KHÔNG kẹp đúng 1 vì ĵ > jaw nhưng gần 1). Độ dốc max d(C_hd)/dC = 40 tại (0, 0); d/djaw 4,99. C1 tại điểm kẹp x = 1: đạo hàm trái ∝ h (h 1e-3/1e-4/1e-5: 0,29/0,029/0,0029 ở jaw 0,03), phải 0 -> C1 (s'(1) = 0). Quét mịn (kiem18_close k18_muot, kiem18_rang k18_c1): độ nhảy đạo hàm giảm đúng theo dt ở điểm kẹp (jaw 0,05: dt 0,004/0,002/0,001 -> 3,23/1,71/0,87); các số 'tỉ số 2n/n = 2,00' là nhiễu f32 và giống HỆT bản tắt đổi biến (THÔ jaw quét Close 1: nhảy 7,153 tại t 0,0166, y hệt) -> đổi biến không thêm gãy nào.
+(b) LƯỚI DÀY QUA BoTron (jaw 0..0,1 bước 0,0025 + 0,15..1 bước 0,05; C 0,05..1 bước 0,05; 1180 ca, + lưới khe 3 nhóm chéo/dưới chéo/trên chéo + jaw 0,0..0,1 từng 0,0025): môi–môi THÊM sâu > 0,1 mm: 0 ca ở mọi nhóm (chéo C = jaw 58 ca; dưới chéo C < jaw 209 ca; trên chéo C > jaw 931 ca; jaw = 0 20 ca; jaw (0, 0,1] 838 ca). Khe Close (lời: Close = 1 với jaw >= 0,05): 0,360 mm (<= 0,5; jaw 0,05 -> 0,316); đường chéo jaw = Close >= 0,05: tối đa 0,474 mm. jaw 0,0..0,0475 Close < ĵ có khe lớn hơn (jaw 0,03, C 0,03: 0,940 mm) - lời không đòi ở jaw < 0,05. Mốc jaw = 0: khe nghỉ 1,108, dời so jaw 0,0000 mm ở mọi C. Giãn max 3,733x (có jaw, <= 5x), jaw (0, 0,1]: 1,347x. Press/Roll/Funnel/Pucker/Left/Right/Shrug (do_mat): Press 0,289/0,260 (<= 0,3), Roll 68,7/71,1 % (>= 60), Funnel 40,87 mm² (>= 40), 0 cặp lưới nghỉ.
+(c) CÁC TEST CỦA xuong-mat-vung ĐO QUA tron THÔ (nghĩa cũ): lập luận 'C_hd ∈ [0,1] ⊂ miền cũ' ĐÚNG về giá trị, nhưng KHÔNG che hết: test cũ dùng lưới rời (13 mức Close cố định; C_hd cách mức gần nhất tới 0,072) nên điểm trung gian do đổi biến sinh ra chưa được lấy mẫu -> tôi đo dày qua BoTron (mục b) thì 0 ca môi–môi; và test cũ không có tổ hợp NGẪU NHIÊN Funnel × Close × jaw × Press (mục d) -> chỗ này bị che.
+(d) NGẪU NHIÊN 320 điểm qua BoTron (1/4 jaw = 0, 1/4 jaw < 0,1, 1/3 có Press, 1/5 có Funnel; kiem18_close k18_ngau + k18_ngau_cu): môi–môi THÊM > 0,1 mm: MỚI 33 ca (sâu 1,412 mm) / CŨ (tắt đổi biến, C thô, cùng mẫu) 9 ca (0,946) / KHÔNG Close 3 ca (0,929); toàn bộ ca hỏng đều có mouthFunnel (33/64 ca có Funnel; 0/256 ca không Funnel, kể cả Press). => đổi biến làm Funnel × Close (× jaw/Press) xuyên NHIỀU HƠN 9 -> 33 và sâu hơn (0,95 -> 1,41), vì C_hd >= C (s(x) >= x, ĵ <= 1). Tổ hợp này KHÔNG nằm trong danh sách chấm 5.6 (Close × jaw, Press × jaw, Press × Close; đợt 17 đã ghi 'Funnel × Roll ở jawOpen >= 0,3 chỉ in') -> không chặn đạt, ghi TỒN MỚI.
+(e) RĂNG/LƯỠI xuyên da môi THÊM (cấu hình app, ngoài lời - câu điều phối đợt 17 về 'hàm–môi' có gồm răng/lưỡi không): lưới Close x jaw (1180 ca): THÔ 62 ca (sâu 2,647 mm ở jaw 0,95, C 0,80) -> BoTron 108 ca (sâu 2,587 ở jaw 0,95, C 0,55); jaw một mình so nghỉ 0,000. Tức đổi biến mở rộng vùng răng xuyên (C nhỏ cũng khép nhiều).
+(f) Không hồi quy (do_mat/lượt test chung): moi_that + kiem15_c + gỡ cài: gỡ cặp môi cài 143 -> 0 (dời max 0,489 mm); Close biên độ 0,3601; Press 0,289/0,260; Roll 68,66/71,06 %; Funnel 40,87; ro ngoài vùng 0,0001 mm; lệch gương 0.
+'''
+tieu_chi = '''
+04_mat.md MAT-5.6 (vòng 9): 0 xuyên THÊM sâu > 0,1 mm ở mọi w cho núm đơn, Close × jaw, Press × jaw, Press × Close; khe Close ≤ 0,5 (Close=1, jawOpen ≥ 0,05), Press ≤ 0,3; Roll ≥ 60 %; xuyên vùng môi chấm TUYỆT ĐỐI trên lưới đã gỡ (quyết định 2026-12-11).
+'''
+ly_do = '''
+ĐẠT: 0 xuyên môi–môi THÊM trên lưới dày qua BoTron (1180 ca + 2132 ca ở lưới khe 7 nhóm); khe Close 0,360 / chéo <= 0,474 (<= 0,5); Press 0,289/0,260 (<= 0,3); Roll >= 68,7 %; C1 tại điểm kẹp. TỒN mới ngoài lời: Funnel x Close ngẫu nhiên 33/320 ca (cũ 9), răng/lưỡi-da 108 ca (cũ 62).
+'''
+diem_chan = []
+diem_nen_sua = [
+  '''Funnel × Close (× jaw/Press): 33/64 ca ngẫu nhiên có Funnel xuyên môi–môi > 0,1 mm (sâu 1,412), cũ 9: nên ép Funnel theo C_hd hoặc thêm hình sửa phối hợp Funnel×Close; ngoài lời 5.6 nên không chặn.''',
+  '''Răng/lưỡi xuyên da môi khi Close × jaw: 108 ca (sâu 2,587 mm) qua BoTron so 62 ca thô; ngoài lời (chờ điều phối trả lời 'hàm–môi có gồm răng/lưỡi không').''',
+]
+diem_cho_nguoi_dung = [
+  '''Có đưa tổ hợp Funnel × Close × jaw và răng/lưỡi–môi vào lời 5.6/5.7 không? (hiện ngoài lời; sau đổi biến Close xấu đi 9 -> 33 và 62 -> 108 ca)''',
+]
+lenh = '''Bản chép 2026-12-12 10:23 (scratchpad/kiem_dot18/ws = xuong/crates hiện tại; mã đo riêng: kiem_dot18/b (kb.exe + cmd_c.rs), xuong-mat-vung/tests/kiem18_close.rs + kiem18_rang.rs, xuong-mat-khop/tests/kiem18_nuong.rs + kiem18_phoi.rs + kiem18_thap.rs, đều chỉ ở bản chép); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt (kb: kiem_dot18/tgt_b); XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; không --workspace, không cargo clean; lượt test chung scratchpad/test_dot18.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot18/a_ct.log, a_luoi.log, a_muot.log, a_rang.log, b_ngau.log, f_ngaucu.log; test_dot18/do_mat.log"
+
+[vong_9]
+id = "MAT-5.6"
+vong = 9
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = '''dat (file go_cai*.rs ≤ 173 dòng, hàm ≤ 100, 0 unwrap/expect ngoài test; vài vết unwrap ở gia.rs/vung_gia.rs là mã dựng giả)'''
+ngay = "2026-12-11"
+nguoi_kiem = "dot15 (ban chep 2026-12-11 23:05; scratchpad/kiem_dot15/ws)"
+ghi_chu = '''
+ĐẠT vòng 9 (đợt 15), sau quyết định người dùng 2026-12-11 "Cho code tự gỡ (Recommended)". GỠ CÀI (đo bằng bộ đếm riêng cap_cat, không dùng do_cat/lõi tác giả): cặp cắt vùng môi 143 → 0 (có nhãn trên×dưới 133 → 0; > 0,1 mm: 78 → 0; sâu nhất 0,524 → 0,000 mm); dời max 0,4886 mm, p95 0,3782, trung vị 0,108, 328 đỉnh; đỉnh dời NGOÀI vùng môi 0; đối xứng lệch delta 0,0 m; tam giác da lật 0 (pháp tuyến xoay tối đa 34°); cặp mới với răng/lưỡi 0 → 0; gọi lần hai: 0 cặp, delta max 0,0 m (43 ms); luật chung: go_cai*.rs không tên nhân vật, không chỉ số đỉnh (tham số theo rộng miệng, mốc từ khớp). unwrap chỉ trong test. XUYÊN trên lưới đã gỡ, cấu hình CÓ RĂNG, TUYỆT ĐỐI (K15_TUYET=1, bỏ cả mốc jawOpen-một-mình): 0 cặp sâu > 0,1 mm (mọi cặp: 0) ở: 26 núm đơn × 21 mức w (0,037…1); 14 núm môi × 200 mức w nhỏ (0,002–1); Close × jaw (13 664 ca: 61 jaw × 28 Close × Press 0–2 bên; Close 200 mức × jaw 0,05/0,3/0,6/1: 0); Press × jaw (jaw 0 … 1, gồm 0,001–0,03, Press 0,25–1, có/không Close 1 hoặc 0,5): 0; Press × Close: 0. Tổ hợp ngẫu nhiên (chỉ in): 4000 ca, 1–8 núm môi: 3–49 ca/nhóm có cặp (sâu nhất 1,76 mm; ALL14 w=1 116 cặp, 1,515 mm; w=0,75: 10 cặp, 0,593; w ≤ 0,5: 0). KHE: Close=1, jaw 0,05…1: 0,316–0,360 mm (≤ 0,5); phép đo nội suy mặt (7 mẫu/tam giác): 0,462–0,492 mm (còn dưới 0,5, biên 1,6 %: mỏng). Press L 0,289 / R 0,260 mm (≤ 0,3; mặt nội suy 0,246/0,194: bền; cùng một cách đo hai bên). Press × jaw ≥ 0,01 khe tăng (0,52 mm ở jaw 0,01; chỉ báo, lời chấm Press ở jaw 0). Roll diện tích môi đỏ giảm: dưới 70,2 %, trên 64,1 % (≥ 60). Funnel lỗ miệng 40,9 mm² (≥ 40, biên 2 %), rộng/cao 1,29; Pucker khoé vào 7,36 mm (≥ 6). Đối chiếu tác giả: khe Close 0,360, Press 0,289/0,260 trùng khớp.
+Xác nhận lại đợt 16 (không vòng mới; pheu theo độ cao): gỡ cài 143 → 0 (dời max 0,4886 mm, 0 lật, 0 cặp răng/lưỡi; lần hai 0). Xuyên TUYỆT ĐỐI (K15_TUYET=1) 0 cặp: 26 núm đơn × 21 mức; 14 núm môi × 200 mức nhỏ; Close × jaw × Press 13 664 ca; Close 200 mức × jaw 0,05/0,3/0,6/1; Press × jaw (cả jaw 0,001–0,03, có/không Close); jawLeft/Right/Forward 400 mức. Khe: Close = 1 jaw 0,05…1: 0,316–0,360 mm (≤ 0,5; mặt nội suy 0,462–0,492), Press L 0,289 / R 0,260 (≤ 0,3). Funnel lỗ miệng 40,9 mm² (≥ 40; tác giả 40,87), rộng/cao 1,29 (≤ 1,5); Pucker khoé vào 7,36 mm; Roll diện tích giảm 70,2 / 64,1 % (phép môi nhìn thấy lúc nghỉ), 68,66 / 71,06 % (BoDo). Funnel một mình w 0,01…1 × jaw 0/1: 0 cặp, 0 lật thêm so riêng jawOpen; Funnel × Pucker 96 ca 0 cặp; Funnel × RollLower/Upper: 14/4 trong 96 ca có cặp (sâu 1,478/0,508 mm) nhưng chỉ khi jaw ≥ 0,3 và Roll ≥ 0,75 (đa phần là Roll × jawOpen, kể cả Funnel 0,1; số đúng bằng bản đợt 15 trước khi đổi pheu → không hồi quy; tổ hợp ngoài danh sách chấm, chỉ in). Roll gập cục bộ (lat_moi_that của tác giả): RollLower 14, RollUpper 4 tam giác ở w ≥ 0,85/1 (lật so nghỉ 177/52 là do cuộn quanh mép theo thiết kế); lời 5.6 KHÔNG cấm lật/gập của Roll → NÊN SỬA, không chặn; lệch gương Shrug Lower/Upper 0,021/0,028 mm (Funnel/Pucker 9,7e-5).
+Xác nhận lại đợt 17 (không vòng mới): moi_that 7 passed; kiem15_c 5 passed (C1 lân cận <= 2,43, giống đợt 16); kiem15_go 1 passed (gỡ cài); kiem16_f 1 passed (Funnel x Pucker/Roll); lat_moi_that 1 passed. Số (do_mat + log riêng): khe Close 0,360 mm (<= 0,5), Press 0,289 / 0,260 (<= 0,3), Funnel 40,87 mm², Roll 68,66 / 71,06 % (BoDo; >= 60), xuyên tuyệt đối 0 cặp ở núm đơn, Close x jaw x Press (13 664 ca), jawOpen một mình; k12_ngau_nhien (tổ hợp ngẫu nhiên ngoài danh sách, chỉ in) giống hệt đợt 16.
+'''
+tieu_chi = '''
+04_mat.md MAT-5.6 (vòng 9): 0 xuyên THÊM sâu > 0,1 mm ở mọi w cho núm đơn, Close × jaw, Press × jaw, Press × Close; khe Close ≤ 0,5 (Close=1, jawOpen ≥ 0,05), Press ≤ 0,3; Roll ≥ 60 %; xuyên vùng môi chấm TUYỆT ĐỐI trên lưới đã gỡ (quyết định 2026-12-11).
+'''
+ly_do = '''
+ĐẠT. Lõi gỡ cài (go_cai*.rs) tự đếm bằng bộ riêng: 143 → 0 cặp, dời ≤ 0,49 mm, 0 lật, đối xứng, 0 cặp mới với răng/lưỡi, lần hai delta 0. Mọi lưới quét xuyên đều 0 (đợt 12 từng 28/328 ô hỏng, 0,895 mm Press × jaw, 0,521 mm Roll w nhỏ). Giới hạn đã biết (không chấm): 14 núm môi cùng w = 1 tự xuyên ~1,5 mm.
+'''
+diem_chan = [
+]
+diem_nen_sua = [
+  '''Khe Close nội suy mặt 0,492 và Funnel 40,9 mm² sát ngưỡng: ghi biên mỏng.''',
+]
+diem_cho_nguoi_dung = []
+lenh = '''Bản chép 2026-12-11 23:05 (scratchpad/kiem_dot15/ws trên nền ws đợt 14 + crate xuong-mat* hiện tại); CARGO_TARGET_DIR=scratchpad/kiem_dot15/tgt; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten> -- --nocapture. Mã đo riêng: xuong-mat-vung/tests/kiem15_go.rs (gỡ cài), kiem15_c.rs (C1, giãn, khe), kiem12_a.rs/kiem12_b.rs (bộ đếm cặp cap_cat riêng, K15_TUYET=1 = tuyệt đối), kiem13_ma.rs (má); log scratchpad/kiem_dot15/*.log.'''
+bao_cao_chi_tiet = "scratchpad/kiem_dot15/ (log *.log)"
+
+[vong_8]
+id = "MAT-5.6"
+vong = 8
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "dot12 (ban chep 2026-12-11 16:59; scratchpad/kiem_dot12/ws)"
+ghi_chu = """
+TRƯỢT vòng 8 (đợt 12). Mã đo riêng, bộ đếm cặp cắt tự viết (khớp bộ đếm tác giả ở 8 ca hỏng tới 3 chữ số). Điểm then chốt: tác giả đo vùng môi trên lưới KHÔNG có răng (nap_moi; góc hàm dự phòng 15 độ); cấu hình thật (có răng, như ham_that và bộ MAT-6.3; góc 23,258 độ) cho kết quả khác. Ở cấu hình thật lưới Close x jaw 8x41 có 28/328 ô hỏng (sâu nhất 0,329 mm; cặp ở khoé u = -0,78 và +0,87), không phải 0. Ngoài ra Press x jaw nhỏ và Roll/Up/Down ở w < 0,15 hỏng (xem ly_do). Các ý khác (Funnel, Pucker, Left/Right, Shrug, Up/Down, Press dẹt, Roll dưới, Close khe 0,191, Press 0,230/0,292 theo luật bỏ cột) tái lập ĐẠT.
+"""
+tieu_chi = """
+MAT-5.6 đúng lời hiện tại (04_mat.md dòng 131; quyết định 2026-12-11): 15 núm mouth* mỗi núm đạt ngưỡng; 0 xuyên môi trên-dưới > 0,1 mm THÊM so mốc (mốc = lưới nghỉ + jawOpen MỘT MÌNH cùng w); khe Press <= 0,3 mm, Close <= 0,5 mm (Close = 1, jawOpen >= 0,05), cột 1 mm, giữ luật bỏ cột R = 0,02 x rộng miệng; Roll giảm >= 60 % diện tích môi đỏ; ALL14 w=1 là giới hạn đã biết. Lời không giới hạn w; không nới ngưỡng.
+"""
+ly_do = """
+KẾT LUẬN VÒNG 8: TRƯỢT (một ý trượt thì mục trượt). Báo cáo đầy đủ: scratchpad/kiem_dot12/rep_a.md.
+
+CẤU HÌNH ĐO: tác giả dùng nap_moi (lưới không có tam giác răng/lưỡi trong nhóm) nên phan_rang không thấy răng và dung_ham rơi về góc dự phòng 15 độ. Cấu hình thật (như ham_that, bộ MAT-6.3) có răng, góc 23,258 độ. Người kiểm đo cả hai (K12_CU=1 là cấu hình tác giả); chấm theo cấu hình THẬT.
+
+TÁI LẬP (tác giả | cấu hình tác giả | cấu hình thật): lưới Close x jaw 8x41 "0 ô hỏng" | 0/328, sâu nhất 0,092 | 28/328 hỏng, sâu nhất 0,329 mm. Quét dày Close <= 0,090 | <= 0,090 | Close 0,3: 0,167; Close 0,6: 0,103. Khe Close=1 0,195 | 0,195-0,200 | 0,191-0,200 (đạt). Press 0,230/0,292 | giống | giống (CHỈ nhờ luật bỏ cột: giữ 1/12 cột; mọi cột 0,537/0,498; PressR w=0,5 0,331). 7 ca jaw+Close1+Press <= 0,063 | 0,065 | 0,060-0,065.
+
+VÙNG HỎNG BỊ DỜI RA NGOÀI LƯỚI CỦA TÁC GIẢ (cặp THÊM > 0,1 mm, mốc = nghỉ + jawOpen một mình), cấu hình thật:
+(1) Press x jaw nhỏ 0,001-0,03, Press L=R >= 0,5: xấu nhất jaw 0,0257 + Close 1 + Press L=R 0,964 = 0,895 mm, 48 cặp (cấu hình tác giả 0,679). Không Close: jaw 0,0075 + Press 1 = 0,383 mm, 29 cặp. 2118/13664 ca quét hỏng.
+(2) Roll/UpperUp/LowerDown ở w < 0,15: RollLower w 0,040 = 0,521 mm, 32 cặp; RollUpper 0,505; Up/Down 0,42-0,50. Tác giả chỉ quét w trong {0,25...1}.
+(3) Close x jaw trung gian: 28/328 ô, cặp ở khoé.
+(4) Tổ hợp ngẫu nhiên 1-4 núm môi (6000 ca): nhóm ngoài ALL14 có 161 ca hỏng, sâu nhất 1,018 mm (ví dụ RollLower 1 + ShrugUpper 0,68). Lời chỉ miễn ALL14 w=1. ALL14 w=1: 75 cặp, 1,405 mm (giới hạn đã biết); w=0,75: 1 cặp 0,100 mm (sát ngưỡng).
+Nguyên nhân suy từ code/số đo: vành cài chỉ dựng cho jawOpen; mọi chuyển động tương đối khác của hai môi làm 134 cặp cài răng lược của lưới nghỉ trượt sang tam giác kề thành cặp "mới".
+
+CÁC Ý ĐẠT (mã riêng): Close khe 0,191 mm (cột 1 mm, giữ 5/25 cột); Funnel 50,6 mm2, rộng/cao 1,41; Pucker 7,36 mm; Left/Right 5,98; Shrug 4,01; Up/Down 5,02; Press dẹt 1,06 mm; Roll dưới 66,9 %. Roll trên 60,4 % (59,7 % nếu không lọc "thấy lúc nghỉ") dư mỏng; số 67,90/65,38 của bộ đo `BoDo` của 7.2 khác (đợt 12 nhóm 7.2: z-buffer riêng ra Upper 52-53 %, nhạy định nghĩa môi đỏ).
+
+CHẤT LƯỢNG MÃ: đạt (moi.rs 224 dòng lớn nhất, hàm dài nhất 61 dòng, lib.rs chỉ doc + mod; không unsafe/todo!/unwrap/expect ngoài test; không chỉ số đỉnh riêng nhân vật; tên xương Rigify là quy ước rig).
+"""
+diem_chan = [
+  "Tiêu chuẩn \"0 xuyên thêm\" không đạt ở cấu hình thật: Close x jaw 28/328 ô (0,329 mm); Press x jaw nhỏ 0,895 mm; Roll/Up/Down w < 0,15 0,521 mm; tổ hợp ngẫu nhiên 1,018 mm.",
+  "Test của tác giả chạy trên lưới không răng (góc 15 độ) nên chứng minh không phải cấu hình thật.",
+]
+diem_nen_sua = [
+  "Đưa nap_ham (có răng) vào test môi; thêm lưới w nhỏ 0,002-0,15 và Press x jaw 0,001-0,03.",
+  "Tổng quát vành cài: áp cho mọi chuyển động tương đối của hai môi, không chỉ jawOpen.",
+  "Ép dẹt khoé của Close=1 (xem MAT-5.7): dải khoé dày 13,3 -> 5,9 mm.",
+]
+diem_cho_nguoi_dung = [
+  "Cấu hình chấm vùng môi: có răng (đề nghị) hay không răng?",
+  "\"0 xuyên\" của 5.6 áp ở mọi w hay chỉ lưới mốc {0,25; 0,5; 0,75; 1}?",
+  "Tổ hợp 2-4 núm ngẫu nhiên ngoài ALL14 có tính không?",
+]
+lenh = """
+Bản chép 2026-12-11 16:59 (scratchpad/kiem_dot12/ws); CARGO_TARGET_DIR=scratchpad/kiem_dot12/tgt_{a,b,c}; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten>. Mã đo riêng: xuong-mat-vung/tests/kiem12_*.rs (5.6, 5.7, 5.5), xuong-mat-xuong/tests/kiem12_b1.rs (4.1, 7.3), xuong-mat-khop/tests/kiem12_* và xuong-mat-nep/tests/kiem12_* (7.2, 9.2).
+"""
+bao_cao_chi_tiet = "scratchpad/kiem_dot12/rep_a.md"
+
+[vong_7]
+id = "MAT-5.6"
+vong = 7
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-11"
+ghi_chu = "Điểm trượt vòng 6 (Close=1 ở jawOpen không trùng mốc) ĐÃ SỬA ĐÚNG: Close=1 quét jawOpen 0 → 1 bước 0,025 và 12 giá trị trong (0; 0,06): 0 cặp xuyên mới ở mọi ca; khe 0,491–0,493 mm với jawOpen ≥ 0,05 (0,504 ở 0,049). Nhưng TRƯỢT ở điểm mới do soi theo yêu cầu: Close trung gian × jawOpen nhỏ — Close 0,5 / 0,75 với jawOpen 0,025–0,1 (7/164 ca trong lưới quét): 12–50 cặp xuyên MỚI > 0,1 mm, sâu 0,27–0,44 mm (jawOpen một mình ≤ 0,03 cũng đã tạo cặp, thuộc vùng hàm 5.7; nhưng ở jawOpen 0,05–0,1 jawOpen một mình sạch, chính Close 0,5–0,75 gây ra). Nếu chỉ chấm trên lưới mốc w ∈ {0,25; 0,5; 0,75; 1} thì ĐẠT (câu chờ quyết). Mọi số tác giả khác tái lập; 14 núm không phụ thuộc hàm: băm bit giống hệt vòng 6."
+ket_luan_khe = "dat_close_0_491_den_0_493_o_jaw_tu_0_05_press_0_230_0_292"
+ket_luan_xuyen_khong_mien = "truot_close_0_25_den_0_75_o_jaw_0_025_den_0_1"
+ket_luan_roll = "khong_do_lai_suy_ra_tu_bam_giong_vong_6_66_86_va_60_42"
+tieu_chi = "Như vòng 5/6 (quyết định người dùng 2026-12-10): khe Close <= 0,5, Press <= 0,3 theo cột 1 mm + luật bỏ cột R = 0,02 x rộng miệng; 0 cặp xuyên MỚI > 0,1 mm (cạnh–tam giác, không miễn) — lời không giới hạn w; Roll môi đỏ nhìn thấy lúc nghỉ >= 60 %; ALL14 w = 1 giới hạn đã biết. Lời 5.6 trong 04_mat.md KHÔNG ghi điều kiện jawOpen cho khe Close; các vòng trước và MAT-6.3 ('jawOpen=1+mouthClose=1') đo ở jawOpen = 1, và 04_mat.md ghi mouthClose = hình sửa phối hợp với jawOpen."
+
+ly_do = """
+KẾT LUẬN VÒNG 7: TRƯỢT ở một điểm hẹp (Close trung gian × jawOpen nhỏ); điểm trượt vòng 6 đã sửa đúng. Đo trên BẢN CHÉP crate chép đầu đợt 9 (scratchpad/kiem_dot9/ws) bằng mã kiem_dot9/d/src/kt56e.rs (sửa từ kt56d vòng 6; dùng hàm THẬT VungHam + VungMoi qua tron; bộ đếm cặp cạnh–tam giác và khe cột 1 mm của tôi, không dùng moi_do/moi_anh). `moi_that` 6/6 trên bản chép.
+
+(1) CLOSE = 1 QUÉT jawOpen (bước 0,025, không trùng lưới k/8 của tác giả; thêm 0,001; 0,0025; 0,005; 0,01; 0,0125; 0,02; 0,03; 0,04; 0,049; 0,05; 0,051; 0,06): 0 cặp xuyên MỚI (kiểu nhãn L và không nhãn D) ở mọi ca. Khe (luật bỏ cột): jaw 0 → 1,108 mm (= lưới nghỉ, Close một mình dời 0,00012 mm); jaw 0,001: 1,096; 0,01: 0,986; 0,025: 0,801; 0,04: 0,615; 0,049: 0,504; 0,05–1: 0,491–0,493 (lớn nhất 0,493; mọi cột không bỏ: 0,550–0,563). Tức khe giảm liên tục từ lưới nghỉ xuống 0,49 trong jaw 0 → 0,05 (K kích min(jaw/0,05; 1) × Close), không có điểm gãy. ĐÚNG số tác giả (0,491–0,493; 1,108).
+
+(2) CÂU 'Close=1 khi jawOpen=0 khe 1,108 mm': lời MAT-5.6 ('Close ≤ 0,5 mm giữ') không ghi điều kiện jawOpen. Chữ 'giữ' trỏ về tiêu chí các vòng 1–6, luôn đo ở jawOpen = 1 + Close = 1 (tieu_chi vòng 5/6); lời MAT-6.3 ghi 'jawOpen=1+mouthClose=1 khe môi ≤ 0,5 mm'; dòng mô tả 04_mat.md ghi mouthClose = hình sửa phối hợp với jawOpen (ARKit: Close chỉ có nghĩa khi hàm há). Ở jaw 0, 1,108 mm là chính khe của lưới nghỉ (không núm nào dời), Close không có việc phải làm. Kết luận theo lời: khe Close ĐẠT (0,493 ≤ 0,5) ở mọi jawOpen ≥ 0,05; ở jawOpen < 0,05 khe còn dốc xuống (0,504 → 1,108) — nếu lời hiểu 'Close = 1 ở mọi jawOpen kể cả 0' thì không đạt được bằng bất kỳ hình sửa kích theo Close nào mà vẫn 'Close một mình không dời'. Nêu thành câu chờ quyết; kết luận khe: dat theo cách đọc của các vòng trước.
+
+(3) PRESS: Press ×1 một mình Trái 0,230 / Phải 0,292 (≤ 0,3, tái lập; Phải dư 0,008); 0,75: 0,265 / 0,312; 0,5: 0,299 / 0,331; 0,25: 0,333 / 0,351 (ngưỡng chỉ ở w = 1). Press ×1 + Close {0,5; 1} + jaw {0; 0,025; 0,3; 0,5; 0,7; 1}: khe Press 0,230–0,232 (Trái) / 0,292–0,294 (Phải) ở Close = 1 (Close 0,5 ở jaw lớn khe hở theo Close — không phải khe Press), 0 cặp xuyên mới ở mọi tổ hợp trừ Close 0,5 × jaw 0,025 (72 cặp, 28 > 0,1, 0,429 mm — cùng lỗi mục 4). Press ×0,5 + Close = 1: 0 cặp.
+
+(4) ĐIỂM TRƯỢT — Close trung gian × jawOpen nhỏ. Lưới quét Close {0,25; 0,5; 0,75; 1} × jaw 0 → 1 bước 0,025 (164 ca): 157 ca 0 cặp; 7 ca có cặp mới > 0,1 mm: Close 0,75 × jaw 0,025 (78 cặp / 50 > 0,1 / 0,440 mm), 0,05 (79 / 31 / 0,433), 0,075 (69 / 27 / 0,340), 0,1 (59 / 12 / 0,266); Close 0,5 × jaw 0,025 (79 / 31 / 0,429), 0,05 (59 / 12 / 0,267); Close 0,25 × jaw 0,025 (69 / 27 / 0,341). Soi thêm jaw trong (0; 0,06) với Close {0; 0,1; 0,25; 0,5}: Close = 0 (chỉ jawOpen) đã có cặp ở jaw ≤ 0,03 (jaw 0,01: 80 cặp / 36 > 0,1 / 0,491 mm; jaw 0,001: 20 / 9 / 0,401) và 0 cặp ở jaw ≥ 0,05 — đó là vùng hàm 5.7 (jawOpen một mình đổi nghỉ cài răng lược). Phần DO CLOSE: jaw 0,05–0,1 với Close 0,5–0,75 (jaw một mình 0 cặp) → 12–31 cặp / 0,27–0,43 mm; Close 0,25 × jaw 0,05–0,1 và Close 0,1 sạch. Khe ở các ca này 0,95–1,5 mm (Close chưa khép hết, ngoài ngưỡng 0,5 vì ngưỡng ở Close = 1). Cùng loại và cùng độ sâu với điểm đã chặn ở vòng 6 (cặp 0,27–0,43 mm ở giữa mốc), và vòng 6 đã ghi ca Close 0,5 × jaw 0,05 (45 / 59 cặp, 0,269 mm) nhưng chưa tính; nay lưới đo kỹ cho thấy cả một dải. Lời '0 xuyên môi trên–dưới > 0,1 mm' không giới hạn w nên tôi tính trượt. Nếu điều phối chốt chỉ chấm trên lưới mốc {0,25; 0,5; 0,75; 1} cho từng núm (đúng cách của test tác giả: 0 cặp ở 178/180 ca) thì vòng 7 ĐẠT.
+
+(5) 14 NÚM KHÔNG PHỤ THUỘC HÀM: băm bit của delta 14 núm (w = 1 và 0,5; 28 giá trị) GIỐNG HỆT vòng 6 (28/28): đổi 0 mm. Roll không đo lại; do delta 14 núm giống hệt bit nên Roll đúng số vòng 6 (66,86 % dưới / 60,42 % trên; sát ngưỡng 60). 26 hình sửa: 20 hình của các núm khác + 4 của Close (khep1: kích jawOpen 0,05 × Close; bac1/bac2/bac3: jawOpen^n × Close, núm jawOpen lặp 1–3 lần; kích = tích đúng như `kich_hoat`) + 2 hình Press×jaw×Close (kích jaw 0,05).
+
+(6) CHẤT LƯỢNG: moi_dong_moc.rs 96 dòng (thử cuối file), moi.rs 166; tests/moi_that.rs 264 (≤ 300); hàm dài nhất < 40; không unsafe / todo! / unimplemented! / panic!; unwrap chỉ sau #[cfg(test)]; lib.rs chỉ mod + pub use; BAC / MAU / MOC_KHEP là tham số thuật toán (không chỉ số đỉnh). Ghi chú nhỏ: doc đầu moi_dong_moc.rs nói '4 hình' đúng; MOC_KHEP 0,05 và MAU 8 là hằng tác giả chọn, kết quả nhạy với MOC_KHEP (dốc khe 0 → 0,05).
+"""
+
+diem_chan = [
+  "Close trung gian (0,25–0,75) × jawOpen nhỏ (0,025–0,1): 12–50 cặp xuyên mới > 0,1 mm, sâu 0,27–0,44 mm (7/164 ca lưới quét); trong đó jaw 0,05–0,1 × Close 0,5–0,75 là lỗi của Close (jawOpen một mình sạch). Cần: hình sửa/đường gãy cho Close trung gian ở jaw nhỏ (ví dụ kích Close^p hoặc mốc Close 0,25/0,5/0,75 cho phần khép K) rồi đo lại lưới Close × jaw; hoặc điều phối chốt chỉ chấm trên lưới mốc."
+]
+
+diem_nen_sua = [
+  "Test moi_that nên thêm quét Close {0,25; 0,5; 0,75; 1} × jaw lẻ {0,025; 0,05; 0,075; 0,1; 0,3; 0,6} (0 cặp mới > 0,1 mm) và Close = 1 × jaw trong (0; 0,05).",
+  "Khe Close giảm liên tục 1,108 → 0,49 trong jaw 0 → 0,05: chốt lời nói Close ≤ 0,5 chỉ ở jawOpen ≥ 0,05 (hoặc jawOpen = 1) trong 04_mat.md.",
+  "Khe Close 0,493 (dư 0,007) không bền theo cỡ đầu (vòng 6: ×0,8 1,044; ×1,25 0,615): chưa đo lại vòng này (hình sửa mới không đổi cách dựng theo cỡ).",
+  "Giữ các điểm vòng 5/6: test khoá số dư mỏng (Press Phải 0,292, Roll trên 60,42 %); ALL14 ghi chú giới hạn đã biết.",
+]
+
+diem_cho_nguoi_dung = [
+  "Lời 5.6 'Close ≤ 0,5 mm' đo ở điều kiện nào? Đề nghị: jawOpen ≥ 0,05 với Close = 1 (jaw 0 một mình khe 1,108 = lưới nghỉ).",
+  "'0 xuyên mới' chấm trên lưới mốc từng núm {0,25; 0,5; 0,75; 1} (nếu vậy vòng 7 đạt) hay ở mọi w kể cả Close trung gian × jawOpen nhỏ (hiện trượt)?",
+]
+
+lenh = [
+  "bản chép: scratchpad/kiem_dot9/ws; harness kiem_dot9/d (build: CARGO_TARGET_DIR=../tgt_d cargo build --release --offline; chạy kt56e.exe với XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1)",
+  "log: scratchpad/kiem_dot9/k56e.log (E9.A–E: rest, quét, jaw nhỏ, Press+Close, băm), k56f.log (thêm E9.F: Close nhỏ × jaw nhỏ)",
+  "cargo test -p xuong-mat-vung --offline --release --test moi_that (6 passed)",
+]
+
+
+[vong_7.so_do]
+khe_close_jaw1 = "0,492 (0,491–0,493 với jaw >= 0,05); jaw 0: 1,108 = nghỉ"
+close1_quet = "0 cặp mới ở 41 + 12 giá trị jaw"
+press = "0,230 Trái / 0,292 Phải (x1), tái lập"
+close_trung_gian_jaw_nho = "7/164 ca: 12-50 cặp > 0,1 mm, sâu 0,27-0,44 (Close 0,25-0,75 x jaw 0,025-0,1)"
+jaw_mot_minh = "jaw <= 0,03: cặp tới 0,491 mm (vùng hàm 5.7); jaw >= 0,05: 0"
+hash_14_nut = "28/28 giống vòng 6"
+roll = "không đo lại; 66,86 / 60,42 % do băm giống"
+moi_that = "6/6"
+
+[vong_6]
+id = "MAT-5.6"
+vong = 6
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-11"
+ghi_chu = "TRƯỢT chỉ vì MouthClose ở jawOpen trung gian KHÔNG trùng mốc (0,05–0,95 trừ 0,25/0,5/0,75): 14–19 cặp xuyên mới sâu tới 0,43 mm (> 0,1) và khe 0,51–0,52 mm (> 0,5); ở jawOpen < 0,25 khe 0,63–1,0 mm. Mọi số tác giả (Close 0,492; Press 0,230/0,292; Roll 66,86/60,42 %; 0 cặp ở 178/180 ca; ALL14 giới hạn đã biết) TÁI LẬP ĐÚNG. 14 núm không phụ thuộc hàm: băm bit giống hệt bản đợt 7 (đổi 0 mm)."
+ket_luan_khe = "dat_close_0_492_press_0_292_nhung_close_o_jaw_trung_gian_0_52"
+ket_luan_xuyen_khong_mien = "truot_close_o_jaw_khong_trung_moc"
+ket_luan_roll = "dat_66_86_va_60_42"
+tieu_chi = "Như vòng 5 (quyết định người dùng 2026-12-10): khe Close <= 0,5, Press <= 0,3 theo cột 1 mm + luật bỏ cột R = 0,02 x rộng miệng; 0 cặp xuyên MỚI > 0,1 mm (cạnh–tam giác, không miễn) ở mọi núm/combo; Roll môi đỏ nhìn thấy lúc nghỉ >= 60 %; ALL14 w = 1 giới hạn đã biết. Vùng môi nay dùng trường hàm THẬT (VungHam qua tron). Soi thêm theo yêu cầu: Close ở jawOpen không trùng mốc."
+
+ly_do = """
+KẾT LUẬN VÒNG 6: TRƯỢT, một điểm duy nhất, đo được: MouthClose giữa hai mốc jawOpen. Đo trên BẢN CHÉP (scratchpad/kiem_dot8/ws, chép đầu đợt 8) bằng mã kiem_dot8/d/src/kt56d.rs (kt56d vòng 5, đổi `ap_nut` sang `tron(&[&VungHam, &VungMoi])` với hàm THẬT, thêm mục 8 và 9). Không dùng moi_do/moi_anh/do_cat của tác giả.
+
+(1) TÁI LẬP SỐ TÁC GIẢ (jawOpen thật + môi): Close jaw1 + Close1 khe 0,492 mm (luật bỏ cột; mọi cột 0,563); Press Trái 0,230 (cột 6) / Phải 0,292 (cột −7) so ngưỡng 0,3: ĐẠT, vẫn sát nút (Phải dư 0,008). Xuyên mới không miễn: 0 cặp ở 178/180 ca kể cả jawOpen {0,25; 0,5; 0,75} + Close {0,25..1}, jaw+Close+Press L/R/LR; 2 ca còn lại là ALL14 (w = 0,75: 7 cặp / 0,100; w = 1: 119 / 1,405: giới hạn đã biết). Roll theo định nghĩa môi đỏ nhìn thấy: trên 60,42 %, dưới 66,86 %. Rò 0,00006 mm. Đối xứng Close max 0,0001 mm. Thời gian trộn (môi, 26 hình sửa, 36 030 đỉnh) 0,348 ms/khung. 26 hình sửa: in ra đúng.
+
+(2) 14 NÚM KHÔNG PHỤ THUỘC HÀM: băm bit của delta 14 núm (w = 1 và 0,5) trên bản chép đợt 7 (moi cũ) và đợt 8 (moi mới) GIỐNG HỆT 28/28: đổi 0 mm. Ở jawOpen 0,5 so với 0: núm + hàm thật khác núm + 0 đúng bằng phần hàm, lệch ≤ 0,00012 mm (nhiễu f32).
+
+(3) SOI RIÊNG CLOSE Ở JAWOPEN TRUNG GIAN (Close = 1, hàm thật; khe luật bỏ cột / cặp xuyên mới không miễn, kiểu nhãn L và không nhãn D):
+- Trùng mốc 0,25 / 0,5 / 0,75 / 1: khe 0,492 / 0,493 / 0,493 / 0,492; 0 cặp. ĐẠT.
+- Giữa mốc: jaw 0,30: khe 0,510, 14 / 15 cặp, sâu 0,430; 0,35: 0,519, 0,422; 0,40: 0,519, 14 / 15, 0,422; 0,45: 0,510, 0,431; 0,55: 0,511, 0,430; 0,60: 0,520, 0,421; 0,65: 0,520; 0,70: 0,511; 0,80: 0,512; 0,85: 0,520; 0,90: 0,520, 0,420; 0,95: 0,510, 0,430. Cặp mới sâu tới 0,43 mm là 4,3 lần ngưỡng 0,1; khe > 0,5 nhưng ngưỡng khe Close chỉ chấm ở jaw = 1 nên không trượt riêng khe.
+- Dưới mốc đầu (0 < jaw < 0,25): jaw 0,05: khe 1,000, 10 / 11 cặp 0,347; 0,10: 0,885, 14 / 15, 0,355; 0,15: 0,763, 18 / 19, 0,422; 0,20: 0,632, 14 / 15, 0,431. Nguyên nhân: đường gãy qua mốc nội suy thẳng, mà hàm quay theo cung nên giữa hai mốc cách 0,25 độ võng 0,43 mm; đoạn 0 – 0,25 không có mốc 0.
+- Close = 0,5: jaw 0,05: 45 / 59 cặp 0,269 mm; còn lại 0 cặp (khe lớn vì khép nửa).
+- Co giãn đầu ×0,8: jaw 1,00 khe 1,044 mm (VƯỢT 0,5; không nghịch với ngưỡng theo cỡ vì ngưỡng cỡ nhỏ còn nhỏ hơn), cặp giữa mốc 14 / 0,284–0,338; ×1,25: jaw 1 khe 0,615 (VƯỢT), giữa mốc 14 / 0,444–0,528 mm. Tức khe Close 0,492 chỉ đạt ở cỡ đo (dư 0,008); đổi cỡ đầu ±20–25 % là hỏng. Press ×0,8: 0,042; ×1,25: Trái 0,287 / Phải 0,365 (ngưỡng theo cỡ 0,375).
+
+(4) CÁC TIÊU CHÍ KHÁC giữ như vòng 5: biên độ Funnel hộp bao 1,41, Pucker khoé thu 7,36 mm, Left/Right 5,98 mm, Shrug 4,01, Press dẹt 1,06 mm, đối xứng; ALL14 đúng số vòng 5 (118 / 1,124 ở ×0,8; 118 / 1,757 ở ×1,25).
+
+(5) chat_luong (Python/awk đếm trên mã gốc): moi*.rs: moi_kieu 216 (lớn nhất), moi_dong_moc 74 (mới), moi 164, moi_dong 93, moi_khep 86; tests/moi_that.rs 235, do_moi/ca.rs 79 (≤ 300); 0 unsafe / todo! / unwrap / expect / panic! ngoài test trong moi.rs, moi_dong.rs, moi_khep.rs, moi_dong_moc.rs; lib.rs chỉ mod + pub use; MOC_DONG là mảng tham số tỉ lệ, không chỉ số đỉnh. Đạt.
+"""
+
+diem_chan = [
+  "MouthClose giữa hai mốc jawOpen (0,05–0,95 trừ 0,25/0,5/0,75): 14–19 cặp xuyên mới sâu 0,35–0,43 mm > 0,1 mm (khe 0,51–1,0 mm). Nguyên nhân: Close là đường gãy 4 mốc nội suy thẳng trên cung hàm thật; thiếu mốc ở 0 – 0,25. Gợi ý: thêm mốc 0,1, 0,2… (độ võng giảm ~ bình phương khoảng cách) hoặc nội suy theo cung (quay), rồi đo lại ở jaw lẻ (0,1; 0,4; 0,6; 0,9).",
+]
+
+diem_nen_sua = [
+  "Test moi_that chỉ kiểm jaw tại mốc (và ALL14); thêm một ca Close ở jaw 0,1 / 0,4 / 0,6 / 0,9 (0 cặp mới > 0,1 mm) sẽ chặn đúng lỗi này.",
+  "Khe Close 0,492 (dư 0,008 mm) không bền theo cỡ đầu (×0,8: 1,044; ×1,25: 0,615): chốt xem tiêu chí khe có tính theo cỡ đầu không.",
+  "Giữ các điểm vòng 5: test khoá ba số dư mỏng (Press Phải 0,292, Roll trên 60,42 %); ALL14 ghi chú giới hạn đã biết.",
+]
+
+diem_cho_nguoi_dung = [
+  "Close ở jawOpen trung gian có thuộc tiêu chí 'không xuyên' không (hiện: có, vì tiêu chí không giới hạn w)? Nếu chỉ chấm ở mốc thì MAT-5.6 đạt.",
+]
+
+lenh = [
+  "bản chép: scratchpad/kiem_dot8/ws; harness kiem_dot8/d (build: CARGO_TARGET_DIR=../../kiem_dot7/tgt_d8 cargo build --release --offline; chạy XUONG_VANG=D:/single-person-v4/xuong/vang kt56d.exe; SC=0.8|1.25); so băm 14 núm: kiem_dot8/d7 (bản chép đợt 7)",
+  "log: scratchpad/kiem_dot8/k56_1.log (mục 8: Close jaw trung gian; mục 9: băm), k56_0.8.log, k56_1.25.log, k56_old.log, h_old.txt, h_new.txt",
+]
+
+[vong_6.so_do]
+khe = "Close jaw1 0,492 / Press 0,230, 0,292 (tái lập)"
+cap_moi = "0 cặp ở 178/180 ca tại mốc; Close giữa mốc 14–19 cặp tới 0,431 mm; jaw < 0,25: 10–18 cặp tới 0,431 mm"
+roll = "60,42 % trên / 66,86 % dưới"
+hash_14_nut = "28/28 giống bản đợt 7 (đổi 0 mm)"
+thoi_gian = "trộn 0,348 ms/khung"
+co_gian = "Close jaw1 khe ×0,8 1,044; ×1,25 0,615"
+
+
+[vong_5]
+id = "MAT-5.6"
+vong = 5
+ket_qua = "dat"
+ket_luan = "dat"
+ghi_chu = "đạt theo tiêu chuẩn mới người dùng chốt 2026-12-10, với giới hạn đã biết: ALL14 w = 1 tự xuyên 119 cặp / 1,405 mm (không tính trượt); Press 0,292 / Close 0,495 / Roll trên 60,42 % sát ngưỡng"
+chat_luong = "dat"
+ngay = "2026-12-10"
+ket_luan_khe = "dat_sat_nguong_press_phai_0_292_close_0_495"
+ket_luan_xuyen_khong_mien = "dat_trong_danh_muc_gioi_han_da_biet_ALL14"
+ket_luan_roll = "dat_sat_nguong_60_42_va_66_86_theo_dinh_nghia_moi"
+tieu_chi = "Tiêu chuẩn sau quyết định người dùng 2026-12-10: khe Press <= 0,3 mm (nới từ 0,1), Close <= 0,5 mm, chấm theo cột 1 mm với luật bỏ cột R = 0,02 x rộng miệng quanh điểm cắt sẵn của lưới nghỉ; xuyên THÊM <= 0,1 mm cạnh–tam giác, KHÔNG phép miễn (kiểu nhãn và không nhãn); Roll giảm >= 60 % diện tích môi đỏ, môi đỏ = tam giác môi đỏ nhìn thấy lúc nghỉ (z-buffer nhìn thẳng); ALL14 w = 1 là giới hạn đã biết, không tính trượt; còn lại như vòng 4 (rò <= 0,05; đối xứng p95 <= 0,1 / max <= 0,3; biên độ; luật chung; chất lượng code)."
+
+ly_do = """
+KẾT LUẬN VÒNG 5: ĐẠT (có giới hạn đã biết), theo tiêu chuẩn mới người dùng chấp nhận. Đo độc lập lại trên BẢN CHÉP (scratchpad/kiem_dot6/ws; chép lúc đầu đợt kiểm 6) bằng mã kiem_dot6/d/src/kt56d.rs (dựa kt56d vòng 4, thêm tính Roll theo định nghĩa mới và ngưỡng rò theo cỡ đầu). Mã nguồn moi*.rs của bản chép GIỐNG HỆT bản vòng 4 (diff: 0 file moi* khác; chỉ mi*.rs khác, thuộc MAT-5.2) nên số khe/xuyên không đổi so với vòng 4 và đã được chạy lại để xác nhận, không suy ra.
+
+(1) KHE (luật bỏ cột cũ, cột 1 mm): Close 0,495 mm (ngưỡng 0,5; DƯ 0,005 mm, tức 1 %: ĐẠT SÁT NÚT); Press Trái 0,230 (cột 6; ngưỡng 0,3; dư 0,070) và Press Phải 0,292 (cột −7; dư 0,008 mm, 2,7 %: ĐẠT SÁT NÚT). Tất định (chạy lặp ra cùng số). Thông tin ngoài tiêu chí: Press x0,5 Trái 0,299 / Phải 0,331 (Phải qua 0,3 một chút ở nửa hệ số; ngưỡng chỉ áp ở w = 1); mọi cột không bỏ: Close 0,563, Press Trái 0,537, Phải 0,498 (luật bỏ cột vẫn bỏ 72 % cột Close, 83 % cột Press, cảnh báo cũ còn nguyên). Co giãn đầu: x1,25 các số khe nhân 1,25 đúng tỉ lệ (Press 0,287 / 0,365, Close 0,618; ngưỡng tuyệt đối mm nên Press Phải và Close vượt ở x1,25, không phải tiêu chí); x0,8 chưa kết luận (bộ đo cho khe nghỉ 2,4 mm, lỗi cỡ cố định đã nêu ở vòng 4).
+
+(2) XUYÊN KHÔNG MIỄN: 0 cặp mới (cạnh–tam giác, kiểu nhãn trên/dưới và không nhãn) ở 178/180 ca của danh mục (mọi núm x 4 hệ số, jaw+Close, tổ hợp Press/Funnel/Pucker/Shrug/Roll như vòng 4); số cặp miễn = 0; cũng 178/180 ở co giãn x0,8 và x1,25. Hai ca còn lại là ALL14 (xem 4).
+
+(3) ROLL theo định nghĩa mới (môi đỏ = tam giác môi đỏ nhìn thấy trong ảnh z-buffer nhìn thẳng ở lưới nghỉ; tính diện tích thấy được của CHÍNH các tam giác đó ở dáng cuộn so với nghỉ): Roll TRÊN 60,42 % (283,83 -> 112,34 mm2; 258 tam giác), Roll DƯỚI 66,86 % (300,73 -> 99,66 mm2; 137 tam giác). TÁI LẬP ĐÚNG 60,4 / 66,9 của đồng nghiệp vòng 4. Co giãn: x0,8 60,46 / 66,85; x1,25 60,34 / 67,58 (bất biến cỡ). DƯ so ngưỡng 60 %: chỉ 0,42 / 0,46 / 0,34 điểm % ở Roll trên: ĐẠT SÁT NÚT; số nhạy định nghĩa tập (định nghĩa cũ theo ngưỡng s cho 59,7 %, đã được người dùng bỏ). Xuyên Roll 0 cặp.
+
+(4) ALL14 (14 núm môi trừ Close cùng w): w = 1 kiểu không nhãn 119 cặp / 1,405 mm (x0,8: 118 / 1,124; x1,25: 118 / 1,757), w = 0,75: 7 / 0,100 mm; kiểu nhãn 0. GHI LÀ GIỚI HẠN ĐÃ BIẾT theo quyết định người dùng, không tính trượt. Nguyên nhân vẫn chưa kết luận (như vòng 4).
+
+(5) Các tiêu chí còn lại tái kiểm bằng cùng mã: rò (dời > 40 mm tâm miệng, thang theo cỡ đầu, hoặc z < −60 mm) lớn nhất 0,00006 mm ở x1, x0,8, x1,25 (khi để ngưỡng 40 mm cố định ở x1,25 mã đo báo 9,86 mm, lỗi của bộ đo: 40 mm ở đầu to chưa ra khỏi vùng núm Left+Pucker; đã sửa ngưỡng theo cỡ, 0,00006); đối xứng p95 0,0000 (trừ Shrug 0,0066 / 0,0056), max <= 0,028; biên độ w = 1: Funnel lỗ 50,6 mm2 / rộng-cao 1,41, Pucker 7,36, Left/Right 5,98, Shrug 4,01, Press dẹt 1,06 (đều đạt); thời gian trộn 14 núm + jaw 0,372 ms/khung (1 luồng), dung_moi 186–224 ms; 23 hình sửa, 10 487 đỉnh sửa. Test moi_that trên bản chép: TRƯỚC khi đổi hằng 3 passed / 1 failed (bien_do_va_khe: Press Trái 0,230 / Phải 0,292 HỎNG chỉ vì ngưỡng cũ NhieuNhat(0.1)); SAU khi đổi hằng trên bản chép: 4 passed.
+
+(6) chat_luong (Python đếm dòng thô trên bản chép; hàm theo thụt lề): moi*.rs + tests moi: file lớn nhất moi_kieu.rs 216 dòng, tests/moi_that.rs 213 (<= 300); hàm dài nhất 61 dòng (cuon_moi) (<= 100); 0 unsafe / todo! / unwrap / expect ở mã sản xuất. Đạt.
+
+LƯU Ý HÀNH ĐỘNG CHO ĐIỀU PHỐI: crates/xuong-mat/src/bien_do.rs dòng 98 còn `NhieuNhat(0.1)` cho Press ("khe hai môi"): test gốc moi_that SẼ ĐỎ cho tới khi tác giả đổi hằng thành 0,3. Tôi chỉ đổi trên bản chép (kiem_dot6/ws/crates/xuong-mat/src/bien_do.rs), không đụng crate gốc. Cũng nên đổi chữ docstring tương ứng nếu có.
+"""
+
+diem_chan = []
+
+diem_nen_sua = [
+  "Test gốc: đổi hằng ngưỡng Press NhieuNhat(0.1) -> NhieuNhat(0.3) ở xuong-mat/src/bien_do.rs (dòng 98) cho khớp tiêu chuẩn mới; hiện moi_that gốc đỏ chỉ vì hằng này (đã kiểm: đổi trên bản chép thì 4 passed).",
+  "Ba số dư rất mỏng: Close 0,495 (dư 0,005 mm), Press Phải 0,292 (dư 0,008 mm), Roll trên 60,42 % (dư 0,42 điểm; x1,25: 60,34 %). Đổi nhỏ về lưới nguồn hoặc cách chấm có thể làm đỏ lại; nên có test khoá (đo ở bản chép) và ghi lề này.",
+  "ALL14 w = 1: 119 cặp / 1,405 mm là giới hạn đã biết; nên có test hoặc ghi chú trong code để không bị coi là hồi quy.",
+  "Press x0,5 Phải 0,331 mm > 0,3 (ngoài tiêu chí, thông tin): khe ở nửa hệ số cao hơn ngưỡng w = 1.",
+  "Test Roll: thêm kiểm liên tục dáng giữa các mốc và test giả 'phải dời' (moi_truong_thu.rs 37–38 miễn Roll) — từ vòng 4, chưa làm; tests/trong_so_that.rs (xuong-mat-xuong) có hàm 107 dòng.",
+]
+
+diem_cho_nguoi_dung = []
+
+lenh = [
+  "bản chép: scratchpad/kiem_dot6/ws (crates + vang/mat, nguon, loi); đổi duy nhất trên bản chép: ws/crates/xuong-mat/src/bien_do.rs dòng 98 NhieuNhat(0.1) -> NhieuNhat(0.3)",
+  "cd scratchpad/kiem_dot6/d && CARGO_TARGET_DIR=../tgt_d cargo build --release --offline ; ../tgt_d/release/kt56d.exe (bảng chính; SC=0.8|1.25 co giãn; có thêm 'DINH NGHIA MOI' cho Roll và ngưỡng rò theo cỡ đầu) ; kt56g.exe (độ nhạy định nghĩa môi đỏ, vòng 4)",
+  "cd scratchpad/kiem_dot6/ws && CARGO_TARGET_DIR=../tgt_d2 cargo test -p xuong-mat-vung --offline --release --test moi_that -- --nocapture (3 passed / 1 failed trước đổi hằng; 4 passed sau)",
+  "log: scratchpad/kiem_dot6/d_kt56d_b.log (x1), d_kt56d_b08.log, d_kt56d_b125.log, d_moi_that.log (trước), d_moi_that2.log (sau); cl_moi.py (đếm dòng/hàm)",
+]
+
+[vong_5.nguon_quyet_dinh]
+ngay = "2026-12-10"
+loi_nguyen_van = "okie, accepted, please keep going"
+kenh = "người dùng, qua phiên điều phối"
+diem_1 = "MAT-5.6: ngưỡng khe Press nới lên 0,3 mm (phương án A); các ngưỡng khác (Close, xuyên thêm <= 0,1 mm, không phép miễn...) giữ nguyên"
+diem_2 = "'môi đỏ' = phần nhìn thấy lúc nghỉ; Roll môi trên 60,4 %, dưới 66,9 %"
+diem_3 = "14 núm môi cùng w = 1 tự xuyên ~1,4 mm: ghi là giới hạn đã biết, không tính trượt"
+diem_4 = "MAT-5.2 da–da 0,285 mm: ghi tồn, CHỈ KHI kiểm độc lập xác nhận số đó (đã xác nhận: xem MAT-5.2.toml)"
+
+[vong_5.so_do]
+khe = "Close 0,495 (<= 0,5) / Press Trái 0,230 / Phải 0,292 (<= 0,3) mm, luật bỏ cột; mọi cột 0,563 / 0,537 / 0,498"
+cap_moi = "0 cặp ở 178/180 ca (nhãn và không nhãn, không miễn); ALL14 w=1: 119 cặp / 1,405 mm (giới hạn đã biết), w=0,75: 7 / 0,100"
+roll = "môi đỏ nhìn thấy lúc nghỉ: giảm trên 60,42 % / dưới 66,86 % (x0,8 60,46 / 66,85; x1,25 60,34 / 67,58); xuyên 0"
+ro = "0,00006 mm (x1, x0,8, x1,25 với ngưỡng theo cỡ đầu)"
+thoi_gian = "trộn 0,372 ms/khung; dung_moi 186–224 ms"
+test_moi_that = "bản chép: 3 passed / 1 failed trước đổi hằng Press; 4 passed sau đổi 0,1 -> 0,3"
+
+[vong_4]
+id = "MAT-5.6"
+vong = 4
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-10"
+ket_luan_xuyen_khong_mien = "dat_trong_danh_muc_co_ngoai_le_ngoai_danh_muc"
+ket_luan_khe = "truot_press_close_dat_sat_nut"
+ket_luan_roll = "dat_xuyen_giam_moi_do_chua_chot"
+tieu_chi = "Như vòng 3 (xuyên THÊM <= 0,1 mm cạnh–tam giác, KHÔNG phép miễn; khe Press <= 0,1 / Close <= 0,5 mm chấm theo cột 1 mm với luật bỏ cột R = 0,02 x rộng miệng quanh điểm cắt sẵn của lưới nghỉ; Roll giảm môi đỏ >= 60 %; rò <= 0,05; đối xứng p95 <= 0,1 / max <= 0,3; Funnel hộp bao <= 1,5; Press dẹt >= 1 mm; luật chung; chất lượng code)."
+
+ly_do = """
+KẾT LUẬN VÒNG 4 (vòng cuối): TRƯỢT, còn đúng MỘT điểm trượt có số: khe Press. Đo trên BẢN CHÉP crate (scratchpad/kiem_v4/vung, giống hệt bản gốc lúc chép: 0 file src khác) bằng mã riêng kiem_v4/chk/src/kt56d.rs, kt56e.rs, kt56f.rs, kt56g.rs (dựa kt56c vòng 3; không dùng moi_do/moi_anh/do_cat của tác giả).
+
+(1) XUYÊN KHÔNG MIỄN: ĐẠT trong danh mục tiêu chí. Phép miễn không còn dùng (số cặp miễn = 0 ở 360 lượt đo). Cặp cắt MỚI so lưới nghỉ (cạnh–tam giác, kiểu nhãn trên/dưới và kiểu không nhãn, KHÔNG miễn) = 0 / 0,000 mm ở 178/180 ca: mọi núm môi x {0,25; 0,5; 0,75; 1}, jaw {0,25..1} + Close {0,25..1} (16), jaw+Close+Press L/R/LR (48), Press L+R, Press+ShrugLower, Funnel+Pucker, Shrug hai môi, UpperUp+LowerDown, Left/Right+Pucker, Press+ShrugUpper, Roll hai môi, Roll trên/dưới + Funnel, + Pucker (x 4 hệ số). Rò (dời > 40 mm tâm miệng hoặc z < −60 mm) lớn nhất 0,00006 mm. Co giãn đầu x0,8 / x1,25: cũng 0 cặp ở các ca đó. NGOẠI LỆ NGOÀI DANH MỤC (tôi thêm từ vòng 3): ca ALL14 = cả 14 núm môi (trừ Close) cùng bằng w: w = 0,75 kiểu không nhãn 7 cặp / 0,100 mm (kiểu nhãn 0); w = 1 kiểu không nhãn 119 cặp / 1,405 mm (kiểu nhãn 0); co giãn x0,8: 118 / 1,124; x1,25: 118 / 1,757. Bỏ lần lượt từng núm khỏi ALL14 ở w = 1 không làm hết (50–199 cặp), tổ hợp Roll hai môi + Funnel + Pucker (+ Left) = 0. Nguyên nhân chưa kết luận (chồng nhiều núm môi dời ngược nhau). Danh mục tiêu chí không có ca này; ghi để điều phối biết.
+
+(2) KHE. Luật bỏ cột (R = 0,02 x 55,74 = 1,11 mm quanh điểm cắt sẵn của lưới nghỉ, cả kiểu nhãn lẫn không nhãn), tái lập đúng số tác giả: Close 0,495 mm (cột 0; ĐẠT sát nút <= 0,5), Press Trái 0,230 (cột 6; cột giữ 6, 7: 0,230 / 0,052), Press Phải 0,292 (cột −7; cột giữ −8, −7: 0,052 / 0,292) so ngưỡng 0,1: TRƯỢT. Luật bỏ 18/25 cột Close (72 %) và 10/12 cột Press (83 %); đổi R: r = 0 thì Close 0,563 / Press Trái 0,537 / Phải 0,292; r = 0,05 thì Press bỏ 12/12 cột (vô nghĩa). Chấm mọi cột không bỏ (cách chấm hiện hành): Close 0,563, Press Trái 0,537, Phải 0,498. Press x0,5: Trái 0,299, Phải 0,331.
+
+LẬP LUẬN "không khép được cột 6 / −7" — XÁC NHẬN MỘT PHẦN. (a) Đỉnh quyết định khe cột 6 là v11945 (x +6,50 mm, môi trên) và cột −7 là v18272 (x −6,50), GƯƠNG nhau (guong[11945] = 18272), khe nghỉ 0,367 / 0,371 mm, Press chỉ hạ còn 0,230 / 0,292 (37 % / 21 %) dù đỉnh dời 0,60 mm (phần lớn dời ngang). Vậy "suy biến ở CẢ HAI bên" ĐÚNG (đối xứng gương), vòng 3 chỉ ghi một chỗ vì chỉ xét một cặp. (b) Cạnh (18272,27334) cách cạnh (10464,11675) 0,0062 mm ở nghỉ (đúng số tác giả; phía + : (11945,31047) so (13089,22554)), đỉnh 27334 (x −10,04) cách môi dưới 0,024 mm ở nghỉ. (c) Thử riêng: kéo CHỈ đỉnh v11945 (Press Trái) về điểm gần nhất trên mặt môi dưới: kéo 50 % (0,115 mm) tạo 8 cặp cắt mới sâu 0,458 mm; 90 %: 8 / 0,529; 100 %: 10 / 0,546 (kiểu nhãn = không nhãn). Phía phải v18272: 50 % 7 / 0,405; 90 % 11 / 0,564; 100 % 16 / 0,584. Tức dời đơn lẻ đỉnh giới hạn này làm hỏng điều kiện 0 cặp mới. Điều CHƯA kết luận: có hay không cách dời nhiều đỉnh cùng lúc (cả cạnh 18272–27334 và cạnh môi dưới) khép khe cột đó mà không cắt; tôi không chứng minh được "không tồn tại".
+
+(3) ROLL (viết lại kiểu cuộn, 4 hình sửa mốc 0,25/0,5/0,75/1). Xuyên: 0 cặp mới ở 4 hệ số, ở Roll trên / dưới / hai môi và + Funnel / + Pucker (xem (1)); ĐẠT. Giảm môi đỏ (z-buffer nhìn thẳng, tập môi đỏ tái dựng theo đúng công thức mô tả của tác giả: |u| <= 1, 0 < s <= 1,3 x mốc giữa): Roll dưới 66,9 %, Roll TRÊN 59,7 % (chỉ tính tam giác thấy được ở nghỉ: 60,4 %), cả hệ trục khung miệng lẫn trục thế giới. Tác giả báo 67,9 % / 65,4 % (test in 67,895 Upper, 65,376 Lower): KHÔNG tái lập đúng; diện tích môi đỏ nghỉ tác giả 227,9 / 479,0 mm2 so với 283,8 / 300,7 của tôi, tức tập "môi đỏ" khác dù cùng công thức chữ (chưa tìm ra chỗ khác). Số giảm RẤT nhạy định nghĩa tập: s <= 1,0 x mốc: 70,5 % / 76,0 %; 1,6 x: 39,7 % / 60,2 %; 2 x: 25,6 % / 31,3 %. => Roll giảm môi đỏ: sát ngưỡng, Roll trên có thể trượt 0,3 điểm; chưa chốt, phụ thuộc định nghĩa; cần điều phối/người dùng chốt định nghĩa 'môi đỏ' (đề nghị: cố định một tập theo mặt vật liệu, không theo ngưỡng s).
+Các núm khác so vòng 3 (dời lớn nhất tại w = 1, so với bản snap vòng 3): Funnel, Pucker, Left, Right, ShrugUpper/Lower, UpperUp, LowerDown = 0,0000 mm (11 núm); Close 0,217 mm (40 đỉnh > 0,05; w 0,5: 0,054 mm, 2 đỉnh) và Press 0,215 mm (27 đỉnh > 0,05; w 0,5: 0,108 mm) ĐỔI > 0,05 mm — hệ quả bỏ miễn / luật ghim mới, đúng chủ đích nhưng đổi hình hai núm này so vòng 3; Roll đổi hoàn toàn (viết lại).
+(3a) w nhỏ: số cặp cắt "mới" (khoá cặp không có ở nghỉ) ở w = 0,02 / 0,05 / 0,1 / 0,125 / 0,15 / 0,2: Roll trên (nhãn) 72/0,505, 56/0,388, 28/0,079, 0/0, 0/0, 0; (không nhãn 76/0,505, 69/0,388, 38/0,112, 19/0,106, 3/0,052, 0). Roll dưới (nhãn) 53/0,420, 54/0,487, 51/0,351, 39/0,296, 27/0,042, 0; (không nhãn 55, 61, 60, 51, 38/0,045, 0). Roll hai môi: 63/0,466, 44/0,372, rồi 0 từ w = 0,1. Roll + Funnel/Pucker cùng dạng. Độ sâu <= 0,505 mm KHÔNG vượt độ sâu lớn nhất của lưới nghỉ (0,524) và ở w = 0,02 (đỉnh gần chưa dời) vẫn 0,42–0,5 mm, nên phần lớn là cặp cắt SẴN của lưới nghỉ bị đổi khoá khi đỉnh dời nhẹ (không kiểm từng cặp). Chấm theo 4 hệ số tiêu chí: ĐẠT; nêu rõ: dưới w ~ 0,2 có cặp mới theo khoá sâu tới 0,5 mm (> 0,1).
+(3b) Không tuyến tính theo hệ số: lệch tuyến tính w = 0,5 so với 0,5 x w = 1: Roll dưới 2,44 mm, trên 1,07 mm (đúng thiết kế đường gãy). Quét w 0..1 bước 0,01: dịch tối đa 8,00 mm (trên) / 12,00 mm (dưới); bước nhảy giữa hai w kề lớn nhất 0,102 mm (trên) / 0,143 mm (dưới) trên 0,01 w, đều theo từng đoạn: trên 0,102 -> 0,078 (w >= 0,25) -> 0,073 (0,5) -> 0,071 (0,75); dưới 0,142 -> 0,125 -> 0,120 -> 0,118. KHÔNG nhảy (liên tục C0); chỗ gãy độ dốc ở các mốc nhỏ: sai phân bậc 2 lớn nhất 0,035 mm (trên, w 0,25), 0,079 mm (dưới, w 0,75) mỗi 0,01 w, tức đổi vận tốc <= 24 % ở mốc đầu và vài % ở mốc sau. Test tuyến tính bị đổi sang so dáng mốc 0,5 (lệch 1,8e-7 m): HỢP LÝ về nguyên tắc (không còn ép tuyến tính) nhưng YẾU: mốc 0,5 là một mốc hình sửa nên so dáng đó gần như tautology; không kiểm dáng GIỮA các mốc. Đề nghị thêm test liên tục (bước giữa hai w kề <= hằng x bước trung bình, mọi w) — điểm nên sửa, không chặn.
+(3c) Test "phải dời" bị bỏ qua cho Roll trên môi giả: moi_truong_thu.rs dòng 37–38 (assert!(cuon || dời > 1e-3)). Xác nhận. Roll trên lưới giả có thể không dời mà vẫn qua; việc kiểm Roll dời thật chỉ có ở test dữ liệu thật (moi_that, return sớm nếu thiếu vàng) và test biên độ giả. Chấp nhận được vì lưới giả không có viền môi để cuộn, nhưng nên có test giả riêng bảo đảm Roll dời (điểm nên sửa).
+
+(4) Tiêu chí cũ: biên độ w=1: nửa trên L/R 5,02 (>=4), nửa dưới 5,02, Shrug 4,01 (>=3), Left/Right 5,98 (>=5), Pucker 7,36 (>=6), Funnel lỗ 50,6 mm2 (>=40), hộp bao rộng/cao 1,41 (<=1,5), Press dẹt 1,06 (>=1). Rò 0,00006 (<=0,05). Đối xứng p95 0,0000 ở mọi núm trừ Shrug (0,0066 / 0,0056), max <= 0,028 (<=0,3); Roll 0,0000. Tuyến tính 0,5 chỉ Roll lệch (thiết kế). Thời gian trộn 14 núm + jaw 0,388 ms/khung (một luồng); dung_moi 177–185 ms; 23 hình sửa, 10 487 đỉnh sửa.
+(5) Luật chung: không còn hằng/chỉ số Antonia trong moi*.rs (không chuỗi 'antonia', không chỉ số đỉnh 5 chữ số). Co giãn đầu x0,8 / x1,25: biên độ tỉ lệ đúng (Funnel diện tích 32,5 / 79,1 mm2 = tỉ lệ bình phương; rộng/cao 1,47 / 1,37; Roll giảm 59,7 / 59,6 % và dưới 66,9 / 67,6 % bất biến cỡ; khe x1,25: Press cột giữ 0,287 / 0,365 và Close 0,618 = 1,25 x số gốc đúng tỉ lệ). Khe ở x0,8 không kết luận: bộ đo của tôi cho khe nghỉ 2,4 mm (lỗi cỡ cố định 2,5 mm của tập đỉnh 'gần mặt kia' trong khung đo, cùng ở vòng 3), nên "chưa kết luận" cho khe co giãn nhỏ.
+(6) chat_luong (đếm dòng thô bằng Python trên bản chép): moi*.rs / mi*.rs / tests: lớn nhất moi_kieu.rs 217 dòng (moi_ep 132, moi_ep_cat 165, moi_ep_cot 75, moi_cuon 195, moi_cuon_cat 137, moi_cuon_ngan 81, tests/do_cat/mod 187, khe 80, moi_that 213); 0 file > 300; 0 hàm > 100 dòng (bộ quét heuristic: hàm theo thụt lề); 0 unsafe / todo! / unwrap / expect ở mã sản xuất (các unwrap thuộc moi_truong_thu.rs = #[path] cfg(test)). Test moi_that trên bản chép: 3 passed, 1 failed (bien_do_va_khe: Press Trái/Phải chưa đạt, đúng điểm trượt (2)); xuyen_cap_moi ok. Test mat_that / mi_xuyen_that là việc của agent mí, KHÔNG chấm.
+
+PHƯƠNG ÁN ĐỔI TIÊU CHUẨN (không tự chọn; chỉ liệt kê): (A) Nâng ngưỡng khe Press theo hình học: 0,3 mm (khép khe 0,37 -> <= 0,3; Press trái 0,230, phải 0,292 đều qua; ngưỡng 0,3 cũng là cách chấm MAT-5.2 đã chọn); Close giữ 0,5. (B) Đổi chuẩn Press thành 'khe giảm >= X % so với nghỉ' ở các cột giữ lại (hiện 37 % / 21 %). (C) Coi hai đỉnh suy biến (v11945, v18272 và đối xứng) là tồn của lưới nguồn: cạnh 18272–27334 cách cạnh môi dưới 0,0062 mm ở nghỉ, thêm vào luật bỏ cột (bỏ thêm cột −8..−6 và 6..8 = hết cột giữ lại của Press; sẽ vô nghĩa như r = 0,05). (D) Giữ 0,1 và giao sửa lưới nguồn (cạnh suy biến) cho miền NGUỒN. (E) Chốt định nghĩa 'môi đỏ' cho Roll (tập theo mặt vật liệu) rồi chấm lại 60 %.
+"""
+
+diem_chan = [
+  "(1) Khe Press: Trái 0,230 mm (cột 6) / Phải 0,292 mm (cột −7), ngưỡng 0,1. Close 0,495 mm đạt sát nút (<= 0,5).",
+]
+
+diem_nen_sua = [
+  "ALL14 (14 núm môi cùng w = 1) kiểu không nhãn 119 cặp / 1,405 mm; w = 0,75: 7 / 0,100 mm — ngoài danh mục tiêu chí nhưng nên có trong test hoặc ghi rõ giới hạn.",
+  "Roll giảm môi đỏ: tập 'môi đỏ' của test tác giả cho 67,9 / 65,4 %, đo độc lập cùng công thức chữ ra 59,7 / 66,9 % — cần định nghĩa tập rõ, bất biến.",
+  "Test Roll: thêm kiểm liên tục dáng giữa các mốc; test giả 'phải dời' hiện loại Roll (moi_truong_thu.rs dòng 37–38).",
+  "tests/trong_so_that.rs của xuong-mat-xuong có một hàm test 107 dòng (> 100) — nhỏ, không thuộc MAT-5.6.",
+]
+
+diem_cho_nguoi_dung = [
+  "Khe Press trượt 0,230 / 0,292 mm (ngưỡng 0,1): chọn một trong (A) nâng 0,3 mm, (B) chuẩn theo % giảm, (D) giao sửa lưới nguồn; xem ly_do cuối.",
+  "Định nghĩa 'môi đỏ' để chấm Roll >= 60 % (Roll trên 59,7 % theo công thức độc lập).",
+  "Chấp nhận hay không: giới hạn ALL14 w = 1 (119 cặp / 1,405 mm) ngoài danh mục.",
+]
+
+lenh = [
+  "cp crate: PowerShell Copy-Item xuong-mat-vung -> scratchpad/kiem_v4/vung (Cargo.toml thay bản độc lập như snap_vung vòng 3)",
+  "cd scratchpad/kiem_v4/chk && CARGO_TARGET_DIR=../tgt cargo build --release --offline ; ../tgt/release/kt56d.exe (bảng chính, SC=0.8|1.25 co giãn, WORLD=1 trục thế giới) ; kt56e.exe (Roll w nhỏ/quét, ALL14 tập con, đường cuộn, Press chẩn đoán; DUMP=file ghi trường dời) ; kt56f.exe (kéo đỉnh giới hạn) ; kt56g.exe (độ nhạy định nghĩa môi đỏ)",
+  "so vòng 3: kiem_v4/chk_v3 (cùng kt56e dựng trên kiem_mat56_v3/snap_vung, CARGO_TARGET_DIR=../tgt3) rồi numpy so hai dump",
+  "cd scratchpad/kiem_v4/vung && cargo test --release --offline --test moi_that -- --nocapture (không chấm; chỉ đối chiếu số tác giả)",
+]
+
+
+[vong_4.so_do]
+cap_moi = "0 cặp ở 178/180 ca (nhãn và không nhãn, không miễn); ngoại lệ ALL14 như trên"
+khe = "Close 0,495 / Press Trái 0,230 / Phải 0,292 mm với luật bỏ cột; mọi cột 0,563 / 0,537 / 0,498"
+roll = "xuyên 0; giảm môi đỏ dưới 66,9 / trên 59,7 % (tác giả 65,4 / 67,9); w nhỏ re-key <= 0,505 mm; liên tục C0, gãy nhẹ ở mốc"
+nut_khac_vs_v3 = "Close 0,217 mm, Press 0,215 mm đổi > 0,05; 11 núm khác 0,0000"
+thoi_gian = "trộn 0,388 ms/khung; dung_moi 177–185 ms"
+
+[vong_3]
+vong = 3
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-10"
+ket_luan_khe_i = "truot"
+ket_luan_khe_ii = "truot"
+ket_luan_xuyen_co_mien = "dat_tru_roll"
+ket_luan_xuyen_khong_mien = "truot"
+ket_luan_roll = "truot_dang_sua"
+tieu_chi = "Như vòng 2, kèm hai quyết định người dùng (qua điều phối, 'Theo đề nghị của bạn cả 5 câu'): Điều 1 = (i) khi chấm khe (Press ≤ 0,1; Close ≤ 0,5) BỎ các cột nằm trong vùng lưới nghỉ đã cài sẵn theo luật hình học chung; Điều 2 = duyệt phép miễn 'trượt cạnh chung' (cạnh–cạnh < 0,02 mm ở lưới nghỉ) CÓ ĐIỀU KIỆN: đúng một chỗ trên Antonia, nêu độ sâu thật. Xuyên/cài sẵn của lưới nghỉ là tồn của lưới nguồn. MAT-5.6 chỉ đạt khi Roll tự gập cũng xong."
+
+ly_do = """
+KẾT LUẬN: TRƯỢT. Đo trên bản chụp kiem_mat56_v3/snap_vung (trạng thái sau vòng 3, build được nguyên vẹn, không phải bỏ file nào), bằng mã riêng chk/src/kt56c.rs (+ kt56b, kt56s), không dùng moi_do/moi_anh/do_cat của tác giả (chỉ đọc do_cat::cap_moi để tái lập luật miễn).
+
+Lý do trượt, theo thứ tự:
+(1) ROLL tự gập, ca chặn chính thức, đang được viết lại: kiểu không nhãn RollLower ×0,75 38 cặp / 1,217 mm, ×1 209 / 2,527; RollUpper ×0,75 23 / 1,691, ×1 107 / 1,935; hai môi ×0,75 65 / 3,384, ×1 354 / 3,206; Roll+Funnel, Roll+Pucker 129–205 cặp / 1,4–3,1 mm; ×0,25, ×0,5: 0. Tái lập đúng số tác giả (209/2,527; 107/1,935; 354/3,206).
+(2) KHE theo Điều 1 (i): với luật bỏ cột chính (xem khe_luat), Press còn trượt ở các cột giữ lại: Trái 0,267 mm (cột x = 6, 7), Phải 0,359 (cột −8, −7) > 0,1. Close ĐẠT sát nút 0,495 mm ≤ 0,5 (cột x = 0). Luật này bỏ 72 % cột Close và 83 % cột Press: CẢNH BÁO, cột giữ lại ít; đổi bán kính luật thì kết luận đổi (r = 0: Close 0,639 / Press 0,612 / 0,359 trượt; r = 0,05 rộng miệng: Press bỏ hết 12/12 cột = vô nghĩa, Close 0,495).
+(3) Cách chấm hiện hành (mọi cột, không miễn): khe Close 0,639, Press Trái 0,612, Phải 0,542 (đúng số tác giả) và xuyên không miễn 2 cặp / 0,39–0,42 mm: TRƯỢT.
+
+Phần ĐẠT (đo độc lập, có miễn Điều 2): cặp cắt mới = 0 ở MỌI núm (trừ Roll) × hệ số 0,25/0,5/0,75/1 và mọi tổ hợp đã thử (180 ca, cả kiểu nhãn lẫn không nhãn): jaw {0,25..1}+Close {0,25..1} (16 ca), jaw j+Close j+Press L/R/LR {0,25..1} (48 ca), Press L+R, Press+ShrugLower, Funnel+Pucker, Shrug hai môi, UpperUp+LowerDown, Left/Right+Pucker, Press+ShrugUpper, 14 núm cùng lúc. Rò: dời > 40 mm tâm miệng hoặc sau đầu (z < −60 mm) tối đa 0,00006 mm ở 180 ca (ngưỡng 0,05). Đối xứng, biên độ, tuyến tính, co giãn: đạt (xem so_do). Thời gian trộn 0,43 ms/khung.
+
+ĐIỀU 2 (phép miễn): ĐÚNG MỘT chỗ hình học bị miễn trên Antonia: cặp cạnh (10464,11675) và (18272,27334) cách nhau 0,0062 mm ở nghỉ (hai chiều: cạnh 10464–11675 cắt tam giác kề, cạnh 18272–27334 cắt tam giác kề; bốn dòng 'chi tiết' là 2 chiều × 2 kiểu đo). Bị miễn ở 25 ca/360 lượt đo (Close ×1, jaw 0,5/0,75/1 + Close 1, Press Phải ×0,5/0,75/1, Press L+R, các tổ hợp có Press Phải + Close...). KHÔNG che ca nào khác: tập 'mới không miễn' trừ 'mới có miễn' chỉ gồm hai cặp này. NHƯNG độ sâu thật tại chỗ đó KHÔNG nhỏ: 0,394 mm (Close ×1), 0,408 (jaw 0,5+Close 1), 0,401 (jaw 0,75+Close 1), 0,423 (Press Phải ×0,5–1), cặp đối ứng 0,034–0,057 mm; trong khi cùng cạnh ở lưới nghỉ cắt tam giác bên cạnh sâu 0,034 mm (gấp 12 lần, và 4 lần ngưỡng 0,1). Tức phép miễn che một xuyên THÊM thật 0,39–0,42 mm; vẫn 'trượt cạnh chung' về mặt hình học nhưng không phải 'cùng một độ xuyên sẵn'. Ngưỡng 0,02 mm là hằng TUYỆT ĐỐI (SUY_BIEN = 2e-5 m) và đo bằng khoảng cách giữa hai ĐƯỜNG THẲNG chứa cạnh (không kẹp theo đoạn): số ứng viên (cạnh E cắt sẵn, cạnh chung F) dưới ngưỡng là 44 ở cỡ gốc, 54 / 34 / 28 khi nguồn co giãn ×0,8 / ×1,25 / ×1,5 (ngưỡng không tỉ lệ cỡ đầu; đo bằng đoạn thì 42/52/34/28). Ở cả bốn cỡ (×0,8, ×1, ×1,25, ×1,5) vẫn chỉ đúng MỘT chỗ thật sự bị miễn, độ sâu tỉ lệ đúng theo cỡ (0,339 / 0,423 / 0,529 / 0,635 mm). => ĐIỀU KIỆN của điều phối: đúng một chỗ = ĐÚNG; ngưỡng cần tỉ lệ = PHẢI BÁO điều phối (không tỉ lệ, ứng viên đổi 28–54 theo cỡ); độ sâu thật 0,39–0,42 mm > 0,1 = PHẢI BÁO điều phối để người dùng biết phép miễn che gì.
+"""
+
+diem_chan = [
+  "(1) Roll tự gập (kiểu không nhãn, 107–354 cặp, 1,9–3,4 mm ở ×0,75 và ×1). ĐANG ĐƯỢC VIẾT LẠI (agent khác sửa moi*.rs); số ở đây chỉ để ghi nhận.",
+  "(2) Khe Press theo Điều 1 (i) với luật chính: 0,267 (Trái) / 0,359 (Phải) mm ở cột 6, 7 / −8, −7 mm, ngoài vùng cài sẵn, hai môi lưới nghỉ hở 0,26–0,37 mm ở đó và Press chỉ giảm xuống 0,18–0,27. Nếu người dùng coi cột này cũng 'đã cài' thì phải nới luật tới mức bỏ 100 % cột Press.",
+]
+
+diem_nen_sua = [
+  "tests/moi_that, tests/do_cat::khe: CHƯA cài luật bỏ cột trong vùng lưới nghỉ đã cài sẵn (hàm khe lấy max mọi cột) → test bien_do_va_khe vẫn trượt theo chữ cũ. Việc phải sửa: thêm luật bỏ cột (hình học chung, theo rộng miệng) và in số khe cột bị bỏ để tra, kèm cảnh báo khi bỏ > 50 % cột.",
+  "Phép miễn Điều 2 trong tests/do_cat::cap_moi: dùng khoảng cách ĐƯỜNG THẲNG, ngưỡng tuyệt đối 2e-5 m. Nên đổi sang đoạn–đoạn và ngưỡng tính theo rộng miệng, và in độ sâu thật của cặp bị miễn.",
+  "Press dẹt 1,06 mm (ngưỡng ≥ 1) và Left/Right 5,98 (≥ 5), Funnel rộng/cao 1,41 (≤ 1,5; ở co giãn ×1,5 là 1,49): biên mỏng; Close khe 0,495 (≤ 0,5) cũng sát.",
+  "src/moi_tach.rs (77 dòng) KHÔNG còn nối vào lib.rs/đâu cả (mã chết, không được biên dịch): hỏi người dùng rồi mới xoá. src/moi_do.rs + src/moi_anh.rs (155 + 132 dòng) là mã đo chỉ phục vụ test nằm trong src/ của crate sản phẩm; moi_do cũng nhân đôi ý với tests/do_cat (khe cột, giao tam giác).",
+  "Hàm công khai còn Ok với đầu vào xấu: đỉnh khoé NaN, nen_goc ngắn hơn lưới, nhóm rỗng (truong_ham trả None), sua_dong ham NaN, ep_khep d0 NaN; VungMoi::lai với w NaN ra TRS không hữu hạn. xuong_mat::tron với nen ngắn VẪN PANIC (ngoài phạm vi 5.6).",
+  "Thời gian dựng vùng môi 170–210 ms (ngân sách MAT-7.1 chỉ nói trộn); trộn 0,36–0,43 ms/khung chỉ cho vùng môi trên 36 030 đỉnh, phần lớn là chi phí cố định (1 núm cũng 0,42 ms): 28 % của ngân sách 1,5 ms/khung cho một vùng trong 8 vùng, có rủi ro khi ghép toàn mặt; chưa kết luận.",
+]
+
+diem_cho_nguoi_dung = [
+  "Điều 2: phép miễn che một xuyên THÊM thật 0,39–0,42 mm (không phải 0,006 mm hay 0,034 mm); ngưỡng 0,02 mm tuyệt đối không tỉ lệ theo cỡ đầu (ứng viên 28–54). Duyệt tiếp hay đòi sửa (ví dụ ngưỡng theo rộng miệng, hoặc xử lý riêng chỗ này) là quyết định của người dùng.",
+  "Điều 1: luật bỏ cột theo điểm cắt sẵn gần tỉ lệ rộng miệng bỏ 72–83 % cột và để lại các cột Press 6/7, −8/−7 mm trượt 0,27–0,36 mm. Cần người dùng chốt bán kính luật hoặc chấp nhận Press trượt.",
+  "Funnel rộng/cao: hộp bao 15,40 × 10,90 mm = 1,41 (≤ 1,5) ĐẠT (khác vòng 2: 1,73), diện tích 50,6 mm² (≥ 40).",
+  "Roll dời mạnh (tới ~25 mm) chưa được xem bằng mắt; đang viết lại nên bỏ qua đến khi có bản mới.",
+]
+
+nhan_dinh = [
+  "Cả hai điều người dùng chốt giúp phần lớn, nhưng không đủ: sau Điều 2, chỉ còn Roll là chặn xuyên; sau Điều 1, Press còn trượt khe ở cột không cài sẵn (0,27 / 0,36 mm).",
+  "Hướng sửa gợi ý (không phải kết quả đo): hình khép Press cần khép cả các cột ở |x| 4–8 mm (khe nghỉ 0,26–0,37 mm), nơi hiện chỉ giảm tới 0,18–0,27.",
+]
+
+lenh = [
+  "snap: robocopy D:/single-person-v4/xuong/crates/xuong-mat-vung scratchpad/kiem_mat56_v3/snap_vung /E /XD target; Cargo.toml bản chụp thay version.workspace bằng 0.0.0 và phụ thuộc theo path",
+  "cd scratchpad/kiem_mat56_v3/chk && CARGO_TARGET_DIR=../tgt cargo build --release --offline --bin kt56c --bin kt56b --bin kt56s (profile release = opt-level s, lto, giống workspace)",
+  "../tgt/release/kt56c.exe > ../kt56c2.log ; SC=0.8|1.25|1.5 kt56c.exe > kt56c_sc*.log ; kt56b.exe ; kt56s.exe",
+  "wc -l src/moi*.rs src/gia_moi.rs src/lib.rs tests/moi_that.rs tests/do_cat/mod.rs tests/do_moi/*.rs tests/nap_moi/mod.rs ; python scratchpad/kiem_mat56_v3/hamdai.py <các file> (đếm ngoặc nhọn, in hàm ≥ 40 dòng); grep -rn moi_tach src tests ; grep -nE 'unsafe|todo!|unimplemented!' src/moi*.rs",
+]
+
+
+[vong_3.so_do]
+snap = "bản chụp build được nguyên vẹn (có mi*/nhan_cau*, không phải bỏ file); moi*.rs giữ nguyên từng byte"
+luoi_nghi = "134 cặp cạnh–tam giác cắt sẵn kiểu nhãn trên/dưới (143 kiểu không nhãn; tác giả báo 137, không tái lập đúng số, độ sâu max 0,524 mm đúng). Vị trí: x từ −23,8 đến +23,9 mm khung miệng, 0 cặp ở |x| < 9 mm; theo |x| [5–10): 5, [10–12): 15, [12–14): 12, [14–16): 12, [16–20): 50, [20+): 49. Cả hai môi (72 cạnh môi trên, 71 môi dưới). 'Răng lược ở |x| ≈ 10–16 mm' ĐÚNG MỘT PHẦN: vùng cài thực tế rộng tới 24 mm, 99/143 cặp ở |x| ≥ 16; chỗ sâu nhất 0,52 mm ở x ≈ −12..−11 và +10. Khe nghỉ theo cột (mm): x=−12: 0,60; +11: 0,62; −8: 0,26; −7: 0,37; −4: 0,82; 0: 1,11; 3: 0,85; 6: 0,37; 7: 0,26. 'Cột x = ±11–12 khe 0,6 kẹp giữa hai chỗ cài': ĐÚNG cho x = +11 (không cặp nào trong cột, cặp ở x = 10: 6 cặp / 0,51 và x = 12: 4 / 0,29); cột −12 thì tự nó chứa 2 cặp (sâu 0,52) và sát cột −11 có 7 cặp."
+khe_luat = "Luật bỏ cột (hình học chung): cột 1 mm theo x (khung miệng) bị bỏ nếu điểm giao của MỘT cặp cạnh–tam giác cắt sẵn ở lưới nghỉ (gộp kiểu nhãn và không nhãn) nằm trong cột gian ra mỗi bên R = 0,02 × rộng miệng (= 1,11 mm; rộng miệng 55,74 mm). Không ghi x cứng."
+khe_close = "đầy đủ cột x(mm):khe(mm)[nghỉ]: −20:0,231[0,24] −19:0,001 −18:0,254 −17:0,022 −16:0,326 −15:0,076 −14:0,124 −12:0,558[0,60] −11:0,034 −8:0,178[0,26] −7:0,365[0,37] −4:0,150[0,82] 0:0,495[1,11] 3:0,123[0,85] 6:0,274[0,37] 7:0,178[0,26] 10:0,021 11:0,639[0,62] 13:0,124 14:0,076 15:0,297 16:0,025 17:0,254 18:0,001 19:0,218. (ii) mọi cột: 0,639 (cột 11) → TRƯỢT. (i) bỏ 18/25 cột (72 %): giữ −8,−7,−4,0,3,6,7: max 0,495 → ĐẠT sát nút. Cột bị bỏ có khe max 0,639."
+khe_press = "Trái ×1: cột 6:0,267 7:0,175 10:0,021 11:0,612 13:0,128 14:0,076 15:0,302 16:0,026 17:0,250 18:0,001 19:0,115 20:0,078. (ii) 0,612 → TRƯỢT; (i) bỏ 10/12 cột (83 %), giữ 6, 7: 0,267 → TRƯỢT. Phải ×1: −21:0,091 −20:0,115 −19:0,001 −18:0,250 −17:0,024 −16:0,330 −15:0,076 −14:0,128 −12:0,542 −11:0,034 −8:0,175 −7:0,359. (ii) 0,542 → TRƯỢT; (i) bỏ 10/12 (83 %), giữ −8, −7: 0,359 → TRƯỢT. ×0,5 (chỉ báo): Trái 0,617 / (i) 0,318; Phải 0,570 / (i) 0,365. Độ nhạy r = 0 / 0,02 / 0,05 rộng miệng: Close (i) 0,639 / 0,495 / 0,495; Press Trái 0,612 / 0,267 / 0 (bỏ hết); Press Phải 0,359 / 0,359 / 0 (bỏ hết). Luật phụ 'khoảng x của 5 đỉnh' bỏ gần hết cột (Press giữ 0 cột): vô nghĩa, không dùng."
+xuyen_khong_mien = "cặp cắt MỚI (cạnh–tam giác), cả kiểu nhãn và không nhãn như nhau cho non-Roll: Close ×1 (jaw 1) 2 / 0,394; jaw 0,5 + Close 1 2 / 0,408; jaw 0,75 + Close 1 2 / 0,401; jaw 0,25 + Close 1 0; Press Phải ×0,5 / ×0,75 / ×1 2 / 0,423, ×0,25 0; Press Trái mọi hệ số 0; Press L+R ×0,5–1 2 / 0,423; Press L+R+ShrugLower 2 / 0,422; jaw 1 + Close 1 + Press (mọi hệ số) 2 / 0,394; jaw j+Close j (j ≤ 0,75) + Press 0. Tất cả hai cặp ấy là chỗ bị miễn."
+xuyen_co_mien = "0 cặp ở mọi ca non-Roll (180 ca). Roll: xem ly_do mục (1); kiểu nhãn chỉ thấy Roll hai môi ×1 7 cặp / 1,375 và Roll+... 0; 14 núm cùng ×1: nhãn 8 / 0,482, không nhãn 432 / 3,726, ×0,75 227 / 1,648, ×0,5 32 / 0,734 (chủ yếu Roll)."
+bien_do = "Close khe 0,639 (ngưỡng 0,5, xem khe); Funnel lỗ 50,6 mm² (≥ 40), hộp bao 15,40 × 10,90 = 1,41 (≤ 1,5); Pucker 7,36 (≥ 6); Left, Right 8 mốc 5,98, vòng 402 đỉnh min 5,61 (≥ 5); Roll giảm môi đỏ: Dưới 66,6 % (không cull; 80,5 % cull), Trên 93,7 % (93,5 %) (≥ 60); Shrug trên/dưới 4,01 (≥ 3); LowerDown, UpperUp 5,02 (≥ 4); Press dẹt 1,06 (≥ 1); Press khe xem khe_press."
+doi_xung = "UpperUp, LowerDown, Left/Right, Pucker, Funnel, Press, Roll p95 0,0000 max ≤ 0,0002 mm; Close p95 0,0000 / max 0,0001 (hình sửa Close riêng cũng 0,0000); ShrugUpper 0,0066 / 0,0281; ShrugLower 0,0056 / 0,0161: đạt."
+ro = "toàn 180 ca (mọi hệ số, mọi tổ hợp, đã trừ trường hàm jawOpen): đỉnh cách tâm miệng > 40 mm hoặc z khung < −60 mm dời tối đa 0,00006 mm (ngưỡng 0,05): đạt. Số 9,9 / 34 mm ở bản đo co giãn ×1,25 / ×1,5 chỉ vì mã đo dùng 40 mm tuyệt đối trong khi cổng vùng ở bản đó là 0,715 × rộng miệng = 50–60 mm (không phải rò)."
+tuyen_tinh = "lệch 0,5 × trường vs trộn w = 0,5: 5,97e-8 m (≤ 6e-8) ở 14 núm"
+co_gian = "co giãn đầu ×0,8 / ×1 / ×1,25 / ×1,5 quanh (0; 1,55; 0,04), cả mốc khớp: biên độ tỉ lệ ĐÚNG: Left khoé 4,78 / 5,98 / 7,47 / 8,97; Pucker 5,89 / 7,36 / 9,20 / 11,04; Funnel diện tích tỉ lệ bình phương (32,5 / 50,6 / 79,1 / 114,2), rộng/cao 1,47 / 1,41 / 1,37 / 1,49 (≤ 1,5, biên mỏng ở ×1,5); cặp cắt mới không miễn đúng 2 cặp ở mọi cỡ, độ sâu tỉ lệ (0,339 / 0,423 / 0,529 / 0,635); đúng một chỗ miễn ở mọi cỡ; lưới nghỉ 134 cặp ở mọi cỡ. Khe cột 1 mm KHÔNG so được giữa các cỡ vì mã đo của người kiểm dùng lọc 2,5 mm và cột 1 mm tuyệt đối: chưa kết luận khe ở cỡ khác."
+dau_vao_xau = "kt56b (bản chụp): Err (không panic) ở lưới rỗng, không tam giác, chỉ số vượt, đỉnh NaN/Inf/trùng, khớp rỗng/vượt, lưới 3 đỉnh, truong/ ep_khep/ sua_dong với kích thước lệch; Ok: đỉnh khoé NaN, nen_goc ngắn, nhóm rỗng, hàm/d0 NaN, 7 tham số xấu (kết quả hữu hạn); lai w NaN ra TRS không hữu hạn; xuong_mat::tron nen ngắn PANIC (ngoài phạm vi)."
+thoi_gian = "dựng vùng môi 169 ms lần đầu, 188–210 ms (5 lần); trộn 15 núm + jaw (w = 0,7), 17 hình sửa, 8 500 đỉnh trong hình sửa, 36 030 đỉnh lưới: 0,427 ms/khung (1 luồng, trung bình 1000 lần, opt-level s + lto); 1 núm 0,417. Ngân sách MAT-7.1: 1,5 ms/khung cho cả mặt (15 751 đỉnh đầu, ~170 xương, ≤ 60 hình sửa): vùng môi chiếm 28 %; chưa kết luận cả mặt."
+luat_chung = "Không còn hằng số tên Antonia (grep 'antonia' trong moi*.rs: 0). Mọi độ dài của ThamSoMoi là phần rộng miệng (theo_rong), cổng vùng cũng theo rộng miệng (khác vòng 2); hằng của trường khép (moi_ep: KHE, G_DU, G_HET, L_DU, L_HET, DOC, R_CAI, HOP_*) đều là phần rộng miệng; chỉ còn epsilon số học tuyệt đối (1e-14…1e-30, 1e-7, 1e-5, 1e-4 ghép gương). 'Trường khép' là luật chung theo thiết kế: tính từ chính lưới nghỉ của nhân vật (cột dọc trong khung miệng, bao Lipschitz quanh cặp cắt sẵn), không chứa vị trí x cứng; kiểm co giãn ×0,8–×1,5 đạt; CHƯA thử nhân vật thứ hai nên chưa kết luận chắc."
+code = "wc -l: moi_kieu 214, moi_do 155, moi_dung 165, moi 153, moi_anh 132, moi_ep 122, moi_truong 119, moi_truong_thu 98, moi_mep 97, gia_moi 93, moi_khep 86, moi_dong 84, moi_ep_cat 77, moi_tach 77 (không biên dịch), moi_lan 73, moi_guong 69, moi_nut 43, lib.rs 39, tests/moi_that 191, do_cat 178, do_moi 106 + ca 70, nap_moi 58. 0 file > 300. Hàm ≥ 40 dòng (python đếm ngoặc): moi_ep::truong_khep 44, moi_that::ro_doi_xung_tuyen_tinh 43, do_moi::do_nut 41, gia_moi::moi_gia 40; 0 hàm > 100. 0 unsafe/todo!/unimplemented!. => chat_luong dat. Mã chết: moi_tach.rs. Trùng/đặt sai chỗ: moi_do + moi_anh (mã đo) trong src sản phẩm."
+
+
+[vong_2]
+vong = 2
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-10"
+tieu_chi = "15 núm mouth* (Roll/Press/Funnel/Close/Shrug/Left/Right/LowerDown/UpperUp): mỗi núm đạt ngưỡng bảng 04_mat.md. Tiêu chí người dùng chốt (qua điều phối): xuyên THÊM so với lưới nghỉ ≤ 0,1 mm, đo kiểu chặt nhất (cạnh–tam giác, cặp giao cắt MỚI so với nghỉ), TÍNH CẢ vùng khoé; rò ngoài vùng ≤ 0,05 mm; đối xứng p95 ≤ 0,1 / max ≤ 0,3 mm; khe đo cột 1 mm (Close ≤ 0,5; Press ≤ 0,1)."
+
+ly_do = """
+TRƯỢT vòng 2, và CHỈ vì xuyên thêm (cạnh–tam giác). Mọi tiêu chí khác ĐẠT theo phép đo riêng của người kiểm (mã kiem_mat56_v2/kt56.rs, kt56b.rs, kt56s.rs; không dùng moi_do/moi_anh/do_cat của tác giả; bản chụp crate tại scratchpad/snap_vung vì may.rs/ma.rs của agent khác đang sửa dở làm crate gốc không build ở thời điểm đo; các file moi*.rs trong bản chụp = file gốc, test của chính crate gốc đã chạy được trước đó).
+
+Đã sửa đúng so với vòng 1: (1) rò ra sau đầu: 0 đỉnh da z khung < −60 mm bị dời ở cả 14 núm trường; đỉnh cách tâm miệng > 40 mm dời 0,000 mm ở mọi núm kể cả hình sửa Close riêng (vòng 1: 1,2–6,9 mm). (2) Close đối xứng: p95 0,0000 / max 0,0001 mm (vòng 1: 2,46 / 6,96). (3) khe cột 1 mm: Close 0,269 mm (≤ 0,5), Press trái 0,080, Press phải 0,091 (≤ 0,1) (vòng 1: 1,648 / 0,576 / 0,597). (4) Roll ≤ 90° (CUON_TOI_DA = π/2), giảm môi đỏ KHÔNG cần bỏ mặt sau: RollUpper 93,7 %, RollLower 66,2 % (≥ 60; cull mặt sau: 93,5 / 80,5). (5) đầu vào xấu: các hàm công khai mới trả Err thay vì panic (xem so_do.dau_vao_xau).
+
+Còn trượt (xuyên thêm, cạnh–tam giác, cặp mới so với nghỉ 134 cặp / sâu 0,524 mm):
+ • jawOpen 1 + Close 1: 32 cặp mới, sâu 0,323 mm (đúng số tác giả); trong đó vùng môi 25 cặp / 0,323, khoé 7 cặp / 0,028.
+ • PressLeft ×0,5: 20 cặp / 0,223; PressRight ×0,5: 18 cặp / 0,218 (đúng số tác giả).
+ • THÊM so với tác giả báo (test chỉ thử hệ số 0,5 và 1): Press ×0,25: Trái 6 cặp / 0,268, Phải 10 / 0,296; Press ×0,75: Trái 31 / 0,152, Phải 34 / 0,117. Press ×1 đạt (0,031 / 0,055).
+ • Close lệch hàm: jaw 0,5 + Close 1: 55 cặp / 0,307; jaw 0,75 + Close 1: 80 cặp (kiểu D) / 0,172. jaw 1 + Close 0,5 / 0,75 và jaw = Close = 0,25 / 0,5: 0 cặp.
+ • Kiểu D (không dùng nhãn trên/dưới: mọi cạnh da × mọi tam giác da gần miệng không chung đỉnh — khớp dòng "Tự xuyên: 0 cặp tam giác da ngoài cắt nhau" trong bảng ngưỡng): thêm Roll lỗi: RollLower ×0,75 38 cặp / 1,233 mm, ×1 207 cặp / 2,516; RollUpper ×0,75 23 / 1,698, ×1 107 / 1,939; Roll trên+dưới ×1 352 cặp / 3,229 (khoé 3,229); Roll ×0,25 và ×0,5: 0. Kiểu nhãn (C) không thấy vì cặp cắt giữa tam giác CÙNG môi (môi cuộn tự gập) không tính là "môi trên–dưới".
+ • Tổ hợp ngoài danh sách (chỉ báo): jawOpen 1 + Close 1 + PressLeft 1: 721 cặp mới / 1,800 mm (hình sửa Press dựng trên lưới nghỉ, không cộng được lên dáng há); 14 núm trường (không Close) ×1: 549 cặp / 4,454 (chủ yếu Roll ở khoé).
+ Các tổ hợp đạt: Press L+R ×1 (0,055), Press L+R+ShrugLower (0,054), Funnel+Pucker, Shrug trên+dưới, UpperUp+LowerDown, Left+Pucker, ShrugLower+LowerDown: 0 cặp mới sâu hơn 0,06 mm. Roll trên+dưới ×1: do_cat của tác giả (nhãn trắc địa toàn lưới) 0 cặp; nhãn của người kiểm (Dijkstra giới hạn trong vùng miệng) 7 cặp khoé / 1,378 mm; kiểu D 352 cặp / 3,229 — kết quả phụ thuộc cách gán nhãn môi trên/dưới ở khoé, kiểu D không phụ thuộc nhãn.
+
+Kết luận: không phải lỗi dựng đơn lẻ mà là bản chất hình sửa tuyến tính: lưới nghỉ nguồn đã tự xuyên 134 cặp (sâu tới 0,524 mm); nội suy tuyến tính từ nghỉ tới dáng ép làm tập cặp xuyên ĐỔI (cặp cũ biến mất, cặp mới xuất hiện) ở hệ số trung gian, nên đo "cặp mới" ra 0,1–0,3 mm dù mọi cặp mới đều nông hơn xuyên sẵn của nghỉ (0,524). Tiêu chí người dùng vẫn giữ 0,1 mm nên TRƯỢT. Chữ ký test của tác giả (xuyen_cap_moi) đo đúng và đang FAILED có chủ ý, 2/3 test moi_that đạt.
+"""
+
+diem_chan = [
+  "(1) Press ×0,25 / ×0,5 / ×0,75 (0,268–0,296 / 0,218–0,223 / 0,117–0,152 mm > 0,1) và jawOpen 1 + Close 1 (0,323 mm). Test của tác giả chỉ có mốc 0,5 và 1 nên che mất 0,25 và 0,75.",
+  "(2) Roll ×0,75 và ×1 tự gập (kiểu D, 1,2–2,5 mm; tổ hợp Roll trên+dưới 3,2 mm ở khoé) — chỉ chặn nếu điều phối/người dùng tính 'tự xuyên mọi tam giác da' (bảng ngưỡng) chứ không chỉ 'môi trên–dưới'; cần chốt.",
+]
+
+diem_nen_sua = [
+  "Test moi_that thêm hệ số 0,25 và 0,75 cho mọi núm, thêm jaw 0,5/0,75 + Close 1, và một tổ hợp có Press + Close + jaw (hiện Press dựng trên lưới nghỉ nên không cộng được lên dáng há).",
+  "Phép đo xuyên mới có hai kiểu (do_cat nhãn trên/dưới; D không nhãn). Nên thêm kiểu không nhãn vào test để bắt Roll tự gập.",
+  "Cổng vùng miệng vung_trong/vung_ngoai = 30/40 mm TUYỆT ĐỐI (không theo rộng miệng): xem so_do.luat_chung — phải đổi sang tỉ lệ theo h.rong trước khi áp cho nhân vật khác.",
+  "Biên độ (len_tren 5 mm, xuong_duoi, shrug 4, ngang 6,5, chu 8, press 1, pheu 13 mm…), suy_shrug 12 mm, nen_press 6 mm, cuon_mo/sau/chan 4–5 mm, dong_lan 25 mm, gan_khep/gan_dong 1–1,6 mm đều là mét tuyệt đối 'chọn bằng bản thử trên Antonia'; chỉ ngang_w/doc_w/doc_cam_w/pheu_u/cuon_k tỉ lệ theo rộng miệng. Không có hằng số tên Antonia hay nhánh riêng, nhưng bộ số tối ưu cho Antonia.",
+  "Mã đo (moi_do.rs, moi_anh.rs: 291 dòng) nằm trong src/ của crate sản phẩm, chỉ phục vụ test; và có hai bản đo trùng ý (src/moi_do.rs với tests/do_moi + tests/do_cat; gan_mat/Möller–Trumbore viết hai lần). Nên chuyển sang tests/ hoặc một mod #[cfg(test)].",
+  "Hàm tron (xuong_mat) vẫn panic với nen ngắn hơn da — ngoài phạm vi 5.6 nhưng 5.6 phụ thuộc.",
+]
+
+diem_cho_nguoi_dung = [
+  "Hai hướng điều phối đã chốt nếu vẫn vượt: (a) hình sửa trung gian cho Press ở hệ số 0,5, cùng thủ tục như hình w = 1; (b) nếu (a) không đủ, bước chiếu tách môi sau trộn, chỉ trong vùng môi, có test chứng minh không đổi các núm đã đạt quá 0,05 mm. Nhận định người kiểm: xem nhan_dinh.",
+  "Funnel rộng/cao: kế hoạch ghi 'rộng/cao ≤ 1,5' cho lỗ miệng. Đo hộp bao: rộng 15,40 mm / cao 8,90 mm = 1,73 (> 1,5); diện tích 72,2 mm² chỉ bằng 53 % hộp bao 137 mm² (lỗ dạng quả trám). Tác giả đo mô-men 1,24. Đọc đúng chữ kế hoạch ('rộng/cao' của lỗ) là hộp bao → Funnel phụ TRƯỢT ở 1,73; mô-men là tỉ số elip tương đương, một cách hiểu khác không có trong kế hoạch. Cần người dùng chốt; chưa tính vào ket_luan vì trượt sẵn bởi xuyên.",
+  "Roll dời mạnh: RollUpper dời đỉnh tới 24,7 mm, RollLower 25,2 mm (đỉnh |s| < 8 mm, trung bình 10–16 mm trong |s| < 4 mm); chỉ vùng |s| ≤ 12 mm bị dời mạnh, |s| > 12 mm dời ≤ 4,5 / 7,7 mm; dải 15–25 mm cách tâm miệng dời tới 25 mm; > 40 mm: 0. Về hình học là xoay 90° quanh trục sau gờ 4 mm: dời = bán kính × √2 nên 25 mm ứng với đỉnh xa trục ~17 mm. Không có hình L3 hay mốc tham chiếu cho Roll nên người kiểm CHƯA KẾT LUẬN 'hợp lý' hay không; mô tả: môi đỏ dày ~5–6 mm mà cuộn kéo cả vùng s ≤ 12 mm. Cần mắt người xem hình dựng (viewer).",
+  "Press/Close nội suy: xem diem_chan. Cần chốt có tính hệ số 0,25/0,75 và tổ hợp jaw 0,5/0,75 + Close 1 vào tiêu chí (người kiểm đã tính).",
+]
+
+nhan_dinh = [
+  "Với 3 ca điều phối nêu (Close×jaw 1; PressL ×0,5; PressR ×0,5) phép đo của người kiểm ra 0,323 / 0,223 / 0,218 mm — cùng số của tác giả, đều > 0,1 mm: vẫn vượt.",
+  "(a) hình trung gian ở mốc 0,5 cho Press: KHÔNG đụng interface RaVung/HinhSua. HinhSua{ten, kich: Vec<(NutArkit, mốc)>, hinh}, kích hoạt = Π min(w/mốc, 1) (xuong_mat::tron::kich_hoat) đã cho phép dựng đường gãy khúc bằng nhiều hình sửa cùng núm với mốc khác nhau (hình A mốc 0,5 + hình B mốc 1: tại w = 0,5 ra A + 0,5·B, tại 1 ra A + B), nên code miền khác (tron, 6.2, 6.3, nướng 7.2) đọc hình sửa như cũ. Cái bị phá: tính tuyến tính 'w 0,5 = nửa trường' (test ro_doi_xung_tuyen_tinh hiện kiểm cho cả Press) và nướng mức game 7.2 (nút gạt tuyến tính chỉ khớp ở w = 1). NHƯNG KHÔNG ĐỦ: Press cũng vượt ở ×0,25 (0,27–0,30) và ×0,75 (0,12–0,15); nút 0,5 chỉ sửa đúng một điểm. Cần ít nhất 3 nút (0,25 / 0,5 / 0,75) mỗi bên Press — +6 hình sửa trên 15 hiện có, vẫn trong ngân sách ≤ 60 của 7.1 — và vẫn có thể hỏng giữa các nút. Không giải quyết Close (jaw 0,5/0,75 + Close 1: 0,31 / 0,17).",
+  "Close 0,323 mm: hợp (b) hơn, hoặc một bước ép tách trong lúc DỰNG chính hình Close (lặp đẩy hai môi tách ≥ 0 trên dáng há đầy đủ, không cần interface mới vì kết quả vẫn là delta hình sửa) cho điểm w = 1; nhưng chỉ chiếu lúc dựng thì không cứu hệ số trộn lệch (jaw 0,5 + Close 1) và tổ hợp Press+Close+jaw (721 cặp / 1,8 mm) — cần (b) chạy lúc trộn. Thực tế: (b) đụng hợp đồng của xuong_mat::tron (hiện cộng thuần Σ hình sửa, không trạng thái): phải thêm bước sau-trộn (vd. hook hậu xử lý theo vùng) — nghĩa là sửa xuong-mat (miền chung, MAT-7.1), không chỉ xuong-mat-vung; và phải đo chi phí ms/khung (ngân sách 7.1 ≤ 1,5 ms).",
+  "Khuyến nghị người kiểm: (1) Close dựng thêm bước ép tách lúc dựng (không đổi interface); (2) Press: dùng (b) chiếu tách ở bước trộn thay vì thêm nút (vì lỗi ở mọi w trung gian, nút chỉ vá điểm); (3) Roll tự gập (kiểu D) cần quyết có tính; cách rẻ: kẹp góc cuộn dưới 90° hoặc giảm cuon_k để môi không gập vào nhau. Đây chỉ là nhận định, không phải kết luận đo.",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-vung --offline --release moi  (lọc tên chỉ ra 15 unit + xuyen_cap_moi vì tên 2 test kia không chứa 'moi')",
+  "cargo test -p xuong-mat-vung --offline --release --test moi_that -- --nocapture --test-threads 1; XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-vung --offline --release moi; XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-vung --offline --release --test moi_that",
+  "cd scratchpad/kiem_mat56_v2 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin kt56 --bin kt56b --bin kt56s ; target/release/kt56.exe > kt56.log ; kt56b.exe ; kt56s.exe",
+  "wc -l src/moi*.rs src/gia_moi.rs src/lib.rs tests/moi_that.rs tests/do_cat/mod.rs tests/do_moi/mod.rs tests/nap_moi/mod.rs",
+  "python scratchpad/kiem_mat56/hamdai.py <các file trên> (ghép ngoặc nhọn đo độ dài từng hàm)",
+  "grep -nE 'unsafe|todo!|unimplemented!' src/moi*.rs src/gia_moi.rs ; awk bỏ phần sau #[cfg(test)] rồi grep unwrap/expect/panic!/assert!",
+]
+
+[vong_2.so_do]
+test_unit = "cargo test -p xuong-mat-vung --release moi: lib 15 passed (moi*, gia_moi, ma::thu::phong_ra..., gia::chay_vung_moi), 0 failed; XUONG_VANG_BAT_BUOC=1 cũng 15 passed"
+test_moi_that = "2 passed; 1 failed (xuyen_cap_moi, có chủ ý); cả thường và XUONG_VANG_BAT_BUOC=1; ro_doi_xung_tuyen_tinh và bien_do_va_khe ok"
+tai_lap_tac_gia = "Phép đo riêng ra đúng số tác giả: Close 0,323 / 32 cặp; PressL ×0,5 0,223; PressR ×0,5 0,218; Press ×1 0,031 / 0,055. Lưới nghỉ 134 cặp (kiểu nhãn) / 143 cặp (kiểu D) sâu max 0,524 mm"
+xuyen_theo_he_so = "kiểu nhãn (C), cặp mới / sâu mm: Press Trái ×0,25 6/0,268, ×0,5 20/0,223, ×0,75 31/0,152, ×1 13/0,031; Press Phải ×0,25 10/0,296, ×0,5 18/0,218, ×0,75 34/0,117, ×1 10/0,055; Close(jaw 1) ×1 32/0,323; mọi núm còn lại và mọi hệ số: 0 cặp mới. Kiểu D thêm: RollLower ×0,75 38/1,233, ×1 207/2,516; RollUpper ×0,75 23/1,698, ×1 107/1,939"
+to_hop = "jaw1+Close1 32/0,323; Press L+R ×1 40(D)/0,055; Press L+R ×0,5 39/0,223; Press LR+ShrugLower 40/0,054; Funnel+Pucker 0; Shrug trên+dưới 0; Roll trên+dưới ×1 (D) 352/3,229, ×0,75 65/3,338, ×0,5 0; RollU+Funnel 137/1,437; RollL+Pucker 135/3,064; 14 núm ×1 549/4,454, ×0,5 41/0,989; jaw1+Close1+PressL 721/1,800; jaw 0,5+Close 1 55/0,307 (nhãn), 106/0,307 (D)"
+ro = "đỉnh cách tâm miệng > 40 mm hoặc z khung < −60 mm dời > 0,05 mm: 0 đỉnh ở cả 14 núm trường, Close(hình sửa riêng) cũng 0; ở dải: Left/Right 6,50 mm ở mọi dải < 40 mm (kể cả 25–40 mm: 6,497; cổng 30→40 mm làm vòng khoé min 5,59 so max 6,50); Press <15 mm 2,2, 15–25 2,8, 25–40 2,5; Roll Upper 15,0 / 24,7 / 12,5; Roll Lower 18,4 / 25,2 / 21,5; Funnel 4,8 / 4,5 / 3,7; Pucker 4,5 / 7,1 / 7,4; Close riêng 22,9 / 23,0 / 20,6 (đều 0 ở > 40 mm). Mốc cách tâm = dải 0–15, 15–25, 25–40 mm"
+doi_xung = "UpperUp, LowerDown, Left/Right, Pucker, Funnel, Roll, Press (p95 0,0000; max 0,0000–0,0002), Close p95 0,0000 / max 0,0001 (hàm jawOpen 0,0001), ShrugUpper p95 0,0066 / max 0,0280, ShrugLower 0,0056 / 0,0162 — tất cả đạt (≤ 0,1 / 0,3)"
+khe = "nghỉ 1,108 mm; Press Trái 0,080 (nghỉ 0,623), Press Phải 0,091 (nghỉ 0,598); jawOpen+Close 0,269 (cột x lớn nhất hở 0,27 mm); Press ×0,5 khe 0,353 / 0,340 (chỉ báo, ngưỡng áp ở ×1)"
+bien_do = "UpperUp 5,00 / 5,00 (≥ 4); LowerDown 5,00 / 5,00; ShrugUpper 4,00, ShrugLower 4,00 (≥ 3); Left, Right 5,96 (8 mốc), vòng 5,59 (≥ 5); Pucker 7,33 (≥ 6); Press dẹt 1,70 (≥ 1); Funnel lỗ 72,2 mm² (≥ 40); Roll giảm môi đỏ 93,7 % / 66,2 % không cull (≥ 60); Close khe 0,269 — 15/15 đạt biên độ (Funnel rộng/cao xem điểm chờ)"
+roll = "RollUpper 93,7 %, RollLower 66,2 % giảm môi đỏ mặt trước (z-buffer 0,1 mm, không bỏ mặt sau); hệ số 0,5: 74,3 % / 44,3 %; góc cuộn tối đa kẹp ở π/2 (CUON_TOI_DA, test có kẹp 3,0 rad)"
+funnel = "lỗ 72,2 mm²; hộp bao 15,40 × 8,90 mm = 1,73; hệ số 0,5: 44,3 mm², 16,6 × 5,1 mm = 3,25 (chỉ báo)"
+tuyen_tinh = "lệch 0,5 × trường vs trộn w = 0,5: ≤ 6e-8 m ở 14 núm trường"
+nan = "0 đỉnh NaN/Inf ở mọi ca"
+dau_vao_xau = "kt56b (bản mới): dung_moi/dung_hinh_moi/truong/sua_dong/ep_khep trả Err, không panic, ở: lưới rỗng, không tam giác, chỉ số vượt, đỉnh NaN/Inf/trùng, khớp rỗng/vượt, nen_goc ngắn, nhóm rỗng, lưới 3 đỉnh, 7 tham số xấu, truong dinh ngắn/rỗng (Roll, Funnel), sua_dong hàm ngắn, ep_khep d0 ngắn/dinh ngắn (đã sửa so với vòng 1). Chưa tốt: 'dinh khoe NaN' và 'nen_goc ngắn hơn' trả Ok; VungMoi::lai với w NaN ra TRS không hữu hạn; xuong_mat::tron với nen ngắn VẪN PANIC (ngoài phạm vi 5.6)"
+luat_chung = "Không có hằng số/nhánh theo tên Antonia (grep 'antonia' chỉ ở doc moi_kieu). Cổng vùng miệng 30/40 mm là TUYỆT ĐỐI, không theo rộng miệng: co giãn đầu quanh (0, 1,55, 0,04) m (kt56s) → Left ở khoé: ×0,8 5,96 mm; ×1,0 5,96; ×1,25 3,12; ×1,5 0,00 mm (không dời); Pucker khoé: 7,33 / 7,33 / 3,85 / 0,00; ShrugLower: 3,69 / 3,69 / 1,98 / 0,00. Hằng mặt nạ ngang_w, doc_w, pheu_u, cuon_k theo rộng miệng (h.rong); biên độ, suy_shrug, nen_press, cuon_mo/sau/chan, dong_lan, gan_* mét tuyệt đối. Kết luận: luật chung CHƯA đạt cho mặt rộng hơn ~20 % Antonia (ARKit không đòi co giãn, nhưng pipeline đa nhân vật cần)"
+luat_code = "wc -l (dòng): moi.rs 142, moi_anh.rs 136, moi_do.rs 155, moi_dong.rs 88, moi_dung.rs 161, moi_guong.rs 69, moi_khep.rs 93, moi_kieu.rs 178, moi_lan.rs 73, moi_mep.rs 112, moi_nut.rs 43, moi_truong.rs 119, moi_truong_thu.rs 97, gia_moi.rs 93, lib.rs 32, tests/moi_that.rs 177, tests/do_cat/mod.rs 114, tests/do_moi/mod.rs 117, tests/nap_moi/mod.rs 58. 0 file > 200 dòng. Hàm dài nhất (đếm ngoặc nhọn, hamdai.py): moi_do::hai_tam 26 … moi_mep::khep_mep 37, moi_lan::lan_dieu_hoa 35, moi_truong::truong_dung 35, moi_anh::lo_mieng 35, gia_moi::moi_gia 40, tests do_moi::do_nut 43, moi_that::ro_doi_xung_tuyen_tinh 43. 0 hàm > 100 dòng. 0 unsafe/todo!/unimplemented!; production không có unwrap/expect/panic!/assert!. => chat_luong dat"
+
+[vong_1]
+vong = 1
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-10"
+tieu_chi = "15 núm mouth* (trừ Smile/Frown dùng chung khoé) gồm Roll/Press/Funnel/Close/Shrug/Left/Right: mỗi núm đạt ngưỡng; 0 xuyên môi trên–dưới > 0,1 mm (04_mat.md dòng 131). Ngưỡng biên độ: dòng 150-155; Close ≤ 0,5 mm: dòng 136 (MAT-6.3); rò ngoài vùng ≤ 0,05 mm và đối xứng p95 ≤ 0,1 / max ≤ 0,3 mm: dòng 154-155."
+
+ly_do = """
+TRƯỢT, 1 điểm chặn chắc chắn + 3 điểm lệch giữa phép đo của tác giả và của người kiểm (xem diem_chan, ghi_chu). Test của tác giả xanh thật (unit 20, moi_that 1, cả khi XUONG_VANG_BAT_BUOC=1) và ĐỀU tái lập được các số biên độ; nhưng test không kiểm rò ngoài vùng, không kiểm đối xứng của MouthClose, và tiêu chí xuyên bị đọc lại thành "xuyên THÊM".
+Đo bằng mã riêng kiem_mat56/src/kt56.rs (+ kt56b.rs đầu vào xấu), dữ liệu thật Antonia dáng gốc, gọi dung_moi + xuong_mat::tron (đúng đường trộn của hình sửa). KHÔNG dùng moi_do.rs / moi_anh.rs: xuyên đo 3 kiểu riêng (A: chiếu dọc trục môi; B: điểm gần nhất; C: cạnh–tam giác cắt nhau, kiểu chắc nhất), khe đo bằng cột 1 mm, lỗ miệng/môi đỏ bằng ảnh z-buffer 0,1 mm tự viết, nhãn môi trên/dưới bằng Dijkstra hai nguồn tự viết.
+
+(1) ĐIỂM CHẶN, RÒ RA SAU ĐẦU. Mặt nạ vùng môi (elip trong khung miệng, bỏ qua trục z) vẫn >0 ở các đỉnh da NẰM SAU ĐẦU cùng x,y với miệng. Đỉnh da có z khung < −60 mm (cách miệng > 60 mm về sau, z thế giới ≈ −95 mm, y ≈ 1549 mm, gáy/chẩm) bị dời: Funnel 34 đỉnh max 3,48 mm; Pucker 36 / 6,85; Left và Right 34 / 6,50; ShrugLower 43 / 4,00; ShrugUpper 27 / 4,00; PressL, PressR 13 / 1,16; LowerDownL/R và UpperUpL/R 16 / 2,50; Roll 0. Ví dụ MouthLeft dời đỉnh 594 (thế giới 0,0; 1549,5; −95,1 mm) 5,37 mm. Ngưỡng của kế hoạch: rò ngoài vùng ≤ 0,05 mm (dòng 154, hằng RO_NGOAI_VUNG_MM). Vượt 20–130 lần. Hình sửa của 14 núm chứa 253–858 đỉnh (kể cả các đỉnh gáy). Phần dời nằm trong bán kính 40 mm quanh miệng (má, cằm, cánh mũi) giảm dần bình thường (Press: 1,5 mm ở 15–25 mm; Left: 6,5 mm đều tới 40 mm, tức cả má/cằm dời bằng môi).
+(2) XUYÊN: 12/15 núm không giảm xuyên có sẵn; chữ đúng "0 xuyên > 0,1 mm" KHÔNG đạt dù đo kiểu nào (xem chờ người dùng). Lưới nghỉ đã tự xuyên 0,699 mm (vùng môi) và 0,469 mm (sát khoé) theo kiểu A; tác giả báo 0,691 mm: khớp. Núm nào cũng giữ nguyên con số này (đỉnh xấu không được sửa). Chỉ Roll (cả hai) và jawOpen+Close giảm về 0 vì môi cuộn/hàm kéo ra.
+(3) KIỂU C (cạnh–tam giác cắt nhau, so với lưới nghỉ có sẵn 134 cặp, độ sâu max 0,524 mm): các cặp MỚI so với nghỉ: PressLeft 32 cặp ở vùng môi, sâu tới 0,427 mm; PressRight 30 / 0,198; PressL+PressR 77 / 0,484; Press+ShrugLower 97 / 0,467; ShrugUpper 2 / 0,217; Shrug cả hai 6 / 0,450; jawOpen+Close 13 / 0,355. Kiểu A (theo đỉnh, giống kiểu tác giả) lại cho Press +0,085/+0,081 (khớp 0,084/0,079 của tác giả, nên phép đo của tác giả đúng ở mức đỉnh), Shrug trên +0,035 (khớp). Hai cách khác nhau 3–5 lần ở Press; cách C bắt cả cạnh dài giữa hai đỉnh. Chưa kết luận Press "xuyên thêm ≤ 0,1" đạt hay không; nghiêng về không.
+(4) KHE (Press ≤ 0,1 mm, Close ≤ 0,5 mm), cột 1 mm dọc miệng, đỉnh ở mép hai môi (gần mặt kia < 2,5 mm ở lưới nghỉ): khe nghỉ 1,108 mm (tác giả 1,14: khớp). Press trái sau: 0,576 mm (nghỉ 0,623); chỉ một cột x = 11 mm còn 0,58 mm, các cột khác ≤ 0,18 mm. Press phải 0,597 mm. jawOpen+Close: 1,648 mm; hai cột x = −12 mm (1,50) và x = +11 mm (1,65) hở, các cột còn lại 0,19–0,23 mm. Tác giả báo 0,09 và 0,23 vì dùng 14 cột rộng 2,8 mm (cột rộng che chỗ hở cục bộ). Kế hoạch không quy định cột rộng bao nhiêu → chờ người dùng; theo cột 1 mm thì Press và Close TRƯỢT.
+(5) Close KHÔNG đối xứng: hình sửa jawOpen×mouthClose riêng (không tính hàm) lệch trái/phải p95 2,46 mm, max 6,96 mm (ngưỡng p95 ≤ 0,1, max ≤ 0,3); trường jawOpen tạm đối xứng 1e-4 mm. Cặp hở x = −12 và +11 mm cũng bất đối xứng. 13 cặp núm khác đối xứng p95 0,0000 mm, max 0,0002 mm; PressL/PressR p95 0,0824 mm (đạt) max 0,1757 mm (đạt).
+(6) Roll ĐẠT nhưng tại khoé xuyên nặng: tính ảnh vùng môi đỏ chỉ mặt trước (cull mặt sau) cả hai Roll giảm 96,1 % (≥ 60 %; tác giả 96,3–97,1 %); KHÔNG cull (z-buffer thấy cả mặt sau của môi đã lật 115°) RollUpper chỉ giảm 50,2 % (< 60) và không đơn điệu (hệ số 0,5 giảm 92,5 %). Cạnh–tam giác cắt ở vùng khoé |u| ≥ 0,75: RollUpper 7 cặp sâu tới 3,95 mm, Roll hai môi 18 cặp 3,32 mm, ShrugUpper+Roll 7 / 3,96 mm, cả 14 núm 21 / 3,01 mm (tác giả đo Roll 0,000 vì loại khoé khỏi tiêu chí).
+(7) Funnel: diện tích lỗ 72,2 mm² (tác giả 72,25; khớp, ≥ 40 đạt); tỉ số rộng/cao: tác giả 1,24; hộp bao của người kiểm 1,73 (> 1,5); hệ số 0,5: 44,3 mm², tỉ số 3,25. Lỗ nghỉ 10,70 mm². Phụ thuộc cách đo tỉ số → chờ người dùng.
+(8) Các biên độ khác (đo bằng mốc riêng, w = 1): UpperUp L/R 5,00 mm (≥ 4); LowerDown L/R 5,00 (≥ 4); ShrugUpper 4,00, ShrugLower 4,00 (≥ 3); Left, Right: 8 mốc min 5,96 mm, cả vòng môi (402 đỉnh |s| < 4 mm) min 5,59 mm (≥ 5); Pucker 7,33 mm mỗi khoé (≥ 6); Press dẹt 1,34 mm (≥ 1). Tính tuyến tính: lệch giữa 0,5 × trường w = 1 và trộn w = 0,5 ≤ 6e-8 m ở cả 14 núm. 0 NaN ở mọi ca. Ghi chú: tác giả chỉnh ThamSoMoi cho các núm vừa đủ trên ngưỡng (Left 5,96/5; Pucker 7,33/6; dẹt 1,34/1).
+(9) Tổ hợp: Funnel+Pucker, UpperUp+LowerDown, Left+Pucker, ShrugLower+LowerDown, Funnel+jawOpen, Pucker+jawOpen: không có cặp cắt mới. Press L+R và Press+ShrugLower: có (xem 3). Hệ số hỗn hợp jaw 0,5 + Close 1: khe 1,146 mm, 62 cặp cắt mới sâu 0,27 mm ở môi + 42 cặp 0,20 mm ở khoé (hàm được cộng tuyến tính theo w, không xoay, nên số này chỉ mang tính chỉ báo). jaw 1 + Close 0,5: khe 17,5 mm (hình sửa kích hoạt = tích min(w/mốc,1), nên Close 0,5 chỉ kéo một nửa). Close vẫn bắt buộc jawOpen thật từ MAT-5.7 mới có nghĩa.
+"""
+
+diem_chan = [
+  "(1) Rò ra sau đầu 1,2–6,9 mm (ngưỡng 0,05 mm) ở 12/14 núm trường dời: mặt nạ elip bỏ qua độ sâu z. Sửa: khống chế mặt nạ theo khoảng cách 3D/độ sâu từ mặt miệng hoặc theo nhãn vùng (chỉ đỉnh da ở phía trước, trong bán kính vùng môi); thêm test rò (đỉnh cách tâm miệng > 40 mm dời ≤ 0,05 mm) vào moi_that.",
+  "(2) Close không đối xứng trái/phải (p95 2,46 mm, max 6,96 mm); khe tại hai cột x = −12 và +11 mm còn 1,5–1,65 mm (ngưỡng 0,5 mm, cột 1 mm). Nếu người dùng chốt cột 1 mm thì Press (0,58 mm) cũng trượt (0,1 mm).",
+]
+
+diem_nen_sua = [
+  "Test moi_that đọc ngưỡng đúng bảng bien_do nhưng: chưa kiểm rò ngoài vùng (RO_NGOAI_VUNG_MM), chưa kiểm đối xứng Close/jawOpen, chưa kiểm hệ số 0,5 và tổ hợp, đo khe 14 cột rộng 2,8 mm che chỗ hở (dùng cột 1 mm).",
+  "Chỉ đo xuyên theo đỉnh (A) mà không đo cạnh–tam giác (C): Press có 30–97 cặp cắt mới sâu 0,2–0,48 mm mà kiểu đỉnh chỉ thấy 0,085 mm. Thêm kiểm cạnh–tam giác cắt nhau (có sẵn ý trong MAT-6.3 'tự xuyên 0 cặp').",
+  "Hàm công khai panic với kích thước lệch: moi_truong::truong (dinh ngắn hơn hình môi, Roll), moi_khep::ep_khep (d0 ngắn). dung_moi (cửa vào) thì an toàn: mọi ca xấu thử đều Ok/Err, không panic (xem so_do.dau_vao_xau).",
+  "Roll ở 2,0 rad (115°) vượt 90° nên mặt đỏ của môi quay lưng; nếu vật liệu môi hai mặt (không cull) thì thấy môi đỏ, không phải 'diện tích giảm ≥ 60 %'. Nên giới hạn cuộn ≤ 90° hoặc ghi rõ cần cull mặt sau.",
+  "Close dựng trên trường hàm tạm (cong_thuc/ap, hoặc 22° dự phòng): khi MAT-5.7 đổi jawOpen thì hình sửa Close phải dựng lại; cần test chặn (jawOpen khác thì Close dựng lại, không dùng bản cũ).",
+  "Mã lặp nhỏ: tập co = (0..n).map(!h.ke.hang(i).is_empty()) lặp ở sua_dong và ep_khep (moi_khep.rs dòng 52, 64); dung_hinh_moi (54 dòng) làm 5 việc (mốc → đỉnh, khung miệng, nhãn trên/dưới, mặt nạ, cặp khép + trắc địa): nên tách; moi_that (hàm test 52 dòng). Dưới ngưỡng 100 dòng nên chỉ ghi.",
+]
+
+diem_cho_nguoi_dung = [
+  "Xuyên 'THÊM so với lưới nghỉ' (tác giả) thay cho chữ gốc '0 xuyên > 0,1 mm': lưới nghỉ đã xuyên 0,69 mm (vùng môi) và 0,47 mm (sát khoé); đúng chữ thì cả 15 núm trượt (12/15 giữ nguyên 0,69 mm), chỉ Roll/Close/Left… nhờ môi tách mới về 0. Cần người dùng chốt: (a) chấp nhận 'xuyên thêm', (b) hay phải sửa lưới nghỉ cho hết 0,69 mm.",
+  "Loại vùng khoé |u| ≥ 0,75 khỏi tiêu chí: tác giả báo khoé xuyên 0,8–1,42 mm ở Funnel/Pucker/Press (kiểu điểm gần nhất, có pháp tuyến đỉnh). Người kiểm KHÔNG tái lập số này bằng kiểu A (0,0–0,03 mm) hay kiểu C (Press 0,08–0,09 mm; Funnel/Pucker 0); nhưng Roll gây giao cắt khoé sâu tới 3,95 mm (kiểu C). Chưa kết luận mức xuyên khoé; cần chốt có tính vùng khoé hay không (kế hoạch không loại khoé).",
+  "Cột đo khe: 14 cột (tác giả) hay cột 1 mm (người kiểm) — quyết Press/Close đạt hay trượt.",
+  "Cách đo tỉ số rộng/cao lỗ miệng (mô-men bậc hai 1,24 hay hộp bao 1,73) — quyết Funnel đạt phụ.",
+  "ThamSoMoi (biên độ, bán kính mặt nạ, góc cuộn 2,0 rad, nén Press 0,001...) do tác giả đặt 'vừa đủ qua ngưỡng bảng bien_do' trên Antonia dáng gốc; kế hoạch chỉ đặt sàn tối thiểu. Ngưỡng bảng lấy từ kế hoạch (đủ 8 loại), KHÔNG phải tác giả tự đặt; nhưng cách đo từng đại lượng (môi đỏ, lỗ miệng, vòng môi, khe cột, vùng |u| < 0,75, 'khoé thu = min hai khoé') là tự chọn — không tính là bằng chứng đạt cho đến khi người dùng chốt.",
+  "Làm mọi đỉnh 100 % theo một xương moi.goc và đổi lưới chỉ bằng hình sửa (tác giả ghi 'quyết định tạm, chờ MAT-6.1/6.2'): kế hoạch dòng 157-161 viết 'mức phim làm bằng xương + sửa' (Left/Right = dời cả 34 xương môi; Funnel/Roll = xoay vòng môi quanh trục chân môi (xoay.rs) + sửa; Press = khép + dẹt (khep.rs) + sửa; Shrug = môi + ụ cằm lên). Bản này không có xương lái môi nào (chỉ 4 xương theo dõi), nên 5.6 chưa là 'mức phim bằng xương'; trộn bằng hình sửa tuyến tính theo w cũng không có nội suy xoay (Roll 115° nội suy thẳng). Chốt: chấp nhận hình sửa tạm tới 6.1/6.2 hay đòi xương thật ở 5.6.",
+  "jawOpen tạm (cong_thuc + ap, dự phòng 22° quanh khớp jaw): Close chỉ đúng với trường hàm này. Kế hoạch MAT-5.7: khe răng cửa 22–30 mm, giới hạn cứng 25°. Cần chốt Close có chờ 5.7 mới tính đạt (vì nó đo trên dáng há) hay giữ tạm.",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-vung --offline --release",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-vung --offline --release",
+  "cargo test -p xuong-mat-vung --offline --release --test moi_that -- --nocapture",
+  "cd C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat56 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin kt56 --bin kt56b",
+  "D:/single-person-v4/xuong/target/release/kt56.exe > kt56.log ; D:/single-person-v4/xuong/target/release/kt56b.exe > kt56b.log",
+  "wc -l xuong-mat-vung/src/moi*.rs xuong-mat-vung/src/gia_moi.rs xuong-mat-vung/src/lib.rs xuong-mat-vung/tests/moi_that.rs xuong-mat-vung/tests/do_moi/mod.rs xuong-mat-vung/tests/nap_moi/mod.rs",
+  "python kiem_mat56/hamdai.py <các file trên> (ghép ngoặc nhọn đo độ dài từng hàm)",
+  "grep -nE 'unsafe|todo!|unimplemented!' ; awk bỏ phần sau #[cfg(test)] rồi tìm .unwrap(/.expect(",
+]
+
+[vong_1.so_do]
+test_unit = "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s"
+test_moi_that = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s"
+vang_bat_buoc = "XUONG_VANG_BAT_BUOC=1: test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s | moi_that: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s"
+du_lieu = "n 36030 đỉnh; rộng miệng 55,74 mm; vùng môi 790 đỉnh (394 trên, 396 dưới); 15 hình sửa (14 núm + jawOpen_mouthClose 930 đỉnh); dung_moi ~190 ms"
+xuyen_nghi = "kiểu A: vùng môi 0,699 mm, sát khoé 0,469 mm (tác giả 0,691 / khoé 1,166 theo kiểu khác); kiểu C: 134 cặp cạnh–tam giác cắt, sâu max 0,524 mm"
+xuyen_tuyet_doi_A = "mọi núm trừ Roll/Close giữ 0,692–0,734 mm (vùng môi) và 0,469–0,486 (sát khoé); Roll 0,000; Close 0,000 (khoé 1,519 ở đỉnh mới); jawOpen 0"
+xuyen_them_A = "vùng môi: PressL +0,085, PressR +0,081, ShrugUpper +0,035, ShrugLower 0, còn lại 0,000; khoé: ≤ 0,030 (trừ Roll Upper +0,988, Close +1,519 ở đỉnh khoé tự xuyên)"
+xuyen_C_cap_moi = "vùng môi (|u|<0,75): PressL 32 cặp sâu 0,427 mm; PressR 30 / 0,198; Press LR 77 / 0,484; Press LR+ShrugLower 97 / 0,467; Shrug trên+dưới 6 / 0,450; ShrugUpper 2 / 0,217; jawOpen+Close 13 / 0,355; còn lại 0. Khoé: PressL 8 / 0,081; PressR 10 / 0,088; RollUpper 7 / 3,954; Roll hai môi 18 / 3,315; cả 14 núm 21 / 3,011"
+khe = "nghỉ 1,108 mm; PressL 0,576 (nghỉ 0,623; chỉ cột x=11 mm còn 0,58); PressR 0,597; jawOpen+Close 1,648 (cột x=−12: 1,50; x=+11: 1,65); jaw 0,5+Close 1: 1,146; jawOpen một mình 31 mm"
+bien_do = "UpperUp 5,00/5,00; LowerDown 5,00/5,00; Shrug 4,00/4,00; Left/Right 5,96 (vòng 5,59); Pucker 7,33; Press dẹt 1,34; Funnel 72,2 mm² (rộng/cao 1,73 hộp bao); Roll giảm 96,1 % (cull) / 50,2–84,9 % (không cull); Close khe 1,65 mm"
+doi_xung = "UpperUp, LowerDown, Left/Right, Pucker, Funnel, Shrug, Roll: p95 0,0000, max ≤ 0,0002 mm; PressL/R p95 0,0824 max 0,1757; hình sửa Close riêng p95 2,461 max 6,955 mm (trường jawOpen tạm 0,0001 mm)"
+ro_sau_dau = "đỉnh da z khung < −60 mm dời > 0,05 mm: Funnel 34 (3,48 mm), Pucker 36 (6,85), Left 34 / Right 34 (6,50), ShrugLower 43 (4,00), ShrugUpper 27 (4,00), PressL 13 / PressR 13 (1,16), LowerDown/UpperUp mỗi bên 16 (2,50), Roll 0, Close 0"
+ro_ban_kinh = "Left/Right: 6,5 mm đều ở mọi dải tới 40 mm (cả má, cằm); Press 1,3–1,5 mm tới 25 mm; Funnel 3,5–4,8; Pucker 4,5–7,4; Close (hình sửa riêng, không hàm): < 15 mm 22,9, 15–25 21,8, 25–40 15,5, > 40 0,56 mm"
+nan = "0 đỉnh NaN/Inf ở mọi ca (15 núm × 1,0 và 0,5, 13 tổ hợp)"
+tuyen_tinh = "lệch giữa 0,5 × trường và trộn w = 0,5: ≤ 5,97e-8 m ở 14 núm; jaw/Close dùng tích kích hoạt (0,5×0,5 = 0,25) nên không tuyến tính theo từng núm"
+dau_vao_xau = "kt56b: dung_moi không panic ở lưới rỗng, không tam giác, tam giác chỉ số vượt, mọi đỉnh NaN/Inf/trùng, khớp rỗng, khớp chỉ số vượt/rỗng, nen_goc ngắn, nhóm rỗng, lưới 3 đỉnh, 7 tham số xấu (đều trả Err hoặc Ok hữu hạn). PANIC ở hàm công khai: moi_truong::truong với dinh ngắn hơn hình môi (Roll), moi_khep::ep_khep với d0 ngắn; xuong_mat::tron với nen ngắn (ngoài phạm vi). VungMoi::lai với w NaN ra TRS không hữu hạn (không panic)"
+luat_code = "wc -l: moi.rs 147, moi_anh.rs 136, moi_do.rs 155, moi_dung.rs 166, moi_khep.rs 108, moi_kieu.rs 149, moi_truong.rs 100, moi_truong_thu.rs 82, gia_moi.rs 93, lib.rs 23, tests/moi_that.rs 107, tests/do_moi/mod.rs 116, tests/nap_moi/mod.rs 58. Hàm dài nhất: dung_hinh_moi 54, tests/moi_that 52, tests/do_moi::do_nut 43, moi_gia 40, dung_moi 37, truong 35, nap 35. 0 file > 200 dòng, 0 hàm > 100 dòng; 0 unsafe/todo!/unimplemented!; unwrap chỉ trong *_thu.rs/mod thu/tests. lib.rs chỉ có doc và pub mod. => chat_luong dat"

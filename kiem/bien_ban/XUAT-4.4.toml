@@ -1,0 +1,25 @@
+id = "XUAT-4.4"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiem doc lap"
+lenh = [
+  "bash <scratchpad>/cargo_xh.sh test --offline -p xuong-kiem-vrm",
+  "CARGO_TARGET_DIR=D:/single-person-v4/xuong/target bash <scratchpad>/cargo_xh.sh run --offline --manifest-path <scratchpad>/kiem_vrm/pha/Cargo.toml   # 51 ca phá riêng + fuzz tất định",
+  "python -I <scratchpad>/kiem_vrm/dung_glb.py <scratchpad>/kiem_vrm/glb; xuong/target/debug/kiem-vrm.exe <glb> [--json]   # 8 GLB dựng bằng Python thuần",
+]
+ly_do = "Meta: trường bắt buộc name/authors(≥1)/licenseUrl (META_THIEU_TRUONG), 4 enum đúng tập đặc tả 1.0 — avatarPermission {onlyAuthor, onlySeparatelyLicensedPerson, everyone}, commercialUsage {personalNonProfit, personalProfit, corporation}, creditNotation {required, unnecessary}, modification {prohibited, allowModification, allowModificationRedistribution} (META_ENUM_SAI), kiểu allow*/chuỗi/references (META_KIEU_SAI), thumbnailImage (META_ANH_DAI_DIEN), specVersion \"1.0\" (META_PHIEN_BAN), có VRMC_vrm + extensionsUsed (META_THIEU_VRM). Biểu cảm: 18 preset đúng đặc tả, custom không trùng preset (BC_TEN_LA), bind trỏ nút có mesh (BC_BIND_NODE) và target có thật (BC_BIND_TARGET), weight ∈ [0,1] (BC_WEIGHT), override ∈ none|block|blend (BC_GHI_DE), materialColorBinds/textureTransformBinds (BC_VAT_LIEU, type đúng 6 giá trị). tests/qt_meta.rs: test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s; tests/qt_bieu_cam.rs: test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s. 17 ca phá riêng đều đúng mã (vd 'OnlyAuthor' viết hoa, 'Disallow' kiểu 0.x, creditNotation = 1, licenseUrl thiếu, authors [], specVersion '1.0-beta', thumbnailImage -1, preset 'joy', custom 'blink', bind vào head, index 1/1 target, weight -0.1, overrideMouth 'Block', materialColorBinds khi không có vật liệu; enum hợp lệ khác mặc định và custom tự do → 0 lỗi)."
+ghi_chu = [
+  "Chưa phủ: isBinary không kiểm kiểu bool; materialColorBinds.targetValue (bắt buộc, mảng 4 số) và textureTransformBinds.scale/offset (mảng 2 số) chưa kiểm.",
+  "Sai kiểu ở cấp object/mảng của expressions (vd preset là mảng) bị bỏ qua lặng lẽ, không có mã — đã ghi trong chú thích đầu file.",
+]
+
+[so_do]
+test_qt_meta_qua = 9
+test_qt_bieu_cam_qua = 9
+ca_pha_rieng_meta = 9
+ca_pha_rieng_bieu_cam = 8
+ca_pha_rieng_dung_ma = 17
+so_preset = 18
+dong_qt_meta = 132
+dong_qt_bieu_cam = 122
+fuzz_panic = 0

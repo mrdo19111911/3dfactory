@@ -1,0 +1,19 @@
+id = "DA-1.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-da -- --nocapture  (chạy từ D:\\single-person-v4\\xuong)"
+
+[so_do]
+test_khung_rs = "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+test_kiem_da_1_1_rs = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+so_test_qua = 10
+lech_cung_1_xuong_dinh_m = 1.67e-7      # ống tự dựng 4 xương, khung nghỉ xoay lệch, 50 tư thế ngẫu nhiên (≤ π, ≤ 0,5 m)
+lech_tron_2_3_xuong_m = 2.24e-7         # Σ w·M·p tự tính f64, có đỉnh 3 xương
+lech_hang_rong_m = 1.33e-7              # đỉnh hàng rỗng trùng đầu vào từng bit
+lech_gia_xoay170_doi10m_m = 1.19e-6     # gia::ong_cung(3), xoay 170–172°, dời ~10 m: giới hạn f32 (ulp ở 10 m ≈ 9,5e-7)
+file_dai_nhat = "src/gia.rs 197 dòng"
+ham_dai_nhat = "gia::kiem_gia 33 dòng"
+
+ly_do = "cargo test -p xuong-da chạy với dữ liệu giả, mọi test qua. Ống 1 xương/đỉnh: LBS = biến đổi cứng lệch 1,7e-7 m ≤ 1e-6 (đo độc lập bằng ống/khung/da tự dựng và Rodrigues f64, không dùng gia.rs). lib.rs chỉ //! + pub mod đủ 10 module + gia; kieu.rs có CachGan, TamXoay, tao(), re-export cat_k; GanDa lấy từ xuong-kieu, không định nghĩa lại. Không todo!/unimplemented!/panic! trong src. Cargo.toml chỉ xuong-kieu + glam (+ dev xuong-vang, xuong-npz). File ≤ 197 dòng, hàm ≤ 33 dòng. Dữ liệu giả 20 đỉnh/vòng × 61 tầng, Σw=1, cha<con, w giảm dần, tam giác trong phạm vi (kiem_gia kiểm)."
+loi = []
+ghi_chu = "(1) Ở toạ độ xa gốc (~10 m) sai số f32 vượt 1e-6 (1,19e-6) — bản chất f32, không phải lỗi; tiêu chuẩn chỉ áp cho ống giả gần gốc. (2) gia::dap_so và gia::ma_tran_da_tu cùng tác giả, cùng công thức M = W·nghi⁻¹ — độc lập với lbs.rs nhưng không độc lập với nhau; test kiem_da_1_1.rs bổ sung đáp số tự tính. (3) gia.rs 197 dòng, sát ngưỡng 200; DA-2.x thêm dữ liệu nên tách file. (4) DQS/CoR/song_song/cor_tam/cor_nhanh là thân tạm = LBS; cat_k bỏ qua lớp xương (đúng phạm vi khung). (5) kiem_gia không kiểm tam giác suy biến/trùng đỉnh, chỉ kiểm chỉ số trong phạm vi. (6) Lần chạy đầu bị chặn tạm vì xuong-kieu/xuong-pbd đang được miền khác sửa (không thuộc xuong-da)."

@@ -1,0 +1,50 @@
+id = "XUAT-5.4"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = [
+  "crates/xuong-xuat-web/src/rut_khoa.rs (152 dòng)", "crates/xuong-xuat-web/src/do_luoi.rs (84 dòng, mới)", "crates/xuong-xuat-web/src/rut_luoi.rs (81 dòng, mới)",
+  "crates/xuong-xuat-web/src/rut_hop.rs (62 dòng)", "crates/xuong-xuat-web/src/bo_web_buoc.rs (82 dòng)", "crates/xuong-xuat-web/src/anh_nho.rs (126 dòng)",
+  "crates/xuong-xuat-web/tests/{rut_khoa 239, rut_nguoi_that 146, anh_nho 77}.rs",
+]
+chat_luong = "File mới ≤ 84 dòng, hàm < 100 dòng, không unwrap trên đầu vào ngoài (expect duy nhất ở do_luoi.rs:vi_tri khi 'DoLuoi chỉ dựng khi có da' — bất biến do moi() kiểm). Thiết kế đúng: thay vì tin ngưỡng kênh 0,1°/0,1 mm, vòng điều khiển đo thẳng lệch lưới trên mẫu đỉnh (mỗi 16 đỉnh + đỉnh tay đòn lớn nhất mỗi xương) rồi hạ ngưỡng kênh cho tới ≤ 0,45 mm; hội tụ 2–3 lần, 6 lần tối đa, không hội tụ giữ khoá gốc + cảnh báo. Mẫu chỉ là tập con đỉnh nhưng biên 0,45 so với 0,5 đủ: toàn đỉnh đo được 0,2721–0,4106 mm. Cảnh báo cỡ: tests/rut_khoa.rs 239 dòng (> 200, không phải mã chạy thật)."
+lenh = [
+  'crate nháp kiem_dot2\kiem_web2 (chép kiem_web vòng 1; main.rs viết lại; cargo build --release --offline, CARGO_TARGET_DIR riêng): kiem_web2.exe nguoi_k8 ; kiem_web2.exe nguoi_phu → ghi out/web_<ca>_<ca_thu>.glb (xuat_web K=8) và out/ref_<ca>_<ca_thu>.glb (BoXuatGlb K=8 cùng chuyển động gốc)',
+  'python kiem_dot2\web_so.py <ca> <ca_thu> (bộ đọc glTF + LBS viết mới bằng numpy; KHÔNG dùng mã Rust): LBS TOÀN BỘ 36030 đỉnh tại MỌI khung của ref, so web vs ref; và lệch từng kênh (độ, mm) của mọi nút',
+  'ca thử: g16 (16 khung gốc), d121 (Catmull-Rom 8×), d301 (Catmull-Rom 20×, 301 khung — ca MỚI), a2_16 (xoay và tịnh tiến ×2 — ca MỚI), a2_d121, a3_d121 (×3 — ca MỚI), ep (ngưỡng kênh 1e30 để ép nhánh không hội tụ — ca MỚI)',
+  'python -c (md5, so joint/trọng số hai file người thật)',
+  'target/debug/xuong-kiem.exe co crates/xuong-xuat-web ; target/debug/xuong-kiem.exe cong --muc XUAT-5.4',
+]
+ly_do = """ĐẠT (vòng 2). Vòng 1 trượt: lệch lưới 2,2982 mm (121 khung) / 1,9655 mm (16 khung) > 0,5 mm và không có test đo lưới. Tác giả thêm vòng điều khiển theo lệch lưới (do_luoi.rs + rut_luoi.rs) và test rut_nguoi_that.rs (đọc lại GLB, LBS toàn đỉnh).
+Tự đo vòng 2, END-TO-END bằng LBS Python độc lập (đọc GLB web đã ghi vs GLB tham chiếu cùng chuyển động, toàn bộ 36030 đỉnh, mọi khung tham chiếu, K=8):
+nguoi_k8: g16 0,2721 mm; d121 0,3732; d301 0,3677; a2_16 0,3584; a2_d121 0,3628; a3_d121 0,4106; ep 0,0000. nguoi_phu: g16 0,2721; a2_d121 0,3628. Tất cả ≤ 0,5 mm (vòng 1: 1,9655/2,2982). Số tự đo trong bộ (rut_luoi_lech_tu_bo, mẫu đỉnh) 0,2703/0,3726/0,3675/0,3584/0,3625/0,4101 gần sát số toàn đỉnh (≤ 0,0006 mm sai khác) nên mẫu đủ tin cậy.
+Thời gian xuat_web K=8 (trung vị 5 lần, release): nguoi_k8 g16 17,3 ms; d121 46,2; d301 102,7; a2_16 13,0; a2_d121 52,7; a3_d121 21,6. nguoi_phu (174 xương): g16 21,0; d121 115,3; d301 236,6 (max 255,4); a2_d121 95,3 — mọi ca ≤ 1,5 s (≤ 255 ms).
+Vế khoá bỏ ≤ 0,1°/0,1 mm: lệch từng kênh của MỌI nút (web vs ref, tại mọi khung ref): g16 0,0765°/0,0000 mm; d121 0,0185°/0,0143 mm; a2_16 0,0885°/0,0000; a2_d121 0,0209°/0,0202; a3_d121 0,0222°/0,0000; d301 0,0161°/0,0161; nguoi_phu g16 0,0812°/0,0787 mm; a2_d121 0,0209°/0,0210 → tất cả ≤ 0,1° và ≤ 0,1 mm. Cổng quat_do 0,1 ≤ 0,1 và vec3_mm 0,0996 ≤ 0,1 (oracle f64 trong test, 20000 khung) vẫn đạt.
+Nhánh 'không hội tụ → giữ khoá gốc + cảnh báo': đọc rut_luoi.rs (nếu tot = None sau SO_LAN_TOI_DA = 6: rút với hệ số 0 → đo lại → ket(rut, 0.0, lech_cuoi, cảnh báo)) và ép thật bằng TuyChonWeb sai_so 1e30 độ/mm: kết quả cảnh báo 'hoạt ảnh di_bo: rút khoá không đạt lệch lưới ≤ 0.45 mm sau 6 lần (lần cuối 763.136 mm), giữ khoá gốc'; ngưỡng cuối 0deg/0mm; lệch toàn đỉnh Python 0,0000 mm và từng kênh 0,0000°/0,0000 mm → giữ gốc đúng. (Ngưỡng 1e6 hội tụ vì hệ số min(0,7; 0,38/lệch) co rất nhanh; không phải lỗi.)
+nguoi_k8 và nguoi_phu cùng ra 0,2721 mm: KHÔNG phải test đọc nhầm một ca. Hai file khác hẳn (md5 5560d862… vs 4bf3ead0…), 54 xương/48 kênh so với 174 xương/258 kênh (phu có thêm xương ngón có trọng số), tệp web ghi ra khác (khoá 768 vs 4128); lệch lớn nhất nằm ở vùng thân/tay dùng chung nên trùng đến 4 chữ số; tôi đo độc lập từng file bằng Python và ra 0,2721 mm cho cả hai (g16) và 0,3628 mm (a2_d121).
+Ảnh ≤ 2048 cạnh: cổng anh_nho 4 test (tho_lon_thu_ve_2048 4096×2048 → 2048×1024, ảnh nhỏ giữ nguyên byte) vẫn ĐẠT. Cổng XUAT-5.4: 7 ĐẠT, 0 TRƯỢT (quat_do 0,1; vec3_mm 0,0996; nguoi_k8 0,2721; nguoi_phu 0,2721; nguoi_121_khung 0,3734)."""
+loi_chan = []
+loi_khong_chan = [
+  "Số khoá GHI RA không giảm (ghi nhận, không làm trượt): rut_hop gộp các kênh về MỘT trục thời gian chung nên khoa 768->768 (g16), 5808->5808 (d121), 14448->14400 (d301) trên nguoi_k8; 4128->4128, 31218->31218, 77658->77658 trên nguoi_phu (tỉ lệ 1,0000; d301 0,9967). Kích thước tệp web = tệp tham chiếu (2,649 = 2,649 MB; 2,726 = 2,726 MB). Tiêu chuẩn 07 chỉ đòi 'bỏ khoá nằm trên nội suy', lệch lưới và ảnh nên không chặn, nhưng bước rút khoá hiện không có hiệu lực giảm cỡ cho tệp; nên ghi tài liệu hoặc ghi mỗi kênh một accessor thời gian riêng.",
+  "Ảnh JPEG cạnh > 2048 nay được GIỮ NGUYÊN + cảnh báo (không làm hỏng cả lần xuất như vòng 1), tức vế 'ảnh ≤ 2048 cạnh' chỉ bảo đảm với PNG/ảnh thô; JPEG chưa được đo lại ở vòng này (không có JPEG thật).",
+  "Mẫu đo lưới của bộ (do_luoi.rs) chỉ là tập con đỉnh: đúng với người thật (khớp toàn đỉnh ≤ 0,0006 mm) nhưng chưa chứng minh cho mọi lưới; biên 0,45 mm là sự bảo vệ duy nhất.",
+  "tests/rut_khoa.rs 239 dòng (> 200 cảnh báo của xuong-kiem co).",
+]
+ghi_chu = [
+  "Crate nháp: C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\607002077361\\scratchpad\\kiem_dot2\\kiem_web2 (src/main.rs; out\\*.glb); web_so.py, lbs_vrm.py cùng thư mục cha.",
+  "Bộ đọc Python của tôi nội suy từng kênh trên trục thời gian riêng của kênh (tuyến tính/slerp), nên đo đúng thứ một trình xem sẽ dựng, không dùng mã nội suy của dự án.",
+  "KIEM-2.2 đỏ (đáp án nguoi_k8/nguoi_phu không tái lập): mục này dùng đầu vào là chính GLB vang/xuat/*.glb đang có, không dùng đáp án npz.",
+]
+
+[so_do]
+lech_luoi_toan_dinh_python_nguoi_k8_mm = "g16 0.2721; d121 0.3732; d301 0.3677; a2_16 0.3584; a2_d121 0.3628; a3_d121 0.4106; ep(1e30) 0.0000"
+lech_luoi_toan_dinh_python_nguoi_phu_mm = "g16 0.2721; a2_d121 0.3628"
+lech_luoi_tu_do_bo_mm = "k8: 0.2703 / 0.3726 / 0.3675 / 0.3584 / 0.3625 / 0.4101 (g16/d121/d301/a2_16/a2_d121/a3_d121)"
+lech_kenh_max = "≤ 0.0885° và ≤ 0.0787 mm trên mọi ca và mọi nút (≤ 0.1° / 0.1 mm)"
+xuat_web_ms_nguoi_k8 = "17.3 / 46.2 / 102.7 / 13.0 / 52.7 / 21.6 (g16/d121/d301/a2_16/a2_d121/a3_d121)"
+xuat_web_ms_nguoi_phu = "21.0 / 115.3 / 236.6 (max 255.4) / 20.9 / 95.3 / 43.2"
+nhanh_khong_hoi_tu = "ngưỡng 1e30: canh_bao='…không đạt lệch lưới ≤ 0.45 mm sau 6 lần (lần cuối 763.136 mm), giữ khoá gốc'; nguong=0deg/0mm; lệch 0.0000 mm"
+so_khoa_ghi_ra = "k8 768->768, 5808->5808, 14448->14400; phu 4128->4128, 31218->31218, 77658->77658 (ti le 1.0000/0.9967)"
+cong_xuat_5_4 = "Tổng 7 cổng: 7 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY (nguoi_k8 0.2721, nguoi_phu 0.2721, nguoi_121_khung 0.3734)"
+xuong_kiem_co = "0 lỗi, 1 cảnh báo (tests/rut_khoa.rs 239 dòng)"

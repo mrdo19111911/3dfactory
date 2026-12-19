@@ -1,0 +1,36 @@
+id = "TOC-1.3"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-va-cham --test the_gioi --test day_ra -- --nocapture   (cwd D:\\single-person-v4\\xuong)",
+  "cargo run -q --release -- 13   (crate nháp scratchpad\\kiem_dot_ke\\a; splitmix64 seed 0xA13C0FFEE2026; mọi tham chiếu tính lại bằng f64)",
+]
+ly_do = "Test tác giả: the_gioi 7 passed, day_ra 3 passed. Tự đo (a) 3000 bộ ngẫu nhiên (1–6 xương, 1–8 hình, 0–3 nhóm có chỉ số lặp/rỗng, xoay ngẫu nhiên + dời tới 2 m + tỉ lệ đều 0,3…3, xen ra_the_gioi / ra_the_gioi_vao tái dùng bộ nhớ): 9295 hình, lệch điểm so với nhân tay f64 ≤ 4,16e-7 m (< 1e-6), r lệch tương đối so r·s ≤ 1,52e-7, nhóm đúng 3000/3000, chỉ số xương + loại hình đúng; tỉ lệ không đều (1/3 số bộ): 4577/4577 khớp r·max-cột. (b) day_ra lặp: 100 000 ca trên bộ hình chồng nhau (đẩy được 14 232 ca): so với cài đặt đẩy-lặp f64 độc lập (cùng thứ tự nhóm → hình): lệch vị trí max 1,34e-6, 0 ca > 2e-5, số lượt lệch 1/100 000 (ca sát dung sai); lượt tối đa 8 đúng trần; điểm đã ở ngoài: 0 đổi bit, lượt 0; 0 NaN; day_ra == day_ra_dem.0 mọi ca; cờ con_trong = true 39 ca (3 ca nằm sát dung sai −1e-6…−1,5e-6 theo f64, coi là nhiễu f32), cờ false mà thật còn trong: 0. (c) nhóm rỗng không đổi bit 20 000/20 000. (d) TruongKc bộ = min qua mọi hình lệch ≤ 9,83e-8."
+ghi_chu = """
+- ti_le_xuong lấy cột DÀI NHẤT: tỉ lệ không đều làm collider phình hơn thật (an toàn, không lọt) nhưng có thể đẩy tóc/vải xa da hơn cần; tiêu chuẩn chỉ đòi tỉ lệ đều.
+- con_trong = true với collider chồng nhau (ca không thoát nổi): 39/14 232 ca đẩy; nơi gọi (TOC-2.4, VAI-1.6) phải xử lý cờ này (day_ra thường vứt cờ, chỉ day_ra_dem trả).
+- Xương ngoài phạm vi mt → dùng ma trận đơn vị, im lặng: lỗi dữ liệu không báo; nên assert ở lớp gọi.
+- Luật code: the_gioi.rs 148 dòng, hàm < 30 dòng, không todo!/unimplemented!/unwrap/HashMap; tests/the_gioi.rs 165, tests/day_ra.rs 68.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: src/the_gioi.rs 148 (≤ 300), tests/the_gioi.rs 165, tests/day_ra.rs 68. Hàm dài nhất < 30 dòng (day_ra_dem 20). Không todo!/unimplemented!/unwrap/HashMap trong the_gioi.rs. Lặp lại từng bit: day_ra == day_ra_dem.0 trên 100 000 ca. Không che NaN: 0 NaN, điểm vào sai (ngoài mt) dùng ma trận đơn vị (ghi ở ghi_chu)."
+
+[so_do]
+test_tac_gia = "the_gioi: 7 passed; day_ra: 3 passed; 0 failed"
+tu_do_so_hinh_ra_the_gioi = 9295
+tu_do_lech_diem_max_m = 4.161e-7
+tu_do_lech_r_tuong_doi_max = 1.520e-7
+tu_do_sai_nhom = 0
+tu_do_ti_le_khong_deu_khop = "4577/4577"
+tu_do_so_ca_day_ra = 100000
+tu_do_so_ca_co_day = 14232
+tu_do_lech_vi_tri_vs_f64_max = 1.343e-6
+tu_do_ca_lech_vi_tri_gt_2e5 = 0
+tu_do_ca_lech_so_luot = 1
+tu_do_luot_max = 8
+tu_do_ngoai_san_doi_bit = 0
+tu_do_nan = 0
+tu_do_nhom_rong_doi = 0
+tu_do_truong_kc_bo_lech_max = 9.829e-8

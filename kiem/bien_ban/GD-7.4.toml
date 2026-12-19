@@ -1,0 +1,39 @@
+id = "GD-7.4"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 7 (không phải tác giả). Dữ liệu GIẢ (MayNguoiGia/MayNguoiCoDinh, KhoTocGia, KhoVaiGia, người giả VRM) — không nạp người thật. Test mới: crates/xuong-app/tests/kiem_gd_7_4.rs (5 test). Ống 3 840 đỉnh có 52 nút gạt mang đúng tên ARKit.
+"""
+chat_luong = """
+Tốt. Tầng Mat nhẹ (chỉ gom trọng số theo tên), kéo núm không động tới Than/Xuong/Da/Dong.
+"""
+ly_do = """
+ĐẠT ở tầng giả. Danh mục 52 núm đối chiếu danh sách ARKit VIẾT TAY (không lấy từ MAT): đủ 52, không thiếu/thừa, nhóm 'ARKit', 0..1, mặc định 0. Kéo TỪNG núm (52 × (đặt 0,5, rồi xoá)) → tập bẩn đúng {Mat,GanDa,Ve}; lưới = gốc + 0,5·delta từng đỉnh (lệch < 1e-6), xoá núm về đúng lưới gốc (< 1e-7); kho[Than/Xuong/Da/Dong].the_he KHÔNG đổi suốt 104 lệnh. 52 núm cùng lúc × 3 mức (156 lệnh trong BatDauKeo..KetThucKeo) = đúng 1 bước hoàn tác; lưới = tổng tuyến tính các delta (lệch < 1e-5), hoàn tác 1 bước → dự án mặc định + lưới gốc. Trễ kéo núm → cảnh (3 840 đỉnh, 52 nút gạt, 100 lần): debug p50 4,75 / p95 5,94 / max 7,96 ms; release p50 1,93 / p95 2,49 / max 6,89 ms (≤ 33). Giá trị cực đoan hữu hạn (−5, 50, 1e6, 1e15, 1e30, f32::MAX) và tên núm lạ/rỗng/10 000 ký tự: lưới và pháp tuyến luôn hữu hạn, không lỗi. Cổng GD-7.4 ĐẠT. CHƯA kiểm: 'mặt cười ≤ 0,5 % ảnh chuẩn' — chờ người thật + rig mặt của MAT (VungMat, xương mặt 150–200, nhìn theo/chớp chưa nối).
+"""
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_7_4 -- --test-threads=1 --nocapture",
+  "  test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.21s",
+  "cargo test --release -p xuong-app --offline --test kiem_gd_7_4 -- --test-threads=1 --nocapture",
+  "  test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s",
+  "target/debug/xuong-kiem.exe cong --muc GD-7.4 → ĐẠT",
+]
+loi_chan = [
+]
+loi_khong_chan = [
+  "Tầng Mat không kẹp giá trị núm vào [0,1] (lệnh nhận mọi số hữu hạn; UI kẹp ở thanh trượt): lưới 'bay' khi giá trị phi lý nhưng không NaN — nhẹ.",
+]
+ghi_chu = [
+  "Mặt cười người thật chờ miền khác/người dùng.",
+]
+
+[so_do]
+tre_keo_num_release_p95 = """
+2,49 ms (≤ 33)
+"""
+tre_keo_num_debug_p95 = """
+5,94 ms
+"""
+dat_ten_arkit = """
+52/52
+"""

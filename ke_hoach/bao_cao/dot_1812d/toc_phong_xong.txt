@@ -1,0 +1,39 @@
+TÓC PHỒNG / CHÂN TÓC — XONG P-2 (18/12). P-1 BỎ theo lệnh đổi phạm vi (chưa sửa sinh_soi/sinh_the/sinh_dau lần nào).
+KẾT LUẬN: P-2 ĐẠT mọi tiêu chí trong lệnh đổi phạm vi, trên cả tóc tệp (white, ponytail) lẫn 5 kiểu sinh. Một tiêu chí
+cũ của hợp đồng (m=+40 hàng 0,72 ≤ 60 mm) chỉ đạt 4/5 kiểu sinh: búi cao 64, ponytail 64 (trước 68 / 72).
+
+THIẾT KẾ: nang_chan.rs:44 w_pv = 1 tới PV_GIU = 30°, smoothstep về 0 tại PV_HET = 70° (hằng mới nang_chan.rs:113-115,
+trước 60° → 120°). Đã thử 60°: hàng 0,72 = 60 cho cả 7 kiểu nhưng do_nang_chan_luoi LẬT 1 tam giác ponytail m=+40 ⇒ trượt;
+65°: hàng 0,72 = 64 cho 6 kiểu, 0 lật. Giữ 70° (mốc hợp đồng). Số hàng 0,72 đo lưới 4 mm nên nhảy bậc 60/64.
+
+CỔNG tests/cong_toc_phong.rs (mới, 107 dòng, #[ignore], 4,9 s) — 7 kiểu × m = −20/+20/+40:
+ - m = 0: nang_va_day trùng từng bit .................................................. ĐẠT (7/7)
+ - đỉnh φ ≥ 70° bị dời bởi nang_chan_toc (so bit) ...................................... ĐẠT: 0 ở mọi ca
+ - mép trán |x| ≤ 20 mm dời so trọng số cũ (bản sao công thức cũ trong bài), ± 1 mm .... ĐẠT: lệch 0,00 mm mọi ca
+   (white −20/+18,5/+31,1; ponytail −20/+20/+39,8; kiểu sinh −20/+15,6…16,9/+21,7…26,0)
+ - thái dương / trên tai (φ 45–110°, đường app dịch+đẩy), số đỉnh bị dời cũ → mới ở m=+40:
+   white 1001 (max 40 mm) → 313 (27); ponytail 3103 (38) → 883 (24); dai_thang 3536 (32) → 557 (17); còn lại tương tự
+   (phần còn dời là dải chuyển tiếp 45–70°).
+ - do_nang_chan: QUA (mép trán white +40 = +9,0, ponytail +0,3 mm so CHAN_TOC; 0 đỉnh trong thân sau đẩy).
+ - do_nang_chan_luoi: QUA, 0 tam giác lật ở MỌI ca (ponytail −20 trước được phép 1, nay 0); khe min 0,98 / 1,00 mm.
+BẢNG SAU SỬA (dieu_tra_toc_bep, m=+40 nang_va_day; trán mm so đỉnh / x mép trong hàng 0,72 / 0,80; trước trong ngoặc):
+ ngang_cam −30,8 / 60 (68) / 56 (60) | mai_ngang −54,8 / 60 (68) / 0 | dai_thang −30,8 / 60 (68) / 56 (60)
+ dai_song −28,8 / 60 (68) / 56 (60) | bui_cao −26,3 / 64 (68) / 56 (60) | white −59,8 / 28 (28) / 0 | ponytail −46,3 / 64 (72) / 0
+ m = +20, −20 và m = 0: trán trùng bảng cũ. Hàng 0,80 ở +40 vẫn 56 (m=0: 0–4) — mép trán ở φ < 30° vẫn lên đúng như cũ.
+
+TEST (một lượt + 2 lần thử mốc): cargo test -p xuong-toc đủ bộ: QUA hết (0 trượt; các bài #[ignore] bỏ qua như cũ);
+--ignored cong_toc_phong / do_nang_chan / do_nang_chan_luoi: QUA; dieu_tra_toc_bep: chạy, in bảng trên.
+Bài sửa: unit test nang_chan.rs `truoc_duoi_chan_toc_len_dung_m_dinh_va_gay_dung_yen` — điểm φ = 90° nay khẳng định dời 0
+(trước: giữa 0 và m), điểm chuyển tiếp đổi sang φ ≈ 49°. Đây là đổi đúng theo hợp đồng P-2, không phải nới ngưỡng.
+Bài trượt do đổi hình có chủ ý: KHÔNG có (P-1 không cài, hình kiểu sinh không đổi).
+
+TỆP: sửa crates/xuong-toc/src/nang_chan.rs (176 dòng; sao lưu ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/
+sua_1812f_toc_phong/crates/xuong-toc/src/nang_chan.rs); mới crates/xuong-toc/tests/cong_toc_phong.rs. Chữ ký cũ giữ nguyên.
+CHƯA: chưa chạy test xuong-app; chưa có ảnh thật; P-3 (mỗi kiểu nhớ mức riêng) chưa làm.
+
+THIẾT KẾ P-1 (để dành, KHÔNG cài): thêm MocDau::muc_dinh(p) = smoothstep((y − y_chan(φ)) / (y_dinh − y_chan(φ))) ∈ [0,1]
+(1 ở đỉnh, 0 ở chân tóc; chỉ atan2 + tra bảng, không thêm truy vấn kc). Mũ: cách da 1,5 mm + 0,9·phong·w. Gốc lọn đặt
+NGAY trên mặt mũ (không ở 1,5 mm) vì lấy mẫu lại 20–25 mm/đoạn xoá mất đoạn "dựng"; lớp lọn = max(cũ theo độ dài 70 mm,
+1,5 mm + w·(mu + (vt − mu)·smooth(0, 15 mm, s))), mu = 0,9·phong, vt = 0,9·phong + 0,2·phần phong của r.day (không rút
+thêm số ngẫu nhiên ⇒ phong = 0 trùng từng bit; không đổi số đỉnh / thứ tự / UV). Ước: đỉnh ~10 mm, x0/x32 ~0,75,
+x64/x0 ~2,4 (sát ngưỡng 2,5 ở phong 0,010). Hàm Mu phải nhận phong (thêm hàm mới, giữ `mu` cũ).

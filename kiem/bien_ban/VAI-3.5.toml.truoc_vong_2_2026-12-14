@@ -1,0 +1,219 @@
+id = "VAI-3.5"
+ket_luan = "truot"
+ket_luan_chi_tiet = "TRƯỢT: ba_bo ĐẠT 0/3 bộ (6 tư thế). So trước vòng cuối: 4 ô mảnh rộng tốt hơn, 0 ô tệ hơn, 20 ô không đổi; vẫn còn ô giãn 106-3409 % (ngưỡng 5 %) và 2 đỉnh xuyên (Skirt 1,72 / 1,83 mm, găng bo_cong_so)."
+vong = 5
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng cuối miền vải (không phải tác giả)"
+lenh = [
+  "cargo test --offline -p xuong-pbd / -p xuong-vai / -p xuong-toc (debug): pbd 66 passed 0 failed 4 ignored; vai 123 passed 0 failed 46 ignored; toc 48 passed 0 failed 5 ignored (vong_cuoi/K_dbg_*.log)",
+  "cargo test --release --offline -p xuong-vai --test ba_bo -- --ignored --nocapture  (2 lần, tải 0: vong_cuoi/K_ba_bo_1.log, K_ba_bo_2.log; ĐẠT 0/3; CSV 3 bảng trùng từng byte trừ ms_khung)",
+  "cargo test --release --offline -p xuong-vai --test chan_doan_bam / mat_na_that / vay_than_that / vua_dang / vai_rong -- --ignored --nocapture ; -p xuong-toc --test dau_cuoi (release, không --ignored): K_chan_doan_bam, K_mat_na_that (FAILED, đúng tiêu chuẩn), K_vay_than_that, K_vua_dang (21/23), K_vai_rong (2 passed), K_dau_cuoi (2 passed)",
+  "cargo run --offline -p xuong-kiem -- cong --mien vai  (vong_cuoi/K_cong_vai.log: 25 cổng, 22 ĐẠT, 3 TRƯỢT = VAI-2.6, VAI-3.5, VAI-3.6, cả ba mã 101; không cổng nào khác trượt)",
+  "đọc mã: vua_dang.rs/bam_mat.rs/day_dep.rs/day_dep_tron.rs (cờ mặc định), tests/chung_vua/mod.rs (bat_buoc), tests/chung_that/mod.rs, tests/ba_bo.rs",
+]
+glb = ["sinestrea__vay_xanh_mu.glb", "quiet__do_chien.glb", "gloria__bo_cong_so.glb"]
+ly_do = """TRƯỢT (VAI-3.5: số đo đầu-cuối): ba_bo ĐẠT 0/3 (3 bộ x 6 tư thế; ngưỡng giãn <= 5 %, 0 đỉnh xuyên, xuyên <= 5 mm; mục tiêu: 3/3). Số do người kiểm tự đo 2026-12-14 (tải cargo/rustc = 0 trước mỗi phép đo thời gian).
+Bộ x tư thế (đỉnh xuyên / xuyên max mm / giãn %): vay_xanh_mu 0 / 0,000 / 296,88; do_chien 0 / 0,000 / 48,72; bo_cong_so 1 / 1,835 / 3409,32.
+BẢNG MẢNH RỘNG, giãn hiển thị % (max qua 60 khung) và xuyên, TRƯỚC vòng này (luot5/ba_bo_moi.log) -> SAU (người kiểm đo, K_ba_bo_1/2.log, hai lần trùng nhau): 
+- vay_xanh_mu Object_28 (váy): xổm 296,9 % + 2 đỉnh xuyên 1,99 mm -> 296,9 % + 0 xuyên; ngồi 303,9 -> 126,6; đứng/T/giơ tay/cúi 4,0 -> 4,0
+- do_chien Object_16 (equipment): xổm 433,5 -> 4,5; ngồi 4,5 -> 4,5; còn lại 4,0 -> 4,0
+- bo_cong_so Object_329 (LowerBody): xổm 297,6 -> 276,3; ngồi 230,6 -> 230,6; còn lại 4,0 -> 4,0
+- bo_cong_so Object_330 (Skirt): xổm 276,0 (1 đỉnh xuyên 1,72 mm) -> không đổi; ngồi 106,8 (1 đỉnh 1,83 mm) -> không đổi; còn lại 1,6 -> 1,6
+So 24 ô (4 mảnh x 6 tư thế) trước/sau từng ô: ĐÚNG 4 ô đổi, cả 4 TỐT HƠN (Object_28 ngồi, Object_28 xổm xuyên 2 -> 0, Object_16 xổm, Object_329 xổm); 20 ô KHÔNG đổi; 0 ô TỆ HƠN. Bảng bộ x tư thế (144 ô số trong ba_bo_tu_the.csv): 4 ô tốt hơn, 140 không đổi, 0 tệ hơn; ba_bo_cung.csv (48 dòng mảnh cứng) trùng từng byte với luot5. Mảnh ôm bo_cong_so/do_chien trùng số gốc (xem dưới).
+Bộ: vay_xanh_mu 2 đỉnh xuyên 1,992 mm giãn 303,92 % -> 0 đỉnh, giãn 296,88 %; do_chien 0 / 433,53 % -> 0 / 48,72 % (bộ, mảnh ôm xổm 34,9 % thô, p99 19,54 %); bo_cong_so 1 đỉnh 1,835 mm, 3409,32 % -> không đổi. ĐẠT 0/3 bộ (ngưỡng 5 %, 0 đỉnh xuyên).
+ms/khung (tải 0, hai lần): vay_xanh_mu 237,4 / 243,9; do_chien 44,0 / 44,8; bo_cong_so 246,5 / 259,4 (trước vòng: 240-250 / 44-45 / 261-264 lúc máy rảnh). Số 955 ms của tác giả là do tải máy, KHÔNG phải lùi tốc độ: bo_cong_so 247-259 ms <= 261-305 vòng trước. Mỗi lần chạy đều tất định (băm bit và CSV trùng).
+Ô còn vượt ngưỡng (giãn > 5 % hoặc xuyên > 0): vay_xanh_mu xổm 296,9 và ngồi 126,6; do_chien xổm 48,7 và ngồi 28,1 (bộ; mảnh ôm p99 xổm 19,54 %, ngồi 22,3 %); bo_cong_so LowerBody xổm 276,3 và ngồi 230,6, Skirt xổm 276,0 (1 đỉnh xuyên 1,72 mm) và ngồi 106,8 (1 đỉnh 1,83 mm); mảnh ôm bo_cong_so: đứng 80,32 %, giơ tay 125,11 %, xổm 3409,32 %, ngồi 78,19 %, cúi 202,55 %. Ô đạt: đứng/T/giơ tay/cúi của vay_xanh_mu, đứng/T/giơ tay/cúi của do_chien (<= 4,0 %).
+HƯỚNG ĐÃ THỬ VÀ TẮT (mặc định tắt, mã còn): A tiếp tuyến (ThamSoVua::tiep_tuyen, VAI-2.6.x) không cải thiện; C mảnh ôm Poisson/đẩy trơn (ThamSoBamMat { poisson, day_tron }): giơ tay 234 -> 24 % nhưng squat tệ hơn và 1 px thủng do mặt nạ; B1 KHUNG_DINH (dựng thô do_chien 6 -> 399 %, LowerBody 15 -> 45 %); B2 TRON (Skirt xổm 276 -> 589 %, LowerBody 276 -> 726 %, 1,7 x ms). Hướng bật mặc định: B "khối cứng lặp" (VONG_KHOI = 8, luật chung, tất định, không tên bộ/mảnh).
+NGUYÊN NHÂN CÒN LẠI (theo tác giả, người kiểm chưa kiểm độc lập): bước thoát từng đỉnh (thoat) ở chỗ thân tự chồng khi xổm/ngồi làm vỡ cạnh hiển thị (dựng từ proxy chỉ giãn 6-20 %); da tự chồng khi xổm; găng bo_cong_so (MI_Gloves) là LỖI ĐẦU VÀO (tay áo đặt trước bụng), mọi số vò của nó là hệ quả.
+SOÁT MÃ: cờ mặc định tắt thật (ThamSoVua::default tiep_tuyen:false; ThamSoBamMat::default poisson:false, day_tron:false; day_dep.rs KHUNG_DINH=false, TRON=false, VONG_KHOI=8); day_dep.rs không có tên bộ/mảnh; thước tests/chung_that/{rong,om,cung,phien,buoc,bo}.rs, tests/ba_bo.rs, tests/mat_na_that.rs, src/anh_da_lo.rs sửa lần cuối 2026-12-12..13 (TRƯỚC vòng này); chỉ tests/chung_that/mod.rs sửa 2026-12-14 01:30 (thêm than_hoac_bo_qua bằng chung_vua::bat_buoc, phần đếm/ngưỡng GIAN_MAX 0,05, XUYEN_MAX_MM 5, dinh_xuyen > 0 giữ nguyên). File .rs > 300 dòng: 0 (giai_lap.rs đúng 300; day_dep.rs 296).
+XANH GIẢ: bat_buoc (chung_vua) panic khi thiếu thân A trừ XUONG_CHO_THIEU_THAN_A=1; dau_cuoi, mat_na_that, mat_na_cd, vay_than_that, nap_kho, các test vải đã bịt. CÒN SÓT (xuong-toc, ngoài vải, test #[ignore] nặng): can_dau.rs:84, day_toc_that.rs:97, xuat_lo_xo.rs:127 vẫn `nap_than_a() else { return }` (xanh giả khi thiếu thân A), va_cham_toc.rs:136 trả None; xuong-vai phan_loai_that.rs bỏ qua bộ không nạp được (continue). Không ảnh hưởng cổng vải.
+Thay đổi mặc định của B (khối cứng lặp) KHÔNG làm ô nào tệ hơn trước vòng; không cần hoàn.
+Cổng --mien vai (K_cong_vai.log, 25 cổng): 22 ĐẠT, 3 TRƯỢT (VAI-2.6, VAI-3.5, VAI-3.6); VAI-1.8 và VAI-1.9 ĐẠT lần này. Người dùng 2026-12-12: không nới ngưỡng; kết luận theo đúng tiêu chuẩn 3/3 bộ nên "truot"."""
+ghi_chu = """
+- Test debug: xuong-pbd 66 passed / 0 failed / 4 ignored; xuong-vai 123 / 0 / 46; xuong-toc 48 / 0 / 5. vay_than_that (VAI-3.4) xanh; vai_rong 2 passed; dau_cuoi (tóc, release) 2 passed.
+- Hai lần ba_bo: CSV (3 bảng) trùng từng byte trừ ms_khung; thứ tự dòng RONG trong log khác nhau do chạy song song nhưng tập hợp dòng trùng.
+- Số bộ trong log ghi 'ĐẠT 0/3' là số chấm của người kiểm.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "tự chạy ba_bo 2 lần, so từng ô với luot5/ba_bo_moi.log bằng script; không chép số tác giả."
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[so_do]
+bo_dat = 0
+bo_tong = 3
+vay_xanh_mu_dinh_max_mm_gian_pct = [0, 0.0, 296.88]
+do_chien_dinh_max_mm_gian_pct = [0, 0.0, 48.72]
+bo_cong_so_dinh_max_mm_gian_pct = [1, 1.835, 3409.32]
+rong_gian_xoc_ngoi_truoc_sau_vay = ["296.9->296.9 (xuyen 2->0)", "303.9->126.6"]
+rong_gian_xoc_ngoi_truoc_sau_do_chien = ["433.5->4.5", "4.5->4.5"]
+rong_gian_xoc_ngoi_truoc_sau_lowerbody = ["297.6->276.3", "230.6->230.6"]
+rong_gian_xoc_ngoi_truoc_sau_skirt = ["276.0->276.0 (1 dinh 1.72mm)", "106.8->106.8 (1 dinh 1.83mm)"]
+o_tot_hon = 4
+o_te_hon = 0
+o_khong_doi = 20
+ms_khung_hai_lan_tai0 = [[237.4, 44.0, 246.5], [243.9, 44.8, 259.4]]
+cong_vai = "25 cong: 22 DAT, 3 TRUOT (VAI-2.6, VAI-3.5, VAI-3.6)"
+file_rs_tren_300_dong = 0
+
+# ==== VONG 4 (2026-12-14, giu lai, khong phan tich) ====
+# id = "VAI-3.5"
+# ket_luan = "truot"
+# vong = 4
+# ngay = "2026-12-14"
+# nguoi_kiem = "agent kiểm độc lập đợt 9 (không phải tác giả)"
+# lenh = [
+#   "cargo test --release --offline -p xuong-vai --test ba_bo -- --ignored --nocapture  (qua cargo_2khe.sh; chạy kiểm 2 lần: lúc giới hạn ôm BẬT ĐÃ trùng log luot4 từng byte trừ ms; sau khi đổi mặc định sang TẮT chạy lại một lần = số chấm, luot5/ba_bo_moi.log; ĐẠT 0/3, 69 s)",
+#   "cargo test --release --offline -p xuong-vai --test chan_doan_bam -- --ignored --nocapture  (mặc định mới, luot5/chan_doan_bam_moi.log)",
+#   "cargo test --release --offline -p xuong-vai --test kiem_anh -- --ignored --nocapture  (file mới tests/kiem_anh.rs do người kiểm thêm; ảnh vào xuong/_thu/vai/cho_duyet/)",
+#   "cargo test --offline -p xuong-pbd --test buoc (+ bản thử biến thể đã gỡ) và --release --test buoc --test nhan -- --include-ignored: xanh",
+#   "cargo run --offline -p xuong-kiem -- cong --mien vai  (luot4/cong_vai.log: 21 ĐẠT / 4 TRƯỢT)",
+#   "đọc log luot4 (dau_cuoi, toan_kho, vua_goc, chan_doan_bam, vai_rong), om_doc_lap.csv, ba_bo_cung.csv",
+# ]
+# glb = ["sinestrea__vay_xanh_mu.glb", "quiet__do_chien.glb", "gloria__bo_cong_so.glb"]
+# ly_do = """TRƯỢT: 0/3 bộ đạt (ba_bo, 3 bộ x 6 tư thế). Người dùng nguyên văn 2026-12-12: "Đồng ý 3 bộ" -> cổng chấm ba_bo; dau_cuoi/toan_kho chỉ tham khảo. Đạt phần nào: tư thế ĐỨNG của vay_xanh_mu (giãn 4,0 %, xuyên 0), do_chien (giãn 4,0 %/0,55 % ôm, xuyên 0), và mọi tư thế T/giơ tay/cúi của vay_xanh_mu và do_chien (giãn <= 4,0 %, xuyên 0, trừ do_chien giơ tay: 4,0 %) đạt; bo_cong_so ĐỨNG chưa đạt (ôm vượt thân 80,32 % do mảnh UpperBody). Còn thiếu: (1) mảnh RỘNG ngồi xổm/ngồi giãn 100-430 % (váy, equipment, LowerBody, Skirt); (2) mảnh ÔM theo mặc định mới (giới hạn TẮT) bo_cong_so 80-3409 %, do_chien squat/ngồi 20-28 %; (3) xuyên lùi: váy squat 2 đỉnh, bo_cong_so squat/ngồi 1 đỉnh (mảnh rộng, <= 2 mm).
+# Phạm vi VAI-3.5: bảng số đầu-cuối (đỉnh xuyên, xuyên max mm, giãn %, ms/khung, lặp lại bit) ĐÃ CÓ: ba_bo.csv; lặp lại bit true (băm bit trùng 2 lần luot4, CSV trùng byte). Nhưng test chấm cả ngưỡng nên TRƯỢT.
+# BẢNG TỔNG (số chấm lần chạy mặc định mới, luot5/ba_bo_moi.log): vay_xanh_mu (Om 0/Rong 1/Cung 1; 2/2 mảnh): xuyên 2 đỉnh max 1,992 mm, giãn 303,92 %; do_chien (Om 2/Rong 1/Cung 6; 9/13 mảnh hợp lệ, 4 hỏng đầu vào): xuyên 0 / 0,000, giãn 433,53 %; bo_cong_so (Om 2/Rong 2/Cung 1; 5/5): xuyên 1 đỉnh max 1,835 mm, giãn 3409,32 %.
+# THAM KHẢO (không chấm): dau_cuoi (gloria bo_cong_so / tifa suon_xam / capheny kimono): bo_cong_so xuyên 1 đỉnh 1,835 mm giãn 297,59 % (lúc BẬT) ; suon_xam giãn 33 177,81 %; kimono xuyên 4 đỉnh 1,460 mm giãn 7 004 578 % -> 0/3. toan_kho (23 bộ, luot4, lúc giới hạn BẬT): ĐẠT 1/23 (chỉ bộ Om 1/Cung 1, giãn 2,39 %) = 4,3 % << 81 %; 1 bộ thiếu file (mai_shiranui__bo_do_mai.glb), bộ lớn nhất 2902 ms/khung.
+# BẢNG MẢNH RỘNG (giãn % = max(proxy, lưới hiển thị) qua mọi khung; trước đợt → nay; đứng = tư thế A):
+# - vay_xanh_mu Object_28 (váy): đứng 9,6 → 4,0 | ngồi xổm 360 → 296,9 | ngồi 227 → 303,9 (LÙI)
+# - do_chien Object_16 (equipment): đứng 11,1 → 4,0 | ngồi xổm 193 → 433,5 (LÙI) | ngồi 24,2 → 4,5
+# - bo_cong_so Object_329 (LowerBody): đứng 5,4 → 4,0 | ngồi xổm 771 → 297,6 | ngồi 204 → 230,6 (LÙI)
+# - bo_cong_so Object_330 (Skirt): đứng 3,5 → 1,6 | ngồi xổm 461 → 276,0 | ngồi 322 → 106,8
+# (Ghi chú: 4,0 % ở đứng = chạm đúng mức giới hạn giãn của đường ống nên vẫn < 5 %; proxy bo_cong_so LowerBody ở A 9,5 % nhưng lưới hiển thị 4,0 %, số in ở dòng RONG là hiển thị/proxy từng tư thế; "nay" lấy từ luot5/ba_bo_moi.log, khớp từng ô với luot4/ba_bo_lan1.log và 2 lần chạy.)
+# BA Ô LÙI ĐÍCH DANH (tác giả báo, người kiểm đo lại ĐÚNG): (1) váy vay_xanh_mu NGỒI 227 → 303,9 (+77); (2) do_chien equipment NGỒI XỔM 193 → 433,5 (+240); (3) bo_cong_so LowerBody NGỒI 204 → 230,6 (+27). Cả 3 xác nhận. 9 ô còn lại đều tốt hơn hoặc bằng, nhưng 8/8 ô ngồi xổm/ngồi vẫn gấp 20-87 lần ngưỡng 5 %.
+# QUYẾT ĐỊNH ĐIỀU PHỐI (ghi lại theo lời điều phối, không phải quyết định của người kiểm): "giữ bản trộn, không mở vòng sửa nữa"; ngưỡng không đổi, mục vẫn TRƯỢT.
+# MẢNH ÔM theo MẶC ĐỊNH MỚI (giới hạn giãn mảnh ôm TẮT, đổi giữa đợt theo doi_mac_dinh.md; số chấm = ba_bo chạy lại với code hiện tại, luot5/ba_bo_moi.log; chan_doan_bam chạy lại luot5/chan_doan_bam_moi.log):
+# - ba_bo (chỉ mảnh hợp lệ): do_chien ôm vượt thân squat p99 19,54 % / max 34,9 % (thô) , ngồi 22,32 / 28,13 %; bo_cong_so ôm vượt thân: đứng A 80,32 %, giơ tay 125,11 %, squat p99 450,07 % max 3409,32 %, ngồi 78,19 %, cúi 202,55 % -> mảnh ôm KHÔNG đạt 5 %. vay_xanh_mu không có mảnh ôm. Xuyên mảnh ôm 0 đỉnh mọi tư thế.
+# - chan_doan_bam (gồm cả 4 mảnh hỏng đầu vào do_chien mà ba_bo loại): do_chien p99 234,01 % max 2554,67 % (stocking squat); bo_cong_so p99 450,07 % max 3409,32 %; xuyên 0. Khớp số điều phối báo.
+# - LỊCH SỬ "giới hạn BẬT (cũ)" (luot4, trước đổi mặc định): do_chien 2,00/2,03 %, bo_cong_so 2,02/2,28 % (p99/max) và xuyên 0 — NHƯNG độc lập (luot4/vua_goc.log, om_doc_lap.csv) khi BẬT mảnh bị vò: squat găng MI_Gloves cạnh gập > 90° 364 -> 547, tam giác lật 374 -> 512, suy biến 147 -> 698, cạnh p1 0,257 -> 0,120; UpperBody squat gập > 90° 47 -> 180, lật 29 -> 94, suy biến 9 -> 86; giơ tay UpperBody lật 0 -> 29; do_chien material squat lật 0 -> 2. Bật còn làm hở da VAI-2.6 (0,18 -> 0,49 %, 0,31 -> 0,63 % theo điều phối) -> đã TẮT. Hướng hoà giải kẹp trượt <= 1 cm cũng không đạt (da lộ 0,2470/0,0769/0,2338 %; vượt thân max 319 %/2344 %; theo điều phối, người kiểm không chạy lại) -> truot_max = 0.
+# - Khoảng cách tới da độc lập (kc, mm, TẮT): do_chien material p50 5,6 / max 16,3; Gloves 9,0 / 99,8; bo_cong_so UpperBody p50 5,4 / max 153,7-168,6 (áo hở xa da tới 15-17 cm ngay ở dáng nghỉ); Gloves 6,4 / 96,5 (squat 24,0).
+# - Ảnh (cho_duyet/*_tat.png = mặc định mới): bo_cong_so squat và giơ tay: thân áo xanh có nhiều mảng ĐỎ (mặt sau lộ/lật) loang theo cổ và nách, mép rách răng cưa; ống tay (Gloves) lơ lửng cạnh nách, KHÔNG nằm trên cánh tay (khi giơ tay tay áo bị bỏ lại ở thân); ở squat váy xanh lá xé thành mảnh nhọn xuyên giữa hai đùi, đỏ lộ mặt trong. Bật/tắt nhìn gần như giống nhau ở ảnh tĩnh (khác biệt nằm ở số lật/gập). Ảnh BẬT (cũ) ở cho_duyet/*_bat.png và cho_duyet/gioi_han_bat_cu/.
+# MẢNH CỨNG: xuyên 0 đỉnh / 0,000 mm mọi tư thế (thước không chấm khoảng đẩy). Khoảng đẩy tối đa (ba_bo_cung.csv, luot5/ba_bo_cung_moi.csv): do_chien squat Object_40 174,2 mm (sâu sau khớp 70,8), Object_15 64,2 mm; ngồi Object_15 37,1, Object_40 10,0; bo_cong_so giày squat 50,3 mm; vay_xanh_mu mũ cúi 26,4 mm; còn lại 0. Ảnh do_chien squat: các vòng cứng (cam) rời khỏi đùi như dây xoắn lơ lửng, hộp túi ở hông phải treo ngoài thân; mũ vay_xanh_mu lơ lửng phía trước/trên đầu, không đặt lên đầu. Giày bo_cong_so/do_chien nhìn hợp lý quanh bàn chân.
+# ẢNH DUYỆT: xuong/_thu/vai/cho_duyet/ (4 ô: trước, bên, chéo, cận cảnh; thân màu da; ôm xanh dương, rộng xanh lá, cứng cam; mặt sau áo đỏ). Ảnh chính = mặc định mới (giới hạn TẮT, *_tat.png): bo_cong_so squat/giơ tay/đứng, do_chien squat/đứng, vay_xanh_mu squat/ngồi/đứng. *_bat.png = giới hạn BẬT (cũ), chỉ bo_cong_so squat và giơ tay. Nhận xét trung thực: vay_xanh_mu: váy KHÔNG ôm thân, nằm lệch ra trước thân 5-15 cm (nhìn bên), ống tay của váy rời cánh tay và treo giữa không trung, khăn/cầu vai cam (cứng) chồng lên ngực, mũ cam lơ lửng; có sợi mảnh dài xanh/đỏ rủ xuống quá bàn chân (cạnh giãn cực mạnh); squat váy rách nhọn, đỏ nhiều. do_chien: dây đeo xanh lá và túi nằm trên thân khá hợp lý ở đứng; squat thì các vòng/túi cứng bị đẩy rời chỗ; găng xanh chỉ có một bên. Không thấy da xuyên áo ở ảnh (xuyên đo = 0 khung cuối); thấy VÒ/NHĂN (mảng đỏ, mép rách) và LƠ LỬNG (tay áo, mũ, váy lệch thân)."""
+# ghi_chu = """
+# GHI CHÚ ĐẦU VÀO: găng bo_cong_so (MI_Gloves_NPC002) là LỖI ĐẦU VÀO: tay áo đặt trước bụng/cạnh nách, 0 % đỉnh gần xương tay; mọi số vò của nó là hệ quả. ĐỀ XUẤT (chỉ đề xuất, chưa làm): luật phân loại/kiểm đầu vào "mảnh có hình bàn tay/ống tay phải có >= 60 % đỉnh trong bán kính ~ 3 cm quanh xương hand/ngón/cẳng tay tương ứng, không thì báo hỏng như loc_manh_hong (X = 60 là gợi ý, cần đo trên kho)".
+# ms/khung (trung bình 6 tư thế, máy dùng chung 24 luồng, tải khác nhau): luot4 lần1 vay 260 / do_chien 47 / bo_cong_so 295 (tải 6 tiến trình cargo/rustc); lần2 266 / 49 / 305 (tải 4); chạy kiểm luot5 240 / 44 / 261 và 250 / 45 / 264 (tải thấp-vừa). Không dùng làm thước tốc độ.
+# SOÁT THƯỚC (đọc code tests/ba_bo.rs, tests/chung_that/{mod,om,rong,cung,phien,buoc}.rs, src/bam_om.rs): ngưỡng đúng GIAN_MAX 0,05, XUYEN_MAX_MM 5,0, dinh_xuyen > 0 là trượt; không có tên bộ/mảnh nào trong logic chấm; xuyên = kc < 0 (rộng: xuyen_luoi mọi khung qua KcHop độc lập; ôm/cứng: thu_do_xuyen_than ở khung CUỐI mỗi tư thế, có mặt nạ ẩn nên đỉnh nằm trong vùng thân ẩn không bị tính); mảnh ôm đi qua OmChay::khung_voi -> BamOm::khung (hàm sản phẩm) chứ test không tự lắp bước; thiếu thân A thì panic (than_bat_buoc). Điểm yếu còn lại (không đổi kết luận): NGUONG_RONG = 1 mm là hằng chết (không dùng); mảnh ôm/cứng chỉ đo xuyên + giãn ở khung cuối; mảnh hỏng đầu vào bị loại; mảnh rộng xuyên 1-2 đỉnh (1,72-1,99 mm) xuất hiện ở khung chuyển (khung 16-18/60) dù khung cuối 0 (xác nhận bằng kiem_anh) - vì thước đo MỌI khung nên vẫn tính trượt, đúng đặc tả.
+# XUYÊN LÙI: vòng 3 báo xuyên 0 cả 3 bộ; nay vay_xanh_mu squat 2 đỉnh 1,992 mm (mảnh rộng), bo_cong_so squat 1 đỉnh 1,724 mm và ngồi 1 đỉnh 1,835 mm (Skirt); do_chien 0. Mọi giá trị <= 5 mm nhưng "0 đỉnh" bị trượt. Nghi do bước giới hạn giãn mảnh rộng (gioi_han_gian ưu tiên độ dài hơn va chạm).
+# TEST NỚI 1 % -> 2 %: xuong-pbd tests/buoc.rs gioi_han_gian_chan_tren — người kiểm đo biến thể (luot5, bản thử đã gỡ, file khôi phục y nguyên, cmp trùng): cấu hình rẻ (2 bước con x 1 vòng) giãn 1,27 % (tắt: 61,9 %); 2x2 1,08 %; 2x4 1,01 %; 4x1 1,05 %; 4x2 và 4x4 1,00 %; 8x1 1,00 %; ở cấu hình dày hơn (8x4, 16x*, 32x*) bản tắt đã < 1 % nên giới hạn không chạm. Kết luận: phép chiếu hội tụ về ĐÚNG 1,00 % từ trên xuống, không thể < 1 % nghiêm ngặt; nới ">= 1 % và < 2 %" CÓ lý do đo được -> KHÔNG sửa test, KHÔNG gắn ignore. (Gợi ý nhỏ: có thể siết còn < 1,5 %.) Chạy test này: xanh (7 passed debug; 9 passed release gồm ignored).
+# CỔNG --mien vai (chạy sau khi đổi mặc định, luot4/cong_vai.log, 25 cổng): 21 ĐẠT, 4 TRƯỢT: VAI-1.8 (mã 101, 38 s) , VAI-2.6, VAI-3.5, VAI-3.6. VAI-1.8: chạy lại ĐÚNG lệnh cổng (cargo test -p xuong-pbd --release --test buoc --test nhan -- --include-ignored) riêng thì xanh 9+6 passed, nên lần trượt không tái hiện (nghi tải máy/đang có người sửa xuong-pbd đồng thời), cần xem lại. File .rs > 300 dòng trong xuong-vai và xuong-pbd: 0 (183 file).
+# SỐ LẦN CHẠY: ba_bo lần 1 và 2 (luot4) CSV trùng từng byte trừ ms_khung (cả CSV 6 tư thế); lần kiểm của người kiểm lúc BẬT (luot5/ba_bo_kiem.log) cũng trùng từng byte với luot4; lần kiểm mặc định TẮT (luot5/ba_bo_moi.log) là số chấm.
+# Người dùng 2026-12-12: làm cho chạy được trước, tối ưu ngưỡng sau; không đề nghị nới ngưỡng, và không nới. Kết luận theo đúng tiêu chuẩn: đạt = ba_bo 3/3 bộ x 6 tư thế; hiện 0/3 -> "truot". Dòng bo_theo_loi_nguoi_dung giữ nguyên.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không sửa mã sản phẩm/test có sẵn/ngưỡng/cổng; chỉ thêm tests/kiem_anh.rs; số tự chạy (ba_bo 3 lần, chan_doan_bam, kiem_anh, cổng vai); bản thử pbd đã gỡ và khôi phục y nguyên."
+# bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+#
+# [so_do]
+# bo_dat = 0
+# bo_tong = 3
+# vay_xanh_mu_dinh_max_mm_gian_pct = [2, 1.992, 303.92]
+# do_chien_dinh_max_mm_gian_pct = [0, 0.0, 433.53]
+# bo_cong_so_dinh_max_mm_gian_pct = [1, 1.835, 3409.32]
+# mac_dinh_gioi_han_om = "TAT (doi_mac_dinh.md 2026-12-13 23:49)"
+# rong_gian_dung_xoc_ngoi_truoc_nay_vay = ["9.6->4.0", "360->296.9", "227->303.9"]
+# rong_gian_dung_xoc_ngoi_truoc_nay_do_chien = ["11.1->4.0", "193->433.5", "24.2->4.5"]
+# rong_gian_dung_xoc_ngoi_truoc_nay_lowerbody = ["5.4->4.0", "771->297.6", "204->230.6"]
+# rong_gian_dung_xoc_ngoi_truoc_nay_skirt = ["3.5->1.6", "461->276.0", "322->106.8"]
+# cong_vai = "25 cong: 21 DAT, 4 TRUOT (VAI-1.8 khong tai hien, VAI-2.6, VAI-3.5, VAI-3.6)"
+# file_rs_tren_300_dong = 0
+# anh = "xuong/_thu/vai/cho_duyet/"
+
+# ==== VONG 3 (2026-12-12, giu lai, khong phan tich; so luc do gioi han om BAT/chua doi mac dinh) ====
+# id = "VAI-3.5"
+# ket_luan = "truot"
+# vong = 3
+# ngay = "2026-12-12"
+# nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả)"
+# lenh = [
+#   "cargo test --release --offline -p xuong-vai --test ba_bo -- --ignored --nocapture  (chạy 2 lần liền: 1 FAILED đúng thiết kế, ĐẠT 0/3; 305 s và 879 s do máy đang tải; CSV ba_bo.csv + ba_bo_tu_the.csv của 2 lần TRÙNG TỪNG BYTE trừ cột ms_khung; băm bit c1115f1f2286fb1f / 852fbfd77295e66a / f1717b84e4943b5c giống hệt)",
+#   "cargo test --release --offline -p xuong-vai --test dau_cuoi -- --ignored --nocapture  (1 FAILED đúng thiết kế, 316 s; test đã có assert a.dat() — vòng 2 chưa có)",
+#   "cargo test --release --offline -p xuong-vai --test kiem_dau_vao -- --ignored --nocapture  (1 passed, 6 s: do_chien hỏng đúng 4/13 = bra_metal, material_6, panties, stocking; vay_xanh_mu 0/2, bo_cong_so 0/5)",
+#   "cargo test --release --offline -p xuong-vai --test vai_rong -- --ignored --nocapture  (2 passed, 391 s; lưới dày giả giãn < 5 %)",
+#   "cargo test --offline -p xuong-vai -p xuong-pbd  (171 passed, 0 failed, 42 ignored, không có test đỏ)",
+#   "Soát thước bằng đọc code: tests/chung_that/{mod,rong,om,phien,bo,buoc}.rs, tests/{ba_bo,dau_cuoi,kiem_dau_vao}.rs, src/day_dep.rs, src/do_xuyen.rs (thu_do_xuyen_than)",
+# ]
+# glb = ["gloria__bo_cong_so.glb", "tifa__suon_xam.glb", "capheny__kimono.glb"]
+# ly_do = """TRƯỢT. Đường chạy thật chạy trọn, không panic, có tất định bit; nhưng cả 3 bộ theo chữ kế hoạch vẫn trượt GIÃN, riêng kimono còn trượt XUYÊN. Số dau_cuoi vòng 3 (tự chạy, khớp từng ô với dòng bo_cong_so trong ba_bo):
+# - gloria bo_cong_so (Om 2/Rong 2/Cung 1, 14459 đỉnh): xuyên 0 đỉnh / 0,000 mm (vòng 2: 273 / 61,925 mm); giãn 3409,32 % (vòng 2: 4080,21 %); 193,5 ms/khung (máy tải); lặp lại bit true. TRƯỢT giãn.
+# - tifa suon_xam (Rong 1, 6004 đỉnh): xuyên 0 / 0,000 mm (vòng 2: 32 / 46,204 mm); giãn 13757,96 % (vòng 2: 406,02 % — XẤU HƠN ~34 lần; vì thước giãn mảnh rộng nay là max(proxy, lưới hiển thị) trên mọi cạnh); 95,8 ms/khung; bit true. TRƯỢT giãn.
+# - capheny kimono (Rong 3, 8341 đỉnh): xuyên 9 đỉnh / 6,093 mm (vòng 2: 185 / 61,999 mm); giãn 6843,34 % (vòng 2: 99 477 528 %); 32,4 ms/khung; bit true. TRƯỢT xuyên (9 đỉnh, 6,09 mm > 5) và giãn.
+# Hai điểm vòng 2 đã SỬA: (1) test dau_cuoi nay có assert `a.dat()` (dòng 84, 'Không nới: đỏ là sự thật') nên không còn xanh sai khi 3/3 trượt; (2) có assert số đo hữu hạn. Còn lại là việc thật: giãn mảnh rộng (squat/ngồi) và xuyên kimono.
+# Soát thước (xem VAI-3.6 vòng 3 để đủ chi tiết): ngưỡng đúng 5 mm / 5 % / 0 đỉnh, không ngoại lệ theo tên bộ hay mảnh; xuyên mảnh rộng đo trên lưới hiển thị sau day_dep bằng KcHop độc lập; giãn mảnh rộng = max(proxy mọi khung, hiển thị khung cuối mọi cạnh l0>0)."""
+# ghi_chu = """
+# người dùng 2026-12-12: làm cho chạy được trước, tối ưu ngưỡng sau. Không đề nghị nới ngưỡng. Chữ tiêu chí VAI-3.5 trong kế hoạch là 'bảng số'; test hiện chấm cả ngưỡng VAI-3.6 → đỏ là đúng. Bộ ba theo chữ kế hoạch (gloria/tifa/capheny) vẫn khác bộ chuẩn đã duyệt (vay_xanh_mu/do_chien/bo_cong_so); cần chốt một bộ ba (chưa chốt từ vòng 2). Lưu ý máy đang tải bởi nhiều tiến trình cargo khác nên ms/khung không dùng để chấm tốc độ (ba_bo lần 2: bo_cong_so 2316 ms/khung).
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không sửa mã (.rs), ngưỡng, cổng; số tự chạy lại; nháp trong thư mục tạm."
+# bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+#
+# [so_do]
+# gloria_xuyen_dinh_max_mm_gian_pct_ms = [0, 0.0, 3409.32, 193.476]
+# tifa_suon_xam_xuyen_dinh_max_mm_gian_pct_ms = [0, 0.0, 13757.96, 95.811]
+# capheny_kimono_xuyen_dinh_max_mm_gian_pct_ms = [9, 6.093, 6843.34, 32.418]
+# lap_lai_bit_3_bo = [true, true, true]
+# test_khong_assert = []
+#
+
+# ==== VONG CU (giu lai, khong phan tich) ====
+# id = "VAI-3.5"
+# ket_luan = "truot"
+# vong = 2
+# ngay = "2026-12-12"
+# nguoi_kiem = "agent kiểm độc lập đợt 7 (không phải tác giả)"
+# lenh = [
+#   "cargo test --release --offline -p xuong-vai --test dau_cuoi -- --ignored --nocapture  (1 'passed' 155 s) — 3 bộ theo chữ kế hoạch: gloria bo_cong_so, tifa suon_xam, capheny kimono; mỗi bộ chạy 2 lần so băm bit; ghi _thu/vai/bang.csv, bang_tu_the.csv",
+#   "cargo test --release --offline -p xuong-vai --test ba_bo -- --ignored --nocapture  (1 FAILED, 39 s) — 3 bộ chuẩn đã duyệt vay_xanh_mu, do_chien, bo_cong_so: cùng đường ống; ghi ba_bo.csv, ba_bo_tu_the.csv; băm bit của bo_cong_so trùng dau_cuoi (ad54a3f51209df79)",
+# ]
+# glb = [
+#   "gloria__bo_cong_so.glb", "tifa__suon_xam.glb",
+#   "capheny__kimono.glb", "sinestrea__vay_xanh_mu.glb",
+#   "quiet__do_chien.glb",
+# ]
+# ly_do = """TRƯỢT. Chữ kế hoạch chỉ đòi 'bảng số (đỉnh xuyên, xuyên max mm, giãn %, ms/khung, lặp lại bit)': bảng đã có (bang.csv) và lặp lại bit = true cả 3 bộ — NHƯNG cả 3 bộ đều vượt xa mọi ngưỡng của chính đường ống (ngưỡng VAI-3.6: 0 đỉnh xuyên, xuyên max <= 5 mm, giãn <= 5 %), nên không thể coi 'đầu-cuối' là đạt. Số dau_cuoi: gloria bo_cong_so (Om 2/Rong 2/Cung 1, 14459 đỉnh) 273 đỉnh xuyên, max 61,925 mm, giãn 4080,21 %, 90,6 ms/khung; tifa suon_xam (Rong 1, 6004 đỉnh) 32 đỉnh, 46,204 mm, 406,02 %, 52,9 ms/khung; capheny kimono (Rong 3, 8341 đỉnh) 185 đỉnh, 61,999 mm, giãn 99 477 528 % (~1e6 lần: lưới nổ nhưng không NaN nên test không bắt), 27,5 ms/khung. Lặp lại bit: true, true, true. Hai nhánh ĐÃ SỬA so vòng 1: tìm bộ theo tệp hoạt động (không còn 'THIẾU bộ'), không còn panic chon_ghim. Số 3 bộ chuẩn: xem VAI-3.6.
+# TEST KHÔNG ASSERT (xác nhận): dau_cuoi::ba_bo_that_dau_cuoi báo XANH (1 passed) trong khi 3/3 bộ trượt ngưỡng; chỉ assert 'không thiếu bộ' và 'không hỏng/không lặp lại bit/không panic/NaN' (dòng 'hong'); `a.dat()` không bao giờ được assert. Cổng VAI-3.5 (lệnh chỉ chạy test này) vì thế XANH sai."""
+# ghi_chu = """
+# Cần: (i) chốt chữ tiêu chí VAI-3.5 có ngưỡng hay chỉ là bảng; (ii) thêm assert `a.dat()` (hoặc ghi rõ mục này chỉ sinh bảng) và assert 'giãn hữu hạn hợp lý' để bắt lưới nổ 1e8 %; (iii) kế hoạch ghi 3 bộ gloria/tifa/capheny nhưng bộ chuẩn đã đổi sang vay_xanh_mu/do_chien/bo_cong_so — nên thống nhất một bộ ba.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không sửa mã (.rs), ngưỡng, cổng; nháp trong scratchpad kiem_dot_6; số tự chạy lại, không chép từ lượt test."
+#
+# [so_do]
+# gloria_xuyen_dinh_max_mm_gian_pct_ms = [273, 61.925, 4080.21, 90.565]
+# tifa_suon_xam_xuyen_dinh_max_mm_gian_pct_ms = [32, 46.204, 406.02, 52.850]
+# capheny_kimono_xuyen_dinh_max_mm_gian_pct_ms = [185, 61.999, 99477528.0, 27.459]
+# lap_lai_bit_3_bo = [true, true, true]
+# bang_csv = "xuong/_thu/vai/bang.csv"
+# test_khong_assert = ["dau_cuoi::ba_bo_that_dau_cuoi (xanh khi 3/3 bo truot nguong)"]
+
+# id = "VAI-3.5"
+# ket_luan = "truot"
+# vong = 1
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+# lenh = [
+#   "đọc log lượt test: luot_test/xuong-vai_ignored.log (dau_cuoi::ba_bo_that_dau_cuoi: 'THIẾU bộ ... trong kho'); đọc tests/dau_cuoi.rs + tests/chung_that/kho.rs (tim_bo)",
+#   "kiem_dot_6: cargo run --release --bin vai35 (danh sách bộ qua nap_kho; phan_loai_bo → vua_dang_do → xuong_vai::ghim_than::thu_chon_ghim(ngưỡng 0,01) cho từng mảnh Rong của cả 22 bộ)",
+# ]
+# glb = ["gloria__bo_cong_so.glb", "tifa__suon_xam.glb", "capheny__kimono.glb"]
+# ly_do = """TRƯỢT (không chạy ra số: thiếu bảng). Nguyên nhân PHÂN LOẠI: (A) LỖI TEST (tìm bộ): cả ba bộ CÓ trong nap_kho (gloria__bo_cong_so.glb, tifa__suon_xam.glb, capheny__kimono.glb; tên bộ trong kho là 'bo_cong_so', 'suon_xam', 'kimono'). Test gọi tim_bo(&ten, ['gloria'|'tifa'|'capheny'], ...) trên danh sách TÊN BỘ (liet_ke), mà tên bộ không chứa tên nhân vật (nó nằm ở tên TỆP GLB) → trả None cho cả ba → 'thiếu bộ trong kho'. Thông báo 'thiếu bộ' là sai về sự thật; kho đủ. (B) Sau khi sửa (A) vẫn sẽ đỏ vì LỖI MODULE/đường ống: trên bản nhân thử của tôi (cùng nap_kho + phan_loai_bo + vua_dang_do), mảnh Rong của capheny kimono: 3 mảnh, chỉ 1 ghim được, 2 mảnh (Object_15 4810 đỉnh, Object_23 24 đỉnh) 'không có vòng ghim nào ôm quanh trục thân'; gloria bo_cong_so 3/3 mảnh Rong ghim được; tifa suon_xam 1/1 ghim được. Tuy vậy trong lượt toan_kho (đường ống đầy đủ) cả ba bộ này đều panic 'chon_ghim: ... không có vòng ghim nào ôm quanh trục thân' (gloria Object_329 MI_LowerBody_NPC002; tifa; capheny Object_15) — tức đường ống test gọi chon_ghim (bản panic) và/hoặc truyền phân loại khác bản nhân thử của tôi; chưa tách được phần nào do tham số khác. Thiếu: không có bảng số đỉnh xuyên/xuyên max/giãn/ms/bit cho 3 bộ. Ngoài ra khẳng định: danh sách 3 bộ trong chữ tiêu chí ('tifa sườn xám', 'gloria', 'capheny kimono') khớp tên tệp kho."""
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không sửa mã; chẩn đoán bằng chạy lại các bước con."
+#
+# [so_do]
+# bo_co_trong_kho = ["gloria__bo_cong_so", "tifa__suon_xam", "capheny__kimono"]
+# manh_rong_ghim_duoc_kimono = "1/3"
+# manh_rong_ghim_duoc_gloria = "3/3"
+# manh_rong_ghim_duoc_tifa = "1/1"
+# nguyen_nhan = "loi test (tim_bo theo ten bo) + loi module/duong ong (chon_ghim panic)"
+
+[vong_bo]
+ngay = "2026-12-12"
+loi_nguoi_dung = "vậy tập trung làm da thôi, mấy cái kia bỏ qua"
+nguon_loi = "đến qua phiên điều phối (không phải lời trực tiếp vào phiên này), trả lời danh sách 4 nhóm mục còn trượt: Da; Tốc độ (KIEM-3.2/DA-1.9/TOC-2.7/TOC-3.8); Xếp bộ test (KIEM-4.2); Quần áo (VAI-2.6/3.4/3.5/3.6)"
+nguong = "không đổi"
+ghi_chu = "mục KHÔNG đạt; cổng giữ nguyên cách chấm, đỏ thì để đỏ; ket_luan các vòng cũ giữ nguyên"
+
+[vong_bo.so_do_moi_nhat]
+nguon = "vòng 3 (2026-12-12), nay thay bằng vòng 4 (2026-12-14) ở đầu file"
+ket_qua = "0/3 bộ đạt: gloria giãn 3409,32 %; tifa giãn 13757,96 %; capheny xuyên 9 đỉnh / 6,093 mm, giãn 6843,34 % (ngưỡng 0 đỉnh, 5 mm, 5 %); xuyên 3 bộ còn lại 0; bit lặp lại đúng"

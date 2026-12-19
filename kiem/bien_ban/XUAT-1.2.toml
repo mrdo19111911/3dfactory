@@ -1,0 +1,27 @@
+id = "XUAT-1.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập"
+lenh = [
+  "bash <scratchpad>/cargo_xh.sh test --offline -p xuong-glb -- --nocapture",
+  "CARGO_TARGET_DIR=xuong/target bash <scratchpad>/cargo_xh.sh run --offline --manifest-path <scratchpad>/kiem_glb/pha/Cargo.toml -- <scratchpad>/kiem_glb   # thử biên min/max, Err giữa chừng, i16",
+  "python -I <scratchpad>/kiem_glb/tach_py.py <scratchpad>/kiem_glb   # numpy tự đọc lại min/max và byteOffset",
+]
+ly_do = "dem.rs đạt mọi tiêu chí: byteOffset luôn = độ dài BIN trước đó, BIN đệm 0 tới bội 4 (test với độ dài lẻ 3/2/5/6/11 byte và kiểm độc lập bằng Python). NaN/+inf/-inf → Err(KhongHuuHan{vi_tri}) đúng ô; mọi kiểm tra (rỗng, chia hết, hữu hạn, luật Dich, quá u32) chạy TRƯỚC khi ghi nên lỗi không để lại rác (đo lại: sau 2 lần Err bộ đệm giữ nguyên view=1 acc=1 bin=4). min/max: f32 → f64 chính xác, khứ hồi qua chuỗi JSON đúng bit; numpy tự tính min/max trên 4 GLB do Rust ghi khớp tuyệt đối (gồm ±f32::MAX, số dưới chuẩn, ±0). Đủ 5 kiểu: 5121/5122/5123/5125/5126; target 34962/34963 đúng; dữ liệu little-endian (to_le_bytes, test i16 [1,-1] → 01 00 FF FF)."
+loi = []
+ghi_chu = [
+  "Lệch Python _glb_dem.py (hợp lý): từ chối mảng rỗng (glTF cấm count 0; Python cho phép, bỏ min/max khi rỗng); thêm i16; kiểm luật căn 4 của thuộc tính đỉnh (Dich::Dinh cần phần tử bội 4 byte) và chỉ số phải SCALAR u8/u16/u32 — Python không kiểm; them_anh kiểm mime + chữ ký đầu file.",
+  "Python kiểm NaN/inf chỉ báo chung; Rust báo vị trí ô đầu tiên — tốt hơn.",
+  "min/max với dữ liệu [0.0, -0.0]: ghi min = max = 0.0 (giữ phần tử đầu, vì -0.0 == 0.0). Đúng theo glTF; numpy cũng cho kết quả bằng nhau theo so sánh số.",
+  "Test dem_thu.rs đọc kỹ: không có test rỗng/khẳng định yếu; kiểm cả byte đệm, vị trí lỗi, bit sau khứ hồi JSON, số nguyên biên (u16 65535, i16 ±32767/-32768, u32 4e9).",
+  "dem.rs 185 dòng (< 200), dem_thu.rs 119; hàm dài nhất them_chung ~21 dòng; không unwrap/todo! trong mã thật.",
+]
+
+[so_do]
+test_dem_qua = 6
+glb_rust_kiem_python = 4
+min_max_sai = 0
+byte_offset_le_4 = 0
+rac_sau_err = 0
+kieu_thanh_phan = [5121, 5122, 5123, 5125, 5126]
+dong_dem_rs = 185

@@ -1,0 +1,53 @@
+[
+{
+"mien": "mat",
+"muc": "MAT-6.3",
+"lan": 1,
+"gio_do": "2026-12-14T06:40:43",
+"tran_giay": 3600,
+"giay_tuong": 677.1,
+"rc": 0,
+"cong": [
+{
+"ten": "",
+"giay": 677.0536113,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [],
+"tien_trinh_truoc": 0,
+"cpu_truoc": 83,
+"cpu_sau": 50,
+"tien_trinh_sau": 4,
+"sach": true,
+"nguoi_do": "người kiểm độc lập máy rảnh 2 (do4.py, trần = qua_gio_giay toml)"
+},
+{
+"mien": "da",
+"muc": "DA-0.2",
+"lan": 1,
+"gio_do": "2026-12-14T06:57:10",
+"tran_giay": 600,
+"giay_tuong": 46.2,
+"rc": 0,
+"cong": [
+{
+"ten": "",
+"giay": 46.1395005,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [
+"32120 C:\\Users\\Ryzen\\.cargo\\bin\\cargo.exe test --offline -p xuong-toc",
+"36060 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" test --offline -p xuong-toc"
+],
+"tien_trinh_truoc": 2,
+"cpu_truoc": null,
+"cpu_sau": 2,
+"tien_trinh_sau": 2,
+"sach": true,
+"nguoi_do": "người kiểm độc lập máy rảnh 2 (do4.py, trần = qua_gio_giay toml)"
+}
+]

@@ -1,0 +1,40 @@
+id = "MAT-1.5"
+ket_luan = "dat"
+ngay = "2026-12-10"
+
+[so_do]
+so_dong_bang = 52
+so_num_khac_nhau = 52
+dong_co_nguong_chinh = 52
+so_combo = 20
+combo_tu_ke_hoach = 6
+combo_trung = 0
+so_lech_so_voi_ke_hoach = 0
+so_dong_file = 230
+ham_dai_nhat = "tieu_chi ~50 dong"
+test_lib_bien_do = "bien_do::thu::{du_52_dong_moi_num_mot_dong, hai_ben_cung_nguong, combo_dung_20_khong_trung} ok"
+
+ly_do = """
+Doi chieu tung so voi 04_mat.md (doan 'Nguong bien do chinh' va MAT-5.2/5.3/5.5/5.6/5.7/5.8/6.3): eyeBlink <= 0,3; eyeWide >= 2;
+eyeSquint >= 1,5; brow* >= 4; smile >= 6; frown >= 3; UpperUp/LowerDown >= 4; mouthLeft/Right >= 5; Dimple >= 3; Stretch >= 4;
+Shrug >= 3; Pucker >= 6; Funnel >= 40 mm2 va rong/cao <= 1,5; Roll giam >= 60 %; Press khe <= 0,1 + det >= 1; cheekSquint >= 1,5;
+noseSneer >= 2,5; ro 0,05; doi xung p95 0,1 / max 0,3; tu xuyen 0; mi cach nhan cau >= 0,2 (5.2); eyeLook 25/30/35 +-0,5 do,
+mi theo >= 40 % (5.3); cheekPuff >= 5 (5.5); jawOpen 22-30 mm, lech loi cau <= 3, gioi han 25 do, jawForward 6, jawLeft/Right 7 do (5.7);
+tongueOut >= 15 mm, tu gioi han 2 mm (5.8); mouthClose khe <= 0,5, canh gian <= 2x (6.3); xuyen moi 0,1 (5.6). Khong lech so nao,
+khong so nao bia (cheekPuff 'moi mim' de ChuaCo vi ke hoach khong ghi so). 52 dong theo NutArkit::tat_ca, moi num dung mot dong.
+Combo 20, khong trung (test khoa sap xep), du ca combo MAT-6.3 neu: jawOpen x mouthClose, x SmileL, x SmileR, x Funnel,
+blink x lookDown, smile x cheekSquint. File 230 dong < 300.
+"""
+
+ghi_chu = [
+  "Mot so nguon ghi chua chinh xac: KHE_MI (>= 0,2 mm) va EyeBlink nguon ghi 'Nguong bien do chinh' nhung so 0,2 lay tu dong MAT-5.2.",
+  "Cach hieu 'jawForward 6 mm', 'jawLeft/Right 7 do' la bien do toi thieu (ItNhat) - ke hoach khong noi ro chieu; can chu ke hoach xac nhan.",
+  "eyeLook dung Khoang(g-0,5; g+0,5) (dung '+-0,5 do'); combo 14/20 la bo sung cua tac gia (danh dau tu_ke_hoach=false), hop ly.",
+  "Moi combo deu w = 1,0; khong co combo o w = 0,5.",
+]
+
+lenh = [
+  "cargo test -p xuong-mat   (trong D:/single-person-v4/xuong)",
+  "cargo test -p xuong-mat --lib -- doi_xung bien_do vrm_preset",
+  "doc tay crates/xuong-mat/src/bien_do.rs doi chieu ke_hoach/04_mat.md dong 112-155",
+]

@@ -1,0 +1,23 @@
+id = "DONG-2.4"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-ik/src/tay_dich.rs (111 dong)", "crates/xuong-dong-ik/tests/tay_dich.rs (3 test)"]
+file_kiem = "crates/xuong-dong-ik/tests/kiem_2_4.rs (127 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot. Khuyu dat bang q_gap (duong chinh cua DONG-1.2), goc khuyu giai tu tam giac va kep trong gioi han bang, xoay ca canh tay (R1 dua vai->co tay ve dich, R2 xoan quanh truc de khuyu chia ve pole), moi phep quay theo huong the gioi nen khong phu thuoc roll; Result ro rang; khong todo!/panic!/unwrap trong src."
+lenh = ["cargo test -p xuong-dong-ik --test kiem_2_4 -- --nocapture --test-threads=1", "cargo test -p xuong-dong-ik --test tay_dich (3/3 cua tac gia)"]
+
+[so_do]
+test_kiem = "3/3 qua (kiem_2_4)"
+nam_tram_dich_trong_tam = "DAT: 500 dich ngau nhien (hai tay x hai khung, khoang dmin+1 cm .. dmax-1 cm theo gioi han khuyu bang, pole ngau nhien): sai co tay lon nhat 4e-5 mm (<= 1 mm); khuyu ve phia pole lech 0.0000 deg tren 489 ca do duoc (<= 2 deg); vuot gioi han gap khuyu 0 deg"
+ngoai_tam = "DAT: khoang thieu bao = sai do (co tay -> dich) 0.0000 mm; phia DUOI THANG (dich xa hon dmax): |sai - thieu theo gioi han bang| 0.000 mm; phia GAP TOI DA (dich gan hon dmin): lech 4.342 mm vi code CHUA 1 deg o bien gap (CHUA = 1 deg, doc ghi ro) — 'sai = khoang thieu +-1 mm' dung theo khoang thieu code bao, lech 4,3 mm so voi gioi han bang chinh xac o bien gap"
+ca_xau = "Err: dich NaN, pole NaN, so dich != so khung, huong_tay sai do dai, thieu LowerArm; dich trung vai / pole 0 / pole song song truc: Ok, xoay huu han; 0 khung: Ok rong"
+file_dai_nhat = 111
+
+ly_do = "Dat: 500 dich trong tam sai co tay 4e-5 mm, pole 0 deg, trong gioi han; ngoai tam khoang thieu bao chinh xac bang sai do. Ghi chu khong chan: o bien GAP TOI DA (150 deg) code chua 1 deg nen khoang thieu so voi gioi han bang chinh xac nhieu hon ~4,3 mm (dung theo doc, can biet neu tieu chuan hieu 'khoang thieu' la theo gioi han 150 deg chinh xac)."
+
+loi_chan = []
+loi_khong_chan = [
+  "tay_dich.rs CHUA = 1 deg o gioi han khuyu: o bien gap toi da dich ngoai tam co thieu lon hon gioi han bang 4,3 mm (khung gia: a ~ 0,28, b ~ 0,25 m). Neu muon 'sai = khoang thieu +-1 mm' theo bang chinh xac thi doi CHUA ve 0,1 deg (can tinh den lam tron f32).",
+  "Khong kiem tra gioi han vai (UpperArm) — chi gioi han khuyu (theo doc).",
+]

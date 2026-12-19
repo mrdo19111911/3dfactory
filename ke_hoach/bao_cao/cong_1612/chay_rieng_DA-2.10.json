@@ -1,0 +1,16 @@
+[
+  {
+    "id": "DA-2.10",
+    "ten": "",
+    "mien": "da",
+    "trang_thai": "truot",
+    "do_duoc": 11.0,
+    "nguong": "nam_tay_o_p_thieu ≤ 0",
+    "giay": 142.887317,
+    "ghi_chu": "",
+    "ma_thoat": 0,
+    "stderr_cuoi": "    Blocking waiting for file lock on build directory\n    Finished `release` profile [optimized] target(s) in 2m 20s\n     Running tests\\cong_da_99.rs (target\\release\\build\\xuong-do-da/d569d80076f77c9a\\out\\cong_da_99-d569d80076f77c9a.exe)",
+    "stdout_cuoi": "\nrunning 1 test\nnắm tay P: tắt ngón 2/30, bật ngón 19/30 (206 → 446 xương)\nDO nam_tay_o_p_thieu=11\ntest do_nam_tay_p_bat_ngon ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.54s\n",
+    "tang": "nhanh"
+  }
+]

@@ -1,0 +1,51 @@
+id = "GD-9.2"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 10 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot10/"
+chat_luong = "Bản in thường của xuong luong nay có dòng cảnh báo người giả, đúng như tác giả báo."
+ly_do = "kiem_gd_9_2 8/8 (thêm dot10_ban_in_thuong_co_canh_bao_nguoi_gia): chạy luong/nguoi_khung.toml với --ra thư mục tạm KHÔNG --json → stdout có dòng 'cảnh báo' nêu NGƯỜI GIẢ/giả, stdout không phải JSON. Cổng GD-9.2 ĐẠT 8,1 s. Vẫn tầng giả (nguồn thật chờ NGUON-4.5)."
+lenh = [
+  "cargo test -p xuong-cli --offline --test kiem_gd_9_1 --test kiem_gd_9_2",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = []
+
+[so_do]
+kiem_gd_9_2 = "8 passed"
+
+[vong_1]
+id = "GD-9.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 9 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot9/"
+chat_luong = "Tốt. Luồng nguoi_khung.toml chạy bằng Rust ra GLB + VRM + báo cáo, tham số xấu đều mã 2 không ra tệp, plugin Python còn đăng ký. Việc bỏ bước jolteon.render không làm vỡ cổng/test nào của miền khác. Điểm nhẹ: cảnh báo 'người giả' chỉ ở json/báo cáo, bản in thường không hiện."
+ly_do = "Test mới crates/xuong-cli/tests/kiem_gd_9_2.rs (7 test, 8,8 s; mọi lần chạy luồng đều --ra thư mục tạm). (1) `xuong luong luong/nguoi_khung.toml --ra <tmp>`: nguoi_khung.glb (1 skin, 1 hoạt ảnh) + nguoi_khung.vrm (kiem-vrm 0 lỗi, gltf import được) + nguoi_khung.json có canh_bao_nguon 'NGƯỜI GIẢ' và nguon 'giả: …(tầng giả)'; thư mục ra chỉ có 3 tệp + _nhap. (2) Tham số xấu qua --bien: k=5, k=0, dong_tac lạ, du_lieu trỏ tệp không có, phu=yes, thanh không có, thanh=x=NaN → mã 2, báo lỗi nêu khung_rs.nguoi, KHÔNG ra glb/vrm/json. (3) du_lieu trỏ .npz hỏng / rỗng / là thư mục: mã 1 hoặc 2, không panic, không tệp. (4) dong_tac=nghi phu=0: 57 xương, không hoạt ảnh, VRM 0 lỗi. (5) phu=1: người giả 57 → 81 xương, `ghi_chu[\"xuong_phu\"]` có, VRM xuất được 0 lỗi; xoá ghi chú → xuat_byte Err nêu xuong_phu; luồng báo so_xuong khớp. (Con số 174 chỉ có với nhân vật thật 54+120, không nạp ở đây.) (6) `--plugins plugins plugin` liệt kê cả `khung` (Python) lẫn `khung_rs`; `luong nguoi_khung_py.toml --kiem` hợp lệ (không chạy Python); luồng mới `--kiem` 1 bước. ĐÁNH GIÁ ĐỔI LUỒNG: grep `nguoi_khung` trong crates/*/tests, kiem/cong/*.toml, kiem/*.py: chỉ có (a) test xuong-glb/xuong-xem đọc TỆP RA luong/ra/nguoi_khung/nguoi_khung.glb (không đọc .toml; tệp 13,8 MB mtime 10-12 không đổi) — chạy lại: xuong-glb doc 5/5, xuong-xem doc 4/4, doi_chieu_loi 2/2, kiem_doc_lap 3/3, kiem_doc_lap_2 3/3, bang_rong 2/2, kiem_xem_0_4_b 4/4, kiem_xem_0_4_c 5/5, kiem_xem_0_5 5/5 đều xanh; (b) kiem/phu_san_pham.py (XUAT-7.1) kiểm toml có `khung_rs.nguoi` → cổng XUAT-7.1 ĐẠT 0,20 s; (c) gate GD-9.2. Việc khung_rs đăng ký ở ung_dung.rs chứ không trong kho::dung_kho là HỢP LÝ (khung_rs sống trong bin crate phụ thuộc xuong-app; dung_kho thuần khám phá plugin): hệ quả đã đo — nếu thư mục plugins có plugin trùng tên `khung_rs` thì MỌI lệnh dùng kho (plugin/chay/luong) dừng với 'mô tả sai: plugin `khung_rs` đã được đăng ký' (rõ ràng, chấp nhận được); `xuat/xem/kiem` không bị."
+lenh = [
+  "cargo test -p xuong-cli --offline --test kiem_gd_9_2",
+  "cargo test -p xuong-glb --offline --test doc; cargo test -p xuong-xem --offline --test doc --test doi_chieu_loi --test kiem_doc_lap --test kiem_doc_lap_2 --test bang_rong --test kiem_xem_0_5 --test kiem_xem_0_4_b --test kiem_xem_0_4_c",
+  "target/debug/xuong-kiem.exe cong --muc XUAT-7.1 → ĐẠT",
+  "target/debug/xuong-kiem.exe cong --mien gd → GD-9.2 ĐẠT 2,79 s",
+]
+loi_chan = [
+]
+loi_khong_chan = [
+  "crates/xuong-cli/src/lenh_luong.rs:in_buoc: bản in thường của `xuong luong` không in van_ban của bước nên cảnh báo 'NGƯỜI GIẢ' chỉ thấy ở --json hoặc trong nguoi_khung.json; người chạy luồng không thấy cảnh báo trên màn hình. Nên in van_ban hoặc dòng cảnh báo.",
+  "HUONG_DAN.md Việc 1 bước 4 (xem mục HUONG_DAN trong báo cáo): chạy `xuong luong luong\\nguoi_khung.toml` KHÔNG kèm --ra sẽ GHI ĐÈ luong/ra/nguoi_khung/nguoi_khung.glb (dữ liệu thật mà test xuong-xem/xuong-glb đọc, kỳ vọng đúng 36030 đỉnh).",
+]
+ghi_chu = [
+]
+
+[vong_1.so_do]
+kiem_gd_9_2 = "7 passed"
+xuong_xem_va_glb_doc_nguoi_khung_glb = "9 tệp test xanh"
+XUAT_7_1 = "ĐẠT"
+phu_1_gia = "57 → 81 xương"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-cli/src/lenh_luong.rs:in_buoc"
+mo_ta = "Bản in thường không hiện cảnh báo tầng giả của bước (chỉ --json)."
+tai_hien = "xuong luong luong/nguoi_khung.toml --ra <tmp> (không --json) → stdout không có 'cảnh báo'; thêm --json thì có"

@@ -1,0 +1,63 @@
+DAT
+Áo đung đưa: hết khựng 0,18 giây khi bấm động tác (agent ao_khung, 17/12). Đường dẫn tính từ D:\single-person-v4\xuong\. Viết tắt K\ = kiem\anh_moi\giao_dien_2026-12-15\dot6\ao_khung\
+
+1. BẢNG CHIA 0,18 GIÂY (đo bằng đồng hồ gắn tạm trong app, bản `thu`, máy yên, K\do\log_do0.txt, log_do1.txt; đã gỡ đồng hồ)
+ Bấm Đi bộ trong F5 (ô đã bật, chưa từng bước): tổng 182 ms
+   đặt lại vải (18 bước bộ giải: quét 12 + giữ 6)  129,3
+   trong đó đợi luồng dựng bộ giải mới (thả ghim)   ~65-100 (suy từ chênh: 18 bước mà không có thả ghim chỉ 60-70 ms)
+   bước vải đầu tiên ngay sau đặt lại               47,6 (lần khác 4-5)
+   ghép lưới + pháp tuyến                           0,2
+   đẩy lưới hiển thị trong đặt lại (khung_dinh+đẩy) 0,9
+   sinh động tác, nặn da, tóc, GPU                  ~0 (các pha khác của khung giữ 0,3-1,7 ms)
+ Mọi lần bấm đều khựng, không chỉ lần đầu: đổi Đi bộ/Ngồi/Chạy qua lại đo 60-170 ms mỗi lần đặt lại. Bật ô Áo đung đưa lúc đang đi: 168 ms.
+ Đổi động tác khựng THÊM lần nữa: sau khi bấm, đặt lại chạy ngay với tư thế CŨ (Dong chưa tính xong), rồi tư thế mới về làm thân "nhảy" > 10 m/s và đặt lại lần hai (hai lần 65 + 130-160 ms). Tua cũng đặt lại như vậy.
+
+2. NGUYÊN NHÂN
+ (a) `AoNhanh::dat_lai` = 18 bước bộ giải chạy liền nhau trong MỘT khung (60-90 ms nếu trơn).
+ (b) Trong các bước đó, bộ đếm `KHUNG_CHO_DUNG` (6 "khung") đếm theo số bước chứ không theo giờ; luồng nền dựng bộ giải mới (~80-100 ms) sau khi thả ghim chưa xong thì `join` đứng đợi. Nên 60 ms thành 130-170 ms. Sau đó còn một khung 25-40 ms khi áp bộ giải mới.
+ (c) Đặt lại hai lần khi đổi động tác (tư thế cũ rồi tư thế mới).
+ Không phải: sinh động tác, da, tóc, GPU.
+
+3. ĐÃ SỬA (sao lưu: ke_hoach\bao_cao\giao_dien_sao_luu_2026-12-15\ao_khung\)
+ - xuong-app/src/ung_dung_ao_song.rs (219 dòng): đặt lại chạy ở luồng nền (`nen`); đợi tư thế mới của Dong về (`cho_dong`, theo `ban_tu(Dong)`) rồi mới đặt lại, nên chỉ đặt lại một lần; luồng nền đặt lại rồi bước bù tới giờ hiện tại (tối đa 8 lượt, tư thế mới nhất qua `tu_the`); trong lúc chờ áo LBS; xong thì trộn LBS -> mô phỏng 8 khung (`tron`, hàm `ghi` thêm tham số w) để không giật. Dựng bộ: gọi `khong_cho_dung`.
+ - xuong-vai/src/buoc_nhanh.rs: cờ `khong_chan` (mặc định tắt = đợi như cũ, test so bit không đổi); bật thì hết 6 khung mà luồng dựng chưa xong thì đợi tiếp khung sau, không đứng đợi.
+ - xuong-vai/src/rong_nhanh.rs: hàm `khong_cho_dung()` (3 dòng).
+ Không đụng ung_dung_vo.rs (đã khôi phục từ bản sao lưu sau khi gắn đồng hồ tạm), không đổi vai.toml, không đổi ba_bo.
+
+4. SỐ TRƯỚC/SAU (F5 thật, 3 lượt xen kẽ, không có cargo/rustc chạy, mỗi nhật ký có đúng 1 dòng "OK ... bam Áo đung đưa" và 0 dòng lỗi; K\do\log_F5_{1712b,ao-khung}_{1,2,3}.txt)
+                                   1712b            ao-khung (target\release\xuong-app-ao-khung.exe)
+ khung dài nhất mỗi lượt (ms)      180, 180, 181    18, 18, 18       (p95 = 181 -> 18; mục tiêu <= 35)
+ app ms/khung lúc chạy đều (tb)    7,31/7,32/7,36   7,43/7,39/7,28
+ ao_song ms/khung (tb)             5,14/5,12/5,11   5,18/5,18/5,12   (không tăng)
+ khung/s cả lượt                   56,5 - 57,6      56,5 - 57,6
+ Thêm (bản thu, K\do\log_t10.txt, kịch bản K\do\M.kb.txt: đổi Đi bộ/Ngồi/Chạy 8 lần, bật/tắt ô): không còn khung nào > 25 ms do áo; đặt lại chạy nền 60-93 ms. 1712b cùng kịch bản (log_b2.txt): 150-180 ms mỗi lần đổi.
+
+5. RÀNG BUỘC MÔ PHỎNG (bài ao_dung_dua_lop, cùng cách đo; K\do\lop_cu.log = đường cũ đồng bộ trên cùng mã, lop_moi5/6.log = bản mới)
+                         Ngồi cũ -> mới (2 lượt)      Đi bộ cũ -> mới
+ lòi tb (max)            3,5 (11) -> 3,5 (11) / 3,2 (10)   0,6 (4) -> 0,7 (3) / 0,6 (3)
+ hở tb                   74,6 -> 74,0 / 74,6          24,5 -> 22,5 / 22,2
+ lệch tb mm (biên độ)    96,3 -> 95,5 / 95,6          48,0 -> 44,9 / 42,9
+ lệch max mm             448,4 -> 448,2 / 450,9       285,7 -> 269,4 / 294,2
+ gia tốc max mm/khung²   34,6 -> 35,2 / 36,8          45,9 -> 51,8 / 47,5  (chưa trộn LBS thì 66/180: có giật; đã sửa bằng trộn)
+ giãn p99,9 tb %         254,1 -> 253,2 / 250,1       114,7 -> 112,2 / 108,8
+ Ghi chú: bản mới có ~10 khung LBS đầu mỗi lần đặt lại nên trung bình hơi lệch; không xấu hơn.
+
+6. ẢNH (K\anh\; mặc Công sở đủ bộ; tôi chỉ mô tả, không duyệt đẹp)
+ - Tắt ô: đứng (trước/bên/sau) và đi bộ dừng ở 0 s (trước/bên/sau) so với 1712b: thân + áo trùng từng điểm; chỉ khác vùng mặt (chớp mắt) ở 2 ảnh: ra_1712b\tat2_* so ra_ao-khung\tat2_*, tat_dung_*. Đi bộ chạy tự do (tat_dibo_*) lệch pha giữa các lượt kể cả cùng một exe, không so được.
+ - Bật: ra_bat\b01..b15 (ghep_bat_1.png, ghep_bat_2.png): đi bộ bên, ngồi bên/sau qua lúc lặp, đổi Đi bộ/Ngồi/Đi bộ liên tiếp, Về đầu, Chạy. Thấy: áo buộc đỏ ôm hông, vạt đung đưa nhẹ, không văng ra xa, không thấy vải xuyên đùi ở đi bộ; lúc ngồi vạt xoè sau lưng.
+ - ra_bat2\c01..c05 (ghep_bat2.png): kéo Chiều cao 190 và 160, đổi sang Đồ chiến rồi về Công sở, ngồi bên: áo theo đúng bộ chọn, không lỗi. (c03 là Đồ chiến đủ bộ, có hoạ tiết rách sẵn của bộ.)
+ - Chưa chụp: kéo thanh thời gian (không biết tên thanh cho `keo`; chỉ dùng "Về đầu").
+
+7. TEST (--profile thu --offline --no-fail-fast; K\do\test_*.log)
+ xuong-pbd 68 đạt/0 trượt; xuong-va-cham 50/0; xuong-vai 160/0; xuong-toc 51/0; xuong-app 340/3. Ba trượt là đã biết: 2 bài GD-8.1 (anh_chuan_da_duyet…, gd_8_1_kich_ban_tong_tang_gia) và do_lot::khong_lot_ra_sau_ao.
+ Bài ignored: de_dung_ao_song và ao_dung_dua_lop đạt (testign_*.log). do_may_canh: 5 bài của tệp đó không ignored nên không chạy thêm khi --ignored, chúng đã chạy trong lượt chạy trọn crate (đạt). Lần chạy ignored đầu bị lỗi biên dịch do ghep/ của bên kia (phan_glb_ve private), chạy lại sau vài phút thì được.
+ Không viết test mới: khung nền phụ thuộc giờ thật, test so bit giữ nguyên vì cờ khong_chan mặc định tắt.
+
+8. ĐIỀU CHƯA CHẮC
+ - Trong ~0,1-0,25 s sau mỗi lần bấm, áo hiện LBS (như khi tắt ô) rồi trộn dần sang mô phỏng. Với ngồi, LBS có thể xuyên đùi trong khoảnh khắc đó; tôi không chụp được đúng khoảnh khắc.
+ - Khung nặng ~35-40 ms khi bắt đầu ngồi (một bước bộ giải đắt lúc thả ghim) tôi thấy ở bản thu trước khi thêm khong_chan; sau khi thêm không còn thấy. F5 chỉ đi bộ nên không bị.
+ - Chỉ đo Công sở. Máy chạy cargo của bên kia làm số đo nhiễu; các số trong mục 4 đo lúc không có cargo/rustc.
+ - Exe/ tệp thử còn lại (không xoá): target\thu\xuong-app-ao-khung-do.exe, -t1..-t10.exe; K\do\ (log), K\anh\ (ảnh), target\release\xuong-app-ao-khung.exe. `target\release\xuong-app.exe` đã bị dựng lại bằng mã mới (cargo tự ghi).
+ - Cần bên kia biết: không đụng ghep/, xuong-glb, xuong-xuat.
+
+Đã nhả tệp: ung_dung_ao_song.rs, buoc_nhanh.rs, rong_nhanh.rs (không còn giữ; tiến trình tôi mở đã tự thoát, không có tiến trình nào của tôi còn chạy).

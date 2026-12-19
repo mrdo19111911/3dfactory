@@ -1,0 +1,62 @@
+id = "MAT-5.1"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-10"
+tieu_chi = "browDown/InnerUp/OuterUp: biên độ ≥ ngưỡng (bien_do.rs: 'mày dời' ≥ 4 mm), đối xứng p95 ≤ 0,1 mm (max ≤ 0,3), rò ngoài vùng ≤ 0,05 mm. Thêm theo điều phối: xuyên thêm cạnh–tam giác (không nhãn) ở 0,25/0,5/0,75/1 và tổ hợp, mí không bị đẩy vào nhãn cầu, bất biến co giãn đều, đầu vào xấu."
+
+ly_do = """
+ĐẠT. Đo bằng mã riêng (ktv.rs dựng ba vùng qua VungMat::dung + xuong_mat::tron, xuất delta; Python ptv*.py tự tính mốc từ mat_khop.npz, pháp tuyến, gương đỉnh, giao cạnh–tam giác); KHÔNG dùng tests/do_vung. Dữ liệu thật Antonia dáng gốc, 36 030 đỉnh, 51 806 tam giác da.
+
+Biên độ (mm, w = 1, tại đỉnh da gần mốc nhất, nhỏ nhất qua các mốc): browDownLeft/Right dài 5,00, thành phần hạ (−y) 4,79; browInnerUp 6,00 (lên 6,00); browOuterUpLeft/Right 6,00. Ngưỡng 4 mm: đạt dù đọc là độ dài hay thành phần theo trục chính; tác giả đo độ dài cho browDown (5,00) có lợi nhẹ hơn thành phần hạ (4,79), vẫn đạt. Biên độ tác giả đặt cao hơn sàn 25–50 % (5/6 mm so với 4). Đỉnh dời lớn nhất đúng bằng biên độ (không có đỉnh nào vượt).
+
+Đối xứng: p95 0,0000, max 0,00028 mm cho mọi cặp (browDown, browOuterUp) và browInnerUp tự gương; 0,00028 mm chính là làm tròn f32 ở toạ độ 1,6 m (tác giả báo 0,0003). Chỉ đạt vì phải = gương hàm trái; xem điểm 'bên phải là gương bên trái'.
+
+Rò: trường bằng 0 chính xác ngoài bán kính cắt = 2,448 σ = 26,9 mm (σ 11 mm). Dịch chuyển lớn nhất ở đỉnh cách MỌI mốc của núm > R (mm): R = 15 / 20 / 25 / 30 / 40: browDown 2,857 / 0,557 / 0,121 / 0,0002 / 0,0002; browInnerUp 1,965 / 0,555 / 0,041 / 0,0002 / 0,0002; browOuterUp 2,368 / 0,439 / 0,020 / 0,0002 / 0,0002 (0,0002 = nhiễu làm tròn f32). Tức rò ≤ 0,05 mm từ R ≥ 27 mm (với R = 25 mm browDown trượt 0,12). Bán kính tác giả dùng trong test (40 mm) lớn hơn bán kính cắt nên phép rò của họ là hiển nhiên đạt; kế hoạch không định nghĩa vùng — chọn R = 30 mm của người kiểm (quanh mốc mày; cách bờ mí trên ~10 mm) thì đạt (0,0002 mm). Điểm giải phẫu không nên dời: bờ mí trên 0,000 mm, khoé miệng/cánh mũi 0,000; browDownLeft dời bờ mí dưới trái 0,049 mm (sát ngưỡng 0,05, đạt).
+
+Xuyên thêm (mọi cạnh da × mọi tam giác da không chung đỉnh, giao đoạn–tam giác Möller–Trumbore, chỉ so cặp mới so với lưới nghỉ; lưới nghỉ có sẵn 143 cặp cắt nhau, sâu 0,524 mm, tác giả báo 137): browDownL/R, browInnerUp, browOuterUpL/R ở 0,25 / 0,5 / 0,75 / 1: 0 cặp mới, mỗi hệ số. Tổ hợp 'cau mày (browDown L+R) + nhăn mũi (L+R)': 0 cặp ở mọi hệ số; 'cau mày + InnerUp + nhăn mũi + nheo má': 0; cả 14 núm ở 0,25–0,75: 0; ở ×1: 2 cặp sâu 0,0003 mm (xem MAT-5.5; không phải của mày).
+
+Mí và nhãn cầu (khoảng cách đỉnh da trong 25 mm quanh tâm nhãn cầu tới đỉnh nhãn cầu): nghỉ min 0,296 mm; browDown ×1 min 0,300 mm, 0 đỉnh gần hơn lúc nghỉ; browInnerUp 0,296; browOuterUp 0,296. Đỉnh da gần mắt bị hạ tới 3,99 mm (browDown) nhưng không tiến sát nhãn cầu. Hạn chế của phép đo: khoảng cách tới ĐỈNH nhãn cầu (514 đỉnh, khoảng cách đỉnh ~1,3 mm), không phải mặt cầu liên tục.
+
+Co giãn đều đầu x0,8 / x1,25 / x1,5 (lưới và mốc co theo): biên độ mày giữ nguyên 5,0 / 6,0 mm (tỉ lệ biên độ so với x1 = 1,000): bán kính σ và biên độ là MÉT TUYỆT ĐỐI, không tỉ lệ theo đầu. Trường lệch so với s × trường gốc: browDownLeft max 1,56 / 1,95 / 3,84 mm. Không bất biến co giãn (khác vùng môi 5.6 tính theo rộng miệng).
+
+Đầu vào xấu (ktv.rs): đỉnh da Inf, lưới rỗng, không tam giác, khớp rỗng, chỉ số khớp ngoài, khớp lệch NaN, độ dài chỉ số/trọng số lệch: Err, không panic; tam giác chỉ số vượt lưới: Ok (bị lọc); nen_goc ngắn: Ok; tron với w NaN và w = 50: không panic, w = 50 kẹp về 7,0 mm.
+
+Thời gian: dựng ba vùng 113–123 ms (5 lần; tác giả 40–47 ms mỗi vùng); tron 14 núm 1,32 ms; dựng 2 lần bằng nhau (tất định).
+
+Test: unit lọc may/mui/ma/vung 13 passed; vung_that 1 passed.
+"""
+
+diem_chan = []
+
+diem_nen_sua = [
+  "Bán kính, biên độ tuyệt đối theo mét: đầu to/nhỏ khác Antonia thì mày dời cùng 5–6 mm và vùng không co theo; nếu muốn dùng cho nhân vật khác (luật chung) nên tính theo khoảng cách hai mốc (như 5.6 dùng rộng miệng). Chờ quyết (câu MAT-R).",
+  "Bên phải = gương hàm trái, mốc phải KHÔNG dùng. Antonia đối xứng tuyệt đối (mốc L/R lệch gương 0,0 mm nên không phát hiện được) nên đối xứng 0,00028 mm đạt hiển nhiên; với đầu bất đối xứng, mày phải sẽ đặt theo mốc trái lật, lệch bằng độ bất đối xứng thật của mốc. Chờ quyết (câu MAT-R).",
+  "Phép đo rò của test tác giả dùng bán kính 40 mm > bán kính cắt trường 26,9 mm nên rò = 0 hiển nhiên; nên đo cách khác (khoảng cách tới điểm giải phẫu không được dời: bờ mí, môi) — làm trong biên bản này.",
+  "Chưa có test về mí/nhãn cầu: nên thêm kiểm khoảng cách mí–nhãn cầu cho browDown (hiện chỉ có 'rò').",
+]
+
+diem_cho_nguoi_dung = [
+  "Biên độ cao hơn sàn 25–50 % (5/6 mm so với 4 mm), bán kính tuyệt đối, bên phải = gương: ghi ở mat_cau_hoi.md câu MAT-R.",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && cargo test -p xuong-mat-vung --offline --release --lib -- may mui ma:: vung  (13 passed)",
+  "cargo test -p xuong-mat-vung --offline --release --test vung_that -- --nocapture  (1 passed, 8,3 s)",
+  "cd scratchpad/kiem_dot5/new && cargo build --release --offline --bin ktv ; ktv.exe <thư mục ra>  (dựng 3 vùng qua VungMat::dung, tron, xuất delta 14 núm x 4 hệ số, 4 tổ hợp x 4 hệ số, 3 co giãn, đầu vào xấu)",
+  "python -u scratchpad/kiem_dot5/ptv.py ; ptv2.py (xuyên không nhãn, canh x tam giac, vung 40 mm quanh dinh dong, 3 phut) ; ptv3.py (mi-nhan cau, moi, diem giai phau, co gian) ; ptv4.py (chi tiet 2 cap)",
+  "wc -l ; python hamdai.py ; awk cắt phần #[cfg(test)] rồi grep unwrap/expect/panic!/unsafe/todo!"
+]
+
+[so_do]
+test_unit = "13 passed (lọc may, mui, ma, vung), 0 failed"
+test_that = "vung_that 1 passed (8,28 s)"
+bien_do_mm = "browDown dài 5,00 (hạ 4,79); InnerUp 6,00; OuterUp 6,00 (sàn 4)"
+doi_xung = "p95 0,0000, max 0,00028 mm (làm tròn f32)"
+ro = "0 ngoài 26,9 mm; ≤ 0,0002 mm ở R ≥ 30 mm; browDown 0,12 mm ở R = 25 mm; bờ mí dưới trái 0,049 mm"
+xuyen_them = "0 cặp mới ở 0,25/0,5/0,75/1 cho 5 núm và tổ hợp cau mày + nhăn mũi; lưới nghỉ có sẵn 143 cặp (0,524 mm)"
+mi_nhan_cau = "browDown: min 0,300 mm (nghỉ 0,296), 0 đỉnh gần hơn nghỉ"
+co_gian = "biên độ giữ nguyên ở x0,8/1,25/1,5 (tuyệt đối); lệch so với s x trường gốc 1,56/1,95/3,84 mm"
+dung_ms = "113-123 ms ba vùng; tron 14 núm 1,32 ms"
+luat_code = "may.rs 105 dòng, vung_chung.rs 142, vung_truong.rs 202 (sát 200; < 300), vung_gia.rs 82, tests/vung_that.rs 189, tests/do_vung/mod.rs 130; hàm dài nhất dung_may 19 dòng, may_mui_ma_that (test) 57; 0 hàm > 100; 0 unsafe/todo!/unwrap/expect ở mã sản xuất. Trùng lặp: tam_da và hinh_sua có bản thứ hai ở moi.rs (tác giả ghi sẽ gộp), lat ở vung_truong.rs và moi_guong.rs. => chat_luong dat"

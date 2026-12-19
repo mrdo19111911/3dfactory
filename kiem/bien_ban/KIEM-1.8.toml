@@ -1,0 +1,230 @@
+id = "KIEM-1.8"
+ket_luan = "dat"
+vong = 4
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 4 (không phải tác giả thu hẹp gom_ham ~18:15–18:40); tự diff co_file.rs với bản sao lưu, tự viết script mô phỏng luật duyệt cũ/mới trên cây crates/ hiện tại, tự đọc json thô kiem/ra_tong/20261214_181810 + do_lai_2026-12-14g/h; KHÔNG gõ cargo, KHÔNG chạy cổng/exe test/do_cong.py, KHÔNG đo tốc độ (lệnh điều phối: 6 miền đang refactor)"
+file_muc = ["crates/xuong-kiem/tests/co_file.rs (gom_ham, dòng 138–155 sau sửa; 150 -> 155 dòng)", "kiem/_truoc_sua/co_file.rs.truoc_thu_hep_quet_2026-12-14 (bản trước sửa)", "crates/xuong-kiem/src/co_file.rs (duyet/quet, KHÔNG sửa)", "kiem/so_do_tang/do_lai_2026-12-14h.json (3 lần đo của tác giả)", "kiem/ra_tong/20261214_181810/mien_kiem.json + tong.json", "<nháp>/sua_quet_1214/ds.py, truoc_ds.txt, sau_ds.txt, co_file.diff (tác giả)"]
+chat_luong = "Sửa ĐÚNG PHẠM VI lời đồng ý: chỉ gom_ham (hàm phụ in số đối chiếu, không có khẳng định nào dựa trên nó ngoài lát cắt [..3]) thêm la_crate + vao, cùng luật với duyet trong src/co_file.rs. Không đổi src/, ngưỡng 2 s, thông báo 'quét … s > 2 s', dòng DO quet_giay / quet_lam_am_giay, phần quet() bấm giờ, các khẳng định và 13 test khác. Tập .rs gom_ham xử lý TRÙNG HỆT giữa luật cũ và mới (người kiểm tự đếm trên cây hiện tại: 2087 = 2087, 0 khác). Cổng ca đạt trong lượt 18:18 (3,13 s)."
+lenh = [
+  "Compare-Object kiem/_truoc_sua/co_file.rs.truoc_thu_hep_quet_2026-12-14 <-> crates/xuong-kiem/tests/co_file.rs: 3 dòng chú thích + 2 dòng mã thêm, 1 dòng điều kiện đổi; khớp <nháp>/sua_quet_1214/co_file.diff",
+  "<nháp>/kiem_thu_hep_1214/so_tap_rs.py (viết riêng, không dùng ds.py): mô phỏng gom_ham CŨ (mọi thư mục trừ '.'/target*) và MỚI (thư mục có Cargo.toml chỉ vào src|tests|examples|benches; tệp .rs ở gốc crate vẫn xử lý) trên crates/ lúc ~18:50",
+  "so tập hiện tại với <nháp>/sua_quet_1214/sau_ds.txt (2061, lúc 18:16)",
+  "<nháp>/kiem_thu_hep_1214/so_luot.py: đọc json thô 20261214_181810 (+103344, 163217)",
+]
+ly_do = """ĐẠT (giữ). Người dùng đồng ý (điều phối chuyển: hỏi 'Cho sửa test KIEM-1.8 để chỉ quét code dự án, bỏ qua môi trường Python?' -> 'Đồng ý sửa'). Tác giả sửa CHỈ gom_ham trong crates/xuong-kiem/tests/co_file.rs (150 -> 155 dòng): 'let la_crate = dir.join(\"Cargo.toml\").is_file();', 'let vao = !la_crate || matches!(ten.as_str(), \"src\" | \"tests\" | \"examples\" | \"benches\");', điều kiện vào thư mục thêm '&& vao'. Bản trước: kiem/_truoc_sua/co_file.rs.truoc_thu_hep_quet_2026-12-14 (bản làm ấm cũ hơn co_file.rs.truoc_2026-12-14 giữ nguyên).
+SOÁT MÃ: diff đúng 5 dòng thêm + 1 dòng đổi, tất cả trong gom_ham và chú thích của nó; quet_that_xuong_crates_duoi_2_giay (làm ấm, t0, assert giay <= 2.0, assert không 'target', assert làm ấm = lượt đo) và 13 test khác nguyên văn. Luật mới giống hệt duyet (src/co_file.rs:115,123–124): 'vao' chỉ chặn THƯ MỤC; tệp .rs nằm ngay gốc crate (build.rs) vẫn xử lý như cũ.
+TẬP .RS (người kiểm tự đếm, cây crates/ lúc ~18:50): luật cũ 2087 tệp, luật mới 2087 tệp, sha256 danh sách (sắp, '/', nối '\\n') e84b445b…776b0d cả hai; cũ-mới = [], mới-cũ = []; số mục duyệt 35424 -> 2767. Thư mục trong crate bị luật mới bỏ qua: CHỈ crates/xuong-dong-nhap/cong_cu (venv) và crates/xuong-vai/du_lieu, cả hai 0 tệp .rs. 2087 > 2061 của tác giả vì 26 tệp .rs MỚI tạo 18:33:36–18:39:09 (refactor các miền khác, sau lượt) — so với sau_ds.txt của tác giả: 0 tệp mất, 26 tệp thêm. 42 thư mục có Cargo.toml; không crate lồng có .rs ngoài 4 thư mục chuẩn.
+ĐỘT BIẾN TRONG ĐẦU: (1) hàm > 100 dòng thêm vào crates/xuong-xxx/src hay tests: quet() (src, không đổi) vẫn bắt -> test đỏ như cũ; gom_ham cũng vẫn liệt kê. (2) tệp ở thư mục lạ trong crate (vd crates/xuong-x/duong_la/a.rs): gom_ham CŨ liệt kê (chỉ để in so_tep_rs/3 hàm dài nhất), MỚI không; nhưng quet() — phần có khẳng định — đã BỎ QUA thư mục đó từ trước sửa. Vậy thay đổi phạm vi chỉ ở phần in số đối chiếu, không ở khẳng định nào; trên cây hiện tại không có tệp như vậy. Đúng ý 'chỉ quét code dự án'.
+TRONG LƯỢT --tang nhanh 18:18:10 (kiem/ra_tong/20261214_181810): KIEM-1.8/ca ĐẠT mã 0 3,13 s; KIEM-1.8/giay đạt 1,49 s, do_duoc quet_giay 0,351 (bản release). Lượt trượt trần 900 s (miền xuat quá giờ) và có 10 lỗi tầng ở cổng khác — lượt KHÔNG sạch (xem KIEM-4.2 vòng 12).
+SỐ TÁC GIẢ (đối chiếu json thô): do_lai_2026-12-14h 3 bản ghi 18:17:22–18:17:39, sach=true, 0-0 cargo/rustc: ca 3,006 / 2,881 / 2,848 s (trung vị 2,88), giay 1,296 / 1,229 / 1,298 — KHỚP. Chạy thẳng test debug 2,64/2,59/2,63 s: chỉ có trong báo cáo tác giả, người kiểm không chạy lại (cấm exe test)."""
+loi_chan = []
+loi_khong_chan = [
+  "Lượt tầng nhanh 18:18 KHÔNG sạch (trượt trần, xuat quá giờ, 10 lỗi tầng cổng khác) nên chưa xác nhận test mới trong một lượt đầy đủ, sạch; chỉ có một lượt (ca 3,13 s).",
+  "Vẫn chưa có số quét BẢN DEBUG trong lượt (DO quet_lam_am_giay / quet_giay của cổng ca): trình cổng không lưu stdout cổng đạt. Số 0,351 trong lượt là quet_giay bản release (cổng giay).",
+  "Lý thuyết: một thư mục KHÔNG được vào trong crate mà tên kết thúc '.rs' sẽ bị đọc như tệp (nhánh else-if) -> panic; giống mã cũ với thư mục '.'/target*; hiện không có.",
+  "Người kiểm không đo tốc độ (lệnh điều phối); số giây chỉ từ do_lai_h và json lượt.",
+]
+ghi_chu = [
+  "Vòng 3 (top-level cũ, dat) chuyển nguyên văn vào [vong3] + [vong3.so_do]; [vong2], [vong1] và các bảng [bo_sung_*] giữ nguyên. Bản trước khi sửa biên bản: <nháp>/kiem_thu_hep_1214/truoc/KIEM-1.8.toml.",
+  "Không sửa co_file.rs, src/, toml cổng, tong_hop, do_lai.",
+]
+
+[so_do]
+sua_test = "co_file.rs 150 -> 155 dòng; gom_ham: +la_crate, +vao, điều kiện thư mục thêm '&& vao'; +3 dòng chú thích"
+tap_rs_nguoi_kiem = "cũ 2087 = mới 2087 (cây ~18:50, sau 26 tệp refactor); sha256 e84b445b4f99d8f93c1c425e463f8c4c351ac729b03d53b03f93f3a1a9776b0d; mục duyệt 35424 -> 2767; thư mục bỏ: xuong-dong-nhap/cong_cu, xuong-vai/du_lieu (0 .rs)"
+tap_rs_tac_gia = "2061 = 2061 lúc 18:16, sha256 c6c8b6ca…7291a; mục 35372 -> 2715"
+cong_ca_do_lai_h = [3.006, 2.881, 2.848]
+cong_giay_do_lai_h = [1.296, 1.229, 1.298]
+trong_luot_18_18 = "ca dat 3,13 s; giay dat 1,49 s (quet_giay release 0,351); lượt trượt trần 900 s, không sạch"
+truoc_thu_hep = "do_lai_2026-12-14g (18:06–18:09): ca 25,28 / 4,74 / 4,76 s; lượt 16:32 ca 22,96 s (lỗi tầng)"
+
+[vong3]
+# ==== VÒNG 3 (top-level cũ, nguyên văn) ====
+id = "KIEM-1.8"
+ket_luan = "dat"
+vong = 3
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập vòng 3 (không phải tác giả sửa test 10:32–10:41); tự diff co_file.rs với bản sao lưu, tự đọc json thô kiem/ra_tong/20261214_103344 và 20261214_095615, chạy đúng lệnh cổng bằng target/debug/xuong-kiem.exe và tệp test debug có sẵn (không gõ cargo, không sửa test, không nới ngưỡng, không chạy lại --tang nhanh)"
+file_muc = ["crates/xuong-kiem/tests/co_file.rs (quet_that_xuong_crates_duoi_2_giay, dòng 115–137 sau sửa)", "kiem/_truoc_sua/co_file.rs.truoc_2026-12-14 (bản trước sửa)", "kiem/do/lay_do.py (cổng giay đọc '^DO quet_giay=' khớp chính xác)", "kiem/ra_tong/20261214_103344/mien_kiem.json + tong.json", "<nháp>/sua_kiem18_1214/a1–a3.json, c.out, c_gio.txt (đầu ra tác giả)"]
+chat_luong = "Sửa test ĐÚNG PHẠM VI lời đồng ý: chỉ thêm một lượt quet(goc) làm ấm không bấm giờ trước lượt đo + 2 khẳng định giữ phủ cho lượt làm ấm. Ngưỡng 2 s, thông báo 'quét … s > 2 s', dòng 'DO quet_giay=' (số của lượt bấm giờ), phạm vi quét (goc = crates/), khẳng định 'không chứa target', gom_ham và 13 test khác nguyên vẹn. Cổng ca ĐẠT trong lượt tầng nhanh chính thức 10:33 (3,82 s) và 6/6 lần chạy riêng."
+lenh = [
+  "diff kiem/_truoc_sua/co_file.rs.truoc_2026-12-14 crates/xuong-kiem/tests/co_file.rs -> chỉ 2 khối thêm (+5 dòng trước t0, +2 assert sau assert target), 0 dòng xoá/sửa",
+  "đọc json thô kiem/ra_tong/20261214_103344 bằng <nháp>/kiem_sua_kiem18_1214/phan_tich.py",
+  "target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-1.8 --json x3 (10:43:26–10:43:45, 0 cargo/rustc trước mỗi lần)",
+  "crates/xuong-kiem> target/debug/build/xuong-kiem/65ec2bcd33e68843/out/co_file-65ec2bcd33e68843.exe (dựng 10:33:11, sau sửa 10:33:01) quet_that --nocapture x3 (10:43:48–10:43:58)",
+]
+ly_do = """ĐẠT (đổi từ truot của vòng 2). Người dùng đồng ý (điều phối chuyển nguyên văn: "Đồng ý sửa test") đúng MỘT sửa: quét làm ấm một lần rồi mới bấm giờ; ngưỡng 2 s, bản debug, phạm vi quét, khẳng định khác giữ nguyên. Tác giả sửa crates/xuong-kiem/tests/co_file.rs (143 -> 150 dòng); bản trước kiem/_truoc_sua/co_file.rs.truoc_2026-12-14.
+SOÁT MÃ: lượt làm ấm am = quet(goc) chạy TRƯỚC t0 (không bấm giờ), in 'DO quet_lam_am_giay'; lượt đo giữ nguyên (t0 -> quet -> elapsed, assert giay <= 2.0). Lượt làm ấm không bỏ phủ: assert am không chứa 'target' và (am.len(), số Loi của am) == (ds.len(), loi). Đo vẫn đủ việc (cùng quet trên cùng goc, cùng 2061 tệp .rs). Đột biến trong đầu: nếu quet chậm đều 3 s thì lượt đo vẫn 3 s > 2 -> test vẫn đỏ; chỉ phần chậm do LẦN ĐỌC ĐẦU (lạnh) bị loại — đúng ý định được duyệt.
+TRONG LƯỢT CHÍNH THỨC (tác giả, --tang nhanh 10:33:44–10:40:42, kiem/ra_tong/20261214_103344): KIEM-1.8/ca đạt mã 0, 3,82 s; KIEM-1.8/giay đạt 0,294 s. Trình cổng không lưu stdout cổng đạt nên KHÔNG có số 'DO quet_giay' / 'DO quet_lam_am_giay' của lượt này.
+CHẠY RIÊNG (người kiểm, ấm): cổng 3/3 đạt; tệp test debug mới quét làm ấm 0,862 / 0,929 / 0,877 s, lượt đo 0,847 / 0,926 / 0,872 s."""
+loi_chan = []
+loi_khong_chan = [
+  "Mới có MỘT lượt tầng nhanh chính thức đạt sau sửa (10:33); hai lượt trước sửa (08:41, 09:56) trượt. Cần theo dõi thêm ở các lượt sau.",
+  "Nguyên nhân 'đọc lạnh' vẫn là SUY LUẬN: chưa có số quét trong lượt (trình cổng không lưu stdout cổng đạt) để thấy lượt làm ấm chậm còn lượt đo nhanh. Lúc ấm hai lượt gần bằng nhau (0,86–0,93 s).",
+  "Tác dụng phụ (không chặn): test này cũng là nguồn số của cổng KIEM-1.8/giay (lay_do.py chạy bản --release), nên cổng giay nay cũng đo lượt quét thứ hai (ấm). Số release trước sửa 0,31–0,32 s, sau sửa 0,294–0,392 s: không đổi đáng kể.",
+  "Khẳng định giữ phủ của lượt làm ấm chỉ so số mục và số lỗi (không so từng mục); đủ để bắt lượt làm ấm hỏng/lệch phạm vi.",
+]
+ghi_chu = [
+  "Vòng 2 (top-level cũ, truot) chuyển nguyên văn vào [vong2] + [vong2.so_do]; [vong1] và các bảng [bo_sung_*] giữ nguyên. Bản trước khi sửa biên bản: <nháp>/kiem_sua_kiem18_1214/truoc/KIEM-1.8.toml.",
+  "Số chạy riêng là đo ấm, không phải trong lượt; không chạy lại --tang nhanh.",
+]
+
+[vong3.so_do]
+sua_test = "co_file.rs 143 -> 150 dòng; +5 dòng (chú thích 2, t_am, am = quet, println quet_lam_am_giay) trước t0; +2 assert sau assert target của ds"
+cong_tac_gia_3_lan = "10:33:25–10:33:37: ca 7,22 (có biên dịch) / 3,38 / 3,36 s đạt; giay 0,310 / 0,299 / 0,298 đạt (khớp <nháp>/sua_kiem18_1214/a1–a3.json)"
+trong_luot_10_33 = "ca dat 3,82 s mã 0; giay dat do_duoc 0,294 (cổng 1,93 s); không có số quét debug trong lượt"
+cong_nguoi_kiem_3_lan = "10:43:26–10:43:45 (0 cargo/rustc): ca 4,07 / 3,69 / 3,42 s đạt; giay 0,379 / 0,307 / 0,392 đạt"
+quet_lam_am_giay_chay_rieng = [0.862, 0.929, 0.877]
+quet_giay_chay_rieng = [0.847, 0.926, 0.872]
+so_tep_rs = 2061
+vi_pham = "219 tệp có vi phạm, 7 lỗi, 218 cảnh báo (giống vòng 2)"
+
+[vong2]
+# ==== VÒNG 2 (top-level cũ, nguyên văn) ====
+id = "KIEM-1.8"
+ket_luan = "truot"
+vong = 2
+ngay = "2026-12-14"
+nguoi_kiem = "agent kiểm độc lập (kiểm lượt tầng nhanh 09:56), không phải tác giả; tự đọc json thô 7 lượt ra_tong, đọc mã co_file.rs / cong_tong_chay.py / cong_chay.rs, thí nghiệm CHỈ ĐỌC bằng đúng lệnh cổng và tệp test debug có sẵn (không gõ cargo, không sửa test, không nới ngưỡng)"
+file_muc = ["crates/xuong-kiem/tests/co_file.rs (quet_that_xuong_crates_duoi_2_giay, dòng 115–130)", "crates/xuong-kiem/src/co_file.rs (quet/duyet)", "kiem/cong/kiem.toml (KIEM-1.8 ca: cargo test --offline -p xuong-kiem --test co_file; giay: lay_do.py release)", "kiem/cong_tong_chay.py (chạy tuần tự)", "kiem/ra_tong/*/mien_kiem.json (7 lượt)"]
+chat_luong = "Mã quét đúng và nhanh khi bộ nhớ đệm ấm (debug 0,83 s, release 0,31–0,32 s cho 2061 tệp .rs). Nhưng cổng KIEM-1.8/ca (bài đo giờ trong bản debug, assert <= 2 s) TRƯỢT ở 2/2 lượt tầng nhanh chính thức gần nhất (08:41: quét 3,886 s; 09:56: 4,250 s), cả hai lúc máy 0 cargo; các lượt đạt trước đó cũng chỉ dư ít. Cổng không đạt ổn định trong điều kiện chạy chính thức."
+lenh = [
+  "<nháp>/kiem_tang_nhanh_1214e/thu.py E1: co_file-65ec2bcd33e68843.exe quet_that --nocapture (cwd crates/xuong-kiem) 5 lần",
+  "thu.py E1b: cùng tệp test, cả 14 test song song (như cargo test) 3 lần",
+  "thu.py E2: target/release/xuong-kiem.exe cong --mien kiem --muc KIEM-1.8 --json --tang nhanh 3 lần (đúng lệnh lượt dùng)",
+  "thu.py E3: target/release/xuong-kiem.exe cong --mien kiem --json --tang nhanh 2 lần (cả miền kiem theo thứ tự lượt)",
+  "thu.py E4: chờ 15 phút máy nghỉ rồi chạy lại E1 3 lần",
+]
+ly_do = """TRƯỢT (đổi từ dat của vòng 1, 2026-12-10). Mục KIEM-1.8 có hai cổng; cổng ca chạy cả tệp tests/co_file.rs trong bản debug, gồm test quet_that_xuong_crates_duoi_2_giay assert quét <= 2 s.
+Kết quả cổng ca trong các lượt cổng tổng (json thô kiem/ra_tong/*/mien_kiem.json; giây = cả cổng): 12-12 11:21 đạt 3,51; 12-13 22:14 TRƯỢT 13,26 (quét 12,915, máy 6–9 cargo); 12-14 00:53 đạt 2,61; 01:09 đạt 2,52; 04:46 đạt 3,24; 06:29 đạt 3,32; 08:41 TRƯỢT 4,20 (quét 3,886, 0 cargo); 09:56 TRƯỢT 4,63 (quét 4,250, 0 cargo). Đỏ 2/2 lượt gần nhất.
+Nguyên nhân (người kiểm, có số): quét là lần đọc ĐẦU TIÊN cả 2061 tệp .rs trong lượt; lúc tệp đã ấm quét debug chỉ 0,83 s, lúc 'lạnh' chậm 2–5 lần. Xem [bo_sung_2026_12_14_c]."""
+loi_chan = [
+  "Cổng KIEM-1.8/ca đỏ 2/2 lượt tầng nhanh chính thức gần nhất (quét debug 3,886 và 4,250 s > 2 s) dù máy 0 cargo; đạt khi chạy riêng/lặp lại (bộ nhớ đệm ấm). Phải có quyết định của điều phối/người dùng (xem lựa chọn trong [bo_sung_2026_12_14_c]); người kiểm KHÔNG nới ngưỡng, KHÔNG sửa test.",
+]
+loi_khong_chan = [
+  "Cổng KIEM-1.8/giay (release, cùng phép quét, đúng chữ 'quét xuong/crates <= 2 s') đạt mọi lượt: 0,315–0,324 s.",
+  "Bài đo ở co_file.rs bấm giờ quet() nhưng gom_ham() chạy sau assert nên ở lần đạt giây cả cổng (2,5–3,5 s) gồm cả gom_ham (~1,4 s ấm); ở lần trượt gom_ham không chạy.",
+]
+ghi_chu = [
+  "Vòng 1 (top-level cũ, 2026-12-10, dat) chuyển nguyên văn vào [vong1] + [vong1.so_do]; các bảng [bo_sung_*] cũ giữ nguyên. Bản trước khi sửa: <nháp>/kiem_tang_nhanh_1214e/truoc/KIEM-1.8.toml.",
+]
+
+[vong2.so_do]
+cong_ca_cac_luot = "11:21(12-12) dat 3,51 | 22:14(12-13) truot 13,26 q=12,915 | 00:53 dat 2,61 | 01:09 dat 2,52 | 04:46 dat 3,24 | 06:29 dat 3,32 | 08:41 truot 4,20 q=3,886 | 09:56 truot 4,63 q=4,250"
+cong_giay_release = "0,318 / 0,318 / 0,315 / 0,319 (04:46, 06:29, 08:41, 09:56): đạt"
+quet_debug_am = "0,826–0,852 s (E1/E1b 8 lần + 5 lần 09:09)"
+cong_ca_chay_rieng = "E2: 2,55 / 2,50 / 2,50 s đạt; E3 cả miền: 2,49 / 2,50 s đạt"
+
+[vong1]
+# ==== VÒNG 1 (top-level cũ, nguyên văn) ====
+id = "KIEM-1.8"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (Opus), không phải tác giả"
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-kiem   (tests/co_file.rs: 14 test qua, gồm 6 file giả)",
+  "xuong-kiem.exe co D:/single-person-v4/xuong/crates   (đo 3 lần bằng Measure-Command)",
+  "xuong-kiem.exe co <scratch>/cay   (file kho.rs 266 dòng, 13 hàm khó, đếm tay)",
+  "xuong-kiem.exe co <scratch>/cay2  (200/201/300/301 dòng, 5 lib.rs, crate thiếu kieu/gia)",
+  "rustc driver gọi co_tach::ham_dai + bộ đếm Python tự viết độc lập, so trên toàn bộ crates thật",
+]
+ly_do = "Cây giả: mọi ca khó (chuỗi thô r##\"…\"##, chú thích lồng, '{' '\\'' '\\u{7b}' b'{', lifetime, macro_rules chứa fn, hàm lồng, impl/trait có khai báo không thân, chuỗi chứa 'fn gia() {', chữ ký nhiều dòng có where/fn(u32)/[u8;4], hàm 100 và 101 dòng đầy '}' giả) đếm đúng 13/13 so với đếm tay; chỉ m_101 báo ham_dai. 200 dòng: không báo; 201 và 300: cảnh báo; 301 (cả CRLF): lỗi. lib.rs có const/mod nội tuyến/impl/fn cùng dòng → lib_co_logic; lib.rs sạch (attr, /* */, pub(crate) mod, use nhiều dòng, extern crate) không báo. Quét crates thật 0,21 s (≤ 2 s). 3140 hàm trong 655 file: bộ đếm Python độc lập khớp 3140/3140; 5 hàm chọn ngẫu nhiên đếm tay khớp. 2 lỗi lib_co_logic ở crate khác là đúng (không báo sai)."
+
+ghi_chu = [
+  "Kết quả nguyên văn crates thật: 'xuong-luong/src/lib.rs:26  LỖI  lib_co_logic  lib.rs có logic: `pub struct TuyChon {`', 'xuong-tien-trinh/src/lib.rs:22  LỖI  lib_co_logic  lib.rs có logic: `pub struct PluginTienTrinh {`', '2 lỗi, 23 cảnh báo', mã thoát 1. Mở hai file (chỉ đọc): đúng là có pub struct + pub fn trong lib.rs → báo đúng.",
+  "5 hàm ngẫu nhiên (seed 20261210), tool = đếm tay: xuong-ve/src/chup.rs doc_lai_bmp_va_so 163–173 = 11; xuong-kieu/src/lbs.rs phap_tuyen 75–88 = 14; xuong-tien-trinh/tests/the_cho.rs the_tung_loai 11–45 = 35 (có r#\"…{{…\"#); xuong-tien-trinh/src/nap.rs nap_thu_muc 24–38 = 15; xuong-kiem/src/do_hn.rs doc_tep 60–83 = 24.",
+  "Hàm dài nhất toàn crates: xuong-app/src/lenh.rs ap = 68 dòng → không có ham_dai thật, khớp kết quả tool.",
+  "Báo sai nhỏ (không chặn): lib.rs dòng 'pub mod kieu; /* ghi chú */' bị báo lib_co_logic (chú thích khối cuối dòng).",
+  "Bỏ sót nhỏ (không chặn): lib.rs dòng 'pub mod kieu; pub const X: u8 = 1;' KHÔNG bị báo (dòng bắt đầu bằng mod và kết thúc bằng ';').",
+  "Hạn chế biết trước: định danh thô r#fn, const generic '-> Foo<{N}>' có thể làm lệch bộ đếm; hiếm.",
+  "Fuzz 400 file ngẫu nhiên (ngoặc, nháy, r#\", /*, đ…) + 300 lib.rs ngẫu nhiên: không panic.",
+  "Tham số vị trí của 'co' hiểu theo thư mục hiện tại, không theo --goc (mặc định mới là <goc>/crates).",
+  "Bản thân crate xuong-kiem: 0 lỗi, 2 cảnh báo (kieu.rs 263, cong.rs 227 dòng).",
+]
+
+[vong1.so_do]
+thoi_gian_quet_crates_giay = [0.205, 0.205, 0.211]
+so_file_rs_crates = 655
+so_ham_crates = 3140
+ham_khop_bo_dem_doc_lap = 3140
+ham_ngau_nhien_dem_tay_khop = 5
+ham_kho_khop_dem_tay = 13
+ham_kho_tong = 13
+loi_crates_that = 2
+canh_bao_crates_that = 23
+bao_sai_lib_co_logic_crates_that = 0
+tep_200_dong = "không báo"
+tep_201_dong = "cảnh báo gan_tran_dong"
+tep_300_dong = "cảnh báo gan_tran_dong"
+tep_301_dong = "lỗi qua_dong"
+ham_100_dong = "không báo"
+ham_101_dong = "lỗi ham_dai"
+
+[bo_sung_2026_12_13]
+ghi_chu = "Bổ sung, KHÔNG đổi ket_luan. Lần chạy thật tầng nhanh 2026-12-13 22:14 (kiem/ra_tong/20261213_221444) trượt cổng KIEM-1.8 (test co_file) lúc máy có 6–9 tiến trình cargo/rustc, CPU nền 31–74 %. Chạy lại riêng sau đó: tests/co_file.rs qua 14/14, gồm bài quét thật xuong/crates dưới 2 s. Lần trượt là do tải máy, không phải lỗi mã."
+
+[bo_sung_2026_12_14]
+ghi_chu = "Bổ sung, KHÔNG đổi ket_luan. Lượt tầng nhanh thật có dựng sẵn 2026-12-14 08:41–08:49 (kiem/ra_tong/20261214_084122) trượt cổng KIEM-1.8/ca (mã 101): 13/14 qua, đỏ quet_that_xuong_crates_duoi_2_giay — nguyên văn 'DO quet_giay=3.886 (tệp có vi phạm: 219, lỗi: 7, cảnh báo: 218)' và 'panicked at crates\\xuong-kiem\\tests\\co_file.rs:124:5: quét 3.886 s > 2 s'. Cùng lượt KIEM-1.8/giay (bản release, cùng phép quét) đo 0,315 s đạt."
+nguyen_nhan = "Bài đo thời gian chạy trong bản debug (cargo test không --release), sát ranh 2 s: các lượt 12-14 trước (00:53, 01:09, 04:46, 06:29) đạt. Không do tệp mới của miền Xuất–kiểm: test chỉ quét xuong/crates (bỏ thư mục target* và thư mục bắt đầu bằng '.'), không đọc kiem/ (do_cong.py, cong_tong_dung.py, test_*.py, do_lai_*_dau_ra không nằm trong phạm vi quét); từ lượt đạt 06:29 cây crates không thêm thư mục nào, chỉ 3 tệp .rs xuong-vai đổi. Cây nay 2061 tệp .rs (lúc kiểm 12-10: 655), duyệt ~29,7 nghìn mục (27,5 nghìn ở xuong-dong-nhap). Ngưỡng và test không nới, không sửa."
+chua_chay_lai = "Người kiểm vòng 7 KHÔNG chạy lại (không được dùng cargo lúc này)."
+
+[bo_sung_2026_12_14_b]
+ghi_chu = "Bổ sung, KHÔNG đổi ket_luan. Đo lại cổng KIEM-1.8 bằng kiem/do_cong.py (kiem/so_do_tang/do_lai_2026-12-14e.json), 5 lần, 09:09–09:10, cả 5 lần sạch (0 tiến trình cargo/rustc trước và sau, CPU nền 10–14 %) và cả 5 đạt. Trình đo KHÔNG lưu đầu ra lần đạt nên số quét debug lấy thêm bằng cách chạy THẲNG tệp test debug cũ (không qua cargo) co_file-65ec2bcd33e68843.exe (dựng 12-12, mã quét cùng hình thức) 5 lần trên cây hiện tại."
+giay_ca_debug_5_lan = [4.03, 3.15, 3.13, 2.52, 2.54]
+giay_cong_giay_release_5_lan = [2.42, 2.18, 1.74, 1.58, 1.58]
+quet_debug_chay_thang_5_lan = [0.852, 0.830, 0.827, 0.824, 0.820]
+quet_release_do_duoc = 0.325
+so_tep_rs = 2061
+so_muc_duoc_duyet = 2390
+nguyen_nhan = "Lúc máy rảnh quét debug chỉ ~0,83 s (2061 tệp .rs, ~2390 mục: duyệt chỉ vào src/tests/examples/benches của crate, nên 27,5 nghìn mục trong xuong-dong-nhap/cong_cu — venv Python — KHÔNG bị quét). 3,886 s ở lượt 08:41 gấp ~4,7 lần mức rảnh: do tải máy/bộ nhớ đệm tệp lạnh lúc nhiều miền dựng song song, không do thuật toán. Bài đo (co_file.rs:117–124) chỉ bấm giờ quet(); ngưỡng 2 s quy cho bản release ('quét xuong/crates ≤2 s', cổng giay), còn cổng ca chạy debug và vẫn assert 2 s: lệch cách đo gốc, nên thất thường khi máy bận. Không sửa test, không nới ngưỡng."
+hai_tep_bmp = "crates/xuong-kiem/b.bmp, ra.bmp (12342 B, BMP 64x64 24-bit, 08:44:29): không đổi giờ sửa sau lượt đo này, nên không do cổng KIEM-1.8. Mã duy nhất trong crate dùng tên này là src/chup_thu.rs:76,82 nhưng ghi vào thư mục tạm; người ghi chưa xác định."
+
+[bo_sung_2026_12_14_c]
+nguon = "người kiểm độc lập 2026-12-14 10:07–10:35 (kiểm lượt tầng nhanh 09:56); không phải tác giả tự chấm"
+ghi_chu = "Lượt tầng nhanh có dựng sẵn 09:56:15–10:04:36 (kiem/ra_tong/20261214_095615), máy 0 cargo/rustc, trượt cổng KIEM-1.8/ca lần thứ 2 liên tiếp: mã 101, 13/14 qua; nguyên văn 'DO quet_giay=4.250 (tệp có vi phạm: 219, lỗi: 7, cảnh báo: 218)' và 'panicked at crates\\xuong-kiem\\tests\\co_file.rs:124:5: quét 4.250 s > 2 s'; 'Finished `test` profile ... in 0.18s' (không biên dịch). Cổng giây 4,63 s. Cùng lượt KIEM-1.8/giay (release) 0,319 đạt."
+gia_thuyet_a_song_song = "LOẠI: kiem/cong_tong_chay.py chạy tuần tự từng miền, từng mã cổng (vòng for, một Popen mỗi lúc); xuong-kiem cong chạy từng cổng một (cong_chay.rs chỉ có luồng đọc ống). Các cổng kiem khác trong lượt có giây gần bằng lúc chạy riêng (KIEM-1.5 7,01 so 6,5; KIEM-1.6 2,02 so 1,8; KIEM-1.7/tep 2,40 so 2,3) -> không có tranh CPU chung lúc đó."
+gia_thuyet_c_14_test = "LOẠI: chỉ quet_that_xuong_crates_duoi_2_giay quét cây thật (13 test kia là chuỗi nhỏ, quet_thu_muc_khong_co_bao_io quét thư mục không tồn tại). Chạy cả 14 test song song (E1b): quét 0,828 / 0,826 / 0,828 s = chạy riêng."
+gia_thuyet_d_dao_dong = "LOẠI: 16 lần quét ấm 0,820–0,852 s (dao động < 4 %), lượt cho 3,886 và 4,250 s (gấp 4,7–5,1 lần)."
+gia_thuyet_b_doc_lanh = "CÒN LẠI, khớp số nhưng CHƯA tái hiện được bằng thí nghiệm chỉ đọc: trong lượt KIEM-1.8/ca là lần đọc ĐẦU TIÊN cả 2061 tệp .rs sau dựng sẵn 60 s và ~3,5 phút cổng da/dong/gd; đo 09:09 giảm dần 4,03 -> 3,15 -> 3,13 -> 2,52 -> 2,54 s (ấm dần); ở lần trượt chỉ quét chậm (không có gom_ham), các cổng khác không chậm. Chỉ để máy nghỉ 15 phút KHÔNG làm lạnh lại (E4: 0,847 / 0,843 / 0,840 s). Defender: bật quét lúc truy cập, RealTimeScanDirection 0, chữ ký cập nhật 12-13 06:21 (không đổi giữa hai lượt). Muốn chứng minh phải chạy lại chuỗi da->dong->gd->kiem hoặc lượt tầng nhanh (ngoài phép người kiểm)."
+exe = "lượt: target/release/xuong-kiem.exe (12-12 21:30) gọi 'cargo test --offline -p xuong-kiem --test co_file' (debug); tệp test co_file-65ec2bcd33e68843.exe dựng 12-12 11:18, không đổi trong mọi lượt; do_cong.py 09:09 chạy cùng lệnh cổng."
+thi_nghiem = [
+  "E1 10:10:24–10:10:41 tệp test chạy thẳng, quet_that: quét 0,846 / 0,828 / 0,831 / 0,828 / 0,826 s, mã 0 (0 cargo, CPU 4–11 %)",
+  "E1b 10:10:48–10:10:56 cả 14 test: quét 0,828 / 0,826 / 0,828 s, mã 0",
+  "E2 10:11:00–10:11:12 release cong --mien kiem --muc KIEM-1.8 --json --tang nhanh: ca dat 2,55 / 2,50 / 2,50 s; giay dat 0,324 / 0,322 / 0,308",
+  "E3 10:11:21 và 10:11:53 release cong --mien kiem --json --tang nhanh: 17/17 đạt cả hai lần; ca 2,49 / 2,50 s; giay 0,305 / 0,315",
+  "E4 10:28:40–10:28:49 (sau 15 phút nghỉ) tệp test chạy thẳng: quét 0,847 / 0,843 / 0,840 s",
+]
+ket_luan_nguoi_kiem = "Đổi ket_luan thành truot (vòng 2 ở đầu tệp): cổng ca đỏ 2/2 lượt tầng nhanh chính thức gần nhất dù máy 0 cargo; đạt chỉ khi tệp đã ấm. Không nới ngưỡng, không sửa test."
+lua_chon = [
+  "(1) Người dùng duyệt: cổng ca chỉ kiểm đúng/sai, phần giờ giao cho cổng giay (release) đúng chữ gốc 'quét xuong/crates <= 2 s (release)'.",
+  "(2) Sửa test (cần phép): làm ấm cây .rs (quét một lần không bấm giờ) rồi mới bấm giờ, giữ ngưỡng 2 s.",
+  "(3) Giữ nguyên: chấp nhận ca đỏ khi tệp lạnh; tầng nhanh còn mã 1 cho tới khi quyết.",
+]
+
+[bo_sung_2026_12_14_d]
+nguon = "người kiểm độc lập 2026-12-14 13:08–13:30 (kiểm lượt --tang day-du 11:05, kiem/ra_tong/20261214_110520); không phải tác giả tự chấm"
+ket_luan_khong_doi = "dat (vòng 3 giữ nguyên; bảng này chỉ ghi chú)"
+ghi_chu = "Trong lượt day-du cổng ca ĐẠT (mã 0, tức lượt quét bấm giờ <= 2 s) nhưng mất 10,35 s TƯỜNG -> LỖI TẦNG (tầng nhanh >= 10 s), góp vào mã 1 của KIEM-4.2. Cổng giay (release) cùng lượt 2,93 s, quet_giay 0,3 (<= 2). So sánh: lượt nhanh 10:33 ca 3,82 s; do_lai_2026-12-14e 4,03/3,15/3,13/2,52/2,54 s; tác giả chạy lại 13:05–13:06 (máy bận vì bài đo miền Mặt) 7,35/4,42/5,52 s (giây cả mục)."
+nguyen_nhan = "KHÔNG xác định được từ dữ liệu: trình cổng không lưu stdout/stderr cổng đạt (không có số quét làm ấm/bấm giờ, không thấy có 'Compiling' hay không). Lệnh đã được dựng sẵn ('cargo test --offline -p xuong-kiem --no-run ... --test co_file ...'), không tệp nào của crates/xuong-kiem sửa sau 10:33:01. Giả thuyết khớp nhất (suy luận): đọc lạnh ~2000 tệp .rs ở lượt làm ấm, vì lượt này chạy sau dựng sẵn 242,55 s + ~1400 s cổng da/dong/gd (nhiều IO release) — lần làm ấm hấp thụ phần chậm (đúng ý sửa được duyệt) nên test đạt, nhưng tổng giờ cổng vượt ranh 10 s."
+de_xuat = "Không sửa test (cần phép mới). Nếu cần số: trình cổng lưu stdout cổng đạt có DO quet_lam_am_giay (đổi mã kiem, cần quyết), hoặc đo KIEM-1.8 sạch bằng do_cong.py ngay sau một lượt day-du."
+
+[bo_sung_2026_12_14_e]
+nguon = "người kiểm độc lập vòng 11 của KIEM-4.2, 2026-12-14 16:45–17:05 (soát xếp lại tầng cách A + lượt tầng nhanh 16:32); không phải tác giả tự chấm"
+ket_luan_khong_doi = "dat (vòng 3 giữ nguyên; bảng này chỉ ghi chú). Nội dung cổng vẫn đạt: trong lượt cả ca và giay mã 0; lỗi tầng là về GIÂY cổng con ca, không phải về ngưỡng quét 2 s."
+ghi_chu = "Lượt --tang nhanh 16:32:17 (kiem/ra_tong/20261214_163217): KIEM-1.8/ca ĐẠT nhưng chạy 22,96 s TƯỜNG (~16:36:37–16:37:00 theo thứ tự cổng miền kiem) -> LỖI TẦNG nguyên văn 'cổng tầng nhanh KIEM-1.8 (miền kiem): lượt này chạy 22.9612 s >= ngưỡng 10 s → phải là tang = \"cham\"', góp vào mã 1 của KIEM-4.2. KIEM-1.8/giay cùng lượt 2,88 s. Chuỗi giây ca qua các lượt: 08:41 4,20; 09:56 4,63; 10:33 3,82; 11:05 10,35; 16:32 22,96; do_lai_14f (15:xx) 5,39/4,37/4,32."
+khong_phai_bien_dich = "Tệp test debug target/debug/build/xuong-kiem/65ec2bcd33e68843/out/co_file-65ec2bcd33e68843.exe dựng 10:33:11, không đổi sau đó; không thư mục fingerprint/out nào ở độ sâu 3 của target/debug/build và target/release/build sửa sau ~14:2x (lần dựng theo đổi opt-level 14:13); dựng sẵn của lượt có 'cargo test --offline -p xuong-kiem --no-run --test khung --lib --test do_hn --test co_file ...' (debug). opt-level chỉ ở [profile.release] nên không đụng hồ sơ test debug; và ca đã chậm 10,35 s ở lượt 11:05, TRƯỚC khi Cargo.toml đổi."
+thi_nghiem_5_lan = "16:54:23–16:55:06, target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-1.8 --json, trước mỗi lần 0 cargo/rustc và \\Processor(_Total) 3 mẫu 4–11 %: 5/5 mã 0; ca 3,50 / 3,40 / 3,47 / 3,41 / 3,41 s; giay 1,88 / 1,86 / 1,84 / 1,84 / 1,85 s (quet_giay 0,308). Đầu ra đủ: <nháp>/kiem_xep_tang_1214/thu5/KIEM-1.8_lan1..5.txt. Lưu ý: trước thí nghiệm người kiểm đã duyệt toàn cây crates/ bằng os.walk (đếm tệp) nên cache đã ẤM."
+chay_thang = "co_file-65ec2bcd33e68843.exe quet_that --nocapture x2 (16:56): quet_lam_am 0,868/0,860 s; quet_giay 0,845/0,828 s; cả test 3,18/3,14 s -> ~1,45 s còn lại là gom_ham (duyệt cả crates/xuong-dong-nhap/cong_cu 27.506 tệp venv, không bấm giờ, không có ngưỡng) — cả ba lượt duyệt đều là IO."
+nguyen_nhan = "KHÔNG chứng minh được. Loại: biên dịch (xem khong_phai_bien_dich), số tệp tăng (crates/ 29.659 tệp, chỉ 5 tệp sửa sau 10:30). Còn lại (suy luận): IO/bộ nhớ đệm tệp lạnh hoặc tải lạ đúng lúc cổng chạy — cổng ca là ~29,7 nghìn mục duyệt + 2061 tệp .rs đọc 3 lần ở bản debug; lượt 16:32 chạy sau 82 phút đo + 10 lần VAI của tác giả. Trình cổng không lưu stdout cổng đạt nên không có DO quet_lam_am_giay/quet_giay của lượt."
+lua_chon = [
+  "(1) Đo thêm: chạy KIEM-1.8 bằng do_cong.py ngay sau một lượt tầng nhanh/day-du (đúng bối cảnh lượt) nhiều lần; chỉ khi trung vị sạch >= 10 s mới xếp ca lên tầng chậm theo luật.",
+  "(2) Giữ nguyên tầng nhanh, coi 22,96 s là dao động; lượt kế mà ca lại >= 10 s thì có hai lượt liên tiếp làm bằng chứng (vẫn cần do_lai sạch >= 10 s mới được lên chậm).",
+  "(3) Cần phép người dùng: bỏ gom_ham khỏi test (chỉ để đối chiếu tay, duyệt cả venv 27,5 nghìn tệp) hoặc cho gom_ham bỏ qua thư mục ngoài src/tests như quet — giảm phần IO không bấm giờ; hoặc cho trình cổng lưu stdout cổng đạt để lần sau có số.",
+]
+
+[bo_sung_2026_12_14_f]
+nguon = "người kiểm độc lập vòng 13 của KIEM-4.2 (2026-12-14 ~23:20–23:50), soát lượt --tang day-du toàn dự án sau refactor; không phải tác giả tự chấm"
+ket_luan_khong_doi = "dat (vòng 4 giữ nguyên; bảng này chỉ ghi chú)"
+luot = "kiem/ra_tong/20261214_day_du_sau_refactor/mien_kiem.json (nửa 1, 20:21:01): KIEM-1.8/ca dat mã 0, 3,28 s (tầng nhanh, < 10 s, không lỗi tầng); KIEM-1.8/giay dat mã 0, 1,28 s, do_duoc quet_giay = 0,296 (<= 2). So 11:05: ca 10,35 s (lỗi tầng), giay 2,93 s, quet_giay 0,3."
+quet_doc_lap = "Người kiểm port luật co_file.rs + co_tach.rs sang Python (<nháp>/refactor_xk_1214/kiem_toan_du_an/quet_rs.py; duyệt như duyet(): bỏ '.'/target*, thư mục crate chỉ vào src|tests|examples|benches -> xuong-dong-nhap/cong_cu không bị quét; dòng = str::lines; hàm = dòng 'fn' tới '}' đóng thân): 2103 tệp .rs, 248.156 dòng, 42 crate, 0 tệp > 300, 2 hàm > 100: ham_that 106 dòng ở crates/xuong-mat-vung/tests/ham_that.rs:122 (sửa 2026-12-12 11:59) và crates/xuong-mat-vung/tests/_kiem20_tam.rs:125 (sửa 2026-12-13 22:09; bản chép, tắt bằng #![cfg(any())], thân hàm trùng từng dòng) — miền Mặt, có từ trước refactor (pham_vi_refactor_2026-12-14.md mục 3 đã liệt kê)."
+y_nghia_dat = "Test KIEM-1.8 KHÔNG khẳng định cây thật 0 vi phạm: quet_that_xuong_crates_duoi_2_giay chỉ assert không có 'target', làm ấm = lượt đo, và quet_giay <= 2 s; các test khác chỉ dùng tệp giả. kiem_tep báo hàm > 100 ở tests/ là MucCo::Loi giống src/, nhưng không test nào đòi số lỗi = 0. Vì vậy KIEM-1.8 đạt = bộ kiểm cỡ đúng trên tệp giả + quét <= 2 s, KHÔNG có nghĩa dự án tuân 300/100. Câu 'hàm > 100 dòng thêm vào ... -> test đỏ như cũ' ở ly_do vòng 4 (ĐỘT BIẾN TRONG ĐẦU) không khớp mã hiện tại."

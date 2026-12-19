@@ -1,0 +1,21 @@
+ten = "nguoi_khung_py"
+mo_ta = "[BẢN PYTHON CŨ, giữ làm đáp án đối chiếu — GD-9.2] Người sinh từ thanh trượt → bộ khung 54 xương tên VRM + xương phụ + nút gạt mặt → động tác (thay cho nguoi_di)"
+xem = ["nguoi.mesh"]
+
+[bien]
+thanh = "-"
+dong_tac = "di_bo"
+phu = "1"
+k = "8"          # số xương mỗi đỉnh: 8 cho viewer/xem_song_b.html (Babylon); 4 cho xem_song.html (three.js)
+
+[[buoc]]
+id = "nguoi"
+dung = "khung.nguoi"
+ra = { mesh = "nguoi_khung.glb", bao_cao = "nguoi_khung.json" }
+tham_so = { thanh = "${thanh}", dong_tac = "${dong_tac}", phu = "${phu}", k = "${k}" }
+
+[[buoc]]
+id = "anh"
+dung = "jolteon.render"
+vao = { mesh = "${nguoi.mesh}" }
+ra = { anh = "nguoi_khung.png" }

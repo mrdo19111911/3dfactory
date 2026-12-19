@@ -1,0 +1,39 @@
+id = "NGUON-4.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && cargo check -p xuong-nguon",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "python <scratchpad>/kiem_n21/n4/k_n4.py D:/single-person-v4/xuong/vang/nguon   (cwd D:\\single-person-v4; env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4; bo_xuong.ten_vrm chỉ import để đọc, không sửa)",
+  "đọc ten_vrm.rs, ten_vrm_vang.rs; đối chiếu bo_xuong/ten_vrm.py, bo_xuong/tu_ncm.py::_sai_cay_vrm, xuong-vang so.rs",
+]
+ly_do = "Mọi lệnh EXIT 0. Test golden: bảng 2/2 + anh_xa 36/36 khoá (6 ca × vrm_ten/vrm_nguon/vrm_xuong/thieu_bat_buoc/thieu_tuy_chon/sai_cay) = 38/38, bằng tuyệt đối. Đầu vào lấy từ vao.<ca>.ten/cha; so với ra.* qua xuong_vang::so (có kiểm độ dài). Người kiểm: golden ra.bang trùng bo_xuong.ten_vrm (55/15), 6 ca anh_xa/thieu_bat_buoc trùng Python, 0 sai. Luật Rust khớp từng dòng Python."
+loi = []
+ghi_chu = """
+Kết quả lệnh nguyên văn (15:18):
+- check `Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s` EXIT=0; clippy `Finished … in 0.25s` EXIT=0.
+- test `test result: ok. 32 passed; 0 failed; 1 ignored` EXIT=0. Các dòng: `== ca vàng nguon/ten_vrm bảng: 2/2 khoá đạt ==`, `== ca vàng nguon/ten_vrm anh_xa: 36/36 khoá đạt ==`, `test ten_vrm::vang::{vang_bang, vang_anh_xa, thu_ung_vien_khong_dung_lai} ... ok`.
+- Test ignored là `doc_ncm::thu::do_nap_antonia_e` (của agent khác). Hai dòng 'BỎ QUA MayHinh::dat_tham_so / dung::tu_newcharmorph chưa làm' thuộc mục khác.
+
+Đối chiếu Python (ten_vrm.py):
+- Thân: zip(TEN_THAN, tên CHUOI_THAN có mặt) → giống. Ứng viên duyệt đúng thứ tự dict UNG_VIEN (neck, head, jaw, leftEye, rightEye). 'Chưa dùng' Python so theo TÊN trong ra.values(), Rust so theo CHỈ SỐ → như nhau khi tên không trùng. Bên: BANG_BEN 23 tên đúng thứ tự, vị trí 9 + bên·23 + k khớp TEN_VRM. Kết quả xếp theo thứ tự bảng.
+- sai_cay: đúng 6 cặp, chuỗi '<dưới> không nằm dưới <trên>'. Rust giới hạn số bước, nên cây vòng không treo (Python sẽ lặp mãi).
+- Tên trùng trong ds_ten: Rust lấy vị trí đầu, đã ghi trong doc.
+
+Số đo độc lập: antonia 54 xương → 52 VRM; rigify_goc 65 → 55; thieu_chest 63 → 53; thieu_mat 63 → 53; thieu_bat_buoc 52 → 50, thiếu [head, leftFoot]; sai_cay → [leftUpperArm không nằm dưới spine, rightUpperArm không nằm dưới spine].
+
+Kiểm (d), (f): chữ ký `CHUOI_THAN`, `anh_xa`, `thieu_bat_buoc`, `thieu_tuy_chon`, `sai_cay` trùng nguon_interface.md. 118 dòng; không unwrap/expect ngoài test; chỉ mục mảng chỉ dùng hằng (chi_so() < 55); tên không dấu, chú thích có dấu; không thêm crate.
+
+Đề nghị (không chặn): test vang dùng `.unwrap()` khi đọc khoá golden. Nếu thiếu khoá, test panic kèm thông báo của xuong-vang, chấp nhận được trong test.
+"""
+
+[so_do]
+cargo = { check = "EXIT 0", test = "32 passed; 0 failed; 1 ignored; EXIT 0", clippy = "EXIT 0" }
+khoa_dat = "38/38"
+bang = { ten_vrm = 55, bat_buoc = 15, trung_python = true }
+doc_lap_ca_sai = 0
+so_vrm_moi_ca = { antonia = 52, rigify_goc = 55, thieu_chest = 53, thieu_mat = 53, thieu_bat_buoc = 50, sai_cay = 52 }
+dong = { ten_vrm = 118, ten_vrm_vang = 67 }

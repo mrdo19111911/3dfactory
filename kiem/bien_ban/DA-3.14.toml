@@ -1,0 +1,26 @@
+id = "DA-3.14"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = "cargo test -p xuong-do-da --no-fail-fast (từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot4 -- --nocapture; cargo test -p xuong-do-da --release --test kiem_da_3_dot4 -- --ignored --nocapture; cargo test -p xuong-do-da --release --test cong cong_antonia_lbs_bat_phu -- --ignored --nocapture; python (numpy độc lập, thước kiem_da_phu/thuoc.py) trên vang/da/lbs_antonia*.npz, phu_antonia_f32_*.npz"
+
+[ket_qua_nguyen_van]
+tong_xuong_do_da = "19 dòng test result, 121 qua, 0 trượt, 2 bỏ qua (ignored); các dòng liên quan: nguong.rs ok. 6 passed; the_tich_than.rs ok. 5 passed (11.68s); cong.rs ok. 4 passed; 0 failed; 1 ignored (42.87s)"
+kiem = "test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 30.70s (kiem_da_3_dot4.rs)"
+kiem_release = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 2.68s (c4_cong_phu_toc_do)"
+
+[so_do]
+doi_chieu_nen = "n1: người kiểm CHÉP TAY bảng A 02_da.md (12 tư thế có nền: khuyu 45/70/90/120/140, goi_120, hang_90, vai_90/150, co cúi/ngửa/xoay) và so từng ô: 108 ô cổng P TRÙNG TUYỆT ĐỐI (V min/max, lật, xuyên, nếp, giãn>2, bẹp, lồi, lõm), 108 ô cổng N đúng luật (nền tự đạt, đếm ≤ nền×1,05+1, V ≤ 1±(1,05·d+0,002), lồi/lõm ≤ nền×1,05+0,2) = 216 ô (≥ 30)"
+nguong_chung = "cổng P: lệch T/P 0,05 mm, |V/V0−1| 0,02, k = 4, w cắt 0,03, lệch 1,0 mm = đúng dòng 'mọi tư thế' của bảng A"
+du_17 = "nguong(t, N|P) gọi được cho cả 17 tư thế không panic. 12/17 có nền N; 5/17 (co_nghieng_40, ngoi_xom, van_than_45, van_cang_tay_90, nam_tay) KHÔNG có ngưỡng N (Nguong::default() = không giới hạn) vì 02_da.md ghi 'chưa đo → DA-3.14 ghi nền' và tác giả chỉ ghi nền vào NEN.md, chưa nhận vào nguong.rs (chờ quyết)"
+nen_md = "NEN.md: người kiểm chạy lại cổng bật phụ (cargo ... cong_antonia_lbs_bat_phu): cổ nghiêng, ngồi xổm (thigh/shin/foot), vặn thân (3 đốt), vặn cẳng tay, nắm tay (đốt 01 các ngón), toàn cục (lệch T/P 4,2990 mm; V thân 1,09 %; lệch cắt k 2,62 mm) TRÙNG khớp từng số in ra; số LBS thuần (hang_90 −2,96 %, goi_120 −2,21 % …) trùng numpy độc lập"
+tuan_thu = "nguong.rs 211 dòng (bảng dữ liệu, hàm dài nhất ~30 dòng); không unsafe/todo!"
+
+ly_do = "Mọi ô P và N có nền trùng/hợp luật bảng A (216 ô đối chiếu); NEN.md ghi nền mới đúng số đo thật. Chưa nhận nền N cho 5 tư thế mới vào nguong.rs là có chủ ý (chờ người dùng quyết) nên 'đủ 17×10 ô' chỉ đạt về P, còn N có 50 ô trống."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "N của 5 tư thế chưa có nền trống (50 ô) — cần người dùng quyết nhận số trong NEN.md làm nền (tư thế 'mới' đã có số đo thật).",
+  "Nền N lấy từ nhiều nguồn khác thước (cột 'cũ' khuỷu 70°, cổ; trái-chỉ) → N trượt chính nhân vật gốc (xem DA-3.15). Nền khuỷu_70 'lồi 1,7' (cũ) vs đo hiện 3,4; cổ xuyên nền 0 vs đo 7/21.",
+  "Ngưỡng cổ 'giãn ≤ 3, bẹp ≤ 12' do tác giả lấy làm nền từ ô '(cũ)' — ghi rõ trong code (đã ghi).",
+]

@@ -1,0 +1,182 @@
+# Cổng miền TOC (TOC-99.1). Chạy: `cargo run -p xuong-kiem -- cong --mien toc` (cwd = xuong/).
+# Định dạng: crates/xuong-kiem/src/doc_toml.rs. Mỗi mục TOC-* trong ke_hoach/05_toc_vai.md đúng 1 cổng (id = ID mục).
+# Mỗi cổng chỉ chạy các file test của mục đó (`--test <file>`); phần đo tốc độ / thật là test #[ignore] nên thêm
+# `--release ... -- --ignored` (hoặc --include-ignored). Chỉ chạy được trên Windows (cmd /C).
+# Test #[ignore] KHÔNG đưa vào cổng: va_cham_toc (đường chỉ lò xo xuất VRM, tồn có chủ đích), doi_chieu_vang
+# (2 ca khác chủ đích thuật toán va chạm).
+
+[[cong]]
+id = "TOC-0.1"
+mo_ta = "Interface + giả xuong-va-cham: test gia xanh"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-va-cham --test gia"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-0.2"
+mo_ta = "Interface + giả xuong-lo-xo: test gia xanh"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-lo-xo --test gia"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-0.3"
+mo_ta = "Interface + giả xuong-toc: test gia + dải giả xanh"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-toc --test gia --test gia_dai"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-1.1"
+mo_ta = "Đẩy khỏi cầu (10^5 điểm seed cố định)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-va-cham --test cau"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-1.2"
+mo_ta = "Đẩy khỏi viên nang (gồm suy biến a=b) + đẩy nhiều lượt"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-va-cham --test vien_nang --test day_ra"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-1.3"
+mo_ta = "Cục bộ sang thế giới"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-va-cham --test the_gioi"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-1.4"
+mo_ta = "Lưới băm + kc có dấu: đúng (kc_luoi, han_dinh) rồi tốc độ release (toc_do_kc, do_*)"
+tang = "cham"  # KIEM-4.2: đo 20 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_toc.json 2026-12-12, máy bận
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-va-cham --test kc_luoi --test han_dinh && cargo test --offline -p xuong-va-cham --release --test kc_luoi --test toc_do_kc -- --ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 1500
+
+[[cong]]
+id = "TOC-1.5"
+mo_ta = "Suy collider từ khung: thân giả + thân A thật (suy_than_that bỏ qua êm nếu thiếu nguồn)"
+tang = "cham"  # KIEM-4.2: đo 98.8 s (dat) >= 10 s; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 10-3%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-va-cham --test suy_khung --test suy_luoi --test suy_than_that"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "TOC-2.1"
+mo_ta = "Bước Verlet VRM"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-lo-xo --test verlet"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-2.2"
+mo_ta = "Giữ độ dài đốt"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-lo-xo --test do_dai"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-2.3"
+mo_ta = "Hướng sang quaternion"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-lo-xo --test xoay"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-2.4"
+mo_ta = "Va chạm khớp (gồm collider chồng nhau)"
+tang = "cham"  # KIEM-4.2: đo 11.2 s (dat) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 2-5%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-lo-xo --test va_cham_khop --test va_cham_chong"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "TOC-2.5"
+mo_ta = "Đồng hồ dt cố định"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-lo-xo --test dong_ho"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-2.6"
+mo_ta = "Ghép bước lò xo (10^4 bước, 30/60/144 fps, lặp lại bit)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-lo-xo --test buoc"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-2.7"
+mo_ta = "Đối chiếu golden three-vrm (test không ignore) + tốc độ release (buoc_toc_do, buoc_loc)"
+tang = "cham"  # KIEM-4.2: đo 13.2 s (dat) >= 10 s; đo sạch 2026-12-14 (0-0 tiến trình cargo/rustc, CPU nền 49-0%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-lo-xo --test doi_chieu_vang && cargo test --offline -p xuong-lo-xo --release --test buoc_toc_do --test buoc_loc -- --ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "TOC-3.1"
+mo_ta = "Nạp + căn tóc: giả (nhanh) + tóc thật căn vào đầu thật"
+tang = "cham"  # KIEM-4.2: đo 22 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_toc.json 2026-12-12, máy bận
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-toc --test nguon_toc --test tam_soi --test can_dau && cargo test --offline -p xuong-toc --release --test can_dau -- --ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 1500
+
+[[cong]]
+id = "TOC-3.2"
+mo_ta = "Chân tóc + độ sâu (kèm 50k đỉnh < 200 ms ở release)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-toc --release --test chan_toc -- --include-ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "TOC-3.3"
+mo_ta = "Chia cụm (kèm 50k đỉnh < 200 ms ở release)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-toc --release --test cum_soi -- --include-ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "TOC-3.4"
+mo_ta = "Dựng chuỗi xương"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-toc --test dung_chuoi"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-3.5"
+mo_ta = "Da tóc (kèm 50k đỉnh cả đường ống < 2 s ở release)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-toc --release --test da_toc -- --include-ignored"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "TOC-3.6"
+mo_ta = "Collider + tham số tóc, đường trong app (đường chỉ lò xo xuất VRM còn test #[ignore] ghi tồn, không chạy)"
+tang = "cham"  # KIEM-4.2: đo 19.9 s (dat) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 3-12%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-toc --release --test va_cham_toc --test day_nhanh --test day_toc_that"]
+doc = "ma_thoat"
+qua_gio_giay = 1500
+
+[[cong]]
+id = "TOC-3.7"
+mo_ta = "Dữ liệu springBone: KetQuaToc sang ChuoiLoXo/BoVaCham của lõi"
+tang = "cham"  # KIEM-4.2: đo 46.6 s (dat) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 3-10%)
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-toc --test xuat_lo_xo"]
+doc = "ma_thoat"
+qua_gio_giay = 600
+
+[[cong]]
+id = "TOC-3.8"
+mo_ta = "Đầu-cuối tóc (ms/khung chỉ chặn ở release)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-toc --release --test dau_cuoi"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+
+[[cong]]
+id = "TOC-99.1"
+mo_ta = "File cổng toc.toml đọc được, đủ 23 cổng mục TOC; chạy nhanh bản giả 3 crate (gia xuong-va-cham, xuong-lo-xo, xuong-toc)"
+lenh = ["cmd", "/C", "cargo test --offline -p xuong-va-cham --test gia && cargo test --offline -p xuong-lo-xo --test gia && cargo test --offline -p xuong-toc --test gia --test gia_dai"]
+doc = "ma_thoat"
+qua_gio_giay = 900

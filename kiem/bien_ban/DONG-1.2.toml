@@ -1,0 +1,53 @@
+id = "DONG-1.2"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = [
+  "crates/xuong-dong/src/khop.rs (147 dong)",
+  "crates/xuong-dong/tests/khop.rs (273 dong)",
+]
+file_kiem = "crates/xuong-dong/tests/kiem_1_2.rs (236 dong, cua agent kiem, giu lai; 64 dong du lieu Python nhung trong file)"
+chat_luong = "Tot. Port trung thuc phan_ra/q_gap (cung thu tu nhan q(f,phi)*q(v,lam0-lam)*q(f,-phi0)); tang thuan *_diem tren ba diem f64 tach khoi tang BoKhung; doc dau file giai thich thuat toan va gioi han; ham ngan; khong todo!/panic!/unwrap. Test tac gia 7 + 1 ignored dung hinh hoc ro, co do do liem, do muot khong duoc 'tu cuoi' bang cach giam buoc. Diem yeu: chu thich cua ham mot truc cu con de lai (giu chu ky) va ty le mau nam trong dai bi loai khi do toc do q kha lon (xem duoi)."
+lenh = [
+  "md5sum bo_xuong/_dong_khop.py -> b0c0f3ec6c7283996b29c52ffb33b37a (khop de bai)",
+  "python (env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4) chay TRUC TIEP _dong_khop.phan_ra/q_gap tren stub khung 3 diem: 2 huong u x gap san 0/2/5/20 x phia 0/45/90/180 x toi +-TRUOC (64 to hop) x lech 1/0,5/0 x alpha 30/120 deg, doi truc (x,y,z)->(x,z,-y); nhung vao tests/kiem_1_2.rs",
+  "cargo test -p xuong-dong --test kiem_1_2 -- --nocapture --test-threads=1",
+  "cargo test -p xuong-dong --test khop   (chay 5 lan tong cong, ca hai lan do dau va khi cuoi: 7 passed, 1 ignored, KHONG do, KHONG chap chon)",
+]
+
+[so_do]
+test_tac_gia = "7/7 qua + 1 ignored (so_golden_chinh_thuc cho Python chot)"
+test_kiem = "5/5 qua (kiem_1_2)"
+chap_chon_lan_truoc = "Hai test tung do (bat_bien_phep_cung, qua_chi_thang_hai_phia_van_chinh_xac_va_muot) la do khop.rs/tests dang duoc tac gia sua dung luc kiem lan truoc; nay 5/5 lan chay lien tiep deu xanh, khong chap chon (thuat toan tat dinh, khong luong/ngau nhien)."
+lech_python_q_gap_rad = 1.4e-15                 # 64 to hop x 6 (lech, alpha); tieu chuan chinh thuc < 1e-9; o sat bien 0e0
+lech_python_lam0_phi0 = 6.4e-16
+lech_python_g0 = 1.49e-8                        # CHI o g = 0: acos(1 - 1e-16) = 1,5e-8 vs Python acos(1) = 0 (nhieu lam tron, q van khop 1e-15)
+goc_thuc_sai_lon_nhat_deg = 5.7e-14             # 0-150 buoc 5 deg, gap san 0/2/5/20/-2/-20 x 6 phia x 2 u x toi +- x lech 3; tieu chuan 0,01
+bat_bien_phep_cung_rad = 1.8e-15
+dao_ham_truc_f = 0.0                            # quet gap san -30..30: f khong doi (chi phu thuoc u va toi); tieu chuan <= 0,2 /deg
+toc_do_q_khong_loai_dai_rad_moi_do = 0.6345     # quet gap san -30..30, 4 phia, toi +-, alpha 1/30/90/150, KHONG loai dai nao
+mau_trong_dai_bi_loai = "9616/38400 (25%) mau cua quet cua toi nam trong dai |cosa/cosl| > 0,999 (chu yeu alpha = 1 deg va ca chi nghieng)"
+gay_can_bac_hai = "do thuc tai alpha = g0, gap san ngang 5 deg: buoc nhay lon nhat theo delta alpha: 0,1 deg -> 1.76e-2 rad; 0,01 -> 5.53e-3; 0,001 -> 1.75e-3; 1e-4 -> 5.53e-4; so mu 0,500 (dung can bac hai, lien tuc nhung khong tron); toc do cuc bo o delta 1e-4 deg la 5,5 rad/deg va tang vo han khi delta -> 0"
+khong_dat_alpha_lon = "gap san ngang 20 deg, dich 175 deg -> dat 160.000 deg (= pi - |lambda|); nam ngoai khoang tieu chuan 0-150 deg"
+file_dai_nhat = 273
+
+ly_do = "Dat tieu chuan sau quyet dinh 2026-12-11: (1) khop Python HIEN TAI tung o (lam0/phi0 6e-16, q_gap 1,4e-15 rad, tieu chuan 1e-9 / 1e-7 o sat bien); (2) goc tuyet doi do tren hinh sau khi quay sai <= 6e-14 deg (tieu chuan +-0,01) tren 0-150 deg, gap san 0/2/5/20 (va am), 4+ phia, toi +-TRUOC, ca lech 1/0,5/0; (3) f khong doi khi quet qua chi thang (0 /deg); phep quay dau ra lien tuc (so mu 0,5, giam khi giam buoc); (4) bat bien phep cung 1,8e-15; suy bien (toi song song u, toi = 0, doan tren dai 0) -> Err NgoaiTam, NaN/inf/alpha la -> khong panic. Danh gia viec loai dai |cosa/cosl| > 0,999: KHONG phai tu noi nguong. Tieu chuan chi doi (a) f doi <= 0,2/deg (tac gia do KHONG loai dai nao, ket qua 0) va (b) phep quay dau ra LIEN TUC (khong co nguong toc do); nguong 0,2 rad/deg cho q la them cua tac gia/Codex ('trục gập f đổi ≤ 0,2/°' o 03_chuyen_dong.md ap cho f, khong cho q). Toc do q khong loai dai do duoc 0,63 rad/deg quet qua chi thang, va tai diem gay thuc su khong bi chan (vo han) vi la can bac hai. Day la tinh chat cua thuat toan Python (phi = acos(cosa/cosl)); khong phai loi cua port."
+
+loi_chan = []
+loi_khong_chan = [
+  "khop.rs:62-66 q_gap_phan_ra: diem gay can bac hai khi |cosa/cosl| -> 1 (gap san ngang, a ~ g0): phep quay dau ra lien tuc nhung KHONG tron (toc do cuc bo vo han, 5,5 rad/deg o delta 1e-4 deg, nhay ~0,0175 rad cho 0,1 deg). Co the thay bang cach chon lam khac (vd lam = min(lam0, ...) lien tuc 1 lan dao ham) nhung se doi API Python; chi anh huong khi dat goc dung bang goc gap san o chi nghieng ngang. De xuat: ghi 'C0, khong C1 tai a = |lambda|' vao doc va nhac DONG-3.3/4.x lam muot theo thoi gian neu dat goc di qua diem nay.",
+  "khop.rs:62 khong toi duoc alpha > pi - |lambda| (vd 160 deg khi gap san ngang 20 deg; 175 deg -> 160 deg): ngoai khoang 0-150 cua tieu chuan, nhung khuyu/goi co the can ~150-165 deg; goi phai kep goc dich neu can bao dam.",
+  "khop.rs:122-126 g0 = acos(u.w) co nhieu 1,5e-8 khi chi thang (g = 0); khong anh huong q (khop 1e-15) nhung neu noi goi dung g0 lam dieu kien so sanh thi nen dung atan2 (goc_gap_diem da dung atan2).",
+  "Chua cham: so_golden_chinh_thuc van #[ignore] cho golden chinh thuc (cho pytest Python xanh); kiem_1_2.rs da thay bang so Python hien tai 1e-15.",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong --test kiem_1_2 -- --nocapture --test-threads=1
+64 o: lech lam0/phi0 6.4e-16, g0 1.49e-8 (g0 = 0 -> acos nhieu); lech q_gap (rad) 1.43e-15; o sat bien 0e0 ... ok
+bat bien phep cung (xoay + tinh tien): 1.79e-15 rad ... ok
+goc thuc 0-150 buoc 5, ...: sai lon nhat 5.68e-14 deg ... ok
+gay can bac hai tai alpha = g0 (gap san ngang 5): delta 0,1 -> 1.756e-2, 0,01 -> 5.529e-3, 0,001 -> 1.748e-3, 1e-4 -> 5.526e-4 rad; so mu 0.500; toc do cuc bo delta=1e-4: 5.5 rad/deg
+quet gap san -30..30: toc do q lon nhat (KHONG loai dai) 0.6345 rad/deg; f 0.000e0 /deg; mau trong dai |cosa/cosl|>0,999: 9616/38400 ... ok
+gap san ngang 20, dich 175 -> dat 160.000 deg (gioi han pi - |lambda| = 160) ... ok
+test result: ok. 5 passed; 0 failed
+"""

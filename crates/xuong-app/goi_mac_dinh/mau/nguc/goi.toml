@@ -1,0 +1,17 @@
+# Màu quầng ngực. Mỗi [[mau]] là một ô (1–24 ô, theo thứ tự hiện): `ten` 1–40 ký tự, `rgb` 3 số RGB tuyến tính 0..1.
+
+[[mau]]
+ten = "Hồng nhạt"
+rgb = [0.52, 0.26, 0.22]
+
+[[mau]]
+ten = "Hồng nâu"
+rgb = [0.40, 0.17, 0.13]
+
+[[mau]]
+ten = "Nâu"
+rgb = [0.26, 0.11, 0.075]
+
+[[mau]]
+ten = "Nâu đậm"
+rgb = [0.13, 0.055, 0.04]

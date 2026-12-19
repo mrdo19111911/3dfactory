@@ -1,0 +1,41 @@
+id = "DONG-2.3"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-ik/src/chan.rs (155 dong)", "crates/xuong-dong-ik/tests/chan.rs (156)"]
+file_kiem = "crates/xuong-dong-ik/tests/kiem_2_3.rs (133 dong, cua agent kiem, giu lai; 2 dong du lieu Python)"
+chat_luong = "Tot. He doan (u, n, u x n) dung phap tuyen mat phang gap goi nen do lech the gioi khong phu thuoc roll; Result ro rang cho thieu xuong / do dai lech / NaN / huong goi xau; dat_chan_khung rieng cho bam_san; ham ngan; khong todo!/panic!/unwrap trong src."
+lenh = [
+  "python (env nhu cac muc truoc) chay TRUC TIEP _dong_chan.dat_chan tren khung_nguoi_gia (co ngon va khong Toes) F=10: dich 0,55-0,99 L, D_ban/D_ngon ngau nhien; xuat vi tri goi/co chan/ngon the gioi (doi truc) + D_ban, D_ngon (C D C^T); nhung vao tests/kiem_2_3.rs",
+  "cargo test -p xuong-dong-ik --test kiem_2_3 -- --nocapture --test-threads=1",
+  "cargo test -p xuong-dong-ik --test chan   (3/3 cua tac gia)",
+]
+
+[so_do]
+test_tac_gia = "chan 3/3"
+test_kiem = "3/3 qua (kiem_2_3)"
+t_ik_co_chan_toi_dich_mm = 4.1e-5                 # 20 muc tieu trong tam, FK loi; tieu chuan <= 0,1 mm
+lech_python_vi_tri_m = 4.8e-8                     # goi, co chan, ngon (hai khung); khung f32
+lech_do_lech_ban_ngon = 8.9e-8                    # W*R0^T cua Foot/Toes so voi D_ban/D_ngon, khong phu thuoc roll
+bao_toan_do_dai_m = 4.7e-9                        # dui/ong khi huong_goi +-TRUOC
+huong_goi = "goi chia ve phia huong_goi (TRUOC va -TRUOC) trong 8 dich"
+ngoai_tam = "dich xa 2 lan do dai chan: chan duoi thang, 0.8205 = dui + ong, huong ve dich; dich qua gan (0,05): goi gap toi da (0.0539 tu hong, dui + ong chua tinh) - huu han, dui giu dung do dai"
+ca_xau = "Err: dich NaN, so dich != so khung (0), D_ban NaN, D_ban sai so luong, huong_goi NaN, thieu LowerLeg, khung rong; huong_goi = 0 khong panic; 0 khung OK"
+file_dai_nhat = 156
+
+ly_do = "Dat: T-ik co chan <= 0,1 mm (4e-5 mm); so Python hien tai tung vi tri khop 5e-8 m va do lech ban/ngon 9e-8; do dai chan bao toan; huong goi dung; ngoai tam khong panic. Ghi chu: kiem so voi Python truc tiep (khong chi golden) nen 'lech golden dat_chan < G-golden' duoc phu theo cach doc lap."
+
+loi_chan = []
+loi_khong_chan = [
+  "dat_chan_goi voi huong_goi = 0 tra Ok (khong bao) — ket qua dung du phong (TRAI); co the nen coi la ThamSoSai.",
+  "dich qua gan (< |dui - ong|, o khung gia hai doan gan bang nhau nen gan nhu khong co gioi han duoi) goi gap tuy y; khong anh huong.",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-ik --test kiem_2_3 -- --nocapture --test-threads=1
+dat_chan: vi tri goi/co chan/ngon lech Python 4.80e-8 m; T-ik co chan->dich 4.10e-5 mm; do lech ban/ngon 8.90e-8
+do dai dui/ong bao toan: 4.74e-9 m
+dich ngoai tam (xa): |hong->co chan| = 0.8205 (dui+ong 0.8205); (gan): 0.0539
+ca xau Err: [true x8]; 0 khung OK = true
+test result: ok. 3 passed; 0 failed
+"""

@@ -1,0 +1,26 @@
+id = "VAI-2.5"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-vai   (cwd D:\\single-person-v4\\xuong; do agent chính chạy: bam_truot 5 passed, chuyen_trong_so 5 passed, do_xuyen 6 passed, gia 5 passed, nap_kho 5 passed)",
+  "cargo run --release --bin bam (crate nháp scratchpad\\kiem_dot_ke\\e; seed 0x5EED1234): 10 thanh trượt tự dựng (trường dịch chuyển trơn hướng tâm + thêm trượt dọc), 12 tổ hợp ±1 × 3 áo; kc có dấu đo bằng vét cạn f64 + winding number, không qua KcLuoi",
+]
+ly_do = "Thân dịch tối đa 36,2 mm (46,1 mm khi tần số gấp 4): |Δkc| áo–thân trung vị ≤ 0,003 mm, max 0,456 mm (áo 5 mm, áo 20 mm, ống 1 mm × 12 tổ hợp), 0 đỉnh xuyên > 1 mm ở mọi ca; Newton luôn hội tụ (0 xấp xỉ); dựng lại ở lưới gốc lệch ≤ 1,3e-7 m. Tốc độ release, 19 881 đỉnh áo × thân 20 000 tam giác: ap_bam_pt min 0,176 ms, ap_bam (gồm pháp tuyến thân) min 0,403 ms < 2 ms. Lặp từng bit: đúng."
+ghi_chu = """
+- Giới hạn (không thuộc tiêu chí): khi ép trường dịch chuyển lên 92 mm với tần số gấp 4 (không giống thanh trượt thật) ca ống 20 mm có |Δkc| max 25–38 mm và 5–23 đỉnh xuyên > 1 mm (sâu nhất 18 mm) — pháp tuyến nội suy không theo kịp uốn nhọn.
+- Không kiểm được: thanh trượt thật của thân A (chỉ thân trụ giả, thanh trượt tự dựng).
+- Luật code: bam_truot.rs 158 dòng, tests 137; hàm dài nhất giai_newton ~35 dòng; không todo!/HashMap; không che NaN (ap_bam_pt trả số đỉnh hỏng).
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: bam_truot.rs 158, tests/bam_truot.rs 137. Hàm dài nhất giai_newton ~35 dòng. Không todo!/unimplemented!/HashMap."
+
+[so_do]
+than_dich_max_mm = 36.2
+delta_kc_trung_vi_max_mm = 0.003
+delta_kc_max_mm = 0.456
+so_dinh_xuyen_hon_1mm = 0
+so_xap_xi_newton = 0
+ap_bam_pt_20k_ms = 0.176
+ap_bam_20k_ms = 0.403

@@ -1,0 +1,28 @@
+SUA-3 XONG (D1-D5, B0-N1, B0-N3). Sao luu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812b/
+D1 muon_mau.rs (buoc 2, dong "so_dung"): chi muon theo vi tri khi vat lieu thieu do dung dung MOT phan luoi; dung chung -> de nguyen, khong tinh vao so muon (bao 0/1). Khong lam tach vat lieu theo phan (giu nho).
+D2 luot.rs (KqLuot.dong_mau, dong_muon, ghep_dong_mau) + cong_cu.rs (nhan_ket_qua_cong_cu, sau doi_nguon): dong "Da lay lai mau" chi ghep vao van_ban khi doi_nguon that su chay; nhanh DA_DOI_NHAN_VAT / Huy khong co dong nay. Dong "khong co xuong" giu nhu cu.
+D3 muon_mau.rs (mac_dinh, thieu_anh): thieu = khong anh nao (mau/phap/kim_nham) VA mau_goc == [1;4].
+D4 muon_mau.rs (muon, buoc 1): bo qua ten rong; ten trung o vao hoac ra thi khong khop theo ten.
+D5 test moi: muon_mau.rs (vat_lieu_dung_chung_nhieu_phan..., ten_rong_hoac_trung..., vat_lieu_da_doi_mau_goc...), luot.rs (dong_mau_chi_hien_khi_that_su_thay_nhan_vat; doc_ra can tep that nen tach ham thuan). cong_cu_mau.rs khong sua.
+N1 shader_nong.rs chen_den: thay `//#chen X\r\n` roi `//#chen X\n` (LF byte-y-het cu); test chen_den_nhan_ca_lf_va_crlf. moc_b0.rs khong sua.
+N3 goi/shader.rs dong 2, 12: "9 tep" -> "12 tep".
+hullyeah_don (tep that): nay muon 13/13 vat lieu (truoc 14/15). Co doi: 2 vat lieu "mong" (mau 0.702,0.43,0.338) va "vai" (0.8,0.78,0.75) la mau goc cong cu tu dat, nay duoc giu thay vi bi de (D3); 13 con lai muon dung (12 theo ten + "toc" theo vi tri, ten bi loi ma hoa nen khong khop ten).
+TEST (profile thu, offline):
+xuong-ve --lib: test result: ok. 55 passed; 0 failed; 0 ignored
+xuong-ve --test moc_b0: test result: ok. 1 passed; 0 failed
+xuong-ve --test dung_lai_shader: test result: ok. 4 passed; 0 failed
+xuong-app --lib: test result: ok. 32 passed; 0 failed; 1 ignored
+xuong-app --test cong_cu: test result: ok. 8 passed; 0 failed
+xuong-app --test cong_cu_mau: test result: ok. 0 passed; 0 failed; 1 ignored
+xuong-app --test cong_cu_mau -- --ignored: test result: ok. 1 passed; 0 failed (tep mau co)
+xuong-app --test goi_luc_chay: test result: ok. 8 passed; 0 failed
+
+D3 LAN 2 (luat theo cap, muon_mau.rs: khong_anh, nen_muon, muon)
+Xac minh tep that: "mong" gui mau [0.702,0.43,0.338,1] khong anh nao; ra y het (cung mau, khong anh). "vai" gui [0.8,0.78,0.75,1] khong anh nao; ra y het. => ben gui KHONG co anh, khong mat gi: giu la dung (khong mat anh ao).
+Luat moi: ung vien = vat lieu ra dung ma khong anh nao; muon khi ben gui (da khop ten/vi tri) co anh VA mau ra con trang hoac ~ mau gui (<=1e-3/kenh); mau ra khac ca hai => giu; ben gui khong anh => giu. Cap bi giu khong tinh vao "thieu".
+Tep that hullyeah_don: muon 13/13 (15 ung vien, 2 la mong+vai bi loai vi ben gui khong anh). 13 muon: da, mat, rang, loi, luoi, long_mi, long_may, MI_* (5) theo ten; "toc" theo vi tri (ten loi ma hoa). Khong doi so voi lan 1.
+Test moi: d3_theo_cap_giu_mau_goc_ben_gui_ma_mat_anh_thi_muon (a), d3_theo_cap_cong_cu_doi_mau_goc_... (b), d3_theo_cap_ben_gui_khong_anh_... (c); D1/D4 van qua. cong_cu_mau.rs them dong in KQ2 (mong/vai).
+xuong-app --lib: test result: ok. 35 passed; 0 failed; 1 ignored
+xuong-app --test cong_cu: test result: ok. 8 passed; 0 failed
+xuong-app --test cong_cu_mau -- --ignored: test result: ok. 1 passed; 0 failed
+(luc dau xuong-chia loi bien dich cua agent khac, cho 60s thi het.)

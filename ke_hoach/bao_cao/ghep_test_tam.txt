@@ -1,0 +1,1 @@
+TAM (viec 1 xong): test 7 crate, chi 2 bai truot cu (kich_ban::gd_8_1, kiem_gd_8_1::anh_chuan). Xem tong_test.txt

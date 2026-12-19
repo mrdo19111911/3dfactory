@@ -1,0 +1,33 @@
+# Màu vải đồ lót. Mỗi [[mau]] là một ô (1–24 ô, theo thứ tự hiện): `ten` 1–40 ký tự, `rgb` 3 số RGB tuyến tính 0..1.
+
+[[mau]]
+ten = "Trắng"
+rgb = [0.80, 0.78, 0.75]
+
+[[mau]]
+ten = "Đen"
+rgb = [0.02, 0.02, 0.025]
+
+[[mau]]
+ten = "Hồng"
+rgb = [0.80, 0.30, 0.42]
+
+[[mau]]
+ten = "Đỏ"
+rgb = [0.55, 0.03, 0.05]
+
+[[mau]]
+ten = "Xanh dương"
+rgb = [0.06, 0.16, 0.55]
+
+[[mau]]
+ten = "Xanh lá"
+rgb = [0.05, 0.40, 0.18]
+
+[[mau]]
+ten = "Tím"
+rgb = [0.30, 0.10, 0.50]
+
+[[mau]]
+ten = "Be"
+rgb = [0.70, 0.52, 0.40]

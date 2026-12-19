@@ -1,0 +1,42 @@
+id = "DONG-2.2"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-ik/src/buoc.rs (130 dong)", "crates/xuong-dong-ik/tests/buoc.rs (159)"]
+file_kiem = "crates/xuong-dong-ik/tests/kiem_2_2.rs (138 dong, cua agent kiem, giu lai; 8 dong du lieu Python nhung trong file)"
+chat_luong = "Tot. Port trung thuc (cung thu tu cac mui, khoa u, Hermite, luy thua); noi_muot khong panic voi mang ngan/lech do dai (tra NaN); ban_chan_tu_mui tra Result ro rang (ThamSoSai, ThieuXuong); tang thuan f64 *_thuan; khong todo!/panic!/unwrap trong src; ham ngan."
+lenh = [
+  "md5sum bo_xuong/_dong_chan.py -> 7b29da876d6aefe534f904bf6042b44f (khop de bai)",
+  "python (env OPENBLAS_NUM_THREADS=1 PYTHONIOENCODING=utf-8 PYTHONPATH=D:/single-person-v4 SP4_GOC=D:\\single-person-v4) chay TRUC TIEP _dong_chan.noi_muot / quy_dao_buoc (3 bo tham so x 41 pha) / ban_chan_tu_mui (khung co ngon va khong Toes, F=12) roi doi truc, nhung vao tests/kiem_2_2.rs",
+  "cargo test -p xuong-dong-ik --test kiem_2_2 -- --nocapture --test-threads=1",
+  "cargo test -p xuong-dong-ik --test buoc   (5/5 cua tac gia)",
+]
+
+[so_do]
+test_tac_gia = "buoc 5/5"
+test_kiem = "5/5 qua (kiem_2_2)"
+noi_muot_lech_python = 4.3e-14
+quy_dao_buoc_lech_python = 3.4e-10                 # 3 bo tham so x 41 pha x (tien, ho, goc, bam); tieu chuan < 1e-9
+ban_chan_tu_mui_lech_python_m = 7.4e-9             # co chan; D_ban, D_ngon khop 1e-12 (khung f32)
+van_toc_diem_ti_so_voi_van_toc_dat = 2.9e-11       # m/s, mui trong [0,c), got trong [1-dap_got,1); tieu chuan 1e-6 m/s; do bang vi phan so tu tinh diem got qua Rx(goc)
+lien_tuc_va_tuan_hoan = "tien va goc lien tuc tai moi pha (1e-6); u, u+1, u-3 cung ket qua (1e-12); bam nhay 0 -> 1 o moi (dung Python; goc ngon = goc*(1-bam), goc -> 0 nen khong lo)"
+ca_xau = "noi_muot: mang 1 moc, hai mang khac do dai -> NaN; u NaN -> NaN; moc trung / khong tang dan khong panic; quy_dao_buoc: u NaN/inf, sai_buoc NaN, u rong, tham so moc dao khong panic; ban_chan_tu_mui: do dai lech/NaN/inf -> Err(ThamSoSai), thieu Foot -> Err, 0 khung -> rong"
+file_dai_nhat = 159
+
+ly_do = "Dat 2 tieu chuan: noi_muot, quy_dao_buoc, ban_chan_tu_mui lech Python hien tai < 1e-9 (4e-14, 3.4e-10, 7.4e-9 m do khung f32 voi co chan <= 2e-6 chap nhan); van toc mui/got trong pha cham = van toc dat +-1e-6 m/s (3e-11). Ca xau khong panic."
+
+loi_chan = []
+loi_khong_chan = [
+  "buoc.rs noi_muot: moc trung nhau / khong tang dan khong bi tu choi (ket qua so hoc khong y nghia, vd moc trung -> 2 thay vi NaN); phu hop Python, khong panic.",
+  "quy_dao_buoc voi tham so dao (ti_le_cham > 1 - dap_got) tra so huu han khong y nghia thay vi loi — khong kiem tra tien dieu kien.",
+  "quy_dao_buoc_bam_nhay: bam khong lien tuc o moi chu ky (0 -> 1); chi lo neu noi goi dung bam rieng (xem lien_tuc_va_tuan_hoan).",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-ik --test kiem_2_2 -- --nocapture --test-threads=1
+noi_muot lech Python 4.26e-14
+quy_dao_buoc (3 bo tham so x 41 pha x 4 kenh) lech Python 3.41e-10
+ban_chan_tu_mui (2 khung) co chan lech Python 7.45e-9 m
+van toc diem ti - van toc dat: sai lon nhat 2.87e-11 m/s
+test result: ok. 5 passed; 0 failed
+"""

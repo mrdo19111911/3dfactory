@@ -1,0 +1,308 @@
+id = "DA-4.2"
+vong = 5
+ket_luan = "truot"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng biên bản CUỐI (không phải tác giả)"
+chat_luong = "dat"
+bo_theo_loi_nguoi_dung = "2026-12-12 (qua phiên điều phối): \"chấp nhận Da ở mức hiện tại, ghi ba mục là \"bỏ\" hoặc \"đạt có ghi chú\", kèm danh sách từng ô trượt và lý do\". Ghi 'BỎ' (không phải 'đạt'): ket_luan giữ đúng số đo."
+ket_luan_chi_tiet = '''TRƯỢT tiêu chí DA-4.2 (tư thế mẫu đạt cổng P): hình sửa mặc định (nep/ke/va_cham = None) trên bảng mức A: A+hs P 33/67, nắm tay 2/30, GOC_GON+hs P 49/67, nắm tay 18/30, trên DE_XUAT_19 P 49/67, nắm tay 18/30 (P /67, nắm tay /30); bật nep: A+hs+nep CHƯA đo trên bảng mức A (nặng ~5 phút/tổ hợp, chạy không kịp lúc ghi); số cũ trên bảng CŨ của tác giả: nep đưa háng 90° T/P đạt ô, P 33 → 35, GOC_GON+hs+nep CHƯA đo trên bảng mức A (nặng ~5 phút/tổ hợp, chạy không kịp lúc ghi); số cũ trên bảng CŨ của tác giả: nep đưa háng 90° T/P đạt ô, P 33 → 35. Nghĩa là hình sửa chỉ nhích 0–2 ô so với không hình sửa (mặc định 32, GOC_GON 48). BỎ theo quyết định người dùng. Các vế còn lại của tiêu chí (lệch đích ≤ 0,1 mm, ≤ 8 hình/khớp) không đo lại vòng này, giữ kết quả vòng trước. Hình sửa tắt trùng bit — xem TEST TẮT-BIT.
+
+BẢNG TỔ HỢP, cổng hiện tại (bảng ngưỡng P MỨC A, thước: vai 150 theo tâm cha + gốc nhẫn vùng kề 0,5, gốc trỏ thước cũ; LBS; k = 6; Antonia). [TỰ ĐO `kiem_dot14::k7_bang` + `xuong-hinh-sua/tests/kiem_vong_cuoi.rs`]
+Không hình sửa (P cũ→mới /67 · nắm tay P /30 · N /67):
+ A mặc định (#14+#18+#16): 32→32 · 2 · 67
+ B = A + ngón GOC_GON: 48→48 · 18 · 37
+ C = B + DE_XUAT_CAI: 49→50 · 20 · 39
+ D = A + DE_XUAT_CO: 33→33 · 2 · 65
+ E = B + CO: 49→49 · 18 · 35
+ F = GOC_GON + DE_XUAT_CAI + DE_XUAT_CO ("tốt nhất không hình sửa"): 50→51 /67 = 76.12 % · 20 /30 · N 37/67.
+Có hình sửa `xuong-hinh-sua` (mặc định `CauHinhDich`, nep/va_cham = None; "nep BẬT" = `nep: Some(CauHinhNep::default())`): P /67 · nắm tay /30:
+ C(hs) = A + hình sửa: P 33/67, nắm tay 2/30; F(hs) = A + GOC_GON + hình sửa: P 49/67, nắm tay 18/30; G = F trên DE_XUAT_19: P 49/67, nắm tay 18/30; C + nep BẬT: CHƯA đo trên bảng mức A (nặng ~5 phút/tổ hợp, chạy không kịp lúc ghi); số cũ trên bảng CŨ của tác giả: nep đưa háng 90° T/P đạt ô, P 33 → 35; F + nep BẬT: CHƯA đo trên bảng mức A (nặng ~5 phút/tổ hợp, chạy không kịp lúc ghi); số cũ trên bảng CŨ của tác giả: nep đưa háng 90° T/P đạt ô, P 33 → 35.
+(Ghi: bản "F" của biên bản vòng trước = GOC_GON + hình sửa; ở đây F không hình sửa = GOC_GON+CAI+CO. Tên hình sửa ghi riêng ở trên.)
+Toàn cục P luôn trượt `lech_trai_phai_mm` (2,609 mm, nách không đối xứng); toàn cục N đạt.
+Tiêu chuẩn: DA-2.10 = cả 30 ô nắm tay đạt; DA-4.2 = tư thế mẫu đạt cổng P (cả 67 ô, theo `02_da.md`); DA-5.2 = cổng P ≥ 90 % ô = 61/67 (lấy theo `ke_hoach/02_da.md` và code `DICH = 61`). Số thật tốt nhất không hình sửa 51/67 (thiếu 10 tới 61); mặc định 32/67 (thiếu 29).
+
+DANH SÁCH TỪNG Ô TRƯỢT MỨC P (giá trị vs ngưỡng).
+(b) TỐT NHẤT KHÔNG HÌNH SỬA F = GOC_GON+CAI+CO, 16 ô trượt:
+ - hang_90/thigh.L: lat 47>20, xuyen 91>30, bep05 97>60
+ - hang_90/thigh.R: lat 49>20, xuyen 83>30, bep05 102>60
+ - vai_150/upper_arm.L: bep05 63>37, canh_max 4.193>3.000, canh_min 0.297<0.430
+ - vai_150/upper_arm.R: bep05 53>37, canh_min 0.307<0.430
+ - ngoi_xom/thigh.L: lat 105>20, xuyen 227>30, bep05 129>60
+ - ngoi_xom/thigh.R: lat 108>20, xuyen 231>30, bep05 134>60
+ - nam_tay/f_index.01.L: lat 5>4, loi 12.57>2.00
+ - nam_tay/f_middle.01.L: v_min 0.8496<0.9300, lat 5>4
+ - nam_tay/f_ring.01.L: v_min 0.9066<0.9300, lat 5>4
+ - nam_tay/f_pinky.01.L: v_min 0.9031<0.9300, lat 5>4, loi 2.92>2.00
+ - nam_tay/thumb.02.L: loi 7.66>4.00
+ - nam_tay/f_index.01.R: lat 9>4, loi 12.57>2.00
+ - nam_tay/f_middle.01.R: v_min 0.8461<0.9300, lat 9>4
+ - nam_tay/f_ring.01.R: v_min 0.8903<0.9300, lat 9>4
+ - nam_tay/f_pinky.01.R: v_min 0.8859<0.9300, lat 9>4, loi 2.92>2.00
+ - nam_tay/thumb.02.R: loi 7.66>4.00
+(a) MẶC ĐỊNH A, 35 ô trượt (chỉ khác F ở chỗ ngón nắm tay chưa có xương GOC_GON; 7 ô ngoài nắm tay trùng F trừ co_ngua_40/neck v_min 0,9602 < 0,97 mà DE_XUAT_CO sửa):
+ - hang_90/thigh.L: lat 47>20, xuyen 91>30, bep05 97>60
+ - hang_90/thigh.R: lat 49>20, xuyen 83>30, bep05 102>60
+ - vai_150/upper_arm.L: bep05 66>37, canh_max 4.193>3.000, canh_min 0.297<0.430
+ - vai_150/upper_arm.R: bep05 55>37, canh_min 0.307<0.430
+ - co_ngua_40/neck: v_min 0.9602<0.9700
+ - ngoi_xom/thigh.L: lat 105>20, xuyen 227>30, bep05 129>60
+ - ngoi_xom/thigh.R: lat 108>20, xuyen 231>30, bep05 134>60
+ - nam_tay/f_index.01.L: lat 70>4, loi 13.34>2.00
+ - nam_tay/f_index.02.L: v_min 0.4893<0.9300, lat 10>0
+ - nam_tay/f_index.03.L: v_min 0.7481<0.9300
+ - nam_tay/f_middle.01.L: v_min 0.8124<0.9300, lat 70>4
+ - nam_tay/f_middle.02.L: v_min 0.5539<0.9300, lat 22>0
+ - nam_tay/f_middle.03.L: v_min 0.7480<0.9300
+ - nam_tay/f_ring.01.L: v_min 0.7072<0.9300, lat 70>4
+ - nam_tay/f_ring.02.L: v_min 0.6050<0.9300, lat 16>0
+ - nam_tay/f_ring.03.L: v_min 0.7580<0.9300
+ - nam_tay/f_pinky.01.L: v_min 0.7660<0.9300, lat 59>4
+ - nam_tay/f_pinky.02.L: v_min 0.6499<0.9300, lat 14>0
+ - nam_tay/f_pinky.03.L: v_min 0.7391<0.9300
+ - nam_tay/thumb.02.L: loi 7.32>4.00
+ - nam_tay/thumb.03.L: v_min 0.8223<0.9300
+ - nam_tay/f_index.01.R: lat 76>4, loi 13.34>2.00
+ - nam_tay/f_index.02.R: v_min 0.4882<0.9300, lat 15>0
+ - nam_tay/f_index.03.R: v_min 0.7477<0.9300
+ - nam_tay/f_middle.01.R: v_min 0.8177<0.9300, lat 76>4
+ - nam_tay/f_middle.02.R: v_min 0.5537<0.9300, lat 22>0
+ - nam_tay/f_middle.03.R: v_min 0.7495<0.9300
+ - nam_tay/f_ring.01.R: v_min 0.7067<0.9300, lat 76>4
+ - nam_tay/f_ring.02.R: v_min 0.6068<0.9300, lat 15>0
+ - nam_tay/f_ring.03.R: v_min 0.7578<0.9300
+ - nam_tay/f_pinky.01.R: v_min 0.7691<0.9300, lat 60>4
+ - nam_tay/f_pinky.02.R: v_min 0.6458<0.9300, lat 15>0
+ - nam_tay/f_pinky.03.R: v_min 0.7387<0.9300
+ - nam_tay/thumb.02.R: loi 7.32>4.00
+ - nam_tay/thumb.03.R: v_min 0.8217<0.9300
+
+PHÂN LOẠI LÝ DO (tự soát bằng số; "lỗi app" = app có thể sửa nhưng chưa giải; "giới hạn hình học" = LBS + xương phụ không với tới; "thước đo" = chỉ số/ngưỡng đo không phản ánh đúng hoặc không có căn cứ):
+ - háng 90° ×2 (thigh L/R: lật 47/49 > 20, xuyên 91/83 > 30, bẹp 97/102 > 60): LỖI APP chưa giải. LBS + xương phụ không gập nổi nếp bẹn; hình sửa `nep` đạt ô (lật→0, xuyên→0, bẹp 56/50) nhưng làm bụng dưới lún ~35 mm nên GIỮ TẮT.
+ - ngồi xổm ×2 (thigh L/R: lật 105/108 > 20, xuyên 227/231 > 30, bẹp 129/134 > 60): GIỚI HẠN ĐÃ BIẾT. 112/129 tam giác bẹp nằm ở nếp bẹn; mốc tham chiếu chỉ giảm bẹp bằng phồng 50 mm; hướng mở "đo xuyên theo độ sâu" chưa làm. (Một phần THƯỚC ĐO: xuyên ≤ 30 ⇔ bẹp ≤ 60 loại trừ nhau.)
+ - vai 150° ×2 (upper_arm L: bẹp 63 > 37, cạnh max 4,193 > 3, cạnh min 0,297 < 0,43; R: bẹp 53 > 37, cạnh min 0,307 < 0,43): LỖI APP chưa giải (bẹp/cạnh; DE_XUAT_19 không đủ). Ghi: không mốc tham chiếu nào đạt trọn ô (mốc tốt nhất cạnh min 0,334, bẹp 40) nên ngưỡng 0,43/37 cũng thiếu căn cứ.
+ - gốc 4 ngón dài ×8 (f_index/middle/ring/pinky .01 T/P: lật 5–9 > 4; V 0,85–0,91 < 0,93; lồi trỏ 12,57 > 2, út 2,92 > 2): GIỚI HẠN HÌNH HỌC của LBS ở tư thế nắm; không mốc tham chiếu nào đạt trọn ô, trọng số app ≡ rig gốc. Riêng lồi gốc trỏ 12,57: một phần THƯỚC ĐO (da kẽ cái–trỏ tính là lồi; thước gốc trỏ vùng kề đã thử 0,1 rồi RÚT).
+ - thumb.02 ×2 (lồi 7,66 > 4): LỖI APP / giới hạn: hình sửa "kẽ" không đạt vì da kẽ phải giãn ×5,8.
+ - (chỉ ở A, không phải F) 28 ô nắm tay: do chưa bật GOC_GON — bật là hết 18 ô; co_ngua_40/neck: DE_XUAT_CO sửa.
+
+ỨNG VIÊN ĐANG TẮT và vì sao (theo code: `them_mac_dinh` = #14 + #18 + #16, ngón TẮT; GOC_GON/DE_XUAT_CAI/DE_XUAT_CO là cấu hình tuỳ chọn, KHÔNG mặc định):
+ - `ngon::ke2/ke3` (GOC_KE2…): gỡ lật nhưng 12 chỉ số tệ > 5 %, không thêm ô P.
+ - `DE_XUAT_CAI`: +1 ô P (thumb.01.R: 49 → 50 khi so bảng cũ→mới) nhưng N còn 39/67 (mặc định 67; f_ring.01 T/P trượt `loi` ở N, nền 1,50 × 1,05) và tư thế nắm tay cũ mất 2 ô — giữ tắt. GOC_GON cũng là cấu hình tuỳ chọn (N 37/67), không mặc định.
+ - `DE_XUAT_19`: không thêm ô; V thân 0,01192 > trần riêng 0,01099 ⇒ N toàn cục trượt.
+ - `DE_XUAT_20`: bẹp ngồi xổm 129/134 → 99/109 nhưng N 67 → 63, P không đổi (32 → 32) — vẫn trượt.
+ - `DE_XUAT_GOC` (trên GOC_GON): P 48 = 48, N 37.
+ - `DE_XUAT_CO`: ĐỦ để đề nghị bật (P +1: neck ngửa V 0,9602 → 0,9995; ngoài mẫu 0/66 tệ hơn), NHƯNG chờ nền N riêng cho 2 chỉ số lồi cổ (neck ngửa 3,30 → 3,62 mm, xoay ~0 → 0,3 mm; N 67 → 65) — CHƯA bật.
+ - hình sửa `nep`: háng 90° đạt ô nhưng bụng dưới lún 35 mm; 4 cách dời da thân đều không đạt (SO_SANH_HINH_SUA 8d, 8e).
+ - hình sửa `ke` (nguồn kẽ cái–trỏ): không đạt, da kẽ giãn ×5,8 (mục 9).
+ - hình sửa `va_cham`: không bật được (đánh đổi V thân/ngoài mẫu).
+ - cờ `lat_mot_o` / `dem_mot_o` (đếm một lần): không ô nào đổi trạng thái, GIỮ TẮT.
+
+NGƯỠNG ĐÃ ĐỔI (22 ô mức A, `src/nguong/ap_a.rs` so `bang_p_cu_2026-12-12.rs.txt`/`bang_p.rs`): nắm tay gốc 4 ngón (8 ô) lật 0 → ≤ 4; thumb.01 (2 ô) lật 0 → ≤ 1; thumb.02 (2 ô) V max 1,05 → 1,25 và lồi 2 → 4 mm; khuỷu 120 cẳng tay (2) lật 5 → 2, xuyên 10 → 4; khuỷu 140 cẳng tay (2) lật 10 → 2, xuyên 20 → 4; vai 90 cánh tay (2) lật không xét → ≤ 0; vai 150 cánh tay (2) lật → ≤ 0; gối 120 cẳng chân (2) xuyên → ≤ 2, lồi ≤ 7 mm, lõm ≥ −4 mm. Tổng 22 ô.
+ĐÃ CÂN NHẮC VÀ BÁC: mức B (đếm ngoài "dải nếp": dải = 29 % vùng đùi, vùng mù cho lỗi thật), A1 (bẹp ngồi xổm ≤ 165: không đổi ô nào), A2 (vai 150 bẹp ≤ 45 lỏng gấp đôi mốc), DQS.
+THAY ĐỔI THƯỚC: vai 150 đo theo tâm cha; gốc nhẫn dùng vùng kề 0,5; gốc trỏ đã thử ngưỡng kề 0,1 rồi RÚT (34 % diện tích ô thành vùng mù; số đo kẽ `loi_ke_mm` bắt 0/270 ở phồng 3 mm) — gốc trỏ về thước cũ.
+HẠN CHẾ THƯỚC LỒI: đo theo bán kính nên gần mù với phồng < 5–10 mm, dời tiếp tuyến và mảng nhỏ; gối phồng/lõm chỉ bắt 1–3/8; vai 150 chỉ bắt 27–39 % phồng cục bộ 3–5 mm. Đề xuất ngưỡng lồi/lõm háng/ngồi xổm/vai 150 + số đo lệch pháp tuyến (`da_nguong_loi_de_xuat.md`, kiểm `da_nguong_loi_kiem.md`: lớp (i) tác dụng 0 vì ô đã trượt chỉ số khác; lớp (ii) cần sửa bất đối xứng) chỉ là HƯỚNG MỞ, chưa đổi cổng.
+
+TEST TẮT-BIT HÌNH SỬA (MỚI, `crates/xuong-hinh-sua/tests/kiem_tat_bit.rs`, chạy `--release --include-ignored`, 2 passed, 860 s): (1) `ke = None` (`boc(.., None, ..)`) trùng TỪNG BIT LBS ở cả 17 tư thế chuẩn, cả không và có GOC_GON; (2) `nep = None` `==` (KetQuaDich, mọi đích/mẫu/lựa chọn) bản bật `nep` với `cac_muc` rỗng (không sinh nguồn); `va_cham = None` `==` bản bật `va_cham` với `so_vong = 0` (không đỉnh dời ⇒ không thêm "vc"); cờ tắt: không lựa chọn nào có cách "nep*"/"vc*" (19 mẫu, 5 lựa chọn).'''
+tong_ket = '''Tiêu chuẩn mục: tư thế mẫu đạt cổng P (cả 67 ô); áp lại lệch đích ≤ 0,1 mm; ≤ 8 hình/khớp. Số đo: mặc định P 32/67, nắm tay 2/30; tốt nhất không hình sửa (GOC_GON+CAI+CO) P 51/67, nắm tay 20/30, N 37/67; có hình sửa C(hs) P 33/67, nắm tay 2/30, F(hs) P 49/67, nắm tay 18/30, G P 49/67, nắm tay 18/30, C+nep CHƯA đo trên bảng mức A (nặng ~5 phút/tổ hợp, chạy không kịp lúc ghi); số cũ trên bảng CŨ của tác giả: nep đưa háng 90° T/P đạt ô, P 33 → 35, F+nep CHƯA đo trên bảng mức A (nặng ~5 phút/tổ hợp, chạy không kịp lúc ghi); số cũ trên bảng CŨ của tác giả: nep đưa háng 90° T/P đạt ô, P 33 → 35 (P, nắm tay).
+NGUỒN SỐ: [TỰ ĐO vòng này] mọi số P/nắm tay/N của A–F và danh sách ô trượt (k7_bang), C(hs)/F(hs)/G (kiem_vong_cuoi), 2 test tắt-bit; [DẪN người kiểm đợt 14, `da_kiem_dot14_cong.md`] phá thử ngưỡng mức A, khảo sát gốc trỏ, số ngoài mẫu DE_XUAT_CO, DE_XUAT_20/GOC; [DẪN tác giả] nep (bụng lún 35 mm), kẽ ×5,8, số cũ bảng CŨ. CHƯA CHẠY (điều phối cấm cargo mới): hai tổ hợp C+nep, F+nep của `kiem_vong_cuoi::bang_to_hop_cuoi` (tiến trình bị dừng sau tổ hợp G; vc_hs.txt chỉ có C, F, G — cần chạy lại `cargo test -p xuong-hinh-sua --release --test kiem_vong_cuoi -- --ignored --nocapture --test-threads=1`) và `bien_ban_that` sau bản cuối (đã xanh 3/3 trên bản ghi trước). TEST ĐÃ CHẠY vòng này [TỰ ĐO]: `kiem_dot14::k7_bang` xanh (cổng, 6 cấu hình A–F); `kiem_vong_cuoi::bang_to_hop_cuoi` xanh; `kiem_tat_bit` 2 passed; `xuong-kiem --test bien_ban_that` xem dòng test_bien_ban dưới. Hiện trạng test đỏ cũ [theo agent dọn test 2026-12-12, KHÔNG tự đo]: `kiem_nam_tay` đã biên dịch lại, 3/3 xanh; `kiem_lat_mot_o` còn 2 test #[ignore] (luật A đã thay bằng luật D) + test mới `d2_tat_bang_duong_cu` xanh; `kiem_dem_mot_o` 5/5 xanh ở lần chạy gần nhất (kể cả `f_o_doi_trang_thai`).'''
+lenh = [
+  "cargo test -p xuong-do-da --release --test kiem_dot14 -- --include-ignored --nocapture --test-threads=1 k7_bang   (K_CH=A,B,C,D,E,F; 18,7 s)",
+  "cargo test -p xuong-hinh-sua --release --test kiem_vong_cuoi -- --ignored --nocapture --test-threads=1   (mới: C, F, G, C+nep, F+nep trên bảng mức A)",
+  "cargo test -p xuong-hinh-sua --release --test kiem_tat_bit -- --include-ignored --nocapture --test-threads=1   (mới: 2 passed, 860 s)",
+  "cargo test -p xuong-kiem --release --test bien_ban_that",
+]
+loi_chan = [
+  "Còn thiếu so với tiêu chuẩn mục (xem tong_ket); người dùng quyết chấp nhận Da ở mức hiện tại — mục ghi BỎ, không phải đạt.",
+]
+loi_nen_sua_khong_chan = [
+  "Nút thắt còn lại là lỗi app chưa giải: nếp bẹn háng 90° (nep đạt ô nhưng bụng lún 35 mm), vai 150° bẹp/cạnh; GIỚI HẠN HÌNH HỌC: ngồi xổm (112/129 tam giác bẹp ở nếp bẹn), gốc 4 ngón nắm (V 0,85–0,91); thumb.02 lồi 7,66.",
+  "DE_XUAT_CO đủ để đề nghị bật, chờ nền N riêng cho 2 chỉ số lồi cổ.",
+  "Hướng mở (chưa làm): đo xuyên theo độ sâu (ngồi xổm); ngưỡng lồi/lõm + lệch pháp tuyến bất đối xứng; độ gồ Laplace cho da kẽ cái–trỏ.",
+  "Chạy lại kiem_vong_cuoi để có C+nep, F+nep trên bảng mức A.",
+]
+
+[vong_5.bang_to_hop]
+A_mac_dinh = [32, 2, 67]
+B_goc_gon = [48, 18, 37]
+C_goc_gon_cai = [50, 20, 39]
+D_mac_dinh_co = [33, 2, 65]
+E_goc_gon_co = [49, 18, 35]
+F_goc_gon_cai_co_tot_nhat_khong_hinh_sua = [51, 20, 37]
+cong_61_tren_67 = 61
+bang_nguong_p = "moi (muc A, 22 o)"
+ghi_chu = "mỗi mảng = [P /67, nắm tay P /30, N /67]"
+bien_ban_that = "bien_ban_that (xuong-kiem) chạy sau khi ghi: xem báo cáo của người kiểm"
+
+[vong_4]
+id = "DA-4.2"
+vong = 4
+ket_luan = "truot"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập lượt cuối đợt 13 + ghi biên bản (không phải tác giả)"
+chat_luong = "dat"
+ket_luan_chi_tiet = '''TRƯỢT tiêu chí mục (`02_da.md`: 'tư thế mẫu đạt cổng P'): hình sửa trên cổng MỚI chỉ nâng P 32 → 33 (C) và 48 → 49 (F) [TỰ ĐO `da_5_2_v6`], còn xa đích 61/67. Hình sửa mặc định (`CauHinhDich::default()`, `nep`/`va_cham` = None) dựng lại trên từng nhân vật đã cắt k. co_ngua_40/neck: trượt (V 0,960) ở A/E, ĐẠT ở C/F — đóng góp thật của hình sửa. 4 ô da chạm da (háng 90°, ngồi xổm đùi L/R) VẪN trượt ở mọi tổ hợp.
+PHÂN BIỆT NGUỒN SỐ: [TỰ ĐO] = tôi tự chạy lệnh ở mục "lenh" trên cây nguồn nói trên; [TÁC GIẢ] = trích từ `da_nen_v6.md`, `SO_SANH_*.md`, `da_nguong_*.md` (tôi không chạy lại).
+TRẠNG THÁI CỔNG (điều phối quyết, người dùng uỷ quyền "bạn quyết cho tôi", 2026-12-12): tư thế `nam_tay` MỚI (ngón cái không xuyên xương; điểm "trung vị + p75": hở capsule +4,73 / ×1,15 +2,51 / p75 +0,11 mm; kém kín hơn điểm PROP của người kiểm 3,7 mm — đánh đổi do miền chọn vì không xuyên với cả hai bộ bán kính và da không xuyên); tư thế `vai_150` MỚI đúng `xuong_don.rs` (đòn nâng 13,50°, lăn 2,55°); xương phụ mặc định = #14 + DE_XUAT_18 + cờ #16 (`them_mac_dinh`); nền N v6; nền |V thân−1| riêng cho vai_150 = 0,010467 (trần 0,011), 16 tư thế còn lại 0,004634; đếm một lần (`lat_mot_o`, `dem_mot_o`) GIỮ TẮT; NGƯỠNG MỨC P KHÔNG ĐỔI trong các số dưới (đích 61/67). Mọi golden cũ giữ nguyên, bản trước sao `_v6a/_v6b/_v6c`.
+BẢNG NGƯỠNG P CỦA CÁC SỐ TRONG BIÊN BẢN NÀY = BẢNG CŨ (`nguong/bang_p.rs` nguyên trạng, bản sao `bang_p_cu_2026-12-12.rs.txt`), đo trước khi agent khác áp ngưỡng mức A ngày 2026-12-12 (điều phối: mô phỏng 0 ô đổi trạng thái ở app 32/48/49). Không trộn hai bảng.
+LƯU Ý TRẠNG THÁI NGUỒN: toàn bộ số "TỰ ĐO" dưới đây đo trên cây nguồn đợt 13 (nền v6c) trước ~21:14 ngày 2026-12-12. Sau đó agent khác (đợt 14) sửa `cong/vung_ke.rs` (vùng đo lồi loại chuỗi kề, ô f_ring.01), `cong/tam_cha.rs`, `nen_o.rs`, `nen_o_k6_v6.rs`, golden `nen_tong_k6_v6.json` (21:18–21:25). Chạy lại `kiem_doi_cong3` SAU thay đổi đó thì `pham_vi::chi_hai_o_vai_150_khac_thuoc_cu_va_chi_loi_lom` ĐỎ (nay còn thêm ô nam_tay/f_ring.01 L/R khác thước cũ) — kỳ vọng của test đã cũ so với đợt 14, không phải lỗi đợt 13 (cùng test XANH 6/6 khi chạy trước thay đổi). Số đợt 13 dưới đây KHÔNG tính thay đổi đợt 14.
+NGUỒN `nep` (uốn góc giữ bán kính; `SO_SANH_HINH_SUA.md` mục 8–8c, [TÁC GIẢ]) — KHÔNG BẬT: cổng mới P LBS 32, tắt 33, bật nep 35 (2 ô háng 90° đạt: lật 47/49 → 0, xuyên 91/83 → 0, bẹp 97/102 → 56/50); ngoài mẫu 50 ô: đạt 41 → 42 nhưng 1 ô TỆ ĐI (ngồi xổm nửa, đùi: cạnh min 0,19 → 0,12); |V thân−1| 0,0096 → 0,0175 — vượt ngưỡng N 0,00487 ngay cả khi tắt (0,0105; nay được nền riêng vai_150 0,010467 cho phép ở mặc định) nên toàn cục N trượt khi bật; chặn nep theo N ⇒ không ứng viên nào qua ⇒ P 33 (= tắt), chặn theo P (0,02) ⇒ P 35. Dựng 95 → 149 s. Ngồi xổm đùi: cận dưới bẹp ≥ ~101 khi giữ bán kính (> 60), phồng ≤ 6 mm không cứu. Cờ `va_cham`: bật = tắt từng bit (vòng 3). Cờ tắt = đường cũ.
+KIỂM TẮT [TỰ ĐO]: kiem_dot13 — mọi ứng viên xương/cờ cổng chưa bật khi tắt trùng bit đường mặc định (xem trên). `xuong-hinh-sua --release`: 10 passed; tắt/bật hình sửa trong cổng: `antonia.rs::cong_p_tat_bat_hinh_sua` xanh trong cùng lượt thường.
+ỨNG VIÊN KHÔNG BẬT (mặc định tắt) và vì sao [lý do trích TÁC GIẢ, số "TỰ ĐO" ghi kèm]:
+ - `CauHinhNgon2::GOC_KE2`: gỡ lật 6/10 → 2/4 nhưng 12 chỉ số tệ > 5 % (`SO_SANH_PHU.md`).
+ - `DE_XUAT_CAI` (ngón cái): thêm 1 ô (E 48 → 49 P, N 37 → 41 [TỰ ĐO]), nhưng tư thế nắm tay CŨ mất 2 ô (thumb.02 đạt → trượt, 50 → 48) và 30 (ô, chỉ số) tệ > 5 %; thumb.02 V 1,21 vẫn > 1,05 và lồi f_index.01 12,6 mm.
+ - nguồn `nep` của hình sửa: 2 ô háng 90° đạt P (33 → 35) nhưng 1 ô ngoài mẫu tệ (ngồi xổm nửa, đùi cạnh min 0,19 → 0,12) và V thân 0,0175 vượt ngưỡng N (chặn theo N: P về 33).
+ - `DE_XUAT_19`: không thêm ô [TỰ ĐO: E19 48 = E 48; G 49 = F 49]; V thân 0,01192 vượt trần riêng 0,01099 ⇒ cổng N toàn cục trượt [TỰ ĐO]; vai_150/upper_arm.R trượt v_max ở N.
+ - đếm một lần (`lat_mot_o`/`dem_mot_o`): giảm Σ lỗi (P Σ lật 995 → 455…) nhưng KHÔNG ô nào đổi trạng thái; các số N cũ (N 46) đo trên nền v5 — bật thì phải đo lại toàn bộ nền N. GIỮ TẮT, dừng. [TỰ ĐO: `CauHinhCong::default()` lat_mot_o = dem_mot_o = false.]
+ - cờ va chạm (`va_cham`): bật = tắt từng bit (DA-4.2 vòng 3).
+ TẮT TRÙNG BIT [TỰ ĐO, kiem_dot13]: nhân vật qua mọi đường tắt (DE_XUAT_19 `tat(MAC_DINH)`, ngon2 mặc định, ngon3/ke3 mặc định, ngon_cai mặc định) `==` `them_mac_dinh` (đối chứng sống: DE_XUAT_19 bật cho nhân vật KHÁC nên cờ không chết); cổng P trên nhân vật ấy `==` và chuỗi Debug trùng chữ số với đường mặc định (32/67 cả hai). Test tắt-bit của xuong-phu (ngon_cai, uc_don_19, ngon_ke2 gồm ke3) xanh. Hình sửa `nep`/`va_cham` = None mặc định (`CauHinhDich::default`, đọc dich.rs:66–67; thu.rs `map_or_else` ⇒ rỗng): chưa có test so từng bit ở crate này (xuong-hinh-sua không là dev-dependency của xuong-do-da); dựa vào test của tác giả và da_5_2_v6 (C 33 trùng đường LBS+hình sửa cũ).
+VIỆC RÀ NGƯỠNG MỨC P ĐANG CHỜ ĐIỀU PHỐI QUYẾT: `ke_hoach/bao_cao/da_nguong_nguon.md` (không ngưỡng P nào đặt từ phân bố đo; 18 ô trượt phần lớn do ngưỡng không căn cứ + vật lý) và `da_nguong_moc.md` (39/67 ô không mốc nào đạt; 2 ô mốc đạt mà app trượt). Điều phối ghi nhận có agent khác đang áp "mức A" vào bang_p.rs; các số ở đây theo bảng CŨ.
+ẢNH chờ người dùng duyệt (không ai tự duyệt): `kiem/anh_moi/cho_duyet/da_nen_v6/` (khuyu_140, nam_tay, ngoi_xom_goi, vai_150, vai_90: .png + _truoc/_sau.obj).
+KẾT LUẬN: hình sửa vẫn không đạt tiêu chí mục (33/67 một mình, 49/67 cùng GOC_GON); nguồn `nep` và `va_cham` đều KHÔNG bật (mặc định tắt, trùng bit) vì đánh đổi (V thân, ô ngoài mẫu tệ); không có lỗi nối dây mới.'''
+tong_ket = '''[TỰ ĐO, cây nguồn đợt 13] cargo test -p xuong-phu --release: rc 0 (mọi file test xanh). -p xuong-da --release: rc 0. -p xuong-do-da --release, từng --test (72 target, trừ nguong_de_xuat của agent khác): 70 target rc 0; 2 target đỏ ĐÃ BIẾT: kiem_lat_mot_o (1 passed, 2 failed — đỏ từ trước) và kiem_nam_tay (không biên dịch: E0599 `luoi` của `Tay`, E0609 `Cham`.0/.1). `-- --ignored` thật sự chạy test: cong_da_99 2 passed (nam_tay_o_p_thieu 11, ty_le_o_p 47,76), chot_da 2, nen_cong 2, cong 1, ba_dang 3, nam_tay_cai_cong 1 (+ chạy thường 2), tam_cha 2 (+3 thường); vai_150_cong 2, nen_v_than_rieng 5, kiem_doi_cong 10, kiem_doi_cong3 6 (xanh trước thay đổi đợt 14; đỏ 1/6 sau), kiem_nam_tay3 6: không có test #[ignore], đã chạy thường/--include-ignored xanh. xuong-hinh-sua --release: 10 passed + da_5_2_v6 --ignored 1 passed (193 s). kiem_dot13 (mới): 4 passed + bang_p_n_tu_do (--ignored) 1 passed.'''
+lenh = [
+  "cargo test -p xuong-phu --release",
+  "cargo test -p xuong-da --release",
+  "cargo test -p xuong-do-da --release --test <từng target> (và -- --ignored cho cong_da_99 chot_da nen_cong cong ba_dang nam_tay_cai_cong tam_cha)",
+  "cargo test -p xuong-do-da --release --test kiem_doi_cong -- --include-ignored --nocapture --test-threads=1",
+  "cargo test -p xuong-do-da --release --test kiem_doi_cong3 -- --include-ignored --nocapture --test-threads=1",
+  "cargo test -p xuong-do-da --release --test kiem_nam_tay3 -- --include-ignored --nocapture --test-threads=1",
+  "cargo test -p xuong-do-da --release --test kiem_dot13 -- --include-ignored --nocapture --test-threads=1",
+  "cargo test -p xuong-hinh-sua --release",
+  "cargo test -p xuong-hinh-sua --release --test da_5_2_v6 -- --ignored --nocapture --test-threads=1",
+  "cargo test -p xuong-kiem --release --test bien_ban_that",
+]
+chat_luong_so_lieu = '''Số P (C 33, F 49) TỰ ĐO khớp tác giả. Điểm yếu: số nep/va_cham trích từ tác giả (tôi không chạy lại nep_cong/va_cham_cong nặng); kiểm tắt-bit của hình sửa chỉ dựa test có sẵn.'''
+loi_chan = [
+  "Tiêu chí mục: tư thế mẫu đạt cổng P — hình sửa 33/67 (49/67 cùng GOC_GON), 4 ô da chạm da vẫn trượt; nep chỉ đạt 2 ô háng nhưng ngoài mẫu tệ + V thân 0,0175.",
+]
+loi_nen_sua_khong_chan = [
+  "Thêm test thường so từng bit hình sửa tắt (nep/va_cham None) ở crate xuong-hinh-sua (kiem_dot13 không với tới crate này).",
+  "Háng 90°: nep đạt ô nhưng V thân > ngưỡng N; cần luật giữ thể tích hoặc quyết lại ngưỡng V thân cấp N cho ô háng.",
+  "Ngồi xổm đùi: xuyên 227–231 cặp, bẹp 129–134 — cận dưới bẹp ≥ 101 khi xuyên 0 ⇒ ngưỡng mâu thuẫn (da_nguong_nguon.md 2.3).",
+]
+
+[vong_3]
+id = "DA-4.2"
+vong = 3
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 12 + đo (không phải tác giả)"
+ket_luan_chi_tiet = '''TRƯỢT tiêu chí mục (`02_da.md`: 'tư thế mẫu đạt cổng P'): hình sửa vẫn 24 → 28/67 (41,79 %), và đích có va chạm (nguồn 'vc', cờ `CauHinhDich::va_cham`, đợt 12) KHÔNG đổi gì: bật = tắt TỪNG BIT. Chữ cổng, ngưỡng, cách chấm giữ nguyên. Tự chạy lại, số tác giả ĐÚNG.
+1) NỐI DÂY ĐÚNG: cờ `va_cham: Option<CauHinhVaCham>` (mặc định None) → `thu::mot_tu_the` → `nguon_va_cham` (giải trên lưới LBS + phụ, mặt nạ = hợp mặt nạ mềm mọi ô của tư thế) → `giai_va_cham` → thêm nguồn 'vc' (× mượt × thổi) vào `ung_vien`, vẫn qua cổng không-làm-xấu (`cham::te_hon`). Cờ None: `mot_tu_the` không gọi bộ giải, `nguon` không đổi (đọc code; trùng đường cũ).
+2) 'VC' CÓ ĐƯỢC SINH RA KHÔNG: chỉ ở 1/17 tư thế. Tư thế mẫu có cặp xuyên 'khác mảng': háng 90 (80 → 10 cặp, 2 vòng, 306 đỉnh dời, lệch max 10,43 mm → ĐƯỢC SINH); ngồi xổm (697 → 697, 2 vòng, 0 đỉnh dời → KHÔNG sinh: bộ giải phân kỳ/không cải thiện nên trả lưới gốc); nắm tay (1434 → 1434, 5 vòng, 0 dời → không sinh); 14 tư thế còn lại 0 cặp. Háng 90: thử lại ĐÚNG 8 biến thể (vc, vc+thoi, vc+bu, vc+bulom, vc+muot, +muot+thoi, +muot+bu, +muot+bulom) trên cặp ô đùi T/P với đối xứng hoá: cả 8 lệch 8,6–27,4 mm so với gốc và đều BỊ BÁC ở luật không-làm-xấu (ô đùi tệ hơn ở lồi, lõm, cạnh min, lật, xuyên, nếp; vc+thoi thêm V và bẹp), không biến thể nào tăng số ô đạt (0 → 0), tổng mức vượt 7,70 → 9,37–20,68. Cặp xuyên 'khác mảng' giảm 80 → 10 nhưng thước cổng đo lật/xuyên/bẹp của ô đùi tệ đi (đúng lời tác giả: xuyên 89 → 186, lật 47 → 69).
+3) BẬT = TẮT TỪNG BIT: dung_dich tắt và bật (Antonia #14, k = 6, 25 mẫu kể cả 8 mẫu xen giữa): KetQuaDich == (true), 25/25 đích trùng bit, `mau` trùng, 0/19 lựa chọn dùng nguồn vc, giua_xau [] cả hai. Không phải 'chỉ trùng số ô'.
+4) SỐ ĐO (va_cham_cong, 335 s): ô P LBS 24, tắt 28, bật 28; ô tệ đi > 5 % trong mẫu 0; lệch T/P 2,882822 mm cả hai; |V thân| 0,0046337 cả hai; 11 hình / 2 hình-khớp cả hai; dựng tắt 112,5 s, bật 107,2 s (nhiễu thời gian, máy chung; tác giả ghi 119,0 → 135,4). Ngoài mẫu (50 ô): ô đạt tắt 32, bật 35, `so_o_te_di_vc` = 0. 4 ô da chạm da KHÔNG đổi: háng 90° đùi T/P lật 47/49 xuyên 89/80 bẹp 96/100; ngồi xổm đùi T/P lật 103/107 xuyên 233/237 bẹp 130/134. `antonia` (117 s): tắt 24 → bật hình sửa 28, ap_lai_mau_mm 0,00009, giua_them 8, giua_xau [].
+5) LUẬT CHUNG: ĐÚNG — `va_cham*.rs`, `thu.rs` không ghi tên model/ô/xương, không ngưỡng theo ô (hằng LE 0,05, R_MAX 0,25, GAN_LAI 0,5, TRAN_BU 0,005 toàn cục, theo cỡ người); file ≤ 300 dòng (va_cham 181, chieu 134, gan 129, tim 120, kiem 87, thu 199), hàm dài nhất giai_va_cham ~52 dòng; lib.rs chỉ mod + pub use. Lưu ý: lib đọc biến môi trường XUONG_HS_GIO / XUONG_VC_CHAN để in chẩn đoán (eprintln!).
+6) SO VỚI THIẾT KẾ 6i (da.md): khớp PBD Jacobi ≤ 8 vòng, BVH + hai_tam_cat, 'khác mảng' theo khoảng cách nghỉ, giữ cạnh, cổng không-làm-xấu, tất định. LỆCH: mặc định chia 1,0 (chỉ đỉnh lọt dời, không đẩy hai bên về mặt giữa 0,5), khe 3 mm, TẮT bù thể tích, bán kính tìm điểm gần 0,25 × cỡ; thêm BFS loang đỉnh lọt, GAN_LAI, giữ bản tốt nhất qua các vòng. Tiêu chí nhận 6i: '4 ô P đạt' KHÔNG (0/4); '0 ô tệ đi > 5 %' ĐẠT (vì không đổi gì); lệch T/P, |V thân| không tăng ĐẠT; 'dựng thêm ≤ 30 s' không ổn định đo (±15 s nhiễu). Rủi ro 6i (1) và (4) (ngồi xổm: xuyên sâu 233 cặp cần loang/ICM) ứng nghiệm.
+KẾT LUẬN: cờ `va_cham` không có lợi ròng, không có lỗi nối dây; chưa có lý do bật; tiêu chí mục (tư thế mẫu đạt P) vẫn trượt 28/67 (hình sửa không đổi so vòng 2).'''
+tong_ket = '''cargo test -p xuong-hinh-sua --release: lib 8 passed + test thường passed (28 test pass), bài nặng #[ignore]. va_cham_cong --ignored: 2 passed, 335 s (so_o_p_lbs 24, tat 28, bat 28; so_o_te_di_vc 0; dat_tat_vc 32, dat_bat_vc 35). antonia --ignored: 1 passed, 117 s. kiem_va_cham (test của người kiểm): kiem_vc_bit 1 passed 230 s (bật = tắt từng bit), kiem_vc_4_o 1 passed. clippy -p xuong-hinh-sua --all-targets: 0 lỗi; cảnh báo crate này: very_complex_type ở va_cham/tim.rs:88 (hat_giong), doc list ở va_cham_cong.rs, chunks_exact ở nap.rs và test cũ.'''
+lenh = [
+  "cargo test -p xuong-hinh-sua --release",
+  "cargo test -p xuong-hinh-sua --release --test va_cham_cong -- --ignored --nocapture --test-threads=1",
+  "cargo test -p xuong-hinh-sua --release --test antonia -- --ignored --nocapture --test-threads=1",
+  "cargo test -p xuong-hinh-sua --release --test kiem_va_cham -- --ignored --nocapture --test-threads=1",
+  "cargo clippy -p xuong-hinh-sua --all-targets",
+]
+chat_luong_so_lieu = '''Tắt = đường cũ (None không chạm đường tính); bật trùng bit với tắt (test kiem_va_cham). Điểm yếu: test trong repo `co_vc_mac_dinh_tat` chỉ assert cờ mặc định None, không so từng bit; env var chẩn đoán trong lib.'''
+loi_chan = ["Tiêu chí mục: tư thế mẫu đạt cổng P — 28/67, 4 ô da chạm da (háng 90° + ngồi xổm đùi T/P) vẫn trượt; nguồn 'vc' chỉ sinh được ở háng 90 và bị luật không-làm-xấu bác cả 8 biến thể."]
+loi_nen_sua_khong_chan = [
+  "Thêm test thường (không #[ignore]) kiểm cờ tắt trùng đường cũ từng bit; gom biến môi trường chẩn đoán trong lib vào cờ cấu hình; đặt `type` cho kiểu trả về của `tim::hat_giong` (clippy very_complex_type).",
+  "Háng 90°: bộ giải gỡ cặp khác-mảng (80 → 10) nhưng làm tệ lật/xuyên của chính ô đùi; thử chia 0,5 (đẩy hai bên về mặt giữa) và bật bù thể tích như thiết kế 6i, hoặc nới luật không-làm-xấu chỉ cho chỉ số liên quan va chạm. Ngồi xổm: xuyên 697 cặp, bộ giải phân kỳ — cần ICM/loang sâu hơn.",
+]
+
+[vong_2]
+id = "DA-4.2"
+vong = 2
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 10 (không phải tác giả)"
+ket_luan_chi_tiet = '''TRƯỢT tiêu chí (`02_da.md`: "áp lại tại mẫu lệch đích ≤ 0,1 mm; tư thế mẫu đạt cổng P; ≤ 8 hình/khớp"). Hai vế đạt, vế "tư thế mẫu đạt cổng P" KHÔNG đạt. Tự chạy lại, số tác giả ĐÚNG.
+1) ĐẠT: áp lại tại mẫu lệch đích 8,97e-5 mm (≤ 0,1; `antonia`, bật 121 s). 2) ĐẠT: 11 hình / 7 khớp, nhiều nhất 2 hình/khớp (≤ 8). 3) KHÔNG ĐẠT: cổng P tại 67 ô mẫu tắt 24 → bật 28/67 (41,79 %); 39 ô còn trượt. Vòng 1 là 39/67 nhưng vòng 1 làm tệ đi 11 ô ngoài mẫu (+2 trong mẫu); vòng 3 của tác giả đổi lấy "không ô nào tệ đi" bằng cách bớt 11 ô P (39 → 28). Lệch T/P 2,882822 mm và |V thân−1| 0,0046337 BẰNG lúc tắt (hình sửa không đụng). Cực trị 1: tắt 18 → bật 23/67. Tác giả in `tieu_chi_p_67_dat=false` (thật thà). Không nới ngưỡng P.
+ĐIỀU KIỆN SIẾT CỦA ĐIỀU PHỐI: ĐẠT. Cổng `tests/ngoai_mau_cong.rs` (50 ô: 20 tư thế mẫu + giữa + phối hợp + vượt mẫu) chạy lại: `so_o_te_di=0`, ô đạt tắt 32 → bật 35. Thước của người kiểm vòng trước (`kiem_da_4_ngoai_mau`, 30 ô, 397 s): `o_xau_hon_trong_mau=0`, `o_xau_hon_ngoai_mau=0` (vòng 1: 2 và 11); ô đạt ngoài mẫu tắt 19 → bật 19 (vòng 1: 19 → 22), trong mẫu đối chứng 4 → 5.
+`cham::te_hon` đúng chữ siết: xét MỌI chỉ số của MỌI ô (V, r, lồi, lõm, cạnh max/min, lật, xuyên thêm, nếp mới, giãn2, bẹp), kể cả chỉ số không có ngưỡng P ở ô đó; số đếm KHÔNG có sàn (tăng và > a·1,05 là tệ; a = 0 thì 1 là tệ); sàn tuyệt đối chỉ cho đại lượng liên tục (V/r 0,001; cạnh 0,005; lồi/lõm 0,05 mm trong lúc dựng, 0,1 mm trong test ngoài mẫu) — sàn nhỏ, chỉ để khỏi bắt nhiễu số, không phải lối lách. Test không bị giảm hiệu lực bởi đường vòng nào: mỗi ô tệ đi làm `te += 1` rồi `assert_eq!(te, 0)`; ca vai 120° của vòng 1 (lồi 4,1 → 9,9 mm, lật 0 → 7) vượt xa 4,1·1,05 + 0,1 nên sẽ bị bắt (lập luận từ công thức, không chạy bản phá riêng). Hạn chế: sàn lồi/lõm test (0,1 mm) lỏng gấp đôi sàn dựng (0,05 mm); bộ tư thế cố định, cùng họ phép xoay một khớp / phối hợp, và vài tư thế giữa đã dùng làm mẫu giữa lúc dựng (`giua_them`), nên ngoài mẫu "thật" là phần còn lại.
+HÌNH SỬA CÒN ÍCH GÌ (28 vs 24): +4 ô P, TOÀN BỘ ở tư thế mẫu: cổ ngửa 40° (1 → 2), khuỷu 120° (0 → 2), vai 90° (0 → 1: cánh tay L đạt V 0,979; R còn 0,953 < 0,97). Ngoài mẫu: 0 ô đạt thêm ở bộ 24 ô của người kiểm (19 → 19), +3 ở bộ 50 ô của tác giả (32 → 35, gồm cả tư thế mẫu); chỉ số V tốt hơn nhẹ ở khuỷu 100°, vai 90°, cổ ngửa 20° (0,967 → 0,976 …), không ô nào tệ đi. Nghĩa là hình sửa hiện là một chỉnh nhỏ an toàn (V + ít ô), không còn là phương án đưa cổng P lên cao; phần lớn mức tăng của nhân vật có ngón đến từ ngón (xem DA-5.2: C 28 so A 24; D 45 so B 41, cũng +4).
+ĐỔI CHỮ KẾ HOẠCH (do điều phối quyết, ghi lại): xem mục `doi_chu_ke_hoach`. Luật chung: `dich.rs`, `thu.rs`, `giua.rs`, `ung_vien.rs`, `guong.rs`, `cham.rs` không ghi cứng tên ô/xương/model; chạy trên dáng cực trị 1 (cùng khung) ra 18 → 23.
+Thời gian dựng ≈ 120–123 s một lần (offline); áp lúc chơi: tắt 1,7 s so bật 121 s trong cổng (phần lớn là dựng).'''
+tong_ket = '''cargo test -p xuong-hinh-sua: 4 + 3 + 4 passed (lib/kich_rbf/sinh_gia), 0 failed. --release --test kiem_da_4_ngoai_mau (--ignored): 3 passed, 397 s. --release --test ngoai_mau_cong: 1 passed, 123 s, so_o_te_di=0. --release --test antonia: 1 passed, 123 s, p_tat=24 p_bat=28 ap_lai_mau_mm=8,97e-5 so_hinh=11 so_khop=7 hinh_moi_khop_max=2 tieu_chi_p_67_dat=false. Clippy -p xuong-hinh-sua --all-targets: 0 lỗi (cảnh báo style, trong đó 1 cảnh báo chunks_exact copy từ test cũ).'''
+lenh = [
+  "cargo test -p xuong-hinh-sua",
+  "cargo test -p xuong-hinh-sua --release --test kiem_da_4_ngoai_mau -- --ignored --nocapture --test-threads=1",
+  "cargo test -p xuong-hinh-sua --release --test ngoai_mau_cong -- --ignored --nocapture --test-threads=1",
+  "cargo test -p xuong-hinh-sua --release --test antonia -- --ignored --nocapture --test-threads=1",
+  "cargo clippy -p xuong-hinh-sua --release --all-targets",
+]
+
+bang_ngoai_mau = '''| bộ | ô | đạt TẮT | đạt BẬT vòng 1 | đạt BẬT vòng 2 (đo lại) | ô tệ đi > 5 % vòng 1 → vòng 2 |
+| ngoài mẫu (người kiểm, 24 ô, 8 ca giữa/vượt + 2 phối hợp) | 24 | 19 | 22 | 19 | 11 → 0 |
+| trong mẫu đối chứng (6 ô) | 6 | 4 | 6 | 5 | 2 → 0 |
+| bộ của tác giả (50 ô, `ngoai_mau_cong`) | 50 | 32 | — | 35 | — → 0 |
+| cổng P tại mẫu (67 ô, `antonia`) | 67 | 24 | 39 | 28 | — |
+| cực trị 1 (67 ô) | 67 | 18 | 37 | 23 | — |
+Ô P được thêm tại mẫu (24 → 28): co_ngua_40 (1 → 2), khuyu_120 (0 → 2), vai_90 (0 → 1). Ô P mất so với vòng 1 (39 → 28): 11 ô, có lẽ do luật siết chặn các ứng viên làm tệ ngoài mẫu (chưa tách nguyên nhân từng ô).'''
+loi_chan = [
+  "Tiêu chí DA-4.2 'tư thế mẫu đạt cổng P' không đạt: 28/67 (41,79 %), kém vòng 1 (39/67). Muốn đóng cần đạt 67/67 hoặc người dùng hạ tiêu chí bằng chữ; hiện hình sửa chỉ thêm +4 ô ở mẫu và 0 ô ở ngoài mẫu.",
+]
+loi_nen_sua_khong_chan = [
+  "Sàn lồi/lõm của `ngoai_mau_cong.rs` (0,1 mm) lỏng gấp đôi sàn dựng (0,05 mm); nên dùng cùng `Bien::default()` hoặc nói rõ lý do.",
+  "Bộ ngoài mẫu cố định, cùng họ phép xoay; nên thêm tư thế ngẫu nhiên (hạt giống cố định) và tư thế cổ/háng/gối phối hợp lớn hơn; vài tư thế giữa trùng `giua_them` nên chưa hoàn toàn 'ngoài'.",
+  "Tăng ô P ở mẫu (28 → ≥ 60) cần đích hiệu quả hơn ở háng/vai 150°/nắm tay; hiện các ô đó trượt vì va chạm da-da và cạnh bẹp mà thổi V không cứu được.",
+  "SO_SANH_HINH_SUA.md nên ghi thêm số: CoR thuần 17/67, ô ngoài mẫu 19 → 19, P tại mẫu 24 → 28 (vòng 3) kèm điều kiện siết.",
+]
+
+[vong_2.doi_chu_ke_hoach]
+cu = "đích = CoR (chữ `02_da.md` DA-4.2 trước đợt 10)"
+moi = "đích chọn theo luật chung bằng thước, có kiểm ngoài mẫu"
+ly_do = "CoR thuần (người kiểm vòng 1, cổng P 67 ô): 17/67 < tắt 24/67; chữ cũ làm tệ hơn không có hình sửa."
+dieu_kien_siet_cua_dieu_phoi = "Cổng DA-4.2 phải chạy cả bộ tư thế ngoài mẫu và TRƯỢT nếu bật hình sửa làm bất kỳ chỉ số nào (lật, nếp, xuyên, lồi/lõm...) tệ hơn tắt quá 5 % ở bất kỳ ô nào. Ngưỡng P và tiêu chí tư thế mẫu đạt cổng P giữ nguyên."
+tinh_trang_dieu_kien_siet = "ĐẠT vòng 2 (0 ô tệ đi trong và ngoài mẫu), nhưng tiêu chí P tại mẫu vẫn không đạt (28/67)."
+
+[vong_1]
+id = "DA-4.2"
+vong = 1
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập DA-4 (không phải tác giả)"
+ket_luan_chi_tiet = '''TRƯỢT tiêu chí (`02_da.md`: "áp lại tại mẫu lệch đích ≤ 0,1 mm; tư thế mẫu đạt cổng P; ≤ 8 hình/khớp"). Hai vế đạt, một vế KHÔNG đạt, và hình sửa không tổng quát hoá ra ngoài tập mẫu.
+1) ĐẠT: áp lại tại mẫu lệch đích 7,0e-5 mm (≤ 0,1 mm; `antonia::cong_p_tat_bat_hinh_sua` chạy lại, 131 s). 2) ĐẠT: 41 hình / 35 khớp, nhiều nhất 2 hình/khớp (≤ 8). 3) KHÔNG ĐẠT: "tư thế mẫu đạt cổng P" — Antonia + phụ #14, LBS, k = 6, nền v5: cổng P tắt 24/67 → bật 39/67 (58,2 %), tức 28 ô còn trượt (nắm tay 23, háng 2, ngồi xổm 2, vai 150° 1). Đúng số tác giả (24 → 39; lệch T/P 2,882822 mm cả tắt lẫn bật; |V thân−1| 0,004634 → 0,008843; toàn cục P trượt `lech_trai_phai_mm` cả hai). Tác giả cũng in `tieu_chi_p_67_dat=false`. Không nới ngưỡng.
+LÀM KHÁC CHỮ KẾ HOẠCH (ghi rõ): kế hoạch ghi hình đích = CoR; tác giả chọn đích THEO TỪNG Ô bằng chính thước cổng (nguồn LBS/CoR/DQS + mượt/thổi/giữ cạnh, nhận khi số ô đạt tăng). Người kiểm đo CoR thuần đúng chữ kế hoạch (CoR + phụ làm đích trên mặt nạ mềm MỌI ô, 17 tư thế, không chọn): cổng P = 17/67 (65 hình, tối đa 5/khớp; lệch T/P 2,923 mm; |V thân−1| 0,00292) — thua cả tắt (24/67). Tức chữ kế hoạch (đích = CoR) làm TỆ hơn không có hình sửa; số 17/67 trùng số CoR+phụ chưa hình sửa trong SO_SANH_DA.md. Cách tác giả chọn có lý do thực (CoR kém ở háng/vai/nắm tay) nhưng là một KHÁC BIỆT so với kế hoạch cần người dùng/ chủ kế hoạch chấp thuận bằng chữ.
+NGUY CƠ VÒNG TRÒN (đích chọn bằng đúng thước chấm): có thật. 39/67 là số đo TRÊN chính các tư thế dùng để chọn đích và chính ô đã chấm; nó không chứng minh hình sửa tốt hơn ở nơi khác. Người kiểm đo thêm NGOÀI tập mẫu (bảng dưới).
+BẢNG NGOÀI TẬP MẪU (người kiểm tự dựng tư thế bằng cùng phép xoay với bộ 17 chuẩn; ngưỡng P = của tư thế chuẩn gần nhất theo từng ô; cùng thước `do_mot_o`; Antonia + phụ #14, k = 6, LBS):
+| tư thế | ô | đạt TẮT | đạt BẬT | nhận xét |
+| (mẫu) khuỷu 90° | 2 | 2 | 2 | không đổi |
+| (mẫu) vai 90° | 2 | 0 | 2 | V 0,968/0,935 → 1,008/0,993; lồi 3,0/0,5 → 4,3/2,5 mm (tệ đi > 5 %, vẫn không có ngưỡng lồi) |
+| (mẫu) gối 120° | 2 | 2 | 2 | không đổi |
+| khuỷu 100° | 2 | 2 | 2 | V 0,967 → 0,979, lồi 3,4 → 3,6 |
+| khuỷu 130° | 2 | 0 | 2 | V 0,890 → 1,015 (TẮT trượt v_min, BẬT đạt); bẹp 4 → 8 (L), lồi 3,5 → 5,6 mm: V tốt nhưng bẹp/lồi tệ hơn (vẫn trong ngưỡng) |
+| vai 60° | 2 | 2 | 2 | V tốt hơn, lồi 1,2/0,1 → 2,2/1,5 mm (tệ đi) |
+| vai 120° | 2 | 0 | 0 | V 0,930/0,897 → 1,021/1,010 (đạt V) nhưng lật 0 → 7/5, xuyên 0 → 4/0, nếp 0 → 38/36, bẹp 24/21 → 28/25, lồi 4,1/1,1 → 9,9/7,7 mm; vẫn trượt cạnh; bảng P vai_150 không giới hạn lật/xuyên/nếp nên cổng không bắt, thực tế lưới tệ hơn rõ |
+| gối 90° | 2 | 2 | 2 | không đổi |
+| cổ ngửa 20° | 2 | 2 | 2 | V 0,984 → 1,005; lồi 1,7 → 2,1, 0,2 → 0,6 mm |
+| khuỷu 100° + vai 60° | 4 | 4 | 4 | như từng khớp; lồi vai tệ đi |
+| ngồi xổm nửa (háng 60° + gối 80° + cổ chân 15°) + khuỷu 90° | 8 | 7 | 8 | đùi trái xuyên 30 → 17, bẹp 57 → 45 (tốt hơn); nếp 14 → 17 (tệ hơn); cặp phải đạt thêm 1 ô (bẹp 64 → 49) |
+Tổng ngoài mẫu (24 ô): TẮT 19 → BẬT 22. Tổng ô trong mẫu đối chứng (6 ô): 4 → 6.
+KẾT LUẬN NGOÀI MẪU: (a) ô đạt thành trượt: KHÔNG có. (b) Số ô đạt tăng 19 → 22 (khuỷu 130°, ngồi xổm nửa), nhưng đó chủ yếu nhờ bước "thổi về V/V0 = 1" (sửa thể tích), không nhờ khớp đúng hình dạng. (c) Chỉ số tệ đi > 5 % (có sàn): CÓ — 11 ô ngoài mẫu (và 2 ô trong mẫu): lồi/lõm mm tăng ở hầu hết ô vai/cổ/khuỷu; bẹp ở khuỷu 130° L; nếp ở đùi trái ngồi xổm nửa; riêng vai 120° tệ rõ (lật 0 → 7, nếp 0 → 38, xuyên 0 → 4) — ô này không đạt cả TẮT lẫn BẬT. (d) Hình sửa giúp xen giữa góc ở V (thể tích) và vài ô, nhưng KHÔNG nội suy đúng hình dạng: ở vai 120° (giữa mẫu 90° và 150°) nó phá hình mà bảng P không bắt (không ngưỡng lật/nếp ở vai). Vì kết quả theo ô trượt/đạt thì tốt hơn một chút, nhưng chất lượng lưới ở vai tệ hơn ⇒ hình sửa chỉ tốt rõ ở ô mẫu, ngoài mẫu lẫn lộn, có ô xấu hơn.
+LUẬT CHUNG: `dich.rs`, `ung_vien.rs`, `guong.rs`, `cham.rs` không ghi cứng tên ô, tên xương, tên model hay chỉ số đỉnh (chỉ tên nguồn gắn "lbs"/"cor"/"dqs"; xương theo `vrm_cua`/`doi_ben`; ngưỡng theo tên tư thế chuẩn của bảng A). Việc chọn bằng thước cổng chạy lại nguyên trên model khác không cần bảng tra: đã chạy trên dáng cực trị 1 (`dang_cuc_tri_1`, cùng topology/khung): cổng P tắt 18/67 → bật 37/67 (lệch T/P 6,0323 mm cả hai, bằng nhau; |V thân−1| 0,00407 → 0,00652). Ghi chú: ngưỡng P của bảng A và nền v5 gắn với Antonia; cực trị cùng khung nên thích hợp, chưa thử model khác khung.
+Thời gian dựng: chọn đích + sinh hình ≈ 127 s (một lần, offline); áp trong cổng 128 s bật (đa số là lần dựng) so 2,6 s tắt — dựng hình là chi phí chạy một lần, không phải lúc chơi.'''
+lam_khac_ke_hoach = '''Đích: kế hoạch = CoR; làm = chọn theo ô bằng thước cổng (LBS/CoR/DQS + mượt/thổi/giữ cạnh). Số CoR thuần đo bởi người kiểm: cổng P 17/67 (so tắt 24, tác giả 39).'''
+tong_ket = '''cargo test -p xuong-hinh-sua: kich_rbf 4/4, sinh_gia 3/3 passed. cargo test -p xuong-hinh-sua --release --test antonia -- --ignored: 1 passed, DO p_tat=24 p_bat=39 p_tren_dich=39/67 tieu_chi_p_67_dat=false, so_hinh=41 hinh_moi_khop_max=2 ap_lai_mau_mm=7,0e-5. Test của người kiểm tests/kiem_da_4_ngoai_mau.rs (249 dòng) + thư mục con kiem_da_4_ngoai_mau/ (nap.rs 22, tu_the.rs 111): ngoai_mau_tat_bat, cor_thuan_cong_p, cuc_tri_1_cong_p (--ignored, 339 s) 3 passed; pha_thu_rbf_va_kich passed.'''
+lenh = [
+  "cargo test -p xuong-hinh-sua",
+  "cargo test -p xuong-hinh-sua --release --test antonia -- --ignored --nocapture --test-threads=1",
+  "cargo test -p xuong-hinh-sua --release --test kiem_da_4_ngoai_mau -- --ignored --nocapture --test-threads=1",
+  "cargo clippy -p xuong-hinh-sua --release --all-targets",
+]
+chat_luong_so_lieu = '''File src ≤ 177 dòng (dich.rs), không file nào > 300; hàm ≤ 60 dòng; lib.rs chỉ mod/pub use; vòng nóng không cấp phát. Clippy 0 lỗi, 4 cảnh báo lib. Không ghi cứng tên ô/xương/model. Hạn chế chất lượng cần ghi: thổi thể tích (V/V0 → 1) là mẹo chữa số đo; không có cổng đo ngoài mẫu trong bộ test của tác giả (người kiểm bổ sung).'''
+loi_chan = [
+  "Tiêu chí DA-4.2 'tư thế mẫu đạt cổng P' không đạt: 39/67 (58,2 %). Muốn đóng phải đạt 67/67 hoặc người dùng hạ tiêu chí bằng chữ.",
+  "Hình sửa làm lưới vai 120° tệ hơn (lật 0 → 7, nếp 0 → 38, xuyên 0 → 4) vì bảng P vai không có ngưỡng lật/nếp và đích chọn chỉ nhìn V; cần nới thước chọn (thêm lật/nếp/xuyên vào điểm) hoặc thêm mẫu giữa (vai 120°).",
+]
+loi_nen_sua_khong_chan = [
+  "Thêm tư thế giữa (vd khuỷu 100/130, vai 60/120, gối 90) vào bộ kiểm cố định của cổng để bắt lỗi xen giữa (test tác giả chỉ đo tại mẫu).",
+  "Lồi mm tăng 5–8 lần ở vai/khuỷu sau 'thổi' (vd 0,1 → 1,5 mm); cân nhắc chặn lồi trong điểm chọn đích.",
+  "RBF Gauss thuần không đa thức: cân nhắc thêm hạng tuyến tính để xen giữa tốt hơn.",
+  "Cảnh báo clippy lib (4), SO_SANH_HINH_SUA.md nên ghi thêm số CoR thuần 17/67 đo độc lập và bảng ngoài mẫu.",
+  "Mục DA-4.2 ghi 'đích = CoR': chốt lại chữ kế hoạch theo cách đã làm (đích theo ô) nếu người dùng đồng ý.",
+]
+

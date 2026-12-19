@@ -1,0 +1,92 @@
+TÓC 1812d — xuyên thân + tăng tốc (agent Tóc, 2026-12-18)
+KẾT LUẬN: CHƯA XONG phần 1 (xuyên chưa về 0: vướng cổng giật TOC-3.6, cần quyết tiêu chuẩn). Phần 2 xong phần làm được, trùng bit.
+
+== PHẦN 1: XUYÊN THÂN (test crates/xuong-app/tests/toc_xuyen_than.rs, #[ignore], chạy --ignored --nocapture)
+Đếm đỉnh tóc sâu > 3 mm; 7 kiểu × {A, cúi 40°+xoay 70°, giơ tay 160°, ngồi, 8 khung Đi bộ, 8 khung Chạy}. Không ca nào bị bỏ.
+Số đỉnh (cộng các khung) / sâu nhất mm. Trước | sau sửa vùng | thử bỏ giới hạn giật (XUYEN_GH=1, KHÔNG giữ)
+  white (trắng xoã lệch)  Đi bộ 3/4,9 | 3/4,9 | 0      Chạy 273/37,4 | 266/37,4 | 16/18,9
+  đuôi ngựa               Chạy 416/38,6 | 416/38,6 | 57/33,8
+  sinh_ngang_cam          Chạy 12/8,9 | 12/8,9 | 0
+  sinh_mai_ngang          cúi 2/20,7 | 2/20,7 | 2/20,7   Đi bộ 23/13,5 | 23 | 0   Chạy 164/56,3 | 164 | 0
+  sinh_dai_thang          cúi 12/6,3 | 12/6,3 | 12/6,3   Đi bộ 16/24,2 | 16 | 9/24,2   Chạy 99/30,8 | 99 | 73/23,6
+  sinh_dai_song           cúi 7/9,7 | 7/9,7 | 7/9,7      Đi bộ 3/4,0 | 3 | 0   Chạy 2/5,2 | 2 | 1/5,2
+  sinh_bui_cao            0 mọi tư thế
+  Tư thế A, giơ tay 160°, ngồi: 0 ở mọi kiểu.   TỔNG: 1032 | 1025 | 177
+Nguyên nhân (đo, log _log/dot_1812d/toc/xuyen_*.log):
+ (a) ~83 % là do giới hạn chống giật 3 mm/khung của bộ đẩy (GIOI_HAN): khi chạy tóc dời so với thân tới ~27 mm/khung, bộ đẩy
+     chỉ được đổi 3 mm/khung nên không theo kịp. Đã thử 2 cách nới có kiểm soát (Lipschitz toàn phần; dời tương đối theo tam giác
+     bám): xuyên 1032 → 342 nhưng cổng TOC-3.6 TRƯỢT "giật 27,74 mm/khung" (white) / 8,29 (đuôi ngựa) ⇒ đã KHÔI PHỤC nguyên bản.
+     Đây là mâu thuẫn định nghĩa: cổng TOC-3.6 đo "giật" = đổi độ đẩy giữa 2 khung; muốn hết xuyên khi chạy thì độ đẩy buộc phải
+     đổi > 3 mm/khung. Cần người dùng quyết: (1) đổi định nghĩa giật (vd. đo theo đổi so với chuyển động thân, hoặc chỉ khi đứng/
+     chuyển chậm), hoặc (2) chấp nhận xuyên khi Chạy, hoặc (3) làm collider lò xo chặn trước (va_cham_toc.rs không có cẳng tay;
+     `nhuong_goc` co collider đầu để tư thế nghỉ không chạm ⇒ đuôi ngựa vào đầu 38 mm khi chạy) — việc lớn, phải đo lại cả cổng tóc.
+ (b) 7 đỉnh do vùng đẩy thủng ở xương xoắn cẳng tay (forearm_xoan.L/R không tên VRM nên không thuộc phần LowerArm) — ĐÃ SỬA (luật chung).
+ (c) Phần còn lại (177 khi bỏ giới hạn): kẹp cằm–ngực khi cúi (cả tĩnh: mai_ngang 20,7 mm, dai_thang, dai_song), kẹp tay–thân,
+     đỉnh sâu hơn SAU_MAX 8 cm bị bỏ đẩy. Chưa sửa (cần (a) quyết trước, vì sửa kẹp vẫn bị giới hạn giật chặn).
+Test toc_xuyen_than để #[ignore = "chưa đạt 0 xuyên khi chạy: vướng cổng giật TOC-3.6, chờ quyết tiêu chuẩn"].
+
+== PHẦN 2: TỐC ĐỘ (test crates/xuong-app/tests/toc_do_gio_khung.rs, #[ignore]; đúng đường app: Khung::chay, Antonia + đuôi ngựa,
+   Đi bộ, 300 khung nhịp 20 ms, profile thu). ms/khung trung vị (p95) tb; mỗi bên 2 lần chạy (máy có agent khác chạy song song):
+  pha                  TRƯỚC lần1            TRƯỚC lần2            SAU lần1              SAU lần2
+  tao_dang (tóc+áo)    0,575 (0,83) 0,62     0,660 (1,01) 0,75     0,633 (1,02) 0,70     0,660 (1,11) 0,75
+    trong đó LBS tóc   -                     -                     0,415 (0,68) 0,46     0,443 (0,75) 0,50
+  LBS thân             0                     0                     0                     0
+  lò xo                0,226 (0,46) 0,27     0,250 (0,51) 0,31     0,244 (0,46) 0,29     0,252 (0,54) 0,30
+  gắn da               0,146 (0,31) 0,19     0,166 (0,37) 0,22     0,150 (0,30) 0,20     0,162 (0,42) 0,22
+  đẩy                  1,341 (2,45) 1,52     1,595 (3,19) 2,27     1,410 (2,46) 1,71     1,497 (2,88) 1,78
+  pháp tuyến           0,181 (0,22) 0,19     0,189 (0,32) 0,22     0,171 (0,29) 0,21     0,170 (0,30) 0,20
+  tóc cả bước          1,903 (3,44) 2,19     2,222 (4,28) 3,03     2,044 (3,48) 2,42     2,136 (4,05) 2,51
+  số bước con          1 (2) 1,26            1 (2) 1,29            1 (2) 1,25            1 (2) 1,25
+  lượt đo đỉnh/khung   -                     5853 tb 7007          5764 tb 6827          5750 tb 6827
+Nhận xét thật: lợi ích đo được nhỏ, nằm trong nhiễu máy (trung vị ±0,15 ms giữa 2 lần cùng mã); tb "tóc cả bước" 2,6 → 2,5 ms.
+Giải thích chênh 0,3 ms (TOC-3.8) ↔ 2,3 ms (app): TOC-3.8 đo tư thế gần đứng yên; trong app khi Đi bộ (1) phần đẩy phải đo
+~5,8k–7k lượt đỉnh/khung (độ dời đẩy lớn ⇒ lọc cận giữ nhiều đỉnh) = 1,4–1,6 ms, chia 2–4 luồng + chi phí tạo luồng; (2) ~1,25
+bước con/khung ở nhịp 20 ms (dt chuẩn nhỏ hơn khung); (3) + pháp tuyến 0,18 + lò xo 0,25 + gắn da 0,15; (4) ngoài bước còn
+tao_dang 0,6 ms trong đó 0,42–0,44 ms là LBS lưới tóc mà tóc sống ghi đè ngay sau (mục #1).
+
+Thay đổi (giữ hình trùng bit):
+ * crates/xuong-toc/src/day_nhanh.rs:139-147 — nhánh nhiều luồng: đoạn đầu chạy trên luồng gọi thay vì tạo thêm một luồng.
+   Trùng bit: cùng cách chia đoạn, mỗi đỉnh xử lý độc lập chỉ đọc dữ liệu chung, đếm cộng số nguyên (giao hoán). Đo riêng:
+   xử lý 1,56 → 1,20 ms/lần.
+ * crates/xuong-toc/src/toc_khung.rs:23-27,44,60,68,72-91 — (#2) dựng ma trận da một lần ở gan_da, dùng lại trong phap (bản bỏ
+   tịnh tiến = w_axis đơn vị); bộ đệm mtd/mtd_phap giữ giữa khung (bỏ cấp phát). Trùng bit: cùng hàm ma_tran_da/lbs_dinh và
+   normalize_or như MoPhongToc::gan_da/gan_phap, cờ mtd_ok tắt ở dat_lai/lo_xo nên không dùng ma trận cũ.
+ * crates/xuong-app/src/ung_dung_toc_song.rs:46,51-75,137 — PhaToc + buoc_do: đo giờ từng pha, gọi đúng thứ tự TocSong::buoc
+   (dat_than → lo_xo → gan_da → day_toi) ⇒ cùng phép tính.
+ * Sửa phần 1 (KHÔNG trùng bit có chủ đích): crates/xuong-toc/src/vung_than.rs:22-34,41-51 — voi_xuong_phu: mỗi phần đẩy gồm cả
+   xương không tên VRM có tổ tiên VRM gần nhất thuộc phần đó (luật chung; Antonia chỉ có forearm_xoan.L/R).
+Không làm:
+ * #1 (bỏ clone+LBS tóc khi bị ghi đè): lời gọi nằm trong ung_dung_vo.rs (không được sửa); bỏ trong ung_dung_theo.rs làm đổi
+   kết quả test có sẵn de_dung_toc_song::mot_khung (đọc tầng Toc giữa tao_dang và buoc_toc_song) và de_dung_theo. Lợi ích đo
+   được: ~0,42–0,44 ms/khung (trung vị). Cần phép sửa ung_dung_vo.rs + test cũ.
+ * #6: cập nhật vùng tay chỉ vài chục µs/khung — không đáng. #3: bộ đẩy không có điểm bất động bảo đảm (độ dời giảm dần theo lệch
+   rồi đo lại), lại không lợi khi Đi bộ — không chứng minh được trùng bit. Thử DINH_MOI_LUONG 1024: trung vị đẩy 1,12 nhưng tb
+   2,23 (xấu hơn) ⇒ trả về 2048. Không tìm được tối ưu thuật toán đẩy nào chứng minh trùng bit (bỏ lượt đo đổi tam giác nhớ).
+ * Vẫn > 1 ms/khung (tóc ~2,0–2,1 ms trung vị). Ước lượng #4 (luồng riêng trễ 1 khung): gỡ ~2,0 ms trung vị / ~2,5 ms tb (p95
+   ~3,5–4 ms) khỏi luồng chính, cả khung 4,6–4,8 → ~2,6 ms trung vị; giá: tóc trễ 1 khung (≤ 20 ms).
+
+== TEST TRÙNG BIT (crates/xuong-app/tests/toc_trung_bit.rs, #[ignore], --ignored): 150 khung Đi bộ (+ bước dt=0 mỗi 5 khung),
+   7 kiểu tóc, vị trí + pháp tuyến. Đường CŨ ghép từ hàm gốc (MoPhongToc::gan_da/gan_phap, DayTocNhanh một luồng, vùng cũ).
+   Nhóm vùng cũ (mới với vùng cũ vs cũ): 0 khung khác ở cả 7 kiểu.
+   Nhóm vùng mới: kiểu không tới gần phần đẩy đã đổi (> 7 cm): đuôi ngựa 7,5 cm, ngang_cam, mai_ngang, bui_cao — 0 khung khác (trùng bit).
+   Kiểu có thể chạm: white 1,3 cm (0 khác), dai_song 6,4 cm (0 khác), dai_thang 2,3 cm (45/150 khung khác — tóc dài chạm cẳng tay).
+   test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.79s
+
+== LỆNH KIỂM (sau cùng, mã cuối; log _log/dot_1812d/toc/)
+ cargo test --offline -p xuong-toc --profile thu: 18 nhóm, tất cả "test result: ok", 0 failed (gồm day_toc_that 1 passed /2 ignored —
+   cổng TOC-3.6 that_6_tu_the_tieu_chi_app QUA, không nới ngưỡng) — kiem_toc.log
+ xuong-app --lib: test result: ok. 35 passed; 0 failed; 1 ignored
+ xuong-app --test kiem_gd_8_1: test result: ok. 3 passed; 0 failed; 0 ignored (lệch 0,0000 %)
+ xuong-app --test toc_doi_do -- --include-ignored: test result: ok. 3 passed; 0 failed
+ xuong-app --test de_dung_theo: test result: ok. 2 passed; 0 failed; 1 ignored
+ xuong-app --test de_dung_toc_song -- --include-ignored: 4 passed; 1 failed — antonia_duoi_ngua_di_bo_dung_dua (gốc tóc 3,39/3,67 cm
+   > 3 cm): TRƯỢT CŨ đã biết từ 1712 (3,72–3,85 cm, ghi ở handoff cũ; bài chọn 10 % đỉnh gần xương Head gồm cả lọn rủ). Đuôi ngựa
+   ở Đi bộ trùng bit cũ (test trùng bit) nên không do đợt này.
+ xuong-app --test toc_trung_bit -- --ignored: ok 1 passed. --test toc_do_gio_khung -- --ignored: ok 1 passed.
+ cargo check --offline -p xuong-toc --profile thu --tests: 0 cảnh báo.  -p xuong-app --profile thu --tests: 0 cảnh báo.
+
+== CHƯA CHẮC
+ * Số đo ms nhiễu (máy có 3 agent khác + cargo song song); chênh trước/sau cỡ nhiễu. Chưa đo bằng --release.
+ * de_dung_toc_song chạy theo giờ thật (sleep) nên không tất định; xác nhận "trượt cũ" dựa vào log cũ, không chạy lại mã gốc.
+ * Thư mục _log/dot_1812d/toc/ có các tệp kb_*, pid_*, run_*, tat_ca.sh, xong.txt có trước mọi log của agent này (11:33–11:37, có lẽ đo khung/s nền của điều phối) — không đụng.
+ * Tệp test mới: toc_xuyen_than.rs, toc_do_gio_khung.rs, toc_trung_bit.rs (đều #[ignore], cần Antonia + tóc thật).

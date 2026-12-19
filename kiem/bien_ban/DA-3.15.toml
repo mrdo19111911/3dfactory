@@ -1,0 +1,113 @@
+# ===== VÒNG 3 (2026-12-10, người kiểm độc lập; k = 6 đã chốt) =====
+vong = 3
+id = "DA-3.15"
+ket_luan = "dat"
+ket_luan_chi_tiet = "ĐẠT ở k = 6: nền Rust = golden Python (tự đọc), cổng N bật phụ 0/67 trượt, tắt phụ trượt 28/67 (+ |V thân|), ngoại lệ xuyên ±1 đã bỏ (0 ô khác), thước xuyên v3 Python = Rust (cùng 1905 tam giác bị loại) và vẫn đếm đúng ở tư thế xuyên rõ, phóng 0,8/1,0/1,2× giữ kết luận, thử phá bị bắt, golden cũ không bị ghi đè. Ngưỡng 'w cắt' của P nới 3 % → 5 % theo quyết định người dùng 2026-12-10 (chỉ ngưỡng này đổi); cổng P vẫn trượt toàn cục lệch T/P 4,299 mm > 0,05. Không có lỗi chặn."
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập vòng 3 (không phải tác giả)"
+lenh = [
+  "python -I py_nen.py (tự đọc vang/da/nen_antonia_phu_k6.npz, nen_tong_k6.json, regex bảng BANG_K6 trong src/nen_o_k6.rs)",
+  "cargo test -p xuong-do-da --release --test kiem_da_3_15_v3 -- --ignored --nocapture --test-threads=1 <c_cong_n|g_cong_p|d_thuoc_xuyen|e_phong|f_thu_pha|g_ghi_cat>",
+  "python so da cắt Python vs Rust và mặt nạ tam_cham Python vs Rust",
+  "cargo test -p xuong-do-da --no-fail-fast  (sau khi sửa kỳ vọng w cắt 0,05 trong tests/kiem_da_3_dot4.rs dòng 70: mọi dòng ok, 0 failed)",
+]
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: src/xuyen.rs 148, src/nguong.rs 230, src/nen_o.rs 91, src/nen_o_k6.rs 90 (bảng chép máy), src/nen_o_k0.rs 82, src/cong.rs 204, src/cong/do_o.rs 101, src/cong/cat.rs 45, tests/nen_cong.rs 135, tests/nen_cat.rs 56, tests/chung_cong/mod.rs 106, tests/kiem_da_3_dot4.rs 298 (cũ, sát trần), tests/kiem_da_3_15_v3.rs 189 (mới); src/lib.rs 23 dòng chỉ mod. Python: _sinh_da_do_nen_thuoc.py 166, _rs.py 48, sinh_da_do_nen.py 177 (+ các file cắt k ở DA-1.7). Không file nào > 300; hàm dài nhất 47 dòng (không hàm > 100). Trùng lặp: xuyen::tam_cham chép lại ~8 dòng dựng hộp bao + BVH của cap_tu_xuyen_f64 (nên gom thành hàm chung; không chặn); Python cap_cham_nghi cũng lặp khuôn của cap_tu_xuyen. Hàm cong::chay 45 dòng làm vài việc (nên tách; không chặn)."
+
+[vong_3_so_do]
+C_nen_dung_golden = "Python (numpy) đọc nen_antonia_phu_k6.npz và regex BANG_K6: 67/67 ô; V/r/cạnh sai tương đối ≤ 8,3e-8; lồi/lõm ≤ 1,2e-6 mm; số đếm (lật, xuyên, nếp, giãn, bẹp) trùng 67/67. Nền toàn cục Rust: lệch T/P 4,299177; |V thân| 0,010882652; k 6; w bỏ 0,039415404; lệch cắt 0,17915025 = npz (ra.chung) và nen_tong_k6.json (4,299176998; 0,010882652; 0,0394154045; 0,1791502547)."
+C_cong_N = "Chạy cổng Rust (CauHinhCong mặc định k=6): bật phụ 174 xương: 67 ô, 0 trượt, toàn cục [] (lệch T/P 4,2990, |V thân| 0,01088, cắt k 6: w 0,039415, lệch 0,179155 mm). Người kiểm so TỪNG ô với golden: số đếm khác 0 ô, xuyên khác golden 0 ô (ngoại lệ ±1 đã bỏ hẳn, so bằng ĐÚNG), sai số V/r 1,8e-5, cạnh 6,9e-5, lồi/lõm 1,6e-4 mm. TẮT phụ: trượt 28/67 ô + toàn cục the_tich_than."
+D_thuoc_xuyen = "Luật Python (_sinh_da_do_nen_thuoc.cap_cham_nghi) và Rust (xuyen::tam_cham) giống từng dòng (Möller–Trumbore nới eps = −1e-3, pha rộng hộp gồm biên, bỏ cặp chung đỉnh, không loại sớm theo mặt phẳng). Người kiểm chạy cả hai trên lưới nghỉ Antonia: Python 1905 tam giác bị loại, Rust 1905, tập khác nhau 0. Tỉ lệ: 1905 / 71 980 = 2,647 % tổng tam giác (toàn lưới; cổng áp mặt nạ trong từng vùng). Chống che lỗi thật: ống gập 90° (gia.rs): nghỉ loại 0 tam giác, tư thế 51 cặp, v2 51, v3 51 (= ONG_GAP_90_XUYEN). Antonia LBS khuỷu trái 150°: cặp xuyên nghỉ 1944, tư thế 2088 → v2 144 = v3 144; khuỷu 90°: 24 = 24; gối 140°: 105 = 105. Tức mặt nạ không làm mất xuyên ở các ca này."
+E_phong = "Cổng N bật phụ: 0,8× / 1,0× / 1,2× đều trượt 0/67, toàn cục []; tắt phụ: cả ba trượt 28/67 + the_tich_than. Ngưỡng mm theo cỡ người hoạt động."
+F_thu_pha_k6 = "F1 w xương phụ nặng nhất (shin.L_xoan2) = 0, chuẩn hoá hàng: TRƯỢT (1/67 ô + lech_trai_phai_mm). F2 dời khớp 1 cm: forearm.L theo x: trượt 3/67 + lech T/P; upper_arm.R theo z: 0/67 ô nhưng toàn cục lech T/P trượt; thigh.L theo y: 4/67 ô + lech T/P + cat_k_lech_mm. Cổng luôn trượt (dat = false) nhưng độ nhạy theo ô thấp; phần bắt chính là lech T/P (vì chỉ phá MỘT bên). Chưa thử phá đối xứng cả hai bên."
+G_cong_P = "P bật phụ: 53/67 ô trượt (14 đạt); toàn cục trượt CHỈ lech_trai_phai_mm: 4,2990 mm > 0,05. Số: |V thân| 0,01088 ≤ 0,02 đạt; w cắt 0,039415 (3,94 %) vs ngưỡng 0,05 đạt; lệch cắt 0,17915 mm ≤ 1,0 đạt; k = 6. Ngưỡng chung đang dùng: lech_trai_phai_mm 0,05; the_tich_than 0,02; cat_k 6; cat_k_w_max 0,05; cat_k_lech_mm 1,0. Ghi: nới 'w cắt' 3 % → 5 % THEO QUYẾT ĐỊNH NGƯỜI DÙNG 2026-12-10 (không phải nới lén); các ngưỡng toàn cục khác giữ nguyên (so với số in ra trước khi đổi: 0,05 / 0,02 / 1,0). Lần chạy đầu của người kiểm (trước khi đổi) in cat_k_w_max 0,03 và trượt cả hai."
+H_golden_cu = "vang/da: file có mtime ≥ 19:00 ngày 2026-12-10 chỉ gồm 3 file MỚI tên nen_*: nen_antonia_phu_k6.npz (19:40), nen_antonia_lbs_k0_v3.npz (19:41), nen_tong_k6.json (19:41). Mọi file khác giữ mtime cũ: nen_antonia_phu_k0.npz 18:27, nen_antonia_lbs_k0.npz 18:28, nen_tong.json 18:28, phu_*/lbs_* 14:12–17:45. Chỉ dựa mtime (không có băm gốc)."
+I_cargo_test = "cargo test -p xuong-do-da --no-fail-fast: mọi dòng 'test result: ok', 0 failed (cong.rs 4+1 ignored; nen_cong 3+1 ignored; kiem_da_3_dot4 6 passed 1 ignored; kiem_da_3_dot2 42 passed; kiem_da_3_15_v2/v3, kiem_da_1_8: 0 passed, ignored). Trước khi sửa kỳ vọng: n1_bang_nguong_doi_chieu_02_da FAILED vì chờ Some(0.03)."
+
+[vong_3_loi]
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "NEN.md và SO_SANH_GAN_DA.md còn câu 'w cắt 3,94 % > 3 %' / cột toàn cục trượt P ghi cat_k_w_max — cũ sau khi nới 5 %.",
+  "xuyen::tam_cham trùng ~8 dòng khuôn BVH với cap_tu_xuyen_f64 — gom hàm chung.",
+  "Độ nhạy theo ô của cổng với lỗi nhỏ thấp (B1 1/67); phần bắt chính là lech_trai_phai_mm — nên thêm ca phá đối xứng cả hai bên.",
+  "Test cũ kiem_da_3_dot4.rs 298 dòng, sát trần 300 (người kiểm chỉ sửa kỳ vọng ở dòng 70 và thêm chú thích cùng dòng).",
+]
+
+# ===== VÒNG 2 (2026-12-10, người kiểm độc lập; test: crates/xuong-do-da/tests/kiem_da_3_15_v2.rs; chỉ phần k=0) =====
+[vong_2]
+vong = 2
+id = "DA-3.15"
+ket_luan = "dat_phan_k0"
+ket_luan_chi_tiet = "Phần k=0 ĐẠT (nền đúng golden Python tự tính, cổng N bật phụ 67/67, tắt phụ trượt 28/67). Phần nền k=4: CHƯA LÀM (chờ quyết định k), không tính trượt. Có lỗi nên sửa: ngưỡng mm tuyệt đối không tỉ lệ theo cỡ người."
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập vòng 2 (không phải tác giả)"
+lenh = [
+  "python -I cmp_nen.py (tự đọc vang/da/nen_antonia_phu_k0.npz, nen_tong.json, regex bảng BANG trong src/nen_o.rs)",
+  "cargo test -p xuong-do-da --release --test nen_cong -- --ignored --nocapture  (1 passed, 3,78 s)",
+  "cargo test -p xuong-do-da --release --test kiem_da_3_15_v2 -- --ignored --nocapture --test-threads=1  (3 passed, 8,27 s)",
+  "cargo test -p xuong-do-da --no-fail-fast ; cargo test -p xuong-da --no-fail-fast  (mọi dòng ok, 0 failed)",
+]
+
+[vong_2_ket_qua_nguyen_van]
+xuong_da = "dòng test result: ok. 4 passed; 0 failed; 2 ignored (cat_k.rs, 3,44 s); ok. 11 passed; 0 failed; 2 ignored (43,26 s); ok. 7 passed; 0 failed; 3 ignored (15,40 s, kiem_da_1_dot4); không dòng nào failed"
+xuong_do_da = "cong.rs: ok. 4 passed; 0 failed; 1 ignored (37,20 s); nen_cong.rs: ok. 3 passed; 0 failed; 1 ignored (0,10 s); kiem_da_3_dot4.rs: ok. 6 passed; 0 failed; 1 ignored; kiem_da_3_dot2.rs: ok. 42 passed; kiem_da_3_15_v2.rs: ok. 0 passed; 3 ignored; không dòng nào failed"
+cong_release_nen_cong = "BẬT phụ (174 xương), k = 0: 67 ô, 67 ô có nền, 0 ô lệch golden, 0 ô trượt N; toàn cục [] lệch T/P 4.2990 mm, V thân 0.01088 | TẮT phụ (LBS thuần): 28 / 67 ô trượt N; toàn cục [the_tich_than] | P bật phụ: 57 / 67 ô trượt; toàn cục [lech_trai_phai_mm, cat_k_w_max, cat_k_lech_mm], cat_k k=4 w_cat_max 0.2806 lech 2.588 mm"
+
+[vong_2_so_do]
+nen_dung_golden = "Python (numpy, không dùng Rust) đọc npz và regex src/nen_o.rs: 67/67 ô, mọi V/r/cạnh/lồi/lõm sai số tương đối ≤ 4,6e-7; số đếm (lật, xuyên, nếp, giãn, bẹp) trùng 67/67; NEN_CHUNG_O 4,299177 mm và 0,01088285 = ra.chung trong npz."
+nen_tu_dau = "KHÔNG lấy từ cổng Rust: sinh_da_do_nen.py + _sinh_da_do_nen_thuoc.py chỉ import numpy/scipy/bo_xuong (Python); LBS tự tính (tự kiểm ≤ 1e-9 với golden lbs/phu_antonia_f32) rồi làm tròn f32; không gọi cargo/Rust. Nền ghi riêng trái/phải (vd vai_90 V trái 0,9678, phải 0,9349), không còn ô '(cũ)' trong bảng (chữ '(cũ)' còn 1 chỗ trong chú thích đầu file mô tả bảng A cũ)."
+sai_so_rust_python = "bật phụ, từng loại số: V 5,7e-6; r 1,8e-5; cạnh 6,9e-5 (tương đối, mẫu số ≥ 1); lồi/lõm 1,6e-4 mm; số đếm lật/nếp/giãn/bẹp lệch 0 ô; xuyên lệch ±1 đúng 2 ô: co_nghieng_40/neck 6 vs 7, co_nghieng_40/head 20 vs 21; lệch > 1: 0 ô. Ngoại lệ ±1 hợp lý (đúng 2 ô cổ nghiêng, đúng như khai; test lech_o cho phép ±1 cho mọi ô nhưng thực tế chỉ dùng 2 ô; chưa thu hẹp ngoại lệ về đúng 2 ô — nên siết)."
+thu_pha = "B1 đặt w xương phụ nặng nhất (shin.L_xoan2) = 0, chuẩn hoá hàng: cổng N TRƯỢT (1/67 ô + toàn cục lech_trai_phai_mm). B2 dời khớp forearm.L 1 cm theo x: TRƯỢT (3/67 ô + lech_trai_phai_mm). Cổng bắt được cả hai, dù với B1/B2 phần lớn bắt qua chỉ số toàn cục chứ ít ô — độ nhạy theo ô thấp với đổi nhỏ."
+phong_1_2 = "Phóng Antonia 1,2× (đỉnh, nghi, dai): chỉ số không thứ nguyên giữ: |ΔV| 0,0000, |Δr| 0,0000, |Δcạnh| 0,0002, lồi/lõm ×1,2 lệch 0,000 mm (bán kính vùng/mỏm tỉ lệ đúng), 4 ô đổi số đếm. Nhưng SỐ Ô ĐẠT KHÔNG giữ: bật phụ 1,2× trượt 66/67 ô + lech_trai_phai_mm (ngưỡng lồi/lõm và lệch T/P đặt theo mm tuyệt đối từ nền Antonia nên nhân vật lớn 1,2× trượt oan). Tắt phụ 1,2×: 67/67 trượt."
+nhan_NEN_LBS = "đã sửa: grep 'NEN_LBS' toàn crates = 0 kết quả; tests/cong.rs nay so từng ô với golden nen_antonia_lbs_k0."
+golden_cu = "Trong vang/da có 89 file: 86 file không phải nen_* đều có mtime 14:12–14:20 hoặc 17:45 (phu_antonia_f32*, phu_*_f32), tức trước biên bản vòng 1 (18:13) và trước mọi sửa vòng 2; file mới đúng 3 cái nen_* (18:27–18:28: nen_antonia_phu_k0.npz, nen_antonia_lbs_k0.npz, nen_tong.json). Không bằng chứng bị ghi đè (không có băm gốc để so md5; chỉ dựa mtime)."
+nen_k4 = "CHƯA LÀM (chờ quyết định k); NEN_K = 0; NEN_CHUNG_O.cat_k = None. Không tính trượt."
+
+[vong_2_loi]
+loi_chan = []
+loi_nen_sua_khong_chan = [
+  "Ngưỡng 'mm' tuyệt đối (lồi/lõm, lech_trai_phai_mm) lấy từ nền Antonia không tỉ lệ theo cỡ người: nhân vật phóng 1,2× trượt 66/67 ô chỉ vì thế. Luật chung phải nhân ngưỡng mm với ti_le_co (đã có hàm ti_le_co trong ban_kinh_vung.rs).",
+  "Ngoại lệ xuyên ±1 áp cho mọi ô trong test (lech_o); thực tế chỉ 2 ô cổ nghiêng cần — siết thành danh sách 2 ô.",
+  "Độ nhạy theo ô của cổng với lỗi nhỏ thấp (B1 1/67, B2 3/67 ô); phần bắt chính là chỉ số toàn cục lech_trai_phai_mm.",
+  "Khi chốt k=4: sinh lại nền (cần bản Python của luật cat_k, hiện --cach luat báo lỗi) và đặt NEN_K.",
+]
+
+# ===== VÒNG 1 (giữ nguyên bên dưới) =====
+[vong_1]
+id = "DA-3.15"
+ket_luan = "khong_dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = "cargo test -p xuong-do-da --no-fail-fast (từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot4 -- --nocapture; cargo test -p xuong-do-da --release --test kiem_da_3_dot4 -- --ignored --nocapture; cargo test -p xuong-do-da --release --test cong cong_antonia_lbs_bat_phu -- --ignored --nocapture; python (numpy độc lập, thước kiem_da_phu/thuoc.py) trên vang/da/lbs_antonia*.npz, phu_antonia_f32_*.npz"
+
+[ket_qua_nguyen_van]
+tong_xuong_do_da = "19 dòng test result, 121 qua, 0 trượt, 2 bỏ qua (ignored); các dòng liên quan: nguong.rs ok. 6 passed; the_tich_than.rs ok. 5 passed (11.68s); cong.rs ok. 4 passed; 0 failed; 1 ignored (42.87s)"
+kiem = "test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 30.70s (kiem_da_3_dot4.rs)"
+kiem_release = "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 2.68s (c4_cong_phu_toc_do)"
+tac_gia_cong = "cong.rs: test result: ok. 4 passed; 0 failed; 1 ignored (cái bị ignore = cong_antonia_lbs_bat_phu, bật xương phụ)"
+
+[so_do]
+da_trong_cong = "c1: LBS tắt phụ vs lbs_antonia_<17 tư thế>: max 5,16e-7 m (≤ 2e-5); LBS + xương phụ Rust (174 xương) vs phu_antonia_f32_<17 tư thế>: max 5,02e-7 m (≤ 1e-5)"
+o_so_voi_numpy_doc_lap = "c2: 6 ô LBS thuần (khuyu 90/120/140 forearm.L, hang_90 thigh.L, goi_120 shin.L, vai_150 upper_arm.L): LẬT cổng 15/45/48/123/37/24 = numpy độc lập (xoay trộn) CHÍNH XÁC; số tam giác nhóm 805/2209/942/2208 = numpy chính xác (nên bán kính vùng 0,12/0,22/0,16/0,18 m đúng thước Python); lồi/lõm khuỷu 90/120/140 = +0,00/−5,03, +0,00/−11,45, +0,00/−16,82 = numpy trong 0,03 mm"
+bat_phu_toc_do = "release, bật phụ 174 xương: cổng N 1,32 s, P 1,23 s (≤ 10 s); LBS thuần 1,29–1,43 s; debug 14,9 s (kế hoạch ghi --release)"
+json = "c3 + c4: json(kq) → doc_json == kq (PartialEq) cho N và P, LBS thuần và bật phụ; sửa cap, đổi tên khoá, 'dat':1 → None; bang_chu có 'Kết luận'"
+ket_luan_cong_bat_phu = "Antonia LBS + phụ: cổng N = TRƯỢT (7/67 ô: khuyu_70 loi ×2, vai_90.R v_min+lom, vai_150.R v_min+lom, co_cui_40 head v_max, co_xoay_40 xuyen ×2); cổng P = TRƯỢT (57/67 ô; toàn cục: lech_trai_phai_mm 4,2990 > 0,05 và cat_k_lech_mm 2,62 > 1,0). Tiêu chuẩn đòi 'ĐẠT N / TRƯỢT P' — N KHÔNG đạt trên chính nhân vật làm nền"
+so_voi_nen = "V cổng khác nền > 1e-4: gối 120° 0,972 vs 0,966; háng 90° 0,998 vs 1,004; vai 90° 0,968 vs 0,954; vai 150° 0,903 vs 0,870 (khuỷu 45/90/120/140 trùng 3 chữ số); lật háng 47/49 vs 51; lồi/lõm gối −1,8 vs −2,0 (bán kính mỏm 7 cm vs 10 cm của người kiểm). Nguyên nhân: nền = k=4 Python phụ; cổng chạy k=0, không cắt k; thước lật khác"
+tuan_thu = "cong.rs 168, do_o.rs 115, bao_cao.rs 156, json_doc.rs 164 dòng; hàm dài nhất ~45 (chay_cong); không unsafe/todo!"
+
+ly_do = "Thành phần đều đúng (da trùng đáp án 17 tư thế, từng ô trùng numpy độc lập, JSON khứ hồi, 1,3 s) nhưng tiêu chuẩn DA-3.15 'ra đúng các số nền ± 1e-4, kết luận ĐẠT N' KHÔNG đạt: N TRƯỢT 7 ô trên chính Antonia+phụ, và số lệch nền > 1e-4 (do không cắt k, nền chỉ nửa trái, một số nền '(cũ)', thước lật khác). Cổng cũng chưa dùng cắt k (DA-1.7 khong_dat) để so nền k=4."
+loi_chan = [
+  "Cổng N TRƯỢT trên Antonia + phụ (7 ô) — tiêu chuẩn đòi ĐẠT N. Hướng: (1) nền N phải đo từ CHÍNH cổng (hoặc cổng phải áp cùng k=4 và cùng thước lật với nền); (2) nền nửa trái được áp cả hai bên: vai_90.R V 0,935 < nền 0,954 (lệch gương nguồn 2,56–4,3 mm) — cần nền theo bên hoặc ghi rõ ngoại lệ; (3) bỏ/đo lại các ô nền '(cũ)' (khuỷu 70 lồi 1,7; cổ xuyên 0).",
+  "'ra đúng các số nền ± 1e-4' không thể đạt khi cổng chạy da k=0 còn nền là k=4 (phụ thuộc DA-1.7 khong_dat) — cần quyết lại tiêu chuẩn hoặc làm DA-1.7 trước.",
+]
+loi_nen_sua_khong_chan = [
+  "Bán kính vùng đếm và bán kính mỏm: 0,12/0,16/0,22/0,18/0,17 m là SỐ TUYỆT ĐỐI (m). Trùng thước Python người kiểm (tu_the.py TU_THE: khuỷu 0,12, gối 0,16, háng 0,22, vai 0,18) và cổ 0,17 (SOI_DA _sinh_da_do_dung.py; SOI_DA gối 0,18 còn người kiểm 0,16 — Rust theo người kiểm, hợp nền). Nhưng chỉ đúng với Antonia: cổng cho nhân vật cỡ khác (trẻ/ cao) phải tỉ lệ theo cỡ (ví dụ theo độ dài xương/cả thân) — luật chung. Nên sửa.",
+  "Mỏm lồi/lõm: Python dùng bán kính 7 (khuỷu) / 10 (gối) / 16 (háng) / 12 (vai) cm; Rust dùng 7 cm và dự phòng R nhóm (háng 22 cm) → gối −1,8 vs nền −2,0, vai 150 −0,9 trùng; nên dùng đúng bảng bán kính mỏm theo loại khớp.",
+  "tests/cong.rs NEN_LBS ghi nhãn 'LBS thuần' cho cột lồi/lõm (+4,1/−1,6 …) nhưng đó là cột CŨ → test chỉ in nên không sai, nhưng gây hiểu nhầm (xem điểm (b)).",
+  "Thước lật của cổng (xoay trộn theo da, SOI_DA) khác thước người kiểm (xương trội) nên 5 ô lật không so được với bảng nền (45 vs 40, 48 vs 42, 123 vs 113, 37 vs 24, 24 vs 15 trên LBS thuần).",
+]
+ghi_chu = """Điểm (a): lat.rs ĐÚNG theo định nghĩa SOI_DA (xoay trộn Σw·M, trung bình 3 đỉnh). Người kiểm tính lại bằng numpy hai cách trên cùng nhóm 805 tam giác khuỷu 120°: xoay trộn = 45 (= cổng), xương trội (R_troi như kiem_da_phu/thuoc.dem_lat) = 40 (= nền); cả 4 ô khuỷu 90/120/140 + háng 90 đều trùng 17/40/42/113 (xương trội) và 15/45/48/123 (trộn). Cả hai đúng theo thước của mình; 40 là thước người kiểm, 45 là thước cổng.
+Điểm (b): Lồi 0,0 mm ở LBS thuần ĐÚNG, do_o.rs/mom.rs KHÔNG lỗi: numpy độc lập (tâm khớp nghỉ vs tâm khớp tư thế từ ma_tran_da·nghi, đỉnh 7 cm, cùng bên, họ UpperArm ≥ 0,5) ra +0,00/−5,03 (khuỷu 90°) = Rust. Số '+4,1' của nền là cột CŨ (xương phụ cũ) của bảng người kiểm (chuỗi 'LBS·CŨ·MỚI' chỉ áp cho V; lồi/lõm ghi 'CŨ → MỚI'). Khi bật phụ, Rust ra +4,9/−0,2 (khuỷu 90°), +5,2/−0,6 (120°), +6,2/−0,9 (vai 150°), 0,0/−5,3 (háng) = nền MỚI.
+Điểm (c): V thân háng 90° LBS ra −2,96 % ĐÚNG. Người kiểm chạy thước thuoc.the_tich_nap (Python) trên golden lbs_antonia_hang_90: −2,957 % (toàn lưới) và −2,957 % (thân chính). Nền '+1,34 %' là cột CŨ (xương phụ cũ) → '+1,34 → +0,01 %' = CŨ → MỚI; bật phụ Rust ra +0,009 % = Python phu_antonia_f32 +0,009 %. Không mâu thuẫn.
+Điểm (d): xem loi_nen_sua_khong_chan 1–2."""

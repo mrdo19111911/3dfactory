@@ -1,0 +1,61 @@
+NHẬT KÝ TỪNG BƯỚC — xong pha 2 (2026-12-18). Hợp đồng GIAO_DIEN_NHAT_KY.md N-1…N-6. Sao lưu: giao_dien_sao_luu_2026-12-15/sua_1812f_nhat_ky/
+KẾT LUẬN: đã đi dây đủ 9 nhóm N-3 + N-4; test (a)–(e) qua; mẫu log thật 90 dòng / 11 274 byte, đọc dựng lại được cả kịch bản. 10 000 dòng = 0,033 s.
+TẠO: crates/xuong-nhat-ky/** (pha 1; thêm SoGhi::ghi_moc: dòng thường xả các luồng gọn trước → dòng đếm đúng chỗ) ; xuong-app/src/nhat_ky_app.rs (176) ; xuong-app/src/nhat_ky_nguon.rs (99) ; xuong-app/tests/nhat_ky.rs
+SỬA: xuong-app/Cargo.toml, xuong-bang/Cargo.toml (+xuong-nhat-ky path) ; xuong-bang/src/thong_tin.rs:40-42 (N-4) ; xuong-app/src: lib, main(+1 dòng), ung_dung_lenh, ung_dung_gui, tho, ung_dung_mo, ung_dung_ghep, ung_dung_tep, tu_luu, ung_dung_xuat, ung_dung_xuat_nen, ung_dung_thoat, ung_dung_chay, loi, cong_cu, cong_cu/luot, ung_dung_phat, ung_dung_mat_song, ung_dung_vo, ung_dung_thu_vien, chia_nho_canh, kich_ban, kich_ban_cua_so, thu_vien_anh, ghep/toc_vai, goi/toc, goi/bo_do (.rs). Mọi tệp ≤ 300 dòng.
+ĐIỂM MÓC (xuong-app/src):
+ mo_app  main.rs:8 → nhat_ky_app::mo_app (exe, pid, đối số, cwd, mọi XUONG_*, đường log; thư mục = XUONG_NHAT_KY_THU_MUC hoặc ~/.xuong/nhat_ky)
+ nguon   ung_dung_ghep.rs:17,50,54 (khởi động, ms nạp, lỗi→giả) ; ung_dung_chay.rs:76 (thiếu npz) ; ung_dung_mo.rs:87-89 (đổi nguồn + nguồn CŨ + số bước hoàn tác bị bỏ), :135 (mở tệp) ; cong_cu.rs:165 (thay bằng kết quả công cụ) ; ung_dung_lenh.rs:162 (sau tầng Xuong: số xương, CÓ/KHÔNG bảng gắn da). Loại máy: THAM SỐ / GLB CỐ ĐỊNH / GIẢ, số thanh, đỉnh, tam giác, núm.
+ lenh    ung_dung_lenh.rs:55-63 (Debug ≤300, kéo gọn: dòng đầu + "×N, lần cuối"), :113/:126 Hoàn tác / Làm lại (khoá: cũ → mới, số bước) ; ung_dung_thu_vien.rs:51
+ xem     ung_dung_lenh.rs:49 (Phat), :75 (mọi LenhXem, gọn theo khoá bỏ chữ số)
+ tang    gửi: ung_dung_gui.rs:43 (thế hệ, tầng, LÝ DO; "gửi lại vì đang lỗi [Toc]") + ly_do ở lenh:61,96,103,114,127 / phat:61 / mat_song:92 / vo:79 / mo / tep:87 / goi toc:101, bo_do:109 / chay:106 ; nhận: tho.rs:223 (ms, lưới/đỉnh/tam giác hoặc lỗi nguyên văn) ; pha con: toc_vai.rs:96-98 (dựng tóc, chân tóc), :150 (từng món), chia_nho_canh.rs:183 (Tách)
+ cong_cu cong_cu.rs:86,91 (không bắt đầu được), :122 Huỷ, :201-212 kết thúc (giây, tệp+byte, 20 dòng cuối, THAY/KHÔNG thay) ; luot.rs:98 bắt đầu (plugin.lệnh, vào/ra/tham số/thư mục), :192 XOÁ tệp ra cũ (+byte), :198 xuất vào (đỉnh, xương, da, morph)
+ tep     ung_dung_tep.rs:42-49 lưu (+GHI ĐÈ), :80-87 mở, :25-30 tự lưu ; tu_luu.rs:111 XOÁ tự lưu cũ ; ung_dung_thoat.rs:40 ; ung_dung_mo.rs:33,42,64,70 ; ung_dung_xuat.rs:94,99 ; ung_dung_xuat_nen.rs:113,127 (+GHI ĐÈ) ; kich_ban.rs:150, thu_vien_anh.rs:32 (ảnh)
+ loi     loi.rs:97 bản sao gọn (lặp = 1 dòng + 1 dòng đếm), loi.rs:57 PANIC ; xuong.log không đổi định dạng
+ dong_app ung_dung_thoat.rs:23,42,50 (lý do, khi PANIC) ; kich_ban_cua_so.rs:87 ; ung_dung_chay.rs:183 (cửa sổ đóng) ; xa_lap() trước khi thoát
+CHƯA MÓC: dòng lệnh đầy đủ của plugin (dựng trong xuong-tien-trinh/src/chay.rs, không lộ ra; ghi ở mức plugin.lệnh + YeuCau) ; log bên trong các crate thuật toán (ngoài lượt) ; số xương/da của nguồn chỉ có sau tầng Xuong (dòng nguon riêng) ; N-4 chỉ kiểm bằng biên dịch + test xuong-bang, CHƯA nhìn ảnh.
+HÀNH VI: chỉ thêm ghi log + đo Instant; tắt (XUONG_NHAT_KY=0 hoặc chưa mo — mọi test cũ) thì mọi hàm trả ngay. Không đổi kiem/**, test cũ, ngưỡng, ảnh chuẩn.
+TEST (--offline --profile thu; log _log/dot_1812e/nhat_ky_test/): xuong-nhat-ky 11/0/0 ; xuong-app --lib 39/0/1 ; --test nhat_ky 1/0/0 (b+c) ; --test lenh 4/0/0 ; --test chan_toc 7/0/0 ; xuong-bang 210/0/1 (1 cảnh báo mut có sẵn ở kiem_gd_3_5.rs). Không chạy toàn bộ -p xuong-app.
+ (c): Toc lỗi 50 lần → [loi] đúng 2 dòng (lỗi + "×50 lần nữa"), dòng nhận lỗi gọn, cả phần < 60 dòng.
+MẪU THẬT: target/thu/xuong-app.exe, cửa sổ ẩn ngoài màn hình, kịch bản _log/dot_1812e/nhat_ky_thu/kb.txt (Bộ công sở, Rộng vai 0.4, Tóc đuôi ngựa dài, Chân tóc 20, Tách, Hoàn tác, Xuất GLB → xuat/mau.glb 47,8 MB), 0 dòng lỗi, rc=0, không chụp ảnh.
+ Log: _log/dot_1812e/nhat_ky_thu/log/buoc_1797593862_37280.log — 90 dòng, 11274 byte. Chú ý: lúc thoát app tự lưu vào ~/.xuong/tu_luu và XOÁ 1 bản tự lưu cũ nhất (tu_luu_001797583621043_000001, 15:47 giờ máy) theo luật giữ 20 bản có sẵn.
+40 DÒNG ĐẦU (dòng dài cắt ở 170 ký tự):
+1797593862.798 +0.000 [nhat_ky] mở nhật ký D:/single-person-v4/xuong/_log/dot_1812e/nhat_ky_thu/log\buoc_1797593862_37280.log (UTC 2026-12-18 11:37:42)
+1797593862.798 +0.000 [mo_app] exe=D:\single-person-v4\xuong\target\thu\xuong-app.exe pid=37280 đối số=[] thư mục làm việc=D:\single-person-v4\xuong
+1797593862.798 +0.000 [mo_app] nhật ký=D:/single-person-v4/xuong/_log/dot_1812e/nhat_ky_thu/log\buoc_1797593862_37280.log xuong.log=C:\Users\Ryzen\.xuong\xuong.log biế…
+1797593863.313 +0.515 [nguon] khởi động, nạp D:\single-person-v4\newcharmorph\du_lieu\antonia_e.npz (512 ms): NGUON: D:\single-person-v4\newcharmorph\du_lieu\antonia_e…
+1797593863.352 +0.553 [tang] gửi thế hệ 0: tầng [Than, Xuong, Da, Mat, Toc, Vai, Dong, GanDa, Ve]; lý do: không có lý do mới (lượt chờ rảnh / lượt đầu)
+1797593863.352 +0.554 [tang] gửi thế hệ 1: tầng [Toc]; lý do: tóc mở đầu Some("white_hair_arraged_to_one_side_with_bones") (XUONG_TOC)
+1797593863.352 +0.554 [tang] nhận Than thế hệ 0: 0.2 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797593863.379 +0.581 [tang] nhận Xuong thế hệ 1: 27.4 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797593863.380 +0.581 [tang] nhận Da thế hệ 1: 0.1 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797593863.380 +0.581 [tang] nhận Mat thế hệ 1: 0.0 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797593863.380 +0.581 [tang] nhận Dong thế hệ 1: 0.1 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797593863.381 +0.583 [tang] nhận GanDa thế hệ 1: 1.8 ms, 9 lưới, 56877 đỉnh, 81572 tam giác, 0 ghi chú
+1797593863.383 +0.584 [tang] nhận Ve thế hệ 1: 0.0 ms, tầng không có máy
+1797593863.392 +0.594 [nguon] nhân vật (tầng Xuong): 54 xương, bảng gắn da: CÓ, 36030 đỉnh, 71980 tam giác
+1797593863.591 +0.792 [tang] nhận Vai thế hệ 1: 211.1 ms, 1 lưới, 5874 đỉnh, 6824 tam giác, 0 ghi chú
+1797593863.687 +0.889 [tang] pha Toc white_hair_arraged_to_one_side_with_bones: dựng 307.5 ms (1 lưới, 7649 đỉnh); chân tóc 0 mm: 0.0 ms
+1797593863.687 +0.889 [tang] nhận Toc thế hệ 1: 307.6 ms, 1 lưới, 7649 đỉnh, 9896 tam giác, 0 ghi chú
+1797593864.887 +2.089 [tang] gửi thế hệ 2: tầng [Mat, GanDa, Ve]; lý do: mắt sống (chớp / nhìn)
+1797593864.887 +2.089 [tang] nhận Mat thế hệ 2: 0.0 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797593864.889 +2.091 [tang] nhận GanDa thế hệ 2: 1.8 ms, 9 lưới, 56877 đỉnh, 81572 tam giác, 0 ghi chú
+1797593864.890 +2.092 [tang] nhận Ve thế hệ 2: 0.0 ms, tầng không có máy
+1797593865.817 +3.019 [lenh] BatDauKeo (bắt đầu kéo); 0 bước hoàn tác
+1797593865.817 +3.019 [lenh] MacDo { id: "bo_cong_so", mac: true }
+1797593865.817 +3.019 [lenh] KetThucKeo (nhả); 1 bước hoàn tác
+1797593865.817 +3.019 [tang] … ×9 lần nữa như trên, lần cuối: gửi thế hệ 11: tầng [Mat, GanDa, Ve]; lý do: mắt sống (chớp / nhìn)
+1797593865.817 +3.019 [tang] gửi thế hệ 12: tầng [Vai, Ve]; lý do: lệnh MacDo { id: "bo_cong_so", mac: true }
+1797593865.817 +3.019 [tang] … ×9 lần nữa như trên, lần cuối: nhận Ve thế hệ 11: 0.0 ms, tầng không có máy
+1797593865.817 +3.019 [tang] nhận Ve thế hệ 12: 0.0 ms, tầng không có máy
+1797593865.969 +3.170 [tang] pha Vai mặc bo_cong_so: 151.3 ms, 20145 đỉnh
+1797593866.157 +3.359 [tang] nhận Vai thế hệ 12: 340.1 ms, 2 lưới, 20321 đỉnh, 24388 tam giác, 0 ghi chú
+1797593867.293 +4.494 [lenh] BatDauKeo (bắt đầu kéo); 1 bước hoàn tác
+1797593867.293 +4.494 [lenh] DatThanh { tang: Than, ten: "MR rong vai", cu: Some(0.0), moi: Some(0.39999974) }
+1797593867.293 +4.494 [tang] gửi thế hệ 13: tầng [Than, Xuong, Da, Mat, Toc, Vai, Dong, GanDa, Ve]; lý do: lệnh DatThanh { tang: Than, ten: "MR rong vai", cu: Some(0.0…
+1797593867.293 +4.495 [tang] nhận Than thế hệ 13: 0.1 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797593867.299 +4.501 [lenh] KetThucKeo (nhả); 2 bước hoàn tác
+1797593867.315 +4.517 [tang] nhận Xuong thế hệ 13: 22.0 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797593867.315 +4.517 [tang] nhận Da thế hệ 13: 0.0 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797593867.315 +4.517 [tang] … ×9 lần nữa như trên, lần cuối: nhận Mat thế hệ 11: 0.0 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797593867.315 +4.517 [tang] nhận Mat thế hệ 13: 0.0 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú
+1797593867.315 +4.517 [tang] nhận Dong thế hệ 13: 0.0 ms, 0 lưới, 0 đỉnh, 0 tam giác, 0 ghi chú

@@ -1,0 +1,9 @@
+F2 xong. cargo test --offline --profile thu -p xuong-bang: cả crate đạt (43 nhóm test ok, 0 trượt).
+Tệp sửa: src/chia_nho.rs, src/kieu_xem.rs (chỉ chú thích), tests/{tach,chia_nho,dai_mot_dong}.rs. goc_nhin*.rs không cần đổi. Sao lưu: giao_dien_sao_luu_2026-12-15/sua_1812d_tach2/.
+1. dong_trang_thai(xem, nhap) đổi chữ ký (thêm nháp): sẽ tách N | đang đo… (nháp ≠ ap, so_vuot None) | đã tách A → B [(dừng ở trần 1,5 triệu)] | đang tách… | chưa tách.
+2. Nút Tách bật chỉ khi so_vuot = Some(n>0).
+3. Chú thích mờ nhỏ `CHU_THICH` (pub const), label wrap, max_width = bề rộng nội dung hiện có → popup không rộng thêm (test so bề rộng thanh).
+4. Nghi vấn review_C 69–70: KHÔNG kẹt. bo_cuc.rs:175 vẽ Panel::top("bo_cuc_goc_nhin") → BangGocNhin::ve vô điều kiện mỗi khung (không phụ thuộc thẻ/ẩn bảng; ung_dung_vo.rs:22 gọi ve_bo_cuc mỗi khung). ve_tach luôn chạy; popup đóng (Esc/Đóng/bấm nút) → mo=false → phát TachNhap(None). Không cần sửa.
+5. Test thêm: trang_thai_cac_ca (chia_nho.rs); dong_trang_thai_hien_trong_popup (5 ca), nut_tach_chi_bat_khi_co_so_vuot_duong (None/Some(0) mờ, Some(5) bật), chu_thich_co_mat_va_khong_nong_popup (tach.rs); sửa bam_tach_phat_dat_tach (cần so_vuot Some để bấm Tách). Literal TachXem đã thêm cham_tran.
+6. [N7] dai_dem_dong_theo_be_rong — SỐ ĐO THẬT: 1280 px → 1 dòng; 1100 px và 1000 px → 2 dòng (hai nút cuối của TRONG_DAI, "Lệch pháp tuyến"/"Tách tam giác", xuống y 67,5 so với 42,5; cả 2 trạng thái đã đo). Test chỉ khẳng định đúng số đo (1280→1, còn lại →2), KHÔNG nới. Hợp đồng "dải một dòng ở 1000–1279" chưa đạt: cần quyết (hạ cỡ nút/ẩn bớt hoặc chấp nhận 2 dòng).
+Chưa chắc: không có.

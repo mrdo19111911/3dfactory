@@ -1,0 +1,22 @@
+Đồ mặc đã khớp sẵn lên Antonia mặc định. Mỗi bộ một cặp: <id>.glb (lưới + ảnh) và <id>.gan (trọng số, loại mảnh, da ẩn, đế giày).
+Giao diện tệp: xuong/ke_hoach/do_da_may_2026-12-16.md
+
+bo_cong_so
+  Tệp nguồn: models/Origin Obj/gloria.glb
+  Tác phẩm: "Gloria", tác giả Vasian-Digital3D (https://sketchfab.com/Vasian-Digital3D)
+  Trang gốc: https://sketchfab.com/3d-models/gloria-eace952275f14c69a94578a362b5bb78
+  Giấy phép: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+do_chien
+  Tệp nguồn: models/quiet_nude_-_kranaway.glb
+  Tác phẩm: "QUIET NUDE - KRANAWAY", tác giả BRANDON-KRANAWAY (https://sketchfab.com/BRANDON-KRANAWAY)
+  Trang gốc: https://sketchfab.com/3d-models/quiet-nude-kranaway-63961a1c13e14b14bffc81546ca23263
+  Giấy phép: CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+  Bỏ một món: Object_44 (vòng buộc tóc, đi kèm mái tóc không có trong bộ).
+
+Tác giả và giấy phép chép từ phần thông tin ghi trong chính tệp GLB nguồn, chưa đối chiếu với trang gốc.
+Phải ghi công tác giả khi phân phối, và nói rõ là đã chỉnh sửa.
+Đã sửa so với tệp gốc: chỉ giữ quần áo (không có thân người, không có xương), dời đỉnh cho vừa Antonia, ảnh lớn hơn 2048 thu về 2048.
+
+Tạo lại: cd xuong/nghien_cuu/do_theo_than_goc && python xuat.py
+Kiểm lại: python kiem_xuat.py

@@ -1,0 +1,20 @@
+id = "DA-2.8"
+vong = 1
+ket_luan = "dat"
+ket_luan_chi_tiet = "ĐẠT. Tự đo lại trên Antonia: khuỷu 120° lồi +5,23 → +5,00 mm (≤ 8), V 0,928 → 0,966 (≥ 0,95), nếp mới 0 (≤ 15), gối 120° giãn>2 35/36 → 11 (≤ 15); ô P 14 → 24/67; 174 → 206 xương; tắt (he_so 0 / mặc định) = trùng từng bit, cổng N 67/67; bật: N trượt 6/67 ô (khuỷu 70/90 v_min 0,998→0,991 và 0,986→0,984; khuỷu 120 cạnh max 1,662 → 1,733, giãn2) — đúng lời khai, tuỳ chọn mặc định tắt nên không chặn. Luật chung: không tên xương, không hằng mm tuyệt đối (mọi hằng là bội r hoặc tỉ lệ độ dài xương: HE_SO_NOI, TRAN_DAI 0,5, K_TRAN 0,15); phóng ống giả 0,5×/2×: r, rong, h1, h2 tỉ lệ cỡ (lệch < 5e-3). Ống giả, mọi hệ số 1e-3..1e4, riêng dải/riêng vành, gập 0..2,6 rad: không NaN, Σw = 1, cạnh giãn bật ≤ tắt. Hai dáng cực trị: không panic/NaN, N trượt (ô) 48 → 40 (dáng 1), 63 → 59 (dáng 2); khuỷu 120 V 0,920 → 0,961 / 0,944 → 0,981; chỉ khuỷu 120 dáng 1 cạnh max 1,625 → 1,775."
+ngay = "2026-12-10"
+tong_ket = "cargo test -p xuong-phu --no-fail-fast: 18 nhóm, 81 passed, 0 failed (gồm 4 test kiểm mới). -p xuong-da --no-fail-fast: 16 nhóm, 66 passed, 0 failed, 15 ignored. -p xuong-do-da: bản debug quá chậm (cong.rs > 25 phút) nên dừng; chạy bản --release --no-fail-fast: 30 nhóm, 136 passed, 0 failed, 34 ignored (test nặng chạy riêng bằng --ignored như ghi ở lenh)."
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-do-da --release --test kiem_da_dot6 -- --ignored --nocapture --test-threads=1 (a_vung_tron_antonia, b_vung_tron_cuc_tri)",
+  "cargo test -p xuong-phu --release --test kiem_da_2_dot6 -- --nocapture (vung_tron_ti_le_theo_co, vung_tron_khong_nan_o_goc_cuc_doan)",
+  "cargo test -p xuong-phu --no-fail-fast; -p xuong-da; -p xuong-do-da (xem dòng tổng kết ở báo cáo)",
+]
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: vung_tron.rs 149, vung_tron/gap.rs 90, vung_tron/vanh.rs 56, tests/vung_tron.rs 139, vung_tron_cong.rs 75; file kiểm mới: xuong-phu/tests/kiem_da_2_dot6.rs 157, xuong-do-da/tests/kiem_da_dot6.rs 151, kiem_dot6/mod.rs 56, kiem_dot6/dang_do.rs 132. Không file > 300; hàm dài nhất noi_tat_ca_voi 42, gap_mui 49. lib.rs chỉ mod (+ chú thích). Trùng lặp: gap.rs/vanh.rs cùng dựng mặt nạ họ trên/dưới (nhỏ); chay/co_phu/so_dat lặp ở vung_tron_cong.rs và ngon_cong.rs (test)."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "Bật nới làm N trượt 6 ô (v_min khuỷu 70/90, cạnh max khuỷu 120): nếu muốn bật mặc định cần nới nền N cho các ô ấy.",
+  "Khuỷu 120 dáng 1: cạnh max 1,625 → 1,775 (+9 %) khi bật — theo dõi.",
+]

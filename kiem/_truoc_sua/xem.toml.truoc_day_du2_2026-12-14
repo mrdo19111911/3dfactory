@@ -1,0 +1,259 @@
+# Cổng miền XEM (XEM-99.1). Chạy: `cargo run -p xuong-kiem --offline -- cong --mien xem` (cwd = xuong/).
+# Định dạng: crates/xuong-kiem/src/doc_toml.rs. Mỗi mục XEM-* trong ke_hoach/06_xem_giao_dien.md (bảng mục 5)
+# có đúng 1 cổng (id = ID mục); thêm XEM-0.4 (mục sửa lỗi có biên bản kiem/bien_ban/XEM-0.4.toml).
+#
+# Ghi chú cách viết:
+# - Mọi lệnh cargo: --offline, chỉ `-p <crate>`, bản debug (06_xem: "cargo test -p <crate>"); không --workspace,
+#   không --release. Cổng chỉ chạy file test của mục (`--test <file>`), tên file đã kiểm có trong crates/*/tests/.
+# - KHÔNG mở cửa sổ: bỏ các phần tiêu chuẩn cần chạy cửa sổ (examples thu_ve/thu_canh/so_cu, chụp ảnh qua
+#   xuong-xem.exe với XUONG_XEM_CHUP). Phần đó chỉ kiểm biên dịch (`cargo check --examples`) — xem mo_ta từng cổng.
+#   Test GPU (ngoai_man, kiem_xem_1_4, ve_canh_gpu, kho_anh…) vẽ ra ảnh đích ngoài màn hình; máy không có GPU thì test
+#   tự in "BỎ QUA" và qua → cổng ĐẠT nhưng KHÔNG chứng minh phần GPU (06_xem mục 5: bỏ qua không tính là qua).
+# - Định dạng [[cong]] KHÔNG có trạng thái "bỏ qua/chưa". Quy ước (như DA-4.1 trong da.toml):
+#   * Mục CHƯA làm: lệnh dự kiến gồm test tác giả (nếu đã có) + `--test kiem_xem_<x>_<y>` (phép kiểm độc lập, chưa
+#     có) → cargo báo "no test target" → cổng TRƯỢT cho tới khi mục xong. Đúng sự thật, không nới.
+#   * Mục BỎ (đã gộp/chuyển miền): cổng kiểm dòng của ID miền nhận còn trong ke_hoach/CHECKLIST.md; việc kiểm thật
+#     nằm ở cổng của miền nhận (DA-1.2, DA-1.9 → da.toml; XUAT-8.1, XUAT-8.2 → xuat.toml; KIEM-1.5 → kiem.toml).
+# - XEM-2.1: biên bản 2026-12-11 ket_luan = "truot" (rò kho lưới, cờ gọi lồng không đặt lại sau panic) → cổng có thể
+#   TRƯỢT tới khi sửa; giữ nguyên test kiểm độc lập.
+# - Chỉ chạy được trên Windows (cmd /C, dir, findstr).
+
+# ---------- Mục đã xong (crate cũ xuong-xem) ----------
+
+[[cong]]
+id = "XEM-0.1"
+mo_ta = "đọc GLB → NhanVat (crate cũ): --test doc (file thật tự bỏ qua nếu thiếu + GLB tự dựng)"
+lenh = ["cargo", "test", "-p", "xuong-xem", "--offline", "--test", "doc"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-0.2"
+mo_ta = "gắn da CPU + lấy mẫu hoạt ảnh (crate cũ): da, hoat + kiểm độc lập (LBS ngây thơ, pháp tuyến)"
+lenh = ["cargo", "test", "-p", "xuong-xem", "--offline", "--test", "da", "--test", "hoat", "--test", "kiem_doc_lap", "--test", "kiem_doc_lap_2"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-0.3"
+mo_ta = "máy quay + chụp BMP (test lib của crate cũ, không mở cửa sổ); phần chạy cửa sổ thật KHÔNG kiểm ở cổng"
+lenh = ["cargo", "test", "-p", "xuong-xem", "--offline", "--lib"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-0.4"
+mo_ta = "sửa 5 lỗi đọc GLB/bảng (crate cũ): test tái hiện + 3 phần kiểm độc lập (biên bản XEM-0.4)"
+tang = "cham"  # KIEM-4.2: đo 16 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_xem.json 2026-12-12, máy bận
+lenh = ["cargo", "test", "-p", "xuong-xem", "--offline", "--test", "doc_loi", "--test", "doc_loi_2", "--test", "doc_loi_3", "--test", "bang_rong", "--test", "kiem_xem_0_4", "--test", "kiem_xem_0_4_b", "--test", "kiem_xem_0_4_c", "--", "--test-threads=1"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-1.0"
+mo_ta = "khung xuong-ve: test lib (gia) + kiểm độc lập kiem_xem_1_0 (chay từ luồng test → Err, không mở cửa sổ)"
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--lib", "--test", "kiem_xem_1_0"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-1.1"
+mo_ta = "chế độ tất định (crate cũ): đọc biến môi trường chụp (tat_dinh) + nạp/ứng dụng; phần chụp 4 ảnh chuẩn cần cửa sổ ẩn (kiem/anh_chuan/xem/LENH.md) KHÔNG chạy ở cổng"
+tang = "cham"  # KIEM-4.2: đo 69.9 s (dat) >= 10 s; đo sạch 2026-12-14 (0-0 tiến trình cargo/rustc, CPU nền 2-4%)
+lenh = ["cargo", "test", "-p", "xuong-xem", "--offline", "--test", "tat_dinh", "--test", "kiem_xem_chup_tat_dinh", "--test", "may_quay_can", "--test", "kiem_can_mat"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-1.2"
+mo_ta = "BỎ (gộp → DA-1.2, cổng ở da.toml): kiểm dòng DA-1.2 còn trong CHECKLIST.md"
+lenh = ["findstr", "/r", "/c:^| DA-1.2 |", "ke_hoach\\CHECKLIST.md"]
+doc = "ma_thoat"
+qua_gio_giay = 30
+
+[[cong]]
+id = "XEM-1.3"
+mo_ta = "BỎ (chuyển → XUAT-8.1, xuong-glb; cổng ở xuat.toml): kiểm dòng XUAT-8.1 còn trong CHECKLIST.md"
+lenh = ["findstr", "/r", "/c:^| XUAT-8.1 |", "ke_hoach\\CHECKLIST.md"]
+doc = "ma_thoat"
+qua_gio_giay = 30
+
+[[cong]]
+id = "XEM-1.4"
+mo_ta = "bộ vẽ sang xuong-ve: check tests+examples; Canh nhiều vật vẽ ngoài màn hình (kiem_xem_1_4, ve_canh_gpu), tat_dinh. Chụp lại 4 ảnh qua so_cu/thu_ve (cửa sổ) KHÔNG chạy ở cổng"
+# KIEM-4.2: tầng nhanh: đo 7.0 s (dat) < 10 s; 3 lần, trung vị (7.0, 5.1, 10.3); đo sạch 2026-12-14f sau opt-level 3 (0-0 tiến trình cargo/rustc, CPU nền <= 25% theo bộ đếm hiệu năng; WMI do_cong ghi 0-24%, nhiễu)
+lenh = ["cmd", "/C", "cargo check -p xuong-ve --offline --tests --examples && cargo test -p xuong-ve --offline --lib --test kiem_xem_1_4 --test ve_canh_gpu --test tat_dinh"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-2.1"
+mo_ta = "ve_ngoai không cửa sổ: ngoai_man (2 lần lệch 0 %) + kiểm độc lập kiem_xem_2_1 (biên bản 2026-12-11 TRƯỢT). Phần so với cửa sổ KHÔNG chạy ở cổng"
+tang = "cham"  # KIEM-4.2: đo 13.8 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 94-82%)
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "ngoai_man", "--test", "kiem_xem_2_1"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-2.2"
+mo_ta = "BỎ (gộp → KIEM-1.5, crate xuong-anh; cổng ở kiem.toml): kiểm dòng KIEM-1.5 còn trong CHECKLIST.md"
+lenh = ["findstr", "/r", "/c:^| KIEM-1.5 |", "ke_hoach\\CHECKLIST.md"]
+doc = "ma_thoat"
+qua_gio_giay = 30
+
+[[cong]]
+id = "XEM-2.3"
+mo_ta = "kho ảnh + mipmap CPU: mip 1×1 = trung bình ± 1/255; 4096² ≤ 150 ms (kho_anh + kiem_xem_2_3)"
+tang = "cham"  # KIEM-4.2: đo 13.6 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 88-83%)
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "kho_anh", "--test", "kiem_xem_2_3"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-3.1"
+mo_ta = "BỎ (chuyển → XUAT-8.2; cổng ở xuat.toml): kiểm dòng XUAT-8.2 còn trong CHECKLIST.md"
+lenh = ["findstr", "/r", "/c:^| XUAT-8.2 |", "ke_hoach\\CHECKLIST.md"]
+doc = "ma_thoat"
+qua_gio_giay = 30
+
+[[cong]]
+id = "XEM-3.2"
+mo_ta = "tiếp tuyến theo UV: ⟂ < 1e-4, so MikkTSpace Blender 95 % ≤ 5° (tiep_tuyen, tiep_tuyen_blender, kiem_xem_3_2)"
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "tiep_tuyen", "--test", "tiep_tuyen_blender", "--test", "kiem_xem_3_2"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-6.1"
+mo_ta = "tia từ chuột, chọn đoạn theo px, tia–tam giác: 100/100 (chon + kiem_xem_6_1)"
+tang = "cham"  # KIEM-4.2: đo 12.7 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 99-90%)
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "chon", "--test", "kiem_xem_6_1"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-8.2"
+mo_ta = "BỎ (chuyển → DA-1.9, cổng ở da.toml): kiểm dòng DA-1.9 còn trong CHECKLIST.md"
+lenh = ["findstr", "/r", "/c:^| DA-1.9 |", "ke_hoach\\CHECKLIST.md"]
+doc = "ma_thoat"
+qua_gio_giay = 30
+
+# ---------- Mục CHƯA làm: lệnh dự kiến, TRƯỢT cho tới khi có test kiểm độc lập ----------
+
+[[cong]]
+id = "XEM-3.3"
+mo_ta = "CHƯA: shader da — ảnh chuẩn da_cau.png ≤ 0,5 %; R > G > B ≥ 90 %; tắt tán xạ khác ≥ 5 %"
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "kiem_xem_3_3"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-4.1"
+mo_ta = "CHƯA: đèn + ánh trời + ACES — den_3.png ≤ 0,5 %; xám 18 % ra 118 ± 3"
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "kiem_xem_4_1", "--test", "den"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-4.2"
+mo_ta = "CHƯA: bóng đổ PCF — dưới cầu tối hơn ≥ 40 %; ảnh chuẩn ≤ 0,5 %; ≤ 1,5 ms/khung"
+tang = "cham"  # KIEM-4.2: đo 31.7 s (dat) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 2-9%)
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "kiem_xem_4_2", "--test", "bong"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-4.3"
+mo_ta = "CHƯA: nền + sàn + bóng tiếp xúc — nen.png ≤ 0,5 %; tắt sàn → 0 điểm sàn"
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "kiem_xem_4_3", "--test", "nen"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-5.1"
+mo_ta = "CHƯA (TUỲ CHỌN, chỉ khi TOC có tóc sợi): 100k sợi ≥ 60 khung/giây; toc_soi.png ≤ 1 %"
+tang = "cham"  # KIEM-4.2: đo 16.4 s (dat) >= 10 s; đo sạch 2026-12-14 (0-0 tiến trình cargo/rustc, CPU nền 13-5%)
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "kiem_xem_5_1", "--test", "kiem_xem_5_1_nhap_nhay", "--test", "kiem_xem_5_1_ma", "--test", "vl_toc_soi"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-5.2"
+mo_ta = "CHƯA: tóc thẻ — toc_the.png ≤ 1 %; 36 ảnh xoay, ảnh kề lệch ≤ 3 %"
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "kiem_xem_5_2"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-5.3"
+mo_ta = "CHƯA: vải hai mặt + sheen — vai.png ≤ 0,5 %; mặt trong ≥ 99 % điểm sáng > 10/255"
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "kiem_xem_5_3", "--test", "vl_vai"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-5.4"
+mo_ta = "CHƯA: mắt khúc xạ — mat.png ≤ 0,5 %; mống dời ≥ 2 px ở 512² khi nhìn 30°"
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "kiem_xem_5_4"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-6.2"
+mo_ta = "CHƯA: gizmo xoay — kéo cung 90° → 90 ± 0,5°; gizmo.png ≤ 0,5 %"
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "gizmo", "--test", "kiem_xem_6_2"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-7.1"
+mo_ta = "CHƯA: chụp PNG 4K ngoài màn hình ≤ 1 s, trùng ve_ngoai 0 % (chup_lon đã có; chờ kiem_xem_7_1)"
+tang = "cham"  # KIEM-4.2: đo 79.7 s (dat) >= 10 s; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 4-7%)
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "chup_lon", "--test", "kiem_xem_7_1"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-7.2"
+mo_ta = "CHƯA: quay dãy ảnh dt cố định — 2 s × 30 fps = đúng 60 file; ảnh k trùng chụp đơn"
+tang = "cham"  # KIEM-4.2: đo 29.4 s (dat) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 5-12%)
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "quay", "--test", "kiem_xem_7_2"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-7.3"
+mo_ta = "plugin ffmpeg ngoài: quay 60 ảnh → mp4, ffprobe đếm đúng 60 khung (tests/quay.rs nhánh có ffmpeg) + plugin.toml khớp quay_video (-n). XUONG_CAN_FFMPEG=1: máy thiếu GPU/ffmpeg/ffprobe (PATH hoặc XUONG_FFMPEG/XUONG_FFPROBE) → TRƯỢT, không đạt giả"
+tang = "cham"  # KIEM-4.2: đo 29.4 s (truot) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 1-12%)
+lenh = ["cmd", "/C", "set XUONG_CAN_FFMPEG=1&& cargo test -p xuong-ve --offline --test quay --test kiem_xem_7_2"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-8.1"
+mo_ta = "CHƯA: bộ đo khung/giây + ms gắn da/ghi GPU/vẽ — dòng log đủ 4 số; 2 lần chạy lệch ≤ 10 %"
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "kiem_xem_8_1"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-8.3"
+mo_ta = "CHƯA: gắn da GPU compute (feature gpu) — lệch lbs ≤ 1e-5 m; 1M đỉnh ≤ 1,5 ms; 0 lần chép về CPU"
+# KIEM-4.2: về tầng nhanh 2026-12-14: số đo SẠCH lớn nhất 5.3 s < 10 s (do_lai_2026-12-13.json); số 10-25 s cũ là số bẩn lúc máy bận
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--features", "gpu", "--test", "kiem_xem_8_3"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-8.4"
+mo_ta = "CHƯA: chỉ ghi đoạn đỉnh đổi lên GPU — núm mặt ghi ≤ 15 % (ghi_doan đã có; chờ kiem_xem_8_4)"
+lenh = ["cargo", "test", "-p", "xuong-ve", "--offline", "--test", "ghi_doan", "--test", "kiem_xem_8_4"]
+doc = "ma_thoat"
+qua_gio_giay = 1200
+
+[[cong]]
+id = "XEM-99.1"
+mo_ta = "hai file cổng xem.toml + gd.toml có mặt (xuong-kiem chạy tới cổng này nghĩa là mọi kiem/cong/*.toml đã parse được)"
+lenh = ["cmd", "/C", "dir /b kiem\\cong\\xem.toml kiem\\cong\\gd.toml"]
+doc = "ma_thoat"
+qua_gio_giay = 30

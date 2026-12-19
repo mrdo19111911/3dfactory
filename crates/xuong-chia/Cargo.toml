@@ -1,0 +1,8 @@
+[package]
+name = "xuong-chia"
+version.workspace = true
+edition.workspace = true
+description = "Chia nhỏ tam giác thích nghi theo độ lệch pháp tuyến (đệ quy, đỉnh mới đặt trên mặt cong, luôn kín mép)"
+
+[dependencies]
+glam.workspace = true

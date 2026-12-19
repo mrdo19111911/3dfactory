@@ -1,0 +1,68 @@
+TRA GỐC LỖI TREO KHI CHẠY APP ẨN — 2026-12-19, subagent "thu_an_treo". KHÔNG sửa mã, không đụng tệp có sẵn.
+Tệp thử: _log/dot_1812i/thu_an_treo/ (chay.sh, chay_dung.sh, kb_*.txt, run_*.log, nha_*/, cong_cu/*.py)
+
+1. GỐC
+- Treo xảy ra khi app TẠO THIẾT BỊ D3D12 (wgpu, backend DX12 mặc định), trên luồng chính, trước khung đầu.
+  Đường gọi: kich_ban.rs:101 ChayKichBan::moi → xuong_ve::ngoai_man::gpu_chung → thiet_bi.rs:41-49 Gpu::moi
+  (request_adapter / request_device) → d3d12.dll / D3D12Core.dll → nvwgf2umx.dll (driver NVIDIA) → NvMemMapStoragex.dll.
+- Bằng chứng (pid 29284 và 34552 do tôi mở, đọc ngăn xếp bằng Python ctypes, chỉ đọc):
+  * luồng chính "Running", ~29 s CPU sau ~45 s (= 1 nhân bận; khớp "CPU máy ~11 %"). Không phải chờ khoá.
+  * 30 mẫu RIP: toàn ZwCreateFile / ZwClose / ZwQueryDirectoryFileEx / ZwQueryInformationFile trong ntdll,
+    gọi từ NvMemMapStoragex.dll.
+  * chuỗi đường dẫn trên ngăn xếp: driver đang DUYỆT ĐỆ QUY CẢ Ổ D:\ và mở từng tệp
+    (\??\D:\Work\hanoi3d\esri_z19\tiles_hcm\*.jpg … 20 s sau đã sang D:\Work\vn_dl\data\mly_vn\data\img\*.jpg).
+    Ổ D có hàng triệu tệp → coi như treo mãi.
+- Khi nào driver quét: khi thư mục bộ đệm shader NVIDIA dưới USERPROFILE CHƯA CÓ. Driver lấy chỗ bộ đệm theo
+  USERPROFILE (tạo <USERPROFILE>\appdata\local\NVIDIA\DXCache\0000…/0002….nvph 4096 byte rồi quét). Kịch bản thử
+  luôn đặt USERPROFILE = thư mục nháp mới → lần đầu nào cũng quét.
+  * nha mới, DX12: TREO (cochup, bansao, treo2; và 6 lần của goc_ve, có tệp nvph 4096 byte trong nha_g_goc, nha_h_goc).
+  * nha đã có DXCache (dùng lại nha_cochup): CHẠY, 3 s.
+  * nha mới nhưng TẠO SẴN thư mục rỗng AppData\Local\NVIDIA\DXCache: CHẠY (taotruoc, chup_dx, dung1, dung2).
+  * WGPU_BACKEND=vulkan, nha mới: CHẠY (vk, chup_vk), không tạo DXCache.
+  * không có dòng "chup" (app không mở GPU): CHẠY (khongchup).
+  * dòng "[nguon] nhân vật (tầng Xuong)" do luồng giao diện ghi trong nhan_ket_qua (ung_dung_lenh.rs:173) ở khung đầu
+    → không có khung đầu thì không có dòng này; các dòng "[tang] nhận …" là của luồng thợ nên vẫn ra.
+- CHƯA GIẢI THÍCH ĐƯỢC: vì sao trước 10:05 driver không dùng chỗ dưới USERPROFILE (mọi nha_* của dot_1812h, kể cả
+  nha_n 10:04, KHÔNG có thư mục appdata; bộ đệm thật 0002/33cba9391cdf17dd.nvph sửa lúc 10:04:52). Driver không đổi
+  (DriverStore 01/12), khoá registry Shell Folders không đổi, nvdrsdb0.bin sửa 18/12 22:41. Bản sao exe tên khác
+  (băm bộ đệm khác) cũng treo → không phải khoá tệp bộ đệm riêng của exe 1812h. Trùng giờ với lúc mở app người dùng
+  (44376) nên có thể driver chọn chỗ khác khi có tiến trình khác đang giữ bộ đệm chung, nhưng CHƯA có bằng chứng.
+
+Giả thuyết:
+- G1 (app thứ nhất giữ khoá / mutex / tệp của APP): BÁC ở mức mã app — xuong-app, xuong-loi, xuong-goi, xuong-toc,
+  xuong-nguon, xuong-luong, xuong-tien-trinh, xuong-xem không dùng mutex có tên / khoá tệp, không đọc
+  LOCALAPPDATA/APPDATA; luồng chính không chờ mà chạy vòng tệp trong driver. Ở mức DRIVER: chưa rõ (xem trên).
+- G2 (bản người dùng ghi cấu hình mà bản ẩn đọc): BÁC — app chỉ đọc/ghi <USERPROFILE>\.xuong (tu_luu.rs:39,
+  ung_dung_chay.rs:62), bản ẩn dùng nha nháp; lượt khongchup cùng dữ liệu chạy được.
+- G3 (GPU / bề mặt vẽ): NHẬN dạng hẹp — không phải bề mặt cửa sổ hay 4 màn hình, mà driver NVIDIA D3D12 mở bộ đệm
+  shader lần đầu (quét ổ D). Vulkan không bị.
+- G4 (dữ liệu tóc / danh mục đổi): BÁC — tóc dựng xong (+0,95 s) trong cả lượt treo; lượt không GPU cùng dữ liệu chạy.
+- G5 (thư mục nháp USERPROFILE): NHẬN là điều kiện kích hoạt — thiếu AppData\Local\NVIDIA\DXCache trong nha.
+
+2. CÔNG THỨC CHẠY ẨN DÙNG NGAY (không sửa mã)
+- Cách A (giữ DX12 như người dùng): trước khi chạy, tạo sẵn thư mục rỗng trong nha:
+      mkdir -p "$B/nha_$1/AppData/Local/NVIDIA/DXCache"
+  Mẫu: _log/dot_1812i/thu_an_treo/chay_dung.sh. Đã chạy được 4 lần (taotruoc, chup_dx, dung1, dung2), 2–4 s mỗi lần.
+- Cách B: export WGPU_BACKEND=vulkan. Đã chạy được 2 lần (vk, chup_vk). Ảnh chụp chup_vk trùng từng byte với chup_dx
+  (md5 d36576bf…), nên hôm nay hai backend cho cùng ảnh.
+- Lỡ dùng nha mới mà treo: tắt theo pid rồi chạy lại cùng nha cũng được (thư mục đã được tạo).
+
+3. ĐỀ XUẤT SỬA TRONG MÃ (chưa làm)
+- (a) Trình chạy thử / mọi chay.sh: tạo sẵn AppData\Local\NVIDIA\DXCache khi đổi USERPROFILE. Được: không đụng mã
+  app, giữ DX12. Mất: phải nhớ ở mọi script.
+- (b) Đường kịch bản ẩn (kich_ban::chay) CHƯA có hạn chót: XUONG_XEM_THOAT_SAU chỉ dùng ở kich_ban_cua_so.rs. Thêm
+  luồng canh giờ cho cả đường ẩn (hết giờ → ghi nhật ký "treo ở <bước>" + thoát mã lỗi), và ghi nhật ký
+  "[gpu] mở thiết bị…/xong (tên card, backend, ms)" quanh gpu_chung / Gpu::moi. Được: lỗi treo kiểu này lần sau tự
+  lộ chỗ trong 1 lượt, không còn tiến trình mồ côi. Mất: thêm ~20 dòng.
+- (c) Không nên đưa mẹo riêng NVIDIA (tạo DXCache) vào mã app hay ép Vulkan mặc định: dính driver một hãng / khác
+  backend với bản người dùng.
+
+4. CHƯA KIỂM
+- Lượt ẩn với nha mới khi KHÔNG có app người dùng chạy (để xác nhận / bác G1 ở mức driver): cần người dùng tắt 44376.
+- Không có cdb/windbg/procdump/handle.exe → không có ngăn xếp có ký hiệu và không liệt kê được handle của 44376;
+  ngăn xếp trên là quét con trỏ trên stack (không phải unwind thật). Cần công cụ: cdb (Debugging Tools for Windows).
+- Không thử LOCALAPPDATA/APPDATA trỏ sang bản nháp (bằng chứng cho thấy driver lấy theo USERPROFILE).
+- Không đợi driver quét xong ổ D để đo nó có tự hết không.
+- pid tôi mở: 29284 (treo, đã tắt), 10488 (bản sao, treo, đã tắt), 34552 (treo, đã tắt); các lượt còn lại tự thoát.
+  Cuối cùng tasklist chỉ còn 44376.
+- Tệp phụ tôi tạo: _log/dot_1812i/thu_an_treo/xuong-app-banSao.exe (24,5 MB, bản sao để thử) — có thể xoá.

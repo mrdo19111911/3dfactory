@@ -1,0 +1,118 @@
+id = "GD-7.5"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 9 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot9/"
+chat_luong = "Lỗi nhẹ vòng 2 (toàn món lạ giữ áo cũ) đã sửa và nay được khẳng định bằng test."
+ly_do = "kiem_gd_dot8_sua.rs (dòng ghi nhận cũ 82-83 đổi thành khẳng định): sau khi mở dự án có do_mac chỉ gồm món lạ, lưới vải của dự án trước bị gỡ (assert n == 0), thân còn, có ghi chú nêu đủ món lạ; test 5/5 xanh. kiem_gd_xuat_nut.cai_dat_khong_phai_doi_tuong_la_dinh_dang: `cai_dat` là mảng/chuỗi/số/null/bool/[{…}] → LoiApp::DinhDang cả 7 ca. Cổng GD-7.5 ĐẠT 22,23 s."
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_dot8_sua --test kiem_gd_xuat_nut",
+  "target/debug/xuong-kiem.exe cong --muc GD-7.5",
+]
+loi_chan = [
+]
+loi_khong_chan = [
+  "Toc/Vai không theo tư thế (tầng giả) — chờ VAI-3.5/TOC: giữ nguyên ghi nhận vòng 1-2.",
+]
+ghi_chu = [
+]
+
+[so_do]
+kiem_gd_dot8_sua = "5 passed"
+toan_mon_la = "lưới vải 1 → 0"
+
+[vong_2]
+id = "GD-7.5"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot8/"
+chat_luong = "Món lạ nay bị bỏ qua kèm ghi chú, món tốt vẫn hiện; UI liệt kê '(lạ) id' nên cởi được. Còn một trường hợp biên (xem lỗi nhẹ)."
+ly_do = "Lỗi vòng 1 (một món lạ làm mất cả tầng Vai) đã sửa: toc_vai.rs:58-72 gom món lạ vào ghi_chu, chỉ Err khi KHÔNG còn món nào mặc được. Kiểm: kiem_gd_7_5.rs 6/6 (mon_la_trong_tep: 1 tốt + 1 lạ → lưới vải 1, lỗi ≥ 1; mô phỏng vải viết lại theo BatMoPhongVai: 1 bước, bẩn {Vai, Ve}, đặt trùng không bước/không bẩn; tên '@vai.mo_phong' không còn nghĩa). kiem_gd_dot8_sua.rs::mon_la_bo_qua_co_ghi_chu_coi_duoc_va_toan_mon_la: (c) 1 tốt + 2 lạ → lưới vải 1, tầng Vai KHÔNG bị coi hỏng/bẩn, ghi chú nêu đủ 'la_1' và 'la_2', UI liệt kê cả hai món lạ (dang_mac) → MacDo mac=false cởi hết, tính lại không còn lỗi; (a) toàn món lạ → app không sập, tầng Vai báo lỗi (bẩn {Vai}), cảnh vẫn có thân, cởi hết rồi mặc lại món tốt → hết lỗi, tầng Vai tính lại, 1 lưới hiện."
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_7_5 --test kiem_gd_dot8_sua",
+]
+loi_chan = []
+loi_khong_chan = [
+  "crates/xuong-app/src/ghep/toc_vai.rs:67-69 + ung_dung_lenh.rs (kho giữ kết quả cũ khi tầng lỗi): mở tệp mà do_mac TOÀN món lạ → tầng Vai Err nhưng kho vẫn giữ lưới áo của dự án trước (đo: lưới vải còn 1 dù do_mac chỉ có la_a, la_b) → cảnh hiện áo không thuộc dự án cho tới khi cởi món lạ. Sửa: Err kèm kq rỗng, hoặc coi 'toàn lạ' là Ok với luoi rỗng + ghi chú.",
+  "Toc/Vai không theo tư thế (tầng giả) — chờ VAI-3.5/TOC: áo xuyên 28,8 mm ở khuỷu 90°.",
+]
+ghi_chu = []
+
+[vong_2.so_do]
+kiem_gd_7_5 = "6 passed"
+mon_la_1tot_2la = "lưới 1, lỗi 2, không bẩn Vai"
+toan_mon_la = "Err Vai, giữ áo cũ (nhẹ)"
+
+[vong_1]
+id = "GD-7.5"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 7 (không phải tác giả). Dữ liệu GIẢ (MayNguoiGia/MayNguoiCoDinh, KhoTocGia, KhoVaiGia, người giả VRM) — không nạp người thật. Test mới: crates/xuong-app/tests/kiem_gd_7_5.rs (6 test). Tệp: kiem/anh_moi/kiem_dot7/.
+
+"""
+chat_luong = """
+Phần tóc tốt; phần vải: tầng Vai bỏ cả tầng khi gặp MỘT món lạ, và UI không có cách gỡ món lạ.
+
+"""
+ly_do = """
+TRƯỢT (nhẹ-vừa, coi mức VỪA vì không thể tự gỡ): tầng Vai (ghep/toc_vai.rs) dừng ở món đầu tiên mà KhoVai.mac trả Err → mọi món khác trong do_mac cũng không hiện. Tệp dự án (hoặc mẫu) chứa món lạ kiểm tra: do_mac = {tay_ao_gia, mon_khong_con_trong_kho} → mở tệp: báo 1 lỗi, lưới vải hiện 0 (mong đợi 1: món tốt vẫn hiện); bảng đồ chỉ liệt kê món trong kho nên người dùng KHÔNG thể cởi món lạ → mất vải tới khi hoàn tác/mở tệp khác.
+ĐẠT (tầng giả): đổi tóc → bẩn đúng {Toc,Ve}, Than/Xuong không tính lại; trễ đổi tóc → cảnh 60 lần: debug p50 1,45 / p95 1,97 ms, release p50 1,11 / p95 1,95 / max 2,26 ms (≤ 100); hoàn tác hết 61 bước → DuAn mặc định, cảnh bỏ tóc. Id tóc lạ → 1 lỗi ghi nhận, app chạy, chọn lại tóc đúng thì mọi tầng sạch và thấy tóc; 300 lệnh đổi tóc dồn dập (tóc dựng chậm 4 ms): dựng 70 lần (release 8 lần), tóc hiện ra là của lệnh cuối. Bật/tắt mô phỏng = 1 lệnh, 1 bước hoàn tác, bẩn đúng {Vai,Ve}, Than/Xuong/Toc không tính lại; giá trị 0,001 / −1 / 1e30 → bật, 0 / xoá → tắt, NaN/∞ bị từ chối; hoàn tác hết → DuAn mặc định. VAI-2.8 ở tư thế nghỉ: 0 đỉnh xuyên (192 đỉnh áo).
+PHẦN CHỜ MIỀN KHÁC (ghi số đo, không chấm): Toc/Vai KHÔNG đọc Dong (đồ thị GD-2.1) nên tóc/áo đứng yên khi gập khuỷu: khuỷu 90° → áo 12/192 đỉnh xuyên thân, sâu nhất 28,80 mm, áo dời theo tư thế 0,0000 m (tầng giả). Cần TOC/VAI có bước tạo dáng (VAI-3.5) + thêm cạnh Dong→Toc/Vai. Chưa kiểm 'đổi tóc ≤ 100 ms' với TOC thật.
+ĐÁNH GIÁ giải pháp tạm 'khoá cài đặt tầng trong DuAn::than qua DatThanh' (@da.cach_gan, @vai.mo_phong): ĐÚNG ở các ca chính — đổi cách gắn/mô phỏng là 1 lệnh = 1 bước hoàn tác, tập bẩn đúng ({Da,Vai,GanDa,Ve} / {Vai,Ve}), Than/Xuong/Toc KHÔNG tính lại, NaN/∞ bị từ chối, lưu/mở khứ hồi giữ khoá (tệp ghi "than": {"@da.cach_gan": 2.0}), mở tệp vào app đang chạy thì tầng Da tính lại đúng cách (tang_doi), bảng thanh UI không lộ khoá @. RỦI RO còn lại (đo được): (a) áp mẫu `ApMau` có `than` THAY CẢ bảng → cuốn luôn khoá @ (đang CoR, áp mẫu than rỗng → cách gắn về LBS; hoàn tác trả lại CoR) — mẫu cũ không có khoá thì đặt lại về mặc định; (b) khoá chung bảng với thanh thật: thanh có tên bắt đầu '@' không biểu diễn được và bị than_doi_xuong bỏ qua (đổi nó không làm bẩn Xuong); (c) giá trị enum mã hoá số: 0,5 → DQS, 3 / −7 / 1e30 → LBS im lặng; (d) đặt khoá bằng tầng sai (DatThanh{Than,"@da.cach_gan"}) vẫn ghi đúng khoá nhưng bẩn theo Than (kết quả vẫn đúng vì Da đọc Than); (e) tầng giả gia.rs:77 cộng mọi giá trị `than` (kể cả khoá @) vào chiều cao — chỉ ảnh hưởng cảnh giả. Tổng: chấp nhận được là giải pháp TẠM; khi nâng DuAn (GD-4.2) nên có trường riêng/enum thật.
+
+"""
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_7_5 -- --test-threads=1 --nocapture",
+  "  test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.77s   (mon_la_trong_tep_khong_duoc_lam_mat_ca_ao)",
+  "cargo test --release -p xuong-app --offline --test kiem_gd_7_5 -- --test-threads=1 --nocapture",
+  "  test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s",
+  "target/debug/xuong-kiem.exe cong --muc GD-7.5 → TRƯỢT (mã thoát 101)",
+]
+loi_chan = [
+  "crates/xuong-app/src/ghep/toc_vai.rs:58-64 (TangVai::tinh): `?` trên mỗi món → một món lạ làm mất cả tầng Vai, không gỡ được từ UI. Sửa: bỏ món lạ + ghi cảnh báo, vẫn trả các món tốt (hoặc tự gỡ id lạ khỏi do_mac khi mở tệp).",
+]
+loi_khong_chan = [
+  "Toc/Vai không theo tư thế (tầng giả) — chờ VAI-3.5/TOC: áo xuyên 28,8 mm ở khuỷu 90°.",
+]
+ghi_chu = [
+  "Tác giả khai đúng: 0 xuyên ở tư thế nghỉ.",
+]
+
+[vong_1.so_do]
+tre_doi_toc_release_p95 = """
+1,95 ms (≤ 100)
+
+"""
+doi_toc_don_dap_300 = """
+dựng 70 lần (release 8)
+
+"""
+mon_la_trong_tep = """
+lưới vải 0/1 (TRƯỢT)
+
+"""
+xuyen_khuyu_90 = """
+12/192 đỉnh, 28,80 mm (chờ VAI-3.5)
+
+"""
+
+[[vong_1.loi]]
+muc = """
+vua
+
+"""
+file = """
+crates/xuong-app/src/ghep/toc_vai.rs:58-64
+
+"""
+mo_ta = """
+TangVai::tinh dùng `?` cho từng món → món lạ (không còn trong kho, ví dụ kho đổi sau khi lưu) làm tầng Vai lỗi cả tầng: món tốt cũng mất; bảng đồ chỉ hiện món trong kho nên không cởi được món lạ.
+
+"""
+tai_hien = """
+cargo test -p xuong-app --offline --test kiem_gd_7_5 mon_la -- --nocapture
+
+"""

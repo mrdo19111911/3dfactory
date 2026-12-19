@@ -1,0 +1,34 @@
+id = "TOC-2.3"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-lo-xo --test xoay -- --nocapture",
+  "crate nhap doc lap scratchpad/kiem_toc2: phan_c (1e4 ca seed 0xC0FFEE, cha xoay + ti le deu 0.3..3, cb ti le deu 0.5..2)",
+]
+ly_do = """
+xoay_cuc_bo = cb.r * fromUnitVectors(truc, normalize((m_cha*cb)^-1 * (duoi - dau))), tinh f64 - dung three-vrm
+(initialLocalRotation * setFromUnitVectors(boneAxis, to)). Doi chieu voi tham chieu three-vrm f64 tu viet
+(DQuat::from_rotation_arc): lech quaternion max 1.13e-7 rad. Ap lai vao khung: lech huong max 4.38e-7 rad (< 1e-5);
+xoan quanh truc xuong (swing-twist, goc day du) max 3.69e-6 rad (< 1e-5); ||q|-1| max 1.19e-7. Duoi dat dung huong
+nghi (huong_nghi) -> q = cb.r, lech 2.7e-6 rad (verlet.rs va xoay.rs nhat quan). Doi dinh (duoi nguoc huong nghi):
+lech huong 2.7e-6 rad, tat dinh. Test tac gia: FK chuoi gia 1.33e-6, ngau nhien 3.9e-7. File 58 dong, khong todo!.
+"""
+ghi_chu = """
+Rui ro cho TOC-2.6/2.7: (1) Xoan do tac gia la sin(goc/2), tu do goc day du 3.7e-6 rad - van con du bien nhung lon hon
+so tac gia in. (2) Ca doi dinh chon truc vuong goc any_orthonormal_vector (khong cung truc voi three-vrm) - golden se
+lech neu chuoi di qua dung diem doi dinh (hiem). (3) Ma tran cha/cb co ti le KHONG deu: huong chinh xac nhung xoan
+khong con dinh nghia ro; chua do.
+"""
+
+[so_do]
+test_result = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s"
+tac_gia_lech_max_rad = 3.89e-7
+tac_gia_fk_lech_max_rad = 1.33e-6
+tu_do_lech_huong_max_rad = 4.38e-7
+tu_do_xoan_max_rad = 3.69e-6
+tu_do_chuan_q_max = 1.19e-7
+tu_do_vs_threevrm_f64_rad = 1.13e-7
+tu_do_duoi_o_huong_nghi_vs_cb_r_rad = 2.74e-6
+tu_do_doi_dinh_lech_rad = 2.67e-6
+so_dong_src = 58
+so_dong_test = 124

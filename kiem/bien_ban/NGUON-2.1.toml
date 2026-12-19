@@ -1,0 +1,56 @@
+id = "NGUON-2.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1 — chỉ chấm interface/khung; thân doc_mat*, doc_ncm, tham_so, doc_bo_xuong, gia đang do agent khác viết nên không chấm"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && cargo check -p xuong-nguon",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "wc -l crates/xuong-nguon/src/*.rs; grep todo!/unimplemented!/panic!/unwrap/expect (bỏ file test); grep ChuaLam; lọc định danh không ASCII sau khi bỏ chú thích/chuỗi",
+  "đối chiếu chữ ký với ke_hoach/01_loi_nguon.md §2–§3, vang/nguon/KHOA_HINH.md, KHOA_KHUNG.md, KHOA_MAT.md",
+]
+ly_do = "Lần chạy đầu (~15:05) build HỎNG vì file đang viết dở của agent khác: doc_mat.rs khai `mod moc;` nhưng doc_mat_moc.rs chưa có (không phải lỗi interface). Chạy lại lúc 15:09: check, clippy -D warnings EXIT 0; test 9 passed, 0 failed. Đủ 20 module §2 (+ kieu_ncm, kieu_mat, loi, doi_truc_thu/_vang, doc_mat_* con); lib.rs chỉ `pub mod`; file dài nhất 155 dòng (may.rs), không hàm nào gần 100 dòng; 0 todo!/unimplemented!; thân giả trả Err(LoiNguon::ChuaLam(\"<module>::<hàm>\")) (20 chỗ) hoặc giá trị rỗng, không panic; định danh ASCII, chú thích tiếng Việt có dấu; phụ thuộc chỉ xuong-kieu, xuong-npz, serde_json, glam (đều có sẵn trong workspace) + dev-dep nội bộ xuong-vang; NhomTrongSo/KhopRigify là `pub use xuong_kieu::kieu::{KhopRigify, NhomTrongSo}` (kieu_mat.rs:7). Chữ ký đủ để đọc mọi golden trong 3 file KHOA."
+loi = []
+ghi_chu = """
+Kết quả lệnh nguyên văn:
+- Lần 1 (file của agent khác đang dở): `error: couldn't find file `crates\\xuong-nguon\\src\\doc_mat_moc.rs`` … `EXIT=101` (cả check/clippy/test).
+- Lần 2: check `Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.39s` EXIT=0;
+  clippy `Finished … in 0.81s` EXIT=0;
+  test `test result: ok. 9 passed; 0 failed; 0 ignored` (doi_truc 7 + doc_mat 2), doc-test `0 passed`; EXIT=0.
+  Cảnh báo duy nhất là manifest gốc `unused workspace dependency xuong-nguon` (không thuộc crate).
+
+Các chỗ khác §3 — nhận xét:
+1. `MayHinh::moi(Arc<NcmNhanVat>)` thay `&NcmNhanVat`: HỢP LÝ. Trait MayHinhNguoi cần máy sở hữu dữ liệu ('static, Box<dyn>), dữ liệu 23–38 MB không nên chép; `dung` dùng chung được. `dat_thanh` nhận f64, trait vẫn f32.
+2. `doi_truc::chuyen_dong(&ChuyenDong, &BoKhung)`: HỢP LÝ, BẮT BUỘC. ChuyenDong không biết cây xương nên không biết xương gốc để đổi tinh_tien. Thêm bản `_d`/`_nguoc` là cộng thêm.
+3. `ThamSo` dùng `BTreeMap`: HỢP LÝ cho tiêu chí NGUON-2.3 (khứ hồi bằng giá trị, khoá trùng thì cả Python và BTreeMap đều giữ cái sau). Chỉ khác thứ tự khoá khi ghi JSON. Không golden nào so byte JSON.
+4. Thêm `kieu_ncm.rs`, `kieu_mat.rs`, `loi.rs`: HỢP LÝ (giữ kieu.rs 108 dòng); cửa vào vẫn duy nhất là `kieu` (pub use lại). Thêm `doi_truc_thu.rs`/`doi_truc_vang.rs` chỉ là test.
+5. (tác giả nêu) nguồn mặc định antonia_e: khớp KHOA_KHUNG/KHOA_MAT; KHOA_HINH vẫn dùng antonia_d qua `vao.tep` — `doc_ncm::nap(p)` nhận đường dẫn nên đọc được cả hai.
+
+Đối chiếu file KHOA (đủ, có ghi chú nhỏ):
+- KHOA_HINH: trong_so → `thanh::{gia_tri_cuoi, trong_so_tham_so}` (vc và w); luoi_nghi → `MayHinh::{dat_kep, dat_thanh, dat_meta, dat_kieu, luoi_nghi_py}`; tu_the → `khop::khop_tu_luoi`, `tu_the_ncm::{fk, lbs, dat_tu_the}`, ti_le/tinh_tien → `MayHinh.ti_le/tinh_tien` + `luoi_py`; ca gia → `doc_ncm::doc_truong(z, "vao.gia.nv.", tep)`. ĐỦ.
+- KHOA_KHUNG: ten_vrm → `ten_vrm::{anh_xa, thieu_bat_buoc, thieu_tuy_chon, sai_cay}`; thu_tu → `khung_luat::thu_tu_cha_truoc` (Err cho vòng); dau/duoi/tam → `khung_luat::dau_duoi`; nghi/dai → `khung_truc::dung_nghi`; da → `da_csr::da_tu_csr` (+ CatDa k4/k8/k); dung → `KetQuaDung` + `BaoCaoDung` đủ trường; nghi_py lấy bằng `doi_truc::ma_tran_nguoc`; bx → `doc_bo_xuong`. ĐỦ cho mọi khoá kết quả chính.
+- KHOA_MAT: test `doc_mat::vang::vang_doc_mat` đã so 25/25 khoá đạt → interface đủ.
+
+Điểm cần lưu ý (không làm trượt):
+- `ra.antonia_h<h>.luat/x_gap/dau_z` (khoá gỡ lỗi của khung.npz) không có đường ra trong `KhungNghi {nghi, dai}`. Nếu muốn so từng luật thì cần thêm một hàm/chế độ trả thêm luật đã áp (chủ NGUON-4.3 quyết).
+- Tên dễ nhầm: `BaoCaoDung.thanh_da_kep` (BTreeMap tên → giá trị ĐÃ kẹp) ứng với golden `ra.<p>.thanh_da_ap`; còn golden `ra.<p>.thanh_da_kep` là cờ bool 'bị kẹp' (Rust phải tự suy bằng so với giá trị json). Đề nghị đổi tên thành `thanh_da_ap` hoặc ghi rõ trong doc.
+- Vài thân giả trả giá trị 'thành công' thay vì ChuaLam: `tu_the_ncm::fk` → Ok(đơn vị), `lbs` → chép đỉnh, `xoay_nhieu` → I, `khop_tu_luoi` → rỗng, `ten_vrm::*` → rỗng, `thanh::gia_tri_cuoi` → v. Không panic (đạt tiêu chí), nhưng module sau có thể 'qua' nhầm nếu gọi trước khi thân thật có; chủ từng mục nhớ thay.
+- §2 ghi doc_mat là một file; thực tế đang tách doc_mat.rs + doc_mat_goi.rs/_moc.rs/_vl.rs (agent khác đang viết) — tên con chung tiền tố, chấp nhận được.
+"""
+
+[so_do]
+cargo_check = "lần 1 EXIT 101 (thiếu doc_mat_moc.rs — file đang viết của agent khác); lần 2 EXIT 0"
+cargo_clippy = "lần 2 EXIT 0, 0 cảnh báo của crate"
+cargo_test = "test result: ok. 9 passed; 0 failed; doc-tests 0; EXIT 0"
+so_module_muc_2 = 20
+module_thieu = 0
+module_them = ["kieu_ncm", "kieu_mat", "loi", "doi_truc_thu (test)", "doi_truc_vang (test)", "doc_mat_goi/_moc/_vl (con của doc_mat, đang viết)"]
+dong_max = 155
+dong_max_tep = "src/may.rs"
+todo_unimplemented = 0
+cho_chua_lam = 20
+panic_ngoai_test = 0
+dinh_danh_khong_ascii = 0
+phu_thuoc = ["xuong-kieu", "xuong-npz", "serde_json", "glam", "dev: xuong-vang"]
+nhom_khop_la_pub_use_loi = true

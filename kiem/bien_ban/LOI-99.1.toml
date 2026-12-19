@@ -1,0 +1,22 @@
+id = "LOI-99.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+pham_vi = "xuong/kiem/cong/loi.toml (22 cổng), nguon.toml (20 cổng)"
+lenh = [
+  "cargo run -p xuong-kiem -- cong --mien loi",
+  "cargo run -p xuong-kiem -- cong --mien nguon",
+  "python <scratchpad>/kiem_dot2/cnt.py: chạy tay lệnh của mọi cổng có cargo test, đếm 'N passed' từng binary",
+]
+tong_loi = "Tổng 22 cổng: 22 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+tong_nguon = "Tổng 20 cổng: 20 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+doi_chieu_id = "44 ID LOI-*/NGUON-* trong bảng 01_loi_nguon.md; 42 có cổng (22 + 20, không trùng). Thiếu đúng 2: NGUON-7.2 và NGUON-6.3 (cả hai được phép; ghi chú ở đầu nguon.toml). Không có cổng thừa."
+cong_rong = "KHÔNG có. Cổng cargo test (35 cổng) đều chạy ≥ 1 test thật: ít nhất LOI-1.7 = 1 test, còn lại 2–20; ví dụ NGUON-2.4 = 2, NGUON-4.3/4.4/5.2/4.1 = 3, LOI-1.2 = 8, LOI-3.1 = 20, NGUON-1.2 = 17. Cổng LOI-0.1, LOI-99.1, NGUON-2.1 không có cargo test (metadata/check/clippy); LOI-3.2/3.3, NGUON-6.1/6.2 là cổng Python (exit + fc /b)."
+chi_windows = "Có: mọi cổng dùng cmd /C (set X=1&& …, %CD%, %TEMP%, fc /b) → chỉ chạy trên Windows."
+ly_do = "Tiêu chí LOI-99.1 đạt: mỗi mục (trừ 2 mục được phép) ≥ 1 cổng, hai lệnh --mien chạy trọn, 0 bỏ qua."
+nen_sua = [
+  "LOI-1.7 chỉ 1 test thật: nếu mục có nhiều ý hơn thì cổng yếu (không chặn).",
+  "NGUON-7.2 đã có biên bản ĐẠT vòng 2 → nên thêm cổng cargo test -p xuong-nguon --lib -- moc_than::.",
+  "Cảnh báo xuong-kiem: 2 dependency không dùng (xuong-anh, xuong-vang) trong crates/xuong-kiem/Cargo.toml.",
+]

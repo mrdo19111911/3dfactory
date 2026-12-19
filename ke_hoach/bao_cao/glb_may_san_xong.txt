@@ -1,0 +1,72 @@
+DAT
+(17/12, agent M. Log: ke_hoach/bao_cao/_thu/glb_may_san_*.log. Ảnh: kiem/anh_moi/giao_dien_2026-12-15/dot6/glb_may_san/ghep_*.png)
+
+KẾT LUẬN: thân GLB có lưới Antonia nay mặc đồ may sẵn, ra đúng như trong app (lệch ≤ 0,0001 mm), kể cả đã kéo dáng, có tóc; Đồ chiến mặc được.
+Cần anh quyết: 2 bài ignored cũ trượt vì đúng chuyện này (mục 5).
+
+1. NGUYÊN NHÂN / CÁCH LÀM
+- Bộ xuất giữ nguyên n = 36.030 đỉnh Antonia ở chỗ 0..n (đo: lệch vị trí 0,00 mm ở dáng gốc; tóc, mi, áo, lót nối sau). Bảng "đỉnh Antonia i -> đỉnh i của tệp"
+  là phép đồng nhất; việc phải làm là CHỨNG MINH tệp đúng là lưới đó (không nhận theo tên tệp). `may_san_glb::nhan`:
+  (a) tệp đủ n đỉnh + n hàng da; (b) MỌI tam giác tệp chỉ dùng đỉnh < n phải là tam giác Antonia, cùng chiều quay (sai 1 cái là loại);
+  (c) có mặt >= 50% tam giác Antonia. Lý do mốc 50%: phần thiếu là da dưới áo bị ẩn lúc xuất; đo trên tệp xuất: trần 1,1%, Công sở 13,1%, Đồ chiến 22,1%.
+- Lúc xuất còn có phóng đều k (thanh Chiều cao) và nâng t (đế giày, khi có áo). Đo k, t từ đỉnh (cụm giá trị khớp nhất của 30.000 cặp đỉnh; thanh dáng
+  chỉ làm lệch một phần đỉnh). Mặc: bỏ k,t -> may -> áp lại k,t lên đồ (`bo_may`). k=1, t=0 thì đúng như cũ từng byte.
+- Da của đồ lấy từ da CỦA TỆP (khung tệp đánh số xương riêng): `DoMay::mo(..., da_tep)`. Tệp thiếu cặp `do_mac` thì đi đường cũ.
+- Tóc/mi/mày không còn làm mất đồng nhất vì lấy n đỉnh đầu của thân đầy đủ (không dùng `co_the` đã đánh số lại).
+- da_an (ẩn da dưới vải) đã đúng chỉ số tệp; thêm ẩn da/móng của thân GLB trên cảnh (trước đây chỉ Antonia mới ẩn: lỗ rách của áo ngực Đồ chiến lộ da
+  trong ảnh thử đầu, sau sửa hết). Xuất tệp cũng ẩn da dưới áo như Antonia. `de_giay` không chỗ nào của app dùng ngoài xuất (xuất đã đúng chỉ số).
+- Tính một lần: nhận ra Antonia 22 ms, dựng thân Antonia gốc 130 ms (đã có từ trước ở lần mặc đầu), các lần sau 200 ns (nhớ theo (số đỉnh, số tam giác)).
+
+2. TỆP (sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/glb_may_san/)
+- Mới: ghep/may_san_glb.rs (154 dòng, có 1 test đơn vị), ghep/vai_gop.rs (38, tách từ vai_that.rs), tests/glb_may_san.rs (217).
+- Sửa: ghep/vai_that.rs (299), toc_vai.rs +10, nguon_glb.rs 1 dòng, do_lot.rs/do_lot_glb.rs +3 mỗi tệp (chuyển lời gọi), mod.rs +2,
+  phan_glb.rs +30 (tam_con + test), kieu_ghep.rs +5 (hàm mặc định `than_antonia`), canh.rs +1, canh_luoi.rs +15.
+  LƯU Ý: canh_luoi.rs không nằm trong danh sách được giao rõ ràng; tôi coi là một phần của canh.rs (đầu tệp ghi vậy). Không đụng ung_dung_*.rs.
+
+3. SỐ ĐO (tests/glb_may_san.rs; log glb_may_san_glb_may_san_2.log)
+Mặc rồi so từng đỉnh từng mảnh với bản mặc trong app trước khi xuất (nhân k):
+| dáng                          | Công sở (5 mảnh)  | Đồ chiến (12 mảnh) |
+| gốc, gốc + tóc                | 0,0000 mm         | 0,0000 mm          |
+| Chiều cao 180 cm (k 1,0304) + Breast big 0,8 + Waist narrow 0,8, có/không tóc | 0,0001 mm | 0,0001 mm |
+Mặc lần đầu: app 297/178 ms; tệp 229/88 ms (Công sở/Đồ chiến, dáng gốc).
+Động tác, đỉnh áo trên tệp so với Antonia, cùng thời điểm (p95 / max, mm):
+  đi bộ @0 và @0,37: 0,000 / 0,001; đi bộ @0,81: 5,75 / 8,29 (Công sở), 5,91 / 8,22 (Đồ chiến) = lệch mũi chân đã biết;
+  ngồi @0 và @0,81: 0,001; ngồi @0,37: 0,036 / 0,039. (Tệp Antonia không áo cùng thời điểm: 4,96 / 8,19 như báo cáo trước.)
+Không nhận: giả (nhan_vat_gia), cắt 100 đỉnh cuối, còn 40% tam giác, một tam giác đổi chiều -> cả 4 `nhan` = None, `than_antonia` = None, `mac` không panic.
+Mặc xong xuất lại: Công sở 15 vật liệu (Antonia 15), Đồ chiến 22 (22); mọi vật liệu áo trùng số tam giác; chỉ "vai" (đồ lót) khác (1006 so 1312; 1699 so 1787)
+  vì đồ lót trong tệp là đường riêng của KhoLotGlb, có từ trước.
+Antonia thường: 4 tệp xuất trùng từng byte với mốc (a38c04e27f1c, 970d957962f1, 7a963a4f3622, 52b4fe356213), kiểm sau lần sửa cuối.
+  Tệp GLB mặc sẵn (Công sở, Đồ chiến) xuất từ exe cũ glb-toc và exe mới: cùng 182c2d8178f8 / 9e3058c2e53e. Ảnh Antonia exe cũ so mới (khung 3D, 5 ảnh mỗi bộ):
+  0–33 điểm khác trên 509.000 (chớp mắt / thời gian), như báo cáo trước.
+
+4. ẢNH (đã xem hết 22 ảnh ghep_*): 3 cột = trước khi xuất / mở lại thân rồi mặc / mở lại tệp mặc sẵn. Công sở và Đồ chiến, dáng gốc và dáng kéo
+  (Chiều cao + Breast big + Waist narrow), trước, bên, sau, đi bộ (trước, bên); thêm 1 cặp áo đung đưa (2 cột đầu, Công sở, bên + sau). Tóc sinh_dai_song.
+  Thấy: cột giữa nay có cổ áo phẳng, áo khoác buộc hông đúng chỗ, băng tay, găng, y như cột trái; Đồ chiến có găng một tay, dây đeo, túi, quần rách như cột trái.
+  Đi bộ: cả ba cột cùng nhịp bước, váy/áo khoác bay giống nhau. Chỗ khác thấy được: chớp mắt khác nhau ở vài cặp (ghep_cs_dibo_truoc cột giữa nhắm một mắt).
+  Cận cảnh ngực Đồ chiến (đi bộ, kéo dáng): lần chụp đầu cột giữa lộ da qua lỗ rách áo ngực, sau khi thêm ẩn da cho thân GLB thì ba cột giống nhau.
+  Cột 'mặc' của 4 ca + cặp đung đưa chụp lại bằng exe cuối; các cột còn lại chụp bằng exe dựng sớm hơn 20 phút (không đổi mã đường ấy).
+  Áo đung đưa: cặp ảnh cho thấy váy bay cùng tư thế; không so từng điểm.
+  Cách dựng: gen.py (cùng thư mục) -> kb/, ra/ (tệp GLB trung gian), log/.
+
+5. TEST (profile thu, offline; chạy lại SAU lần sửa cuối)
+- xuong-vai: 160 qua / 0 trượt / 67 bỏ qua.
+- xuong-app: 345 qua / 3 trượt / 70 bỏ qua; đúng 3 bài đã biết (2 bài GD-8.1, do_lot::khong_lot_ra_sau_ao).
+- Ignored: glb_may_san 5/5 (bài mới); glb_do_lot 2/2; glb_mac_do 5/5 (thân = nguoi_lot.glb, đường dẫn đầy đủ).
+- glb_toc_mau 3/4 và glb_xuat_lai 3/4: HAI BÀI TRƯỢT, ĐỀU LÀ HỆ QUẢ ĐÚNG Ý, TÔI KHÔNG SỬA BÀI:
+  * glb_toc_mau::do_chien_van_bi_tu_choi: đòi Đồ chiến bị từ chối trên thân GLB; nay mặc được (mục tiêu của việc này).
+  * glb_xuat_lai::mac_tren_than_glb_roi_xuat: đòi tệp xuất lại giữ nguyên số tam giác "da" (49.856); nay còn 41.226 vì da dưới Công sở bị ẩn như khi xuất từ Antonia
+    (Antonia mặc Công sở cũng 41.226). Nếu anh muốn tệp GLB-mở-lại giữ đủ da thì phải bỏ `an_da` cho thân tệp; tôi chọn giống Antonia.
+  Cần anh quyết: sửa hai bài theo hành vi mới, hay đổi hành vi.
+- Không chạy xuong-vrm.
+
+6. CHƯA LÀM / CHƯA CHẮC
+- Đã dùng k, t đo từ đỉnh: nếu một người tự sửa tệp khiến hơn 90% đỉnh lệch khác nhau (không phải cụm), k,t rơi về (1, 0) và đồ chỉ theo độ dời đỉnh (lệch có thể tới vài mm ở váy xa thân).
+  Chưa thử tệp Antonia có cả k lẫn nâng t (xuất đồ + Chiều cao): công thức đã tính cả hai nhưng bài kiểm chỉ chạy k (xuất không áo, t = 0).
+- Chưa thử tệp xuất từ tệp (mở -> xuất -> mở lại -> mặc): chỉ thấy đỉnh đầu giữ thứ tự theo cách xuất, chưa có bài.
+- Thân GLB đã đổi cách gắn da (cach_gan) giữa chừng: thân đã nhận nhớ da lúc đầu; tôi không thấy đường nào đổi da của MayNguoiCoDinh nên chưa xử lý.
+- Ẩn da cho thân GLB chỉ áp cho phần Da và Móng; lông mi, mày nằm riêng không bị ẩn (như Antonia).
+- Rác (chờ phép xoá): kiem/.../dot6/glb_may_san/{kb_cu,ra_cu,ra,anh,du_an,kb,log}; ke_hoach/bao_cao/_thu/glb_may_san_*.log và glb_may_san_do.rs.txt (bài đo nháp);
+  target/tmp/glb_may_san/, target/tmp/glb_xuat_lai/cuoi/Antonia_4..5; exe thử target/thu/xuong-app-glb-may.exe (build 08:47; có lẫn mã dở của agent khác ở ung_dung_*.rs, không phát hành).
+  Tôi có xoá 1 tệp ảnh nháp của chính tôi (_zoom_nguc.png).
+
+ĐÃ NHẢ TỆP: xuong-app/src/ghep/**, xuong-app/src/{canh,canh_luoi,ngoai_hinh,gia_ghep,kieu_ghep}.rs, xuong-vai/** (không sửa), xuong-app/tests/glb_may_san.rs.

@@ -1,0 +1,20 @@
+[package]
+name = "xuong-vrm"
+version.workspace = true
+edition.workspace = true
+description = "Bộ xuất vrm (VRMC_vrm 1.0 + VRMC_springBone 1.0)"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-glb = { path = "../xuong-glb" }
+xuong-xuat = { path = "../xuong-xuat" }
+xuong-da = { path = "../xuong-da" }
+xuong-phu = { path = "../xuong-phu" }
+serde_json.workspace = true
+
+[dev-dependencies]
+xuong-vang.workspace = true
+xuong-dong-nhap = { path = "../xuong-dong-nhap" }
+gltf = "1.4.1"
+xuong-kiem-vrm = { path = "../xuong-kiem-vrm" }

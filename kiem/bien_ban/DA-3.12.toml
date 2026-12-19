@@ -1,0 +1,21 @@
+id = "DA-3.12"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-do-da --no-fail-fast  (chạy từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot2 -- --nocapture"
+
+[so_do]
+test_kiem_doc_lap = "test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.35s (kiem_da_3_dot2.rs)"
+tep_kiem = "tests/kiem_dot2/mom_doi_xung.rs"
+vang_tat = "19 tư thế: lệch T/P đo = đáp án (lệch 0.00e0 mm); bảng đối xứng trùng cKDTree 100 % (0 đỉnh khác)"
+tu_the_doi_xung = "10 tư thế đối xứng Antonia: max 0.01983 mm (<= 0,05)"
+gia_lech_1mm = "đỉnh ngẫu nhiên lệch 1 mm theo hướng ngẫu nhiên, 6 lần: đo 0.99997-1.00000 mm (1 +- 0,01 đạt); lưới đối xứng hoàn hảo: 0 đúng"
+bang_doi = "trùng vét cạn kể cả hoà khoảng cách (lưới 0,1) và dung sai; NaN, ngoại lai 1e6 m không treo (54 ms, 233 ms)"
+hieu_nang = "6500 đỉnh có 500 đỉnh lệch bên (ảnh gương trống): 8,2 s ở debug; 24 000 đỉnh/4 000 lệch bên: > 10 phút (đã dừng) — rủi ro cho mesh có tóc/túi một bên"
+file = "doi_xung.rs 121 dòng, hàm dài nhất 32 dòng"
+
+ly_do = "Đạt đủ hai tiêu chuẩn (<= 0,05 mm và 1 +- 0,01 mm). Luật: file < 300 dòng, hàm < 100 dòng, không unsafe, không todo!/unimplemented! trong phần mục này: đạt. Mesh Antonia đối xứng nên không bị ảnh hưởng của điểm yếu hiệu năng."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "LuoiO::gan_nhat quét vỏ ô O(k^3) mỗi vòng nên đỉnh không có ảnh gương gần (khối lệch bên) chậm theo luỹ thừa 4: 4 000 đỉnh như vậy trong 24 000 làm treo > 10 phút. Nên giới hạn bằng dung_sai thực dùng (không để ∞), hoặc dùng cây k-d.",
+]

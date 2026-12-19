@@ -1,0 +1,34 @@
+id = "TOC-2.5"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-lo-xo --test dong_ho -- --nocapture",
+  "crate nhap doc lap scratchpad/kiem_toc2: phan_d (24/30/50/59.94/60/120/144/240 fps x 10 s, nhieu +-20% x5, tron fps)",
+]
+ly_do = """
+Tich du f64, so buoc = floor(du/dt + 1e-6), du con lai giu sang khung sau, kep >= 0; dt_that <= 0/NaN/inf -> 0 buoc,
+khong doi du; tran 8 buoc/khung. Tu do: 1 s @30/60/144 = dung 60 buoc, du 0. 10 s @24/30/60/120/144/240 = 600 (bang
+floor); @59.94 = 599 (bang); @50 = 600 vs floor 599 (+1, do 500*f32(0.02) hut 10 s mot chut, dung sai 1e-6 buoc dem du);
+dt nhieu +-20% (5 lan) = 600 bang ky vong; tron 24/30/60/144 = 601 vs floor(t*60)=602 nhung t/f32(1/60) = 601.99999
+nen dung theo dt f32. Moi lech <= 1. dt=0.5 -> 8 buoc, du 0.01667 < dt; -1/NaN -> 0, du giu nguyen. Test tac gia:
+3600 s @144 = 216000. File 55 dong, khong todo!.
+"""
+ghi_chu = """
+Rui ro cho TOC-2.6: (1) TRAN_BUOC = 8: khung > 133 ms bo bot buoc -> mo phong cham hon thoi gian thuc (co chu y); so
+sanh 30 vs 60 fps phai cung tong thoi gian va khong cham tran. (2) DT_CHUAN la f32(1/60) hoi lon hon 1/60 -> sau rat
+lau so buoc it hon t*60 khoang 2.4e-6 lan (1 buoc / 115 h), khong anh huong. (3) Dung sai 1e-6 buoc co the chay buoc
+som ~1.7e-8 s; vo hai nhung neu 2.6 so khop bit giua hai day khung khac nhau thi phai cung so buoc, khong cung thoi diem.
+"""
+
+[so_do]
+test_result = "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+mot_giay_30_60_144 = [60, 60, 60]
+muoi_giay = { fps24 = 600, fps30 = 600, fps50 = 600, fps59_94 = 599, fps60 = 600, fps120 = 600, fps144 = 600, fps240 = 600 }
+muoi_giay_ky_vong_floor = { fps50 = 599, fps59_94 = 599, khac = 600 }
+nhieu_20pct_5_lan = [600, 600, 600, 600, 600]
+tron_fps = { buoc = 601, floor_t60 = 602, t_chia_dt_f32 = 601.999992 }
+dt_0_5 = { buoc = 8, du_s = 0.0166666 }
+dt_am_nan = 0
+lech_max_buoc = 1
+so_dong_src = 55
+so_dong_test = 86

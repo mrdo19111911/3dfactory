@@ -1,0 +1,37 @@
+LON TOC THO (1812h) - dieu tra, khong sua ma. Nhan: [DO]=do bang so, [DOC]=doc ma, [SUY]=suy luan, [WEB]=tra mang.
+KET LUAN GOC
+1. Phan lon (uoc ~70-80 %, [SUY] tu so do, chua co A/B) la TAI SAN: toc "dai bang" thuong. Moi kieu chi ~50 dao UV (p50), ~26 thanh phan lien thong, trung vi 2 lop chong; vet "soi" ve trong kenh alpha rong p50 1,9 mm, chu ky vet ~4,2 mm [DO]. Toc that: soi 0,05-0,1 mm => vet/lon cua ban dai ~20-40 lan day hon soi, tuc mot "lon" ~ vai chuc soi.
+2. Cach ve cua app lam tho them o muc NHO ([DOC], chua A/B): alpha cat cung 0,5 (+A2C MSAA4), khong co tu che bong giua lop, anh sang mac dinh "Deu" khong bong nen khoi toc phang (khong sua mac dinh nay). Khong thay loi lon nao do app lam MAT sau sac cua soi: mau toc nhan vao anh da chuan hoa theo trung binh (sac_do = anh.rgb / trung binh), nen nhan "Mau toc" KHONG xoa net soi.
+3. Rieng kieu anh 512x512 (cortu_*, 5 kieu): 0,4+ mm/texel, phong to khi lai gan => nhoe; day la tai san.
+BANG SO (70 GLB glb_khop; _log/dot_1812h/lon_toc/do_tai_san.tsv; script do_tai_san.py + glbdoc.py) [DO]
+Quy doi: 1 don vi GLB = 106,6 mm (don vi MakeHuman 0,1 m/dv, app nhan 0,1066 vao met; dau mau cao 2,47 dv ~ 263 mm gom co).
+chi so                          p10     p50     p90
+tam giac                        1450    4990    28500
+thanh phan lien thong (dai)     1       26      149
+dao UV (~so dai thuc)           10      50      195
+be rong dai theo dien tich mm   19      53      232   (65 kieu do duoc; 5 kieu la khoi kin)
+chieu dai dai mm                151     356     1190
+lop chong tren da dau (tia)     1       2       5      (p90 cua kieu: 3 / 7)
+vet soi trong alpha, mm         0,44    1,88    21,5   (55 kieu co vet; 15 kieu dac/khoi/tet: khong do)
+chu ky vet soi, mm              1,0     4,2     48,9
+mm tren 1 texel                 0,14    0,31    0,55
+alpha mem (0,05-0,95)/phu      0,07    0,26    0,50
+Anh: 2048^2 x ~34 kieu, 1024^2 x 31, 512^2 x 5.
+5 kieu THO nhat (vet): culturalibre_hair_13 (474 mm, gan nhu khong co vet), elvs_katherine (83 mm, anh 1024), elvs_maxwell (65), culturalibre_hair_11 (33), bob01 (27). 5 kieu MIN nhat: afro01 (0,20 mm), o4saken_chinesebob01 (0,26), grinsegold_wig_bun_blonde_braids (0,27), o4saken_curly01 (0,29), o4saken_long01 (0,34) - cac kieu nay co 340-1575 dao UV va 15-120 nghin tam giac.
+Vi du mh_long01: 17 thanh phan, dai rong 41 mm, vet 2,1 mm / chu ky 9 mm; anh ve to_2.png / mh_long01_truoc.png: nua duoi la 4-5 tam dai dung, khe toi giua cac tam.
+Luu y do: vet = trung vi do rong chuoi alpha>0,5 theo truc anh it dai hon; mm/texel = can(dien tich 3D / dien tich UV) - uoc luong tho; lop = ban tia tu tam dau, khoang >0,01 dv.
+SO ANH (C) [DO bang mat]: anh nho cua tac gia chi 128x128, toi, nen KHONG so duoc do min (khong cho thong tin them). Anh app (720x900) cho thay: ngan (short01) mun, ok; xoan (o4saken_curly01) min nhat vi 120k tam giac; dai thang (long01) co lon day, ruc rau do khong co bong. Khong co bang chung "ban tac gia min hon".
+DOC MA (B) [DOC] toc.wgsl, toc_the.rs, canh.rs:200-215, kho_anh.rs
+CO: Kajiya-Kay 2 vet (tiep tuyen = dao ham man hinh theo v), phap tuyen khoi (phap_toc), boc sang, che bong nhe (che=clamp(nl*2+.5)), lot sang 0,35/bong lop 0,018, alpha-to-coverage MSAA4, mipmap hop CPU (kho_anh.rs) + di huong x16 (nhom_anh_vl.rs:19), ap A2C chuyen mem theo rho (texel/pixel).
+THIEU: bong do/tu che bong giua cac lop thuc su (khong the dung gia); vet gương bat dang huong theo phap tuyen tung soi (chi 1 huong/tam); tan xa nhieu lan dual-scattering; alpha tim gam-ma dung (A2C tren alpha mip tuyen tinh); khong co tia soi roi (flyaway); muc "soi" (muc.toc*2 clamp 0..1) mac dinh chua kiem.
+Mau toc: sac_do=anh.rgb/trung_binh_mip nhan vao mau chon -> giu net soi khi soi>0; soi=0 -> phang. Mipmap: lọc hộp, ở xem mặc định texel 0,31 mm ~ 1 px nên khong lam nhoe vet 2 mm (vet ~ 5-6 px); chi 512^2 bi phong to.
+Che do Deu: khong bong -> mat cue khoi/ do sau giua lop; chi con KK + troi.
+WEB [WEB] (khong tai ve): (1) Unreal: card = dai chu nhat + anh soi, thuong 3 card/lon, nhieu lon -> card hep hon; khong co chuan so chung. (2) Strand: gioi han la bang thong bo nho, overdraw, aliasing; MSAA khong du. (3) Kajiya-Kay re nhat; Marschner xap xi (arxiv 2302.06468) "khong dat hon nhieu" KK; Scheuermann 2004 = KK + dich vet. (4) CharMorph: toc = HE HAT CU cua Blender (particle strand), khong phai card (charmorph-docs.readthedocs.io). (5) Nguon: OpenGameArt "short dreads", "toonlow poly dread ponytail" (CC0, thuong OBJ/FBX, it); sketchfab.com/zHairezt (da dung 2 kieu); cgtrader nhieu "hair cards" nhung tra phi/khong CC0. Khong tim thay kho toc card mien phi min hon MakeHuman.
+HUONG DE XUAT (nguoi dung thay nhieu nhat / cong it nhat)
+1. Lop "soi roi + tia sang" nho (vi hat/flyaway): them 1 lop tam rat manh quanh bien toc, alpha mem. Thay: mep toc tu nhien hon. Cong vua; toc_the.rs/toc.wgsl + sinh mang; rui ro: overdraw; khong can tai san moi.
+2. Tang tuong phan soi trong shader (them nhieu tan so cao: noise doc theo v nhan vao sac_do, 2-3 octave, mat do ~0,3 mm/soi) o muc soi>0. Thay: lon dai dung hon do bang soi manh. Cong nho; chi toc.wgsl; rui ro: moire/aliasing xa -> fade theo rho. Khong can tai san.
+3. Bong tu che gia re: toi dan theo "do sau lop" tu so lop (dem lop per-vertex bake luc dat toc) khi che do Deu. Cong vua; ngoai_hinh/ghep/toc_that.rs + 1 thuoc tinh dinh; khong doi mac dinh anh sang.
+4. G-6 lam sac alpha ban 1812h (da co ke hoach): giam lam tam cho vung alpha lung chung. Cong nho; canh.rs:209 + co AnhToc.
+5. Them/doi tai san: kieu chat luong cao (o4saken_*, afro01 da thuoc nhom min) -> uu tien dua len danh muc dau + loc theo chi so vet_mm; cong nho (chi sap xep danh muc); khong tai san moi.
+KHUYEN NGHI: lam 2 (re, thay ngay) + 5 (khong cong); 1 va 3 neu con khong hai long.
+CHUA KIEM: chua A/B bat/tat A2C va soi trong app (khong chay cargo); muc "soi" mac dinh; so dai thuc cua cac kieu lien khoi; vet do tren anh 512 cho 5 kieu; chuan so "game hien nay" (khong co nguon so cu the); cach CharMorph dung chi doc tai lieu, chua chay.

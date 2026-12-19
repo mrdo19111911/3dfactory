@@ -1,0 +1,39 @@
+id = "DONG-8.1-cach-cham"
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+pham_vi = "Chi phan DOI CACH CHAM cua DONG-8.1 (ban le theo hinh hoc nghi + thuoc doi xung ChuanHoaDai); phan bo sinh do nguoi kiem khac ghi."
+file_muc = ["crates/xuong-dong/src/gioi_han_ban_le.rs", "gioi_han.rs", "gioi_han_bang.rs", "crates/xuong-dong-do/src/gioi_han_do.rs", "doi_xung.rs", "doi_xung_moi.rs", "nguong.rs"]
+file_kiem = ["crates/xuong-dong/tests/kiem_8_1_ban_le.rs", "crates/xuong-dong/tests/chung_8_1/mod.rs", "crates/xuong-dong-do/tests/kiem_8_1_doi_xung.rs", "crates/xuong-dong-tac/tests/kiem_8_1_cham.rs"]
+lenh = ["cargo test -p xuong-dong --offline --no-fail-fast", "cargo test -p xuong-dong-do --offline", "cargo test -p xuong-dong-tac --offline --test kiem_8_1_cham -- --nocapture"]
+
+[so_do]
+pham_vi = "DAT: nguong.rs khong doi (mtime 2026-12-11 17:24, 1 mm / 0,5 deg / gioi han 0,5 deg); bang khop ban le (khuyu -5..150, goi -5..140, dang +-5, xoan +-80/+-20), co chan gap mu 30, tay xoan +-90 khop so ghi trong chu thich bang; la_ban_le chi gom khuyu + goi hai ben; khong co ngoai le theo ten nhan vat (grep antonia/nhan_vat trong src xuong-dong, xuong-dong-do: 0). Han che: khong co git nen bang khong doi chieu duoc voi ban truoc, chi voi ghi chu + test kiem_1_4/gioi_han_bang."
+khung_gia_nhu_cu = "DAT: 30 hat x co/khong ngon (26700 ca goc/kiem/kep + clip) do va kep TRUNG BIT voi Cu; doi xung 250 clip (doi xung, ngau nhien, lap/khong lap, lech pha 0/0,25/0,5): lech max ChuanHoaDai vs Cu = 2,18e-7 (mm hoac do)."
+ban_le_pha_thu = "DAT: khung gia g0 = 34/20/60/90/-20/-30, nghieng truc 0/+-50/-70/40, 3 hat; khung that (khuyu 33,65 deg). (i) duoi -15 -> 10,000 deg; (ii) gap biên+10 -> 10,000 (bien 0); (iii) be ngang +-20 -> dang 20,000, vuot 15,000; ngang20+gap90 -> 18,4; (iv) xoan 100 / -100 -> 20,000; 79 -> 0; xoan100+gap90 -> 20,000. Khong ca nao lot."
+vung_tron = "DAT co ghi chu: quet g0 0..25 deg buoc 0,5: buoc do max 1,64 deg (<= 2,0); buoc 0,01: 0,033 deg (khong nhay). HE QUA: trong 5<g0<15 gap tuyet doi do THIEU (1-s)*g0 toi da 6,33 deg tai g0 = 7,5 (cu thieu g0 = 7,5); gap that 155 (vuot that 5) lot khi g0 = 6..10 (do 0,0; cu cung 0,0), g0 = 12 do 2,41, g0 = 14 do 4,61. Khong te hon cu."
+g0_am_va_suy_bien = "DAT: khung nghi duoi qua -20: g0 = -20, do nghi = -20, vuot 15; thang hang tuyet doi (g0 = 0, 1e-9, 179,9999, 180), u = -d, u NaN: khong panic, khong NaN, nhanh cu. NaN trong clip: kiem_chuyen_dong tra vuot = infinity."
+kep = "DAT: 6432 ca khung gia + 1600 ca khung that: sau kep vuot max 7,1e-14 deg (<= 1e-9); kep lan 2 |dot|-1 <= 1,3e-15; ca trong gioi han giu nguyen bit (248+); kep_chuyen_dong tren 4 clip that (di_bo, chay, thu_bien_do, ngoi): sau kep 0 o vuot, kep lan 2 y het."
+doi_xung_khung_gia = "DAT: di bo chuan 0,0000 mm / 0,0000 deg (khung doi xung, lech dai 6 mm, lech dai 50 mm). Loi co y (khung doi xung | 6 mm | 50 mm), thuoc moi (a): tay P bien do +-10% 25,4 | 25,6 | 26,4 mm, 2,60 deg; tay P lech pha 1 khung 39,8 | 40,0 | 41,3 mm 4,07 deg; 2 khung 79,5 | 79,9 | 82,5 mm 8,14 deg; chan P ngan 1 cm 10,9 mm 0,70 deg (ca 3 khung); chan ngan 3 mm 3,27 mm 0,21 deg; hong lech ngang 3 mm 4,30 mm (cu 4,3 | 9,4 | 52,9); hong 1 mm 1,43 mm. Khong ca nao lot."
+doi_xung_khung_that = "DAT: di_bo chuan cu 6,121 mm -> moi 0,571 mm 0,131 deg; chay 6,681 -> 0,786 mm 0,130 deg (qua 1 mm / 0,5 deg). Phan con lai: dung nghi (lech pha 0) tren chinh khung that = 0,467 mm 0,1295 deg (cu 6,008; hips.x = 0,096 mm) => phan lech tinh cua khung (huong nghi), chi them 0,10 mm (di_bo) / 0,32 mm (chay) do clip. Loi co y tren khung that: tay P +-10% 47,6/47,3 mm 6,77 deg; pha 1/2 khung 37,1/73,7 mm 3,65/7,15 deg; chan P ngan 10,6 mm 11,8 mm 0,78 deg; hong 3 mm 6,25 mm. Chay: 53,6 / 71,6 / 142,7 / 11,6 / 6,26 mm. Khong ca nao lot."
+lech_dai_5cm = "KHONG CHE LOI: khung lech dai tay P 50 mm + chuyen dong doi xung goc -> cu 50,0 mm, moi 5e-5 mm; chong them loi that (tay +-10%, pha, chan, hong) van bat voi so ~ bang khung doi xung (vd tay 26,4 vs 25,4 mm). Chuan hoa chi khu phan lech chieu dai lien ket."
+lech_huong_nghi = "KHONG BI TRU (dung): lech tinh ve HUONG nghi tay P 1 deg -> 11,59 mm 1,00 deg; 3 deg -> 34,76 mm 3,00 deg, bang het thuoc cu; van bi bat. Nghia la khung that con 0,13 deg / 0,47 mm lech huong tinh khong bi tru, nam trong nguong."
+
+ca_xau = "NaN/inf trong xoay hoac tinh_tien, lech_pha NaN, clip 0 khung: Cu va ChuanHoaDai deu tra NaN/(0,0), khong panic."
+
+[[loi]]
+muc = "thap (co tu truoc 8.1, khong do 8.1 gay ra)"
+vi_tri = "crates/xuong-dong/src/gioi_han.rs:130 (vuot_thanh_phan dung f64::max nuot NaN) -> thu_kiem_xuong / kiem_xuong(q co NaN) tra 0 = 'trong gioi han'"
+ghi_chu = "kiem_chuyen_dong da chan NaN (tra infinity) nen duong chinh khong lot; chi ham don le. Test c6_nan_kiem_xuong_don_le trong kiem_8_1_ban_le.rs DE DO theo chi dan. Dong y de rieng, khong chan 8.1."
+
+loi_chan = []
+loi_khong_chan = [
+  "Vung tron 5<g0<15: gap tuyet doi do thieu toi da 6,33 deg (khong te hon cu); khung that co goi g0 = 5,5 deg (s ~ 0,02, gan nhu nhanh cu) nen cach moi CHUA giup goi: duoi -15 chi bat 14,66 thay vi 10, be ngang goi doc nhu 'dang' 19 deg.",
+  "Khung nghi duoi qua (g0 < 0) + gap that > ~160 deg: delta >= 180 deg nen w doi dau, do thanh ~ -200 (bao vuot 195 thay vi 10) va kep co the dua ve -5. Khong lot (bao qua tay) nhung sai so do; chi gap o khung bat thuong.",
+  "Tai lieu 03_chuyen_dong.md dong DONG-8.1 ghi di_bo/thu_bien_do con vuot co chan/goi 1,5 / 1,36 deg; luc kiem, kiem_chuyen_dong(cach moi) tren khung that A cho 0 o vuot voi ca 4 dong tac (di_bo, chay, thu_bien_do, ngoi) o ThamSo mac dinh — so tai lieu da cu hoac bo sinh da doi (khong thuoc pham vi nay).",
+]
+chua_kiem = [
+  "Khong chay cd that voi tham so khac mac dinh (sai dai, chay nhanh), khong chay phan con lai cua xuong-dong-tac (agent khac dang chay).",
+  "Khung that: goi g0 = 5,5 deg nam o vung tron nen phan (i)-(iv) cho goi chi in so, khong khang dinh.",
+  "Khong co git nen 'bang/nguong khong doi' chi doi chieu voi ghi chu, mtime va test cu.",
+]

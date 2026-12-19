@@ -1,0 +1,101 @@
+DAT (kèm ghi chú ở mục 7)
+Áo đung đưa: hết đông cứng giữa không trung khi đứng yên hoặc tạm dừng (agent N, 17/12, xong 12:20). Đường dẫn tính từ D:\single-person-v4\xuong\.
+Exe thử: target\thu\xuong-app-ao-lang.exe (11:58; profile thu = release nhưng KHÔNG có LTO). Bản "trước" để so: target\release\xuong-app-1712c.exe.
+Không ghi đè tệp nào trong target\release. Thư mục đo: kiem\anh_moi\giao_dien_2026-12-15\dot6\ao_lang\ (viết tắt AL).
+
+1. NGUYÊN NHÂN (đo bằng số trước khi sửa)
+- Điều phối nghi ĐÚNG. Vải chỉ tiến theo giờ của tư thế (gio_cho, do gui_tho mang đi). Khi đứng yên thì không còn lượt gửi thợ nào,
+  nên vải dừng ngay sau dat_lai (12 bước quét + 6 bước giữ, vận tốc bị xoá về 0). Hình trên màn hình chính là "bước 0" dưới đây.
+- Bài đo: Bộ công sở, dáng Ngồi, giây 2,0. Log AL\_thu\kiem1.log và AL\_thu\do_truoc.log.
+    bước 0 (= cảnh app đang đông cứng): vạt cao trung bình 73,4 cm; 29,7 % diện tích vạt nằm ngang lơ lửng; vận tốc 0.
+    nếu cho bước tiếp: bước 1 vận tốc max 183 cm/s; sau 15 bước còn 54,0 cm / 4,9 %; 60 bước 46,0 cm / 2,5 %;
+    lắng ở bước 82: 45,1 cm / 2,2 %. Lún vào thân 0,0 mm ở mọi bước, mọi tư thế.
+- KHÔNG có lỗi thứ hai. Khi đã lắng, tay áo nằm trên đùi và vạt buông xuống (AL\luoi_7_tu_the_ngoi_sau_khi_lang.png).
+  Vạt sau hơi loe là dáng gốc của áo: bản LBS lúc đứng cũng loe y như vậy (AL\luoi_lbs_dat_lai_lang.png).
+  Vì vậy tôi không đụng độ cứng uốn hay va chạm.
+
+2. CÁCH SỬA (luật chung, không phân biệt theo tên bộ hay tên mảnh)
+- "Đứng yên" = tầng Dong không bẩn và khung này không có bản Vai mới. Khi đó giờ thật đi thẳng vào vải từng khung. Mỗi khung, app
+  tự lấy bản LBS trong kho (như lúc tua khi đang dừng) để vải rơi tiếp cho tới khi lắng.
+- Luật lắng nằm trong crates\xuong-vai\src\lang_yen.rs (tệp mới):
+    0,75 s đầu dùng độ tắt dần như thường; sau đó độ tắt dần tăng thêm 20 mỗi giây.
+    Vải được coi là "nghỉ" khi dưới 1 % số đỉnh còn nhanh hơn 0,05 m/s (đã yên ít nhất 0,25 s), hoặc khi đã yên quá 2 s.
+    Khi nghỉ: xoá vận tốc và KHÔNG tính nữa (AoNhanh::da_lang), cho tới khi tư thế đổi.
+- Lúc đặt lại ở luồng nền: nếu tư thế vẫn đứng yên thì bước bù đủ 8 × 4 bước (khoảng 0,5 s mô phỏng), nên vải hiện ra khi đã rơi gần tới chỗ.
+- Khi tư thế đổi (phát, tua, kéo thanh, xoay tay), app chạy lại đúng như trước.
+
+3. TỆP ĐÃ SỬA (đã sao lưu bằng cp -n vào ke_hoach\bao_cao\giao_dien_sao_luu_2026-12-15\ao_lang\)
+- crates\xuong-vai\src\lang_yen.rs (MỚI, 65 dòng, có test)
+- crates\xuong-vai\src\lib.rs (thêm 1 dòng)
+- crates\xuong-vai\src\rong_nhanh.rs (281 → 294 dòng)
+- crates\xuong-vai\src\ao_nhanh.rs (thêm da_lang; 158 dòng)
+- crates\xuong-app\src\ung_dung_ao_song.rs (242 dòng; buoc_ao_song dài 100 dòng; thêm hàm dat_lai_nen)
+- crates\xuong-app\tests\ao_dung_yen.rs (sửa: chờ vải lắng, tắt–bật ô 2 lần)
+- crates\xuong-app\tests\ao_lang_do.rs (MỚI, ignored: bài đo có ngưỡng)
+- crates\xuong-vai\tests\ao_nhanh_dat_lai.rs (thêm test dung_yen_thi_lang_roi_nghi, dùng dữ liệu giả)
+- Không sửa ung_dung_theo.rs, ung_dung_phat.rs, xuong-pbd, và không đụng tệp của agent khác.
+
+4. TRƯỚC / SAU
+4a. Bài đo ao_lang_do: Bộ công sở, ngồi 8 lần ở các giây 2,0 / 0,5 / 1,0 / 1,5 / 3,0 / 4,0 / 2,5 / 2,0. Log AL\_thu\kiem1.log.
+    - Lắng sau 82 / 64 / 83 / 78 / 115 / 78 / 115 / 68 bước (1,07–1,92 s mô phỏng).
+    - Diện tích ngang lơ lửng:
+        bước 0: 29,7 / 5,1 / 15,2 / 4,7 / 2,6 / 9,0 / 18,6 / 4,2 %
+        khi đã lắng: 2,2 / 5,4 / 3,3 / 2,7 / 3,6 / 3,6 / 3,7 / 2,5 % (ngưỡng của bài: ≤ 6 %)
+    - Cùng giây 2,0, lần 1 so với lần 8: vạt cao trung bình 45,1 so với 44,0 cm.
+    - Lún 0,0 mm, tức không lún hơn trước. Đặt lại lần 2 ở cùng tư thế: 0 đỉnh bị dời.
+    - Cách đo "lơ lửng": lấy % diện tích các tam giác proxy không bị ghim, có |n.y| > 0,7 và 5 cm ngay bên dưới không có thân.
+4b. Test Antonia trong app (ao_dung_yen):
+    - Áo hiện ra rồi lắng sau 83 khung, mất 2,39 s kể cả đặt lại.
+    - Tắt–bật ô 2 lần: lệch 0,00 cm.
+    - Xoay tay đùi: lắng sau 83 khung.
+4c. Chạy app thật ở chế độ ẩn (log AL\log\, ảnh AL\kb\ra\):
+    - A13b (ngồi, dừng, bật ô):
+        bản cũ: vạt bị nhấc lên, chìa ra sau và dưới đùi;
+        bản mới: vạt rủ quanh hông và đùi;
+        bật lần 2 lệch lần 1 chỉ 3 điểm ảnh;
+        CPU bản mới sau khi bật: 200 → 122 → 2 %.
+    - Đứng yên sau khi tua (yen_bat, cửa sổ ngoài màn hình):
+        bản mới: ao_song 5,29 ms/khung trong khoảng 2 s, rồi về 0,00; CPU 203 / 269 / 190 % rồi còn 8–26 %;
+        bản cũ: 284 / 61 % rồi còn 6–19 % (tính xong ngay vì vải đông cứng).
+    - Đi bộ F5, lượt 2 (máy bớt bận):
+        ao_song: mới 6,05 / cũ 6,01 ms; app: 9,0 / 8,6 ms; khung dài nhất: 36 / 77 ms → chênh nằm trong nhiễu.
+        Ở lượt 1, bản mới bị treo 2–6 s mỗi khung. Lúc đó chương trình khác chiếm 20–39 lõi và app chỉ dùng khoảng 0 % CPU,
+        nên đây là máy quá tải. Chạy lại thì không còn.
+    - Bấm liên tục (m_bam, 2 lượt):
+        khung dài nhất khi bấm động tác: mới 28 / 17 ms, cũ 18 / 26 ms (đạt ngưỡng ≤ 35 ms);
+        lúc đổi bộ có khung 55–86 ms ở CẢ HAI bản (cũ 58 ms);
+        không kẹt; bật lại lần 2 trùng từng điểm ảnh với lần 1.
+    - Dừng rồi tua, xoay tay: ảnh cũ và mới giống nhau, áo vẫn rủ (AL\xoay_tay_truoc_sau.png).
+    - Áo tắt:
+        lệch 0–5 điểm ảnh, tất cả ở đỉnh đầu (x 876–911, y 176–183), không ở áo;
+        theo mã, nhánh áo tắt return trước mọi chỗ tôi sửa, và gio_cho chỉ dùng cho áo; tôi nghi lệch do code tóc của agent khác sửa sau 1712c;
+        ảnh "tắt" của m_bam lệch 20.060 điểm chỉ vì máy quay "Bên" chỉnh khung vừa theo hộp bao: áo cũ còn chìa ra nên hộp to hơn
+        (xuong-ve\src\may_quay.rs:103).
+
+5. TEST (cargo --profile thu --offline -p <crate>)
+- xuong-vai + xuong-pbd: 230 đạt / 0 trượt / 71 bỏ qua (162 + 68; thêm 2 bài mới). Log AL\_thu\test_vai_pbd.log.
+- xuong-app: 345 đạt / 3 trượt / 73 bỏ qua. Cả 3 bài trượt đều có từ trước:
+    do_lot::khong_lot_ra_sau_ao
+    kich_ban::gd_8_1_kich_ban_tong_tang_gia
+    kiem_gd_8_1::anh_chuan_da_duyet_cham_dung_du_an_va_phan_chung
+  Log AL\_thu\test_app.log.
+- Bài ignored: ao_dung_yen, ao_lang_do, ao_dung_dua_lop, de_dung_ao_song đều OK. Log AL\_thu\test_ignored.log.
+
+6. ẢNH (trong AL\)
+- A13b_ngoi_dung_bat_o_truoc_sau.png, A13b_vat_ao_phong_to.png
+- ngoi_tua_dung_yen_truoc_sau.png, bam_lien_tuc_truoc_sau.png, xoay_tay_truoc_sau.png
+- luoi_7_tu_the_ngoi_sau_khi_lang.png, luoi_lbs_dat_lai_lang.png
+- Nhân vật mặc đủ bộ. Đầu trọc ở cả hai bản vì đó là cấu hình mặc định.
+
+7. CÒN DỞ
+- 1 đỉnh proxy vẫn rung 40–70 cm/s cho tới khi bị ép nghỉ ở mốc 2 s (giây 3,0 và 2,5); sau đó nghỉ hẳn.
+  Ở hàm dinh() đỉnh này dời 20,5 mm, nhưng lưới hiển thị sau LopDuoi::ghep chỉ dời ≤ 2,4 mm.
+  Tôi cho là nó không lên màn hình, nên chỉ ghi nhận.
+- Thời gian lắng thực khoảng 1,5–2 s kể cả đặt lại, sát mức trên của khoảng 1–2 s.
+- Kịch bản A13b và m_bam báo lỗi "bấm Dừng/Phát – không thấy nút" ở CẢ HAI bản, vì chọn Ngồi không tự phát. Phần còn lại vẫn đúng ý.
+- Chưa thử vay_xanh_mu và Đồ chiến ở dáng ngồi đứng yên.
+- Exe thử không có LTO. App toc-chia của agent khác chạy cùng lúc, nên số đo tốc độ có nhiễu.
+- Rác do tôi tạo (không xoá):
+    AL\_thu\: do.py, chay_het.sh, chay_do.sh, doc_log.py, ghep.py, ve*.py, dump*, ảnh nháp, log
+    AL\kb\*.kb.txt và AL\kb\ra\
+    AL\du_an\dui_tay.xuong.json

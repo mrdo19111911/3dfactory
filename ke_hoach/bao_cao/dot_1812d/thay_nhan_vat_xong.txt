@@ -1,0 +1,66 @@
+THAY NHÂN VẬT (T-1, T-2, T-4, T-5, T-6, T-7 app/bảng, T-8) — báo cáo agent a5771ac67c2ca54c0, 18/12. XONG.
+KẾT LUẬN: công cụ chạy xong KHÔNG tự thay; thẻ "Kết quả" có số liệu, chú thích phần sẽ mất, ô Sinh lại xương, nút Thay / Giữ;
+Thay xong thì Hoàn tác trả nhân vật cũ (thanh còn nguyên). Test: bang 212/0/1, app 533/0/94 (gồm GD-8.1). Thử ẩn 8 bước đạt, 0 dòng lỗi.
+
+(1) T-8 NGUYÊN NHÂN GỐC (điều tra trước khi sửa, chỉ đọc mã)
+Chuỗi nhân quả, mỗi mắt xích kèm vị trí mã (bản trước khi sửa, sao lưu giao_dien_sao_luu_2026-12-15/sua_1812f_thay_nhan_vat/):
+ a. Tầng lỗi KHÔNG được gỡ cờ bẩn: tang.rs:155-158 (chay đồng bộ) và thợ nền (tho.rs:12-13) chỉ gỡ cờ bằng xong_the_he khi có kết quả;
+    lỗi ⇒ tầng (và tầng sau nó) vẫn nằm trong do_thi.ban() mãi.
+ b. ung_dung_lenh.rs:188-191: lỗi về ⇒ bi_loi.extend(bao_dong_xuoi([tầng])) (vd Toc lỗi ⇒ {Toc, Ve}).
+ c. ung_dung_gui.rs:36-45 (gui_tho), mỗi khung có THẾ HỆ MỚI là gửi:
+      ban = do_thi.ban();                                    // có Toc vì (a)
+      ban.retain(|t| !RIENG.contains(t) || self.bi_loi.contains(t) || ban_tu(t) > g0);   // Toc ĐANG LỖI ⇒ GIỮ
+      self.bi_loi.clear();                                   // "Gửi mới → bỏ trạng thái lỗi cũ"
+    Tầng KHÔNG riêng (Than, Xuong…) đang lỗi cũng luôn được giữ (vế đầu `!RIENG.contains`) ⇒ cùng một lớp lỗi.
+ d. Thế hệ mới xuất hiện gần như MỖI KHUNG khi bật chớp mắt / nhìn theo: ung_dung_mat_song.rs buoc_mat_song gọi
+    do_thi.danh_dau_tang(Mat) mỗi khi trọng số mắt đổi (app thật bật chop = !gia, ung_dung_chay.rs:157). Nhật ký mẫu
+    _log/dot_1812e/nhat_ky_thu/log/buoc_1797593862_37280.log: "gửi thế hệ N: tầng [Mat, GanDa, Ve]; lý do: mắt sống" ×9 trong ~1 s.
+    (Đang phát clip cũng vậy: Dong bẩn mỗi khung.)
+ e. Kết hợp (a)+(b)+(c)+(d): mỗi lượt gửi do mắt sống kéo theo Toc (đang lỗi) ⇒ luồng tóc tính lại ⇒ lỗi y hệt ⇒ (b) ⇒ khung sau lặp.
+    Khớp số đo khong_da_goc.txt mục 9: 817 dòng lỗi Toc / 5 phút, chùm cách ~16 ms (= 1 khung).
+ VÌ SAO THIẾT KẾ VẬY: vế `|| bi_loi.contains(t)` đi cặp với `bi_loi.clear()` trong cùng hàm. Vì mỗi lần gửi xoá sạch trạng thái lỗi,
+    một tầng RIENG còn bẩn mà không gửi lại thì sẽ mất dấu "đang lỗi" (dải trên báo "đang tính" mãi). Gửi lại để lỗi quay về và
+    được đánh dấu lại. Tài liệu không ghi ca nào cần thử lại thật (grep ke_hoach: không có lý do; review_D / x4 chỉ nói "không chờ tầng lỗi").
+ CÓ CA NÀO CẦN THỬ LẠI THẬT? Đã xét: lỗi tầng = Err của MayTang hoặc panic (tho.rs:12); máy tầng tính thuần theo (dự án, kết quả tầng trước)
+    ⇒ tất định. Lỗi cũ hơn lần gửi mới đã bị Tho::nhan lọc (tho.rs:117-120). Mở tệp / đổi nguồn tạo Tho mới + xoá bi_loi (ung_dung_mo.rs:100).
+    Bài GD-6.1 (tests/loi.rs) "tắt panic → có kết quả mới" tự gửi lại bằng Tho::gui, không qua gui_tho. ⇒ Không có ca nào cần thử lại mỗi khung.
+ CÁCH SỬA (gốc, không gộp dòng log): tầng đang lỗi chỉ gửi lại khi CHÍNH NÓ bị đánh dấu bẩn lại sau lần gửi đã lỗi
+    (do_thi.ban_tu(t) > thế hệ gần nhất đã gửi có t ở Tho), áp cho mọi tầng (không riêng tóc); bi_loi chỉ bỏ tầng thực sự được gửi lại
+    (không xoá sạch). Đầu vào đổi (lệnh mới, nguồn mới, tệp mới) luôn lan bẩn xuôi tới tầng đó ⇒ vẫn được tính lại đúng 1 lần.
+ ĐÃ SỬA: tho.rs da_gui_tang (thế hệ gần nhất đã gửi từng tầng); ung_dung_gui.rs retain = !bi_loi || ban_tu > da_gui; bi_loi chỉ bỏ tầng gửi lại.
+    Test ung_dung_gui_thu.rs (2 bài). Thử ẩn 8 phút: 0 dòng "gửi lại vì đang lỗi".
+
+(2) INTERFACE
+ bang: LenhXem::{ThayNhanVat{sinh_xuong}, GiuNhanVat, QuayLaiNhanVatCu, SinhLaiXuong}; KetQuaCongCuXem.the: Option<TheThayXem{so_lieu,
+    chu_thich, sinh_xuong: Option<bool>, dang_thay}>; XemTaoThan.luoi_tinh: Option<LuoiTinhXem{co_nhan_vat_cu, sinh_xuong}>; GOI_Y_RA_LUOI.
+ app: thay_nhan_vat::{ThayNhanVat (trường app.thay), KetQuaRa, the_thay, dung_nguon, dong_chep, khong_xuong}; ngan::NhanVatCu;
+    UngDungXuong::{bam_thay, bam_giu, bam_sinh_lai_xuong, bam_quay_lai, nhan_thay (mỗi khung), cho_thay_xong (test), tra_nhan_vat_cu}.
+    Luồng: luot.rs ghi ra *_tam rồi đổi tên khi thành công (lỗi lần 2 giữ tệp ra cũ); đọc tệp VÀO làm nhân vật gốc để chép xương.
+(3) TỆP (dòng). Mới: app thay_nhan_vat.rs 131, thay_nhan_vat/lenh.rs 165, thay_nhan_vat/ngan.rs 83, ung_dung_gui_thu.rs 56,
+    tests/thay_nhan_vat.rs 188; bang tao_than_tinh.rs 32, tests/luoi_tinh.rs 95.
+ Sửa app: Cargo.toml 57 (+xuong-chuyen-xuong), cong_cu.rs 217, cong_cu/luot.rs 259, ung_dung.rs 225, lib.rs 80, ung_dung_mo.rs 158,
+    ung_dung_vo.rs 144, ung_dung_lenh.rs 228, ung_dung_xem.rs 92, ung_dung_ghep.rs 218 (T-5.2), ghep/toc_that.rs 165, tho.rs 264,
+    ung_dung_gui.rs 144, tests/cong_cu.rs 300. Sửa bang: kieu.rs 224, cong_cu.rs 141, cong_cu/ket_qua.rs 69, kieu_xem.rs 270,
+    tao_than.rs 156, lib.rs 52, tests/cong_cu.rs 204. Sao lưu sua_1812f_thay_nhan_vat/ (LƯU Ý: bang/src/lib.rs sao lưu SAU khi sửa;
+    bản gốc chỉ thiếu dòng `pub mod tao_than_tinh;`).
+(4) TEST CŨ ĐÃ ĐỔI: app tests/cong_cu.rs chay_ra_luoi_thay_nhan_vat (trước: tự thay; nay: thẻ chờ, bấm Thay mới thay, Hoàn tác=1);
+    app tests/cong_cu.rs huy_hoac_nhan_vat_doi_thi_luoi_ve_khong_thay (ca "đổi chung" không còn tự thay; mọi ca có thẻ);
+    app luot.rs dong_mau_chi_hien_khi_that_su_thay_nhan_vat → dong_mau_chi_hien_khi_muon_duoc (không còn "thay" ở bước chạy);
+    bang tests/cong_cu.rs lenh_khong_tham_so_va_canh_bao_ra_luoi (chữ cũ "sẽ thay nhân vật" → GOI_Y_RA_LUOI), ket_qua_loi_va_tep_van_ban (+the: None).
+(5) KẾT QUẢ: build -p xuong-app 0 cảnh báo. bang 212/0/1 (1 cảnh báo unused mut kiem_gd_3_5.rs:63 có từ trước, không phải tệp tôi).
+    app 533/0/94: kich_ban, kiem_gd_8_1, kiem_gd_7_1, kiem_gd_7_5 qua nguyên trạng; thay_nhan_vat 4/0/0; cong_cu 8/0/0; nhat_ky 1/0/0.
+    Không bài tóc nào trượt.
+(6) THỬ ẨN target/thu/xuong-app.exe (USERPROFILE riêng; _log/dot_1812f/thay_nhan_vat/: kb.txt, run.log, log/buoc_1797595789_40524.log):
+ 1-2 mặc Bộ công sở + Rộng vai 0,4: [lenh] MacDo bo_cong_so; DatThanh MR rong vai 0→0,4. Ảnh b1_truoc_chay.png, b2_sau_chay_chua_thay.png.
+ 3-4 Chạy hullyeah.don thật 3,2 s: "kết quả … CHỜ QUYẾT (không tự thay): 81537 đỉnh, 102999 tam giác, 0 xương"; ảnh b2 thấy thẻ + chú thích
+    + ô bật sẵn, nhân vật cũ còn mặc đồ. 5 "người dùng chọn GIỮ"; chạy lại → CHỜ QUYẾT lần 2.
+ 6 "chọn THAY … (sinh lại xương: true)"; dựng 677 ms; "CẤT nhân vật cũ (lịch sử 2 bước)"; "chép xương 81551 đỉnh p99 0,000 mm max 0,456 mm,
+    60 đỉnh xa, 107 ms"; tầng Xuong 54 xương; ChonToc voluminous_long_ponytail_with_bones 0 ghi chú; xuất sau_thay.glb 49,6 MB:
+    1 skin 54 khớp, mọi primitive có JOINTS_0 (đọc header JSON).
+ 7 Hoàn tác 1 bỏ tóc; Hoàn tác 2: "TRẢ nhân vật cũ (lịch sử 2 bước; ngăn còn 0)", 36030 đỉnh 54 xương. Thanh 0,4 chỉ thấy gián tiếp
+    (lịch sử 2 bước = MacDo + DatThanh trả về); giá trị thanh đúng thì đã kiểm bằng test thay_co_sinh_xuong_roi_hoan_tac.
+ 8 "THAY … (sinh lại xương: false)" → 0 xương; "bấm Sinh lại xương" → chép xương p99 0,000 mm → 54 xương. Kịch bản: 0 dòng lỗi.
+(7) CHƯA LÀM / CHƯA KIỂM: Làm lại (Ctrl+Y) KHÔNG trả lại nhân vật mới sau khi Hoàn tác về nhân vật cũ. Sau Thay không chụp ảnh
+    (theo luật) ⇒ dòng trạng thái / dải chữ sau Thay chưa nhìn tận mắt. Sinh xương cho tệp lạ không có nhân vật gốc: chỉ báo KHONG_GOC.
+    Ngăn nhân vật cũ giữ trong RAM, không lưu vào dự án / tự lưu. Dựng tóc đuôi ngựa sau Thay mất 18,6 s (chưa đo trên nhân vật gốc để so).
+    Chưa có trong bản release nào.

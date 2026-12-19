@@ -1,0 +1,19 @@
+id = "DA-3.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-do-da --no-fail-fast  (chạy từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot2 -- --nocapture"
+
+[so_do]
+test_kiem_doc_lap = "test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.35s (kiem_da_3_dot2.rs)"
+tep_kiem = "tests/kiem_dot2/vung.rs"
+vang_tat = "33 vùng: tập tam giác trùng 100 % (BẬT tạm cũng 0 lệch)"
+ho_ngau_nhien = "980 xương trên 40 cây ngẫu nhiên: họ trùng định nghĩa Python tự viết lại"
+tam_doan_ngau_nhien = "12 lưới x 4 xương x 5 khoảng [tu,den]: trùng vét cạn tự viết, 7939 tam giác chọn"
+file = "vung.rs 94 dòng, hàm dài nhất 20 dòng"
+
+ly_do = "Đáp án Python biến thể TẮT trùng 100 % trên 33 vùng; họ/đoạn trùng oracle tự viết từ định nghĩa Python trên dữ liệu ngẫu nhiên; biên bao gồm, xương ngoài khung/không da trả rỗng, không panic. Luật: file < 300 dòng, hàm < 100 dòng, không unsafe, không todo!/unimplemented! trong phần mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "Python cộng trọng số họ bằng f32, Rust bằng f64: đỉnh có tổng sát 0,5 có thể khác nhau; chưa thấy ca nào trong đáp án (rủi ro biên, nên ghi chú).",
+]

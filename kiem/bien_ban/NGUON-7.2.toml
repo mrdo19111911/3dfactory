@@ -1,0 +1,79 @@
+id = "NGUON-7.2"
+vong = 2
+ket_luan = "dat"
+ket_luan_vong_1 = "truot"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "xuong/crates/xuong-nguon/src/moc_than.rs (150 dòng), moc_than_chon.rs (61), moc_than_thu.rs (76). Chưa có golden Python."
+lenh = [
+  "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "python <scratchpad>/kiem_dot/k_dot.py   (kiem_52_34_72: dựng lại luật eo/hông bằng numpy trên antonia_d, in hồ sơ bề rộng thân)",
+  "python -c … (hồ sơ bề rộng thân Antonia với lát 5 mm và 20 mm, kèm số đỉnh mỗi lát)",
+]
+ly_do = "Các tiêu chí hình thức của 01 đều đạt (đủ 13; đối xứng 0,000 mm; cách da 0,00 mm; kéo mọi thanh tối đa 13/13 mốc dời và vẫn trên da; không có ngoại lệ theo tên model). TRƯỢT vì hai mốc 'eo' và 'hông' sai về giải phẫu, và sai do mật độ đỉnh của lưới chứ không do hình dáng: (1) eo = lát 5 mm có max|x| NHỎ NHẤT; lưới Antonia có vòng cạnh cách nhau ~1–2 cm nên nhiều lát 5 mm chỉ có vài đỉnh. Lát được chọn (z 1,018, Python) chỉ có 12 đỉnh, bề rộng 0,112 trong khi hai lát kề là 0,162 và 0,158. Với lát 20 mm, hồ sơ trơn và giảm đều tới chỗ hẹp nhất thật ở z ≈ 1,13–1,17 (0,129). Vậy eo thật cao hơn chỗ luật chọn khoảng 12–15 cm. (2) hông = lát rộng nhất trong [đầu thigh.L, eo) = [0,9635, 1,018). Cửa sổ này loại mất vùng hông rộng nhất thật ở z 0,85–0,89 (0,191, ≈ 0,49–0,51 H), nên hông 0,9675 cao hơn khoảng 8–10 cm. Eo và hông chỉ cách nhau 4,3 cm, trong khi người trưởng thành thường cách ~15–20 cm. Mốc có tên 'eo'/'hông' mà sai chỗ sẽ làm hỏng phép đo và khớp ở hạ nguồn. Test không bắt được vì chỉ kiểm thứ tự độ cao y(eo) > y(hông)."
+ket_qua_lenh = """
+- test antonia_13_moc ok: `eo: glTF (+0.0000, 1.0109, +0.0666) đỉnh [613]`, `hong: glTF (+0.0000, 0.9675, +0.0519) đỉnh [25996]`, `nguc … 1.2873`, `goi.L … 0.5185`, `mat_ca.L … 0.0870`; mọi mốc `cách da 0.00 mm`; `đối xứng … 0.000 mm` ×4; `kéo mọi thanh tối đa: 13/13 mốc dời > 1 mm, vẫn trên da`.
+- loi_ro_khi_thieu_xuong ok. `81 passed; 0 failed; 4 ignored`; clippy EXIT=0.
+"""
+doi_chieu_rieng = """
+numpy trên antonia_d nen[0] (cao 1,749 m; đầu thigh.L z 0,9635; spine.001 1,029; spine.002 1,146; spine.003 1,260), xương trội = trọng số da lớn nhất,
+tập đỉnh thân + đùi như luật:
+- Dựng lại đúng luật: eo z 1,0175 (rộng 0,1115), hông z 0,9675 (rộng 0,1766) — trùng số Rust (1,011 là đỉnh giữa trong ±1 cm). Vậy code làm đúng như doc nói; vấn đề nằm ở luật.
+- Lát 5 mm quanh eo: 1,008:0,165(8 đỉnh) 1,013:0,162(32) 1,018:0,112(12) 1,023:0,158(12) → điểm cực tiểu là một lỗ lấy mẫu.
+- Lát 20 mm: 0,85–0,89: 0,191 (rộng nhất) → 0,97: 0,177 → 1,01: 0,165 → 1,09: 0,139 → 1,15: 0,129 (hẹp nhất) → 1,19: 0,135.
+- Tỉ lệ: eo luật 0,582 H, hông luật 0,553 H; tham khảo nhân trắc nữ thường gặp: eo tự nhiên ~0,61–0,65 H, hông (mấu chuyển lớn / mông) ~0,49–0,52 H.
+Phụ thuộc model: KHÔNG có nhánh theo tên model. Luật chỉ dùng tên xương rigify (head, neck, spine.001–003, shoulder/upper_arm/thigh/shin/foot .L/.R) cộng 'goc'. Bộ xương khác quy ước sẽ trả lỗi rõ ràng là TenLa. Chấp nhận được.
+Các mốc còn lại hợp lý về giải phẫu: đỉnh đầu (+z), tai (+x của đầu), gáy (sau nhất, giữa cổ–đầu), vai (đỉnh cao nhất quanh đầu upper_arm ≈ mỏm cùng vai), ngực (nhô trước nhất trên spine.002, đường giữa), gối (trước nhất quanh đầu shin ≈ xương bánh chè), mắt cá ngoài (+x quanh đầu foot).
+"""
+chan = [
+  "moc_than.rs:125-126 — eo = lát BE_DAY 5 mm có max|x| nhỏ nhất. Kết quả do lỗ lấy mẫu của lưới (lát được chọn chỉ có 12 đỉnh), không phải chỗ eo hẹp nhất. Cần đo bề rộng bền hơn: lát ≥ 2 cm, hoặc giao mặt phẳng z với tam giác (thiết diện thật), hoặc làm trơn hồ sơ trước khi lấy cực tiểu. Nên giới hạn vùng tìm quanh [spine.001, spine.003].",
+  "moc_than.rs:127-128 — hông tìm trong [đầu thigh.L, eo), loại mất vùng hông rộng nhất thật (dưới khớp háng, Antonia z 0,85–0,89). Cần hạ cận dưới, ví dụ tới đáy chậu hoặc nửa đùi, và đo trên thiết diện bền như trên.",
+  "moc_than_thu.rs:57 — test chỉ kiểm y(eo) > y(hông), nên không bắt được lỗi trên. Cần thêm khẳng định có nghĩa, không phụ thuộc model: khoảng cách eo–hông ≥ ~0,08·chiều cao, và bề rộng tại eo ≤ bề rộng trơn của mọi lát lân cận ±3 cm.",
+]
+nen_sua = [
+  "Tiêu chí 'cách da ≤ 5 mm' và 'đối xứng ≤ 1 mm' đúng theo cấu tạo (mốc là đỉnh da; mốc phải là đỉnh gương của mốc trái), nên test không chứng minh thêm gì. Nên ghi rõ điều này trong doc, hoặc thêm phép thử đối xứng khi kéo một thanh lệch bên.",
+  "Mốc 'hông' là đỉnh đường giữa phía trước (vùng mu), không phải điểm mấu chuyển hai bên. Nếu hạ nguồn dùng 'hông' để đo vòng hông thì chỉ có mức z dùng được; nên ghi rõ, hoặc đổi thành cặp hông.L/R.",
+  "guong() quét toàn bộ N đỉnh cho mỗi mốc (6 lần ~36k) — không đáng kể, ghi nhận.",
+]
+ghi_chu = """
+- Không unwrap/panic ngoài test. Dòng ≤ 300, hàm dài nhất mien_giua 23 dòng. Tên không dấu.
+- Tôi KHÔNG kiểm trên model khác Antonia (bị cấm), nên không biết luật có chạy được với các dáng người khác không.
+"""
+
+[so_do]
+cargo = { test = "81 passed; 0 failed; 4 ignored; EXIT 0", clippy = "EXIT 0" }
+so_moc = 13
+doi_xung_mm = 0.0
+cach_da_mm = 0.0
+eo_y = 1.0109
+hong_y = 0.9675
+doc_lap = { eo_luat_z = 1.0175, eo_lat_so_dinh = 12, eo_tron_20mm_z = 1.15, hong_luat_z = 0.9675, hong_rong_nhat_20mm_z = 0.87, cao = 1.749 }
+phu_thuoc_ten_model = false
+dong = { moc_than = 150, moc_than_chon = 61, moc_than_thu = 76 }
+
+[vong_2]
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 2"
+ket_luan = "dat"
+pham_vi = "moc_than.rs (179 dòng), moc_than_chon.rs (46), moc_than_lat.rs (104), moc_than_thu.rs (110), moc_than_lat_thu.rs (86)"
+lenh = [
+  "XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture  → 87 passed; 0 failed; 4 ignored; không có dòng BỎ QUA",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings → Finished, không lỗi",
+  "python <scratchpad>/kiem_dot2/do.py (numpy trên antonia_d: lát 20 mm, bề rộng = max x − min x, hai biến thể: |x| < 0,20 và đỉnh trội thân+đùi)",
+]
+ba_loi_chan_cu = "ĐÃ HẾT: (1) eo giờ ở z 1,1529 (0,659 H), không còn 1,018; (2) hông z 0,8699 (0,497 H), vùng tìm hạ xuống nửa đùi (DUOI_HANG = 0,5); (3) test mới khẳng định eo là cực tiểu / hông là cực đại so lát ±2 % H, eo−hông ∈ [0,10; 0,25] H, hông/eo ≥ 1,1, mốc đúng mức thiết diện (moc_than_thu.rs antonia_eo_hong_giai_phau)."
+doi_chieu_rieng = """
+numpy độc lập (không dùng luật của tác giả: lát đỉnh 20 mm, rộng = max x − min x, loại tay bằng |x| < 0,20 m; biến thể 2 dùng đỉnh trội thân+đùi, cho kết quả giống hệt):
+- eo hẹp nhất z 1,15, rộng toàn phần 0,258 (nửa 0,129); hồ sơ trơn: 1,09:0,279 → 1,13:0,260 → 1,15:0,258 → 1,17:0,260 → 1,21:0,275.
+- hông rộng nhất z 0,87, toàn phần 0,382 (nửa 0,191); 0,85:0,381, 0,89:0,381, 0,93:0,372.
+Rust in: eo z 1,1529 nửa rộng 0,1288; hông z 0,8699 nửa rộng 0,1911. Lệch eo 0,3 cm, hông 0,1 cm (≤ 3 cm). Mốc eo glTF y 1,1474 (đỉnh giữa-trước trong ±1 cm), mốc hông glTF y 0,8796 (đỉnh đáy chậu giữa, lệch 1,0 cm so với mức thiết diện — trong LAT, đã ghi trong doc là chỉ tin được độ cao).
+Eo−hông = 0,283 m = 0,162 H (trước: 4,3 cm).
+"""
+khong_ten_model = "Đạt: moc_than.rs / moc_than_chon.rs / moc_than_lat.rs chỉ nhắc 'Antonia' trong comment. Ngưỡng theo tỉ lệ (BUOC 0,2 % H, TRON 0,5 % H, DUOI_HANG 0,5 đùi, GIAO_TOI_THIEU 6, LAT 1 cm hằng cho mọi model) và vị trí xương rigify; không có nhánh theo tên model."
+ca_tong_hop = "moc_than_lat_thu.rs: thân tròn xoay eo 1,15 / hông 0,87, vòng cạnh thưa 2,5 cm + vòng răng cưa 8 mm. Luật cũ dựng lại bắt nhầm eo z 1,032 (sai > 8 cm, được assert), luật mới ra eo 1,149 / hông 0,870 (≤ 1 vòng cạnh), bề rộng khớp bán kính thật < 2 mm; thêm ca lỗi (mức xương sai thứ tự, không có tam giác). Có nghĩa."
+nen_sua = [
+  "moc_than_thu.rs: khoảng [0,10; 0,25] H cho eo−hông là hằng chung, chấp nhận được; nhưng chưa có ca thử trên dáng người khác Antonia (bị cấm kiểm) — luật chưa được chứng minh ngoài Antonia.",
+  "Cổng NGUON-7.2 (cargo test -p xuong-nguon --lib -- moc_than::) nên thêm vào kiem/cong/nguon.toml vì biên bản đã ĐẠT (hiện ghi chú đầu file nói 'sẽ thêm khi có biên bản đạt').",
+  "mốc hông là đỉnh đáy chậu/giữa, không phải mấu chuyển (đã ghi trong doc).",
+]

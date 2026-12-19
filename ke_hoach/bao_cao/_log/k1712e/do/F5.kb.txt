@@ -1,0 +1,11 @@
+cho_xong 300
+cho 6
+the Quần áo
+bam Bộ công sở
+cho_xong 600
+cho 5
+the Chuyển động
+bam Áo đung đưa
+bam Đi bộ
+cho 14
+thoat

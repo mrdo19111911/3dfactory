@@ -1,0 +1,41 @@
+ten = "Dài gợn sóng"
+thu_tu = 4
+so_lon = 320
+so_doan = 28
+y_ngon = -1.1
+lech_ngon = 0.14
+rong = 0.025
+phong = 0.018
+song = [0.013, 0.15, 0.15]
+ngoi = -0.018
+mau = [0.11, 0.05, 0.022]
+
+# Tham số tự vẽ: thanh trượt trong app chỉnh các khoá trên (giá trị chỉnh lưu ở dự án, không ghi vào tệp này).
+
+[[tham_so]]
+khoa = "y_ngon"
+ten = "Ngọn tóc cao thấp"
+min = -1.8
+max = 0.2
+buoc = 0.01
+
+[[tham_so]]
+khoa = "phong"
+ten = "Độ phồng"
+min = 0.0
+max = 0.05
+buoc = 0.001
+
+[[tham_so]]
+khoa = "so_lon"
+ten = "Số lọn"
+min = 20
+max = 600
+buoc = 10
+
+[[tham_so]]
+khoa = "song.0"
+ten = "Gợn sóng"
+min = 0.0
+max = 0.05
+buoc = 0.001

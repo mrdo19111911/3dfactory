@@ -1,0 +1,45 @@
+# ===== VÒNG 2 (2026-12-10, người kiểm độc lập đợt 8; đổi mặc định xương phụ sang #14) — vòng 1 giữ nguyên ở [vong_1] =====
+id = "DA-2.9"
+vong = 2
+ket_luan = "dat"
+ket_luan_chi_tiet = '''ĐẠT. Số tác giả khai ĐÚNG hết. (1) Python sinh lại vào thư mục tạm (XUONG_VANG = bản sao scratchpad của vang/da, đã bỏ 3 file v5; `python xuong/vang_py/sinh_da_do_nen.py --phu bat14 --k 6`, 61 s, dòng cuối OK): `phu14_antonia_f32.npz` 51 khoá và `nen_antonia_phu14_k6_v5.npz` 28 khoá trùng TỪNG BIT (np.array_equal, kể cả NaN) golden thật, chỉ khác khoá `_mo_ta` (chuỗi mô tả/băm/đường dẫn); `nen_tong_k6_v5.json` bằng nhau 100 %. (2) Golden cũ còn nguyên: trong xuong/vang chỉ 3 file mới hơn 21:00 (phu14_antonia_f32.npz, nen_antonia_phu14_k6_v5.npz, nen_tong_k6_v5.json); nen_antonia_phu_k6.npz 19:40, nen_antonia_phu_k6_v4.npz 20:48, nen_antonia_lbs_k0_v4.npz 20:54, nen_tong*.json 18:28/19:41/20:54 — không đổi so các biên bản trước; bảng Rust v3/v4 vẫn qua test. (3) Python KHÔNG đụng bo_xuong: `_k_tran` (`_sinh_da_do_nen_phu14.py`) chỉ gán lại `phu.can_bang` và `_phu_khop.can_bang` BẰNG BIẾN TRONG BỘ NHỚ (functools.partial k_tran), khôi phục trong `finally`; không ghi file; không file .py nào trong bo_xuong mới hơn 21:00; `_sinh_da_do_nen_noi.py` chỉ import `_phu_da`, `_phu_vong.them_vong`, `_phu_can.can_bang`. Không để trạng thái bẩn giữa các lần gọi (kiem_v1 dựng lại phu_antonia_f32 lệch 0 trong cùng tiến trình sau khi đã patch/khôi phục). (4) Rust mặc định mới (`them_mac_dinh`) = 206 xương, tên + cha trùng Python, |Δw| = 0, 0 hàng khác tập xương (chot_da); cổng N: 67/67 ô, dat = true, toàn cục N không trượt (lệch T/P 2,8828 mm, V thân 0,00463, w bỏ 0,03942, lệch cắt 0,1792 mm — đúng số nền v5 ± 1e-4). (5) V1 tái lập: `them_theo(nv, &CauHinhPhu::V1)` = 174 xương, cổng `CauHinhCong::v1()` (nền v4) N 67/67 dat, P 14/67 (số cũ); kiem_da_dot7b (so bit `them_theo(V1)` với `them_chuoi`) passed. (6) Thử phá: tắt xương phụ (54 xương) chấm với nền v5 → N 39/67, dat = false, trượt toàn cục |V thân−1| — cổng bắt được. (7) Số dáng cực trị tự đo: #14 N 23/14, P 18/26 (cực trị 1/2); V1 (nền v4) N 15/8, P 11/18 — đúng bảng SO_SANH_DA mục 4. Bảng 17 × 10: Antonia N 170 P 154; cực trị 1 N 126 P 149; cực trị 2 N 130 P 155 — đúng. Mặc định đổi là hệ quả của quyết định người dùng 2026-12-10 (đề xuất DA-2.9 #14 đạt cả 3 dáng ở vòng 1).'''
+ngay = "2026-12-10"
+tong_ket = '''cargo test -p xuong-phu --no-fail-fast: 86 passed, 0 failed, 0 ignored. cargo test -p xuong-da --no-fail-fast: 66 passed, 0 failed, 15 ignored. cargo test -p xuong-do-da --release --no-fail-fast: 36 nhóm, 149 passed, 0 failed, 46 ignored (khớp mốc tác giả). Test nặng --include-ignored đều passed: chot_da 4/4, nen_cong 5/5, ba_dang 5/5, so_sanh 4/4, kiem_da_dot7 4/4, kiem_da_dot7b 2/2, kiem_da_3_15_v2 3/3; file kiểm mới kiem_da_dot8 3/3 (a_mac_dinh_n_va_p, b_v1_tai_lap_va_thu_pha, c_cuc_tri_p_n). kiem_da_3_15_v3::g_ghi_cat cần KIEM_RA (không tính lỗi). clippy -p xuong-da -p xuong-phu -p xuong-do-da --release --all-targets: 0 lỗi sau khi thêm #[allow(clippy::approx_constant)] vào t13_toan_hoc (xuong-da/tests/kiem_da_1_dot2/t13_dqs.rs, không đổi kết quả); còn 68 cảnh báo (21 chunks_exact, 8 doc list, 7 so sánh phủ định float, 6 assign op, 5 type phức tạp, 3 clone slice...) trong đó vài cái ở src/ (cor.rs, dqs.rs, cong.rs, xuyen.rs, mom.rs, doi_xung.rs, gia_tay.rs, tu_the_chuan/dung.rs) — không chặn.'''
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả)"
+lenh = [
+  "XUONG_VANG=<scratchpad>/vang8 python xuong/vang_py/sinh_da_do_nen.py --phu bat14 --k 6 (OK, 61 s) rồi so từng khoá np.array_equal với xuong/vang/da/{phu14_antonia_f32,nen_antonia_phu14_k6_v5}.npz và nen_tong_k6_v5.json",
+  "cargo test -p xuong-do-da --release --test chot_da|nen_cong|ba_dang|so_sanh|kiem_da_dot7|kiem_da_dot7b|kiem_da_3_15_v2 -- --include-ignored --nocapture --test-threads=1",
+  "cargo test -p xuong-do-da --release --test kiem_da_dot8 -- --ignored --nocapture --test-threads=1 (3 passed)",
+  "cargo test -p xuong-phu --no-fail-fast; cargo test -p xuong-da --no-fail-fast; cargo test -p xuong-do-da --release --no-fail-fast",
+]
+chat_luong = "dat"
+chat_luong_so_lieu = "Bộ sinh Python mới: _sinh_da_do_nen_noi.py, _sinh_da_do_nen_phu14.py (xem wc -l ở DA-5.2.toml). Không thấy ghi vào bo_xuong/ hay xuong/vang/ ngoài 3 file v5 hợp lệ."
+loi_chan = []
+loi_nen_sua_khong_chan = [
+  "kiem_da_3_15_v2.rs: lời đầu ghi 'cổng N, k = 0' nhưng `CauHinhCong::v1()` có k = 6 (so golden nen_antonia_phu_k0, chỉ assert dat) — nên sửa lời đầu cho đúng.",
+  "_sinh_da_do_nen_phu14.py thay tạm `can_bang` bằng monkey-patch toàn cục (có khôi phục): an toàn khi chạy một luồng; nếu sau này gọi song song nhiều luồng trong một tiến trình thì không an toàn.",
+]
+
+[vong_1]
+id = "DA-2.9"
+vong = 1
+ket_luan = "dat"
+ket_luan_chi_tiet = "ĐẠT. Số tác giả khai ĐÚNG hết. (a) `CauHinhPhu::default()` = K_TRAN 0,15, RONG 2,0 (bản lề và khớp cầu), SO_VONG 3, nới tắt, và `them_theo(nv, default)` == `them_chuoi(nv, ba_loai())` từng bit trên Antonia thật + 2 dáng cực trị (PartialEq cả khung, da, ghi chú); `them_theo_lap` với cân lặp tắt cũng trùng bit. (b) Chạy lại bộ dò (`tests/tim_he_so::do_antonia_ba_dang`, 105,7 s, 108 cấu hình × 3 dáng, 38,7/36,2/30,7 s): 324/324 dòng bảng trùng `SO_SANH_PHU.md` mọi cột TRỪ cột 'ms dựng' (thời gian); 24/107 cấu hình đạt trên Antonia; đạt cả 3 dáng: #14 (K 0,10·R 2·V 3·nới 1), #41 (K 0,15·R 2·V 3·nới 1), #48 (K 0,15·R 2,5·V 3·nới 0); đề xuất #14. (c) Tự đo riêng #14 (`kiem_da_dot7b::b_do_lai_14`, tự gom 9 chỉ tiêu từ cổng P/N, không dùng `tong_hop`): Antonia ô P 14 → 24, ô N 67 → 58, xương 174 → 206; cực trị 1 ô P 11 → 18 (N 15 → 21); cực trị 2 ô P 18 → 26 (N 8 → 15). Số chỉ tiêu tốt hơn / tệ hơn > 5 %: 7/0, 7/0, 5/0 → ĐẠT cả ba. Σ lật 1024→1023, 892→889, 1892→1836; gối 120° dáng 2: 32 → 8; vai 150° dáng 1: 22 → 21 — đều trùng bảng tác giả. (d) Tiêu chí xếp hạng ghi rõ trong code (`tong::so_voi_nen`, `tests/tim_he_so.rs`): nền = cấu hình mặc định của CHÍNH dáng đó; xếp theo 'đạt' rồi tổng thay đổi tương đối (kẹp [−1,2] mỗi chỉ tiêu); chọn cấu hình đạt cả 3 dáng. Không khớp nhầm Antonia: dáng 0 là golden `lbs_antonia` thật, hai dáng kia nạp riêng từ `dang_cuc_tri_{1,2}.npz`, `chon` đòi `dg(j,i).dat` ở j = 1,2 — xác nhận bằng #50/#76 (đạt Antonia nhưng trượt dáng 1 vì lệch cắt +112 %/+750 %) không được chọn. Đề xuất vẫn chỉ ĐỀ XUẤT: mặc định xuong-phu không đổi (đúng, quyết định DA-5.2); bật #14 làm ô N Antonia 67 → 58 nên phải đo lại nền N. Nhận xét tiêu chí: 'tốt hơn' tính từ 1e-6 tương đối nên Σ lật 1024 → 1023 (0,1 %) vẫn được đếm; nếu đặt ngưỡng ≥ 1 % thì #14 vẫn đạt (6/5/5 chỉ tiêu). Lợi ích gần như toàn do nới vùng trộn (DA-2.8), không do K/R/V (#41 gần bằng #14); |V−1| xấu nhất không đổi ở mọi cấu hình."
+ngay = "2026-12-10"
+tong_ket = "cargo test -p xuong-phu --no-fail-fast: 19 nhóm, 83 passed, 0 failed, 0 ignored. cargo test -p xuong-da --no-fail-fast: 16 nhóm, 66 passed, 0 failed, 15 ignored. cargo test -p xuong-do-da --release --no-fail-fast: 33 nhóm, 146 passed, 0 failed, 39 ignored (test nặng chạy riêng bằng --ignored; đã chạy lại ngon_cong 4/4, thuoc_ngon 1/1, nen_cong 2/2, ba_dang 3/3, tim_he_so 1/1, can_lap_cong 3/3 đều passed; kiem_da_3_15_v3 5/6 passed, g_ghi_cat chỉ cần biến KIEM_RA). BVH kiem_dot2::bvh_xuyen::thoi_gian_toan_than_antonia (release, 3 lần): lớn nhất mỗi lần 21,7 / 20,8 / 19,6 ms (< 50 ms); lúc đo có tiến trình rustc của phiên khác, nên chưa chắc 'không cargo khác'."
+nguoi_kiem = "agent kiểm độc lập đợt 7 (không phải tác giả)"
+lenh = [
+  "TIM_HE_SO_RA=<scratchpad>/k_tim_he_so.md cargo test -p xuong-do-da --release --test tim_he_so -- --ignored --nocapture --test-threads=1 (1 passed, 105,7 s) rồi so 324 dòng bảng với SO_SANH_PHU.md (python, mọi cột trừ ms dựng)",
+  "cargo test -p xuong-do-da --release --test kiem_da_dot7b -- --ignored --nocapture --test-threads=1 (a_mac_dinh_va_tat_trung_bit, b_do_lai_14: 2 passed)",
+  "cargo test -p xuong-phu --no-fail-fast; cargo test -p xuong-do-da --release --no-fail-fast",
+]
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: tim_he_so.rs 90, tim_he_so/chay.rs 126, tong.rs 132, bang.rs 95, tests/tim_he_so.rs 155, xuong-phu/src/cau_hinh.rs 107, SO_SANH_PHU.md 443 (tài liệu). Không file > 300; hàm dài nhất bang_so_sanh 34, do_antonia_ba_dang (test) 41. Không trùng lặp đáng kể (dùng lại so_sanh::tom_tat_cong, ban_le::them_sua_khop_voi). Chú ý nhỏ: `khop_cau.rs`, `ban_le.rs` có tham số cấu hình mới nhưng mặc định giữ hằng cũ (đã chứng minh trùng bit)."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "Tiêu chí 'tốt hơn' đếm cả cải thiện 0,1 % (Σ lật 1024 → 1023): nên có ngưỡng tối thiểu (vd ≥ 1 %) khi chốt DA-5.2; kết luận #14 không đổi.",
+  "Bật #14 mặc định cần đo lại nền N (Antonia 67 → 58 ô); chưa làm — thuộc DA-5.2.",
+  "|V−1| xấu nhất (0,488 ở nắm tay) không phân biệt được cấu hình: chỉ tiêu không có tác dụng xếp hạng.",
+  "`tim_he_so/chay.rs`: nhóm chạy song song dựa `std::thread::scope` với tối đa 8 luồng — thời gian dựng 'ms dựng' đo khi song song chỉ để tham khảo (cột này lệch mỗi lần chạy).",
+]

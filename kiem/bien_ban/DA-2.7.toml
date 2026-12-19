@@ -1,0 +1,24 @@
+id = "DA-2.7"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-phu --no-fail-fast  (từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-phu --test kiem_da_2_dot3 -- --nocapture --test-threads=2; release: cargo test -p xuong-phu --release --test kiem_da_2_dot3 -- --nocapture --test-threads=1; đáp án Python-ép-f32: PYTHONIOENCODING=utf-8 python xuong/crates/xuong-phu/tests/kiem_dot3/sinh_f32.py (từ D:\\single-person-v4)"
+
+ly_do = "Antonia 174 xương = 54 chính + 24 xoắn + 96 sửa; tên/cha/lớp trùng golden từng xương, khung (nghi, dai) ≤ 1.19e-7; thứ tự ghi 8 xoắn, 4 bản lề, 4 khớp cầu; da cả chuỗi lệch golden 2.62e-6 và lệch 0 so Python ép f32; nướng 17 tư thế: xoay 6.1e-8 rad, tịnh tiến 9.3e-10 m; đỉnh LBS 17 tư thế ≤ 4.34e-7 m (tiêu chuẩn 1e-5); tính 1 khung = nướng (xoay 1.3e-7, tịnh tiến 1.5e-8); tư thế nghỉ: nướng cho phụ = nghỉ (3e-17), LBS nghỉ trả lại lưới 2.4e-7 m; tất định; them_chuoi(API) = chạy từng bước. Tốc độ release: tinh_ghi 0.0393 ms/khung (≤ 0.2 ms), tinh_khung (cả đọc lại ghi_chu mỗi khung) 0.113 ms; debug 0.267/0.619 ms. Luật: file src < 300 dòng (lớn nhất can.rs 238), hàm < 100 dòng (lớn nhất khop_cau::them_khop_cau 72), không unsafe/todo!/unimplemented!/panic!/unwrap/expect trong src các mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "src/lib.rs vẫn ghi 'Thuật toán đang là thân giả (DA-2.1)' — lỗi thời, nên sửa dòng chú thích.",
+  "mac_dinh() gồm cả 'ngon': trên Antonia sẽ thêm xương ngón (DA-2.8, chưa có đáp án Python) → đáp án 174 chỉ đúng với 3 loại xoắn/bản lề/cầu (test của tác giả và của kiểm đều dùng 3 loại).",
+  "Ngưỡng da 5e-6 (tests/chuoi.rs) nới so với 1e-6 của 02_da.md; số đo 2.6e-6; xem DA-2.5.",
+  "nuong_chuoi giả định xương chính là các xương ĐẦU của khung có phụ (không tra theo tên như Python) — đúng với chuỗi này, nhưng khung gốc đổi thứ tự thì sai im lặng.",
+]
+
+[so_do]
+test_ca_crate = "tests\\ban_le 4 passed, can 5 passed, chuoi 3 passed, ghi_chu 3 passed, gia 7 passed, khop_cau 5 passed, kiem_da_2_1 3 passed, kiem_da_2_dot3 17 passed, kieu 5 passed, luat 3 passed, trong_so 4 passed, xoan 4 passed (mọi dòng `test result: ok. N passed; 0 failed; 0 ignored; 0 measured; 0 filtered out`; hai test cũ kieu/ghi_chu đã được sửa song song, nay qua)"
+test_kiem_doc_lap = "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.91s (kiem_da_2_dot3.rs, debug)"
+toc_do_release = "tinh_ghi 0.0393 ms/khung; tinh_khung(+doc_tu ghi_chu) 0.1132 ms/khung; test release: test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.79s (kiem_da_2_dot3.rs, --release)"
+toc_do_debug = "0.2669 / 0.6192 ms (chỉ để biết)"
+khung = "174 xương, tên/cha/lớp trùng, nghi+dai lệch 1.19e-7"
+nuong_17_tu_the = "xoay 6.12e-8 rad, tịnh tiến 9.3e-10 m; đỉnh LBS 17 tư thế max 4.343e-7 m (khuyu_45)"
+da = "2.6226e-6 vs golden; 0e0 vs Python ép f32 (mọi đỉnh/ô)"
+tep_kiem = "tests/kiem_da_2_dot3.rs + tests/kiem_dot3/{mod.rs,chay.rs,t_a.rs,t_b.rs,sinh_f32.py,f32chain.npz} (agent kiểm đợt 3; không sửa file nào khác)"

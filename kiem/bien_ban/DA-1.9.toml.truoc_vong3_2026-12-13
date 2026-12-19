@@ -1,0 +1,59 @@
+id = "DA-1.9"
+ket_luan = "truot"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["crates/xuong-da/src/be_luong.rs (176 dòng)", "crates/xuong-da/src/song_song.rs (108)", "crates/xuong-da/tests/song_song.rs (156)"]
+chat_luong = "be_luong.rs 176 dòng, hàm dài nhất chay ~35 dòng; lib chỉ khai báo. Thiết kế bể luồng thường trú có SAFETY ghi rõ cho cả 3 chỗ unsafe (be_luong.rs dòng 44, 111, 148 và song_song.rs 37, 59). Tôi đọc kỹ và không tìm thấy lỗ hổng bộ nhớ (xem ghi_chu). Test: trùng bit 1/2/3/8 khối, panic ném lại + bể dùng lại, gọi lồng; do_song_song assert p90 và assert cấu trúc cho 36k (không đạt giả). Yếu: thời gian sát ngưỡng và nhạy với tải máy; không có test panic-lồng/đua tranh nhiều luồng gọi cùng lúc kéo dài (loom/miri)."
+lenh = [
+  "bash cargo_xh.sh test --offline -p xuong-da --release --test song_song   (4 qua, 2 ignored)",
+  "bash cargo_xh.sh test --offline -p xuong-da --release --test song_song -- --ignored --exact do_song_song --nocapture   (3 lần riêng, máy tải 71% / 82% / 100% CPU)",
+  "target/debug/xuong-kiem.exe co crates/xuong-da",
+]
+ly_do = "Vòng 2 (vòng 1: dat 2026-12-10, 500k/8 luồng 3,4-3,6 ms, 'unsafe: không có' - nay be_luong.rs có unsafe nên kiểm lại). Tiêu chuẩn: LBS + pháp tuyến 500k đỉnh/8 luồng p90 <= 4 ms; 36k không chậm hơn 1 luồng; trùng bit. Test thường: 'test result: ok. 4 passed; 0 failed; 2 ignored' (trùng bit 1/2/3/8 khối trên lưới giả và 17 tư thế Antonia, panic ném lại + gọi lồng 50 lần, ngưỡng rơi về 1 luồng). Đo thời gian 3 lần riêng trên máy ĐANG TẢI (4 miền khác chạy cargo, tải CPU 71-100%): lần 1 p90 4.015 ms -> TRƯỢT (panicked 'p90 4.015 ms > 4 ms'); lần 2 p90 3.965 ms; lần 3 p90 3.940 ms (qua). Vì có lần không đạt và ngưỡng không được nới, kết luận 'truot' - CẦN ĐO LẠI LÚC MÁY RẢNH (p50 ổn định 3,42-3,59 ms; p90 loanh quanh sát 4 ms, biên 1-2%). Vế 36k: xin 8 luồng dùng 1 luồng (so_luong_hieu_luc=1, assert cấu trúc qua); 0,9105-0,9291 ms/khung so với 1 luồng 0,9192-0,9618 ms -> không chậm hơn."
+loi_chan = [
+  "Tiêu chuẩn p90 <= 4 ms không đạt ổn định: 1/3 lần đo thực tế TRƯỢT (4.015 ms) trên máy tải. Chờ đo lại lúc máy rảnh; nếu vẫn chập chờn cần tối ưu (ví dụ gộp hai lượt pháp tuyến, giảm quay chờ khi máy tải) chứ không nới ngưỡng."
+]
+loi_khong_chan = [
+  "Tail latency do thiết kế: nếu một thợ đã giành khối i mà bị hệ điều hành tạm dừng (máy tải), người gọi phải chờ tới hết lát thời gian (be_luong.rs hàm cho/chay) - đúng cái làm p90 xấu khi tải; p50 không bị ảnh hưởng.",
+  "Mỗi lần gọi đánh thức mọi thợ (notify_all + 23 luồng quay chờ 200 µs): đốt CPU dư, càng làm các tiến trình khác chậm trên máy ít nhân; xét tham số QUAY_CHO hoặc thợ ngủ thẳng khi hệ thống đông.",
+  "Việc treo (ham không bao giờ xong, deadlock) làm người gọi quay chờ vô hạn, không có hạn giờ - chấp nhận được cho mã nội bộ.",
+  "Bể là 'một việc một lúc': hai luồng gọi đồng thời thì luồng thứ hai rơi về std::thread::scope (chậm hơn nhưng đúng) - cần biết khi đo hiệu năng ứng dụng đa luồng.",
+]
+ghi_chu = [
+  "AN TOÀN unsafe (be_luong.rs): (1) Mượn lát cắt qua luồng thường trú: Viec nằm trên ngăn xếp người gọi, con trỏ ham xoá đời sống. Thợ chỉ dereference ham sau khi giành i < so_khoi; lúc đó xong < so_khoi nên người gọi còn chờ trong cho(...) -> ham còn sống. Sau đó người gọi gỡ viec (null) rồi chờ dang_dung == 0: thợ tăng dang_dung (SeqCst) TRƯỚC khi đọc con trỏ viec, nên nếu đọc được con trỏ khác null thì tăng đếm đã xảy ra trước lệnh store(null) và người gọi thấy đếm > 0 cho tới khi thợ giảm -> Viec không bị giải phóng khi còn thợ chạm vào (kể cả chạm tiep/xong sau khi hết khối). Thợ trễ đọc phải null hoặc việc kế tiếp (con trỏ hợp lệ do việc kế tiếp cũng tự chờ dang_dung). (2) Panic: mỗi khối chạy trong catch_unwind, lỗi đầu tiên giữ lại, xong luôn tăng (kể cả khi panic) nên người gọi không kẹt; resume_unwind sau drop(giu) nên không làm mutex nhiễm độc; khoa() và try_lock xử lý Poisoned bằng into_inner. Test panic_nem_lai_va_be_van_chay xác nhận 7/8 khối panic vẫn ném lại và bể dùng tiếp. (3) Gọi lồng: dang_chay là Mutex không tái nhập: try_lock lần hai (cùng luồng hay luồng thợ) trả WouldBlock -> chay_tam (std::thread::scope), không deadlock; test lồng 50 lần ghi đúng từng phần tử. (4) Dữ liệu sống: ham, lát đích và Viec sống tới khi chay() trả về; chay() chỉ trả về sau khi xong >= so_khoi (Acquire/Release làm dữ liệu ghi của thợ thấy được) và dang_dung == 0. (5) song_song.rs: ConTro<T> Sync chỉ khi T: Send; các khoang(n,k,i) rời nhau và nằm trong 0..n, mỗi i gọi đúng một lần -> không có &mut chồng; ra bị mượn độc quyền suốt lệnh gọi. Không thấy use-after-free, data race hay ABA nguy hiểm. Chưa chạy miri/loom (chưa được phép/không có) nên đây là kiểm bằng đọc + test.",
+  "Con trỏ &viec as *const Viec as *mut Viec chỉ dùng để đọc qua & (mọi trường thay đổi là Atomic/Mutex) nên không vi phạm quy tắc bí danh.",
+  "Biên bản vòng 1 ghi 'unsafe_todo: không có (std::thread::scope + split_at_mut)': đã lỗi thời sau khi thêm bể luồng; số đo 3,4-3,6 ms vòng 1 ở máy ít tải hơn.",
+]
+bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+
+[so_do]
+cargo_test = "test result: ok. 4 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.28s"
+lan1 = "500k 8 luồng (p50): LBS 1.270 ms + pháp 2.333 ms; khung p50 3.580 ms, p90 4.015 ms; DO da_song_song_p50_ms=3.580; DO da_song_song_p90_ms=4.015; panicked: 500k 8 luồng p90 4.015 ms > 4 ms; test result: FAILED. 0 passed; 1 failed (tải CPU 71%)"
+lan2 = "500k 8 luồng (p50): LBS 1.168 ms + pháp 2.253 ms; khung p50 3.421 ms, p90 3.965 ms; DO da_song_song_p50_ms=3.421; DO da_song_song_p90_ms=3.965; test result: ok (tải CPU 82%)"
+lan3 = "500k 8 luồng (p50): LBS 1.245 ms + pháp 2.340 ms; khung p50 3.589 ms, p90 3.940 ms; DO da_song_song_p50_ms=3.589; DO da_song_song_p90_ms=3.940; test result: ok (tải CPU 100%)"
+antonia_36k = "1 luồng 0.9192 ms, xin 8 luồng (dùng 1) 0.9105 ms/khung (lần 1); 0.9284/0.9197 (lần 2); 0.9618/0.9291 (lần 3)"
+mot_luong_500k_p50 = "khung p50 12.753 / 13.656 / 13.437 ms (3 lần)"
+xuong_kiem_co = "0 lỗi, 2 cảnh báo (tests/cor.rs 203 dòng, tests/kiem_da_1_1.rs 243 dòng; không thuộc mục)"
+unsafe_chu_y = "be_luong.rs dòng 44, 111, 148; song_song.rs dòng 37, 59 - đã đọc, không thấy lỗi"
+
+[vong_bo]
+ngay = "2026-12-12"
+loi_nguoi_dung = "vậy tập trung làm da thôi, mấy cái kia bỏ qua"
+nguon_loi = "đến qua phiên điều phối (không phải lời trực tiếp vào phiên này), trả lời danh sách 4 nhóm mục còn trượt: Da; Tốc độ (KIEM-3.2/DA-1.9/TOC-2.7/TOC-3.8); Xếp bộ test (KIEM-4.2); Quần áo (VAI-2.6/3.4/3.5/3.6)"
+nguong = "không đổi"
+ghi_chu = "mục KHÔNG đạt; cổng giữ nguyên cách chấm, đỏ thì để đỏ; ket_luan các vòng cũ giữ nguyên"
+
+[vong_bo.so_do_moi_nhat]
+nguon = "scratchpad\\do_lai2\\da19\\ (8 lượt 17:45–17:53)"
+ket_qua = "CHƯA KẾT LUẬN: 8/8 lượt KHÔNG hợp lệ (6–9 tiến trình cargo/rustc), mã thoát 1 (test 101: p90 vượt 4 ms). Số đo chép kèm nhãn không hợp lệ, không dùng để kết luận"
+luot = [
+  "luot 0: giờ 17:45:16..17:45:36; tiến trình 6→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 4.514 ms, p90 4.947 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 1: giờ 17:46:36..17:46:44; tiến trình 6→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 3.764 ms, p90 4.398 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 2: giờ 17:47:34..17:47:43; tiến trình 4→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 4.472 ms, p90 5.111 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 3: giờ 17:48:43..17:48:52; tiến trình 9→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 4.060 ms, p90 4.469 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 4: giờ 17:49:53..17:50:01; tiến trình 6→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 3.858 ms, p90 4.244 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 5: giờ 17:51:01..17:51:09; tiến trình 6→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 3.652 ms, p90 4.183 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 6: giờ 17:52:10..17:52:19; tiến trình 6→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 4.621 ms, p90 5.248 ms (ngưỡng p90 ≤ 4 ms)",
+  "luot 7: giờ 17:53:19..17:53:28; tiến trình 6→6; KHÔNG hợp lệ; mã thoát 101; 500k/8 luồng p50 4.558 ms, p90 5.488 ms (ngưỡng p90 ≤ 4 ms)",
+]

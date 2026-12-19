@@ -1,0 +1,90 @@
+id = "VAI-1.9"
+ket_luan = "truot"
+vong = 4
+ngay = "2026-12-14"
+nguoi_kiem = "agent điều tra thất thường vòng 2 (không phải tác giả)"
+lenh = ["cargo test --offline -p xuong-pbd --release --test buoc -- --ignored  (đúng lệnh cổng, 5 lần; thêm 7 lần chẩn đoán --nocapture)"]
+ly_do = "Lần chạy này TRƯỢT ở cổng thật: 3/5 lần trượt, chỉ vì test toc_do_luoi_5k (buoc.rs:207, ms < 8,0) đo 8,274 / 10,888 / 11,507 ms ở 3 lần trượt (hai lần còn lại đạt). Mọi test khác (giãn, năng lượng, lặp lại từng bit, song song trùng bit) đạt 5/5."
+ket_luan_chi_tiet = "Nguyên nhân loại (a): tiêu chí thời gian nhạy tải, không phải lỗi thật hay hồi quy; không sửa mã, không nới ngưỡng. Chạy riêng test: 6,86-7,57 ms (đạt, biên 0,4-1,1 ms). Chạy chung với muoi_nghin_khung_khong_nan_mac_dinh (cổng dùng --ignored nên hai test song song) và có tiến trình khác của agent khác: 8,27-11,56 ms (trượt). nhom_luong.rs:63,91-106 quay chờ nên nhạy mất lõi. Chi tiết: _thu/vai/vong_2/that_thuong_1_8_1_9.md."
+chat_luong = "dat"
+chat_luong_so_lieu = "10 log cong_1_8_n/cong_1_9_n + 7 log chẩn đoán trong _thu/vai/vong_2/"
+
+[so_do]
+lan_trat = [8.274, 10.888, 11.507]
+so_lan_trat = 3
+so_lan_chay = 5
+chay_rieng_ms = [6.855, 7.471, 7.521, 7.566]
+chay_chung_ms = [8.636, 9.221, 8.592]
+
+# ==== VONG CU (giu lai, khong phan tich) ====
+# id = "VAI-1.9"
+# ket_luan = "dat"
+# vong = 3
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+# lenh = [
+#   "kiem_dot_6/pbd: cargo run --release -- toc 12x1 (lưới luoi_5k 5041 đỉnh / 14840 kéo / 14560 uốn; mặc định 12×1; 1/2/4/8 luồng; mỗi cấu hình 7 lượt × (30 khung làm nóng + 120 khung đo), lấy trung vị); chạy 3 lần ở các mức tải máy khác nhau (CPU 1 %, 5 %, 46 % lúc bắt đầu; máy 24 luồng logic)",
+# ]
+# ly_do = """ĐẠT (sát biên khi máy bận). 4 luồng, cấu hình mặc định 12×1, trung vị 7 lượt: lần 1 (CPU 1 %) 6,116 ms (6,060–6,183); lần 2 (CPU 5 %, nhưng có tiến trình nền khác) 9,031 ms (6,347–41,573: 2 lượt 39–41 ms là tranh CPU); lần 3 (CPU 46 %) 6,459 ms (6,369–6,914). Tức < 8 ms ở 2/3 lần; lần 2 vượt do hàng đợi CPU của máy dùng chung, tác giả báo 6,8–7,9 ms rảnh và 9,0 khi tải — khớp với tôi. Chữ không nêu tải máy; kết luận theo máy rảnh: ĐẠT, nhưng cổng tự động (test ignore toc_do_luoi_5k trong VAI-1.8 --include-ignored) sẽ đỏ lẻ tẻ khi máy tải. Đích giãn VAI-1.8 giữ (1,742 % / 0,109 %) và ca cầu giữ (kc_min > −1 mm) — xem VAI-1.8 vòng 2; giãn khi phủ cầu hơi xấu hơn mặc định cũ (7,0 % vs 5,5 %)."""
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không đọc mã; đo bằng harness riêng."
+#
+# [so_do]
+# trung_vi_4_luong_ms = [6.116, 9.031, 6.459]
+# cpu_luc_dau_pt = [1, 5, 46]
+#
+# # ==== VONG CU (giu lai, khong phan tich) ====
+# # id = "VAI-1.9"
+# # ket_luan = "dat"
+# # vong = 2
+# # ngay = "2026-12-11"
+# # nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# # lenh = [
+# #   "scratchpad kiem_pbd: cargo run --release -- toc 4x8 16x1 (lưới 5041 đỉnh, 14840 kéo, 14560 uốn, ghim 2 góc, 30 khung nóng + 120 khung đo, 7 lần, trung vị; máy 24 lõi logic, tải nền ~50 % do agent khác)",
+# #   "cargo test -p xuong-pbd --release (mọi test không bị ignore: xanh, gồm dai_ghim_2_goc_600_khung, roi_len_cau_va_vien_nang*, ma_sat_lam_truot_cham_tren_cau, song_song_trung_bit_moi_so_luong, lap_lai_tung_bit)",
+# # ]
+# # ly_do = """ĐẠT theo chữ vòng 2 ('lưới 5k đỉnh, cấu hình mặc định < 8 ms/khung ở 4 luồng'; chữ sửa 2026-12-11 theo quyết định người dùng 'theo đề nghị của bạn cả các câu'). Mặc định ThamSoVai = 16 bước con x 1 vòng. 4 luồng: trung vị 6,539 ms/khung (min 6,414, max 6,899; 7 lần) < 8 ms. Số theo luồng 1/2/4/8: 13,447 / 8,679 / 6,539 / 5,678 ms. Vòng 1 (người kiểm trước, máy rảnh hơn) đo 7,198 ms ở 4 luồng cùng cấu hình; hai lần đo đều < 8 ms. Đích giãn VAI-1.8 và ca va chạm cầu giữ nguyên: test xanh; 10^4 khung cấu hình mặc định: giãn max 2,64 % (< 3 %), tb 0,372 % (< 0,5 %), năng lượng không tăng quá 1 % (E0 3,1392e-2, max 3,1360e-2). Mã xuong-pbd không đổi ý nghĩa so với vòng 1 theo yêu cầu điều phối; tôi chỉ chạy lại."""
+# # ghi_chu = """
+# # - Cấu hình 4 bước con x 8 vòng (cũ): 4 luồng 11,135 ms — vẫn > 8 ms, nhưng chữ mới nói 'mặc định' = 16x1 nên không chấm.
+# # - Lỗi không chặn: tests/buoc.rs::toc_do_luoi_5k (#[ignore]) còn khẳng định ms < 4,0 (chữ cũ, số luồng mặc định = mọi lõi) => chạy --ignored sẽ FAILED với 5,59 ms dù đạt chữ mới. Cần sửa ngưỡng thành 8 ms ở 4 luồng.
+# # - Nguồn quyết định đổi chữ: người dùng 2026-12-11 'theo đề nghị của bạn cả các câu'.
+# # """
+# # chat_luong = "dat"
+# # chat_luong_so_lieu = "wc -l src lớn nhất nhom_luong.rs 190, buoc.rs 188 (không file > 300; tests <= 189); lib.rs chỉ khai báo; không todo!/unimplemented!; không hàm > 100 dòng (quét thô)."
+# #
+# # [so_do]
+# # may_loi_logic = 24
+# # dinh = 5041
+# # ms_16x1_1_2_4_8_luong = [13.447, 8.679, 6.539, 5.678]
+# # ms_4x8_1_2_4_8_luong = [24.750, 14.958, 11.135, 10.023]
+# # dich_ms_4_luong = 8.0
+# # gian_max_pct_1e4_khung = 2.643
+# # gian_tb_pct_1e4_khung = 0.372
+# #
+# # # ===== VÒNG TRƯỚC (giữ làm chú thích) =====
+# # # id = "VAI-1.9"
+# # # ket_luan = "truot"
+# # # vong = 1
+# # # ngay = "2026-12-11"
+# # # nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# # # lenh = [
+# # #   "crate nháp scratchpad/kiem_pbd (--release opt 3; và --profile real = opt-level s + lto như workspace), chạy: toc 4x8 16x1",
+# # # ]
+# # # ly_do = "TRƯỢT. Máy 24 lõi logic. Lưới 5k (5041 đỉnh, 14840 kéo, 14560 uốn), ghim 2 góc, không vật, 30 khung khởi động + 120 khung đo, 7 lần, trung vị ms/khung. Cấu hình ĐÚNG tiêu chí 4 bước con × 8 vòng: 1 luồng 27,71; 2 luồng 16,68; 4 luồng 12,62; 8 luồng 12,00 ms (đích < 4). Mặc định của tác giả 16×1: 14,14; 9,56; 7,20; 6,79 ms (tác giả nói 6,0 / 14,7 — cùng cỡ). Không cấu hình nào dưới 4 ms; tốt nhất (16×1, 8 luồng) 6,79 ms = 1,7 lần đích. Với profile của workspace (opt-level s + lto) còn chậm hơn: 4×8 8 luồng 12,3 ms, 16×1 8 luồng 8,1 ms. Tác giả tự nhận chưa đạt: khớp."
+# # # ghi_chu = """
+# # # - Số theo số luồng, trung vị 7 lần (opt 3): 4x8 = [27.713, 16.683, 12.624, 11.996] cho 1/2/4/8 luồng; 16x1 = [14.138, 9.558, 7.198, 6.794]. Profile workspace (s+lto): 4x8 = [30.289, 19.422, 13.912, 12.317]; 16x1 = [16.243, 11.839, 9.645, 8.075]. Độ phân tán nhỏ (min–max trong ±10 %).
+# # # - Mở rộng luồng kém: 8 luồng chỉ nhanh hơn 1 luồng ~2,1 lần (16x1) và ~2,3 lần (4x8) trên máy 24 lõi; 4→8 luồng gần như không lợi.
+# # # - Lưu ý tiêu chí: cấu hình mặc định 16×1 (không phải 4×8) mới cho VAI-1.8 đạt (giãn 2,64 %); 4×8 cho 5,1 %. Hai tiêu chí chưa cùng đạt ở bất kỳ cấu hình nào.
+# # # - Việc cần làm: giảm ≥ 1,7 lần (16×1) hoặc ≥ 3 lần (4×8).
+# # # """
+# # # chat_luong = "dat"
+# # # chat_luong_so_lieu = "wc -l src: lớn nhất nhom_luong.rs 190, buoc.rs 188, dung.rs 185 (không file > 300; tests ≤ 189, bench 151); lib.rs chỉ khai báo pub mod; không todo!/unimplemented!; không hàm > 100 dòng (quét awk thô)."
+# # #
+# # # [so_do]
+# # # may_loi_logic = 24
+# # # dinh = 5041
+# # # ms_4x8_1_2_4_8_luong = [27.713, 16.683, 12.624, 11.996]
+# # # ms_16x1_1_2_4_8_luong = [14.138, 9.558, 7.198, 6.794]
+# # # ms_4x8_workspace_profile = [30.289, 19.422, 13.912, 12.317]
+# # # ms_16x1_workspace_profile = [16.243, 11.839, 9.645, 8.075]
+# # # dich_ms = 4.0

@@ -1,0 +1,8 @@
+Sửa nhỏ (V3, V4, V5, NHẸ) - XONG
+Tệp sửa: xuong-app/src/may_tu_vua.rs, ung_dung_chay.rs; xuong-ve/src/may_quay.rs; tests: tu_vua_khung.rs (+h,i,k), toc_mo_dau.rs (+f), xuong-ve/tests/may_quay_tu_chinh.rs (+1). Sao lưu: giao_dien_sao_luu_2026-12-15/sua_1812d_tach/.
+V3: path đổi chỉ gọi BoTuChinh khi về None (đổi nguồn) HOẶC dấu dáng đổi cùng khung (= mở dự án khác dáng). Lưu (None->Some, dự án y nguyên) giữ cờ. Chưa chắc: mở dự án có CÙNG dáng không hạ cờ (không phân biệt được với lưu nếu không sửa ung_dung_tep.rs; hệ quả nhỏ: giữ góc máy).
+V4: nhường lệnh người dùng (lenh_cam_cho có sẵn) => cho=false, TuVua chờ sẵn không ghi đè Cận mặt/đầu. Test k (Cận mặt + đổi Chiều cao cùng lượt).
+V5: tóc mặc định chỉ khi !gia && du_an/glb/nguon đều None. Test f.
+NHẸ: toc_mo_dau(goc) bỏ tham số danh_muc (và bỏ giải mã danh mục ở khởi động); xoay/doi/phong chỉ bật cờ khi có giá trị khác 0 (test mới); đối chứng ca a đổi sang xoay(0,0.01).
+Gizmo (L8, ung_dung_chon.rs::theo_lenh_cam): bản sao máy quay lệch cờ tu_chinh - nằm ngoài tệp của tôi, KHÔNG sửa; gợi ý: sau TuVua/BoTuChinh đồng bộ cờ từ máy thật, hoặc chấp nhận (hiếm, tự hết ở sự kiện chuột kế).
+Kết quả: check xuong-ve, xuong-app OK; may_quay_tu_chinh 4 passed; toc_mo_dau 5 passed; tu_vua_khung 10 (xem dòng cuối câu trả lời).

@@ -1,0 +1,36 @@
+TÓC MỘT CHIỀU (D43, 2026-12-18) — KẾT LUẬN: SỬA XONG, cổng TOC-3.6 (cách chấm mới) QUA; xuyên giảm 1025 → 639 nhưng CHƯA gần 177 như kỳ vọng.
+
+Tệp đã sửa (đã sao lưu vào giao_dien_sao_luu_2026-12-15/sua_1812d_tach/):
+ * crates/xuong-toc/src/day_nhanh/xu_ly.rs (~dòng 91-107): giới hạn một chiều. Đẩy thêm (|lech| không giảm quá 3 mm) → lech = muon ngay.
+   Nhả quá nhanh → giữ |lech| = |cũ| − 3 mm theo hướng muon (đẩy dư ra ngoài, không xuyên). Hướng đảo (muon·cũ < 0) hoặc muon = 0 →
+   thu lệch cũ về 0 3 mm/khung (không đổi dấu). Tất định, không thêm vòng lặp; thêm 2 căn/đỉnh đã lệch.
+ * crates/xuong-toc/tests/day_toc_that.rs (cổng TOC-3.6): đổi cách chấm "đổi theo D43 ngày 2026-12-18": nhả |δ(t−1)|−|δ(t)| ≤ 3 mm/khung và
+   δ(t)·δ(t−1) ≥ 0 (đếm đổi dấu phải = 0). Còn in |Δδ| max (cách đo cũ) chỉ để theo dõi, không chặn. Ngưỡng 3 mm, 0 xuyên đầu/cổ/vai không đổi.
+ * kiem/cong/toc.toml: chỉ mục TOC-3.6, chỉ sửa chữ mo_ta (lệnh/ngưỡng giữ nguyên).
+ * crates/xuong-app/tests/toc_xuyen_than.rs: chỉ đổi chữ lý do #[ignore] (bài vẫn #[ignore], vẫn trượt vì còn 639 đỉnh).
+
+BẢNG TRƯỚC / SAU (toc_xuyen_than, 140 ca; số đỉnh sâu > 3 mm cộng các khung đo / sâu nhất mm)  [log _log/dot_1812d/toc/mot_chieu_truoc|sau.log]
+ kiểu tóc             Chạy trước   Chạy sau     Đi bộ trước  Đi bộ sau   Cúi 40°+xoay (trước = sau)
+ white (xoã lệch)     266 / 37,4   22 / 22,5    3 / 4,9      0           0
+ đuôi ngựa            416 / 38,6   90 / 42,7    0            0           0
+ sinh_ngang_cam       12 / 8,9     126 / 28,9   0            0           0
+ sinh_mai_ngang       164 / 56,3   144 / 58,2   23 / 13,5    1 / 3,0     2 / 20,7
+ sinh_dai_thang       99 / 30,8    130 / 23,6   16 / 24,2    23 / 24,2   12 / 6,3
+ sinh_dai_song        2 / 5,2      79 / 11,3    3 / 4,0      3 / 4,5     7 / 9,7
+ sinh_bui_cao         0            0            0            0           0
+ TỔNG                 1025 / 56,3  639 / 58,2   (A, giơ tay, ngồi: 0 trước và sau)
+ (Số "1032" trong báo cáo cũ gồm 7 đỉnh vùng xương xoắn đã sửa riêng; nền hôm nay đo lại = 1025.)
+
+Giật (bằng số, ca A → cúi 40°+xoay 70°, 60 khung, 2 kiểu tóc thật): nhả lớn nhất 3,00 mm/khung (≤ 3,003 qua), đổi dấu 0.
+ Độ đổi độ đẩy giữa 2 khung (cách đo CŨ): trước ≤ 3,0 mm; sau 75,9 / 78,0 mm (đúng thiết kế "đẩy ngay": tóc đã lún sâu bị đẩy
+ ra một khung). Đây là chỗ mắt có thể thấy tóc "bật" ra khi bị đẩy — người dùng đã duyệt D43.
+Test: xuong-toc cả bộ 60 qua / 0 trượt / 8 bỏ qua (nền cũ y hệt); day_toc_that + day_nhanh qua; xuong-app toc_trung_bit QUA (không phải
+ đổi mốc, các kiểu có chạm vẫn trùng ở khung đo); toc_xuyen_than vẫn TRƯỢT (#[ignore]) vì còn 639 đỉnh.
+
+VẪN CÒN XUYÊN SÂU > 10 mm (không thêm cơ chế khác): mai_ngang Chạy 58,2 (144 đỉnh), đuôi ngựa Chạy 42,7 (90), ngang_cam Chạy 28,9 (126),
+ dai_thang Chạy/Đi bộ 23,6–24,2, white Chạy 22,5, mai_ngang cúi 20,7 (tĩnh: kẹp cằm–ngực, không do giới hạn), dai_song Chạy 11,3.
+LÝ DO (đo, 2 thử nghiệm tạm, đã hoàn nguyên): bài đo "bỏ hẳn giới hạn" = 177. Thử chỉ giới hạn khi đảo hướng (nhả tự do) → 588; thử chỉ
+ giới hạn mức nhả (không giới hạn đảo hướng) → 635. Tức MỖI loại giới hạn riêng lẻ đã làm mất phần lớn lợi (giả thuyết, chưa chứng
+ minh: lệch tồn dư của một phần đẩy đẩy đỉnh vào phần thân khác, hoặc đảo hướng liên tục khi chạy). Còn ngang_cam/dai_song/dai_thang
+ tăng so với trước vì các đỉnh nay được đẩy ngay rồi nhả dần, trạng thái tóc đổi nên số đỉnh chạm ở khung đo khác đi (không chứng minh được
+ là xấu hơn thật vì chỉ lấy mẫu vài khung). Cần quyết: nới "đảo hướng" (cho đảo qua 0 trong một khung) để về gần 177, hoặc hướng (3) vật chặn.

@@ -1,0 +1,9 @@
+B0-P: xuong-app dùng crate xuong-anh-sang — XONG
+TỆP SỬA (dòng trước → sau): src/anh_sang.rs 37→8 · src/goi/anh_sang.rs 127→54 · src/goi/mod.rs 167→163
+RE-EXPORT: anh_sang.rs: `pub use xuong_anh_sang::goi::AnhSangCanh;` · goi/anh_sang.rs: `pub use xuong_anh_sang::goi::*;` (LOAI, MA_MAC_DINH, MAC_DINH, GoiDen, DenGoi, doc, thu_tu, AnhSangCanh) · goi/mod.rs: `pub use xuong_goi::so_trong_khoang;`
+BẢNG GÓI NHÚNG (goi/mod.rs test danh_sach_nhung_khop_thu_muc): giữ dòng anh_sang; so gói nhúng đèn với ../xuong-anh-sang/goi_mac_dinh/anh_sang (không còn so với thư mục cũ); phép so danh sách loại bỏ qua thư mục cũ anh_sang/ của app.
+TEST: cargo check --tests: Finished, không lỗi.
+ moc_b0: test result: ok. 1 passed; 0 failed (hằng số không đổi)
+ anh_sang: ok. 3 passed · goi_anh_sang: ok. 3 passed · tham_so_goi: ok. 10 passed · goi_luc_chay: ok. 8 passed · --lib goi: ok. 2 passed
+TỆP CŨ KHÔNG CÒN DÙNG: crates/xuong-app/goi_mac_dinh/anh_sang/** (giữ nguyên, không xoá)
+LỖI CÒN LẠI: không. CẦN MAIN: không.

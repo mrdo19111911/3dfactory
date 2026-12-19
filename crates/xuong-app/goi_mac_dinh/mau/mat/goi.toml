@@ -1,0 +1,21 @@
+# Màu mắt. Mỗi [[mau]] là một ô (1–24 ô, theo thứ tự hiện): `ten` 1–40 ký tự, `rgb` 3 số RGB tuyến tính 0..1.
+
+[[mau]]
+ten = "Nâu đậm"
+rgb = [0.055, 0.025, 0.012]
+
+[[mau]]
+ten = "Nâu hạt dẻ"
+rgb = [0.125, 0.056, 0.022]
+
+[[mau]]
+ten = "Xanh dương"
+rgb = [0.085, 0.165, 0.28]
+
+[[mau]]
+ten = "Xanh lá"
+rgb = [0.10, 0.15, 0.066]
+
+[[mau]]
+ten = "Xám"
+rgb = [0.19, 0.22, 0.24]

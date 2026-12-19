@@ -1,0 +1,26 @@
+id = "VAI-2.8"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-vai   (cwd D:\\single-person-v4\\xuong; do agent chính chạy: bam_truot 5 passed, chuyen_trong_so 5 passed, do_xuyen 6 passed, gia 5 passed, nap_kho 5 passed)",
+  "cargo run --release --bin xuyen (crate nháp scratchpad\\kiem_dot_ke\\e; seed 0xD017AB): đáp án tính lại bằng f64 từ toạ độ f32 thực (kc hộp-trụ giải tích; lưới 2050 đỉnh bằng vét cạn + winding number); so_tam_da_lo tính lại độc lập bằng vét cạn f64",
+]
+ly_do = "Trường giải tích (trụ kín r=0,10, y 0,9–1,7), 2000 ca × tới 400 điểm (ngoài / sâu 0–99,9 mm / sát tâm / sát biên): 0 ca đếm sai, lệch xuyên max lớn nhất 8,3e-5 mm < 0,01 mm. Lưới kín qua KcLuoi, 300 ca: 0 ca lệch số đếm (không có điểm mơ hồ biên), lệch xuyên max 1,4e-5 mm. so_tam_da_lo = 1056, trùng 100 % cài đặt độc lập (4096 tam giác thân, 1536 ẩn). Mặt nạ ẩn: không ẩn 544 đỉnh xuyên, ẩn y<1,2 → 285 (nằm giữa 224 chắc hiện và 320 trong dải 3 cm quanh ranh), xuyên max 2,0000 mm đúng. NaN và mặt nạ sai độ dài đều trả Err."
+ghi_chu = """
+- Không chặn: so_dinh_xuyen dùng kc < 0 chặt (đỉnh đúng trên mặt không tính) — hợp lệ; ca vùng ẩn phụ thuộc tam giác thân gần nhất nên đỉnh sát ranh ẩn/hiện là mơ hồ, không có đáp án 'tuyệt đối' độc lập.
+- Luật code: do_xuyen.rs 119 dòng, tests 114; hàm dài nhất ~30 dòng; không todo!/HashMap; không che NaN.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: do_xuyen.rs 119, tests/do_xuyen.rs 114. Hàm dài nhất ~30 dòng. Không todo!/unimplemented!/HashMap."
+
+[so_do]
+giai_tich_so_ca = 2000
+giai_tich_ca_sai_dem = 0
+giai_tich_lech_xuyen_max_mm = 8.3e-5
+luoi_so_ca = 300
+luoi_ca_sai_dem = 0
+luoi_lech_xuyen_max_mm = 1.4e-5
+so_tam_da_lo_lib = 1056
+so_tam_da_lo_doc_lap = 1056

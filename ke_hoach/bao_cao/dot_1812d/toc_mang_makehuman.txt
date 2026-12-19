@@ -1,0 +1,48 @@
+TOC MẠNG - HỆ MAKEHUMAN / MPFB / CHARMORPH (tra cứu 2026-12-18; chỉ đọc trang, không tải tệp mô hình)
+
+KẾT LUẬN
+- Dùng được ngay: các gói tài sản chính thức của MakeHuman Community (nguồn chính, tải thẳng, không đăng nhập).
+  * makehuman_system_assets (CC0, 267 MB): 10 kiểu tóc.  * hair01 (CC0, 217 MB): 25 kiểu.  * hair02 (CC-BY, 68 MB): 21 kiểu, đều của Elvaerwyn.  * hair03 (CC-BY, 38 MB): 14 kiểu.
+  => 70 kiểu; 35 kiểu CC0 (không cần nêu tên), 35 kiểu CC-BY (phải nêu tác giả).
+- Đa dạng đủ: bob, bob có mái, dài thẳng, dài sóng, búi, bím, đuôi ngựa, ngắn. Ảnh xem trước (trang chính thức) đã mở xem: tóc là lưới đặc có ảnh trong suốt, nhìn tả thực / bán tả thực.
+- CẢNH BÁO LỚN: đây là "proxy" của MakeHuman (loại "clothes": .mhclo + .obj + ảnh), gắn theo đỉnh của lưới người MakeHuman. Dùng cho đầu khác phải tự khớp lại; chưa kiểm được số đỉnh/tam giác (xem cuối).
+- CharMorph: tóc là sợi / đường cong (hệ tóc Blender), không phải lưới -> không dùng ngoài Blender được. Loại.
+- Gói tải: mỗi gói là MỘT zip lớn (không tải riêng từng kiểu).
+
+BẢNG XẾP HẠNG (ảnh xem trước: https://static.makehumancommunity.org/assets/assetpacks/<tên>.png , đã mở được; trang kiểu: www.makehumancommunity.org/node/N - lúc kiểm trang này hết thời gian chờ nên chưa đọc)
+Chung: tác giả/giấy phép lấy từ trang gói; gói -> tải trực tiếp (mirror2 thay files bằng files2).
+1. toigo_blunt_bob | MargaretToigo | CC0 | node/1669 | hair01 | bob ngang cằm, thẳng, gọn (ảnh: đẹp, không bẹp) 
+2. toigo_blunt_bob_with_bangs | MargaretToigo | CC0 | node/1681 | hair01 | bob có mái ngang (ảnh: đẹp)
+3. toigo_inverted_bob (node/1673) và toigo_curled_under_bob (node/1677) | MargaretToigo | CC0 | hair01 | bob xéo / cụp vào; có bản "_with_bangs" (1685, 1689)
+4. makehuman_system long01 | makehuman_system | CC0 | system_assets | dài thẳng sau lưng (ảnh: đẹp, hơi phẳng ở mặt trước)
+5. makehuman_system ponytail01 | makehuman_system | CC0 | system_assets | đuôi ngựa (ảnh: ổn)
+6. makehuman_system bob01, bob02 | CC0 | system_assets | bob (chưa xem ảnh)
+7. makehuman_system braid01, short01-04, afro01 | CC0 | system_assets | bím, ngắn, afro
+8. elvs_ashley_may_hair | Elvaerwyn | CC-BY | node/1861 | hair02 | dài ngang vai gợn sóng, có mái (ảnh: đẹp nhất trong số đã xem)
+9. elvs_wavy_bob (1551), elvs_inverted_curly_bob (2683) | Elvaerwyn | CC-BY | hair02 | bob sóng/xoăn (ảnh wavy_bob: giống khối tối xù - xấu, bỏ)
+10. elvs_katherine_hair (1863), elvs_adrienne_hair (1862), elvs_daisy_hair (1859), elvs_lara_hair (2634), elvs_hazel_hair (2816) | Elvaerwyn | CC-BY | hair02 | dài / vừa nữ (chưa xem ảnh)
+11. elvs_50s_updo (2001), elvs_braid_bun (2177), elvs_reverse_french_braid_bun (hair01, CC0, 1337), elvs_french_braid_variation (hair01, CC0, 1335) | búi / bím (hair01 là CC0 - ưu tiên)
+12. o4saken_long01 | punkduck | CC0 | node/1471 | hair01 | dài layer lởm chởm (ảnh: hơi rối, cân nhắc); cũng hair01 CC0: rehmanpolanski_hair_bun_brown (2477, búi), culturalibre_hair_01/02/05/06 (CC0)
+Giấy phép: CC0 - trích "All core assets are shared under Creative Commons, CC0." + "You do not need to ... give attribution." (static.makehumancommunity.org/about/license.html). CC-BY - trang gói chỉ ghi nhãn "CC-BY"; quy tắc nêu tên: static.makehumancommunity.org/oldsite/faq/what_do_i_need_to_do_when_i_use_a_ccby_asset.html. Mức chắc chắn: ĐÃ MỞ TRANG GÓI + ẢNH.
+Tải trực tiếp:
+ https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip (267 MB)
+ https://files.makehumancommunity.org/asset_packs/hair01/hair01_cc0.zip (217 MB)
+ https://files.makehumancommunity.org/asset_packs/hair02/hair02_ccby.zip (68 MB)
+ https://files.makehumancommunity.org/asset_packs/hair03/hair03_ccby.zip (38 MB; có culturalibre_hair_11-18, punkduck alpha7 long/curly, o4saken curly/chinesebob, grinsegold wig - chưa xem ảnh)
+Trang gói: static.makehumancommunity.org/assets/assetpacks/{hair01,hair02,hair03,makehuman_system_assets}.html . Đầu gốc: lưới người MakeHuman 1.x (suy từ loại proxy, chưa có trang nào ghi rõ).
+
+NGUỒN BỊ LOẠI
+- CharMorph (docs: Hair): tóc Vitruvian (CC0) / MB-Lab = đường cong / hệ tóc Blender; MB-Lab bị cấm; Antonia, Reom CC-BY nhưng không có lưới tóc (Reom chỉ có lông mày); nội dung "thuộc tác giả gốc" (trích từ docs Introduction). Kho CharMorph-db không có thư mục tóc rõ ràng, không có LICENSE.
+- Gói "hair editor" (Tomáš Klecer, 18 MB, hair.blend/fur.blend): là geometry nodes, trang KHÔNG ghi giấy phép (index nói gói chức năng "shared under CC0" - mâu thuẫn nhẹ), không phải lưới sẵn -> loại.
+- Kho mã makehuman: thư mục data/hair chỉ có clear.thumb; tóc phải tải qua gói.
+- Blender Studio: tài sản CC-BY nhưng tóc nhân vật không thấy tải trực tiếp (trang "Subscribe to view"), không xác nhận được. Loại tạm.
+- Thẻ tóc (hair cards) miễn phí có giấy phép rõ: chưa tìm được ứng viên CC0/CC-BY xác nhận (kết quả tìm toàn CGTrader/Fab, trả phí hoặc "Royalty Free", không đạt).
+- Thấy gợi ý (ngoài phạm vi, chưa kiểm): OpenGameArt "Overscore proxy modular low poly female character creation set" (ghi CC0, nhiều kiểu tóc nữ); "Short punk hair" CC0 374 tam giác chỉ .blend. Giao agent nguồn mở.
+
+CHƯA KIỂM ĐƯỢC
+- Số đỉnh/tam giác từng kiểu (trang node www.makehumancommunity.org lúc kiểm bị hết thời gian chờ; trang gói không ghi). Hair02 ghi "mostly high-poly"; hair01 "mostly low-poly and stylized" (lời trang gói).
+- Định dạng tệp trong zip (mhclo+obj+png) và ảnh trong suốt: suy từ chuẩn MakeHuman, chưa mở zip (không được tải).
+- Ảnh xem trước cho 8 kiểu đã xem; còn lại chưa.
+- Hair02/03 giấy phép chỉ có nhãn "CC-BY" (không ghi phiên bản 3.0/4.0).
+- Chưa xác nhận từng tệp có kèm giấy phép riêng trong zip.
+- Kiểu "xấu" cần đối chiếu mắt: elvs_wavy_bob (khối tối).

@@ -1,0 +1,119 @@
+id = "MAT-7.3"
+vong = 3
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "Sửa của 4.4 không làm hỏng B1 (vẫn 0,00036 mm = nhiễu f32). Điều kiện z >= bản lề hàm vẫn là lựa chọn đã quyết (2026-12-11) và đã ghi vào lời 04_mat.md. Mã test b1.rs (102 dòng) không đổi."
+ngay = "2026-12-11"
+nguoi_kiem = "dot14 (ban chep 2026-12-11 sau 18:57, sau sua cua tac gia; scratchpad/kiem_dot14/ws; ban goc so sanh scratchpad/tg73/goc -> kiem_dot14/wsg)"
+ghi_chu = '''
+ĐẠT (vòng 3, đo lại sau sửa 4.4). Tập tác giả-tương-đương (y từ menton tới viền môi dưới, |x| <= khoé, z >= bản lề hàm) 189 đỉnh: lệch khỏi head∘ham tệ nhất 0,00036 mm (<= 0,05) qua 10 tư thế tên (cúi 35, ngửa 30, nghiêng 20 L/R, xoay 45 L/R, 4 tổ hợp) và 300 tư thế ngẫu nhiên (trục bất kỳ, góc <= 50 độ) x góc há {0; 5; 11,63; 12,5; 18; 23,26; 25}; 0 ô (đỉnh x tư thế x góc) > 0,05 mm. Tập đợt 12 (105 đỉnh) và tập 'cằm-xuống' (108 đỉnh): cũng 0,00036 mm. Cùng mã đo trên bản gốc (tg73/goc): 6,54 mm (10 tư thế) / 5,59 mm (ngẫu nhiên). Đỉnh có trọng số cổ cao nhất: y -29,17 mm hệ đầu, thấp hơn viền môi dưới (y -13,26) 15,91 mm (>= 15); 0 đỉnh da y >= y_tren có cổ. Hệ trọng số mới không còn hạ mép tới menton ở mọi nơi (chỉ quanh cằm, φ) nên đỉnh da có cổ > 0 mà y >= menton là 91 (đợt 13: 0; gốc 103): đều ở ngoài tập môi–cằm (sau bản lề hoặc ngoài |x| <= khoé); tập mở rộng ngoài lời như đợt 13: z >= zmenton-80: 24,97 mm; |x| <= khoé+10: 1,470 mm (số này không đổi so đợt 13: là 4 đỉnh sau bản lề và đỉnh ngoài khoé đã được quyết không thuộc tập). Chữ số khớp tác giả (189 đỉnh, 0,00036 mm).
+Xác nhận lại đợt 17 (không vòng mới): b1 1 passed; tập môi–cằm 189 đỉnh lệch 0,000 mm (p95/max; > 0,05 mm: 0), da trên viền - 15 mm 5248 đỉnh 0.
+Xác nhận lại đợt 18 (không vòng mới; lượt test chung scratchpad/test_dot18 + do_mat, bản chép 2026-12-12 10:23): do_mat dòng MAT-7.3 ĐẠT: b1_moi_cam_te_nhat 0,0004 mm (<= 0,05; đợt 17 0,000), 189 đỉnh môi–cằm, cách viền môi 15,907 mm (>= 15).
+'''
+tieu_chi = "04_mat.md dòng MAT-7.3 (lời lần 2 + điều kiện z >= bản lề hàm theo quyết 2026-12-11): cúi 35, ngửa 30, nghiêng 20, xoay 45, mỗi tư thế x jawOpen {0; 0,5}: đỉnh môi–cằm lệch khỏi head∘ham <= 0,05 mm; đỉnh có trọng số cổ thấp hơn viền môi dưới >= 15 mm."
+ly_do = "ĐẠT. Người kiểm chạy lại kiem13_b1.rs trên bản sau sửa: 0,00036 mm (189 đỉnh), cổ cao nhất cách viền môi dưới 15,91 mm. Test b1.rs của tác giả cũng ok. Giãn cạnh khi há hàm đã sạch (xem MAT-4.4 vòng 3). Không đo lại bộ lái hàm 5.7 thật: B1 chỉ chấm trên cây xương 4.x."
+diem_chan = [
+]
+diem_nen_sua = [
+  "Mức nhiễu 0,00036 mm là f32; không cần sửa.",
+]
+diem_cho_nguoi_dung = [
+]
+lenh = "XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 CARGO_TARGET_DIR=scratchpad/kiem_dot14/tgt cargo test -p xuong-mat-xuong --offline --release --test <kiem13_b1|kiem14|kiem14_phi|gian_ham_that|b1|trong_so_that> -- --nocapture (ban chep scratchpad/kiem_dot14/ws; ban goc scratchpad/kiem_dot14/wsg, target rieng tgt_g). Toan crate: 52 unit + 11 test that, deu ok."
+bao_cao_chi_tiet = "scratchpad/kiem_dot14/ (log k_b1.log, k_b1_goc.log, k14_moi.log, k14_goc.log, ktest_all.log; ma do kiem13_b1.rs, kiem14.rs, kiem14_phi.rs, cmp.py)"
+
+[so_do]
+tap_tac_gia_189 = "0,00036 mm max (10 tư thế tên + 300 ngẫu nhiên x 7 góc há); 0 ô > 0,05 mm; bản gốc 6,54 mm"
+tap_105_va_108 = "0,00036 mm / 0,00036 mm (gốc 6,54 mm)"
+co_cao_nhat = "y -29,17 mm hệ đầu; viền môi dưới -13,26; cách 15,91 mm (>= 15)"
+da_mat_co_co = "0 đỉnh da y >= y_tren có cổ; 91 đỉnh y >= menton có cổ (ngoài tập môi–cằm)"
+tap_mo_rong_ngoai_loi = "z>=zmenton-80: 24,97 mm; |x|<=khoé+10: 1,470 mm (như đợt 13)"
+
+[vong_2]
+id = "MAT-7.3"
+vong = 2
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "Sửa gọn (y_cam_duoi 21 dòng, thêm 1 nhánh chuyển trọng số), có test đơn vị; điều kiện z >= bản lề hàm là lựa chọn của tác giả, hợp lời nhưng cần ghi vào 04_mat.md. Phụ thuộc cùng bộ trọng số với MAT-4.4 (đang TRƯỢT): sửa 4.4 xong phải đo lại 7.3."
+ngay = "2026-12-11"
+nguoi_kiem = "dot13 (ban chep 2026-12-11 18:28; scratchpad/kiem_dot13/ws)"
+ghi_chu = """
+ĐẠT (vòng 2). Tập tác giả (y từ menton tới viền môi dưới, |x| <= khoé, z >= bản lề hàm) có 189 đỉnh trên lưới nghỉ; người kiểm tự dựng lại tập này (189 đỉnh) và tự viết LBS: lệch khỏi head∘ham tệ nhất 0,00036 mm (<= 0,05) qua 10 tư thế có tên (6 tư thế chuẩn + 4 tổ hợp cúi+xoay+nghiêng+ngửa) và 300 tư thế ngẫu nhiên (trục bất kỳ, góc <= 50 độ) x góc há {0; 5; 11,63; 12,5; 18; 23,26; 25} độ; 0 ô (đỉnh x tư thế x góc) > 0,05 mm. Cùng mã đo trên bản đợt 12 (cũ): 6,54 mm (10 tư thế) / 5,59 mm (ngẫu nhiên). Đỉnh có trọng số cổ cao nhất: viền môi dưới - 36,52 mm (>= 15); thấp hơn menton 1,79 mm; 0 đỉnh da có cổ > 0 mà y >= menton (cũ 103).
+Điều kiện z >= bản lề hàm: 26 đỉnh bị loại: 22 đỉnh gáy (z <= -56,7 mm, pháp tuyến hướng sau; 0 có cổ) và 4 đỉnh dưới viền hàm SAU bản lề (2478, 6786, 28078, 32453: z-zmenton -43,1 / -56,9 mm, |x| 22,2 / 26,0, y -45,2, pháp tuyến y -0,70..-0,87, cổ 0). Không đỉnh nào TRƯỚC bản lề bị loại; 6 đỉnh dưới cằm trượt ở đợt 12 (z-zmenton -26..-34) nằm trong tập. Giữa hai nhóm loại có khoảng trống z 92 mm (35,7 -> -56,7) nên mốc cắt không nhạy. Nhưng 4 đỉnh góc hàm lệch 0,538 mm nếu tính vào (trọng số trộn head + jaw, không còn cổ): tập z >= zmenton-80 mm (193 đỉnh) 0,538 mm; mở |x| <= khoé+10 mm (229 đỉnh) 1,470 mm. Người kiểm CHẤP NHẬN điều kiện bản lề là hợp lời 'gồm cả mặt dưới cằm, tới đường viền hàm' (phần xương hàm sau bản lề không còn là cằm), và ghi rõ phụ thuộc này.
+
+"""
+tieu_chi = "04_mat.md dòng MAT-7.3 (lời sửa 2026-12-11 lần 2): cúi 35, ngửa 30, nghiêng 20, xoay 45, mỗi tư thế x jawOpen {0; 0,5}: đỉnh môi–cằm (gồm cả mặt dưới cằm tới menton, tới đường viền hàm, không điều kiện z >= z menton) lệch khỏi head∘ham <= 0,05 mm; đỉnh có trọng số cổ thấp hơn viền môi dưới >= 15 mm; mép mặt nạ cổ hạ xuống dưới menton."
+ly_do = """
+ĐẠT. Số người kiểm (tập, tư thế, mã LBS riêng kiem13_b1.rs) khớp tác giả (189 đỉnh, 0,000 mm; mức nhiễu f32 0,00036 mm). Tập đợt 12 của người kiểm (105 đỉnh) và tập 'cằm-xuống' (108 đỉnh: pháp tuyến y < -0,3 hoặc sát menton) cũng 0,00036 mm (cũ 6,54 mm). y_tren mép mặt nạ = 1521,16 mm thế giới (cũ 1542,24; mốc menton 1522,57). Vế cổ >= 15 mm: 36,52 mm. Hệ quả của việc hạ mép mặt nạ lên 4.4 xem MAT-4.4 (đo thấy giãn cạnh ở góc hàm).
+Không đo lại bộ lái hàm 5.7 thật (đợt 12: cằm lệch hàm cứng p95 9,54 / max 10,72 mm ở jawOpen = 1): B1 vẫn chỉ chấm trên cây xương 4.x.
+
+"""
+diem_chan = [
+]
+diem_nen_sua = [
+  "Ghi vào lời 04_mat.md điều kiện 'z >= z bản lề hàm (đầu xương jaw)' của tập môi–cằm (hiện lời chỉ nói 'không có điều kiện z >= z menton').",
+  "Sau khi sửa MAT-4.4 (chuyển trọng số thân gỡ đi) phải chạy lại b1 + kiem13_b1: cùng bộ trọng số.",
+]
+diem_cho_nguoi_dung = [
+  "4 đỉnh góc hàm sau bản lề (2478, 6786, 28078, 32453) có tính là 'đường viền hàm' của tập môi–cằm không? Nếu có: lệch 0,538 mm, phải sửa trọng số của 4 đỉnh đó.",
+]
+lenh = "XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 CARGO_TARGET_DIR=scratchpad/kiem_dot13/tgt cargo test -p <crate> --offline --release --test <ten> -- --nocapture (bản chép scratchpad/kiem_dot13/ws, 18:28). Mã đo riêng: xuong-mat-xuong/tests/kiem13_b1.rs (chạy thêm trên bản cũ đợt 12 để so)."
+bao_cao_chi_tiet = "scratchpad/kiem_dot13/ (log k_b1_new.log, k_b1_old.log, k_92_*.log, k_ma.log, k_cong.log)"
+
+[vong_2.so_do]
+tap_tac_gia_189 = "0,00036 mm max (10 tư thế tên + 300 ngẫu nhiên x 7 góc há); 0 ô > 0,05 mm; bản cũ 6,54 mm"
+tap_105_dot12 = "0,00036 mm (cũ 6,54)"
+tap_cam_xuong_108 = "0,00036 mm (cũ 6,54)"
+tap_z_ge_zmenton_tru_80_193 = "0,538 mm (4 đỉnh góc hàm sau bản lề)"
+tap_x_khoe_cong_10_229 = "1,470 mm"
+ban_le_ham = "z 55,32 mm; menton z 92,56 (cách 37,24 mm); 26 đỉnh bị loại (22 gáy + 4 góc hàm)"
+co_cao_nhat = "y -49,79 mm hệ đầu = viền - 36,52 mm; menton -48,00; viền -13,26"
+
+[vong_1]
+id = "MAT-7.3"
+vong = 1
+ket_qua = "truot"
+ket_luan = "truot"
+chat_luong = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "dot12 (ban chep 2026-12-11 16:59; scratchpad/kiem_dot12/ws)"
+ghi_chu = """
+TRƯỢT: chưa kết luận: định nghĩa tập "môi-cằm". Theo tập của tác giả (137 đỉnh, có thêm điều kiện z >= z_menton không có trong lời) lệch 0,0004 mm = ĐẠT; nhưng 6 đỉnh mặt dưới cằm (trọng số cổ 0,037-0,084; thấp hơn viền 28,8-33,3 mm; pháp tuyến hướng xuống; giải phẫu là cằm) lệch 3,97 mm khi xoay 45 độ. Điều kiện z >= z_menton chính là thứ biến kết quả từ trượt thành đạt. Vế "cổ thấp hơn viền môi dưới >= 15 mm" đạt (15,91 mm). Người kiểm chọn đọc nghiêm: cằm gồm mặt dưới => trượt, và nêu phụ thuộc rõ.
+
+
+"""
+tieu_chi = """
+MAT-7.3 đúng lời (04_mat.md dòng 139): cúi 35, ngửa 30, nghiêng 20, xoay 45, mỗi tư thế x jawOpen {0; 0,5}: đỉnh môi-cằm lệch khỏi biến đổi cứng (head o ham) <= 0,05 mm; đỉnh có trọng số cổ nằm thấp hơn VIỀN môi dưới >= 15 mm (đo trong hệ đầu ở tư thế nghỉ); nhóm xương cằm/hàm có cha jaw.
+
+
+"""
+ly_do = """
+KẾT LUẬN VÒNG 1: TRƯỢT (chưa kết luận: định nghĩa tập môi-cằm). Báo cáo đầy đủ: scratchpad/kiem_dot12/rep_b.md.
+Max lệch khỏi head o ham, tệ nhất qua 6 tư thế, há 0 / 12,5 / 25 độ (jawOpen 0,5 = 11,63 độ theo ham_that; 12,5 là cận trên hợp lệ):
+D1 tập tác giả (menton..viền, |x| <= khoé, z >= z_menton) 137 đỉnh: 0,0004 / 0,0004 / 0,0002 => đạt.
+D2 viền + cằm trước 126 đỉnh: 0,0004 => đạt. D6 dải viền -> viền - 15 mm 120 đỉnh: 0,0004 => đạt.
+D3 cằm cả mặt dưới (bỏ z >= z_menton) 193 đỉnh: 12,7 / 13,2 / 14,7 => trượt. D4 tập người kiểm cũ 105 đỉnh: 3,97 / 4,05 / 4,12 => trượt. D5 (D3, |x| <= 60) 311: 18,6-25,5; D7 hộp rộng gồm họng 410: 39,4-54,9 (D3, D5, D7 chứa cả da họng/cổ, chỉ để lộ ranh giới).
+Cổ thấp hơn viền môi dưới 15,91 mm (mốc moi_duoi_giua 15,62): đạt.
+Điều kiện z >= z_menton không có trong lời. 6 đỉnh dưới cằm là cằm (xoay đầu 45 độ lệch 3,97 mm); vế 15 mm của lời cho phép trọng số cổ từ viền - 15 mm trở xuống, nên các đỉnh cách viền 28-33 mm có thể có trọng số cổ mà vẫn chấp nhận theo vế 2, nhưng lời đòi MỌI đỉnh môi-cằm lệch <= 0,05. Nếu điều phối chốt "môi-cằm" = D6/D1/D2 thì ĐẠT.
+Môi TRÊN sát khoé (moi.khoe theo hàm): dời đỉnh môi trên khác so với khoé theo đầu tối đa 1,51 mm (jawOpen 0,5), 3,00 mm (jawOpen 1), chỉ sát khoé; giữa môi trên (|x| < 10 mm) 0. Co giãn cạnh quanh miệng gần như như nhau (p99 2,38x so 2,45x). Nếu khoé theo đầu thì B1 lệch 0,96 mm (D1) và 1,85 mm (D6): theo hàm là cần cho B1. Chưa xem hình.
+Test b1 ở xuong-mat-xuong/tests: không phải điểm chặn. Chạy thật b1, trong_so_that PASS (hàm test trong_so_that 107 dòng thô, 95 nếu bỏ dòng trống và chú thích; ngoài src).
+
+
+"""
+diem_chan = [
+  "Định nghĩa tập môi-cằm: 6 đỉnh dưới cằm lệch 3,97 mm (D4) nếu tính vào.",
+]
+diem_nen_sua = [
+  "Nếu ghi \"môi-cằm\" = D6 trong lời thì đạt. Hoặc sửa trọng số cổ của 6-8 đỉnh dưới cằm để vào tập.",
+  "ham_that tự in \"cằm lệch hàm cứng p95 9,54 / max 10,72 mm ở jawOpen = 1\": B1 hiện chỉ chấm trên cây xương 4.x, chưa trên bộ lái hàm 5.7 thật.",
+]
+diem_cho_nguoi_dung = [
+  "MAT-7.3 chấm theo định nghĩa nào: D6 (viền -> viền - 15 mm) hay thêm điều kiện z >= z_menton vào lời? Nếu muốn cả cằm mặt dưới: sửa trọng số 6-8 đỉnh (lệch 3,97 mm).",
+  "Luật B1 có phải đúng trên bộ lái hàm 5.7 thật không?",
+]
+lenh = """
+Bản chép 2026-12-11 16:59 (scratchpad/kiem_dot12/ws); CARGO_TARGET_DIR=scratchpad/kiem_dot12/tgt_{a,b,c}; XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1; cargo test -p <crate> --offline --release --test <ten>. Mã đo riêng: xuong-mat-vung/tests/kiem12_*.rs (5.6, 5.7, 5.5), xuong-mat-xuong/tests/kiem12_b1.rs (4.1, 7.3), xuong-mat-khop/tests/kiem12_* và xuong-mat-nep/tests/kiem12_* (7.2, 9.2).
+
+
+"""
+bao_cao_chi_tiet = "scratchpad/kiem_dot12/rep_b.md"

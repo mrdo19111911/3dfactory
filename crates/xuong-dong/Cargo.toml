@@ -1,0 +1,13 @@
+[package]
+name = "xuong-dong"
+version.workspace = true
+edition.workspace = true
+description = "Nền chuyển động (miền DONG): trait bộ sinh động tác, xoay thế giới, khớp bản lề, giới hạn khớp"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+
+[dev-dependencies]
+xuong-vang.workspace = true
+xuong-npz.workspace = true

@@ -1,0 +1,16 @@
+id = "LOI-DOT0"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = ["cd D:\\single-person-v4\\xuong && cargo check --workspace", "cd D:\\single-person-v4\\xuong && cargo test -p xuong-kieu", "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-kieu -- --nocapture", "cd D:\\single-person-v4\\xuong && cargo test -p xuong-cli", "cd D:\\single-person-v4\\xuong && cargo test -p xuong-xem"]
+ly_do = "Phần lõi của cổng đợt 0 đạt: xuong-kieu (kể cả bắt buộc golden), xuong-cli 33/33, xuong-xem 65 qua 0 hỏng. cargo check --workspace TRƯỢT nhưng do xuong-vrm (miền XUAT, thiếu src/gia.rs) — không phải crate lõi (xuong-kieu/npz/vang/nguon/loi/luong/tien-trinh/cli/xem), nên không tính lỗi lõi."
+loi = ["(ngoài lõi) xuong-vrm: lib.rs khai `pub mod gia;` mà thiếu src/gia.rs → cargo check --workspace hỏng; báo agent chính chuyển miền XUAT"]
+ghi_chu = "Cổng toàn workspace chỉ xanh khi XUAT sửa xuong-vrm; nên chạy lại cargo check --workspace sau đó để chắc các crate xếp sau xuong-vrm cũng biên dịch. Cập nhật kỳ vọng số test xuong-xem 41 → 65."
+
+[so_do]
+cargo_check_workspace = "EXIT 101 — error[E0583]: file not found for module `gia` --> crates\\xuong-vrm\\src\\lib.rs:7:1 (pub mod gia;); error: could not compile `xuong-vrm` (lib) due to 1 previous error. Crate lỗi duy nhất được báo: xuong-vrm (miền XUAT, nhóm khác đang viết dở) — KHÔNG thuộc lõi. Cảnh báo phụ: unused dependency `gltf` ở crates\\xuong-kiem-vrm\\Cargo.toml (miền XUAT/KIEM); unused workspace dependency xuong-nguon ở Cargo.toml gốc. Do build dừng ở xuong-vrm, các crate phụ thuộc/xếp sau có thể chưa được check."
+cargo_test_xuong_kieu = "test result: ok. 65 passed; 0 failed; 1 ignored | ok. 1 passed (vang_da) | ok. 3 passed; 0 failed; 1 ignored (vang_fk) | ok. 1 passed (vang_toan) | ok. 0 passed (doc-tests); EXIT 0"
+cargo_test_xuong_kieu_bat_buoc = "XUONG_VANG_BAT_BUOC=1: test result: ok. 65 passed; 0 failed; 1 ignored | ok. 1 passed | ok. 3 passed; 0 failed; 1 ignored | ok. 1 passed | ok. 0 passed; EXIT 0"
+cargo_test_xuong_cli = "test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s — EXIT 0 (đúng kỳ vọng 33)"
+cargo_test_xuong_xem = "13 nhị phân test, tất cả ok: 17 passed | 0 | 6 passed | 1 passed, 1 ignored | 9 passed, 1 ignored | 4 | 2 | 5 | 3 | 3 passed, 1 ignored | 8 | 7 | 0 (doc) — tổng 65 passed, 0 failed, 3 ignored; EXIT 0. Link KHÔNG bị khoá .exe. Kỳ vọng ghi 41 nhưng crate nay có 65 test (nhiều file test mới: kiem_doc_lap*, doc_loi*, bang_rong…), không test nào hỏng"

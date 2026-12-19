@@ -1,0 +1,12 @@
+[package]
+name = "xuong-va-cham"
+version.workspace = true
+edition.workspace = true
+description = "Va chạm thuần toán: cầu/viên nang, lưới băm, khoảng cách có dấu tới lưới kín, suy collider từ khung"
+
+[dependencies]
+xuong-kieu.workspace = true
+
+[dev-dependencies]
+# Chỉ để test TOC-1.5 trên thân A thật (tests/suy_than_that.rs). xuong-nguon không phụ thuộc va-cham → không vòng.
+xuong-nguon.workspace = true

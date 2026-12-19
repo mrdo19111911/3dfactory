@@ -1,0 +1,164 @@
+id = "VAI-3.4"
+ket_luan = "dat"
+vong = 5
+ngay = "2026-12-13"
+nguoi_kiem = "agent kiểm độc lập đợt 9 (không phải tác giả)"
+lenh = [
+  "cargo test --release --offline -p xuong-vai --test vay_than_that -- --ignored --nocapture  (chạy 2 lần: 1 passed, 9,08 s và 8,94 s; THÂN A THẬT; dòng in từng ca khớp từng byte giữa hai lần)",
+  "cargo test --release --offline -p xuong-vai --test vay_lo_xo -- --include-ignored --nocapture  (chạy 2 lần: 3 passed, 0,31 s; THÂN GIẢ)",
+  "đọc mã: tests/vay_than_that.rs, tests/chung_vay/mod.rs, src/day_vay_than.rs, src/day_dinh_vay.rs, src/vay_lo_xo.rs; grep nơi gọi trong crates/",
+]
+glb = []
+ly_do = """ĐẠT theo chữ tiêu chuẩn ('12–16 chuỗi; tổng trọng số 1±1e-5; 6 tư thế: 0 đỉnh váy xuyên đùi > 5 mm'). (1) Chữ tiêu chuẩn đòi '0 đỉnh xuyên > 5 mm' (độ sâu > 5 mm, không phải mọi độ sâu); test assert đúng thế: `assert_eq!(tong_tho, 0)` với tong_tho = đỉnh váy sâu > NGUONG = 5 mm trong thân (đùi/cẳng) CỘNG đỉnh sâu > 5 mm ở vùng khác của thân (chặt hơn chữ 'đùi'). Log chỉ in số > 5 mm; KHÔNG có số đỉnh xuyên > 0 mm nên không ghi được. (2) Số tự chạy (2 lần, giống hệt): THÂN A THẬT, 12 chuỗi và 16 chuỗi × 6 tư thế (A, T, gio_tay_160, squat, ngoi, cui_40_quay_70): THÔ 0 đỉnh, max 0,0 mm ở cả 12 ca; 'VƯỢT thân neo' 0 ở cả 12; THÂN GIẢ (vay_lo_xo): THÔ 0,00 mm, 0 đỉnh > 5 mm ở 12 ca; lệch tổng trọng số max 4,47e-8 / 4,02e-8 (< 1e-5); váy dời lúc nghỉ 42,5 / 43,1 mm (giới hạn 40 mm của test thân A: thân A dời 30,1 / 30,2 mm). (3) Cùng test in: nếu CHỈ gắn da (đường cũ của chung_vay trước vòng 5) thì squat 12 chuỗi 40 đỉnh (19,0 mm), 16 chuỗi 32 đỉnh (15,6 mm), tổng 72; thêm bước đẩy viên nang chân `DayDinhVay` (đã có từ 2026-12-12 01:08 trong src/day_dinh_vay.rs, và `vay_lo_xo::gan_da_vay` đã gọi nó) thì còn 0 trước cả bước đẩy thân; bước đẩy hợp lưới thân (`day_vay_than.rs`, mới) dời thêm 118 / 132 đỉnh, tối đa 3,1 mm. Tức lỗi vòng 4 là do test cũ bỏ sót bước đã có của đường gắn da, đúng như tác giả báo. (4) Thước đo độc lập: KcHop dựng riêng trên toàn bộ lưới thân A (nv.tam, mọi đỉnh váy, không lọc tên/vùng) ở tư thế khung cuối, không dùng collider lò xo.
+GIÃN CẠNH VÁY (không có trong tiêu chuẩn VAI-3.4; tồn tại NGOÀI tiêu chí): (giãn max / p99 mọi cạnh, sau đẩy thân) 12 chuỗi: A/T/gio_tay/cui 13,8 % / 9,9 %; squat 454,3 % / 360,1 %; ngoi 714,5 % / 611,8 %. 16 chuỗi: A/T/gio_tay/cui 18,0 % / 10,3 %; squat 436,3 % / 196,8 %; ngoi 1215,4 % / 929,4 %. Số tác giả báo 'tư thế khác 13,8–18 %' SAI cho tư thế ngồi (714 và 1215 %); squat khớp (454 / 436 %). Giãn có sẵn trước bước đẩy (squat 448,0 / 429,5 %, ngồi y hệt) nên do lò xo gắn da, không do đẩy. Váy dời so với gốc max 431 mm (squat 12), 645 mm (ngồi 16)."""
+ghi_chu = """
+- Kết luận 'đạt' là theo CHỮ tiêu chuẩn (0 đỉnh > 5 mm, 6 tư thế, 12/16 chuỗi). Giãn 4–12 lần ở squat/ngồi là lỗi hình thể thật (váy kéo dài như dây cao su) nhưng tiêu chuẩn VAI-3.4 không có tiêu chí giãn (giãn ≤ 5 % là của VAI-3.3 mảnh rộng, VAI-3.5/3.6); ghi là tồn đọng cho điều phối, KHÔNG ép đỏ ở mục này.
+- Điểm yếu cổng (không đổi kết luận vì lần này thân A có thật và đã chạy): `vay_than_that` dòng đầu `let Some(nv) = nap_than_a() else { return }` — thiếu thân A thì XANH, không đỏ (khác mat_na_that dùng XUONG_CHO_THIEU_THAN_A). Nên đổi sang assert như mat_na_that.
+- Đo xuyên chỉ ở khung CUỐI (sau chuyển 1 s + lắng 2 s) của mỗi tư thế, không đo các khung chuyển tiếp.
+- `gan_da_vay_than` / `gan_da_vay` / `vay_thanh_lo_xo` KHÔNG có nơi gọi nào ngoài tests/ trong crates/ (xuong-app chỉ dùng xuong_vai::do_xuyen): 'đường sản phẩm' hiện là API thư viện + test, chưa nối vào app/xuất; việc nối thuộc mục khác (VAI-3.5 đầu-cuối).
+- Bước đẩy viên nang chân là có thật từ trước ở đường gắn da của thư viện; chỉ test chung_vay cũ không gọi.
+- Không sửa mã/test/ngưỡng/cổng.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "số tự chạy lại 2 lần; log _thu/vai/kd_vtt1.log, kd_vtt2.log, kd_vlx1.log, kd_vlx2.log."
+
+[so_do]
+than_a_that_tho_dinh_12_ca = 0
+than_a_that_tho_max_mm = 0.0
+than_a_that_chi_gan_da_dinh_squat_12_16_chuoi = [40, 32]
+than_gia_tho_dinh_12_ca = 0
+tong_trong_so_lech_max = [4.47e-8, 4.02e-8]
+gian_max_pt_12_chuoi_squat_ngoi_khac = [454.3, 714.5, 13.8]
+gian_max_pt_16_chuoi_squat_ngoi_khac = [436.3, 1215.4, 18.0]
+tieu_chuan_co_tieu_chi_gian = false
+lap_lai_2_lan = "giong_het"
+cong_do_neu_thieu_than_a = false
+
+# ==== VONG 'TRUOC' (giu lai) ====
+# id = "VAI-3.4"
+# ket_luan = "truot"
+# vong = 4
+# ngay = "2026-12-12"
+# nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả)"
+# lenh = [
+#   "cargo test --release --offline -p xuong-vai --test vay_than_that -- --ignored --nocapture  (1 passed — THÂN A THẬT; assert chấm 'VƯỢT thân neo', in kèm số THÔ)",
+#   "cargo test --release --offline -p xuong-vai --test vay_lo_xo -- --include-ignored --nocapture  (3 passed — THÂN GIẢ)",
+# ]
+# glb = []
+# ly_do = """TRƯỢT theo số THÔ trên THÂN A THẬT (tiêu chí hiện hành: 0 đỉnh / <= 5 mm, chấm thô). Câu hỏi 'chấm thô hay chấm vượt thân neo' VẪN CHỜ người dùng trả lời; kết luận theo thô, ghi cả hai số. THÔ (dòng in của vay_than_that, tự chạy lại): 12 chuỗi squat 40 đỉnh, max 19,0 mm; 16 chuỗi squat 32 đỉnh, max 15,6 mm; 5 tư thế còn lại (A, T, gio_tay_160, ngoi, cui_40_quay_70) 0 đỉnh ở cả hai; tổng thô 72 đỉnh. 'VƯỢT thân neo': 0 đỉnh, 0,0 mm ở cả 12 ca. Cổng `vay_than_that` assert `tong == 0` trên số 'VƯỢT thân neo' (dòng 46: assert_eq!(tong, 0, ...)) — KHÔNG assert số thô — nên cổng XANH trong khi tiêu chí thô TRƯỢT. Thân giả (`vay_lo_xo`): thô 0,00 mm, 0 đỉnh ở 12 và 16 chuỗi x 6 tư thế; lệch tổng trọng số max 4,47e-8 (12) / 4,02e-8 (16); váy dời nghỉ 42,5 / 43,1 mm; test xanh (thân giả tự xuyên chân 11,57 mm ở squat, không tính vào váy). KHÔNG TIẾN BỘ so vòng 3 (số y hệt: 40/19,0 và 32/15,6; 72 đỉnh thô)."""
+# ghi_chu = """
+# - Nguyên nhân gốc vẫn là thân A tự xuyên bụng-đùi khi squat (vòng 3: 255 đỉnh thân, max 55,8 mm); không sửa được từ phía váy.
+# - Việc cần chốt (người dùng): chấm thô -> phải sửa thân/da A hoặc nới phía váy; chấm 'vượt thân neo' -> sửa chữ tiêu chí trong 05_toc_vai.md + ghi ngoại lệ lỗi thân A. Nếu chấm thô thì cổng cần thêm assert thô (hiện chỉ assert 'vượt').
+# - Không đề nghị nới ngưỡng.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không sửa mã/test/cổng; số tự chạy lại ở vòng này, không chép từ vòng trước."
+# bo_theo_loi_nguoi_dung = "2026-12-12: BỎ theo lời người dùng (xem [vong_bo] cuối file); ket_luan giữ nguyên, không phải đạt"
+#
+# [so_do]
+# tho_squat_12_chuoi_dinh_va_max_mm = [40, 19.0]
+# tho_squat_16_chuoi_dinh_va_max_mm = [32, 15.6]
+# tho_5_tu_the_con_lai_dinh = 0
+# tho_tong_dinh = 72
+# vuot_than_neo_tong_dinh = 0
+# cong_assert_theo = "vuot_than_neo"
+# than_gia_tho_mm = 0.0
+# tong_trong_so_lech_max = [4.47e-8, 4.02e-8]
+# so_voi_vong_3 = "khong doi"
+#
+
+# ==== VONG CU (giu lai, khong phan tich) ====
+# id = "VAI-3.4"
+# ket_luan = "truot"
+# vong = 3
+# ngay = "2026-12-12"
+# nguoi_kiem = "agent kiểm độc lập đợt 7 (không phải tác giả)"
+# lenh = [
+#   "cargo test --release --offline -p xuong-vai --test vay_lo_xo -- --include-ignored --nocapture  (3 passed — THÂN GIẢ)",
+#   "cargo test --release --offline -p xuong-vai --test vay_than_that -- --ignored --nocapture  (1 passed — THÂN A THẬT, nhưng test chấm 'VƯỢT thân neo', không chấm số thô)",
+#   "kiem_dot_6: cargo run --release --offline --bin vai34b (nháp độc lập, cùng thân A thật antonia_e + bộ 6 tư thế bo_6_toc, váy nón 3840 đỉnh, 12 và 16 chuỗi, collider mặc định) — đo THÔ bằng KcHop dựng riêng, độc lập collider lò xo",
+# ]
+# glb = []
+# ly_do = """TRƯỢT trên THÂN A THẬT theo số THÔ (cùng cách chấm với vòng 2; tiêu chí 'không đổi ngưỡng'; câu hỏi chấm thô hay chấm 'vượt thân neo' chưa được người dùng trả lời trong tài liệu). Số tự đo (khớp nháp vai34b và dòng in của vay_than_that): squat 12 chuỗi 40 đỉnh váy xuyên đùi/cẳng, max 19,0 mm; squat 16 chuỗi 32 đỉnh, max 15,6 mm; 5 tư thế còn lại (A, T, gio_tay_160, ngoi, cui_40_quay_70) 0 đỉnh ở cả hai. Tổng thô trên thân thật: 72 đỉnh (ngưỡng: 0 đỉnh > 5 mm). 'Vượt thân neo' (độ sâu trừ phần thân tự xuyên): 0 ở cả 12 ca — test vay_than_that XANH vì assert chính con số này, nên cổng VAI-3.4 XANH trong khi tiêu chí thô TRƯỢT. Thân A tự xuyên bụng-đùi khi squat (nháp vai34b: 255 đỉnh thân, max 55,8 mm; ngồi 95 đỉnh, max 86,6 mm) — nguyên nhân gốc nằm ở lưới thân, không sửa được từ phía váy. KHÔNG TIẾN BỘ so vòng 2 (số y hệt: 40/19,0 và 32/15,6). Thân giả (`vay_lo_xo`, 12 và 16 chuỗi, 6 tư thế): thô 0,00 mm, 0 đỉnh > 5 mm, tổng trọng số lệch max 4,47e-8 (< 1e-5), độ dời nghỉ 42,5 / 43,1 mm so với gốc; test thân giả ĐẠT (vòng 2 từng báo đỏ 18,98 mm; nay xanh) nhưng thân giả không phải điều kiện chốt 'chấm trên thân A thật'."""
+# ghi_chu = """
+# Chấm trên: thân A THẬT (số thô) -> TRƯỢT; thân giả -> ĐẠT; test in-repo thân thật chấm 'vượt' -> ĐẠT. Việc cần chốt: (i) chấm thô hay 'vượt'; nếu 'vượt' thì phải sửa chữ tiêu chí trong 05_toc_vai.md (hiện là '0 đỉnh váy xuyên đùi > 5 mm') và ghi ngoại lệ lỗi thân A; (ii) hoặc sửa da/lưới thân A (lỗi đùi xuyên bụng khi squat, đã biết ở BAO-CAO nhân vật A). Cổng VAI-3.4 xanh dù tiêu chí thô trượt: cần siết (thêm assert thô hoặc ghi rõ chữ).
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "không sửa mã (.rs), ngưỡng, cổng; nháp trong scratchpad kiem_dot_6; số tự chạy lại, không chép từ lượt test."
+#
+# [so_do]
+# tho_squat_12_chuoi_dinh_va_max_mm = [40, 19.0]
+# tho_squat_16_chuoi_dinh_va_max_mm = [32, 15.6]
+# tho_5_tu_the_con_lai_dinh = 0
+# tho_tong_dinh = 72
+# vuot_than_neo_6_tu_the_dinh = 0
+# than_tu_xuyen_chan_squat_dinh_va_max_mm = [255, 55.8]
+# than_gia_xuyen_chan_mm = 0.0
+# tong_trong_so_lech_max = 4.47e-8
+# doi_nghi_max_mm = [42.5, 43.1]
+# so_voi_vong_2 = "khong doi"
+#
+# id = "VAI-3.4"
+# ket_luan = "truot"
+# vong = 2
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập đợt 6 (không phải tác giả)"
+# lenh = [
+#   "kiem_dot_6: cargo run --release --bin vai34b — thân A THẬT (antonia_e qua xuong-nguon), váy nón dựng quanh thân A (bao ngoài + 1 cm; eo y 1,085, gấu y 0,55 r 0,30; 96×40 = 3840 đỉnh), vay_thanh_lo_xo 12 và 16 chuỗi (collider mặc định NAY, đã bỏ phồng), MoPhongToc: 60 khung chuyển mượt + 120 khung lắng, bộ 6 tư thế bo_6_toc",
+#   "tự đo (KcHop dựng riêng trên thân LBS khung cuối, độc lập với collider lò xo): (a) THÔ = đỉnh váy sâu > 5 mm vào thân mà đỉnh thân gần nhất thuộc đùi/cẳng; (b) 'vượt thân neo' = cách tác giả: trừ độ sâu của đỉnh thân neo trong lưới chân; (c) kiểm nhận định 'thân tự xuyên': mọi đỉnh thân KHÔNG thuộc chân, độ sâu trong lưới tam giác chân (KcHop chỉ tam giác chân)",
+#   "lượt test (không chạy lại): xuong-vai vay_lo_xo::sau_tu_the_khong_xuyen_dui_qua_5mm (thân giả, debug) đỏ: squat 12/12 chuỗi 12 đỉnh > 5 mm, max 18,98 mm; cổng VAI-3.4 TRƯỢT",
+# ]
+# ly_do = """TRƯỢT theo số THÔ trên thân A thật (đúng chỉ đạo: chấm thô, không trừ thân tự xuyên). Chữ tiêu chí: '12–16 chuỗi; tổng trọng số 1±1e-5; 6 tư thế: 0 đỉnh váy xuyên đùi > 5 mm'. THÔ, mặc định hiện tại: squat 12 chuỗi 40 đỉnh (max 19,0 mm), 16 chuỗi 32 đỉnh (max 15,6 mm); 5 tư thế còn lại (A, T, gio_tay_160, ngoi, cui_40_quay_70) 0 đỉnh. Khớp số tác giả (32–40 đỉnh, 15,6–19,0 mm) và khớp lượt test thân giả (18,98 mm). Cách đo của tác giả ('vượt thân neo') cho 0 ở cả 6 tư thế — số này tôi tái hiện đúng (0/0), nhưng nó đổi tiêu chí (trừ độ sâu của chính thân) nên không chấm đạt. KIỂM NHẬN ĐỊNH 'thân A tự xuyên bụng–đùi': ĐÚNG và còn nặng hơn tác giả báo: ở squat 255 đỉnh thân không thuộc chân (bụng/háng) nằm sâu > 5 mm trong lưới đùi, max 55,8 mm (đúng số tác giả); ở tư thế ngồi 95 đỉnh, max 86,6 mm (tác giả không nêu; váy vẫn 0 xuyên ở ngồi vì váy không bám theo). Tức nguyên nhân chính của xuyên thô ở squat có thể là lỗi da/lưới THÂN (đã biết 'đùi xuyên bụng khi squat'), váy sát eo đi theo bụng; nhưng chữ tiêu chí không có ngoại lệ này và quyết định người dùng là 'chấm trên thân A thật' → chưa đạt. Ghi chú: váy trên A là váy do kiểm/test dựng, không phải váy thật trong kho; độ dời tư thế nghỉ 30 mm (< 40 mm, không phồng nữa; trước đây 145–167 mm) — phần 'phồng làm váy lệch' đã sửa. Cách sửa gợi ý: sửa lỗi xuyên bụng–đùi của thân A (miền khác) hoặc cho người dùng chốt ngoại lệ 'trừ thân tự xuyên' vào chữ tiêu chí."""
+# chat_luong = "dat"
+# chat_luong_so_lieu = "nháp ngoài dự án; mã tác giả không sửa."
+#
+# [so_do]
+# tho_squat_12_chuoi_dinh_va_max_mm = [40, 19.0]
+# tho_squat_16_chuoi_dinh_va_max_mm = [32, 15.6]
+# tho_5_tu_the_con_lai_dinh = 0
+# vuot_than_neo_6_tu_the_dinh = 0
+# than_tu_xuyen_chan_squat_dinh_va_max_mm = [255, 55.8]
+# than_tu_xuyen_chan_ngoi_dinh_va_max_mm = [95, 86.6]
+# doi_nghi_max_mm = 30
+# test_than_gia_debug_squat_max_mm = 18.98
+#
+# id = "VAI-3.4"
+# ket_luan = "truot"
+# vong = 1
+# ngay = "2026-12-11"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "cargo test --offline -p xuong-vai --release --test vay_lo_xo (3 passed)",
+#   "scratchpad kiem_dot_5: cargo run --release --bin vai34: thân giả có chân (than_co_chan), váy nón, 12 và 16 chuỗi; 6 tư thế (chuyển 1 s + lắng 2 s qua MoPhongToc); xuyên đo bằng TRỤ CHÂN THẬT giải tích (R_CHAN = 0,07, trục theo ma trận da của tư thế, chỉ phần trong đoạn trục), KHÔNG dùng viên nang của tác giả; so 3 mức phồng: 50 mm (mặc định), 20 mm, 0; đo độ xoè gấu và độ dời so với váy gốc lúc nghỉ/squat/ngồi",
+#   "scratchpad kiem_dot_5: cargo run --release --bin vai34a: thân A THẬT + bộ 6 tư thế thật bo_6_toc, váy nón dựng cho A (eo bán kính 0,156 m ở y 1,085; gấu 0,30 m ở y 0,55; 96×40 đỉnh), 12 và 16 chuỗi, phồng 50 mm và 0; xuyên = −kc có dấu của KcHop dựng riêng trên lưới thân LBS, phân vùng theo xương trọng số lớn nhất của đỉnh thân gần nhất",
+# ]
+# ly_do = """TRƯỢT. (1) Trên thân GIẢ (đúng điều kiện test của tác giả): ĐẠT, đo bằng trụ chân thật: 12 và 16 chuỗi, tổng trọng số lệch ≤ 4,5e-8 (≤ 1e-5), 6 tư thế 0 đỉnh xuyên chân > 5 mm (xuyên max 0,0 mm), lặp lại bit. Phồng 5 cm KHÔNG che lỗi chỗ này: đo với chân thật không phồng thì tốt, nhưng đủ để ĐẠT chỉ nhờ phồng: phồng 20 mm: squat 19,3 mm (11 đỉnh) / 29,4 mm, ngồi 19,5 / 20,6 mm; KHÔNG phồng: squat 36,8 / 43,5 mm (19 / 30 đỉnh), ngồi 44,9 / 43,9 mm (23 / 26 đỉnh) — khớp số tác giả (44 → 29 → 5 → 0). (2) NHƯNG tác dụng phụ của phồng 5 cm lên hình dáng nghỉ: gấu váy co 26,8 mm bán kính (12 chuỗi) / 26,3 mm (16 chuỗi) so với 250 mm (không phồng: −20,6 / −26,2 mm); độ dời lớn nhất của một đỉnh so với váy gốc ở TƯ THẾ NGHỈ (A) = 166,6 mm (12 chuỗi) / 145,3 mm (16) với phồng, so với 42,5 / 43,1 mm không phồng (tức vật dập/đẩy thêm ~10–12 cm ở nghỉ); gấu hạ 11 mm. (3) Trên thân A THẬT + 6 tư thế thật (váy nón tự dựng): ĐÚNG ĐIỀU KIỆN 'đùi' thật nhưng TRƯỢT ở squat: 12 chuỗi 160 đỉnh xuyên > 5 mm vào đùi (max 61,3 mm), 16 chuỗi 134 đỉnh (max 61,3 mm) dù đã phồng 50 mm; 5 tư thế còn lại 0 đỉnh. Không phồng: squat 153 / 161 đỉnh (61,3 mm), ngồi 61 / 67 đỉnh (21,2 / 21,4 mm). Phồng 5 cm là luật kinh nghiệm hiệu chỉnh trên trụ giả (mã tự ghi 'cần kiểm lại trên thân thật'): không tổng quát sang đùi thật ở squat. Chữ tiêu chí không nói thân giả; bộ '6 tư thế' ở TOC-3.6 là bộ thật nên tôi chấm theo thân thật → trượt."""
+# ghi_chu = """
+# - Khoảng không chắc: váy trên A là váy do kiểm dựng (không phải váy thật trong kho) và A chưa có tay ở thân giả; nếu người đặt tiêu chí chốt 'chỉ thân giả' thì mục ĐẠT (xem (1)); kết luận chọn theo bộ 6 tư thế thật.
+# - Cách sửa gợi ý: collider đùi theo lưới thân (KcHop / nhiều viên nang dọc đùi) thay vì một viên nang + phồng cố định; hoặc phồng thích nghi theo bán kính đùi thật.
+# - Xuyên squat 61,3 mm giống nhau ở mọi cấu hình (12/16 chuỗi, có/không phồng): đỉnh sâu nhất không phụ thuộc phồng — cần xem lại cấu hình chuỗi quanh háng.
+# """
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: vay_lo_xo.rs ~140, da_vay.rs, goc_chuoi.rs ~70, va_cham_chan.rs ~85, gia_chan.rs ~100 (không > 300); không hàm > 100 (quét thô); không todo!/unimplemented!."
+#
+# [so_do]
+# gia_12_16_chuoi_xuyen_chan_that_mm = 0.0
+# gia_khong_phong_squat_ngoi_max_mm = 44.9
+# gia_phong_20mm_squat_ngoi_max_mm = 29.4
+# rest_gau_doi_mm_phong_va_khong = [-26.8, -20.6]
+# rest_dinh_doi_max_mm_phong_va_khong = [166.6, 42.5]
+# that_A_squat_dinh_xuyen_12_16_chuoi = [160, 134]
+# that_A_squat_xuyen_max_mm = 61.3
+# that_A_5_tu_the_con_lai_dinh_xuyen = 0
+# tong_trong_so_lech_max = 4.5e-8
+
+[vong_bo]
+ngay = "2026-12-12"
+loi_nguoi_dung = "vậy tập trung làm da thôi, mấy cái kia bỏ qua"
+nguon_loi = "đến qua phiên điều phối (không phải lời trực tiếp vào phiên này), trả lời danh sách 4 nhóm mục còn trượt: Da; Tốc độ (KIEM-3.2/DA-1.9/TOC-2.7/TOC-3.8); Xếp bộ test (KIEM-4.2); Quần áo (VAI-2.6/3.4/3.5/3.6)"
+nguong = "không đổi"
+ghi_chu = "mục KHÔNG đạt; cổng giữ nguyên cách chấm, đỏ thì để đỏ; ket_luan các vòng cũ giữ nguyên"
+
+[vong_bo.so_do_moi_nhat]
+nguon = "biên bản này, vòng 4 (2026-12-12)"
+ket_qua = "số THÔ trên thân A thật: squat 12 chuỗi 40 đỉnh max 19,0 mm; 16 chuỗi 32 đỉnh max 15,6 mm; tổng 72 đỉnh (ngưỡng 0 đỉnh / ≤ 5 mm); 'vượt thân neo' 0 đỉnh; cổng XANH vì chỉ assert 'vượt thân neo'; chờ người dùng chốt chấm thô hay vượt thân neo"

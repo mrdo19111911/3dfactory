@@ -1,0 +1,116 @@
+id = "XEM-5.3"
+vong = 4
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 12 (không phải tác giả). Dữ liệu GIẢ. Log/tệp thử: kiem/anh_moi/kiem_dot12/"
+chat_luong = "Ảnh chuẩn đã được người dùng duyệt; test so ảnh thật sự so."
+ly_do = "Người dùng duyệt ảnh chuẩn: \"Duyệt cả 13\" (2026-12-12, trả lời câu điều phối hỏi \"Bạn duyệt 13 ảnh vừa gửi làm ảnh chuẩn chứ?\"); ghi chú kèm: ảnh tóc sợi còn là khối đều chưa có lọn. Ảnh chuẩn kiem/anh_chuan/xem/xem_5_3_vai.png sha256 320f25b9b0d076f64d2cb8f9cc6efb1335ac013cd45caa8b1ab1f316f83c090c (trùng byte bản cho_duyet trước và sau test). Lệch so ảnh vừa vẽ: 0,0000 % (ngưỡng 0,5 %). Cổng nay chạy cả test so ảnh. Test vl_vai.rs so_chuan: lệch 0,0000 %. Phản chứng: kiem_so_chuan_phan_chung.rs (crates/xuong-ve/tests) — ảnh chuẩn nhiễu 0,3 % điểm → đo 0,30 % và qua; 0,8 % → so_chuan panic; ảnh chuẩn khác hẳn / thiếu tệp / cảnh giả vẽ bằng bộ vẽ thật → panic. So ảnh có tác dụng."
+lenh = [
+  "cargo test -p xuong-ve --offline --test den --test vl_toc_soi --test vl_vai -- --nocapture --test-threads=1",
+  "cargo test -p xuong-ve --offline --test kiem_so_chuan_phan_chung -- --nocapture",
+  "target/debug/xuong-kiem.exe cong --goc D:/single-person-v4/xuong --mien xem → 31 ĐẠT, 1 TRƯỢT (chỉ XEM-8.1)",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "Ảnh chuẩn không bị ghi/sửa.",
+]
+
+[so_do]
+ket_qua = "dat"
+lech_phan_tram = 0.0
+
+[vong_3]
+id = "XEM-5.3"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 7 (không phải tác giả). Mở xem ảnh cho_duyet/xem_5_3_vai_v3.png (không có test mới).
+"""
+chat_luong = """
+Ảnh v3 đạt yêu cầu duyệt.
+"""
+ly_do = """
+Ảnh xem_5_3_vai_v3.png (512×512): vải ô caro hồng/trắng gợn sóng, ô rõ và đều, KHÔNG còn vân chéo giống moiré của ảnh pháp tuyến thử cũ; sheen sáng trên các nếp, vài vạch đen hẹp ở khe nếp gấp (nhìn xuyên thấy nền đen, hợp lý với vải hai mặt); mặt trong hiện sáng. ĐỀ NGHỊ DUYỆT. (Cổng XEM-5.3 ĐẠT.)
+"""
+lenh = [
+  "mở kiem/anh_moi/cho_duyet/xem_5_3_vai_v3.png",
+  "target/debug/xuong-kiem.exe cong --mien xem → XEM-5.3 ĐẠT",
+]
+loi_chan = [
+]
+loi_khong_chan = [
+]
+ghi_chu = [
+  "Nhỏ: vạch đen ở khe nếp gấp (nền đen) — chấp nhận được.",
+]
+
+[vong_3.so_do]
+anh_vai_v3 = """
+nên duyệt
+"""
+
+
+[vong_2]
+id = "XEM-5.3"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = """
+agent kiểm độc lập đợt 6 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot6_ve_{a,b,c}.rs, xuong-app/tests/kiem_dot6_app.rs, xuong-bang/tests/kiem_dot6_bang.rs. Ảnh/log: kiem/anh_moi/kiem_dot6/.
+"""
+chat_luong = """
+Khá.
+"""
+ly_do = """
+DI_HUONG = 16 trong nhom_anh_vl.rs:19 và dùng ở sampler vải/da (min/mag/mip đều Linear). Thử bàn cờ thu nhỏ (chính diện, xiên 23°, 10°) so với chuẩn siêu mẫu 4×: độ tương phản còn lại (độ lệch chuẩn) 1× không vượt chuẩn (ví dụ 26,7 vs 58,2; 24,6 vs 59,0) → không moiré dư. Ảnh xem_5_3_vai_v2.png gần như y hệt bản cũ (chỉ 29 điểm lệch > 8/255; độ lệch chuẩn trong ô 28,15 cả hai): gợn chéo trong ô caro vẫn còn, không chứng minh được là hoa văn hay moiré — không thể kết luận bằng ảnh này; ảnh chuẩn vẫn chờ duyệt.
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_dot6_ve_a vai_thu_nho",
+  "  test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.58s",
+]
+ghi_chu = "Vòng cũ giữ trong [vong_1] trở xuống. Cổng đợt 6: xem 28/32 đạt, gd 18/27 đạt."
+
+[vong_2.so_do]
+di_huong=16
+anh_v2_diem_lech_hon_8=29
+
+[[vong_2.loi]]
+muc = "nhe"
+file = "kiem/anh_moi/cho_duyet/xem_5_3_vai_v2.png"
+mo_ta = """
+Ảnh ứng viên không đổi so với bản cũ; gợn trong ô còn. Cần ảnh vải dễ phân biệt moiré/hoa văn (ví dụ siêu mẫu) trước khi duyệt.
+"""
+tai_hien = "đọc ảnh"
+
+[vong_1]
+id = "XEM-5.3"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Test của tôi: crates/xuong-ve/tests/kiem_xem_5_3.rs (2 test, ~150 dòng) + kiem_nhom_anh_vl.rs + kiem_chung/mod.rs."
+chat_luong = "Khá. vl_vai.rs 62 dòng, vai.wgsl 62 dòng; sheen Charlie + tầm nhìn Neubelt đúng như doc."
+ly_do = """
+Đạt: (a) quy ước ánh sáng: vải xám 18 % + đèn 1,0 thẳng góc, sheen 0 → [118,118,118]; (b) HAI MẶT đối xứng: máy trước + đèn trước ≡ máy sau + đèn sau (giữa [199,182,155] cả hai) → mặt trong sáng như mặt ngoài, không đen; (c) sheen đơn điệu: bong_mo 0/0,25/0,5/1 → R giữa 167/181/191/205 (tăng, nhìn chếch); (d) thông số xấu (sheen NaN/3/−2, màu NaN/âm) ≡ bản làm sạch; (e) ảnh màu phẳng sRGB ≡ albedo tuyến tính (0 điểm lệch); pháp tuyến phẳng ≈ không ảnh; id ảnh 0/1/u32::MAX ≡ không ảnh; hai khe cùng một id, lưới không uv + ảnh → không panic.
+Tiêu chí 'mặt trong ≥ 99 % điểm sáng > 10/255': tác giả chấm (vl_vai.rs); của tôi chỉ kiểm không đen + đối xứng.
+Chưa chấm phần 'so ảnh chuẩn ≤ x %': ảnh chuẩn của mục này CHƯA được người dùng duyệt (ứng viên ở kiem/anh_moi/cho_duyet/). Nhận xét ảnh ứng viên xem_5_3_vai.png: ô caro đỏ/trắng trên tấm vải gợn sóng; có vằn moiré/răng cưa rõ trên các ô (lấy mẫu ảnh khi nhìn chếch, ảnh chưa có lọc dị hướng) — lỗi nhìn thấy được, nhẹ.
+"""
+lenh = [
+  "cargo test --offline -p xuong-ve --test kiem_xem_5_3 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s",
+]
+ghi_chu = """
+- Nạp ảnh muộn: xem XEM-5.2 / tests/kiem_nhom_anh_vl.rs.
+"""
+
+[vong_1.so_do]
+xam_18_den_1 = "[118,118,118]"
+doi_xung_truoc_sau = "giữa [199,182,155] hai phía"
+sheen_R = "167 / 181 / 191 / 205"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/nhom_anh_vl.rs:~63 (bộ lấy mẫu)"
+mo_ta = "Bộ lấy mẫu chỉ có lọc tuyến tính + mipmap, không dị hướng (anisotropy) → vằn moiré trên họa tiết caro khi nhìn chếch (thấy rõ ở ảnh ứng viên xem_5_3_vai.png). Đặt anisotropy_clamp (vd 8) cho sampler."
+tai_hien = "mở kiem/anh_moi/cho_duyet/xem_5_3_vai.png"

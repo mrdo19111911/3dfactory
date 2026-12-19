@@ -1,0 +1,203 @@
+id = "GD-7.6"
+vong = 5
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 11 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot11/"
+chat_luong = "Ba lỗi nhẹ của đợt 10 (xuất đè nhau, thoát không chờ luồng xuất, ký tự cấm trong tên) đã sửa đúng. Không còn lỗi chặn."
+ly_do = "kiem_gd_xuat_nen 6/6 chạy 3 lần liên tiếp đều xanh, đã BỎ #[ignore] của hai_ung_dung_cung_thu_muc_bam_cung_luc (30 vòng, 0 mất tệp). kiem_gd_dot11 (mới): 16 luồng cùng tên glb và vrm → 16 tệp khác nhau, byte khớp, VRM 0 lỗi, không .tam; trần 64 lần thử (dựng bằng junction treo: exists()=false nhưng liên kết cứng báo đã có) → lỗi 'tên xuất liên tục bị chiếm sau 64 lần thử', không .tam; thoat() chờ luồng nền (11,6 ms), tệp .vrm đã ra, không .tam; ab:c.glb, a*b.glb, a?.vrm, a\"b, a<b, a>b, a|b, tab, \\n, ký tự điều khiển, thư mục giữa đường 'th:u' đều Err và KHÔNG tạo tệp/luồng NTFS; tên có dấu + khoảng trắng ghi được, ghi lần hai không đè. exe RELEASE xuong.exe: ab:c.glb, a*b.glb, a?.vrm, a\\x01b.glb, a\"b.glb → mã 2; D:\\...\\duong_D.glb → mã 0. LƯU Ý: cổng --mien gd chạy lúc có một xuong-app.exe debug treo (PID 36472, mở ẩn cửa sổ từ test của tôi, không tắt được) khoá target\\debug\\xuong-app.exe nên 17 cổng gd trượt vì không liên kết được (mã 101, 'failed to remove file xuong-app.exe: Access is denied'), KHÔNG phải lỗi code; cần chạy lại cổng sau khi tắt tiến trình đó."
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_xuat_nen -- --include-ignored (x3)",
+  "cargo test -p xuong-app --offline --test kiem_gd_dot11",
+  "target/release/xuong.exe xuat ... (ký tự cấm → mã 2)"
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "Cập nhật đợt 12: khoá liên kết đã hết; cổng GD-7.6 ĐẠT (22,9 s) trong cong --mien gd (26/27 lần đầu, GD-2.3 đạt khi chạy riêng → 27/27)."
+]
+
+[so_do]
+kiem_gd_xuat_nen = "6 passed x3"
+kiem_gd_dot11 = "7 passed lần chạy đầy đủ (trước khi thêm thử lại cửa sổ ẩn)"
+
+[vong_4]
+vong = 4
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 10 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot10/"
+chat_luong = "Hai lỗi nhẹ của đợt 9 (tên thiết bị Windows treo UI; xuất chạy trên luồng giao diện) đã sửa đúng. Còn hai lỗi mới nhẹ: hai lần xuất cùng lúc đè nhau, và thoát app giữa lúc xuất nền có thể để tệp .tam dở."
+ly_do = "kiem_gd_xuat_nut 9/9 (đã bỏ ignore của test AUX/COM1/PRN/LPT1: nay xanh, ra tên có hậu tố gạch dưới, dưới 5 s). Thêm test biến thể: con, NUL.tar.glb, COM1.glb, 'LPT9 .glb', aux..glb, CONIN$, CONOUT$, Prn.vrm, COM2-mũ, 'AUX .glb' → ghi_tep Err dưới 2 s; COM0, COM10, AUXX vẫn ghi được; CLI xuong xuat gia AUX.glb → mã 2 nhanh. kiem_gd_xuat_nen 5/5 + 1 ignore (mới): bấm nền 0,07-0,14 ms so với đồng bộ 4,4-4,9 ms; bấm 5 lần liên tiếp → đúng 1 tệp + thông báo đang xuất; bấm lại sau khi xong → tệp thứ hai, tệp đầu giữ nguyên byte; lỗi ghi (thư mục xuất là một tệp) → dòng nhật ký, không tệp, nút mở lại và xuất được sau khi đổi thư mục; drop app giữa lúc xuất (trong tiến trình test) → 0 tệp .tam, VRM 0 lỗi; đổi thanh x ngay sau khi bấm → tệp nền trùng từng byte bản xuất đồng bộ lúc bấm, bản sau khi đổi khác. Cổng GD-7.6 (thêm --test kiem_gd_xuat_nut --test kiem_gd_xuat_nen) ĐẠT 12,5 s."
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_xuat_nut --test kiem_gd_xuat_nen",
+  "cargo test -p xuong-app --offline --test kiem_gd_xuat_nen -- --ignored (đỏ 30/30: hai lần xuất cùng lúc đè nhau)",
+  "target/debug/xuong-kiem.exe cong --mien gd → 27/27 ĐẠT",
+]
+loi_chan = []
+loi_khong_chan = [
+  "crates/xuong-app/src/ghep/xuat.rs:15-24 + ung_dung_xuat_nen.rs (xuat_tep_voi với CachXuat::default, cho_de = true): nút Xuất chọn tên chưa có rồi rename đè; hai app/hai lần xuất cùng lúc cùng thư mục cùng chọn x.glb → một tệp mất (đo 30/30). Nên ghi bằng cho_de = false (liên kết cứng) rồi thử tên kế tiếp.",
+  "crates/xuong-app/src/ung_dung_thoat.rs:19: thoát không chờ luồng xuong-xuat; thoát tiến trình thật giữa lúc ghi để lại <tên>.glb.tam dở (đợt 10 chỉ chứng minh được trong tiến trình test còn sống).",
+  "crates/xuong-app/src/ghep/xuat.rs:ghi_tep (qua CLI xuong xuat gia 'a:b.glb'): tên có dấu hai chấm → luồng dữ liệu NTFS, mã 1 (không phải 2) và để lại tệp rỗng a.",
+]
+ghi_chu = [
+  "Tóc/áo chưa vào tệp xuất (miền Xuất) — giữ nguyên ghi nhận vòng trước.",
+]
+
+[vong_4.so_do]
+kiem_gd_xuat_nut = "9 passed"
+kiem_gd_xuat_nen = "5 passed, 1 ignored (đỏ có chủ ý)"
+bam_nen_ms = "0,07-0,14 so với đồng bộ 4,4-4,9"
+dua_hai_ung_dung = "30/30 vòng mất 1 tệp"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/ghep/xuat.rs:15-24"
+mo_ta = "Nút Xuất ghi với cho_de = true nên hai lần xuất đồng thời cùng thư mục đè nhau (khác lệnh CLI không bao giờ ghi đè)."
+tai_hien = "cargo test -p xuong-app --offline --test kiem_gd_xuat_nen -- --ignored"
+
+[vong_3]
+id = "GD-7.6"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 9 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot9/"
+chat_luong = "Nút Xuất ở mức app tốt: bấm 3 lần ra 3 tên khác nhau, không ghi đè, lỗi hiện ra; VRM xương phụ đúng. Một lỗi nhẹ mới: tên nhân vật trùng tên thiết bị Windows (AUX, COM1…) làm nút Xuất treo giao diện ~3 phút."
+ly_do = "Test mới crates/xuong-app/tests/kiem_gd_xuat_nut.rs (7 test chạy + 1 ignore, 0,7 s). (1) Bảng thật (BangCaiDat chạy egui không cửa sổ) → lệnh → app → xem: bấm LBS đang có 0 lệnh/0 bước; DQS 1 lệnh 1 bước, bấm lại 0; lệnh trùng gửi thẳng app 0 bước; ô vải bật/tắt đúng; hoàn tác 2 lần về mặc định, làm lại 2 lần đúng, mở tệp CoR thì CoR là 'đang có' và ô vải theo tệp. (2) Xuất GLB 3 lần + tệp cũ: ra _2,_3,_4, byte tệp cũ nguyên, đọc lại được, VRM xen kẽ ra .vrm; xuất không đổi tập tầng bẩn. (3) Tên nhân vật lạ (ký tự cấm Windows, rỗng, '   ', '..', '../../thoat', Việt có dấu, NUL \\0, 300 ký tự, 'nul'): luôn ra trong thư mục xuất (tên làm sạch '_'), hoặc Err kèm nhật ký, không tệp rác; 300 ký tự và 'nul' → Err (đường dẫn quá dài / tên thiết bị). (4) Thư mục xuất không ghi được (dưới một tệp, ổ Q: không có, ký tự cấm): có dòng lỗi + hiện ở xem.bao_loi, không thông báo 'đã xuất', không tệp. (5) VRM người xương phụ (có ghi chú) → Ok, kiem-vrm 0 lỗi; thiếu ghi chú → LoiApp::Tep nêu xuong_phu, 0 tệp (kể cả .tam), có nhật ký. (6) Tầng Than (máy panic ở luoi_nghi), Xuong (máy Err), Dong (clip lạ): xuat_tep Err nêu đúng tên tầng, không tệp; qua nút: có dòng lỗi, không tệp. Lỗi ĐO ĐƯỢC: tên 'AUX' → xuat_dang chạy 177,7 s trên luồng giao diện rồi mới báo Err (ghi vào thiết bị COM1 qua `AUX.glb.tam`); test đỏ có chủ ý đánh #[ignore] (ten_thiet_bi_windows_khong_treo_giao_dien). Cổng GD-7.6 ĐẠT 35,11 s."
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_xuat_nut",
+  "cargo test -p xuong-app --offline --test kiem_gd_xuat_nut -- --ignored (đỏ: treo 177 s)",
+  "target/debug/xuong-kiem.exe cong --muc GD-7.6",
+]
+loi_chan = [
+]
+loi_khong_chan = [
+  "crates/xuong-app/src/ung_dung_xuat.rs:25-29 (ten_goc_sach) + ghep/xuat.rs:ghi_tep: không loại tên thiết bị Windows (CON, PRN, AUX, NUL, COM1-9, LPT1-9) nên `AUX.glb.tam` được ghi vào cổng COM: UI treo 177 s (chỉ khi tên nhân vật/dự án trùng). Sửa: thêm hậu tố '_' cho tên trùng danh sách này; và xuất trên luồng nền.",
+  "Xuất vẫn chạy đồng bộ trên luồng giao diện (nút Xuất) — tệp lớn/đĩa chậm sẽ đứng khung.",
+]
+ghi_chu = [
+]
+
+[vong_3.so_do]
+kiem_gd_xuat_nut = "7 passed, 1 ignored"
+ten_AUX = "177,7 s (lỗi)"
+ten_nul = "Err nhanh 3 ms"
+
+[[vong_3.loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/ung_dung_xuat.rs:25 (ten_goc_sach)"
+mo_ta = "Tên trùng tên thiết bị Windows (AUX/COM1/PRN/LPT1/CON) treo UI ~3 phút khi bấm Xuất, nuôi ghi vào thiết bị."
+tai_hien = "cargo test -p xuong-app --offline --test kiem_gd_xuat_nut -- --ignored"
+
+[vong_2]
+id = "GD-7.6"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot8/"
+chat_luong = "Xuất khi đang tính nay là Err rõ, không để tệp, có dòng lỗi; thử lại sau khi tính xong ra bản mới. Còn một biên nhẹ khi tầng Xuong đang lỗi."
+ly_do = "Lỗi vòng 1 (xuất bản cũ lặng lẽ khi đang tính) đã sửa: ung_dung_ghep.rs xuat_tep trả Err 'đang tính, thử lại sau khi tính xong'. kiem_gd_7_6.rs 7/7 qua. kiem_gd_dot8_sua.rs::xuat_khi_dang_tinh_err_roi_thu_lai_ra_ban_moi: đổi dai_tay=1,2 rồi xuất ngay 3 lần → Err nêu 'đang tính', 0 tệp tạo ra, lỗi hiện trong nhật ký; chờ xong → xuất lại ra bản MỚI (x lớn nhất 0,6500 → 0,7800); đổi tiếp không chờ → Err lại (không nhớ trạng thái 'xong' cũ). Nhẹ đã sửa: quaternion hữu hạn 1e30 (xoay_tay_suy_bien: ma trận da hữu hạn với (0,0,0,0), 1e-30, (1e30,1e30,0,0), 5): đạt."
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_7_6 --test kiem_gd_dot8_sua",
+]
+loi_chan = []
+loi_khong_chan = [
+  "crates/xuong-app/src/ung_dung.rs:155 (dang_tinh bỏ qua tầng đang lỗi) + ung_dung_ghep.rs:66 (xuat_tep): khi tầng Xuong lỗi (máy Err ở x > 0,9) xuất vẫn trả Ok với nhân vật CŨ, không cảnh báo thêm (người dùng chỉ thấy lỗi tầng ở bảng lỗi từ lúc tính). Đo: tầng bẩn {Xuong, Da, Toc, Vai, Dong, GanDa} mà xuất → Ok. Nên Err 'tầng Xuong đang lỗi' hoặc cảnh báo.",
+  "Tóc/vải không vào tệp xuất (tầng giả) — chờ miền TOC/VAI/XUAT.",
+]
+ghi_chu = []
+
+[vong_2.so_do]
+kiem_gd_7_6 = "7 passed"
+xuat_khi_dang_tinh = "Err 3/3, 0 tệp"
+xuat_sau_khi_xong = "bản mới 0,7800 ≠ 0,6500"
+
+[vong_1]
+id = "GD-7.6"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 7 (không phải tác giả). Dữ liệu GIẢ (MayNguoiGia/MayNguoiCoDinh, KhoTocGia, KhoVaiGia, người giả VRM) — không nạp người thật. Test mới: crates/xuong-app/tests/kiem_gd_7_6.rs (7 test). Tệp xuất thử: kiem/anh_moi/kiem_dot7/gd_7_6/xuat/.
+
+"""
+chat_luong = """
+Khá: tư thế khớp lõi, GLB/VRM đọc lại đúng, đường dẫn/đuôi/lỗi xuất xử lý tốt. Hai điểm yếu: xuất khi đang tính ra bản cũ lặng lẽ; xoay tay quaternion lớn gây NaN.
+
+"""
+ly_do = """
+TRƯỢT vì LỖI MỨC VỪA: nút xuất (UngDungXuong::xuat_tep) đọc `kho` mà không kiểm còn tầng đang tính — đổi thanh 'dai_tay' 1,0 → 1,2 rồi xuất NGAY (dang_tinh() = true) cho Ok, tệp GLB có x lớn nhất 0,650 = bản CŨ (đúng phải ≠ 0,650); chỉ sau khi tính xong mới ra bản mới. Người dùng nhận tệp khác với thanh trượt đang hiện mà không được báo. Lỗi NHẸ kèm theo: XoayXuong với quaternion hữu hạn nhưng quá lớn (1e30, 1e30, 0, 0) qua lệnh (DuAn chỉ chặn NaN/∞) → ap_xoay_tay chuẩn hoá ra 0 rồi NaN → ma trận da NaN/∞ (ghep/dong.rs:ap_xoay_tay); (0,0,0,0) và (1e-30,…) an toàn (bị bỏ).
+ĐẠT: 7 động tác THẬT của DONG trên người giả VRM × 11 giây cực đoan (0, giữa, cuối, cuối·1,0001, 3,7× dài, 123456, −0,5, −2,3× dài, 1e30, f32::MAX, 1e-30): 77/77 ca ma trận da == lõi (DONG sinh → sang_hoat_anh → lay_mau_nghi → the_gioi → ma_tran_da) ≤ 1e-6, hữu hạn; clip lạ → lỗi ghi nhận, bỏ clip tính lại được; khung thiếu xương VRM (ống 4 xương) + 7 động tác → đúng 7 lỗi có tên xương thiếu (DONG-4.5), app không treo; 300 lệnh đổi clip dồn dập (sinh clip chậm 5 ms): sinh 3 lần/300, kết quả cuối == lõi ≤ 1e-6. Xuất: GLB đọc lại bằng xuong-glb (đỉnh/xương khớp, 1 hoạt ảnh, 43 584 byte, 0 cảnh báo), xuất lặp cùng trạng thái ra CÙNG byte, không để .tam; VRM qua xuong-kiem-vrm: 0 lỗi; đường dẫn có dấu + khoảng trắng + đuôi .GLB viết hoa chạy được; lỗi đuôi .obj / không đuôi / thư mục đích không có / đích là thư mục → 4 Err, 4 dòng nhật ký, không tạo thư mục, không .tam. Cổng GD-7.6 TRƯỢT (mã thoát 101) do 2 test đỏ.
+GHI SỐ ĐO / CHỜ MIỀN KHÁC: tóc (112 đỉnh) + áo (192 đỉnh) đang chọn KHÔNG vào tệp xuất (GLB chỉ 300 đỉnh = thân; vat_lieu: &[], chỉ nhân vật + clip) — chờ TOC/VAI/XUAT; xuất xương phụ/biểu cảm 52 núm chưa chấm ở đây.
+
+"""
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_7_6 -- --test-threads=1 --nocapture",
+  "  test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.98s   (xoay_tay_suy_bien…, xuat_khi_con_dang_tinh…)",
+  "target/debug/xuong-kiem.exe cong --muc GD-7.6 → TRƯỢT (mã thoát 101)",
+]
+loi_chan = [
+  "crates/xuong-app/src/ung_dung_ghep.rs (xuat_tep, nhan_vat_hien_tai): không kiểm dang_tinh()/tầng bẩn → xuất bản cũ lặng lẽ khi đang tính. Sửa: Err 'đang tính' hoặc chờ xong (có hạn) rồi xuất.",
+]
+loi_khong_chan = [
+  "crates/xuong-app/src/ghep/dong.rs (ap_xoay_tay): quaternion hữu hạn quá lớn (1e30) → chuẩn hoá ra 0 → NaN. Sửa: kiểm độ dài² hữu hạn và > ε trước khi normalize, hoặc chuẩn hoá bằng normalize_or_identity.",
+]
+ghi_chu = [
+  "Khoá không đụng tới tệp: xuất_tep ghi .tam rồi đổi tên đè — đè tệp có sẵn không hỏi (việc của UI).",
+]
+
+[vong_1.so_do]
+tu_the_vs_loi_7_dong_tac = """
+77/77 ≤ 1e-6
+
+"""
+doi_clip_don_dap_300 = """
+sinh 3/300 lần
+
+"""
+xuat_khi_dang_tinh = """
+ra bản cũ lặng lẽ (TRƯỢT)
+
+"""
+xoay_tay_1e30 = """
+NaN (nhẹ)
+
+"""
+glb_vrm = """
+đọc lại đúng, kiem-vrm 0 lỗi
+
+"""
+
+[[vong_1.loi]]
+muc = """
+vua
+
+"""
+file = """
+crates/xuong-app/src/ung_dung_ghep.rs (xuat_tep / nhan_vat_hien_tai)
+
+"""
+mo_ta = """
+Xuất GLB/VRM khi tầng còn đang tính (dang_tinh() = true) trả Ok với kết quả CŨ trong kho, không báo: tệp không khớp thanh trượt đang hiện (đo: x lớn nhất 0,650 = bản cũ sau khi kéo dai_tay 1,2).
+
+"""
+tai_hien = """
+cargo test -p xuong-app --offline --test kiem_gd_7_6 xuat_khi_con -- --nocapture
+
+"""
+
+[[vong_1.loi]]
+muc = """
+nhe
+
+"""
+file = """
+crates/xuong-app/src/ghep/dong.rs (ap_xoay_tay: q.normalize() rồi filter is_finite)
+
+"""
+mo_ta = """
+Quaternion hữu hạn rất lớn (1e30,1e30,0,0): normalize cho (0,0,0,0) rồi r' = normalize(0) = NaN → mọi ma trận da NaN/∞. Lệnh XoayXuong/tệp chỉ chặn NaN/∞ chứ không chặn độ lớn.
+
+"""
+tai_hien = """
+cargo test -p xuong-app --offline --test kiem_gd_7_6 xoay_tay_suy_bien -- --nocapture
+
+"""

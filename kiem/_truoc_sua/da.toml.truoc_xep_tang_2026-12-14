@@ -1,0 +1,338 @@
+# Cổng miền DA (DA-99.1). Chạy: `cargo run -p xuong-kiem -- cong --mien da` (cwd = xuong/).
+# Định dạng: crates/xuong-kiem/src/doc_toml.rs. Mỗi mục DA-* trong ke_hoach/02_da.md đúng 1 cổng (id = ID mục).
+#
+# Ghi chú cách viết:
+# - Mọi cổng cargo của miền DA chạy --release (02_da.md: "cargo test -p <crate> --release"; xuong-do-da luôn --release).
+#   Mỗi cổng chỉ chạy các file test của mục đó (`--test <file>`); test #[ignore] (đo trên Antonia/tốc độ) bật bằng
+#   `--include-ignored` khi đó là phần của tiêu chuẩn.
+# - Cổng Python sinh lại golden vào %TEMP%\xuong_cong_vang (KHÔNG ghi đè xuong/vang/) rồi so từng mảng bằng script
+#   kiểm độc lập có sẵn; script in dòng OK / "KET_QUA TRUNG_BIT" nhưng luôn thoát 0 nên đọc qua `findstr`.
+# - Cổng "DO <ten>": test crates/xuong-do-da/tests/cong_da_99.rs in `DO <ten>=<số>`, ngưỡng = tiêu chuẩn mục.
+# - Mục KHÔNG đạt có chủ đích (cổng sẽ TRƯỢT, đúng sự thật):
+#   DA-2.10, DA-5.2: tồn theo quyết định người dùng 2026-12-10 (biên bản ket_luan = "khong_dat"); ngưỡng GIỮ NGUYÊN.
+#   DA-4.1 đạt; DA-4.2 trượt (28/67 tại mẫu, kiểm vòng 2 2026-12-12). DA-4.2b = điều kiện siết ngoài mẫu (so_o_te_di = 0).
+#   DA-0.3 tách hai cổng (2026-12-11): "DA-0.3" = tái lập (sinh_da_do.py --chi_sinh vào %TEMP% rồi so_bit.py phải in
+#   KET_QUA TRUNG_BIT); "DA-0.3b" = so bảng SOI_DA cũ (so_da_goc.py, mã thoát nghiêm = tổng bit nhóm lệch: 2 khong_phu,
+#   4 co_phu, 8 dong_tac_doi, 16 thiếu/thừa tư thế; 1 = lỗi chạy). DA-0.3b nay so bảng gốc MỚI
+#   (do_da_goc_2026-12-11.json, mong mã 0). Bảng SOI_DA cũ giữ ở do_soi_da_goc_cu_2026-12-11.json; so với nó ra mã 12
+#   (co_phu: xương phụ 174 thay 110; dong_tac_doi: động tác đi bộ đổi) = khong_dat CÓ CHỦ Ý, không phải lỗi tái lập.
+#   DA-1.9: do_song_song đo thời gian (≤ 4 ms) sát ngưỡng: chạy riêng 3,52–3,87 ms, chạy chung tiến trình với các test
+#   khác của song_song.rs 4,005 ms (trượt) → cổng chạy phép đo thời gian riêng một tiến trình; ngưỡng giữ nguyên.
+#   Dù vậy vẫn chập chờn: 3 lần chạy cổng 2026-12-10 = 2 ĐẠT / 1 TRƯỢT → cần điều phối quyết (tối ưu pháp tuyến hay
+#   đo trung vị nhiều lần); KHÔNG nới ngưỡng ở đây.
+# - DA-0.1: "bỏ" (gộp sang GHEP-0.3); cổng chỉ kiểm sản phẩm thay thế xuong/vang/CHOT_PYTHON.md còn đó.
+# - Chỉ chạy được trên Windows (cmd /C, %TEMP%, findstr).
+
+[[cong]]
+id = "DA-0.1"
+mo_ta = "bỏ (gộp sang GHEP-0.3): bảng chốt Python xuong/vang/CHOT_PYTHON.md tồn tại"
+lenh = ["cmd", "/C", "dir /b vang\\CHOT_PYTHON.md"]
+doc = "ma_thoat"
+qua_gio_giay = 30
+
+[[cong]]
+id = "DA-0.2"
+mo_ta = "sinh_da_phu.py (+ --f32) chạy lại vào %TEMP%; mọi mảng lbs_*/phu_* trùng bit golden, _mo_ta trùng trừ băm chính script sinh (sinh_da_so_lai.py)"
+tang = "cham"  # KIEM-4.2: đo 46.1 s (dat) >= 10 s; đo sạch 2026-12-14c bởi người kiểm (2-2 tiến trình cargo/rustc, CPU nền None-2%)
+lenh = ["cmd", "/C", 'set PYTHONIOENCODING=utf-8&& set OPENBLAS_NUM_THREADS=1&& set PYTHONPATH=%CD%&& set SP4_GOC=%CD%&& set XUONG_VANG=%TEMP%\xuong_cong_vang\da_02&& python xuong\vang_py\sinh_da_phu.py && python xuong\vang_py\sinh_da_phu.py --f32 && python xuong\vang_py\sinh_da_so_lai.py %TEMP%\xuong_cong_vang\da_02']
+doc = "ma_thoat"
+qua_gio_giay = 600
+thu_muc = ".."
+
+[[cong]]
+id = "DA-0.3"
+mo_ta = "tái lập: sinh_da_do.py --chi_sinh (không so bảng SOI_DA) vào %TEMP%; mọi do_*.npz trùng bit golden (kiem_da_0_3/so_bit.py in KET_QUA TRUNG_BIT)"
+tang = "cham"  # KIEM-4.2: đo 46.1 s (dat) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 4-9%)
+lenh = ["cmd", "/C", 'set PYTHONIOENCODING=utf-8&& set OPENBLAS_NUM_THREADS=1&& set PYTHONPATH=%CD%&& set SP4_GOC=%CD%&& set XUONG_VANG=%TEMP%\xuong_cong_vang\da_03&& python xuong\vang_py\sinh_da_do.py --chi_sinh && python xuong\vang_py\kiem_da_0_3\so_bit.py %TEMP%\xuong_cong_vang\da_03\da | findstr /b KET_QUA.TRUNG_BIT']
+doc = "ma_thoat"
+qua_gio_giay = 600
+thu_muc = ".."
+
+[[cong]]
+id = "DA-0.3b"
+mo_ta = "so bảng gốc MỚI: sinh lại vào %TEMP% rồi so_da_goc.py so từng ô với xuong/vang/da/do_da_goc_2026-12-11.json (sinh từ do_tong.json 2026-12-11, kèm sha256 nguồn); mã thoát = tổng bit nhóm lệch (2 khong_phu, 4 co_phu, 8 dong_tac_doi, 16 thiếu/thừa tư thế), phải 0. Bảng SOI_DA cũ giữ ở xuong/vang/da/do_soi_da_goc_cu_2026-12-11.json: so với nó (so_da_goc.py --bang ...) cho mã 12 = khong_dat CÓ CHỦ Ý (xương phụ 174 thay 110; động tác đi bộ đổi); khong_phu ổn định 408/408"
+tang = "cham"  # KIEM-4.2: đo 43.4 s (dat) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 1-10%)
+lenh = ["cmd", "/C", 'set PYTHONIOENCODING=utf-8&& set OPENBLAS_NUM_THREADS=1&& set PYTHONPATH=%CD%&& set SP4_GOC=%CD%&& set XUONG_VANG=%TEMP%\xuong_cong_vang\da_03b&& python xuong\vang_py\sinh_da_do.py --chi_sinh && python xuong\vang_py\so_da_goc.py --tong %TEMP%\xuong_cong_vang\da_03b\da\do_tong.json']
+doc = "ma_thoat"
+qua_gio_giay = 600
+thu_muc = ".."
+
+[[cong]]
+id = "DA-1.1"
+mo_ta = "khung xuong-da: dữ liệu giả, ống 1 xương/đỉnh LBS = biến đổi cứng ≤ 1e-6"
+lenh = ["cargo", "test", "-p", "xuong-da", "--release", "--test", "khung", "--test", "kiem_da_1_1"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-1.2"
+mo_ta = "LBS CSR: golden Antonia 17 tư thế, trùng bit bản xem cũ, ≤ 2 ms/khung (do_lbs_antonia)"
+lenh = ["cargo", "test", "-p", "xuong-da", "--release", "--test", "lbs", "--test", "da_cu", "--", "--include-ignored", "--test-threads=1"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-1.3"
+mo_ta = "DQS: vặn 180° r/r0 ≥ 0,98; q/−q ≤ 1e-6; 1 xương = LBS"
+# KIEM-4.2: tầng nhanh: đo 0.2 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 6-12%)
+lenh = ["cargo", "test", "-p", "xuong-da", "--release", "--test", "dqs"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-1.4"
+mo_ta = "tâm xoay bản thô: tâm vùng trộn trên trục ≤ 1 mm, đỉnh 1 xương tâm = đỉnh, tất định"
+lenh = ["cargo", "test", "-p", "xuong-da", "--release", "--test", "cor_tam"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-1.5"
+mo_ta = "tâm xoay nhanh: lệch bản thô ≤ 1e-6, Antonia ≤ 3 s (8 luồng)"
+lenh = ["cargo", "test", "-p", "xuong-da", "--release", "--test", "cor_nhanh", "--", "--include-ignored", "--test-threads=1"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-1.6"
+mo_ta = "áp dụng CoR: vặn 180° r/r0 ≥ 0,98; gập 120° V ≥ 0,97, lồi ≤ 0,2 r; ≤ 3 ms/khung"
+lenh = ["cargo", "test", "-p", "xuong-da", "--release", "--test", "cor", "--", "--include-ignored", "--test-threads=1"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-1.7"
+mo_ta = "cắt k (người dùng chốt k = 6): Antonia + phụ lệch ≤ 1 mm, Σw = 1 ± 1e-5, tất định"
+# KIEM-4.2: tầng nhanh: đo 0.2 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 0-9%)
+lenh = ["cargo", "test", "-p", "xuong-da", "--release", "--test", "cat_k"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-1.8"
+mo_ta = "so sánh 3 cách gắn da: bảng Antonia 17 tư thế in ra, tóm tắt cổng đúng (SO_SANH_GAN_DA.md)"
+tang = "cham"  # KIEM-4.2: đo 15.3 s (dat) >= 10 s; 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 2-10%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "so_sanh", "--", "--include-ignored", "--test-threads=1"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-1.9"
+mo_ta = "đa luồng + pháp tuyến gather: trùng bit 1 luồng; 500k đỉnh/8 luồng ≤ 4 ms (do_song_song)"
+# KIEM-4.2: tầng nhanh: đo 7.6 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 6-11%)
+lenh = ["cmd", "/C", "cargo test -p xuong-da --release --test song_song && cargo test -p xuong-da --release --test song_song -- --ignored --exact do_song_song"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-2.1"
+mo_ta = "khung xuong-phu: ống/vai/háng/bàn tay giả trùng Python"
+lenh = ["cargo", "test", "-p", "xuong-phu", "--release", "--test", "gia", "--test", "kieu", "--test", "kiem_da_2_1"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-2.2"
+mo_ta = "trọng số bộ ba trùng golden ≤ 1e-6, Σ mỗi đỉnh = 1 ± 1e-5"
+lenh = ["cargo", "test", "-p", "xuong-phu", "--release", "--test", "trong_so"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-2.3"
+mo_ta = "luật mặc định: Antonia 8 xoắn / 4 bản lề / 4 khớp cầu như Python; ngón 30"
+lenh = ["cargo", "test", "-p", "xuong-phu", "--release", "--test", "luat"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-2.4"
+mo_ta = "xương xoắn: khung + da trùng golden, góc vặn ≤ 1e-5 rad, liên tục"
+lenh = ["cargo", "test", "-p", "xuong-phu", "--release", "--test", "xoan"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-2.5"
+mo_ta = "bản lề vòng × múi: trùng golden, bảng K ≤ 1e-6 (trừ hàng φ=180° suy biến)"
+lenh = ["cargo", "test", "-p", "xuong-phu", "--release", "--test", "ban_le", "--test", "can"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-2.6"
+mo_ta = "khớp cầu vai/háng: trùng golden; thể tích vai giả như Python ± 1e-4"
+lenh = ["cargo", "test", "-p", "xuong-phu", "--release", "--test", "khop_cau"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-2.7"
+mo_ta = "chuỗi + nướng: Antonia 174 xương trùng golden; tính 1 khung = nướng"
+lenh = ["cargo", "test", "-p", "xuong-phu", "--release", "--test", "chuoi", "--test", "sua_dot3"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-2.8"
+mo_ta = "nới vùng trộn: luật vành + đo trên Antonia (khuỷu 120° lồi ≤ 8, V ≥ 0,95, nếp ≤ 15; gối 120° giãn>2 ≤ 15)"
+tang = "cham"  # KIEM-4.2: đo 41 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 66-91%)
+lenh = ["cmd", "/C", "cargo test -p xuong-phu --release --test vung_tron && cargo test -p xuong-do-da --release --test vung_tron_cong -- --include-ignored --test-threads=1"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-2.9"
+mo_ta = "dò hệ số + chốt #14: hằng số, #14 = Python 206 xương, cổng N mặc định 67/67 trùng golden v5"
+tang = "cham"  # KIEM-4.2: đo 91.3 s (truot) >= 10 s; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 4-8%)
+lenh = ["cmd", "/C", "cargo test -p xuong-phu --release --test cau_hinh_ten --test can_lap && cargo test -p xuong-do-da --release --test tim_he_so --test chot_da -- --include-ignored --test-threads=1"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-2.10"
+mo_ta = "nắm tay đạt cổng P khi bật xương sửa đốt ngón: số ô nắm tay trượt P = 0 (TỒN theo quyết định người dùng)"
+# KIEM-4.2: về tầng nhanh: đo 2.9 s (truot) < 10 s; 3 lần, trung vị; đo sạch 2026-12-14d (0-0 tiến trình cargo/rustc, CPU nền 4-10%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "cong_da_99", "--", "--ignored", "--nocapture", "--exact", "do_nam_tay_p_bat_ngon"]
+doc = "DO nam_tay_o_p_thieu"
+toi_da = 0.0
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-3.1"
+mo_ta = "khung xuong-do-da: trụ kín 64 phân đoạn lệch πr²h ≤ 0,5 %"
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "khung", "--test", "kiem_da_3_1"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-3.2"
+mo_ta = "vùng/họ xương: tập tam giác trùng golden 100 %"
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "vung"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-3.3"
+mo_ta = "thể tích kín: trùng golden ≤ 1e-4; trụ hở có nắp = trụ kín ≤ 0,5 %"
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "the_tich"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-3.4"
+mo_ta = "thể tích toàn thân: giả ≤ 0,5 %; Antonia nghỉ số nền, loại thành phần < 2 %"
+# KIEM-4.2: tầng nhanh: đo 0.8 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 1-8%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "the_tich_than"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-3.5"
+mo_ta = "bán kính lát trùng golden ≤ 1e-4"
+# KIEM-4.2: tầng nhanh: đo 0.5 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 3-6%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "ban_kinh"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-3.6"
+mo_ta = "tam giác lật: số đếm trùng golden; ống giả lật sẵn đếm đúng"
+# KIEM-4.2: tầng nhanh: đo 0.4 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 2-8%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "lat"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-3.7"
+mo_ta = "BVH = vét cạn 100 % trên 10 lưới ngẫu nhiên"
+# KIEM-4.2: tầng nhanh: đo 0.6 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 5-10%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "bvh"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-3.8"
+mo_ta = "tự xuyên: số cặp trùng golden; Antonia toàn thân ≤ 50 ms/tư thế (do_xuyen_toan_than)"
+# KIEM-4.2: tầng nhanh: đo 1.6 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 9-8%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "xuyen", "--", "--include-ignored", "--test-threads=1"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-3.9"
+mo_ta = "cạnh giãn/co, giãn>2, bẹp<0,5 trùng golden"
+# KIEM-4.2: tầng nhanh: đo 0.4 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 2-8%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "gian"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-3.10"
+mo_ta = "nếp gắt mới trùng golden"
+# KIEM-4.2: tầng nhanh: đo 0.5 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 1-7%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "nep"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-3.11"
+mo_ta = "lồi/lõm trùng golden ≤ 0,05 mm"
+# KIEM-4.2: tầng nhanh: đo 0.3 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 4-10%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "mom"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-3.12"
+mo_ta = "đối xứng T/P: Antonia ≤ 0,05 mm; giả lệch 1 mm đo 1 ± 0,01"
+# KIEM-4.2: tầng nhanh: đo 0.4 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 7-23%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "doi_xung"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-3.13"
+mo_ta = "17 tư thế chuẩn + bo_6_toc: góc ± 0,5°, trục khuỷu ≤ 1°, trùng golden"
+# KIEM-4.2: tầng nhanh: đo 0.5 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 4-12%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "tu_the_chuan"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-3.14"
+mo_ta = "ngưỡng N/P đủ 17 × 10 ô (bảng A); nền ô trùng golden Python"
+# KIEM-4.2: tầng nhanh: đo 8.3 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 3-7%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "nguong", "--test", "nen_cong", "--", "--include-ignored", "--test-threads=1"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-3.15"
+mo_ta = "chay_cong Antonia: đúng nền ± 1e-4, ĐẠT N; JSON đọc lại được; cắt k = 6 Python = Rust"
+# KIEM-4.2: tầng nhanh: đo 6.6 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 2-9%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "cong", "--test", "nen_cat", "--", "--include-ignored", "--test-threads=1"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-4.1"
+mo_ta = "hình sửa tuỳ chọn (kích + RBF, crate xuong-hinh-sua đã có): ĐẠT kiểm độc lập 2026-12-12 (RBF đúng mẫu 1,4e-15 ≤ 1e-9; kích không đổi khi chỉ vặn 1,06e-7 rad)"
+lenh = ["cargo", "test", "-p", "xuong-hinh-sua", "--release"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-4.2"
+mo_ta = "hình sửa tuỳ chọn (sinh hình đích + nướng, crate xuong-hinh-sua đã có): TRƯỢT vòng 2 người kiểm 2026-12-12, ô P tại mẫu 28/67; cổng phụ ngoài mẫu là DA-4.2b"
+lenh = ["cargo", "test", "-p", "xuong-hinh-sua", "--release", "--test", "sinh"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "DA-4.2b"
+mo_ta = "điều kiện siết đợt 10 (điều phối quyết 2026-12-12): bật hình sửa không làm chỉ số nào của ô nào tệ hơn tắt > 5 %, trong và ngoài mẫu (50 ô, ngoai_mau_cong.rs); phải DO so_o_te_di = 0. Cổng DA-4.2 (tiêu chí P tại mẫu) giữ nguyên"
+tang = "cham"  # KIEM-4.2: đo 88.8 s (dat) >= 10 s; đo sạch 2026-12-14 (0-0 tiến trình cargo/rustc, CPU nền 9-12%)
+lenh = ["cargo", "test", "-p", "xuong-hinh-sua", "--release", "--test", "ngoai_mau_cong", "--", "--ignored", "--nocapture", "--test-threads=1"]
+doc = "DO so_o_te_di"
+toi_da = 0.0
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-5.1"
+mo_ta = "cổng trên 3 dáng (mặc định + 2 cực trị): không panic, không NaN"
+# KIEM-4.2: tầng nhanh: đo 6.8 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 2-35%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "ba_dang", "--", "--include-ignored", "--test-threads=1"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-5.2"
+mo_ta = "cấu hình da mặc định đạt cổng P ≥ 90 % ô (TỒN theo quyết định người dùng; tiêu chuẩn giữ nguyên)"
+# KIEM-4.2: tầng nhanh: đo 2.7 s (truot); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 4-9%)
+lenh = ["cargo", "test", "-p", "xuong-do-da", "--release", "--test", "cong_da_99", "--", "--ignored", "--nocapture", "--exact", "do_ty_le_o_p_mac_dinh"]
+doc = "DO ty_le_o_p"
+toi_thieu = 90.0
+qua_gio_giay = 900
+
+[[cong]]
+id = "DA-99.1"
+mo_ta = "kiem/cong/da.toml đọc được, lọc --mien da chạy (1 cổng nhẹ DA-3.7)"
+tang = "cham"  # KIEM-4.2: đo 14.5 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 86-96%)
+lenh = ["cargo", "run", "-q", "-p", "xuong-kiem", "--", "cong", "--mien", "da", "--muc", "DA-3.7"]
+doc = "ma_thoat"
+qua_gio_giay = 900

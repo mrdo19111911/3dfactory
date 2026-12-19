@@ -1,0 +1,71 @@
+id | đỉnh | tam giác | ms căn | tỉ lệ co | % ngoài da | min kc mm | đỉnh p50 mm | mép trán mm | phủ thái dương | thấp nhất mm | lật | kết quả (70 tệp mh_*.glb, 18/12, 13,9 s, 0 dòng LOI)
+mh_afro01 | 2276 | 2192 | 43.9 | 0.1 | 100.0 | 0.8 | 10.6 | 81.8 | có | -211.4 | 0 | DAT
+mh_bob01 | 5961 | 8474 | 133.7 | 0.1 | 99.9 | -2.1 | 5.6 | NaN | có | -247.7 | 3 | LOAI: min -2.1 mm, mép trán NaN mm
+mh_bob02 | 1759 | 2248 | 52.6 | 0.1 | 99.8 | -2.1 | 22.6 | NaN | có | -305.3 | 0 | LOAI: min -2.1 mm, mép trán NaN mm
+mh_braid01 | 4771 | 5518 | 67.6 | 0.1 | 100.0 | 1.0 | 2.5 | 88.3 | có | -590.7 | 0 | LOAI: đỉnh p50 2.5 mm
+mh_cortu_shaggy_green_hair | 968 | 1284 | 26.2 | 0.1 | 100.0 | 1.0 | 22.0 | 91.8 | có | -360.4 | 0 | DAT
+mh_cortu_short_messy_hair | 832 | 1092 | 25.1 | 0.1 | 100.0 | 0.8 | 26.7 | 76.5 | có | -233.3 | 0 | DAT
+mh_cortu_straight_bangs | 848 | 1128 | 19.0 | 0.1 | 99.8 | -1.8 | 13.7 | 107.8 | có | -282.0 | 0 | DAT
+mh_cortu_strawberry_cloud_hair | 480 | 576 | 18.5 | 0.2 | 100.0 | 1.0 | 126.7 | 11.3 | không | -456.4 | 0 | LOAI: mép trán 11.3 mm
+mh_culturalibre_hair_01 | 3406 | 4228 | 98.9 | 0.2 | 100.0 | 1.0 | 110.6 | 2.8 | không | -719.0 | 1 | LOAI: mép trán 2.8 mm
+mh_culturalibre_hair_02 | 2541 | 3460 | 60.4 | 0.1 | 100.0 | 1.0 | 1.9 | 73.8 | có | -214.4 | 0 | LOAI: đỉnh p50 1.9 mm
+mh_culturalibre_hair_05 | 4713 | 4948 | 71.2 | 0.1 | 100.0 | 0.8 | 16.1 | 65.8 | không | -195.5 | 1 | DAT
+mh_culturalibre_hair_06 | 12256 | 14688 | 207.4 | 0.1 | 100.0 | 1.0 | 20.9 | 91.3 | có | -200.8 | 11 | DAT
+mh_culturalibre_hair_11 | 27400 | 44046 | 522.3 | 0.9 | 100.0 | 1.0 | 135.7 | 2.8 | không | -3098.5 | 0 | LOAI: mép trán 2.8 mm
+mh_culturalibre_hair_12 | 27417 | 45584 | 623.6 | 0.1 | 100.0 | 1.0 | 50.0 | 94.8 | có | -361.3 | 184 | DAT
+mh_culturalibre_hair_13 | 35174 | 34425 | 564.1 | 0.1 | 100.0 | 1.0 | 26.7 | 103.3 | có | -265.9 | 0 | DAT
+mh_culturalibre_hair_14 | 37075 | 23491 | 1014.3 | 0.1 | 100.0 | 1.0 | 36.0 | 92.8 | có | -250.7 | 0 | DAT
+mh_culturalibre_hair_17 | 8985 | 13392 | 235.2 | 0.2 | 100.0 | 1.0 | 99.6 | 37.8 | không | -735.5 | 6 | DAT
+mh_culturalibre_hair_18 | 5572 | 7992 | 98.3 | 0.1 | 100.0 | 1.0 | 4.1 | NaN | có | -270.0 | 3 | LOAI: đỉnh p50 4.1 mm, mép trán NaN mm
+mh_elvs_50s_updo | 2763 | 2677 | 58.8 | 0.1 | 100.0 | 1.0 | 19.9 | 123.8 | có | -250.4 | 1 | LOAI: mép trán 123.8 mm
+mh_elvs_adrienne_hair | 9352 | 9381 | 222.9 | 0.1 | 100.0 | 0.8 | 89.8 | 58.3 | không | -569.7 | 12 | DAT
+mh_elvs_ashley_may_hair | 8208 | 8467 | 136.6 | 0.1 | 100.0 | 1.0 | 20.9 | 83.8 | có | -304.9 | 0 | DAT
+mh_elvs_braid_bun | 11029 | 21016 | 131.2 | 0.1 | 100.0 | 0.7 | 1.3 | 96.3 | có | -234.0 | 5 | LOAI: đỉnh p50 1.3 mm
+mh_elvs_braided_rows | 22988 | 40928 | 335.5 | 0.1 | 100.0 | 0.6 | 5.2 | 81.3 | có | -272.9 | 8 | DAT
+mh_elvs_daisy_hair | 6721 | 6639 | 110.8 | 0.1 | 100.0 | 1.0 | 29.9 | 32.8 | có | -661.5 | 0 | LOAI: mép trán 32.8 mm
+mh_elvs_double_mh_braid | 8491 | 9866 | 89.7 | 0.1 | 100.0 | 1.0 | 2.9 | 100.8 | có | -542.8 | 0 | LOAI: đỉnh p50 2.9 mm
+mh_elvs_french_braid_variation | 6902 | 8152 | 109.5 | 0.1 | 100.0 | 1.0 | 14.3 | 88.3 | không | -570.0 | 2 | DAT
+mh_elvs_grump_hair | 9522 | 12332 | 126.8 | 0.1 | 100.0 | 0.9 | 24.4 | 87.3 | có | -217.9 | 0 | DAT
+mh_elvs_hazel_hair | 4891 | 4181 | 79.6 | 0.1 | 100.0 | 1.0 | 6.8 | 63.8 | có | -612.8 | 0 | DAT
+mh_elvs_inverted_curly_bob | 2340 | 2980 | 82.8 | 0.1 | 100.0 | 1.0 | 31.0 | 79.8 | có | -476.0 | 0 | DAT
+mh_elvs_island_princess_hair | 7234 | 8954 | 145.9 | 1.5 | 100.0 | -1.2 | 31.9 | 22.8 | không | -9410.1 | 0 | LOAI: mép trán 22.8 mm
+mh_elvs_katherine_hair | 5050 | 5041 | 73.7 | 0.1 | 100.0 | 1.0 | 12.3 | 125.3 | có | -378.8 | 2 | LOAI: mép trán 125.3 mm
+mh_elvs_keylth_hair | 3776 | 4334 | 61.5 | 0.1 | 100.0 | 0.9 | 10.0 | 85.8 | có | -595.9 | 0 | DAT
+mh_elvs_lady_hippy_hair | 4418 | 5020 | 73.8 | 0.1 | 100.0 | 1.0 | 12.6 | 93.3 | có | -679.8 | 0 | DAT
+mh_elvs_lara_hair | 17360 | 27816 | 272.4 | 1.1 | 100.0 | -4.2 | 4.8 | 80.8 | có | -8316.1 | 3 | LOAI: min -4.2 mm, đỉnh p50 4.8 mm
+mh_elvs_maxwell_hair | 1174 | 1468 | 24.0 | 0.1 | 100.0 | 1.0 | 1.5 | 72.8 | có | -210.2 | 0 | LOAI: đỉnh p50 1.5 mm
+mh_elvs_micky_afro | 1864 | 1675 | 63.4 | 0.2 | 99.9 | -0.5 | 21.2 | NaN | có | -298.3 | 3 | LOAI: mép trán NaN mm
+mh_elvs_reverse_french_braid_bun | 6174 | 7622 | 85.6 | 0.8 | 100.0 | 1.0 | NaN | 2.8 | không | -2046.5 | 22 | LOAI: đỉnh p50 NaN mm, mép trán 2.8 mm
+mh_elvs_short_daisy_hair | 3673 | 3571 | 71.2 | 0.1 | 100.0 | 1.0 | 10.3 | 50.8 | có | -296.6 | 0 | DAT
+mh_elvs_short_side_do | 70146 | 98660 | 1447.6 | 0.6 | 100.0 | 1.0 | 175.2 | 27.8 | không | -1307.5 | 24 | LOAI: mép trán 27.8 mm
+mh_elvs_that_80s_babe_hair | 5968 | 6004 | 98.2 | 0.1 | 100.0 | 1.0 | 10.3 | 87.8 | có | -516.8 | 0 | DAT
+mh_elvs_unkempt_french_braid | 6956 | 8200 | 108.6 | 0.1 | 100.0 | 1.0 | 14.4 | 88.8 | không | -576.1 | 1 | DAT
+mh_elvs_wavy_bob | 4914 | 4288 | 83.5 | 0.1 | 100.0 | 1.0 | 8.3 | 59.8 | có | -214.3 | 0 | DAT
+mh_elvs_witchy_lil_bob | 1679 | 1513 | 30.9 | 0.1 | 100.0 | 1.0 | 4.9 | 107.8 | có | -288.4 | 0 | LOAI: đỉnh p50 4.9 mm
+mh_faydaen_hair_1 | 647 | 836 | 13.3 | 0.1 | 100.0 | 1.0 | 5.6 | 56.3 | có | -272.8 | 0 | DAT
+mh_grinsegold_wig_bow_tie | 727 | 992 | 14.7 | 0.1 | 100.0 | 1.0 | 17.0 | 34.8 | không | -355.0 | 1 | LOAI: mép trán 34.8 mm
+mh_grinsegold_wig_bun_blonde_braids | 3794 | 5372 | 36.8 | 0.1 | 100.0 | 1.0 | 10.0 | 46.8 | không | -200.2 | 0 | DAT
+mh_learning_anime_hair | 49728 | 91392 | 678.3 | 0.1 | 100.0 | 0.6 | 28.0 | 35.3 | có | -256.0 | 5 | DAT
+mh_littleright_bobcut_hair | 1919 | 2692 | 30.7 | 0.1 | 100.0 | 1.0 | 11.1 | 104.8 | có | -230.7 | 0 | DAT
+mh_long01 | 3314 | 4108 | 54.6 | 0.1 | 100.0 | 1.0 | 6.3 | 69.8 | có | -746.8 | 0 | DAT
+mh_o4saken_chinesebob01 | 12547 | 10108 | 254.7 | 0.1 | 100.0 | -2.3 | 38.2 | 58.8 | có | -397.3 | 0 | LOAI: min -2.3 mm
+mh_o4saken_curly01 | 122901 | 120022 | 2493.2 | 0.5 | 100.0 | 1.0 | 166.4 | 14.3 | không | -2156.1 | 2 | LOAI: mép trán 14.3 mm, căn 2493 ms
+mh_o4saken_long01 | 15033 | 13268 | 396.7 | 0.1 | 100.0 | 1.0 | 45.5 | 58.8 | có | -503.8 | 0 | DAT
+mh_ponytail01 | 4049 | 5352 | 52.4 | 0.1 | 100.0 | 1.0 | 3.9 | 46.3 | có | -394.0 | 0 | LOAI: đỉnh p50 3.9 mm
+mh_punkduck_alpha7_curly | 7061 | 11304 | 112.9 | 0.6 | 100.0 | 1.0 | NaN | 2.8 | không | -2664.0 | 0 | LOAI: đỉnh p50 NaN mm, mép trán 2.8 mm
+mh_punkduck_alpha7_curly2 | 4068 | 6026 | 104.0 | 0.1 | 100.0 | 1.0 | 108.6 | 15.3 | không | -455.8 | 0 | LOAI: mép trán 15.3 mm
+mh_punkduck_alpha7_long | 2348 | 3888 | 51.0 | 0.1 | 100.0 | 0.9 | 22.3 | NaN | có | -734.4 | 0 | LOAI: mép trán NaN mm
+mh_punkduck_alpha7_long2 | 2586 | 3596 | 78.1 | 0.1 | 100.0 | 1.0 | 110.4 | 102.8 | có | -472.3 | 0 | DAT
+mh_rehmanpolanski_hair_bun_brown | 2756 | 4432 | 34.5 | 0.1 | 100.0 | 0.9 | 4.2 | 67.3 | có | -231.4 | 0 | LOAI: đỉnh p50 4.2 mm
+mh_short01 | 3177 | 3678 | 45.0 | 0.1 | 100.0 | 1.0 | 4.4 | 53.8 | có | -209.8 | 0 | LOAI: đỉnh p50 4.4 mm
+mh_short02 | 2061 | 3344 | 41.2 | 0.1 | 100.0 | 0.7 | 4.0 | 103.8 | có | -207.6 | 0 | LOAI: đỉnh p50 4.0 mm
+mh_short03 | 1071 | 1922 | 27.3 | 0.1 | 99.8 | -2.6 | 3.0 | 114.3 | không | -204.8 | 4 | LOAI: min -2.6 mm, đỉnh p50 3.0 mm, mép trán 114.3 mm
+mh_short04 | 991 | 1050 | 17.0 | 0.1 | 100.0 | 1.0 | 0.9 | 32.8 | có | -225.5 | 0 | LOAI: đỉnh p50 0.9 mm, mép trán 32.8 mm
+mh_sonntag78_blond_with_headband | 1486 | 2054 | 30.5 | 0.1 | 100.0 | 0.8 | 5.7 | 71.8 | có | -260.5 | 0 | DAT
+mh_sonntag78_junglebook_hair | 4966 | 8576 | 76.1 | 0.1 | 100.0 | 1.0 | 3.5 | 110.8 | có | -352.1 | 1 | LOAI: đỉnh p50 3.5 mm, mép trán 110.8 mm
+mh_toigo_blunt_bob | 1837 | 2858 | 33.5 | 0.1 | 100.0 | 1.0 | 4.6 | 44.8 | có | -266.2 | 1 | LOAI: đỉnh p50 4.6 mm
+mh_toigo_blunt_bob_with_bangs | 3113 | 4976 | 49.1 | 0.1 | 100.0 | 0.9 | 12.0 | 103.8 | có | -251.7 | 0 | DAT
+mh_toigo_curled_under_bob | 1517 | 2852 | 32.5 | 0.1 | 100.0 | 1.0 | 9.0 | 39.8 | có | -258.0 | 0 | DAT
+mh_toigo_curled_under_bob_with_bangs | 2806 | 4976 | 44.6 | 0.1 | 100.0 | 1.0 | 12.9 | 101.3 | có | -249.1 | 0 | DAT
+mh_toigo_inverted_bob | 1836 | 2856 | 31.3 | 0.1 | 100.0 | 1.0 | 1.8 | 51.3 | có | -288.6 | 0 | LOAI: đỉnh p50 1.8 mm
+mh_toigo_inverted_bob_with_bangs | 3031 | 4996 | 44.1 | 0.1 | 100.0 | 1.0 | 13.8 | 73.8 | có | -270.8 | 1 | DAT

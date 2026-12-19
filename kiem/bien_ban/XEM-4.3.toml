@@ -1,0 +1,173 @@
+id = "XEM-4.3"
+vong = 4
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot8/"
+chat_luong = "Như XEM-4.2: cùng một nguyên nhân gốc, cùng một cách sửa; nen.rs 3/3 qua."
+ly_do = "nen.rs qua 3/3: xem_4_3_nen.png lệch 0,0520 %, xem_4_3_nen_khong_bong.png 0,0590 %, xem_4_3_tiep_xuc.png 0,0000 % (đều ≤ 0,5 %); tắt sàn → 0 điểm lệch công thức CPU ACES + sRGB; bóng tiếp xúc: sàn sát mép tối hơn 7,9 % so với xa. Ảnh chuẩn không bị ghi đè (md5 trùng bản duyệt, xem XEM-4.2), ngưỡng 0,5 % giữ nguyên. kiem_xem_4_3 3 qua. Cổng XEM-4.3 nay gồm --test nen."
+lenh = [
+  "cargo test -p xuong-ve --offline --test nen -- --nocapture --test-threads=1",
+  "  test result: ok. 3 passed; 0 failed; 0 ignored",
+  "cargo test -p xuong-ve --offline --test kiem_xem_4_3 → ok. 3 passed",
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = [
+  "Lệch từng ảnh: xem_4_3_nen 0,0520 %, xem_4_3_nen_khong_bong 0,0590 %, xem_4_3_tiep_xuc 0,0000 %.",
+]
+
+[so_do]
+lech_nen = "0,0520 %"
+lech_nen_khong_bong = "0,0590 %"
+lech_tiep_xuc = "0,0000 %"
+
+[vong_3]
+id = "XEM-4.3"
+vong = 3
+ket_luan = "truot"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 7 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot7_anh.rs (3 test). Ảnh hiệu/biến thể: kiem/anh_moi/kiem_dot7/
+
+"""
+chat_luong = """
+Bộ vẽ tốt (lệch 0,02–0,06 % khi cảnh dùng vật liệu thật); cảnh giả/test ảnh chuẩn bị lệch do ghim vật liệu.
+
+"""
+ly_do = """
+NGUYÊN NHÂN lệch ảnh chuẩn 4 ảnh (xem_4_2_bong 3,466 %, xem_4_2_bong_tren 2,814 %, xem_4_3_nen 3,393 %, xem_4_3_nen_khong_bong 3,429 % > 0,5 %) KHÔNG phải do sửa lỗi hay hồi quy của BỘ VẼ, mà do CẢNH GIẢ đổi: crates/xuong-ve/src/gia_ung_dung.rs (sửa 2026-12-11 23:49) thêm vl_kiem_cu() ghim mọi vật liệu của UngDungGia về VatLieu::Don(màu gốc) để giữ ảnh chuẩn cũ XEM-1.4/6.2 (đường don.wgsl). Cảnh của bong.rs/nen.rs (UngDungGia + NEN_MOI) trước đó vẽ vật liệu THẬT (Da có tán xạ [0,9; 0,3; 0,2], Tóc, Vải, Mắt) nên ảnh chuẩn đã duyệt (chụp 17:33) có cầu da ngả hồng/viền đỏ, tóc nâu sẫm có chuyển sắc, vải tím nhạt. Nay cùng test vẽ Don → cầu trắng kem, tóc/vải nhạt phẳng.
+Bằng chứng: (1) bản đồ lệch theo ô 8×5: 100 % điểm lệch nằm ở 3×3 ô giữa (cầu da, tóc, vải), 0 % ở ống Don bên trái, nền, sàn, bóng; ảnh hiệu kiem/anh_moi/kiem_dot7/hieu_xem_4_2_bong.png. (2) Tắt/bật từng yếu tố qua API: đổi nền cũ/mới, trên 0,35 vs 0,36, tắt sàn: lệch đổi bậy (52–61 %) hoặc không cải thiện (3,51 %) → không phải nền/sàn. (3) THAY vật liệu thật của luoi_gia() vào đúng cảnh: lệch còn 0,042 %, 0,022 %, 0,052 %, 0,059 % (≤ 0,5 %) cho cả 4 ảnh (ảnh: kiem/anh_moi/kiem_dot7/that_*.png) — phần dư 0,02–0,06 % là các sửa gom thật (anisotropy 16, mặt sau da, ACES kẹp…): hợp lệ. KẾT LUẬN: ảnh chuẩn cũ vẫn ĐÚNG và bộ vẽ không hồi quy; lỗi nằm ở cảnh giả — test bong.rs/nen.rs (so_chuan) đang đỏ vì dùng UngDungGia đã ghim Don. KHÔNG cần người dùng duyệt lại ảnh. Ảnh hiện tại ghi vào cho_duyet/xem_4_2_bong_v2.png, xem_4_2_bong_tren_v2.png, xem_4_3_nen_v2.png, xem_4_3_nen_khong_bong_v2.png là bản vật liệu Don (cầu trắng kem, tóc/vải nhạt phẳng, nền/sàn/bóng đổ y như cũ): ĐỪNG duyệt làm ảnh chuẩn (kém hơn bản cũ). Cổng xem.toml chỉ chạy kiem_xem_4_2/4_3 (không gồm bong.rs/nen.rs có so_chuan) nên cổng vẫn ĐẠT dù test crate đỏ.
+
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test bong bong_duoi -- --nocapture  → xem_4_2_bong.png: lệch 3.466 % > 0,5 %",
+  "cargo test -p xuong-ve --offline --test kiem_dot7_anh -- --nocapture --test-threads=1",
+  "  test result: ok. 3 passed (bảng lệch theo ô + vật liệu thật: 0.042 / 0.022 / 0.052 / 0.059 %)",
+]
+loi_chan = [
+  "Test tác giả bong.rs::bong_duoi_khoi_cau_toi_hon_40_phan_tram và nen.rs::bong_tiep_xuc_va_anh_nen_tat_dinh đỏ (xem loi).",
+]
+loi_khong_chan = []
+ghi_chu = [
+  "Xác nhận ảnh chuẩn lệch 0 %: xem_3_3_da, xem_5_2_toc, xem_5_4_mat, xem_4_3_tiep_xuc (cổng XEM-3.3/5.2/5.4 ĐẠT, tiếp xúc: tấm phẳng không dùng UngDungGia).",
+]
+
+[vong_3.so_do]
+lech_hien_tai = """
+3.466 / 2.814 / 3.393 / 3.429 %
+
+"""
+lech_vat_lieu_that = """
+0.042 / 0.022 / 0.052 / 0.059 %
+
+"""
+nguyen_nhan = """
+UngDungGia ghim Don (vl_kiem_cu), không phải bộ vẽ
+
+"""
+
+[[vong_3.loi]]
+muc = """
+vua
+
+"""
+file = """
+crates/xuong-ve/src/gia_ung_dung.rs:100-110 (vl_kiem_cu) + :143 (vat_lieu: vl_kiem_cu(&vl))
+
+"""
+mo_ta = """
+UngDungGia ghim vật liệu về Don cho mọi người dùng, kể cả bong.rs/nen.rs (4 ảnh chuẩn XEM-4.2/4.3 cần vật liệu thật) → 4 test so ảnh chuẩn đỏ (3,4 % > 0,5 %). Sửa: cho UngDungGia một cờ/tham số vật liệu (cũ/thật) — XEM-1.4/6.2 dùng cờ cũ, bong.rs/nen.rs dùng cờ thật — rồi chạy lại: kỳ vọng ≈ 0,02–0,06 % (đã đo).
+
+"""
+tai_hien = """
+cargo test -p xuong-ve --offline --test bong --test nen   hoặc   cargo test -p xuong-ve --offline --test kiem_dot7_anh -- --nocapture
+
+"""
+
+[[vong_3.loi]]
+muc = """
+nhe
+
+"""
+file = """
+kiem/cong/xem.toml (XEM-4.2, XEM-4.3)
+
+"""
+mo_ta = """
+Cổng chỉ chạy --test kiem_xem_4_2 / kiem_xem_4_3, không chạy bong.rs / nen.rs nơi so_chuan thật sự nằm → cổng ĐẠT dù tiêu chuẩn 'ảnh chuẩn ≤ 0,5 %' đang đỏ. Nên thêm --test bong --test nen vào lệnh cổng.
+
+"""
+tai_hien = """
+cargo test -p xuong-ve --offline --test bong
+
+"""
+
+[vong_2]
+id = "XEM-4.3"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = """
+agent kiểm độc lập đợt 6 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot6_ve_{a,b,c}.rs, xuong-app/tests/kiem_dot6_app.rs, xuong-bang/tests/kiem_dot6_bang.rs. Ảnh/log: kiem/anh_moi/kiem_dot6/.
+
+"""
+chat_luong = """
+Khá. Chọn đường bằng biến thể enum, không so giá trị.
+
+"""
+ly_do = """
+Không còn so sánh giá trị Nen: grep src (ve/app/xem) không có '== Nen/NEN' hay 'Nen::default()' ngoài test/cfg(test) và impl Default. DaiMau(đúng giá trị TROI_CU) đi đường MỚI: so với TroiCu lệch 16090 điểm (83,8 %) khi san=true; NEN_APP ≡ DaiMau tương ứng (0 lệch); san bật/tắt lệch 7030 điểm. 4 ảnh chuẩn cũ trùng byte: kiem_xem_1_4 'ok. 4 passed'. Đánh giá Nen::default()=TroiCu: không còn là công tắc ngầm kiểu so sánh, nhưng vẫn là mặc định âm thầm — mọi Canh::default()/..Default::default() (kể cả test mới) rơi vào đường cũ, không sàn đặc/bóng. NHẸ; nên đổi default sang NEN_APP khi các test cũ đã ghim NEN_KIEM_CU tường minh.
+
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_dot6_ve_a nen_chon",
+  "cargo test -p xuong-ve --offline --test kiem_xem_1_4",
+  "  test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.61s",
+]
+ghi_chu = "Vòng cũ giữ trong [vong_1] trở xuống. Cổng đợt 6: xem 28/32 đạt, gd 18/27 đạt."
+
+[vong_2.so_do]
+troi_cu_vs_dai_mau_cung_gia_tri_diem_lech = 16090
+anh_chuan_cu_lech = 0
+
+[[vong_2.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/vat_lieu.rs:178 (impl Default for Nen)"
+mo_ta = """
+Nen::default() = TroiCu: Canh::default() âm thầm chọn đường nền cũ (không sàn đặc, không bóng tiếp xúc).
+
+"""
+tai_hien = "grep -rn 'Default::default()' crates/*/tests | grep Canh"
+
+[vong_1]
+id = "XEM-4.3"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Test của tôi: crates/xuong-ve/tests/kiem_xem_4_3.rs (3 test, ~150 dòng) + kiem_chung/mod.rs."
+chat_luong = "Khá. nen.rs 156 dòng, tiep_xuc.rs 111 dòng, shader riêng. Có 1 lỗi vừa về TÍCH HỢP (Nen::default() đi đường cũ, bên dưới)."
+ly_do = """
+Đạt: (a) nền dải màu KHÔNG có vật nào vẫn vẽ; đầu dải trên [217,174,80] (CPU [217,174,79]), đầu dưới [49,80,188] (CPU [45,79,188]), kênh R đơn điệu giảm theo cột, bậc nhảy ≤ 6; nền NaN/âm/∞ → đen, không NaN; nền đồng nhất theo hàng. (b) sàn bật/tắt khác nhau 131 007 điểm (ảnh 480×360); hộp NaN + sàn bật ≡ tắt sàn (0 điểm lệch, không panic); sàn hiện dù 0 vật. (c) bóng tiếp xúc: cầu chạm sàn tối nhất 0,946 so với điểm xa cùng pha vạch (tối 5,4 %), cầu lơ lửng 0,5 m (> CAO_TIEP 0,2 m) tỉ số 1,001 (không bóng) — đúng thiết kế. (d) khung_tiep_xuc: dời hộp 1–44 mm (39 ca) → 0 ca lẻ ô; hộp đảo/±∞ → None; hộp 1e4 → ô hữu hạn; hộp suy biến → ma trận hữu hạn.
+Tiêu chí 'tắt sàn → 0 điểm sàn' do tác giả chấm (nen.rs test); ca hộp NaN của tôi bổ sung.
+Chưa chấm phần 'so ảnh chuẩn ≤ x %': ảnh chuẩn của mục này CHƯA được người dùng duyệt (ứng viên ở kiem/anh_moi/cho_duyet/). Ảnh ứng viên xem_4_3_nen.png / tiep_xuc.png / nen_khong_bong.png: nền dải mượt, sàn có vạch mờ, bóng tiếp xúc mềm quanh chân tấm; không lỗi nhìn thấy (vạch sàn nhạt nhưng thấy được).
+
+"""
+lenh = [
+  "cargo test --offline -p xuong-ve --test kiem_xem_4_3 -- --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s",
+]
+ghi_chu = """
+- Hằng NEN_KIEM_CU / NEN_MOI: cảnh có nen == Nen::default() đi đường cũ (không sàn đặc, không bóng tiếp xúc) — xem lỗi vừa.
+
+"""
+
+[vong_1.so_do]
+nen_dai_mau_dau_dai = "trên [217,174,80], dưới [49,80,188]"
+bong_tiep_xuc_toi = "5,4 % (chạm sàn); 0 % (lơ lửng 0,5 m)"
+san_bat_tat_diem_lech = 131007
+
+[[vong_1.loi]]
+muc = "vua"
+file = "crates/xuong-ve/src/nen.rs:21 (NEN_KIEM_CU) + vat_lieu.rs (Nen::default) + xuong-app/src/canh.rs:51"
+mo_ta = "Nen::default() == NEN_KIEM_CU được dùng làm 'công tắc ngầm' chọn đường vẽ nền CŨ. xuong-app dựng Canh với Nen::default() nên mặc định KHÔNG BAO GIỜ thấy nền/sàn mới (ACES, sàn đặc, bóng tiếp xúc) dù đã có đèn; muốn có phải truyền Nen khác (NEN_MOI). Người dùng đổi nền sang đúng giá trị đó cũng bị rơi về đường cũ. Nên dùng cờ tường minh (vd Canh.kieu_nen) thay vì so bằng giá trị."
+tai_hien = "cargo test --offline -p xuong-ve --test kiem_xem_4_3 → so với app: grep -n 'Nen::default' crates/xuong-app/src/canh.rs; ve_ngoai(cảnh có đèn + Nen::default() + san=true) không có sàn đặc/bóng tiếp xúc"

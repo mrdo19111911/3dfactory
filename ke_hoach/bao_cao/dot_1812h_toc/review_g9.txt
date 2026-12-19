@@ -1,0 +1,115 @@
+REVIEW lượt mã 1812h: G-9 (chồng theo mắt + chiếu xuyên tâm), P-4 (mức nền chân tóc), G-6 (làm sắc alpha)
+Ngày 2026-12-19. Chỉ đọc mã, không chạy cargo. Bản trước lấy từ giao_dien_sao_luu_2026-12-15/{g9_loi,g9_app,g6_lam_sac}.
+
+KẾT LUẬN CHUNG: không thấy lỗi NẶNG (sai kết quả, panic, hỏng bản giao).
+- Công thức chép đúng bản thử: so từng dòng xuyen_tam.rs với tests/om_dau/xuyen_tam.rs (bản thử vẫn còn đầy đủ). Chỉ khác ba chỗ: Default đổi sang 3°/8° theo hợp đồng, phần dò tia tách thành co_a/co_b (tương đương bản thử), và thêm chia luồng.
+- Tính trùng từng bit được giữ.
+- Có 3 điểm VỪA (hiệu năng, khoá bộ nhớ đệm, thiếu test) và vài điểm NHẸ.
+
+==================== VỪA ====================
+
+V1. HIỆU NĂNG: phía da dò tia MỘT luồng mỗi lần dựng lại bảng
+  Chỗ: crates/xuong-toc/src/can_dau_mau.rs:59 (`KcLuong::tu(da)`); KcHop không cài song_song().
+  Tình huống: kéo thanh thân hoặc hạ tay khi đang đội tóc danh mục. Mỗi lần tầng Tóc tính lại, van_hinh đổi nên bảng dựng lại.
+    Phần dò tia trên da cả thân chạy tuần tự (khoảng 7.320 nút × nhiều bước hỏi KcHop).
+    Mỗi khung kéo thanh cộng thêm khoảng 94 ms trở lên, ngoài phần ma trận và KcHop vốn đã có.
+  Sửa ít mã nhất (1 dòng, chỉ một nơi gọi): đổi chữ ký thành
+    `bang_dau_mau(.., da: &(dyn TruongKc + Sync), ..)` và gọi `KcLuong::Nhieu(da)`.
+    Nơi gọi trong app (toc_xuyen_tam.rs:119) truyền `kc: &KcHop`, ép kiểu tự động. Test lõi truyền &KcHop nên không phải sửa.
+    Kết quả vẫn trùng từng bit, vì `song` tính từng nút độc lập rồi ghép khối theo thứ tự.
+  Rủi ro: lệch chữ ký so với hợp đồng (`da: &dyn TruongKc`), cần ghi lại vào hợp đồng.
+  KHÔNG nên sửa bằng cách cho KcHop trả `song_song() = Some(self)`:
+    xuong-pbd/src/va_cham_vai.rs:104 đọc song_song() để chuyển va chạm vải sang đa luồng.
+    Mọi mô phỏng vải hoặc tóc đang đưa KcHop vào sẽ đổi đường đi, có thể đổi ảnh chuẩn.
+
+V2. HIỆU NĂNG: phần làm trơn tốn hơn cần thiết (NGHI về độ lớn, chưa đo)
+  Chỗ: xuyen_tam.rs:126-147 và 185-193.
+  Mỗi nút quét (2k+1) hàng × đủ 120 kinh độ:
+    σ 8°: 17 × 120 = 2.040 phép; σ 12°: 25 × 120 = 3.000 phép.
+    Với 7.320 nút, mỗi lượt khoảng 15–22 triệu tích vô hướng cộng exp. Tức khoảng 30–40 % của O(N²), chưa tới N² đầy đủ.
+  Đang có 4 lượt: ra σ8, (de_tho, tin) σ8, rong σ12, trong σ8.
+    Tổng khoảng 67 triệu phép. Chia 8 luồng có thể vẫn tốn vài chục ms.
+  Cách giảm, nếu cần:
+    (a) Gộp lượt `ra` với lượt (de_tho, tin) vì cùng σ, cùng trọng số g. Khi sigma_tho > 0, de_tho bị bỏ, chỉ còn dùng tin. Bỏ được 1/4 khối việc mà không đổi bit.
+    (b) Chỉ quét các kinh độ nằm trong chỏm 3σ (|Δφ| ≤ 3σ / sin θ). Nhanh hơn 3–5 lần ở xích đạo và cũng không đổi bit, vì các nút bị bỏ vốn đã bị `continue`.
+  Không gấp nếu đo thấy tổng thời gian dựng bảng ≤ 100 ms.
+
+V3. KHOÁ BỘ NHỚ ĐỆM BẢNG chưa chứa mọi đầu vào (NGHI, chưa dựng được ca thật)
+  Chỗ: crates/xuong-app/src/ghep/toc_xuyen_tam.rs:50-59 và 111.
+  Khoá hiện có: (băm đỉnh + số tam giác, đường đầu mẫu, bit Δy).
+  Nhưng bảng còn phụ thuộc vào ma trận m và tâm O. Cả hai suy từ hop_dau(nv), mà hop_dau đọc trọng số da (Head ≥ 0,5) và khung xương. Cả hai thứ này đều không nằm trong van_hinh.
+  Tình huống: cùng đỉnh nhưng trọng số da khác, ví dụ TuyChonDung::so_xuong_moi_dinh cắt bớt xương mỗi đỉnh. Khi đó hộp đầu và m đổi, nhưng bảng cũ vẫn bị dùng lại với tâm O cũ.
+    Hiện so_xuong_moi_dinh cố định theo nguồn, và đổi nguồn thì tạo KhoTocThat mới, nên chưa thấy đường nào gây sai thật.
+  Sửa rẻ và chắc: thêm bit của m (16 số) vào khoá. m đằng nào cũng tính trước khi tra bảng (dòng 90). Khi đó khoá phủ được cả hộp đầu, đầu mẫu lẫn da.
+  Phụ: van_hinh băm SipHash toàn bộ đỉnh mỗi lần gọi dung, cỡ dưới 1 ms. Không đáng lo.
+
+V4. TEST THIẾU (theo đúng điều hợp đồng đòi)
+  a) Bộ test thường (không #[ignore]) không có bài nào kiểm bộ nhớ đệm DatXuyenTam. Cụ thể:
+     - đổi dáng nhân vật thì so_lan_dung_bang phải tăng;
+     - cùng nhân vật đổi kiểu thì không tăng;
+     - thiếu tệp .moc.toml thì Δy = 0 và không panic.
+     Hiện chỉ có that_antonia_g9 (#[ignore], dữ liệu thật) kiểm "dùng lại". Bài này không kiểm "phải dựng lại khi nhân vật đổi".
+     Đề xuất: viết bài dùng nhan_vat_a() và một đầu mẫu elip ghi ra thư mục tạm (GLB hoặc qua dau_mau_cua). Nếu khó tạo GLB thì kiểm thẳng DatXuyenTam::dat với LuoiToc giả.
+  b) Các cổng dữ liệu thật G-9 (b) đến (f) chưa có bài nào chạy trên mã SẢN PHẨM:
+     lệch da đầu trung vị ≤ 1 / p90 ≤ 2 mm, Lip < 1, số tam giác lật không tăng, đẩy loại (a) ≤ một nửa G-5b, thước lộ da, thời gian áp ≤ 30 ms.
+     Số liệu hiện có đo bằng bản thử om_dau. Lưu ý Default của bản thử là 2°/4°, khác sản phẩm 3°/8°.
+     toc_g9.rs chỉ kiểm Δy, việc dùng lại bảng và 2 kiểu cũ.
+     Đề xuất: cho tests/om_dau/xuyen_tam.rs re-export xuong_toc::xuyen_tam, rồi chạy lại do67 / do_ho_fit với ThamSoXt::default().
+  c) G-6 thiếu test (b) "ảnh xuất của kiểu danh mục trùng byte trước / sau" và (c) #[ignore] "chỉ số lấm tấm giảm ≥ một nửa".
+     Về mặt mã thì (b) đúng: nhuom() đọc self.anh, lam_sac không sửa anh. Nhưng chưa có bài kiểm chứng.
+  d) Bài trùng bit lõi (dau_mau_trung_da_thi_trung_bit_dat_theo_dau_mau) có so to_bits, nhưng chỉ với Δy = 0.
+     Chưa có bài cho Δy ≠ 0, ví dụ: da = đầu mẫu dời dy thì xt.so_dinh == 0 và tóc = dat_theo_dau_mau + dy từng bit.
+
+==================== NHẸ ====================
+
+N1. Dòng nhật ký G-6 thiếu <id>. Hợp đồng ghi "làm sắc alpha ảnh tóc <id>: W×H, T ms"; mã chỉ ghi kích thước và thời gian (lam_sac.rs:27).
+    canh.rs không biết id. Có thể thêm trường id vào AnhToc, hoặc chấp nhận và sửa câu trong hợp đồng.
+    Tần suất ghi đã đúng: một lần mỗi Arc ảnh (dat_anh_toc so Arc::as_ptr), không lặp mỗi khung, không lặp khi dựng lại tóc.
+    Chỉ chạy lại khi kiểu bị đẩy khỏi bộ nhớ (NHO_TOI_DA = 3) rồi đọc lại.
+
+N2. Bài cau_sang_elip (xuong-toc/tests/xuyen_tam.rs:74) chọn "đỉnh xa" theo |a| − 0,09 ≥ xa. Còn mã dùng h = r − r̄_A, với r̄_A là bán kính dò tia đã làm trơn.
+    tia dừng khi |d| < 1e-4 nên r̄_A có thể lớn hơn 0,09 tới 0,1 mm.
+    Đỉnh nằm trong dải [80; 80,1] mm sẽ có w khoảng 1e-5, khác 0, và bài sẽ báo "đỉnh xa bị dời".
+    Hiện bài qua, có thể vì mặt đa giác nằm trong mặt cầu nên r̄_A ≤ 0,09. Dễ vỡ khi đổi lưới thử. Nên lấy ngưỡng theo b.tra(h).0.
+
+N3. y_mat tính trung bình trên tam giác đã làm phẳng: mỗi đỉnh đếm theo số tam giác chứa nó, không phải "trung bình các đỉnh".
+    Cách này khớp bản thử om_dau/do_f.rs:32 và khớp số Δy 15,32 đã đo, nên KHÔNG phải lỗi. Chỉ ghi để không ai "sửa" lệch đi.
+    y_mat chỉ kiểm chỉ số < số đỉnh, không kiểm số đỉnh thân == số đỉnh của PhanMat (tầng GanDa có kiểm uv.len() == n).
+    Topology thân hiện cố định (MayHinhNguoi::tam không đổi theo thanh) nên chưa có ca sai.
+
+N4. Bảng chỉ nhớ MỘT mục. Nếu sau này có nhiều họ đầu mẫu, đổi qua lại giữa hai họ sẽ dựng lại bảng mỗi lần. Hiện chỉ có một họ (MakeHuman).
+
+N5. Thiếu tệp .moc.toml: lỗi đọc ghi một lần (mat_mau nhớ None). Mỗi lần đặt ghi thêm một dòng "Δy = 0 (thiếu mốc …)", đúng chữ hợp đồng ("mỗi lần đặt").
+    Thêm tệp lúc app đang chạy thì phải mở lại app mới nhận.
+
+N6. KhoTocThat::dung vẫn tính ma_tran_dau_mau (ICP) và KcHop::moi cả thân MỖI lần, kể cả khi bảng được dùng lại. Chi phí này có từ trước G-9.
+    Nếu cần nhanh hơn: nhớ (m, KcHop) theo van_hinh đã có sẵn. Không phải lỗi.
+
+==================== ĐÃ SOI, KHÔNG THẤY LỖI ====================
+- Trùng từng bit:
+  - 2 kiểu cũ: nhánh None → can_vao_than, không đổi.
+  - Kiểu sinh và kho giả: dat_dinh_mat, nang_mac_dinh_mm mặc định là no-op / 0; không có lớp bọc KhoToc nào làm mất hai hàm này.
+  - App dựng trong test: bảng chan_toc rỗng, nền = 0.
+  - toc_vai.rs `0.0 + thanh` bằng thanh ở mọi giá trị, trừ thanh = −0,0 thành +0,0. Vô hại: nang_toc thoát sớm khi mm == 0, toc_song so bằng `!=`.
+  - dat_xuyen_tam với dy == 0 và mọi dv == 0 là đúng dãy phép tính của dat_theo_dau_mau (ap_ma_tran → day_va_do); ap() bỏ qua dv == 0, kể cả −0.
+- Tất định khi chia luồng: song() tính từng nút trọn trong một luồng, thứ tự cộng trong nút cố định, ghép theo chỉ số khối.
+  tia_luoi Mot và Nhieu cho cùng giá trị. KcHop thuần, không có bộ nhớ đệm trong. Bài bang_khong_phu_thuoc_so_luong so to_bits cả bảng lẫn doi().
+- Toán:
+  - Tâm O, điều kiện hợp lệ (cả hai tia trúng, |δ| ≤ 25 mm, −ĥ.y < 0,85), lượt σ12 rồi lọc 5 mm rồi σ8, độ tin c, trọng số w (gần/xa, y tắt, c, min(1, r/r̄_A)) đều khớp hợp đồng.
+  - Ở cực: hàng 0 mọi nút cùng hướng (0, 1, 0) nên giá trị trùng nhau; i0 ≤ n − 1.
+  - Đường nối 0°/360°: j1 = (j0+1) % m. Kể cả khi rem_euclid trả đúng 2π, j0 = 0 và tj = 0, vẫn đúng.
+  - Đỉnh trùng O: r ≤ 1e-6 thì trả 0. r̄_A = 0 không gây chia 0 (chỉ chia khi r < r̄_A).
+  - NaN: r là NaN thì trả 0. tron(NaN) = 0. Không hữu hạn thì bỏ qua. Sau cùng dung kiểm lại đỉnh hữu hạn.
+- Mức nền P-4:
+  - tong đi vào nang_toc và du_lieu.toc_nang_mm; tóc đung đưa (ung_dung_toc_song.rs:126) đọc đúng số này.
+  - Không chỗ nào khác trong app dùng du_an.toc_nang_mm để dời tóc. Chỉ có hiển thị thanh (ung_dung_xem), lệnh, và nhớ thanh theo kiểu (toc_theo_kieu).
+  - Đổi kiểu: ung_dung_lenh làm bẩn Toc, tinh đọc nang_mac_dinh_mm(id mới).
+  - chan_toc đi qua kênh (gui_tep: clone_from cả BangTocTep, có chan_toc). XUONG_TOC_TEP=0 thì không đọc bảng.
+  - Mục sai bị bỏ riêng; tệp hỏng cho bảng rỗng + 1 lỗi; thiếu tệp cho 1 dòng nhật ký.
+- G-6:
+  - Bảng tra đúng: a'·255 = 8i − 586,5, tính bằng số nguyên gấp đôi rồi làm tròn nửa lên. Kiểm i = 0, 74, 89, 105, 255.
+  - Cờ chỉ bật ở nhánh danh mục (Arc vừa tạo, get_mut thành công). anh_tu_tep và anh_soi để false.
+  - Tệp xuất không đổi vì nhuom() đọc self.anh.
+- Luật dự án:
+  - Mọi tệp ≤ 300 dòng (canh.rs đúng 300, sát trần). Hàm ≤ 100 dòng.
+  - Không vá theo tên kiểu. Có dòng nhật ký cho từng bước mới.

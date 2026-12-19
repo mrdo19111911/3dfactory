@@ -1,0 +1,18 @@
+id = "DA-3.9"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-do-da --no-fail-fast  (chạy từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-do-da --test kiem_da_3_dot2 -- --nocapture"
+
+[so_do]
+test_kiem_doc_lap = "test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.35s (kiem_da_3_dot2.rs)"
+tep_kiem = "tests/kiem_dot2/lat_gian_nep.rs"
+vang_tat = "30 nhóm: tỉ lệ diện tích, tỉ lệ 3 cạnh, mặt nạ giãn/bẹp, số đếm, canh_min/max trùng; lệch tương đối lớn nhất 0"
+giai_tich = "co đều x s: tỉ lệ diện tích s^2, cạnh s (1e-9); s^2 = 2,000001 -> mọi tam giác giãn, 1,999999 -> 0; 0,499999 -> mọi tam giác bẹp, 0,500001 -> 0; đúng 2 và đúng 0,5: không đếm (so ngặt)"
+bat_bien = "chuyển cứng: 0 giãn/bẹp, tỉ lệ 1; tam giác nghỉ diện tích 0 -> giãn (như Python), không panic"
+file = "gian.rs 100 dòng, hàm dài nhất 12 dòng"
+
+ly_do = "Trùng đáp án đến độ chính xác máy; giải tích đúng. Luật: file < 300 dòng, hàm < 100 dòng, không unsafe, không todo!/unimplemented! trong phần mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+]

@@ -1,0 +1,66 @@
+id = "XEM-5.2"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = """
+agent kiểm độc lập đợt 6 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot6_ve_{a,b,c}.rs, xuong-app/tests/kiem_dot6_app.rs, xuong-bang/tests/kiem_dot6_bang.rs. Ảnh/log: kiem/anh_moi/kiem_dot6/.
+"""
+chat_luong = """
+Khá.
+"""
+ly_do = """
+Alpha-to-coverage khi thu nhỏ: tóc thẻ sọc alpha 50 % ở 48/32/24/16/8/5 px → độ phủ (so tóc đặc) = 0,499 ở mọi cỡ (ổn định, không vụn); 64 px (không thu nhỏ) 0,749 ở giá trị mã hoá là bình thường. Ảnh nạp muộn: kiem_dot6_ve_b::anh_nap_muon_doi_bo_nap_lai — nạp muộn, đổi liên tiếp 2 khung, bỏ rồi nạp lại đều đúng ngay khung kế (đỏ→lục→xanh→đỏ→lục), id đã bỏ ≡ không ảnh, không panic; anh_nap_muon (tác giả) ok. Ảnh xem_5_2_toc_v2.png: mép dưới mịn, hết răng cưa/cung mờ so với bản cũ. Còn vài chấm sáng lẻ trên mặt nắp tóc.
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_dot6_ve_a toc_thu_nho",
+  "cargo test -p xuong-ve --offline --test kiem_dot6_ve_b anh_nap",
+  "  test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.66s",
+  "cargo test -p xuong-ve --offline --test anh_nap_muon",
+  "  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s",
+]
+ghi_chu = "Vòng cũ giữ trong [vong_1] trở xuống. Cổng đợt 6: xem 28/32 đạt, gd 18/27 đạt."
+
+[so_do]
+do_phu_48_den_5px=0.499
+anh_nap_muon_doi_bo_nap_lai="đúng ngay khung kế"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/chung.wgsl:141 (ra_man_a) + MSAA resolve"
+mo_ta = """
+Shader mã hoá sRGB trước khi MSAA resolve (đích Unorm) nên độ phủ 50 % ra 124/248 thay vì ~186: tóc mảnh và mọi mép MSAA tối hơn đúng. Nhẹ, thuộc đường vẽ chung.
+"""
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_dot6_ve_a toc_thu_nho -- --nocapture"
+
+[vong_1]
+id = "XEM-5.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Test của tôi: crates/xuong-ve/tests/kiem_xem_5_2.rs (3 test, ~175 dòng), tests/kiem_nhom_anh_vl.rs (dùng chung nhom_anh_vl, 2 test) + kiem_chung/mod.rs."
+chat_luong = "Khá. toc_the.rs 54 dòng, toc.wgsl 68 dòng; chọn alpha-to-coverage thay cho sắp thứ tự (lý do ghi rõ trong doc) nên không phụ thuộc thứ tự vẽ."
+ly_do = """
+Đạt: (a) cắt alpha đúng tỉ lệ: ảnh alpha nửa đặc/nửa trong suốt còn 50,7 % điểm (kỳ vọng 50 ± 4); alpha toàn 255 ≡ không ảnh (0 lệch); alpha toàn 0 → biến mất hoàn toàn (0 điểm); ảnh 1×1 (alpha 128) và 3×5 không panic; mặt sau vẫn thấy thẻ (≥ 80 % số điểm so với mặt trước, đèn phía máy). (b) thông số xấu (màu NaN/âm, nhám NaN/0/9, lệch bóng ±∞/NaN/50) ≡ bản làm sạch (0 lệch). (c) KHÔNG phụ thuộc thứ tự vẽ: hai thẻ chồng nhau đảo thứ tự → 0 điểm lệch; cầu đục phía trước che thẻ (độ sâu đúng), thẻ phía trước che cầu. (d) lưới không uv + ảnh alpha, uv sai độ dài → không panic.
+Dùng chung nhom_anh_vl (tests/kiem_nhom_anh_vl.rs, 2 test ok): nhóm 1 THEO VỊ TRÍ không bị nhầm khi ẩn/hiện vật (vải trái đỏ/phải xanh; ẩn vật 0 → vật 1 vẫn xanh; hiện lại ≡ ảnh cũ; đổi vật 0 sang tóc rồi về ≡ ảnh cũ) — OK. Ảnh nạp muộn: XÁC NHẬN không được dùng ở vải/tóc/mắt (nhẹ, đã công bố).
+Tiêu chí 'xoay 360° không nhấp nháy (36 ảnh, kề ≤ 3 %)' và 'ảnh chuẩn ≤ 1 %': tác giả có test xoay 360 (vl_toc.rs); phần so ảnh chuẩn CHƯA chấm — chờ duyệt (ảnh ứng viên cho_duyet/xem_5_2_toc.png).
+Nhận xét ảnh ứng viên: mép dưới của mớ tóc bị răng cưa/sọc dọc rất rõ (sợi mảnh ≪ 1 px thành vệt thưa), và có vài cung mờ rất nhạt dưới chân tóc (vòng mảnh tách rời); phần thân tóc ổn. Có thể chấp nhận cho 'tóc thẻ' nhưng người duyệt nên nhìn mép dưới.
+"""
+lenh = [
+  "cargo test --offline -p xuong-ve --test kiem_xem_5_2 --test kiem_nhom_anh_vl -- --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  kiem_xem_5_2: test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.24s",
+  "  kiem_nhom_anh_vl: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.14s",
+]
+ghi_chu = """
+- Tệp ảnh nhỏ: kiem/anh_moi/kiem_dot5/nhom_hai_vai.png (hai vải đỏ/xanh).
+"""
+
+[vong_1.so_do]
+alpha_nua_nua = "50,7 %"
+dao_thu_tu_hai_the = "0 điểm lệch"
+nap_muon_toc = "1764 điểm lệch bản nạp ngay (không dùng ảnh)"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/ve_vl.rs (khoá nhóm 1) + nhom_anh_vl.rs"
+mo_ta = "Ảnh nạp sau khi nhóm đã dựng cùng id không được dùng (cho cả tóc thẻ, vải, mắt, da). Xem XEM-3.3."
+tai_hien = "cargo test --offline -p xuong-ve --test kiem_nhom_anh_vl -- --nocapture"

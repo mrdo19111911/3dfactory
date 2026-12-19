@@ -1,0 +1,37 @@
+id = "DA-1.4"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = "cargo test -p xuong-da --no-fail-fast  (từ D:\\single-person-v4\\xuong)"
+lenh_them = "(cùng lệnh trên)"
+
+[ket_qua_nguyen_van]
+cor_tam_rs = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s"
+da_cu_rs = "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.07s"
+dqs_rs = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+khung_rs = "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s"
+kiem_da_1_1_rs = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+kiem_da_1_dot2_rs = "test result: ok. 11 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 40.58s"
+lbs_rs = "test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.38s"
+song_song_rs = "test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.64s"
+
+[so_do]
+test_kiem_da_1_dot2_t14 = "t14_truc_va_cung, t14_tat_dinh_va_bat_bien, t14_dap_so_vet_can: qua"
+tam_vung_tron_cach_truc_m = 5.325e-10   # ống tự dựng 60 tầng x 12 đỉnh, 3 xương, 96 đỉnh trộn; ngưỡng 1e-3 (1 mm)
+mot_xuong_tam_la_dinh = "ống cứng 0/1 (3 xương) và đỉnh 1 xương trong ống trộn: tâm == đỉnh trùng bit, co_tam = true"
+khong_da_hoac_sigma = "không da: tâm = đỉnh, co_tam = false; sigma 0 và −1 trùng bit với sigma mặc định"
+tat_dinh = "2 lần chạy trùng từng bit (tam và co_tam)"
+bat_bien_xoay_tinh_tien_co_deu_m = 4.929e-7   # xoay + dời + co đều ×2 (ống dài 3 m → 6 m); ngưỡng của tôi 1e-4
+dao_thu_tu_tam_giac_m = 2.776e-17
+dap_so_tu_viet_m = 7.331e-9             # 150 đỉnh ngẫu nhiên, 4 xương, 99 đỉnh trộn; công thức Le&Hodgins viết lại: cộng j≠k đủ hai chiều, mảng trọng số đặc
+thoi_gian_tho = "debug: 1 260 đỉnh x 2 496 tam giác = 51,8 ms (mục không có ngưỡng tốc độ; DA-1.5 tăng tốc)"
+file_src_cor_tam_rs = "116 dòng"
+ham_dai_nhat = "do_giong 20 dòng"
+unsafe_todo = "không có trong cor_tam.rs (cor.rs, cor_nhanh.rs là thân TẠM = LBS/bản thô, thuộc DA-1.5/1.6, không chấm ở đây)"
+
+ly_do = "Tâm đỉnh vùng trộn nằm trên trục ống lệch 5e-10 m (ngưỡng 1 mm); đỉnh 1 xương và ống cứng → tâm = đỉnh; tất định từng bit; bất biến xoay/dời/co đều và đảo thứ tự tam giác; khớp với công thức bài báo tôi tự viết lại (khác cách cộng, mảng trọng số đặc) tới 7e-9 m."
+loi_chan = []
+loi_nen_sua_khong_chan = ["Tiêu chuẩn 'ống cứng 0/1: tâm nằm trên trục ≤ 1 mm' mơ hồ: ống 0/1 thuần (mỗi đỉnh 1 xương) thì tâm = đỉnh (nằm trên mặt ống, không phải trục) theo mệnh đề thứ hai. Tôi và tác giả đều hiểu là 'ống có vùng trộn giữa các đoạn cứng 0/1'. Nên sửa lời tiêu chuẩn trong 02_da.md.",
+  "Bản thô O(N·T): Antonia 36 030 đỉnh x ~72 000 tam giác ≈ 2,6e9 cặp, sẽ rất chậm (chưa chạy); DA-1.5 phải lọc tam giác. Test hiện chỉ có ống giả nhỏ.",
+  "Chưa so golden Python (mục không đòi; bo_xuong không có đáp án CoR trong vang/da)."]
+ghi_chu = "Mọi số tôi đo trên ống/lưới tự dựng, không dùng gia.rs."

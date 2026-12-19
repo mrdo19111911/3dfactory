@@ -1,0 +1,160 @@
+REVIEW G-10 "nâng mảnh to" (chỉ đọc), 2026-12-19
+==================================================
+Phạm vi: crates/xuong-toc/src/day_mat.rs, can_dau_mau.rs, xuyen_tam.rs, lib.rs;
+crates/xuong-app/src/ghep/toc_vai.rs, ghep/toc_xuyen_tam.rs, ung_dung_toc_song.rs;
+test xuong-toc/tests/day_mat.rs, xuong-app/tests/toc_mat*.rs, chung_day_mat/*.
+Tôi đã so với bản sao lưu ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/toc_day_mat/
+(diff ra đúng các chỗ hợp đồng G-10 cho phép; nang_chan.rs không đổi).
+Tôi KHÔNG chạy cargo, KHÔNG chạy app và KHÔNG sửa tệp nào.
+
+KẾT LUẬN NGẮN
+-------------
+Không thấy lỗi NẶNG chắc chắn. Có MỘT nghi vấn có thể nặng (P1: nứt mặt tóc ở đỉnh trùng vị
+trí), cần đo trên 67 kiểu thật mới kết luận được. Phần còn lại là mức VỪA/NHẸ.
+Hằng số, ba pha và luật phân loại đều khớp hợp đồng G-10. Lời hứa "đỉnh không được nâng thì
+không đổi một bit" được giữ. Hàm tất định.
+
+PHÁT HIỆN (nặng trước)
+---------------------
+P1. VỪA, có thể NẶNG, CHƯA CHẮC: nứt ở đỉnh trùng vị trí (đường may UV / pháp tuyến).
+  Chỗ: day_mat.rs:131 và :139-145 (gom mức nâng theo CHỈ SỐ đỉnh); nguon_toc.rs:37-60
+  (tu_nhom_goc giữ nguyên đỉnh GLB, không hàn đỉnh trùng vị trí).
+  Tình huống: ở đường may, một vị trí có hai đỉnh (hai chỉ số). Mỗi đỉnh chỉ kề các tam giác
+  ở phía mình. Nếu tam giác phía A bị xếp "võng" còn phía B thì không (hoặc phía B được nâng
+  ít hơn), hai bản sao bị nâng khác nhau, lệch tới NANG_TRAN = 8 mm, và mặt tóc hở khe nhìn
+  thấy được. Trước G-10, các bước day_khoi_da / nang_va_day chỉ phụ thuộc vị trí, nên hai bản
+  sao luôn đi cùng nhau. day_mat là bước ĐẦU TIÊN tách chúng ra.
+  Không cổng nào trong (a)–(f) kiểm "không nứt".
+  Cần kiểm: trên 67 kiểu, gom đỉnh theo bit vị trí TRƯỚC day_mat, rồi đếm số nhóm có các
+  bản sao lệch nhau SAU day_mat, kèm độ lệch lớn nhất. Bằng 0 thì đóng nghi vấn này.
+  Sửa ít mã nhất: trước bước áp ở pha 2, gộp `nang` theo khoá là bit vị trí
+  (HashMap<[u32;3], f32>, lấy max), rồi gán lại cho mọi bản sao. Tốn khoảng 10 dòng.
+
+P2. VỪA: chậm không cần thiết ở nang_toc / dich_chan (đường thanh Chân tóc).
+  Chỗ: day_mat.rs:83. Hàm tính kc lười cho ba đỉnh TRƯỚC khi xét điều kiện ở :85
+  (L < CANH_BO_QUA, `xet`). Với `xet = do_dich != 0`, chỉ phần trước mái được xét, nhưng mọi
+  tam giác dài đủ vẫn tốn ba lần tra kc. Phần lớn thời gian của day_mat nằm ở đây.
+  Sửa: kiểm `l` và `xet(trọng tâm)` trước, rồi mới tính `k` (đảo thứ tự hai dòng). Kết quả
+  không đổi bit, vì kcs chỉ là bộ nhớ đệm.
+
+P3. VỪA, cần chủ hợp đồng xác nhận: nang_toc gọi day_mat cho MỌI kiểu khi tong ≠ 0.
+  Chỗ: toc_vai.rs:63-77, TangToc::tinh (tong = nang_mac_dinh_mm + toc_nang_mm).
+  Hợp đồng ghi "KHÔNG gọi ở can_vao_than, kiểu máy tạo, G-5b". Nhưng ở thanh Chân tóc, hai
+  kiểu cũ zHairezt (nay mặc định 30/40 mm) và kiểu máy tạo vẫn đi qua day_mat. Khi tong = 0
+  thì vẫn trùng bit (có return sớm). Vì hai kiểu cũ nay có mức nền khác 0, hình MẶC ĐỊNH của
+  chúng đã khác trước G-10.
+  Cần hỏi: lệnh cấm chỉ áp cho bước đặt, hay cho cả thanh trượt? Nếu áp cho cả thanh trượt,
+  bỏ qua day_mat khi kiểu không phải "dau_mau" (một điều kiện).
+
+P4. NHẸ–VỪA: tính lặp và bản sao thừa trong day_mat.
+  - Lượt 0 của pha 2 tính lại `xem` cho mọi mảnh võng ở đúng vị trí, n và kv như pha 1.
+    Có thể lưu (thieu, hq) từ pha 1.
+  - day_mat.rs:77 `dinh0 = dinh.to_vec()` là bản sao thừa, vì pha 1 không ghi vào `dinh`.
+  - `nang` và `act` được cấp phát lại mỗi lượt (nhẹ).
+
+P5. NHẸ: test con không kiểm đúng điều tên của nó nói.
+  xuong-toc/tests/day_mat.rs:174-185 `dinh_chung_cham_tran_manh_vua_khong_lam_thieu_con`:
+  mảnh vừa được đỉnh chung kéo lên 8 mm nên dư khe, không bao giờ "còn thiếu". Điều kiện
+  `so_tam_vuot ≥ 1` đến từ mảnh to. Vì vậy nhánh "mảnh vừa bị trần chặn" không được chạy tới,
+  và bài này KHÔNG THỂ trượt với tính chất nó tuyên bố.
+  Sửa: dựng mảnh vừa sao cho vẫn thiếu khi đỉnh chung chạm trần (ví dụ một đỉnh riêng có n·g
+  nhỏ), rồi assert so_tam_vuot == 2.
+
+P6. NHẸ: kiem3 (chung_day_mat/bien_the3.rs:162-188) dùng mã đo riêng, nhưng lại lấy
+  `ket.tong` (trạng thái bên trong của bản sao) để xét "chạm trần". Như vậy phép kiểm không
+  hoàn toàn độc lập. Sửa: dùng |ket.dinh[i] − v0[i]| ≥ NANG_TRAN − ε.
+  Ngoài ra, kiểm độc lập chỉ xét các mảnh được xếp võng theo CÙNG định nghĩa, nên không bắt
+  được lỗi phân loại sai (chấp nhận được, chỉ ghi lại).
+
+P7. NHẸ: NaN bị nuốt trong `xem` (day_mat.rs:63-66). f32::min bỏ qua NaN, nên mẫu có kc hoặc
+  g là NaN bị coi như đủ khe, và hq giữ nguyên. Hợp đồng nói "hq < HIEU_QUA (kể cả không hữu
+  hạn)" thì để nguyên. Sửa: nếu thấy giá trị không hữu hạn thì trả hq = NaN hoặc −∞, để luật
+  ở :96-101 loại mảnh đó.
+
+P8. NHẸ: ở pha 3, mảnh `chan` dùng thieu_cuoi cũ (day_mat.rs:153-154). Mảnh bị da đối diện
+  chặn vẫn bị tính là "vượt" dù hàng xóm đã kéo nó lên đủ. Chỉ sai số đếm trong nhật ký và
+  cổng, không sai hình.
+
+P9. NHẸ: dòng nhật ký ở toc_xuyen_tam.rs:130 ghi T ms của CẢ bước chiếu + đẩy + nâng (có ghi
+  chú trong ngoặc), lệch mẫu hợp đồng, vốn là thời gian riêng của day_mat. Sửa: đo thời gian
+  riêng trong dat_xuyen_tam và đưa vào DoMat, hoặc sửa hợp đồng cho khớp.
+
+P10. NHẸ, đúng hợp đồng nhưng nên biết: khi chia = 2 (L ≤ 20 mm), mẫu chỉ là ba trung điểm
+  cạnh, không có mẫu ở ruột tam giác. Ví dụ L = 20 mm, R = 90 mm: độ võng ở trọng tâm
+  ≈ L²/(6R) ≈ 0,74 mm, ở trung điểm cạnh ≈ 0,56 mm. Ruột có thể còn dưới khe 0,5 mm, nhưng
+  cổng (a) chỉ đòi ≥ 0,2 mm nên không bắt được.
+
+P11. NHẸ: test xuyen_tam (xuong-toc/tests/xuyen_tam.rs:101, :195) dùng tóc giả `tam: vec![]`.
+  Vì vậy day_mat trong dat_xuyen_tam không làm gì và DoXt.mat luôn mặc định. Các bài "trùng
+  bit" ở đó vẫn qua nhưng KHÔNG phủ đường G-10. Phần phủ chỉ có ở test app trên dữ liệu thật.
+
+Hình học, phần đã nhận trong hợp đồng hoặc đã có vòng bù (ghi lại, không coi là lỗi):
+  - Mức nâng mỗi đỉnh khác nhau, nên mẫu có n_i·g < 0 có thể bị kéo xuống. Vòng đo lại tối đa
+    3 lượt bù cho điều này, và số đo thật là 0/67.
+  - Tam giác nhỏ / xuyên / ngoài `xet` kề đỉnh được nâng bị kéo méo hoặc lật. Số lật
+    2213 → 2602 (ngưỡng 3249).
+  - Lớp tóc xếp chồng có thể đổi thứ tự (nợ đã ghi). Không cổng nào kiểm "tam giác vốn đủ khe
+    không bị xấu đi".
+  - Đã kiểm, ổn: lưới rỗng; chỉ số ngoài phạm vi (bỏ qua ở :81); hq ≤ 0 không bao giờ làm
+    chia (đã chặn hq ≥ 0,7); n0 chưa gán (kiểm ở :141); tam giác suy biến không làm hoảng;
+    kcs được xoá khi luot > 0; lối tắt 1-Lipschitz dùng kv đúng vị trí ở mọi lượt.
+
+Nơi gọi (mục 4): đúng hợp đồng.
+  can_dau_mau.rs:72 gọi ngay sau day_va_do với toi_thieu/2 và &|_| true.
+  toc_vai.rs:63-77 nang_toc và ung_dung_toc_song.rs:95-104 dich_chan gọi ngay sau
+  nang_va_day với KHE/2 và do_dich != 0, nên hai đường cho cùng kết quả.
+  can_vao_than và kiểu máy tạo không gọi ở bước ĐẶT (xem P3 về thanh trượt).
+  Dòng nhật ký nhat_ky_mat khớp mẫu (xem P9).
+
+MỤC 5: TỐC ĐỘ Ở ĐƯỜNG THANH "CHÂN TÓC"
+-------------------------------------
+Đường gọi: kéo thanh → Lenh::DatNangToc → tầng Toc bị đánh dấu bẩn → gui_tho (rảnh mới gửi)
+→ thợ nền → tầng Toc chạy ở LUỒNG RIÊNG (tho.rs, RIENG = [Toc, Vai]), lấy việc MỚI NHẤT
+(try_iter().last()) → TangToc::tinh → kho.dung(id, nv) → nang_toc.
+  - kho.dung (toc_that.rs:160-237) MỖI lần đều dựng lại KcHop và chạy lại toàn bộ
+    xt.dat = dat_xuyen_tam (gồm day_va_do và day_mat trên CẢ lưới). Nó không nhớ kết quả đặt
+    tóc theo id.
+  - Sau đó nang_toc chạy nang_va_day rồi day_mat có lọc `xet`.
+  - dich_chan (tóc sống) chạy trong std::thread::spawn khi mức Chân tóc đổi.
+Kết luận: bước này KHÔNG chạy trên luồng giao diện, nên không làm giật khung hình. Hệ quả là
+ĐỘ TRỄ: tóc theo thanh chậm hơn. Mỗi lần tính lại thêm khoảng 2 lần day_mat: một lần cả lưới
+(trung vị 24,9 ms, chậm nhất 554 ms) và một lần có lọc (P2 làm lần này nhanh hơn). Trước G-10,
+đường này đã có day_va_do (24,7 / 866 ms) và day_khoi_da, nên chi phí tăng khoảng ×1,5–2.
+Đúng, bước nâng CÓ chạy lại mỗi lần kéo thanh.
+Chỗ thừa có từ trước G-10: kho.dung đặt lại tóc dù chỉ thanh trượt đổi. Sửa: nhớ lưới sau
+dung theo (id, vân hình nhân vật). Sửa chỗ này bỏ được cả day_va_do lẫn day_mat cả lưới khỏi
+đường kéo thanh.
+
+QUY ƯỚC (mục 7)
+---------------
+  - chung_day_mat/bien_the.rs = 310 dòng, VƯỢT 300. Các tệp khác ≤ 300: day_mat 163,
+    can_dau_mau 74, xuyen_tam 276, toc_vai 218, ung_dung_toc_song 229, toc_xuyen_tam 133,
+    tests/day_mat 227, toc_mat 76, chung_day_mat/mod 186, bien_the3 188, day_mat_vet 182.
+  - Hàm day_mat khoảng 90 dòng (< 100).
+  - Lặt vặt: chú thích ở chung_day_mat/mod.rs:114 còn nhắc `day_mat::quet` (tên cũ); tên hàm
+    `ket_ct_tran_chan` trong toc_mat.rs thực ra đếm mảnh bị da đối diện chặn.
+
+TỆP THỬ NGHIỆM CÓ THỂ DỌN (cần người dùng đồng ý trước khi xoá)
+--------------------------------------------------------------
+Dọn được (thử nghiệm đã xong):
+  crates/xuong-app/tests/toc_mat_ket_luot3.rs
+  crates/xuong-app/tests/toc_mat_goc_luot5.rs
+  crates/xuong-app/tests/toc_mat_bien_the.rs
+  crates/xuong-app/tests/toc_mat_bien_the3.rs
+  crates/xuong-app/tests/chung_day_mat/day_mat_vet.rs (chỉ ket_luot3 dùng; nhớ bỏ dòng
+    `pub mod day_mat_vet;` ở mod.rs:62, nếu không mọi test vẫn biên dịch nó)
+  Trong bien_the.rs, phần chỉ thử nghiệm dùng: chay, hq_thu, hq_v2, min_mau, kiem_doc_lap,
+    day, hq_chi_tiet, vung_cua. Bỏ phần này cũng đưa tệp về dưới 300 dòng.
+  Trong bien_the3.rs: biến thể V3b (chỉ thử nghiệm dùng).
+Phải GIỮ (toc_mat.rs dùng): bien_the3.rs (V3a, kiem3); từ bien_the.rs giữ Mode, Dem, canh_dai,
+  chia, mau, Ket, THIEU_BO; mod.rs; toc_mat.rs; toc_mat_chan_doan.rs (quet_chan_doan, ctx);
+  toc_mat_thoi_gian.rs (chuan_bi, cổng f).
+
+CHƯA REVIEW
+-----------
+  - Thân toc_mat_thoi_gian.rs, toc_mat_chan_doan.rs (mới đọc đầu tệp), day_mat_vet.rs và thân
+    các tệp thử nghiệm.
+  - Các cổng (c), (d), (e) và các test app khác (toc_g9.rs, toc_trung_bit.rs, …).
+  - KcHop có đúng 1-Lipschitz và gradient đơn vị không (lối tắt ở `xem` dựa vào điều này).
+  - UI thanh trượt có phát lệnh mỗi sự kiện kéo không (dù sao thợ đã gộp, lấy việc mới nhất).
+  - Chưa đo số đỉnh trùng vị trí (P1). Đây là việc nên làm đầu tiên.

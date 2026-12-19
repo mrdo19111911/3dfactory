@@ -1,0 +1,11 @@
+[package]
+name = "xuong-npz"
+version.workspace = true
+edition.workspace = true
+description = "Đọc .npy/.npz của numpy (tự đọc header, không ndarray) + ghi npy/npz trong bộ nhớ cho test"
+
+[dependencies]
+zip = { workspace = true }
+# Không dùng trực tiếp trong code: chỉ để bật backend thuần Rust (rust_backend = miniz_oxide) cho
+# feature "deflate-flate2" của zip; thiếu dòng này zip báo "No compression backend selected".
+flate2 = { workspace = true }

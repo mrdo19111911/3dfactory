@@ -1,0 +1,7 @@
+T1 xong (xuong-chia: SoDoTach)
+Tệp sửa: crates/xuong-chia/src/so_do.rs (viết thật), src/chon.rs (thêm vị từ chung `gieo`, `canh_dai`, `do_tam`; `danh_dau` gọi `gieo`), tests/so_do_tach.rs (mới). Sao lưu chon.rs, so_do.rs trong giao_dien_sao_luu_2026-12-15/sua_1812d_tach/.
+Chữ ký công khai không đổi. lap_bang: 16 test cũ qua nguyên, 1 bỏ qua như nền (vị từ giữ cùng thứ tự điều kiện; cạnh dài nhất = max khoảng cách, tương đương any(>= canh_min)).
+Test mới 3 (a+b khớp lượt 1 trên cầu/trụ/sóng, c tới hết so_luot=12, d tất định + độc lập so_luot/tam_toi_da): 3/3 qua. Cả crate: 19 qua / 0 trượt / 1 bỏ qua.
+(c): cầu 1280 tam giác (g=5 → 5120), trụ 576 (→ 59k–116k), sóng 512 (→ 900–9306); đo lại: còn 0 tam giác vượt ở mọi tổ hợp (g 5/8/15, cạnh 0.005–0.02), không chạm trần. Lưu ý cầu g=8,15 không có tam giác nào vượt từ đầu (kiểm (c) rỗng ở đó; g=5 có 860).
+Tốc độ: so_do_tach 1 lần hàn + e + đổi hình (cache theo nhóm cạnh, chỉ đo khi e>0); vuot O(n), chỉ cấp phát Vec kết quả.
+Chưa chắc: chưa đo thời gian trên lưới 70k tam giác.

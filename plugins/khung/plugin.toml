@@ -1,0 +1,24 @@
+ten = "khung"
+mo_ta = "người có bộ xương cha–con tên VRM, da thật, xương phụ nướng sẵn, nút gạt ARKit và động tác (gói bo_xuong)"
+chuong_trinh = "python"
+qua_gio_giay = 300
+
+[moi_truong]
+PYTHONPATH = "${env:SP4_GOC|D:/single-person-v4}"
+PYTHONIOENCODING = "utf-8"
+OPENBLAS_NUM_THREADS = "1"
+
+[[lenh]]
+ten = "nguoi"
+mo_ta = "sinh người từ thanh trượt, dựng bộ khung, cho làm một động tác, ghi GLB có xương + chuyển động + nút gạt"
+doi_so = ["${plugin}/chay.py", "nguoi", "--ra", "${ra.mesh}", "--bao_cao", "${ra.bao_cao}", "--tham_so", "${ts.thanh}", "--du_lieu", "${ts.du_lieu}", "--dong_tac", "${ts.dong_tac}", "--ha_tay", "${ts.ha_tay}", "--phu", "${ts.phu}", "--mat", "${ts.mat}", "--k", "${ts.k}"]
+vao = []
+ra = [{ ten = "mesh", loai = "glb" }, { ten = "bao_cao", loai = "json" }]
+[lenh.tham_so]
+thanh = "-"            # "ten=gia_tri;ten2=gia_tri2"; "-" = không chỉnh gì
+du_lieu = "-"          # file npz nhân vật newcharmorph; "-" = Antonia E
+dong_tac = "di_bo"     # di_bo | tho | thu_bien_do | nghi
+ha_tay = "50"          # hạ tay bao nhiêu độ từ dáng chữ T
+phu = "1"              # 1 = thêm xương xoắn và sửa khớp (nướng sẵn), 0 = chỉ xương chính
+mat = "1"              # 1 = gắn nút gạt ARKit lái được ngay, chớp mắt + cười nhẹ
+k = "4"                # số xương mỗi đỉnh khi ghi: 4 (trình xem web) hoặc 8

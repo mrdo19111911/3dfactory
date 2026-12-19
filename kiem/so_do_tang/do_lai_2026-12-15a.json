@@ -1,0 +1,107 @@
+[
+{
+"mien": "xuat",
+"muc": "XUAT-2.14",
+"lan": 1,
+"gio_do": "2026-12-15T17:42:09",
+"tran_giay": 600,
+"giay_tuong": 0.8,
+"rc": 0,
+"cong": [
+{
+"ten": "gop_phu",
+"giay": 0.6990425,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [
+"19904 C:\\Users\\Ryzen\\.cargo\\bin\\cargo.exe test -p xuong-dong-tac --offline",
+"10796 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" test -p xuong-dong-tac --offline",
+"25800 C:\\Users\\Ryzen\\.cargo\\bin\\cargo.exe run --offline -p xuong-kiem -- cong --mien vai",
+"33464 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" run --offline -p xuong-kiem -- cong --mien vai",
+"6316 \"C:\\Users\\Ryzen\\.cargo\\bin\\cargo.exe\" test -p xuong-app --offline --test ghep_vai_that -- --include-ignored --nocapture",
+"30792 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" test -p xuong-app --offline --test ghep_vai_that -- --include-ignored --nocapture",
+"4980 cargo  test --offline -p xuong-vai --release --test vua_dang -- --ignored",
+"18184 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" test --offline -p xuong-vai --release --test vua_dang -- --ignored",
+"29860 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\rustc.exe\" --crate-name vua_dang --edition=2021 crates\\xuong-vai\\tests\\vua_dang.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --emit=dep-info,link -C opt-level=3 -C lto"
+],
+"tien_trinh_truoc": 9,
+"cpu_truoc": 80,
+"cpu_sau": 69,
+"tien_trinh_sau": 9,
+"sach": false
+},
+{
+"mien": "xuat",
+"muc": "XUAT-2.14",
+"lan": 2,
+"gio_do": "2026-12-15T17:42:15",
+"tran_giay": 600,
+"giay_tuong": 0.5,
+"rc": 0,
+"cong": [
+{
+"ten": "gop_phu",
+"giay": 0.3970261,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [
+"19904 C:\\Users\\Ryzen\\.cargo\\bin\\cargo.exe test -p xuong-dong-tac --offline",
+"10796 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" test -p xuong-dong-tac --offline",
+"25800 C:\\Users\\Ryzen\\.cargo\\bin\\cargo.exe run --offline -p xuong-kiem -- cong --mien vai",
+"33464 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" run --offline -p xuong-kiem -- cong --mien vai",
+"6316 \"C:\\Users\\Ryzen\\.cargo\\bin\\cargo.exe\" test -p xuong-app --offline --test ghep_vai_that -- --include-ignored --nocapture",
+"30792 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" test -p xuong-app --offline --test ghep_vai_that -- --include-ignored --nocapture",
+"4980 cargo  test --offline -p xuong-vai --release --test vua_dang -- --ignored",
+"18184 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" test --offline -p xuong-vai --release --test vua_dang -- --ignored",
+"29860 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\rustc.exe\" --crate-name vua_dang --edition=2021 crates\\xuong-vai\\tests\\vua_dang.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --emit=dep-info,link -C opt-level=3 -C lto",
+"1544 C:\\Users\\Ryzen\\.cargo\\bin\\cargo.exe check -p xuong-app --offline --all-targets",
+"22756 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" check -p xuong-app --offline --all-targets"
+],
+"tien_trinh_truoc": 13,
+"cpu_truoc": 86,
+"cpu_sau": 80,
+"tien_trinh_sau": 11,
+"sach": false
+},
+{
+"mien": "xuat",
+"muc": "XUAT-2.14",
+"lan": 3,
+"gio_do": "2026-12-15T17:42:21",
+"tran_giay": 600,
+"giay_tuong": 456.5,
+"rc": 0,
+"cong": [
+{
+"ten": "gop_phu",
+"giay": 456.3979057,
+"trang_thai": "dat",
+"ma_thoat": 0
+}
+],
+"cargo_truoc": [
+"19904 C:\\Users\\Ryzen\\.cargo\\bin\\cargo.exe test -p xuong-dong-tac --offline",
+"10796 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" test -p xuong-dong-tac --offline",
+"25800 C:\\Users\\Ryzen\\.cargo\\bin\\cargo.exe run --offline -p xuong-kiem -- cong --mien vai",
+"33464 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" run --offline -p xuong-kiem -- cong --mien vai",
+"6316 \"C:\\Users\\Ryzen\\.cargo\\bin\\cargo.exe\" test -p xuong-app --offline --test ghep_vai_that -- --include-ignored --nocapture",
+"30792 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" test -p xuong-app --offline --test ghep_vai_that -- --include-ignored --nocapture",
+"4980 cargo  test --offline -p xuong-vai --release --test vua_dang -- --ignored",
+"18184 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" test --offline -p xuong-vai --release --test vua_dang -- --ignored",
+"29860 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\rustc.exe\" --crate-name vua_dang --edition=2021 crates\\xuong-vai\\tests\\vua_dang.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --emit=dep-info,link -C opt-level=3 -C lto",
+"32448 C:\\Users\\Ryzen\\.cargo\\bin\\cargo.exe test -p xuong-app --offline",
+"27768 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe\" test -p xuong-app --offline",
+"18132 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\rustc.exe\" --crate-name xuong_mat_khop --edition=2021 crates\\xuong-mat-khop\\src\\lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metad",
+"32608 \"C:\\Users\\Ryzen\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\rustc.exe\" --crate-name xuong_app --edition=2021 crates\\xuong-app\\src\\lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -"
+],
+"tien_trinh_truoc": 13,
+"cpu_truoc": 85,
+"cpu_sau": 93,
+"tien_trinh_sau": 15,
+"sach": false
+}
+]

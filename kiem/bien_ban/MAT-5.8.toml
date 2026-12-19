@@ -1,0 +1,61 @@
+id = "MAT-5.8"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-10"
+tieu_chi = "Theo 04_mat.md dòng MAT-5.8: tongueOut: đầu lưỡi qua môi ≥ 15 mm khi jawOpen ≥ 0,3; lưỡi 5 đốt, không xuyên răng khi jawOpen=0 (tự giới hạn ra 2 mm). Điều khác đo nhưng NGOÀI TIÊU CHÍ."
+
+ly_do = """
+KẾT LUẬN: ĐẠT theo đúng lời tiêu chuẩn, KÈM ba điểm nên xét (xem ghi chú). Đo bằng `kiem_dot7/ws/.../tests/kiem7.rs` (bản chép crate; trộn bằng xuong_mat::tron cả VungHam + VungLuoi). Test sẵn có: luoi_that 1 passed; lib 45 passed (gồm luoi::thu, luoi_lai::thu, luoi_nen::thu, luoi_kieu::thu, luoi_gia::thu).
+
+(1) ĐẦU LƯỠI QUA MÔI (tongueOut = 1; jawOpen 0,3 / 0,5 / 1; ≥ 15): tái lập đúng số tác giả (z lớn nhất của lưỡi trừ z lớn nhất của da |x| < 3 mm quanh khe môi, lưới đã há hàm): 18,74 / 19,32 / 18,92 mm. Đo cách khác: (a) dải môi rộng |x| < 10 mm, ±6 mm quanh khe, 153 đỉnh, lấy đỉnh môi xa nhất: 18,27 / 18,85 / 18,44; (b) so môi ở lưới nghỉ (không há): cùng số (a); (c) khoảng cách dọc hướng thè của đầu lưỡi (hướng = dời riêng của vùng lưỡi) tới đỉnh môi xa nhất theo hướng đó: 17,25 / 16,76 / 13,79 (jawOpen 0,75: 15,75). Cách (c) ở jawOpen = 1 là 13,79 < 15; hai cách đo theo trục z (đúng nghĩa 'qua môi' thông thường) đều ≥ 18,2. Hướng thè nghiêng lên do vùng lưỡi bù hàm há, và đỉnh môi xa nhất theo hướng nghiêng là môi trên nên (c) kém đại diện; chênh giữa các cách đo cùng trục z ≤ 0,5 mm. Kết luận theo nghĩa z: ĐẠT. jawOpen 0,25 chưa đủ (cổng): 0,40–0,75 đều ≥ 18,9.
+  Co giãn đầu: ×0,8: 14,99 (jawOpen 0,3), 15,52 (0,5), 15,17 (1) — 14,99 < 15 sát ngưỡng vì 'qua môi' tỉ lệ rộng miệng (0,35 r); ×1,25: 23,4–23,9. Ngưỡng 15 mm là tuyệt đối của Antonia.
+
+(2) 5 ĐỐT: xương luoi.1…luoi.5 (+ luoi.goc đứng yên, MCH-luoi.mo_ham cổng) = 7 xương ĐẠT.
+
+(3) KHÔNG XUYÊN RĂNG KHI jawOpen = 0 / TỰ GIỚI HẠN ≤ 2 mm: ở jawOpen = 0, tongueOut 0,25–1: 0 cặp tam giác lưỡi–răng mới, 0 cặp lưỡi–da quanh môi; lưỡi ra 0,00 mm (ĐẠT ≤ 2). Lý do 0,00 = cổng: g0 = 0,0000 vì khoảng trống phía trước lưỡi tới tam giác răng ở nghỉ chỉ 0,343 mm (đo độc lập: khoảng cách đỉnh lưỡi–đỉnh răng gần nhất 0,343 mm) < biên an toàn 0,01 × rộng miệng ≈ 0,5 mm. Hệ quả: tongueOut GIỐNG HẲN vô tác dụng khi jawOpen < ~0,22 (ra 0,00 mm ở jawOpen 0–0,22; 7,3 mm ở 0,24; 12,4 ở 0,26; 28,6 ở 0,28; 41,9 ở 0,30 — tăng ~42 mm trong 0,08 jawOpen ≈ 2° hàm). Đúng chữ tiêu chuẩn (≤ 2 mm); còn 'tự giới hạn ra 2 mm' có thể được hiểu là cho phép thò tới 2 mm: câu chờ quyết.
+
+ĐO THÊM:
+- Không cộng chuyển động hàm lần hai: so tron(hàm+lưỡi) với (hàm một mình + lưỡi một mình) lệch ≤ 1,2e-4 mm trên mọi đỉnh ở mọi (jawOpen, tongueOut) thử (tron là cộng delta quanh lưới nghỉ nên khớp). tongueOut = 0, jawOpen = 1: vùng lưỡi dời ≤ 6e-5 mm (không tự cộng hàm). Dời riêng của vùng lưỡi ở jawOpen = 1 = 60 mm là bù hàm (đích tính theo khung hàm), không phải cộng đôi: đầu lưỡi cuối vẫn chỉ qua môi 18,9 mm.
+- Rò ra đỉnh ngoài lưỡi: 6e-5 mm (tác giả 1e-4).
+- Xuyên mới > 0,1 mm (lưỡi–răng, so lưới chỉ há hàm; tái lập đúng số tác giả): jawOpen 0 → 0; 0,1 / 0,2 → 0; 0,3: 1 cặp (0,21–0,40 mm khi tongueOut ≥ 0,5); 0,5: 5 cặp 0,60; 0,75: 18 cặp 1,87; jawOpen 1 tongueOut 1: 25 cặp, sâu 1,07 mm (16 cặp 'xé' = tam giác răng bị hàm kéo rách). Lưỡi–da quanh môi: 0 cặp ở mọi ca. Không có trong tiêu chuẩn (chỉ jawOpen = 0) → ngoài tiêu chí.
+- Tất định: hữu hạn; thời gian dựng vùng lưỡi 109 ms (min 7 lần; gồm dựng hàm thật để ngắm), trộn mỗi khung không đo riêng.
+- Luật chung: luoi*.rs không chỉ số đỉnh/toạ độ riêng Antonia; mọi độ dài tính theo rộng miệng r (hằng 0,35, 0,5, 0,03, 0,01 là tỉ lệ); co giãn ×0,8/×1,25 chạy, quãng đầu lưỡi 33,5 / 50,1 mm tỉ lệ đúng.
+
+chat_luong = ĐẠT: luoi.rs 124, luoi_kieu.rs 111, luoi_nen.rs 141, luoi_dich.rs 158, luoi_lai.rs 99, luoi_ham.rs 52, luoi_gia.rs 81 (cfg test) dòng; hàm dài nhất < 60; lib.rs chỉ pub mod; 0 unsafe/todo!/unwrap/expect/panic! ngoài khối test; tên không dấu.
+
+XÁC NHẬN LẠI đợt 19 (người kiểm 1; không vòng mới; lưỡi "5.5" trong phiếu giao việc = MAT-5.8): luoi_that xanh sau A + B + hình sửa lưỡi: đầu lưỡi qua môi (tongueOut 1, jawOpen 0,3/0,5/1) 18,74/19,32/18,92 mm (≥ 15; y hệt); rò da 0,0001 mm, rò răng 0,0000 mm; đối xứng p95 0,0000 / max 0,0001 mm; tongueOut một mình (jawOpen 0) ra 0,00 mm; cặp răng mới 36 (19 > 0,1; sâu 0,21 mm) ở jawOpen 0,3 × tongueOut 1 — ngoài lời 5.8 (không so được với đợt trước vì chưa đọc lại số cũ). Hàm–lưỡi A (lưỡi mềm khi há) không làm hỏng lưỡi thè. (log scratchpad/kiem_dot19a/t_luoi.log)
+"""
+
+diem_chan = []
+
+diem_nen_sua = [
+  "g0 = 0,0000: tongueOut vô tác dụng khi jawOpen < ~0,22 (cổng cứng; tăng 42 mm trong 0,08 jawOpen). Nếu muốn 'ra ≤ 2 mm' thật khi khép thì nên hạ biên an toàn (0,01 r > khoảng trống nghỉ 0,343 mm) hoặc cho cổng mở mượt hơn (độ dốc 530 mm/đơn vị jawOpen quanh 0,22–0,30).",
+  "'Qua môi' đo theo hướng thè nghiêng ở jawOpen = 1 chỉ 13,79 mm (theo trục z 18,4–18,9). Nên ghi định nghĩa 'qua môi' (trục z) vào kế hoạch.",
+  "jawOpen ≥ 0,5 còn xuyên răng 5–25 cặp sâu tới 1,07 mm, nhiều cặp là tam giác răng bị hàm kéo rách: ngoài tiêu chí nhưng nên đưa vào MAT-6.3.",
+  "Ngưỡng 15 mm là tuyệt đối: đầu ×0,8 chỉ 14,99 mm ở jawOpen 0,3 (do thiết kế tỉ lệ rộng miệng).",
+]
+
+diem_cho_nguoi_dung = [
+  "'Tự giới hạn ra 2 mm' khi khép hàm: cho phép lưỡi thò tới 2 mm (hiện 0,00) hay chỉ cần ≤ 2 mm? Nếu đòi thò thật thì cần hạ biên an toàn với răng (khoảng trống nghỉ chỉ 0,34 mm).",
+  "'Đầu lưỡi qua môi' đo theo trục z (đang dùng, ≥ 18,4 mm) hay theo hướng thè?",
+]
+
+lenh = [
+  "cd scratchpad/kiem_dot7/ws && CARGO_TARGET_DIR=../tgt XUONG_VANG=D:/single-person-v4/xuong/vang XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-vung --offline --release --test kiem7 kiem_luoi -- --nocapture   (SC=0.8|1.25)",
+]
+
+[so_do]
+qua_moi_tac_gia = "18,74 / 19,32 / 18,92 mm (jawOpen 0,3 / 0,5 / 1) tái lập"
+qua_moi_dai_rong = "18,27 / 18,85 / 18,44"
+qua_moi_theo_huong_the = "17,25 / 16,76 / 13,79"
+so_dot = "5 (luoi.1–5) + goc + MCH"
+khep_ham = "0 cặp xuyên răng; ra 0,00 mm; g0 = 0; khoảng trống nghỉ 0,343 mm"
+cong_the = "0,00 mm tới jawOpen 0,22; 41,9 mm ở 0,30"
+cong_ham_lan_hai = "lệch ≤ 1,2e-4 mm"
+xuyen_jawopen_1 = "25 cặp, sâu 1,07 mm (tái lập)"
+ro = "6e-5 mm"
+co_gian = "×0,8: 14,99 mm; ×1,25: 23,4 mm"
+thoi_gian_dung = "109 ms"
+chat_luong = "file lớn nhất 158 dòng; hàm dài nhất < 60; 0 unsafe/todo/unwrap/expect ngoài test"

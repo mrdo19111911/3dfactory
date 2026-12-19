@@ -1,0 +1,28 @@
+TOC GAN CUNG (G-7) - bao cao. Ket luan: DAT. 7/70 kieu doi, 63 kieu trung byte glb_khop; hair_18 het keo meo.
+NGUONG (thong_ke_nhom.py -> thong_ke_nhom.tsv, 63428 nhom cung bo ba tren 70 tep): nhom cung = coc >= 700 dinh VA trung vi
+  tong|w| > 1.05. Khe that: nhom ngoai suy lon nhat < 700 la 555 (hair_11), nho nhat >= 700 la 765 (maxwell); nhom coc >= 700 gan
+  noi suy (braided_rows, grinsegold, w=(1,0,0)) co tong|w| = 1.000, nhom ngoai suy nho nhat 1.171. (Goi y "max|w|>2" khong dung:
+  short_side_do chi 1.23.) Hang tram nhom nho 50-500 dinh, co L1 toi 47 (curly01, grump, braid_bun...) la gan mem tung dinh: khong dung.
+NHOM CUNG tim thay: hair_18(4072 dinh), hair_13(17216), short_side_do(50274), witchy_lil_bob(1349), maxwell(765), reverse_french_braid_bun(5712),
+  lara_hair(2 nhom 2489+2340 = 30% dinh), hair_11(2 nhom ~48%+48%), hair_12(22791). Phan du hoi quy 0.006-0.014 mm (ca 70: khong .obj nao lech).
+  hair_11, hair_12: neo hoi quy == base.obj (< 1 mm) -> than tac gia chinh la base -> giu nguyen (khong co gi de sua).
+KIEU DOI (7): culturalibre_hair_13, culturalibre_hair_18, elvs_lara_hair, elvs_maxwell_hair, elvs_reverse_french_braid_bun, elvs_short_side_do,
+  elvs_witchy_lil_bob. Khong doi (63, kiem filecmp tung byte): 63 kieu con lai, gom hair_11/12/wavy_bob.
+[1] AFFINE hinh ra / hinh tac gia (Axx Ayy Azz, quay do) cu -> moi (ky vong D = 1.059 1.058 1.042):
+  hair_18 1.059 1.508 1.282 (q1.6) -> 1.059 1.058 1.042 (q0)   hair_13 1.059 1.128 1.058 (q6.3) -> D (q0)
+  short_side_do 1.101 .982 1.218 (q5.5) -> D   witchy 1.017 1.045 1.285 (q4.6) -> D   maxwell 1.038 .998 1.144 -> D
+  braid_bun 1.097 1.058 1.098 -> D   lara (chi 30% cung) 1.053 1.084 1.064 -> 1.053 1.066 1.064 (nhom cung dung D=.991 .994 1.063 do tep co *_scale rieng)
+[2] KHIT DAU MAU (%dinh chim >2mm | chim sau nhat mm | khe trung vi 20% gan da mm), cu -> moi; 63 kieu mem: %chim p50 2.7 p90 11.5 max 40.5; sau p50 9.6 p90 35 max 65; khe p50 4.1 p90 8.0
+  hair_18 5.2%/33/9.6 -> 5.9%/25/7.8   hair_13 8.5%/23/4.5 -> 10.5%/24/3.8   maxwell 0/1.5/7.6 -> 0/1.4/7.8   braid_bun 19.2%/39/3.9 -> 20.6%/39/3.9
+  lara 4.9%/19.5/1.6 -> khong doi   witchy 0.4%/5.4/10.6 -> 2.6%/8.7/5.4   short_side_do 15.1%/27/3.5 -> 24.7%/34/2.5  <- TE HON: chim 24.7% vuot p90 mem (11.5%), sau 34 mm (< max mem 65). CHI BAO.
+[3] MEP DUOI MAI (+-15 do truoc tran, so voi tam mat, mm; am = duoi mat): hair_18 -48.8 -> +14.5 | hair_13 -19.4 -> -2.8 | witchy +3.9 -> +24.1 |
+  short_side_do +22.8 -> +44.7 | maxwell 54.3 -> 56.8 | braid_bun 20.0 -> 19.7 | lara 22.2 (doi 0). Kieu mem: p50 +24.3 (p10 -26.9, p90 +64.9).
+ANH (to_cung_truoc_sau.png; than chi la da tran, khong mac do - theo test chup_toc.rs co san): hair_18 mai nay toi ngang long may, toc ngang vai, giong anh tac gia (truoc: toi moi, toi nguc);
+  witchy_lil_bob, short_side_do ngan ve dung cho tac gia; hair_13 duoi ngua bot keo cao; maxwell, braid_bun, lara nhin gan nhu cu. 3 kieu ngoai (11, 12, wavy_bob) cu = moi.
+TEP: tao ngoai/_cong_cu_toc/mhclo_cung.py, tests/test_mhclo_cung.py (5 test, qua); sua chuyen_khop.py (them tham so ra + --cung --ra <thu muc moi>; ban sao luu o
+  ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/toc_gan_cung/). Du lieu: ngoai/makehuman_toc/glb_khop_v2/ (70 tep, validator 0 loi). Log: _log/dot_1812h/fit/
+  {thong_ke_nhom.py,.tsv, do_toc_cung.py,.txt, chuyen_v2.log, danh_muc_v2.toml (chi khac danh_muc.toml o duong tep), danh_muc_v2_du70.toml, danh_muc_cu_du70.toml,
+  chup_cu_moi.sh, ghep_to_cung.py, anh_cu/, anh_moi/, to_cung_truoc_sau.png}.
+LECH HOP DONG: (a) nguong khac goi y (xem tren); (b) neo == base.obj (sai < 1 mm) thi giu duong cu thay vi ap D (neu ap, hair_12 bi to 6% sai); (c) lara chi dung 30% dinh.
+CHUA KIEM: anh chua qua duong khit-dau-mau cua app that (chi ma tran raw, nhu hop dong); cua so mac do; short_side_do chim sau hon; do khit dung luoi dau mau ho o co (loc y>=y_cat_co);
+  khong sua danh_muc.toml that (agent chinh xem anh roi quyet); lara con 70% dinh mem co hinh meo nhe (1.084->1.066) khong dong vao.

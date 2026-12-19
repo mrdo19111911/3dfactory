@@ -1,0 +1,37 @@
+   Compiling xuong-kiem v0.1.0 (D:\single-person-v4\xuong\crates\xuong-kiem)
+warning: unused dependency `xuong-vang`
+  --> crates\xuong-kiem\Cargo.toml:15:1
+   |
+15 | xuong-vang.workspace = true
+   | ^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `xuong-vang`
+warning: `xuong-kiem` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.06s
+     Running `target\debug\xuong-kiem.exe cong --mien loi`
+ID        | miền | đo | ngưỡng     | kết quả | giây
+----------+------+----+------------+---------+------
+LOI-0.1   | loi  | -  | mã thoát 0 | ĐẠT     | 0.26
+LOI-1.1   | loi  | -  | mã thoát 0 | ĐẠT     | 23.51
+LOI-1.2   | loi  | -  | mã thoát 0 | ĐẠT     | 12.19
+LOI-1.3   | loi  | -  | mã thoát 0 | ĐẠT     | 71.94
+LOI-1.4   | loi  | -  | mã thoát 0 | ĐẠT     | 3.77
+LOI-1.5   | loi  | -  | mã thoát 0 | ĐẠT     | 2.10
+LOI-1.6   | loi  | -  | mã thoát 0 | ĐẠT     | 1.41
+LOI-1.7   | loi  | -  | mã thoát 0 | ĐẠT     | 1.37
+LOI-1.8   | loi  | -  | mã thoát 0 | ĐẠT     | 2.00
+LOI-2.1   | loi  | -  | mã thoát 0 | ĐẠT     | 44.50
+LOI-2.2   | loi  | -  | mã thoát 0 | ĐẠT     | 13.77
+LOI-2.3   | loi  | -  | mã thoát 0 | ĐẠT     | 0.30
+LOI-2.4   | loi  | -  | mã thoát 0 | ĐẠT     | 0.45
+LOI-2.5   | loi  | -  | mã thoát 0 | ĐẠT     | 0.27
+LOI-3.1   | loi  | -  | mã thoát 0 | ĐẠT     | 2.60
+LOI-3.2   | loi  | -  | mã thoát 0 | ĐẠT     | 0.81
+LOI-3.3   | loi  | -  | mã thoát 0 | ĐẠT     | 6.93
+LOI-3.4   | loi  | -  | mã thoát 0 | ĐẠT     | 0.57
+LOI-3.5   | loi  | -  | mã thoát 0 | ĐẠT     | 2.07
+LOI-99.1  | loi  | -  | mã thoát 0 | ĐẠT     | 0.53
+NGUON-1.1 | loi  | -  | mã thoát 0 | ĐẠT     | 1.84
+NGUON-1.2 | loi  | -  | mã thoát 0 | ĐẠT     | 1.55
+Tổng 22 cổng: 22 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY

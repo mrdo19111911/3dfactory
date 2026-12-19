@@ -1,0 +1,105 @@
+TOC MẠNG - ĐÃ TẢI VÀ LẬP DANH MỤC (2026-12-18)
+
+KẾT LUẬN
+- Tải được cả 2 gói, đúng 2 URL, không đăng nhập/chuyển hướng. Zip thật, testzip sạch, KHÔNG có đường dẫn `..`/tuyệt đối, KHÔNG có tệp chạy được/script. Chỉ giải nén phần tóc: 35 kiểu (25 hair01 + 10 system).
+- hair01_cc0.zip   227775853 B  SHA-256 49445d69848a313ec41a9970f6a0fe4bcf925c9f1c6ef40a76f119c2e07940c9
+- makehuman_system_assets_cc0.zip 280737770 B  SHA-256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107
+- BẤT THƯỜNG QUAN TRỌNG (giấy phép): gói và json ghi "CC0" cho cả 35 kiểu, nhưng dòng license trong .mhclo của 12/25 kiểu hair01 KHÁC CC0:
+  AGPL3 (10): culturalibre_hair_01/02, elvs_double_mh_braid, elvs_french_braid_variation, elvs_unkempt_french_braid, learning_anime_hair, littleright_bobcut_hair, rehmanpolanski_hair_bun_brown, sonntag78_blond_with_headband, sonntag78_junglebook_hair.
+  CC BY (2): elvs_reverse_french_braid_bun (Elvaerwyn), o4saken_long01 (CC BY 4.0, "04saken").
+  => Chỉ dùng nhóm "CC0 khớp": toigo_* (6), cortu_* (4), culturalibre_05/06, faydaen_hair_1 và 10 kiểu system (đầu tệp ghi rõ "explicitly released as CC0 in september 2020"). Nhóm AGPL3/CC BY: không dùng cho tới khi người dùng quyết.
+- Tất cả là "proxy" MakeHuman (basemesh hm08, gắn theo đỉnh lưới người MakeHuman), KHÔNG phải lưới độc lập; dùng cho nhân vật A phải tự khớp/co giãn lại. Khung bao đơn vị MakeHuman (decimet, đầu người cao ~2 đơn vị).
+
+BẢNG (tam = tam giác; ảnh = màu chính, ✔α = có kênh trong suốt thật; GP = giấy phép ghi trong .mhclo; ⚠ = khác CC0)
+ toigo_blunt_bob        hair01  2858  3600²✔α  CC0   bob ngang cằm, thẳng, dày, sạch
+ toigo_blunt_bob_bangs  hair01  4976  3600²✔α  CC0   bob mái ngang, mượt
+ toigo_curled_under     hair01  2852  3600²✔α  CC0   bob cụp vào, gọn, đẹp
+ toigo_curled_u_bangs   hair01  4976  3600²✔α  CC0   như trên có mái, màu tro
+ toigo_inverted_bob     hair01  2856  3600²✔α  CC0   bob xéo dài phía trước, vàng
+ toigo_inverted_bangs   hair01  4996  3600²✔α  CC0   bob xéo + mái
+ cortu_straight_bangs   hair01  1128  512²✔α   CC0   dài thẳng có mái, thưa, hơi mỏng
+ cortu_shaggy_green     hair01  1284  512²✔α   CC0   ngang vai rối, màu xanh, ảnh nhỏ
+ cortu_short_messy      hair01  1092  512²✔α   CC0   ngắn rối dạng dải, trông bẩn
+ cortu_strawberry_cloud hair01   576  512²✔α   CC0   xoăn bồng, thô, màu hồng
+ culturalibre_05        hair01  4948  1024²(α255) CC0 ngắn nam, khối đặc
+ culturalibre_06        hair01 14688  1024²(α255) CC0 ngắn lớp vảy, hồng
+ faydaen_hair_1         hair01   836  512x1024 RGB, không α  CC0  vàng dài ngang vai thô
+ culturalibre_01 ⚠AGPL3 hair01 4228  2048²✔α  dài thẳng đen mượt, rất tự nhiên (nữ)
+ culturalibre_02 ⚠AGPL3 hair01 3460  2048²✔α  ngắn nam
+ rehmanpolanski_bun ⚠AGPL3 4432 2048²✔α      búi thấp có dây đỏ, gọn
+ elvs_double_braid/french_variation/unkempt ⚠AGPL3  9866/8152/8200  2048²✔α  bím (đôi / đơn / rối)
+ elvs_reverse_french_braid_bun ⚠CC BY 7622 2048²✔α  búi bím to, hơi nặng
+ learning_anime ⚠AGPL3 91392 (quá nặng)  1024²  bob kiểu anime, hồng, dải to
+ littleright_bobcut ⚠AGPL3 2692 1024²✔α      bob tròn, gradient đỏ, trông hoạt hình
+ o4saken_long01 ⚠CC BY4.0 13268 2048²✔α     dài layer, nữ, nhiều tóc con
+ sonntag78_headband ⚠AGPL3 2054 · junglebook ⚠AGPL3 8576  dài rối, trông bẩn / toon
+ system long01     system  4108  2048²✔α  CC0  DÀI THẲNG sau lưng, mượt, thon, đẹp
+ system ponytail01 system  5352  2048²✔α  CC0  ĐUÔI NGỰA, tự nhiên, đẹp
+ system bob01      system  8474  2048²✔α  CC0  bob ngắn tối, hơi xù
+ system bob02      system  2248  2048²✔α  CC0  bob dải thẳng nhìn như giả (sọc rõ)
+ system braid01    system  5518  2048²✔α  CC0  bím đơn buộc một bên, đẹp
+ system short01/02/03/04 system 3678/3344/1922/1050 2048²✔α CC0  ngắn: 01,02 nam; 03 pixie nữ ngắn gọn; 04 ngắn bông tối
+ system afro01     system  2192  2048²✔α  CC0  afro, không hợp
+Bảng đủ 35 dòng (đỉnh/mặt/tam giác/ảnh/GP nguyên dòng/bbox/dung lượng): ngoai/makehuman_toc/DANH_MUC.md
+
+ĐỀ XUẤT CHO NỮ NGƯỜI LỚN TẢ THỰC (chỉ CC0 thật, xếp theo ưu tiên)
+1 system/long01 - dài thẳng, 4108 tam, mượt, rìa trong suốt tốt (kiểu thiếu nhất)
+2 system/ponytail01 - đuôi ngựa
+3 hair01/toigo_blunt_bob - ngang vai/bob thẳng; ảnh 3600² nét (nặng ~VRAM, nên hạ cỡ)
+4 hair01/toigo_blunt_bob_with_bangs - có mái
+5 hair01/toigo_inverted_bob - bob xéo
+6 hair01/toigo_curled_under_bob - bob cụp vào
+7 system/braid01 - bím một bên
+8 system/short03 - ngắn nữ (pixie)
+9 hair01/cortu_straight_bangs - dài có mái nhưng thưa (cần ảnh lớn hơn 512²)
+10 (cần quyết) culturalibre_01 AGPL3 hoặc elvs/rehman bun - nếu muốn búi/dài tự nhiên hơn; hiện chưa có kiểu búi CC0 chắc chắn ngoài bun AGPL3.
+Chưa có "dài sóng" CC0 chắc chắn (cortu_strawberry quá thô).
+
+Ảnh tổng hợp: _log/dot_1812f/toc_mang/to_1.png .. to_4.png (35 thumb gốc chép ở .../xem_truoc/). Tệp: ngoai/makehuman_toc/{NGUON.md,DANH_MUC.md,tai_ve,giai_nen}; script ngoai/_cong_cu_toc/.
+
+CHƯA LÀM / CHƯA CHẮC
+- Chưa kiểm cỡ/tỉ lệ khớp lên đầu nhân vật A (cần bước khớp lại; proxy MakeHuman gắn theo đỉnh cơ thể MakeHuman).
+- Mâu thuẫn giấy phép (header AGPL3/CC BY vs json CC0) chưa xác minh; có thể do header cũ. Chưa kiểm nhóm hair02/hair03 (không tải theo lệnh).
+- Nhận xét hình dạng dựa trên thumb (một góc nhìn), chưa dựng 3D; chưa kiểm lưới có tự giao/độ dày.
+- Nhật ký tải: _log/dot_1812f/toc_mang/curl_*.log.
+
+==== LƯỢT 2 (hair02 + hair03; người dùng duyệt: dùng cá nhân, không thương mại) ====
+KẾT LUẬN: tải + giải nén đủ 35 kiểu mới (21 + 14). Zip sạch (không `..`, không đường dẫn tuyệt đối, không tệp chạy được). Máy chủ không đòi đăng nhập/điều khoản.
+- hair02_ccby.zip 72283345 B  SHA-256 c681e5efd37df4007a52253a8d071aedbfe3b614f199d8dae4ae76d5bd7d95c9
+- hair03_ccby.zip 40087657 B  SHA-256 776c277cb6bcebc32907e05fa94d119e48742cdc1c34183996fc3e65e17a2740
+- Giấy phép trong tệp: hair02 CC_by (Elvaerwyn) trừ witchy_lil_bob AGPL3; hair03: culturalibre_11-18 cc-by, o4saken CC BY 4.0, punkduck_alpha7_* và grinsegold_* AGPL3. Chi tiết nguyên dòng: DANH_MUC.md (mục "Luot 2"). Tờ ảnh: _log/dot_1812f/toc_mang/to_5.png..to_8.png.
+- Không phải tóc nữ/đầu người lớn: GRUMP (nam), MAXWELL (nam), KEYLTH, THAT_80S_BABE (ghi "cho nam"), culturalibre_11 (Iroh, hình học lạ), 12 (hoạt hình xanh), 14 (Superman), micky_afro (hai búi tròn kiểu Mickey), braided_rows (cornrow ngắn). Không có râu/lông mày/trẻ em trong hai gói.
+Bảng (tam giác; ảnh; α; nhận xét):
+ elvs_adrienne      9381  1024² ✔α  dài sóng nhẹ ngang ngực, tự nhiên, đẹp (ưu tiên)
+ elvs_ashley_may    8467  1024² ✔α  ngang vai gợn sóng + xoăn đuôi, đẹp nhất hair02 (ưu tiên)
+ elvs_daisy         6639  1024² ✔α  dài thẳng rẽ giữa, 2 lọn trước, tự nhiên
+ elvs_short_daisy   3571  1024² ✔α  bob dài ngang cằm rẽ giữa, tự nhiên (ưu tiên)
+ elvs_hazel         4181  1024² ✔α  dài thẳng/gợn, đuôi mảnh, hơi lơ thơ
+ elvs_katherine     5041  1024² ✔α  dài ngang vai có mái bằng, hồng (đổi màu được)
+ elvs_lady_hippy    5020  1024² ✔α  dài thẳng rẽ giữa, cam
+ elvs_island_princess 8954 1024² ✔α dài đen buông thưa, hoa hồng nhỏ
+ elvs_50s_updo      2677  1024² ✔α  búi cao kiểu thập niên 50, gọn, nữ (ƯU TIÊN, loại búi)
+ elvs_braid_bun    21016  ảnh 2050² ?α  búi bím dạng nón len, màu be: trông như mũ, không hợp
+ elvs_lara          27816 2048² ✔α  bím đuôi dài, nặng; dùng được nếu cần bím
+ elvs_inverted_curly_bob 2980 2048² ✔α bob xéo gợn, thưa nhìn cũ
+ elvs_witchy_lil_bob 1513 1024² ✔α  bob mái bằng vàng, rẻ, đẹp (AGPL3)
+ elvs_short_side_do 98660 1024² RGB (không α) bob đen xéo, quá nặng
+ elvs_wavy_bob      4288  1024² RGB không α  khối đen xù xấu (loại)
+ culturalibre_13   34425  1024² ✔α  đuôi ngựa cao tóc ngắn kiểu anime, nâu; nặng
+ culturalibre_17   13392  1024² RGB  dài sóng nhiều lớp, tả thực kiểu nghệ thuật, hồng-nâu (không α, rìa cứng)
+ culturalibre_18    7992  1024² RGB  dài mái bằng nhiều lớp (đẹp kiểu stylized)
+ grinsegold_bun/bow  5372/992 1024² ✔α  thô, màu lạ (loại)
+ o4saken_chinesebob 10108 2048² ✔α  bob dài tối mềm, rìa dải thô
+ o4saken_curly01  120022 2048² ✔α  xoăn dày, quá nặng
+ punkduck_alpha7_curly/curly2 11304/6026 ✔α  xoăn dài thưa kiểu sợi tả thực (AGPL3)
+ punkduck_alpha7_long/long2 3888/3596 2048²/1024² ✔α  dài thẳng sợi mảnh, tả thực, hơi lơ thơ (AGPL3)
+ĐỀ XUẤT BỔ SUNG (kiểu lượt 1 chưa có): dài sóng = elvs_adrienne, elvs_ashley_may; búi = elvs_50s_updo; bob dài rẽ giữa = elvs_short_daisy; dài thẳng sợi tả thực = punkduck_alpha7_long2 hoặc elvs_daisy; dài sóng nhiều lớp = culturalibre_17 (không α).
+CHƯA CHẮC: 8 kiểu hair02 có PNG mà PIL không mở được (chỉ đọc IHDR); nhận xét từ thumb một góc; chưa khớp lên đầu A; chưa kiểm tự giao.
+
+==== LƯỢT 3 (tên Việt + danh mục tóc cho app) ====
+KẾT LUẬN: đã sinh `xuong/toc_tep/danh_muc.toml` = 67 khối [[toc]] (70 kiểu, loại 3 kiểu dung=0). Tự đọc lại bằng tomllib: hợp lệ, 67 id và 67 tên đều khác nhau, tên ≤ 22 ký tự, 67 đường GLB có thật, 67 ảnh nhỏ có thật. `an` = 5 mã sinh_*. Không còn cảnh báo thiếu tên/thiếu GLB.
+- Tệp: ngoai/_cong_cu_toc/ten_kieu.tsv (nguồn sự thật cho tên; sinh bằng tao_ten_kieu.py), ngoai/_cong_cu_toc/sinh_danh_muc.py.
+- Số kiểu theo nhóm (thu_tu): dài thẳng 11 (101+), dài sóng/xoăn 9 (201+), buộc/bím/búi 10 (301+), ngang vai/bob 12 (401+), ngắn nữ 2 (501+), tóc nam 8 (601+), hình lạ/cách điệu/thô 18 (701+).
+- dung = 0 (ba kiểu, nhìn ảnh xem trước): mh_culturalibre_hair_11 (khối trắng rách như sọ, không ra tóc), mh_culturalibre_hair_12 (khối xanh hoạt hình, không ra tóc), mh_elvs_wavy_bob (khối đen xù, không ra dáng tóc).
+- Lưu ý: nhóm "tóc nam" và "hình lạ" vẫn dung = 1 và nằm cuối bảng (thứ tự 600+/700+); app có thể bỏ qua theo nhóm nếu muốn. Tác giả/giấy phép chép từ danh_sach.tsv của agent chuyển (dòng đã có sẵn; kiểu hair01 trích dòng đầu tệp).
+- Chạy lại: python -I ngoai/_cong_cu_toc/sinh_danh_muc.py [--loai <tệp>]   (tệp loại: mỗi dòng "id<TAB>lý do"; ví dụ id: mh_elvs_lara_hair). Ghi đè xuong/toc_tep/danh_muc.toml.

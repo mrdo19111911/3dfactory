@@ -1,0 +1,51 @@
+id = "MAT-0.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+
+[so_do]
+cargo_test = "unittests: test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s | Doc-tests: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s | EXIT 0"
+canh_bao_code = 0                 # chỉ cảnh báo manifest gốc: unused workspace dependency `xuong-nguon` (LOI-0.1, không thuộc MAT)
+ten_52_rust_vs_python = "52/52 trùng từng ký tự và thứ tự (TEN_ARKIT so với bo_xuong/_arkit_bang.TEN, nạp bằng importlib)"
+ten_52_vs_chuan_arkit = "52/52 trùng thứ tự chuẩn ARKit (eyeBlinkLeft … tongueOut, như ARFaceAnchor.BlendShapeLocation/Live Link Face); hai nguồn KHÔNG lệch nhau"
+bien_the_enum_vs_ten = "52/52: tên biến thể NutArkit = PascalCase của tên ARKit; EyeBlinkLeft = 0, TongueOut = 51; 52 tên không trùng"
+test_ten_that = "nut::thu::ten_dung_thu_tu_arkit so as_bytes() từng tên với TEN_PYTHON[i], chi_so == i, tu_ten ngược; chi_so_lien_tuc kiểm transmute an toàn"
+test_tron = "tron::thu::tron_dau_gia_huu_han: w=0 giữ nguyên (< 1e-6 m); jawOpen=1 + smileL=0,5 → hữu hạn, dời lớn nhất trong (5 mm, 100 mm)"
+dau_gia_dinh = "1 982 đỉnh đầu (33 vòng × 60 đoạn + 2 cực) + 2 × 86 đỉnh mắt = 2 154 (test chấp nhận 1 900–2 300)"
+dau_gia_r = "R_DAU = 0,09 m; R_MAT = 0,012 m; tâm mắt (±0,032; 1,62; 0,072)"
+khe_mieng = "6 ô bỏ (j = 57,58,59,0,1,2) ở vòng 21: rộng đo lại 51,9 mm (mục tiêu ~50), cao 7,6 mm, ~32,5–40,1 mm dưới tâm đầu; đối xứng gương qua x = 0"
+hinh_l3_gia = "3: UprLidDnLeft (x = +0,032), UprLidDnRight (x = −0,032), SmileLeft; test l3_doi_xung: cùng số đỉnh, Σ delta.y lệch < 1e-5"
+xuong_gia = "12: head, ham, mat.L, mat.R, lip.T, lip.B, lip.T.L, lip.T.R, lip.B.L, lip.B.R, lips.L, lips.R; KhopDinh::kiem ok cả 12"
+he_truc = "glTF: y lên (TAM_DAU.y = 1,6), mặt +z (mắt z = +0,072, φ = 0 nhìn +z), Left = +x (mat.L, UprLidDnLeft, lip.*.L ở x > 0)"
+file_dong = "kieu.rs 110, gia.rs 192, nut.rs 109, tam.rs 89, gia_vung.rs 90, tron.rs 95, lib.rs 17; mọi file xuong-mat < 200"
+ham_dai_nhat = "gia_vung.rs VungGia::dung 40 dòng; dau_gia 37 dòng (đếm bằng script đếm ngoặc)"
+todo_unimplemented_panic = "0 todo!/unimplemented!/panic! trong src"
+
+ly_do = """
+cargo test -p xuong-mat xanh (18/18), không cảnh báo của code MAT. 52 tên NutArkit trùng từng ký tự và thứ tự với
+_arkit_bang.TEN và với thứ tự chuẩn ARKit; test thật sự so từng tên (byte) và chỉ số. tron() chạy trên đầu giả với vùng giả
+(w = 0 giữ nguyên, w ≠ 0 dời hữu hạn). kieu.rs đủ NutArkit, TrongNut, VungTen, Muc, XuongMat, HinhSua, HinhKhung, VaoVung,
+RaVung, BangLai, LoiMat, trait VungMat 5 hàm (object-safe, dùng &dyn); tron/nuong đúng chữ ký mục 3. lib.rs chỉ //! + pub mod,
+có vrm_preset. Kiểu lõi (Vec3, Quat, Trs, NhanVat, Da, Hinh, KhopDinh, LoiKieu) xuất lại từ xuong-kieu, không định nghĩa lại.
+Cargo.toml chỉ xuong-kieu + glam (workspace). Dữ liệu giả đúng mô tả (đo lại: khe 51,9 mm, 2 154 đỉnh, r 9 cm / 12 mm, 3 L3, 12 xương).
+"""
+
+ghi_chu = [
+  "Lệch chữ ký có lý do: VaoVung.luoi là &NhanVat (lõi không có kiểu Luoi; đã ghi trong mat_gui_loi.md); VaoVung.nhom/khop dùng NhomTrongSo/KhopRigify TẠM ở tam.rs (lõi chưa có, đã xin ở mat_gui_loi.md #1, #2, mat_gui_nguon.md). nuong trả [Hinh; 52] đúng; TrongNut = [f32; SO_NUT] (SO_NUT = 52).",
+  "Kiểu tạm NhomTrongSo, KhopRigify là `pub` (không riêng tư như 00_subchat gợi ý) vì VaoVung công khai cần chúng; file ghi rõ 'KIỂU TẠM, CHỜ LÕI/NGUỒN' và có trong yêu cầu — chấp nhận.",
+  "Module thừa so với mục 2: nut.rs (enum + tên, kieu.rs xuất lại; giữ kieu.rs gọn), tam.rs (kiểu tạm), gia_vung.rs (vùng giả cài VungMat để tron/nuong và crate con thử độc lập). Đều hợp luật (một trách nhiệm, < 200 dòng); đề nghị ghi vào mục 2 của 04_mat.md.",
+  "TEN_PYTHON trong test là bản chép tay, không đọc file Python lúc test; người kiểm đã so độc lập với file Python: trùng.",
+  "nut.rs dùng unsafe transmute u8 → NutArkit (có kiểm i < 52 và test liên tục) — chấp nhận, có thể thay bằng bảng const [NutArkit; 52] cho sạch.",
+  "nuong.rs:15 .expect(\"0..52\") không thể xảy ra; gia.rs:75 .unwrap() trên khoảng đỉnh không rỗng — không phải panic! trong thân giả.",
+  "Khe miệng là dải ô bị bỏ cao 7,6 mm (miệng hé), không phải khe đường 0 mm; mắt có 86 đỉnh/mắt (thưa) — đủ cho khung.",
+  "Manifest gốc cảnh báo unused workspace dependency `xuong-nguon` (thuộc LOI-0.1).",
+]
+
+lenh = [
+  "cd D:\\single-person-v4\\xuong && cargo test -p xuong-mat",
+  "python -I <scratch>\\kiem_mat01\\so_ten.py   # so 52 tên Rust (enum + TEN_ARKIT) với _arkit_bang.TEN và thứ tự chuẩn ARKit",
+  "python -I <scratch>\\kiem_mat01\\khe.py      # đo lại khe miệng, số đỉnh đầu giả",
+  "python -I <scratch>\\kiem_mat01\\dem_ham.py  # đếm dòng hàm mọi crate MAT",
+  "grep todo!|unimplemented!|panic!|expect|unwrap crates/xuong-mat*/src",
+  "scratch = C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\365154307367\\scratchpad",
+]

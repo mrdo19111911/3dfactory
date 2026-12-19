@@ -1,0 +1,50 @@
+id = "MAT-2.3"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+ngay = "2026-12-10"
+tieu_chi = "mảng giả: trượt dời đúng ±1 %, ngoài mặt nạ 0; phồng 5 mm theo pháp tuyến ±0,1 mm; xoay giữ khoảng cách tới trục ±0,05 mm (04_mat.md dòng 116)"
+
+ly_do = """
+Đạt cả ba tiêu chí, đo bằng lưới và mã do người kiểm tự dựng (không dùng gia.rs/gia_mi.rs của tác giả; khoảng cách điểm→lưới tự viết, brute force).
+- Trượt (truot_tren_mat): mảng phẳng 61x61 bước 1 mm có lệch ngẫu nhiên 0,3 bước, 4 biên độ (−6..+10 mm), hướng xiên/hướng có thành phần pháp tuyến lớn:
+  sai tương đối của quãng dời tối đa 1,1e-4 (cần ≤ 1e-2), |z| = 0 (đỉnh ở lại trên mặt), ngoài mặt nạ đổi 0.
+  Cầu r = 90 mm (40x80, 14x28): sai cung (góc giữa vị trí đầu/cuối × r so với w·biên độ) 0,07–0,09 % khi biên độ ≥ 10 mm (lưới 40x80), 0,3–0,8 % (lưới thô 14x28);
+  điểm sau trượt cách mặt lưới ≤ 7,7e-9 m (tức nằm trên mặt). Nếp chữ V 90° (z = −|x|), đi qua nếp: x = 0,0357 (kỳ vọng giải tích 0,0356), z = −0,0057 (−0,0056) → đúng đường mở phẳng.
+  Hiệu năng: cầu 45 002 đỉnh, 1 464 đỉnh trượt 8 mm → 7,9 ms; BeMat::moi 3,4 ms.
+- Phồng (phong_mem, cat 0,01/0,3/0): cầu 40x80 lệch khỏi 5 mm·w' theo pháp tuyến giải tích tối đa 0,0010 mm, cầu thô 14x28 0,0064 mm; ngoài mặt nạ 0.
+- Xoay (xoay_mem): 300 lần trục ngẫu nhiên (không chuẩn hoá, góc ≤ 6 rad, cat ngẫu nhiên), mặt nạ trên cầu 30x60: lệch khoảng cách tới trục / dọc trục tối đa 7,5e-8 m (7,5e-5 mm; cần ≤ 0,05 mm); ngoài mặt nạ đổi 0.
+- Đầu vào xấu (15 ca: rỗng, chỉ số tam giác/đỉnh ngoài phạm vi, out/khung ngắn hơn, mặt nạ chi_so dài hơn trong_so, NaN/inf ở hướng/biên độ/w/cat, trục 0, hướng vuông góc mặt): 0 panic.
+- Luật cứng: 6 file mới (be_mat 156, truot_mat 53, mem 36, phep_mem 35, khep_lan 145, khep_do 58, gia_mi 95 dòng) đều dưới 200; 0 unsafe/todo!/unwrap/expect ngoài test.
+"""
+
+ghi_chu = [
+  "Tên file lệch kế hoạch: kế hoạch ghi truot.rs/phong.rs/xoay.rs nhưng các file này vẫn là bản thô (doc còn ghi 'MAT-2.3 sẽ thay'); toán tử mới nằm ở truot_mat.rs (truot_tren_mat), phep_mem.rs (phong_mem, xoay_mem), mem.rs. Chữ ký mới khác chữ ký cũ (cộng delta vào out, có BeMat/cat). Nên cập nhật doc cũ hoặc ghi rõ ở 04_mat.md (nên sửa, không chặn).",
+  "Trượt dừng ở đường may: lưới có cột đỉnh trùng vị trí (kiểu glTF tách đỉnh theo UV) thì chieu() đi cục bộ theo chỉ số đỉnh nên không vượt được đường may; ca thử cầu tách may, đỉnh cách may 2 cạnh trượt 0,03 m chỉ đi 0,0188 m (dừng tại may, không lỗi). Trên lưới thật Antonia (36 030 đỉnh) KHÔNG có đỉnh trùng vị trí nên hiện không ảnh hưởng; nếu sau này nạp lưới tách đỉnh cần hàn đỉnh trước.",
+  "Hướng trượt cố định theo véc-tơ thế giới rồi chiếu lên mặt tiếp xúc tại từng bước, nên với biên độ lớn (≳ 1 rad cung, vd 0,2 m trên cầu r 0,09 m) quỹ đạo không phải cung lớn mà cong dần về điểm nơi pháp tuyến ∥ hướng; quãng đi dọc đường vẫn đúng biên độ. Đây là thiết kế (đã ghi trong doc), không vi phạm tiêu chí; MAT-5.x chỉ dùng biên độ vài mm.",
+  "Trượt biên độ rất nhỏ (< 0,5 mm) trên cầu thô vượt ±1 % tương đối (2–5 % ở w·biên độ ≈ 0,3 mm, tuyệt đối ≤ 0,01 mm) do mặt lưới là đa giác (độ võng cạnh 7 mm ≈ 0,07 mm); tiêu chí kế hoạch nói 'mảng giả' (phẳng) nên không tính lỗi.",
+  "Phồng đi theo pháp tuyến ĐỈNH của khung_dinh (MAT-2.2). Trên lưới bất quy tắc, mặt nếp dốc (biên độ 4 mm, bước sóng 21 mm, độ dốc ~50°, bước lưới 1 mm) pháp tuyến đỉnh lệch pháp tuyến giải tích đến 0,07 mm (lưới đều), 0,21 mm (lệch 0,1 bước), 0,56 mm (lệch 0,3 bước) so với 5 mm phồng. Thuộc khung_dinh chứ không phải toán tử; ghi nhận để MAT-5.5 (cheekPuff) biết.",
+  "NaN ở góc/biên độ/w truyền thẳng ra out (xoay góc NaN → out NaN), không panic và không báo lỗi; hàm trả () nên không có đường báo. truot_tren_mat bỏ qua NaN đúng. Nên lọc NaN ở xoay_mem/phong_mem cho đồng bộ (nên sửa, không chặn).",
+  "Mã đo độc lập: C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat_dot3/src/truot.rs + chung.rs.",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-hinh --offline",
+  "cd <scratch>/kiem_mat_dot3 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin truot",
+  "D:/single-person-v4/xuong/target/release/truot.exe",
+  "scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad",
+]
+
+[so_do]
+test_xuong_mat_hinh = "test result: ok. 35 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 7.76s"
+truot_phang = "sai tương đối max 1.1e-4 (4 ca biên độ/hướng); |z| 0; ngoài mặt nạ 0"
+truot_cau_40x80 = "sai cung 0.069–0.090 % (s ≥ 10 mm), cách mặt lưới ≤ 7.7e-9 m, lệch vị trí so cung lớn lý tưởng ≤ 1.3e-4 m (độ võng lưới)"
+truot_cau_14x28 = "sai cung 0.29–0.82 % (s ≥ 10 mm), cách mặt lưới ≤ 9.3e-10 m"
+truot_nep_V = "x 0.0357 vs 0.0356, z −0.0057 vs −0.0056 (s 15 mm qua nếp 90°)"
+truot_hieu_nang = "45 002 đỉnh, 1 464 đỉnh trượt 8 mm: 7.9 ms; BeMat::moi 3.4 ms"
+phong_5mm_cau_40x80 = "lệch pháp tuyến giải tích ≤ 0.0010 mm"
+phong_5mm_cau_14x28 = "lệch pháp tuyến giải tích ≤ 0.0064 mm"
+phong_mat_nep_dot_ngoat = "0.069 mm (lưới đều) / 0.21 mm (lệch 0.1) / 0.56 mm (lệch 0.3): do pháp tuyến đỉnh MAT-2.2, ghi nhận"
+xoay_300_truc = "lệch khoảng cách tới trục / dọc trục max 7.45e-8 m; ngoài mặt nạ 0"
+dau_vao_xau = "15 ca, 0 panic; NaN góc → out NaN (không báo)"
+luat_cung = "file mới ≤ 156 dòng; 0 unsafe/todo!/unwrap/expect ngoài test"

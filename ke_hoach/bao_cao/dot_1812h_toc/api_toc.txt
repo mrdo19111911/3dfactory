@@ -1,0 +1,75 @@
+API_TOC (chi doc; goc = D:\single-person-v4\xuong; "kc" = khoang cach co dau, met)
+
+1. KIEU
+- xuong-toc/src/kieu.rs:9-10 `pub use xuong_kieu::kieu::{BoKhung,...,Mat4,NhanVat,Quat,TenVrm,Vec3,Xuong}`; `pub use xuong_va_cham::kieu::TruongKc`.
+  Vec3/Mat4/Quat/DVec3/DMat3 = GLAM 0.34.3 (f32; f64 dung DVec3/DQuat) (xuong-kieu/src/lib.rs:70; Cargo.toml goc:23).
+- kieu.rs:16 `pub struct LuoiToc { pub dinh: Vec<Vec3>, pub tam: Vec<[u32;3]>, pub vat_lieu: Vec<u32> }` (he glTF, met).
+- xuong-va-cham/src/kieu.rs:37 `pub trait TruongKc { fn kc(&self, p: Vec3) -> (f32, Vec3); fn lip(&self)->f32 {0.0}; fn song_song(&self)->Option<&(dyn TruongKc+Sync)> {None} }`
+  kc: MET, am = ben trong, phap tuyen DON VI HUONG RA NGOAI; khong co hinh -> (KC_XA=f32::MAX, +Y). Tam giac CCW nhin tu ngoai.
+- xuong-kieu/src/luoi.rs:22 `pub struct NhanVat { ten, dinh: Vec<Vec3>, tam: Vec<[u32;3]>, uv: Option<Vec<Vec2>>, phap: Option<Vec<Vec3>>, nhom: Vec<NhomLuoi>, khung: BoKhung, da: Option<Da>, hinh, ghi_chu: BTreeMap }`.
+- xuong-toc/src/kieu_can.rs:9 `ThamSoCan{khe,bien,tau,lambda:f64,w_xoay:f64,so_vong,vanh,kinh,xoay_max,ti_le_max}`; :39 `KetQuaCan{ma_tran:Mat4,ti_le,goc_xoay,doi,so_moc,so_vong,so_do:u64,e_dau,e_cuoi:f64,khong_huu_han}`;
+  :55 `DoCan{so_dinh, ngoai_truoc:f64, min_truoc, ngoai_sau:f64, min_sau, so_day, doi_tren_10mm:f64, doi_max, khong_huu_han}` (do_can.rs:28 `day_va_do(&mut [Vec3], &dyn TruongKc, toi_thieu)->DoCan`).
+
+2. KcHop (xuong-va-cham/src/kc_hop.rs)
+- :31 `pub fn moi(dinh:&[Vec3], tam:&[[u32;3]], dung_sai_han:f32) -> KcHop` (app dung 1e-6): han dinh -> va_lo -> tach thanh phan lien thong -> moi thanh phan 1 `KcLuoi` (cay hop bao `cay_bao`, pseudo-normal Baerentzen-Aanaes). Khong rayon.
+- `impl TruongKc for KcHop` :87: min kc qua thanh phan, bo qua thanh phan xa theo hop bao. Truy van ~ O(log n) (cay hop bao). `lip()` khong ghi de (mac dinh 0).
+- KHONG ban tia. Co `diem_gan(p)->Vec3` (:77, diem gan nhat tren MOI mat). Chi so tam giac + toa do trong tam: o `KcLuoi::diem_gan(p)->(Vec3,u32)` (kc_luoi.rs:87, u32 = chi so tam giac cua luoi DA HAN) va `tam_giac::diem_gan_tam_giac(p,a,b,c)->(Vec3,Vec3)` (tam_giac.rs:58); KcHop khong lo ra tam giac/trong tam.
+- Thoi gian dung: dau mau 4242 dinh/8436 tam = 9.5-13.5 ms (chay4.log). Than Antonia day du: KHONG co so ghi (KhoTocThat::dung dung lai KcHop::moi moi lan, khong cache).
+
+3. CAN DAU (xuong-toc/src)
+- can_dau.rs:151 `pub fn can_tinh(t:&LuoiToc, da:&dyn TruongKc, ts:&ThamSoCan)->KetQuaCan`: DONG DANG (ti le deu+xoay+doi, 7 an) Levenberg-Marquardt/Gauss-Newton kieu ICP mot phia diem-toi-mat-phang; E = sum rho_Cauchy(f(Sp)-khe) tren "moc" + lambda*phat tham nhap + tien nghiem xoay.
+  Mac dinh so_vong=60 (dung som khi buoc <1e-7), moc = luoi o vanh 10 x kinh 32 (<=320 diem mat trong, hop_dau::chi_so_mat_trong), moi vong toi da 12 lan thu mu; cap Lipschitz bo truy van; 1 luong, f64 tat dinh.
+- ThamSoCan::default (kieu_can.rs:28): khe .002, bien .001, tau .01, lambda 4, w_xoay 10, so_vong 60, vanh 10, kinh 32, xoay_max .35, ti_le_max 1.3.
+- tuong_tu.rs: `bien_doi_tuong_tu` (Horn quaternion, Jacobi 4x4); :101 `pub(crate) fn giai_lm(a:[[f64;8];7], mu)->Option<[f64;7]>` khu Gauss chon tru CO DINH 7x7 (khong dung duoc cho n lon).
+- hop_dau.rs:23 `pub fn cau_trong_toc(t:&LuoiToc)->(Vec3,f32)` mat cau "da dau trong" (tam, ban kinh) cua luoi: khop cau dai so 4x4; :150 `hop_bao(&[Vec3])->(Vec3,Vec3)`.
+- hop_dau_than.rs:8 `pub fn hop_dau(nv:&NhanVat)->(Vec3,Vec3)` hop bao dinh co trong so Head>=0.5 (panic neu thieu da/Head; app boc o toc_that.rs:59 `hop_dau(nv)->Result`).
+- can_dau_mau.rs (da co, G-5): `tham_so_dau_mau()`, `ma_tran_dau_mau(dau_mau:&LuoiToc, hop:(Vec3,Vec3), da:&dyn TruongKc)->(Mat4,KetQuaCan)` (tho theo hop dau -> can_tinh khe 0, lambda 0, bien -1), `dat_theo_dau_mau(t,m,da,toi_thieu)->(LuoiToc,DoCan)`. Chi la 1 dong dang: khong bien dang.
+- sinh_dau.rs la `mod sinh_dau;` RIENG TU (lib.rs:30); chi `nang_chan` re-export `pub use crate::sinh_dau::MocDau`.
+  `pub struct MocDau{tam:Vec3,cam:f32,cao:f32}`; `moi<D:TruongKc>((lo,hi),&D)->MocDau` (cam = quet 40 mau y o z=80% hop, kc<4 mm; tam=cam+0.62*cao); `y(y_ti_le)->f32 = cam+y*cao`;
+  `phuong_vi(p)->f32 do (|dx|.atan2(dz); 0 truoc..180 sau)`; `y_chan(pv_do)->f32 = y(noi_suy(CHAN_TOC,pv))`.
+  `const CHAN_TOC:[(f32,f32);11] = [(0,.80),(25,.795),(42,.75),(56,.66),(68,.55),(78,.47),(88,.52),(100,.57),(116,.50),(138,.27),(180,.22)]` (do, ty le cam->dinh; smoothstep tung khoang).
+- nang_chan.rs: `DauNang{moc:MocDau,len:Vec3}`, `DauNang::tu_nhan_vat(nv)->Result<(DauNang,KcHop),String>`, `nang_va_day`, `nang_chan_toc` (thanh Chan toc).
+
+4. PHU THUOC / GIAI HE
+- xuong-toc/Cargo.toml: xuong-kieu, xuong-goi, serde, xuong-va-cham, xuong-lo-xo (+dev: xuong-glb, xuong-nguon, xuong-do-da). KHONG rayon, KHONG nalgebra/faer; Cargo.toml goc chi ghi glam, serde, toml, zip, flate2. Khong crate nao dung rayon.
+- Song song = std::thread::scope (xuong-toc: day_nhanh.rs:142, sinh_soi.rs:38; xuong-do-da bvh.rs). Khong thu vien dai so ngoai glam.
+- Giai he tuyen tinh co san: (a) xuong-hinh-sua/src/rbf.rs:7 `pub fn cholesky(a:&mut [f64], n)->Result<(),LoiHinhSua>` + :34 `giai_cholesky(l:&[f64], n, b:&mut [f64])` (dense n x n, f64, SPD, tu viet; `pub mod rbf` lib.rs:19; crate nay phu thuoc xuong-kieu, glam, xuong-da, xuong-phu, xuong-do-da -> xuong-toc KHONG duoc phu thuoc cho de tranh vong/nang; chua kiem vong). (b) xuong-toc tuong_tu.rs giai_lm 7x7 + hop_dau.rs 4x4 (khu Gauss co dinh). Khong co LU/CG tong quat; xuong-pbd chi Gauss-Seidel rang buoc.
+
+5. APP (xuong-app/src)
+- kieu_ghep.rs:130 `pub trait KhoToc: Send { fn danh_muc(&self)->Vec<KieuTocXem>; fn dung(&mut self,id:&str,nv:&NhanVat)->Result<Vec<LuoiVe>,String>; fn da_dat(&self,_id)->Option<Arc<LuoiToc>>{None}; fn anh(&self,_id)->Option<Arc<AnhToc>>{None}; fn goi(&self)->Option<DsGoi<GoiToc>>{None}; fn tep(&self)->Option<KenhTocTep>{None} }`
+  :154 `pub type KenhTocTep = Arc<RwLock<ghep::toc_tep::BangTocTep>>`.
+- ghep/toc_vai.rs:79 `TangToc::tinh`: lay nhan_vat tu tang Xuong -> `kho.dung(id,nv)` -> da (toan luoi theo xuong Head, w=1) -> `toc_tho = kho.da_dat(id).zip(nv_arc)` -> `nang_toc(&mut luoi, nv, du_an.toc_nang_mm)` (:66, goi `DauNang::tu_nhan_vat(nv)` = DUNG LAI KcHop lan nua, roi `nang_va_day`; mm==0 -> khong dung gi) -> ghi `toc_nang_mm`. Ket qua khong nho them: tang tra KetQuaTang; kho nho `tho` theo id (kieu tep/danh muc nho mai, toi da NHO_TOI_DA danh muc) va `da_dat`.
+- Dung lai toc khi: tang_goc.rs:23 ChonToc/DatNangToc; tang.rs:51 `Toc => &[Than, Xuong]` => doi dang than (thanh) va doi xuong deu bat toc; ung_dung_lenh.rs:19 so sanh toc / toc_nang_mm; thanh Chan toc = DatNangToc => chay lai CA `dung` (KcHop::moi + can + day) roi nang. Doi dang MAT: tang Mat, khong keo Toc. Goi toc doi (goi/toc.rs:138) cung danh dau Toc.
+- ghep/toc_that.rs:147 `KhoTocThat::dung`: hop_dau(nv) -> `KcHop::moi(&nv.dinh,&nv.tam,1e-6)` (MOI LAN, ca than) -> (kieu sinh: sinh(k,hop,&kc)+day_va_do 1mm) | (tep/danh muc: doc GLB 1 lan, neu `dau_mau`: `ma_tran_dau_mau` + `dat_theo_dau_mau(…,1e-3)`; khong thi `can_vao_than`) -> kiem NaN -> phap -> LuoiVe. Log `xuong_nhat_ky::buoc!("toc", ...)`. `dung` KHONG biet mat/xuong mat; chi co nv (dinh, tam, khung, da).
+  dau mau doc 1 lan theo duong (`dau_mau_cua`, HashMap<String,Arc<LuoiToc>>, :138).
+- ghep/toc_tep.rs: `#[derive(Clone,Debug,Default,PartialEq,Deserialize)] #[serde(deny_unknown_fields)] pub struct TocTep{id,ten,tep,anh:Option,dau_mau:Option<String>,tac_gia:String,giay_phep:String}`; `BangTocTep{toc:Vec<TocTep>, an:Vec<String>}` cung deny_unknown_fields; `doc(&str)->Result<BangTocTep,String>` (kiem id/ten/duong; dau_mau phai .glb tuong doi khong ".."); `doc_tep(&Path)->(BangTocTep,Option<String>)` (thieu tep = rong). Tep: `<goc>/xuong/toc_tep/danh_muc.toml` (env XUONG_TOC_TEP, "0" = tat). Them truong moi vao TocTep = phai them `#[serde(default)]`, neu khong danh muc cu/tep hien co loi (deny_unknown_fields chi chan KHOA LA).
+
+6. NHAN VAT MAC DINH / MAT
+- Antonia: `xuong_nguon::doc_ncm::TEP_MAC_DINH = "newcharmorph/du_lieu/antonia_e.npz"` (doc_ncm.rs:34), nap bang `doc_ncm::nap`, dung `xuong_nguon::dung::tu_newcharmorph(&ncm,&ThamSo,&TuyChonDung)`; goc du an `xuong_app::ghep::goc_du_an()` (SP4_GOC, mac dinh D:\single-person-v4).
+- TenVrm (xuong-kieu/src/ten_vrm.rs:20-22): Hips,Spine,Chest,UpperChest,Neck,Head,LeftEye,RightEye,Jaw,Left/RightShoulder,... CO enum LeftEye/RightEye; xuong-nguon/ten_vrm.rs:30 map "eye.L/eye.R". NHUNG khung Antonia KHONG co xuong mat (chu thich do_chan_toc_long_may.rs:~66: "khong co xuong mat trong khung"). Co Head, Neck, Shoulder.
+- Tam mat: trung binh y cac dinh "cau mat" = `pm.tam[1]` (PhanMat, mat_mi::nap(goc,&ncm,&mat.khop)) tren `nv.dinh`. Mep tren long may: p99 y cua `pm.long_may.vi_tri(&nv.dinh,&phap)` (soi app moc; BoSoi trong ghep/mat_mi_soi.rs:229 long_may). Cho `doc_mat::nap(NguonMat::mac_dinh(&goc),&ncm)` + `mat_mi::nap`. Thoi gian: test in ms nhung KHONG co so luu trong tep log/bao cao tim thay.
+- So da do (Antonia mac dinh, Chan toc 0): y_chan(0°) cao hon mep tren long may 46.7 mm; tam mat THAP hon mep tren long may 21.3 mm; cam thap hon 139.3 mm; dinh dau cao hon 93.2 mm (ke_hoach/bao_cao/dot_1812d/chan_toc_long_may_bang.txt).
+- Dau mau: `ngoai/_cong_cu_toc/moc_dau_mau.py` (moi, 21:00) doc base.obj: tam mat helper/joint-l/r-eye, joint-head, dinh dau, cam, mep helper-hair -> JSON `_log/dot_1812g/chan_toc/moc_dau_mau.json` (da co); test chan_toc_dau_mau.rs doc JSON nay. Mep tren long may cua dau mau CHUA co (chi mep helper-hair).
+
+7. BO THU DO DANG (xuong-app/tests/om_dau_thu.rs 131 dong + om_dau/{chung,nan,do67,buoc0,anh}.rs)
+(a) nan.rs `nan_theo_dau(dinh:&mut [Vec3], tl:&TruongLech, da:&dyn TruongKc, ts:&ThamSoNan)->DoNan` = ban CUOI ("cach C": nan theo truong lech TRON tren da):
+  1) `truong_lech(dau_mau:&dyn TruongKc, hop_mau, da_dinh:&[Vec3], ts)`: 1 lan/than: moi dinh da nhan vat v trong hop dau mau (noi 2*KHOP_XA): s_v = kc(v toi dau mau); bo |s|>=2*khop_xa; tin cay k_v = tron(khop_gan,khop_xa,|s|); luu (v,s,k) + luoi bam HashMap o canh 2.5*sigma.
+  2) moi dinh toc p: (d_d,n_d)=da.kc(p); bo neu d_d>=XA hoac n_d vo dung; q=p-d_d*n_d (chan tren da); (s̄,c)=trung binh Gauss(sigma) cua s_v quanh q, trong so k_v (c = tong G*k/tong G); w = tron(GAN,XA,d_d)*c; bo neu |s̄|<1e-6; dv = w*clamp(s̄,±KEP); p += n_d*dv.
+  Mac dinh (m): GAN 0.030, XA 0.080, KEP 0.025, KHOP_GAN 0.004, KHOP_XA 0.008, SIGMA 0.020 (env OM_GAN/OM_XA/OM_KEP/OM_KHOP_GAN/OM_KHOP_XA/OM_SIGMA mm). tron(a,b,x)=1 khi x<=a, 0 khi x>=b, smoothstep giua. Co lam tron (Gauss tren da); khong co rang buoc tam giac.
+  Khac A/B: A = d_m(p)-d_d(p) tung dinh (khong lam tron), B = s tai dung q; ca hai nhay giua vanh tai (s~+9..16 mm) va da ben canh -> lat 3249->5863 (A)/6718 (B). C: lam tron s tren da (log do_cach_*.tsv; chay4.log thu s10/k15-30; chot sigma 20, khop 4-8).
+  Dau mau == da => moi s=0 => khong dinh nao bi dung (trung bit; bai hinh_gia kiem).
+(b) do67.rs cot do.tsv (1 dong/kieu co dau_mau, 67 kieu; T = TRUOC = ma tran + day_va_do 1 mm nhu app; S = SAU = ma tran -> nan_theo_dau -> day_va_do 1 mm):
+  n_dinh; ms_nan = thoi gian nan_theo_dau; nan_so/nan_tv_mm/nan_max_mm/nan_kep = so dinh bi dung, trung vi, lon nhat do doi (mm), so lan bi kep KEP.
+  {T,S}_xau% = max(% da ho: dinh, tren, cam nhin tu truoc-dinh), cac cot _dinh/_tren/_camd/_camt la 4 thanh phan (thung_toc.rs: da ho; vung dinh = < 25 mm duoi dinh dau, "tren" = 25-40 mm; ho = tia da theo phap tuyen ra 30 mm khong cat tam giac toc co alpha>=0.5; cam = tia ve may (0,.35,1) khong bi che).
+  {T,S}_day / _daymax_mm = so dinh bi day_va_do day ra + do doi lon nhat (mm). {T,S}_lat = so tam giac DAO CHIEU phap tuyen (n0.n1<0) so voi luoi ngay sau ma tran; {T,S}_xoay45 = phap tuyen xoay >45°; {T,S}_e50%/e99% = p50/p99 |l'/l-1|*100 cua canh (do gian). {T,S}_lat_that = lat chi tinh tam giac co duong cao >=0.5 mm (bo suy bien); N_lat / N_lat_that = lat cua rieng buoc nan (p1n = sau nan, truoc day).
+  ph_n = so dinh toc vung dinh (<=80 mm duoi dinh) ma cach da dau mau -5..GAN mm; ph_dm_mm / ph_T_mm / ph_S_mm = TRUNG VI kc toi da dau mau (khong doi) / toi da nhan vat sau TRUOC / SAU (mm) => do phong; chim_da% = % dinh toc co kc nhan vat<0 truoc day (=1-ngoai_truoc); chim_dm2mm% = % dinh nam >2 mm trong da dau mau.
+  app_trung = 1 neu `KhoTocThat::dung` == truoc TUNG BIT (T); T_day_lech / S_day_lech = so dinh co kc dau mau>=1 mm ma bi day (T) / bi doi sau nan (S) => lech so voi tac gia ve.
+  Ket qua hien do.tsv (22:13): ms_nan trung vi 32 (max 769); tong lat T 3249 / S 3234; lat that T 2074 / S 2044; N_lat_that tong 7; T_xau% max 12.4 -> S 2.33; nan_kep 0; app_trung 67/67.
+(c) Chay (thu profile, trong xuong): `cargo test --offline --profile thu -p xuong-app --test om_dau_thu -- hinh_gia` (nhanh, 2 bai; chay4.log 40 s tong, co bien dich); `-- --ignored --nocapture buoc0` -> om_dau/buoc0.txt; `do_67` -> OM_RA (mac dinh om_dau/do.tsv), loc OM_KIEU="id,id", dang than OM_THAN="thanh=gia,...", OM_LIET_KE, OM_CHAN=id in 12 tam giac lat; `anh_6` -> om_dau/anh/ (GPU, anh an; 6 kieu co dinh).
+(d) chung.rs: `chuan_bi()->Chung{goc,b:BangTocTep,nv,hop,kc:KcHop(than),m:Mat4,dm_m:LuoiToc,kc_m:KcHop(dau mau da dat),y_dinh,ms_kc_m}`: nap Antonia (OM_THAN doi dang), hop dau, KcHop than, doc dau mau tu danh muc, ma tran = ma_tran_dau_mau; `tham_so()` doc env; `lech(c,ts)->(TruongLech,ms)`; `bien(ten)`. buoc0.rs: "ma tran dau mau co can resize khong": khoang cach dinh da dau mau toi da than theo vung (dinh/tran/ben/gay, TB co dau mm), do co RIENG tung truc + doi (co k=(.945,1.005,1.01) giam 22 % sai so TB; bao cao buoc0.txt: TB co dau +1.1 mm, trung vi |d| 2.18 mm, p90 5.1 mm; ben +2.7 mm). anh.rs: anh an truoc/sau.
+(e) om_dau_thu.rs hinh gia: (1) cau 0.09 -> elip (.095,.083,.1): dinh toc gan da (d_m<=GAN) sau nan cach da dich dung d_m +-0.5 mm; dinh d_dich>=XA khong doi (so sanh bit); (2) cung dau -> khong dinh nao doi (trung bit) va so_dinh=0. Thu them: `#[path="thung_toc.rs"] mod thung` de dung `do_da_ho`.
+
+8. tao_dau_mau.py (ngoai/_cong_cu_toc; tep ra ngoai/makehuman_toc/glb/dau_mau_makehuman.glb 203 864 B)
+- Chi nhom `body` cua base.obj (bo helper-*, joint-*, nhom khac). Cat o co: quet lat 0.05 dm tu dinh xuong, qua cam (be ngang<.75W) toi vai (>1.2W) thi dung; y_cat = giua lat co tiet dien be ngang x be sau nho nhat; chi giu mat (face) co min y >= y_cat (tuc nguyen mat nam tren/ngang y_cat).
+- Giu NGUYEN toa do + don vi base.obj (dm, y len, +z; khong doi truc). 4242 dinh / 8436 tam giac, 1 thanh phan lien thong.
+- KHONG giu chi so goc: dinh duoc danh so LAI theo thu tu xuat hien trong cac mat (`moi[i]=len(vp)`), mat >3 canh chia quat; GLB khong ghi anh xa ve chi so base.obj (extras chi co "nguon_obj"). Co the dung lai anh xa bang cach chay lai logic doc_than (tat dinh) nhung khong co san.

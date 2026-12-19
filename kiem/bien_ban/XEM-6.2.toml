@@ -1,0 +1,128 @@
+id = "XEM-6.2"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = """
+agent kiểm độc lập đợt 6 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot6_ve_{a,b,c}.rs, xuong-app/tests/kiem_dot6_app.rs, xuong-bang/tests/kiem_dot6_bang.rs. Ảnh/log: kiem/anh_moi/kiem_dot6/.
+"""
+chat_luong = """
+Khá.
+"""
+ly_do = """
+Gizmo kéo (kiem_dot6_ve_c, thuần CPU): SÁT CẠNH (1e-3 ≤ |cos| < 0,15), 2500 ca ngẫu nhiên (máy, góc đầu, cung 20–90° hai chiều, bước 1–29°): sai TB 0,0036°, > 0,5° chỉ 3 ca: 0,54° (cos 0,024), 0,56° (cos 0,0044), 7,55° (cos 0,0017, bước 14,2° — sát ngưỡng 1e-3). ĐÚNG cạnh (|cos| ≤ 5e-4): 194 ca, sai lớn nhất 8,79° (> 1°: 9, > 5°: 2; bước thô 10–23°); riêng điểm xuất phát sát chỗ gập (vòng nhìn ngang cạnh) hai hướng chiếu trùng nhau nên có thể ra 169° — mơ hồ cố hữu, đã loại khỏi phép chấm. Kéo 0 px: Quat::IDENTITY chính xác từng bit ở 200 máy ngẫu nhiên × nhiều số sự kiện. Kéo ra rồi về đúng điểm nhấn: 241 ca, lệch 0,000° (vòng rõ và sát cạnh). Ảnh chuẩn gizmo: lệch 0,0523 % ≤ ngưỡng cũ 0,0977 % (kiem_xem_6_2 'ok. 7 passed' với --include-ignored). Mức độ ca đúng cạnh (≤ ~9°, chỉ khi bước chuột thô): NHẸ.
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_dot6_ve_c -- --nocapture --test-threads=1",
+  "  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.26s",
+  "cargo test -p xuong-ve --offline --test kiem_xem_6_2 -- --include-ignored",
+  "  test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+]
+ghi_chu = "Vòng cũ giữ trong [vong_2] trở xuống. Cổng đợt 6: xem 28/32 đạt, gd 18/27 đạt."
+
+[so_do]
+sat_canh_2500_ca_sai_max=7.55
+sat_canh_tb=0.0036
+dung_canh_194_ca_sai_max=8.79
+keo_0px="IDENTITY chính xác"
+ra_roi_ve_lech=0.0
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/gizmo_keo.rs:~120 (tim_goc)"
+mo_ta = """
+Sát ngưỡng 1e-3: cos 0,0017, bước 14° → sai 7,55° (1/2500); đúng cạnh còn sai tới 8,79° với bước thô.
+"""
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_dot6_ve_c -- --nocapture"
+
+[vong_2]
+id = "XEM-6.2"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Chạy lại gizmo.rs + kiem_xem_6_2.rs (kể cả --ignored); thêm crates/xuong-ve/tests/kiem_xem_6_2_v2.rs (3 test mới). Xét cách ghim ảnh chuẩn."
+chat_luong = "Khá. gizmo.rs 152 dòng + 3 file con, he_chuan() chuẩn hoá hệ trước khi dùng; có 1 vấn đề thiết kế ở cách ghim (bên dưới)."
+ly_do = """
+(1) Quaternion không đơn vị: ĐÃ HẾT. Test --ignored quat_delta_chuan_hoa_khi_he_lech nay ok. Ca mới: he = ×2, +3 %, −3 % xoay Y 30°, X 40° ×5, −q (3 trục × vòng nhìn không sát cạnh): |q| = 1,000000 mọi ca, sai góc ≤ 0,5° (≈ 0,000°), lệch trục ≤ 0,02°; he = 0, NaN, ∞, 1e-30, 1e30 → bị thay bằng IDENTITY, quaternion kéo hữu hạn |q|≈1 (không NaN).
+(2) Ảnh chuẩn gizmo: ĐẠT, 'so ảnh chuẩn: lệch 0,0523 % điểm' (≤ 0,5 %; ngưỡng kênh 8/255), hai lần chụp trùng từng byte. CÁCH GHIM có HỢP LỆ: kiem/anh_chuan/xem/xem_6_2_gizmo.png không bị sửa (mtime 16:45, trước lần đo trượt 17:20; test và ngưỡng 0,005 không đổi: kiem_xem_6_2.rs mtime 16:53); UngDungGia chỉ ghim cách TÔ của cảnh giả (nen = NEN_KIEM_CU, vật liệu qua vl_kiem_cu → màu đặc) để cảnh giống lúc chụp ảnh chuẩn — gizmo vẫn đi qua đường vẽ đoạn thật nên ảnh vẫn bảo vệ phần gizmo. Hạn chế: ảnh chuẩn không còn bảo vệ tương tác gizmo × vật liệu/nền MỚI; nên có ảnh chuẩn riêng cho cảnh kiểu mới (quyết định điều phối #9 đã nêu).
+(3) Vòng sát cạnh kéo bước thô: CHƯA HẾT (nhẹ, đã biết). Với vòng nhìn ngang cạnh (|cos| < 0,15) và cả cung 90° ở nửa trước: 130 ca → 89 ca vượt 0,5°, sai lớn nhất 12,95° (nắm gần rìa vòng); bước ≤ 2°/sự kiện cũng chưa đủ khi điểm nắm gần rìa. Tiêu chí 0,5° đạt cho mọi vòng |cos| ≥ 0,3 (mọi ca kiem_gd_7_2).
+"""
+lenh = [
+  "cargo test --offline -p xuong-ve --test gizmo --test kiem_xem_6_2 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  gizmo: test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.73s",
+  "  kiem_xem_6_2: test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.88s",
+  "cargo test --offline -p xuong-ve --test kiem_xem_6_2 -- --ignored   → test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+  "cargo test --offline -p xuong-ve --test kiem_xem_6_2_v2 -- --nocapture --test-threads=1   → test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+]
+ghi_chu = """
+- Giữ nguyên biên bản vòng 1 trong [vong_1].
+- Không sửa ảnh chuẩn, không nới ngưỡng.
+"""
+
+[vong_2.so_do]
+so_anh_chuan_lech_phan_tram = 0.0523
+quat_he_lech_q_norm = "1,000000"
+vong_sat_canh_sai_toi_da_do = 12.95
+
+[[vong_2.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/gizmo_keo.rs:57 (vòng sát cạnh)"
+mo_ta = "Vòng nhìn sát cạnh (|cos| < 0,15) kéo cung 90°: 89/130 ca vượt 0,5°, sai tới 12,95° khi điểm nắm gần rìa vòng. Chưa sửa; có thể chặn kéo (bỏ qua) thay vì đoán, hoặc nắm theo trục màn hình."
+tai_hien = "cargo test --offline -p xuong-ve --test kiem_xem_6_2_v2 vong_sat_canh -- --nocapture"
+
+[[vong_2.loi]]
+muc = "vua"
+file = "crates/xuong-ve/src/gia_ung_dung.rs:~150 + nen.rs:21 + xuong-app/src/canh.rs:51"
+mo_ta = "Ghim ảnh chuẩn bằng so sánh GIÁ TRỊ: Nen::default() == NEN_KIEM_CU là công tắc ngầm → app (dùng Nen::default()) không bao giờ thấy nền/sàn mới. Xem XEM-4.3."
+tai_hien = "grep -n 'Nen::default' crates/xuong-app/src/canh.rs"
+
+[vong_1]
+id = "XEM-6.2"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-ve/tests/kiem_xem_6_2.rs (~330 dòng gồm cả phần chẩn đoán; vượt 300 dòng một chút — test, không phải mã nguồn)."
+chat_luong = "Tốt. gizmo.rs 153 dòng (toán thuần, không cấp phát), gizmo_keo.rs 106, gizmo_chon.rs 63, gizmo_ve.rs 72; hàm dài nhất 25 dòng; lib.rs chỉ khai báo. Chọn cách đo kép (giao tia-mặt vòng + tiếp tuyến màn hình khi sát cạnh) và cộng GÓC NHỎ gói về (-π, π] là đúng cho qua ±180°. Ảnh chuẩn đã duyệt: kiem/anh_chuan/xem/xem_6_2_gizmo.png."
+ly_do = """
+Kéo cung 90° bằng phép chiếu cung tự viết (chỉ dùng co_so_vong/chieu_px/ban_kinh_the_gioi công khai): 1500 ca ngẫu nhiên (hệ trục ngẫu nhiên gồm identity, máy hướng ±7 rad, nghiêng ±1,45 rad, khoảng cách 0,8..9 m, bán kính 40..160 px, 3 trục, 2 chiều, điểm đầu NGẪU NHIÊN trên vòng, 1/3/9/45 bước): 1048 ca vòng nhìn rõ (|cos| ≥ 0,3) sai lớn nhất 0,0004° (ngưỡng 0,5°). 2400 ca bắt đầu từ NỬA TRƯỚC (nơi người dùng nắm được): mọi ca |cos| ≥ 0,15 sai ≤ 0,0005° với bước 30°/10°/3°/2°. Qua ±180°: kéo 990° (4,5 vòng) 330 bước 3°, 120 ca ngẫu nhiên, bắt đầu cả sát ±180°: bước nhảy lớn nhất 3,000° (đúng bằng bước), tích luỹ lệch < 0,6° so 990°. Ca xấu: máy nhìn dọc trục (mặt thẳng), nằm trong mặt vòng (sát cạnh), nghiêng ±π/2, khoảng cách 0/NaN; chuột đúng tâm; bán kính 0/âm/NaN/∞/1e-9/1e9; he = quaternion 0 / x0,01 / NaN; keo_vong với tia song song, tia sau lưng, NaN, trục 0, tâm NaN, hai tia trùng → không panic, mọi góc hữu hạn, keo_vong trả 0 đúng ca suy biến và ±π/2 đúng ca thường. Tất định: 2 lần chụp cảnh giả + gizmo (đúng cảnh như tests/gizmo.rs, dựng lại độc lập) trùng từng byte (0 điểm).
+So ảnh chuẩn đã duyệt kiem/anh_chuan/xem/xem_6_2_gizmo.png (640x400): lúc đo lần đầu (~16:57) lệch 0,0000 % điểm (cả ở ngưỡng kênh 8/255 lẫn ngưỡng 0) — đạt.
+NHƯNG ở lần đo lại (17:20, sau khi agent đèn/shader sửa nen.wgsl 17:15 và tiep_xuc.wgsl 17:14) cùng cảnh, cùng test: lệch 64,69 % điểm (ngưỡng kênh 8/255; 98,52 % ở ngưỡng 0) > 0,5 % → TRƯỢT tiêu chí so ảnh chuẩn, và cổng xem.toml XEM-6.2 TRƯỢT. Nguyên nhân KHÔNG nằm ở mã gizmo mà ở nền/sàn của cảnh giả (nền trời góc trên trái nay [165,174,188] thay vì [223,230,234]); cũng làm đỏ test cũ tests/ve_canh_gpu.rs ('nền [165, 174, 188]') và cổng XEM-1.4. Các tiêu chí còn lại (kéo 90°, qua ±180°, ca xấu, tất định 2 lần chụp) vẫn đạt. Muốn chuyển 'dat': người dùng duyệt chụp lại ảnh chuẩn sau khi shader nền chốt (hoặc dựng ảnh chuẩn trên cảnh tối giản không phụ thuộc nền/sàn).
+"""
+lenh = [
+  "cargo test -p xuong-ve --offline --test kiem_xem_6_2 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong; log kiem/anh_moi/kiem_dot4/log/xem62d.txt)",
+  "  test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.62s",
+  "  (1 ignored = quat_delta_chuan_hoa_khi_he_lech, chạy --ignored → FAILED: |q| = 2.9154758)",
+  "LẦN ĐO LẠI 17:20: cargo test -p xuong-ve --offline --test kiem_xem_6_2 anh_tat_dinh -- --nocapture → '[6.2] so ảnh chuẩn: lệch 64.6895 % điểm (ngưỡng kênh 8/255; ngưỡng 0: 98.5246 %)' ; test result: FAILED. 5 passed; 1 failed; 1 ignored",
+  "target/debug/xuong-kiem.exe cong --muc XEM-6.2 → TRƯỢT (mã thoát 101)",
+]
+ghi_chu = """
+- Phần so ảnh chuẩn: ảnh tự chụp lại bằng cảnh dựng độc lập, lưu kiem/anh_moi/kiem_dot4/kiem_6_2_gizmo.png. Ảnh phụ thuộc shader/đèn hiện tại của xuong-ve (một agent khác đang sửa đèn/shader): nếu shader đổi thì lệch ảnh chuẩn có thể xuất hiện — chạy lại test khi đó.
+- Cổng xem.toml XEM-6.2 chạy `--test gizmo --test kiem_xem_6_2` (đúng); mo_ta của cổng còn ghi 'CHƯA' (cũ).
+"""
+
+[vong_1.so_do]
+sai_90_do_vong_nhin_ro_deg = 0.0004
+sai_90_do_nua_truoc_cos_ge_015_deg = 0.0005
+sai_90_do_sat_canh_cos_lt_015_buoc_45_deg = 0.045
+sai_90_do_sat_canh_cos_lt_015_buoc_9_deg = 0.63
+sai_90_do_sat_canh_cos_lt_015_buoc_3_deg = 5.48
+buoc_nhay_lon_nhat_khi_keo_990_do_deg = 3.0
+lech_anh_chuan_pct_luc_16h57 = 0.0
+lech_anh_chuan_pct_luc_17h20 = 64.69
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/gizmo_keo.rs:57"
+mo_ta = "Vòng nhìn SÁT CẠNH (|cos hướng-mắt, trục| < 0,15) bị chuyển sang đo bằng tiếp tuyến màn hình (tuyến tính hoá, DAO_HAM_MIN) nên kéo cung 90° với bước thô sai: 10°/sự kiện → 0,63° (> 0,5°), 30°/sự kiện → 5,5°. Bước 2-3°/sự kiện (chuột chậm) vẫn ≤ 0,08°. Nếu bắt đầu kéo từ NỬA SAU của vòng sát cạnh (bat_dau_truc cho phép; UI chọn thì chỉ nửa trước) và bước thô, sai có thể rất lớn (tới ~150-220° ở 1 bước)."
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_xem_6_2 keo_90_tu_nua_truoc -- --nocapture → xô (0,3): 5.48°, (0,9): 0.63° (xô 0/1 = cos<0.05/<0.15)."
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-ve/src/gizmo_keo.rs:91"
+mo_ta = "Gizmo.he chưa chuẩn hoá (public) làm quaternion delta không đơn vị: he = (0,0,0,2) → |q| = 2,9155; he lệch 3 % → |q| = 1,02..1,04, và ở trục X vòng bị méo nên góc 90° đọc ra 183°. Doc không nói he phải đơn vị; nên chuẩn hoá trong Gizmo::moi hoặc co_so_vong."
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_xem_6_2 quat_delta_chuan_hoa -- --ignored → '|q| = 2.9154758'; và dòng [6.2] he lệch 3 % trục X: góc 183.19° trong log xem62c.txt."
+
+[[vong_1.loi]]
+muc = "vua"
+file = "kiem/anh_chuan/xem/xem_6_2_gizmo.png"
+mo_ta = "Ảnh chuẩn gizmo chụp trên cảnh giả CÓ nền trời, sàn, bóng nên mọi thay đổi shader nền/sàn/đèn (không liên quan gizmo) làm trượt tiêu chí so ảnh. Đã xảy ra giữa hai lần đo cách nhau ~20 phút (0,00 % → 64,69 %)."
+tai_hien = "cargo test -p xuong-ve --offline --test kiem_xem_6_2 anh_tat_dinh -- --nocapture"

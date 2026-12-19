@@ -1,0 +1,17 @@
+[package]
+name = "xuong-dong-tac"
+version.workspace = true
+edition.workspace = true
+description = "Động tác thủ tục (miền DONG): đi bộ, thở, thử biên độ, đứng nghỉ, chạy, ngồi, quay người"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-dong = { path = "../xuong-dong" }
+xuong-dong-ik = { path = "../xuong-dong-ik" }
+
+[dev-dependencies]
+xuong-vang.workspace = true
+xuong-npz.workspace = true
+xuong-dong-do = { path = "../xuong-dong-do" }
+xuong-nguon = { path = "../xuong-nguon" }

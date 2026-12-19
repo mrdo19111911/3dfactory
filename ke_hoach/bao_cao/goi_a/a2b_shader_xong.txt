@@ -1,0 +1,13 @@
+A2b — xuong-app: dò tệp shader để nạp nóng — XONG
+
+TỆP
+- Sửa (đã sao lưu ở ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_a/): crates/xuong-app/src/goi/shader.rs (buoc_shader + trường DoShader),
+  crates/xuong-app/src/ung_dung_chay.rs (hằng BIEN_SHADER = "XUONG_SHADER_DIR"; dung_app đọc: là thư mục → dat_thu_muc_shader, không thì một dòng nhật ký).
+- Mới: crates/xuong-app/tests/shader_nong.rs (9 test, bộ vẽ giả).
+
+CÁCH LÀM: tắt → trả về ngay. Bật → mỗi CHU_KY hỏi dấu 9 tệp; bộ dấu khác lần đã áp → đọc mọi tệp đang có → dung_lai_shader.
+Ok(true) nhớ dấu; Ok(false) gọi lại mỗi khung với cùng nguồn; Err → một dòng LoiApp::Tep (đường dẫn = thư mục shader), nhớ dấu.
+Tệp lớn quá / không UTF-8 / đọc lỗi: nhịp 1 im, nhịp 2 (dấu y nguyên) một dòng nêu tên tệp rồi nhớ dấu. Thư mục trống ban đầu: không gọi.
+
+TEST: cargo check --offline -p xuong-app --profile thu --tests → sạch; cargo test --offline -p xuong-app --profile thu --test shader_nong → 9 qua, 0 trượt.
+CHƯA KIỂM: chưa thử trong cửa sổ thật / bộ vẽ GPU thật (không mở cửa sổ); chưa test tệp > 1 MiB (cùng nhánh doc_nguon với không-UTF-8).

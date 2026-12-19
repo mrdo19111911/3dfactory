@@ -1,0 +1,5769 @@
+{
+ "dinh_dang": "humancreator.thanh",
+ "phien_ban": 1,
+ "du_lieu": "D:/single-person-v4/newcharmorph/du_lieu/antonia_e.npz",
+ "nhan_vat": "Antonia",
+ "loc": null,
+ "tong_so_thanh": 709,
+ "so_thanh": 709,
+ "so_nhom": 83,
+ "nhom": {
+  "Arms": 1,
+  "Athletic": 3,
+  "Aureola": 2,
+  "Backbone": 1,
+  "Belly": 7,
+  "Bladebone": 1,
+  "Breast": 26,
+  "Calf": 1,
+  "Cheek": 3,
+  "Cheeks": 4,
+  "Chest": 5,
+  "Chin": 4,
+  "Chubby": 3,
+  "Distort": 2,
+  "Ear": 2,
+  "Earlobe": 1,
+  "Eye": 10,
+  "Eyebrow": 1,
+  "Eyebrows": 20,
+  "Eyelids": 4,
+  "Eyes": 13,
+  "Face": 11,
+  "Foot": 1,
+  "Forehead": 2,
+  "Front": 1,
+  "Genital": 3,
+  "Glute": 12,
+  "Hair": 1,
+  "Hands": 1,
+  "Head": 4,
+  "Hip": 5,
+  "Hollow": 1,
+  "Hourglass": 1,
+  "Intergluteal": 2,
+  "Jaw": 1,
+  "Jaws": 1,
+  "Labia-detailled": 1,
+  "Lips": 23,
+  "Mons": 1,
+  "Mouth": 10,
+  "Nails": 1,
+  "Navel": 6,
+  "Neanderthal": 3,
+  "Neck": 4,
+  "Nipples": 3,
+  "Nose": 13,
+  "Nostrils": 4,
+  "Old": 3,
+  "Orbita": 1,
+  "PBM-breasts-classic": 1,
+  "PBM-nipples-classic": 1,
+  "Pear": 1,
+  "Pelvis": 1,
+  "Petite": 3,
+  "Philtrum": 3,
+  "Ribcage": 1,
+  "Ribs": 1,
+  "Shoulder": 1,
+  "Skin": 1,
+  "Supraorbital": 1,
+  "Thigh": 3,
+  "Thin": 3,
+  "Waist": 3,
+  "Young": 3,
+  "Dài đoạn xương": 20,
+  "Chu vi": 43,
+  "Bề ngang / độ dày thân": 30,
+  "Mặt (mở rộng)": 31,
+  "Nét · khối (tầng thô)": 36,
+  "Nét · cằm": 24,
+  "Nét · cổ": 15,
+  "Nét · gáy": 9,
+  "Nét · hàm": 12,
+  "Nét · má": 24,
+  "Nét · mắt": 24,
+  "Nét · lông mày": 18,
+  "Nét · mí mắt": 24,
+  "Nét · môi": 36,
+  "Nét · mũi": 30,
+  "Nét · sọ": 6,
+  "Nét · tai": 36,
+  "Nét · thái dương": 12,
+  "Nét · trán": 18
+ },
+ "thanh": [
+  {
+   "ten": "Arms petite",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Arms",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Athletic body only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Athletic",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Athletic head only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Athletic",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Athletic",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Athletic",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Aureola big",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Aureola",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Aureola",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Aureola",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Backbone define",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Backbone",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Belly flat",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Belly",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Belly move down",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Belly",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Belly relax",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Belly",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Belly thick lower",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Belly",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Belly thick",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Belly",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Belly wide",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Belly",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Belly",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Belly",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Bladebone define",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bladebone",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast big left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast big right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast big",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast diameter left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast diameter right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast diameter",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast droop left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast droop right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast droop",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast flat",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast hang adjust left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast hang adjust right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast hang adjust to bottom",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast hang adjust to top",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast hang forward",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast implant",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast lower move up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast move down left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast move down right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast move down",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast move to inside",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast move to outside",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast move up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast small",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast turn up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Breast upper move down",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Breast",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Calf full",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Calf",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Cheek bones 1",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Cheek",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Cheek bones 2",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Cheek",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Cheek bones gone",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Cheek",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Cheeks crease define",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Cheeks",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Cheeks dimple",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Cheeks",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Cheeks upper define",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Cheeks",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Cheeks",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Cheeks",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Chest small X 1",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chest",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Chest small X 2",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chest",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Chest small Y",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chest",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Chest small Z",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chest",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Chest trapeze",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chest",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Chin back",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chin",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Chin double",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chin",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Chin short",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chin",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Chin wide",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chin",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Chubby body only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chubby",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Chubby head only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chubby",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Chubby",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chubby",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Distort 1",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Distort",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Distort 2",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Distort",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Ear flappy",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Ear",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Ear small",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Ear",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Earlobe long",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Earlobe",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eye axis tilt left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eye",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eye axis tilt right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eye",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eye height left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eye",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eye height right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eye",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eye height with eyebrow",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eye",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eye height",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eye",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eye shape 1",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eye",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eye shape 2",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eye",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eye shape 3",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eye",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eye shape 4",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eye",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrow curved",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrow",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows arc left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows arc right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows arc",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows big",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows inner minor up left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows inner minor up right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows inner minor up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows inner up left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows inner up right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows inner up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows outer minor up left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows outer minor up right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows outer minor up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows outer up left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows outer up right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows outer up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows strong",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows up left",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows up right",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyebrows up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyebrows",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyelids asian",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyelids",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyelids lower define",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyelids",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyelids lower size",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyelids",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyelids upper size",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyelids",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes almond",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes baggy",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes big",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes depth",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes hooded",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes inner up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes lower down",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes move outside",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes outer back",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes outer up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes round",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes slanted to inner",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Eyes slanted to outer",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Eyes",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Face cruel",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Face",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Face flat",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Face",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Face long",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Face",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Face mouse",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Face",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Face old",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Face",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Face oval",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Face",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Face relax",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Face",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Face short",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Face",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Face thin",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Face",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Face wide",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Face",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Face young",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Face",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Foot petite",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Foot",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Forehead back",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Forehead",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Forehead round",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Forehead",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Front convex",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Front",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Genital crease higher",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Genital",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Genital crease narrow",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Genital",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Genital gone",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Genital",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Glute crease",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Glute",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Glute dimple",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Glute",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Glute hanging",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Glute",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Glute move down",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Glute",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Glute move to inner",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Glute",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Glute scale X",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Glute",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Glute scale Y",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Glute",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Glute scale Z",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Glute",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Glute shape 1",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Glute",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Glute shape 2",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Glute",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Glute tighter",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Glute",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Glute trapeze",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Glute",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Hair for Fenrissas Anna",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Hair",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Hands petite",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Hands",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Head big",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Head",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Head cone",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Head",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Head pear",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Head",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Head round",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Head",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Hip line down",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Hip",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Hip line up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Hip",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Hip move up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Hip",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Hip narrow",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Hip",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Hip wide",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Hip",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Hollow back",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Hollow",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Hourglass",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Hourglass",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Intergluteal cleft gone",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Intergluteal",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Intergluteal cleft higher",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Intergluteal",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Jaw wide lower",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Jaw",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Jaws to front",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Jaws",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Labia-detailled",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Labia-detailled",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips border relax",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips bubble bottom",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips bubble top",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips close",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips curves bottom",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips curves top",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips full bottom",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips full top",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips relax bottom",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips relax top",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips shape 1",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips shape 2",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips shape 3",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips shape 4",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips shape 5",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips shape 6",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips shape 7",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips small Y bottom",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips small Y top",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips small Y",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips split bottom",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips to front bottom",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Lips to front top",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Lips",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Mons pubis",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mons",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Mouth arc",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mouth",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Mouth big X",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mouth",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Mouth big Y",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mouth",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Mouth big",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mouth",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Mouth corner back",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mouth",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Mouth corner define",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mouth",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Mouth corner up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mouth",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Mouth corner wide",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mouth",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Mouth move down",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mouth",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Mouth move up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mouth",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nails long",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nails",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Navel big",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Navel",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Navel gone",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Navel",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Navel hor",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Navel",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Navel move down",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Navel",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Navel protrusion",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Navel",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Navel vert",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Navel",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Neanderthal body only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Neanderthal",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Neanderthal head only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Neanderthal",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Neanderthal",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Neanderthal",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Neck relax",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Neck",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Neck scale X",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Neck",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Neck scale Y",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Neck",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Neck scale Z",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Neck",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nipples big",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nipples",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nipples gone",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nipples",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nipples",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nipples",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose ala relax",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose even bigger",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose flat",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose move up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose relax",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose ridge deep",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose ridge narrow",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose ridge round",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose round",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose small",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose tip up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose wide center",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nose wide",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nose",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nostrils flat",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nostrils",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nostrils low",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nostrils",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nostrils turn up",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nostrils",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Nostrils wide",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nostrils",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Old body only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Old",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Old head only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Old",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Old",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Old",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Orbita deep",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Orbita",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "PBM-breasts-classic",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "PBM-breasts-classic",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "PBM-nipples-classic",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "PBM-nipples-classic",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Pear",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Pear",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Pelvis define",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Pelvis",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Petite body only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Petite",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Petite head only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Petite",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Petite",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Petite",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Philtrum gone",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Philtrum",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Philtrum narrow",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Philtrum",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Philtrum",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Philtrum",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Ribcage define",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Ribcage",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Ribs define",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Ribs",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Shoulder small",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Shoulder",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Skin relax",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Skin",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Supraorbital define",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Supraorbital",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Thigh full",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Thigh",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Thigh inner contour",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Thigh",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Thigh wide",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Thigh",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Thin body only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Thin",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Thin head only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Thin",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Thin",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Thin",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Waist move down",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Waist",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Waist narrow",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Waist",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Waist wasp",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Waist",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Young body only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Young",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Young head only",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Young",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "Young",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Young",
+   "nguon": "charmorph"
+  },
+  {
+   "ten": "MR dai canh tay L",
+   "nho_nhat": -3.5,
+   "lon_nhat": 3.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai canh tay R",
+   "nho_nhat": -3.5,
+   "lon_nhat": 3.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai cang tay L",
+   "nho_nhat": -3.5,
+   "lon_nhat": 3.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai cang tay R",
+   "nho_nhat": -3.5,
+   "lon_nhat": 3.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai ban tay L",
+   "nho_nhat": -3.5,
+   "lon_nhat": 3.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai ban tay R",
+   "nho_nhat": -3.5,
+   "lon_nhat": 3.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai dui L",
+   "nho_nhat": -1.5,
+   "lon_nhat": 1.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai dui R",
+   "nho_nhat": -1.5,
+   "lon_nhat": 1.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai cang chan L",
+   "nho_nhat": -3.5,
+   "lon_nhat": 3.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai cang chan R",
+   "nho_nhat": -3.5,
+   "lon_nhat": 3.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai ban chan L",
+   "nho_nhat": -3.5,
+   "lon_nhat": 3.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai ban chan R",
+   "nho_nhat": -3.5,
+   "lon_nhat": 3.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR cao mat ca L",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR cao mat ca R",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai than duoi",
+   "nho_nhat": -1.5,
+   "lon_nhat": 1.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai than tren",
+   "nho_nhat": -1.5,
+   "lon_nhat": 1.5,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR dai co",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR cao dau",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR rong vai",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR rong hong",
+   "nho_nhat": -1.0,
+   "lon_nhat": 1.0,
+   "mac_dinh": 0.0,
+   "nhom": "Dài đoạn xương",
+   "nguon": "doan_xuong"
+  },
+  {
+   "ten": "MR chu vi canh tay tren 1/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi canh tay tren 2/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi canh tay tren 3/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi canh tay tren 4/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi canh tay tren 5/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang tay 1/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang tay 2/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang tay 3/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang tay 4/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang tay 5/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi dui 1/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi dui 2/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi dui 3/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi dui 4/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi dui 5/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang chan 1/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang chan 2/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang chan 3/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang chan 4/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang chan 5/5 L",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi canh tay tren 1/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi canh tay tren 2/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi canh tay tren 3/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi canh tay tren 4/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi canh tay tren 5/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang tay 1/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang tay 2/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang tay 3/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang tay 4/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang tay 5/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi dui 1/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi dui 2/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi dui 3/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi dui 4/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi dui 5/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang chan 1/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang chan 2/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang chan 3/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang chan 4/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi cang chan 5/5 R",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR ngang than duoi 1/5",
+   "nho_nhat": -5.0,
+   "lon_nhat": 5.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR ngang than duoi 2/5",
+   "nho_nhat": -5.0,
+   "lon_nhat": 5.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR ngang than duoi 3/5",
+   "nho_nhat": -5.0,
+   "lon_nhat": 5.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR ngang than duoi 4/5",
+   "nho_nhat": -5.0,
+   "lon_nhat": 5.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR ngang than duoi 5/5",
+   "nho_nhat": -5.0,
+   "lon_nhat": 5.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day truoc than duoi 1/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day truoc than duoi 2/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day truoc than duoi 3/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day truoc than duoi 4/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day truoc than duoi 5/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day sau than duoi 1/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day sau than duoi 2/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day sau than duoi 3/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day sau than duoi 4/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day sau than duoi 5/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR ngang than tren 1/5",
+   "nho_nhat": -5.0,
+   "lon_nhat": 5.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR ngang than tren 2/5",
+   "nho_nhat": -5.0,
+   "lon_nhat": 5.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR ngang than tren 3/5",
+   "nho_nhat": -5.0,
+   "lon_nhat": 5.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR ngang than tren 4/5",
+   "nho_nhat": -5.0,
+   "lon_nhat": 5.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR ngang than tren 5/5",
+   "nho_nhat": -5.0,
+   "lon_nhat": 5.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day truoc than tren 1/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day truoc than tren 2/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day truoc than tren 3/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day truoc than tren 4/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day truoc than tren 5/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day sau than tren 1/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day sau than tren 2/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day sau than tren 3/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day sau than tren 4/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR day sau than tren 5/5",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Bề ngang / độ dày thân",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi co 1/3",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi co 2/3",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR chu vi co 3/3",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Chu vi",
+   "nguon": "chu_vi"
+  },
+  {
+   "ten": "MR mat mui dai",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat mui rong",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat mui nho",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat song mui",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat mui cao",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat ham rong",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat goc ham",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat cam dai",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat duoi ham",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat cam nho",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat cam rong",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat go ma nho",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat go ma rong",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat ma phung",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat tran nho",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat tran cao",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat mat co",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat mat ngang",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat mat doc",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat mat cach",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat mat cao",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat mat xech",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat moi rong",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat moi tren day",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat moi duoi day",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat moi nho",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat tai to",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat tai venh",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat so rong",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat so dai",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "MR mat so cao",
+   "nho_nhat": -3.0,
+   "lon_nhat": 3.0,
+   "mac_dinh": 0.0,
+   "nhom": "Mặt (mở rộng)",
+   "nguon": "mat"
+  },
+  {
+   "ten": "NM khoi cam giua duoi truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi cam giua duoi truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi cam giua duoi truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi gay giua ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi gay giua doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi gay giua sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi mui giua tren truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi mui giua tren truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi mui giua tren truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so giua tren 1 ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so giua tren 1 doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so giua tren 1 sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so giua tren 2 ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so giua tren 2 doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so giua tren 2 sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so hau 1 ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so hau 1 doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so hau 1 sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so hau 1 lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so hau 1 lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so hau 1 lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so hau 2 ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so hau 2 doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so hau 2 sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so hau 2 lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so hau 2 lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi so hau 2 lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi tai trong truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi tai trong truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi tai trong truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi tai trong truoc lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi tai trong truoc lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi tai trong truoc lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi tran giua tren ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi tran giua tren doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM khoi tran giua tren sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · khối (tầng thô)",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam duoi ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam duoi ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam duoi ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam duoi ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam duoi ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam duoi ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam duoi trong ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam duoi trong doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam duoi trong sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam duoi trong lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam duoi trong lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam duoi trong lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam giua duoi truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam giua duoi truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam giua duoi truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam giua truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam giua truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam giua truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam truoc lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam truoc lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM cam truoc lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cằm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co giua truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co giua truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co giua truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co tren ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co tren ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co tren ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co tren ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co tren ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co tren ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co tren truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co tren truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co tren truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co tren truoc lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co tren truoc lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM co tren truoc lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · cổ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM gay ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · gáy",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM gay doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · gáy",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM gay sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · gáy",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM gay lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · gáy",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM gay lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · gáy",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM gay lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · gáy",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM gay giua ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · gáy",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM gay giua doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · gáy",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM gay giua sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · gáy",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ham duoi ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · hàm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ham duoi ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · hàm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ham duoi ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · hàm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ham duoi ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · hàm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ham duoi ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · hàm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ham duoi ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · hàm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ham tren ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · hàm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ham tren ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · hàm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ham tren ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · hàm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ham tren ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · hàm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ham tren ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · hàm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ham tren ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · hàm",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma duoi ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma duoi doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma duoi sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma duoi lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma duoi lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma duoi lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma truoc lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma truoc lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM ma truoc lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · má",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi trong ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi trong doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi trong sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi trong lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi trong lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat duoi trong lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat tren trong ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat tren trong doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat tren trong sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat tren trong lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat tren trong lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mat tren trong lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may ngoai hau ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may ngoai hau doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may ngoai hau sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may ngoai hau lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may ngoai hau lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may ngoai hau lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may trong truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may trong truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may trong truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may trong truoc lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may trong truoc lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM may trong truoc lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · lông mày",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi duoi trong ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi duoi trong doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi duoi trong sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi duoi trong lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi duoi trong lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi duoi trong lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi duoi truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi duoi truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi duoi truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi duoi truoc lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi duoi truoc lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi duoi truoc lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi ngoai hau ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi ngoai hau doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi ngoai hau sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi ngoai hau lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi ngoai hau lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi ngoai hau lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi tren ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi tren ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi tren ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi tren ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi tren ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mi tren ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mí mắt",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi duoi ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi duoi ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi duoi ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi duoi ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi duoi ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi duoi ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi duoi truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi duoi truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi duoi truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi duoi truoc lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi duoi truoc lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi duoi truoc lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi giua tren truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi giua tren truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi giua tren truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi giua truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi giua truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi giua truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi tren ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi tren ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi tren ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi tren ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi tren ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi tren ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi tren truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi tren truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi tren truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi tren truoc lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi tren truoc lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi tren truoc lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi truoc lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi truoc lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM moi truoc lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · môi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui duoi ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui duoi ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui duoi ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui duoi ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui duoi ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui duoi ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui duoi truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui duoi truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui duoi truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui duoi truoc lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui duoi truoc lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui duoi truoc lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui giua duoi ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui giua duoi doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui giua duoi sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui giua tren ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui giua tren doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui giua tren sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui giua tren hau ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui giua tren hau doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui giua tren hau sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui giua tren truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui giua tren truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui giua tren truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui tren ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui tren ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui tren ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui tren ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui tren ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM mui tren ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · mũi",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM so giua hau ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · sọ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM so giua hau doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · sọ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM so giua hau sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · sọ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM so giua tren ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · sọ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM so giua tren doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · sọ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM so giua tren sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · sọ",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai duoi trong ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai duoi trong doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai duoi trong sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai duoi trong lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai duoi trong lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai duoi trong lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai ngoai hau ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai ngoai hau doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai ngoai hau sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai ngoai hau lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai ngoai hau lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai ngoai hau lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren hau ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren hau doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren hau sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren hau lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren hau lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren hau lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai tren ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai trong truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai trong truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai trong truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai trong truoc lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai trong truoc lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tai trong truoc lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · tai",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM thai duong 1 ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · thái dương",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM thai duong 1 doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · thái dương",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM thai duong 1 sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · thái dương",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM thai duong 1 lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · thái dương",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM thai duong 1 lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · thái dương",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM thai duong 1 lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · thái dương",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM thai duong 2 ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · thái dương",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM thai duong 2 doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · thái dương",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM thai duong 2 sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · thái dương",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM thai duong 2 lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · thái dương",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM thai duong 2 lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · thái dương",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM thai duong 2 lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · thái dương",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran duoi truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran duoi truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran duoi truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran duoi truoc lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran duoi truoc lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran duoi truoc lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran giua ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran giua doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran giua sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran giua duoi truoc ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran giua duoi truoc doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran giua duoi truoc sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran tren ngoai ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran tren ngoai doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran tren ngoai sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran tren ngoai lech ngang",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran tren ngoai lech doc",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  },
+  {
+   "ten": "NM tran tren ngoai lech sau",
+   "nho_nhat": -2.0,
+   "lon_nhat": 2.0,
+   "mac_dinh": 0.0,
+   "nhom": "Nét · trán",
+   "nguon": "net_mat"
+  }
+ ]
+}

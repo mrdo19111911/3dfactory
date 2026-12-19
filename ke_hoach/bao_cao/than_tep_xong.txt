@@ -1,0 +1,122 @@
+THÂN TỆP: XONG (17/12/2026 ~12:30). 3 lỗi của nhân vật mở từ tệp do app xuất đã sửa, test đạt, Antonia xuất ra vẫn trùng từng byte.
+Exe thử: target/thu/xuong-app-than-tep.exe (không đụng exe nào trong target/release).
+Log, ảnh gốc, kịch bản: kiem/anh_moi/giao_dien_2026-12-15/dot6/than_tep/_thu/ (gọi tắt _thu/). Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/than_tep/.
+
+== NGUYÊN NHÂN (đo bằng Python trên tệp mẫu ghep_1712c/ra/, trước khi sửa) ==
+1. Găng, bàn tay rời cổ tay trên thân VRM. KHÔNG phải do phép nhận lưới: 36.030 đỉnh đầu của VRM trùng GLB.
+   Nguyên nhân là tư thế nghỉ của nút ≠ tư thế gắn da. VRM ghi nút ở dáng chữ T, còn lưới và IBM ở dáng Antonia:
+   W·IBM lệch đơn vị ở 38/54 xương (lớn nhất 0,4427), GLB thì 0/54. App coi tư thế nghỉ = dáng của đỉnh gốc:
+   thân được gắn da nên kéo về chữ T, còn áo mặc lên đỉnh gốc thì đứng yên ở dáng Antonia → tay rời găng.
+2. Hai bộ chồng nhau. Bộ có sẵn trong tệp được đọc như một phần của thân, app không biết đó là bộ nào nên không thay, không cởi được.
+3. Xuất lại to hơn ~4 %. Đồ lót cũ của tệp được tách ra nhưng đỉnh của nó vẫn nằm lại trong thân (5.874 đỉnh mồ côi),
+   kèm 1 vật liệu `vai` thừa. Lúc hiển thị KHÔNG vẽ hai lớp (chỉ 1 lưới vải), chỉ thừa trong tệp xuất.
+
+== CÁCH SỬA (luật chung, không theo tên mảnh/bộ/chỉ số đỉnh) ==
+1. ghep/tu_the_gan.rs (MỚI, 54 dòng). Chỉ khi mọi nghi·nghich_gan là phép quay cứng quanh khớp và xương gốc không đổi
+   thì đặt tư thế nghỉ = nghịch đảo IBM. Sau đó thân, áo, tóc cùng một dáng và khung trùng khung của tệp GLB.
+   Gọi trong ghep/nguon_glb.rs.
+2. ghep/mac_san_glb.rs (MỚI, 126 dòng). Nhận bộ theo HÌNH: mỗi mảnh của xuong/do_mac/<id>.glb phải là một nhóm của tệp
+   có đúng các tam giác của mảnh (cộng một độ dời cố định), nằm sau thân; thiếu một mảnh là không nhận.
+   Thân phải là lưới Antonia cùng thứ tự xương. Khi nhận được:
+   - gỡ bộ và đồ lót cũ ra khỏi thân;
+   - trả lại các tam giác da đã bị ẩn lúc xuất, lấy từ lưới Antonia của app, vào nhóm cùng bộ phận và theo thứ tự Antonia;
+     tính lại pháp tuyến → không lỗ;
+   - hạ người như thân trần;
+   - ghi DuAn.do_mac = bộ đó để app mặc lại chính bộ ấy, nên đổi bộ, cởi, bảng chọn đồ đều chạy như trong app.
+   Đồ lót dùng đồ lót mặc sẵn của app với màu lấy từ tệp; trên thân kéo dáng thì tính trên thân chia k rồi phóng lại.
+   Tệp lạ, không nhận ra bộ nào → đi đường cũ.
+   Tệp đi kèm:
+   - ghep/go_bo.rs (MỚI, 58 dòng): gỡ tam giác, dồn đỉnh, nhóm, vật liệu, ảnh;
+   - kieu_ghep.rs +2 (NguonGhep.du_an);
+   - gia_ghep.rs +1;
+   - ung_dung_ghep.rs +7/-1;
+   - ung_dung_mo.rs +4/-3;
+   - ghep/do_lot.rs +15/-4 (KhoCoLot.k);
+   - ghep/mat_mi.rs +5 (bo_phan_tam);
+   - ghep/vai_that.rs và ghep/may_san_glb.rs: chỉ đổi phạm vi pub(super), vai_that vẫn 299 dòng;
+   - ghep/mod.rs +4/-1;
+   - ghep/nguon_glb.rs +19/-8.
+3. ghep/do_lot_glb.rs (+50/-53, 165 dòng). Đồ lót tách khỏi tệp mang đỉnh riêng, rồi dùng go_bo để gỡ cả tam giác,
+   đỉnh, vật liệu và ảnh khỏi thân.
+Mọi tệp ≤ 300 dòng, hàm ≤ 100 dòng. Không đụng crate của agent khác.
+
+== SỐ TRƯỚC / SAU ==
+Bài mới: crates/xuong-app/tests/glb_than_tep.rs (3 bài --ignored).
+Mã cũ trượt cả 3 bài (_thu/test_cu.log); mã mới đạt 3/3 (_thu/test_glb2.log).
+
+Lỗi 1: thân VRM so với thân GLB của cùng nhân vật (Antonia có tóc), mặc Công sở / Đồ chiến:
+  - Đứng yên:
+    - trước: thân lệch 247,96 mm, đồ lệch 0 mm (tức đồ không theo thân);
+    - sau: thân 0,0006 mm, đồ 0,0000 mm.
+  - Đi bộ và ngồi (di_bo@0,3/0,8, ngoi@1/2,5):
+    - trước: thân 65-74 mm; đồ Công sở 52 mm, Đồ chiến 68-76 mm;
+    - sau: thân ≤ 1,61 mm; đồ Công sở ≤ 0,74 mm, Đồ chiến ≤ 0,99 mm.
+    - Phần lệch 1,61 mm còn lại là do VRM xuất chỉ ghi 4 xương mỗi đỉnh, còn GLB ghi 8 (đã kiểm tệp: trọng số
+      lệch tới 0,027 ở 22 đỉnh đổi xương; lúc đứng hai thân trùng nhau). Đây là việc của bộ xuất, không phải lỗi này.
+      Đồ vẫn theo thân: lệch của đồ luôn nhỏ hơn lệch của thân.
+  - Xuất lại từ VRM và từ GLB: trùng nhau (0 mm, cùng số đỉnh, tam giác, vật liệu, cùng cỡ tệp).
+Lỗi 2: mở tệp Antonia mặc sẵn một bộ (cả GLB và VRM, thân thường và thân kéo ngực/eo/đùi + cao 1,80 m):
+  - Để yên rồi xuất lại:
+    - trước: +1 vật liệu, +1.280 đến 1.729 đỉnh;
+    - sau: trùng tệp gốc, lệch ≤ 0,0001 mm (thân kéo ≤ 0,08 mm ở đồ lót).
+  - Đổi sang bộ kia:
+    - trước: 27 nhóm thay vì 22 (hai bộ chồng), tệp +400 %;
+    - sau: trùng Antonia mặc bộ kia trong app: cùng 63.471 đỉnh / 22 nhóm hoặc 74.032 / 15;
+      lệch ≤ 0,0001 mm (thân kéo: 0,145 mm ở khoảng 10 đỉnh đồ lót, do làm tròn khi chia k).
+  - Cởi:
+    - trước: không cởi được, còn nguyên 1 lưới vải và đồ lót 1.312 tam giác, tệp +659 %;
+    - sau: tầng Vai còn 1 lưới là đồ lót 6.824 tam giác (bằng đồ lót mặc sẵn của app).
+      Tệp xuất trùng Antonia trần: da 49.856, móng 1.760, vai 6.824 tam giác, 58.481 đỉnh.
+      Tệp Công sở lúc mở chỉ có da 41.226 và đồ lót 1.312 tam giác (phần dưới áo đã bị ẩn); da được trả đủ nên không lỗ.
+  - Bảng Quần áo:
+    - trước: không bộ nào sáng;
+    - sau: "Bộ công sở" sáng ngay khi mở (pixel nút (0,92,128) so với (50,50,50)); bài test kiểm dang_mac = [bộ của tệp].
+Lỗi 3: xuất lại ngay sau khi mở x_dai.glb / x_dai.vrm, chạy thật trong app ẩn:
+  - GLB:
+    - trước: 9.782.088 B (+4,52 %), 2 vật liệu vai, 92.864 đỉnh;
+    - sau: 9.358.972 B (+0,002 %), 1 vật liệu vai, 86.990 đỉnh (bằng tệp gốc).
+  - VRM:
+    - trước: 7.936.332 B (+4,01 %);
+    - sau: 7.630.548 B (-0,000 %), 1 vật liệu vai.
+  - Lưới vải lúc hiển thị: 1, cả trước lẫn sau.
+  - Bài test: Glb và Vrm xuất lại trùng tệp gốc (0 mm, cùng số vật liệu và ảnh, +0,00 %).
+
+== TEST (log trong _thu/) ==
+- glb_than_tep 3/3, glb_xuat_lai 4/4, glb_toc_mau 4/4, glb_may_san 5/5, glb_do_lot 2/2, glb_mac_do 5/5:
+  tất cả --ignored, GLB_THAN = đường dẫn đầy đủ tới nguoi_lot.glb (test_glb2.log).
+- Antonia xuất trùng từng byte (target/tmp/glb_xuat_lai/cuoi/antonia_*/Antonia_7.*):
+  - trần GLB 5.294.656 B 7a963a4f3622;
+  - trần VRM 4.289.664 B 52b4fe356213;
+  - Công sở + tóc GLB 46.928.672 B a38c04e27f1c;
+  - Công sở + tóc VRM 45.459.444 B 970d957962f1.
+- Trọn xuong-app (--no-fail-fast): 346 qua / 3 trượt / 77 bỏ qua (test_app.log).
+  - 3 bài trượt đúng là 3 bài cũ: khong_lot_ra_sau_ao, gd_8_1_kich_ban_tong_tang_gia,
+    anh_chuan_da_duyet_cham_dung_du_an_va_phan_chung.
+  - Số bài qua tăng 1 vì thêm unit test ve_tu_the_gan_khi_chi_quay.
+- xuong-glb 61/0 (test_glb_crate.log). xuong-xuat 58/0 (test_xuat.log).
+
+== ẢNH (hàng trên: exe 1712c cũ; hàng dưới: exe mới; cùng kịch bản, app ẩn) ==
+- than_tep/L1_vrm_mac_do.png: mở x_dai.vrm, mặc Công sở, Đồ chiến, rồi đi bộ.
+  - Trước: găng lơ lửng, bàn tay rời.
+  - Sau: găng và tay liền cổ tay. Nhân vật đứng dáng Antonia (tay chếch), không còn chữ T.
+- than_tep/L2_mac_san_doi_bo.png: mở x_cs.glb (mặc sẵn Công sở) rồi bấm Đồ chiến.
+  - Trước: áo trắng đỏ và áo caro vẫn còn, chồng lên Đồ chiến.
+  - Sau: chỉ còn Đồ chiến.
+- Ca cởi đồ chứng minh bằng số ở trên, không chụp.
+
+== CÒN DỞ / GIỚI HẠN ==
+- VRM mở ra đứng dáng Antonia chứ không phải chữ T như trong tệp. Muốn giữ chữ T thì phải tạo dáng áo và tóc theo thân
+  cả khi không có clip, tức sửa khung/co_dang trong ung_dung_theo.rs (tệp của agent khác).
+- VRM xuất 4 xương/đỉnh (GLB 8) nên khi cử động thân VRM lệch GLB tới 1,6 mm. Đây là việc của bộ xuất VRM, không sửa ở đây.
+- Nhận bộ dựa vào lưới trong xuong/do_mac/<id>.glb. Nếu lưới bộ đổi, hoặc bộ bị loại một mảnh lúc mặc
+  (ví dụ Đồ chiến ở Eo+Hông 200 %), thì tệp không được nhận và đi đường cũ (vẫn chồng bộ như trước).
+- Đồ lót trong tệp bị áo che hết thì app coi như không mặc đồ lót.
+- Mở tệp mặc sẵn phải đọc các tệp do_mac/*.glb (~45 MB) để nhận bộ. Chưa đo riêng; trong kịch bản, mở xong dưới 3 s
+  cả trước lẫn sau.
+- Rác (không xoá), trong _thu/:
+  - glb_than_tep_cu.exe;
+  - test_cu.log, test_moi1.log, test_app_dung_som.log;
+  - r_truoc.*, r_sau.* (bản chép x_dai rồi xuất đè);
+  - ảnh và kịch bản truoc_*, sau_*;
+  - L3_xuat_bo.kb.txt.
+  Ở than_tep/ còn chay.py và ghep.py (công cụ chụp và ghép ảnh), cùng các tệp L*.kb.txt.

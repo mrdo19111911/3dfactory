@@ -1,0 +1,62 @@
+id = "GD-3.4"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Chạy lại test kiểm cũ kiem_gd_3_4.rs + test tác giả chon_toc_do.rs; thêm crates/xuong-bang/tests/kiem_gd_3_4_v2.rs (2 test mới)."
+chat_luong = "Tốt. chon_do.rs / chon_toc.rs < 130 dòng; kiểm cỡ ảnh gom vào anh_nho::co_anh (checked_mul) dùng chung cho chọn tóc và thư viện."
+ly_do = """
+Hai lỗi vòng 1 ĐÃ HẾT. (1) Phụ kiện mặc nhiều món: LOP_NHIEU_MON = ["phu_kien"], so khớp ĐÚNG chữ (Phu_Kien, 'phu_kien ', phu_kien2, rỗng, PHU_KIEN, 'phu kien' đều là lớp thường); với 3 phụ kiện đang mặc, bấm pk4 rồi pk5 → mỗi lần đúng 1 lệnh MacDo{mac:true}, không báo xung đột; tháo pk2 → 1 lệnh mac:false; lớp 'ao' vẫn xung đột (bấm a2 khi a1 đang mặc → không lệnh, cảnh báo đúng cặp (a2,a1)); phụ kiện bấm được ngay cả khi đang có cảnh báo của áo. (2) Ảnh nhỏ cỡ tràn số: co_anh trả None cho MAX×MAX, 2^31×2, 2^30×2^30, 65536², MAX×1, 0×5, 3×0, thiếu/dư byte; trả Some([2,3]) cho ảnh đúng; bảng chọn tóc vẽ 3 khung với 4 ảnh xấu xen 1 ảnh tốt: không panic (bản debug), chỉ ảnh tốt tải texture (+1), bấm ô xấu vẫn phát đúng ChonToc.
+Test cũ chạy lại: kiem_gd_3_4 9/9 ok (trước: 7 ok 2 đỏ).
+"""
+lenh = [
+  "cargo test --offline -p xuong-bang --test kiem_gd_3_4 --test kiem_gd_3_5 --test kiem_gd_3_5_treo --test chon_toc_do --test chuyen_dong -- --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  chon_toc_do: test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s",
+  "  kiem_gd_3_4: test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.81s",
+  "cargo test --offline -p xuong-bang --test kiem_gd_3_4_v2 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  kiem_gd_3_4_v2: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s",
+]
+ghi_chu = """
+- Giữ nguyên biên bản vòng 1 trong [vong_1].
+"""
+
+[so_do]
+phu_kien_3_den_5_mon = "mỗi lần 1 lệnh, 0 cảnh báo"
+co_anh_9_ca_tran_so = "đều None, không panic"
+
+[vong_1]
+id = "GD-3.4"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-bang/tests/kiem_gd_3_4.rs (9 test). Quyết định mới của điều phối khi chấm: lớp phu_kien ĐƯỢC mặc nhiều món cùng lúc, lớp khác mỗi lớp một món."
+chat_luong = "Khá về cấu trúc (chon_toc 127, chon_do 122 dòng, ảnh tải một lần và được giải phóng đúng), nhưng có 1 lỗi vừa (phụ kiện bị chặn) và 1 lỗi nhẹ (ảnh nhỏ khai cỡ khổng lồ làm panic). xep_lop/lọc theo lớp O(món x lớp) mỗi khung: 2000 món/2000 lớp 298 ms/khung ở debug (ca không thực tế; 12 món 1,1 ms)."
+ly_do = """
+Đạt: bấm từng ô 0..7 ở cửa sổ 1280 và 240, có/không dải trái → ChonToc{cu: toc_1, moi: toc_k} đúng id, ô đang chọn không phát; nhấn ô 3 nhả ở ô 4, nhấn ngoài nhả trong ô 3 → không phát; nhấp đúp (dữ liệu cập nhật) → 1 lệnh; id rỗng/trùng/emoji+NUL, dang_chon không có trong danh sách, 0 và 600 kiểu → đúng, không panic. Ảnh nhỏ: 0×0, rộng 0, thiếu/thừa dữ liệu, 3 byte/điểm, 1024×1024 đều vẽ được (ô xám khi sai cỡ). Texture: 50 khung không cấp thêm; đổi ảnh 30 lần số texture giữ nguyên; thêm 10 ảnh rồi bỏ → 11 → 2 (giải phóng). Chọn đồ: mặc món thứ hai cùng lớp 'trong' → KHÔNG lệnh, xung_dot đúng; bấm 5 lần liên tiếp vẫn 0 lệnh; lớp khác còn trống → MacDo ngay; 'Huỷ' → không lệnh, 'Thay' → đúng [BatDauKeo, MacDo{cu,false}, MacDo{moi,true}, KetThucKeo]; cảnh báo tự tắt khi món cũ bị cởi hoặc mất món; dữ liệu không nhất quán (hai món cùng lớp cùng mặc), lớp rỗng, lớp khác hoa/thường, id rỗng: đúng quy tắc, không panic. TRƯỢT: (a) phụ kiện: xem ghi lỗi 1; (b) ảnh khai cỡ khổng lồ: lỗi 2.
+"""
+lenh = [
+  "cargo test -p xuong-bang --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot3/log/final_xuong-bang.txt)",
+  "  tests\\kiem_gd_3_4.rs   test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.96s   (FAILED: anh_nho_tran_so_khong_panic, phu_kien_duoc_mac_nhieu_mon)",
+  "  tests\\chon_toc_do.rs   test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s   (test của tác giả)",
+]
+ghi_chu = """
+- Hai test FAILED là hai lỗi bên dưới (cố ý để lại làm bằng chứng tái hiện). 7 test còn lại đạt.
+- thu_vien.rs:54 (bảng thư viện, miền khác) có CÙNG biểu thức tràn số như chon_toc.rs:37.
+"""
+
+[vong_1.so_do]
+bam_o_0_7 = "8/8 đúng"
+texture_gia_10_anh_con1 = "2 -> 11 -> 2"
+ms_chon_do_2000_mon_2000_lop_debug = 298
+ms_chon_do_12_mon_debug = 1.1
+
+[[vong_1.loi]]
+muc = "vua"
+file = "crates/xuong-bang/src/chon_do.rs:57 (bam_mon)"
+mo_ta = "Lớp phu_kien phải được mặc nhiều món cùng lúc (quyết định mới), nhưng code chặn MỌI lớp: đã mặc phụ kiện pk1, bấm mặc pk2 (cùng lớp 'phu_kien') → không phát lệnh, hiện cảnh báo xung đột. Cần miễn trừ lớp phu_kien (hoặc cấu hình lớp-nhiều-món)."
+tai_hien = "cargo test -p xuong-bang --offline --test kiem_gd_3_4 phu_kien -- --nocapture → '[GD-3.4] mặc phụ kiện thứ 2 khi đã mặc 1 → lệnh [], cảnh báo Some(XungDot { moi: \"pk2\", cu: \"pk1\" })'"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-bang/src/chon_toc.rs:37 (và :47)"
+mo_ta = "Ảnh nhỏ khai cỡ lớn (rong=cao=u32::MAX, 2^31, 2^30): a.rong as usize * a.cao as usize * 4 tràn số → panic 'attempt to multiply with overflow' ở bản debug; ở bản release số quấn về 0 rồi dl rỗng 'khớp' và ColorImage::from_rgba_unmultiplied assert sai cỡ. Dùng checked_mul/saturating_mul. Cùng lỗi ở thu_vien.rs:54."
+tai_hien = "cargo test -p xuong-bang --offline --test kiem_gd_3_4 anh_nho_tran_so"

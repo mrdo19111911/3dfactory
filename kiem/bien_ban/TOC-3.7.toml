@@ -1,0 +1,28 @@
+id = "TOC-3.7"
+ket_luan = "dat"
+vong = 1
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "scratchpad kiem_dot_5/toc: cargo run --release --bin toc37 (thân A thật + 2 tóc đã chốt; dung_toc + nhuong_tu_the + xuat_lo_xo::xuat/nhap; bộ kiểm miền và kiểm xương viết riêng, không gọi kiem_mien/kiem_khung để chấm)",
+]
+ly_do = """ĐẠT. Trên 2 tóc thật (mỗi tóc 40 chuỗi, 320 khớp, 45 collider, 8 nhóm): (1) mọi joint trỏ đúng xương: 0 khớp có chỉ số xương ngoài [số xương thân, tổng); 0 khớp mà xương không là con trực tiếp của khớp trước; 0 xương thuộc hai khớp; mọi nhóm va chạm của chuỗi < số nhóm; cha của khớp đầu mỗi chuỗi tồn tại. (2) mọi collider trỏ đúng xương: 0 collider trỏ xương tóc (tất cả < số xương thân); hình học hữu hạn, r >= 0; vị trí thế giới của tâm/đầu mút (qua ma trận nghỉ của xương) cách đỉnh thân có trọng số >= 0,3 trên đúng xương đó tối đa 19,4 mm (white) / 57,5 mm (ponytail) sau trừ bán kính => collider nằm trên vùng da của xương mình (không trỏ nhầm xương), mức 57,5 mm chỉ là collider cầu/viên nang bám xương ít đỉnh. (3) khứ hồi kiểu lõi: nhap(xuat(kq)) == kq bằng nhau ở cả 2 tóc. (4) miền VRMC_springBone 1.0: kiểm bằng hàm miền tôi viết riêng (hitRadius, stiffness, gravityPower >= 0 hữu hạn; dragForce thuộc [0,1]; |gravityDir| = 1 +- 1e-4): 0 khớp ngoài miền trên dữ liệu thật; fuzz 4000 khớp xấu (NaN, Inf, âm, vượt 1): kep_mien đưa 4000/4000 vào miền; kiem_mien từ chối 4000/4000 ca ngoài miền."""
+ghi_chu = """
+- Phạm vi: chỉ kiểu lõi (ChuoiLoXo/BoVaCham); ghi JSON VRMC_springBone (xuong-vrm::lo_xo_json) hiện là stub ChuaLam('XUAT-3.5') — ngoài mục này.
+- 'Collider đúng xương' chỉ kiểm bằng chỉ số + hình học gần da của xương; không có sự thật tham chiếu về ý đồ gắn.
+"""
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: xuat_lo_xo.rs 136 (không > 300); không hàm > 100 dòng; không todo!/unimplemented!."
+
+[so_do]
+chuoi_moi_toc = 40
+khop_moi_toc = 320
+collider_moi_toc = 45
+joint_sai_xuong = 0
+joint_sai_cha = 0
+joint_ngoai_mien = 0
+collider_sai_xuong = 0
+khu_hoi_bang = true
+fuzz_kep_mien_trong_mien = "4000/4000"
+fuzz_kiem_mien_tu_choi = "4000/4000"
+collider_xa_da_max_mm = [19.4, 57.5]

@@ -1,0 +1,17 @@
+id = "LOI-2.5"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = ["cd D:\\single-person-v4\\xuong && cargo test -p xuong-kieu", "cargo run --release trong crate tạm <scratchpad>\\thu_kieu (path-dep xuong-kieu, target riêng ở thư mục tạm)"]
+ly_do = "Trục bản lề ⟂ hai đoạn ≤ 1e-6, gập 90 ± 0,01°, ke_dinh trùng vét cạn 100 % (người kiểm đo), bam_f32 nhạy từng bit."
+loi = []
+ghi_chu = "Test trong crate cho ke_dinh chỉ là 2 tam giác tay (không vét cạn) — nên thêm test vét cạn trên nhan_vat_gia để cổng tự lặp lại. khop_tn ghi rõ phần trục mượt theo phía gập để DONG-1.2."
+
+[so_do]
+cargo_test = "unittests: test result: ok. 65 passed; 0 failed; 1 ignored | vang_da 1 passed | vang_fk 3 passed, 1 ignored | vang_toan 1 passed | doc-tests 0"
+clippy = "EXIT 0, không cảnh báo của crate (chỉ cảnh báo manifest gốc: unused workspace dependency xuong-nguon)"
+truc_vuong_goc = "khop_tn::thu::truc_vuong_goc_hai_doan: gập sẵn 5/20/60/120°, |t·u|, |t·w| ≤ 1e-6, |t| = 1"
+gap_90 = "gap_90_do_tuyet_doi: đo 90 ± 0,01° (gập sẵn 20°, 45°; cả khi xoay cả tay); thang_hang: 90° và −30° ± 0,01°"
+ke_vet_can = "người kiểm so ke_dinh với vét cạn (crate tạm): lưới giả 300 đỉnh + 20 lưới ngẫu nhiên có tam suy biến và đỉnh lẻ: 1360/1360 đỉnh trùng (100 %)"
+bam = "người kiểm: cùng vào cùng ra; đổi từng bit của 64 số (2048 ca) → 2048/2048 băm khác; test crate on_dinh_va_nhay ok"

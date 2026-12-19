@@ -1,0 +1,16 @@
+LUOT TEST CHUNG DOT A (log: ke_hoach/bao_cao/goi_a/test_dot_a/*.log)
+Lenh | ket qua | thoi gian
+xuong-goi | qua (12 qua, 1 ignored) | 1 s
+xuong-toc | qua tat ca | 29 s
+xuong-ve | 1 TRUOT (kiem_dot6_ve_b::ung_dung_dung_nhieu_khong_bi_thu_hoi), con lai qua | 115 s
+ - chay lai rieng kiem_dot6_ve_b 4 lan: 4/4 qua (khong tai hien) => chap chon, chua ro nguyen nhan
+ - chua_dung_xong_tra_false x10: 10 qua / 0 truot
+xuong-bang | qua tat ca (38 target) | 9 s
+xuong-app (toan bo, nen) | chi 1 truot CU: do_lot::khong_lot_ra_sau_ao; 114 target ok | ~15 phut
+5 test exe: de_dung_kich_ban 3 qua; kiem_gd_4_1_b 3 qua; kiem_gd_dot11 7 qua; tac_gia_dot10_sua 4 qua; cua_so_ngoai_man_hinh ignored -> chay --ignored (cua so ngoai man hinh, XUONG_XEM_NGOAI_MAN_HINH): qua 22 s
+ignored goi_toc/goi_do/ghep_vai_that/ghep_toc_that | qua het (5 test)
+chup_mat --ignored | can MAT_RA (dat vao thu muc scratchpad): chup_can_mat, chup_glb qua; chup_glb_ao KHONG CHAY DUOC (can bien GLB_AO tro toi GLB da xuat, khong co)
+GD-8.1 (kich_ban, kiem_gd_8_1, kiem_gd_7_1, kiem_gd_7_5, profile thu) | qua; lech anh chuan 0,0000 % (nguong 0,5 %); phan chung 8,2 % | 7 s
+Canh bao bien dich: chi kiem_gd_3_5.rs (co san). Khong canh bao moi.
+Truot MOI: kiem_dot6_ve_b::ung_dung_dung_nhieu_khong_bi_thu_hoi (crates/xuong-ve/tests/kiem_dot6_ve_b.rs:145): ve_ngoai Err "canh dung luoi 5 khong con trong kho (kho bi bo vi qua 8 ung dung)". Chi xay ra 1 lan trong lan chay ca crate; 4 lan chay rieng deu qua. Khong lien quan ro den goi/den/mau/toc/bo do/shader; nghi test chung trang thai kho ngoai man (static) voi test khac chay song song trong cung binary hoac thu hoi kho ve_ngoai. Khong sua.
+Truot CU: do_lot::khong_lot_ra_sau_ao.

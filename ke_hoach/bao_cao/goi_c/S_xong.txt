@@ -1,0 +1,120 @@
+S (khung chung chặng C) — XONG 2026-12-18
+
+(1) TỆP ĐÃ SỬA / TẠO (số dòng sau sửa)
+xuong-bang:
+  src/kieu.rs 180 (sửa)      src/kieu_xem.rs 242 (sửa)   src/bo_cuc.rs 273 (sửa, CRLF giữ nguyên)
+  src/gia.rs 264 (sửa)       src/lib.rs 49 (sửa)
+  src/tham_so.rs 41 (MỚI, khung)   src/cong_cu.rs 47 (MỚI, khung)
+  tests/kiem_gd_3_4.rs, tests/kiem_gd_3_4_v2.rs, tests/kiem_gd_3_6/tro_giup.rs (sửa tối thiểu, xem mục 4)
+xuong-app:
+  Cargo.toml 53   src/kieu.rs 138   src/lenh.rs 142   src/tang_goc.rs 35   src/ung_dung.rs 217
+  src/ung_dung_lenh.rs 200   src/ung_dung_chay.rs 154   src/ung_dung_vo.rs 111   src/lib.rs 71
+  src/goi/mod.rs 164 (chỉ thêm dòng `mod tham_so;`)
+  src/cong_cu.rs 26 (MỚI, khung)   src/goi/tham_so.rs 47 (MỚI: khoa_day_du + cua_goi thật + test; nhip_tham_so rỗng)
+  tests/kiem_gd_1_1.rs, tests/lenh.rs (sửa tối thiểu)
+Sao lưu trước khi sửa: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_c/<đường dẫn gốc>.
+
+(2) KIỂU VÀ CHỮ KÝ (nguyên văn)
+// xuong-bang/src/kieu.rs (cũng `pub use crate::tham_so::{KieuThamSoXem, ThamSoXem}; pub use crate::cong_cu::{CongCuXem, KetQuaCongCuXem, XemCongCu};`)
+LenhXem::ChayCongCu { dung: String, tham_so: Vec<(String, String)> },
+LenhXem::HuyCongCu,
+Lenh::DatThamSo { khoa: String, cu: Option<f32>, moi: Option<f32> },
+
+// xuong-bang/src/tham_so.rs
+#[derive(Clone, Debug, PartialEq)]
+pub enum KieuThamSoXem { So { min: f32, max: f32, buoc: Option<f32>, nguyen: bool }, BatTat }
+#[derive(Clone, Debug, PartialEq)]
+pub struct ThamSoXem { pub khoa: String, pub ten: String, pub kieu: KieuThamSoXem, pub mac_dinh: f32, pub gia_tri: Option<f32> }
+#[derive(Clone, Debug, Default)]
+pub struct BangThamSo { keo: TheoDoiKeo }          // B1 thêm trường tuỳ ý (phải giữ Clone + Debug + Default)
+impl BangThamSo {
+    pub fn ve(&mut self, _ui: &mut egui::Ui, _ds: &[ThamSoXem], ra: &mut Vec<Lenh>);   // khung: dau_khung + cuoi_khung
+    pub fn dung_keo(&mut self, ra: &mut Vec<Lenh>);                                     // = self.keo.ket_thuc(ra)
+}
+
+// xuong-bang/src/cong_cu.rs
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct CongCuXem { pub dung: String, pub mo_ta: String, pub tham_so: Vec<(String, String)>, pub ra_luoi: bool }
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct KetQuaCongCuXem { pub dung: String, pub loi: Option<String>, pub tep: Vec<String>, pub van_ban: String, pub giay: f32 }
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemCongCu { pub ds: Vec<CongCuXem>, pub dang_chay: Option<String>, pub ket_qua: Option<KetQuaCongCuXem> }
+#[derive(Clone, Debug, Default)]
+pub struct BangCongCu {}                            // B2 thêm trường (phải giữ Clone + Debug + Default)
+impl Bang for BangCongCu { type Xem = XemCongCu; fn ten(&self) -> &'static str { "Công cụ" } fn ve(&mut self, _ui, _xem: &XemCongCu, _ra) {} }
+
+// xuong-bang/src/kieu_xem.rs
+XemGocNhin.tham_so: Vec<ThamSoXem>      XemChonToc.tham_so: Vec<ThamSoXem>      XemBoCuc.cong_cu: crate::cong_cu::XemCongCu
+
+// xuong-bang/src/bo_cuc.rs
+The::CongCu (chu() = "Công cụ"); TAT_CA: [The; 7] và THU_TU_HIEN: [The; 7] (CongCu ở CUỐI); o_the: [Rect; 7]
+BangBoCuc.tham_so_toc: BangThamSo; BangBoCuc.cong_cu: BangCongCu
+
+// xuong-bang/src/gia.rs (dữ liệu giả)
+pub fn tham_so() -> Vec<ThamSoXem>   // 4 mục: "toc/toc_1/so_lon" nguyen 4..64; "toc/toc_1/phong" 0..2 buoc 0.05;
+                                     // "toc/toc_1/y_ngon" -1..1 đang ghi đè Some(0.35); "anh_sang/mot_den/den.0.bong" BatTat
+pub fn cong_cu() -> XemCongCu        // "lam_min.chay" không tham số, ra_luoi; "do_dac.do" [("don_vi","cm")];
+                                     // "doi_ten.xuong" [("bang","")] (bắt buộc)
+gia::bo_cuc() KHÔNG dùng hai hàm này (tham_so rỗng, cong_cu = default) — xem mục 6.
+
+// xuong-app/src/kieu.rs (DuAn; Default = BTreeMap::new())
+#[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+pub tham_so: BTreeMap<String, f32>,
+
+// xuong-app/src/goi/tham_so.rs (module riêng: `mod tham_so;` trong goi/mod.rs → gọi từ toc.rs/anh_sang.rs bằng super::tham_so::…)
+#[allow(dead_code)] pub(crate) fn khoa_day_du(loai: &str, ma: &str, khoa: &str) -> String;   // "<loai>/<ma>/<khoa>"
+#[allow(dead_code)] pub(crate) fn cua_goi(tat_ca: &BTreeMap<String, f32>, loai: &str, ma: &str) -> BTreeMap<String, f32>; // bỏ tiền tố
+impl UngDungXuong { pub(crate) fn nhip_tham_so(&mut self) {} }
+  (A1: gỡ hai dòng #[allow(dead_code)] khi đã dùng hai hàm.)
+
+// xuong-app/src/cong_cu.rs (`pub mod cong_cu;` trong lib.rs)
+#[derive(Default)] pub struct CongCu {}
+impl CongCu { pub fn mo(_bien: Option<PathBuf>) -> Self { Self::default() } }
+impl UngDungXuong {
+    pub(crate) fn chay_cong_cu(&mut self, _dung: &str, _tham_so: &[(String, String)]) {}
+    pub(crate) fn huy_cong_cu(&mut self) {}
+    pub(crate) fn nhan_cong_cu(&mut self) {}
+}
+UngDungXuong.cong_cu: crate::cong_cu::CongCu   (khởi tạo `Default::default()` trong moi_voi_may)
+
+(3) CHỖ GỌI
+nhan_cong_cu      crates/xuong-app/src/ung_dung_vo.rs:40   (ngay sau self.nhan_xuat_nen() trong khung())
+nhip_tham_so      crates/xuong-app/src/ung_dung_vo.rs:76   (ngay TRƯỚC self.gui_tho() "lượt trước về đủ" của khung())
+tham_so_toc.ve    crates/xuong-bang/src/bo_cuc.rs:218      (thẻ Tóc, sau chon_toc.ve_mau)
+tham_so_toc.dung_keo  bo_cuc.rs, nhánh `if self.the != The::Toc` cuối noi_dung_the
+cong_cu.ve        crates/xuong-bang/src/bo_cuc.rs:243      (thẻ Công cụ)
+CongCu::mo        crates/xuong-app/src/ung_dung_chay.rs:108 (cuối dung_app; dung_app_tai KHÔNG gọi)
+ChayCongCu/HuyCongCu  crates/xuong-app/src/ung_dung_lenh.rs (xu_ly_xem)
+lenh::ap DatThamSo    crates/xuong-app/src/lenh.rs (dat_khoa_so(&mut du_an.tham_so, …), lệnh đảo từ trạng thái thật)
+tang_goc DatThamSo    crates/xuong-app/src/tang_goc.rs (không bẩn tầng nào)
+
+(4) TEST CŨ ĐÃ SỬA (tối thiểu, không đổi ý kiểm)
+- xuong-bang/tests/kiem_gd_3_4.rs (4 chỗ), kiem_gd_3_4_v2.rs (1), kiem_gd_3_6/tro_giup.rs (1): literal `XemChonToc { kieu, dang_chon }`
+  thêm `..Default::default()`.
+- xuong-app/tests/kiem_gd_1_1.rs: hàm `loai` thêm nhánh `Lenh::DatThamSo { .. } => 17` (bộ sinh không sinh lệnh này; mảng đếm giữ 17).
+- xuong-app/tests/lenh.rs: hàm `chi_so` thêm nhánh `Lenh::DatThamSo { .. } => 18` (bộ sinh không sinh; mảng đếm giữ 18).
+
+(5) KẾT QUẢ
+cargo check --offline -p xuong-bang --profile thu --tests: sạch (chỉ còn 1 cảnh báo CÓ SẴN: `mut` thừa ở tests/kiem_gd_3_5.rs:63, không phải do S).
+cargo check --offline -p xuong-app --profile thu --tests: "Finished `thu` profile [optimized] target(s)" — 0 lỗi, 0 cảnh báo.
+cargo test --offline -p xuong-bang --profile thu: 38 bộ, 172 qua, 0 trượt, 1 bỏ qua (mọi dòng "test result: ok.").
+cargo test -p xuong-app --lib: "test result: ok. 21 passed; 0 failed; 1 ignored" (có goi::tham_so::tests::khoa_va_cua_goi_khu_hoi).
+  --test kiem_gd_1_1: "test result: ok. 4 passed; 0 failed"   --test lenh: "test result: ok. 4 passed; 0 failed".
+
+(6) LỆCH SO VỚI GIAO_DIEN.md / ĐỀ BÀI
+- nhip_tham_so: đề bảo "ngay sau buoc_goi, TRƯỚC gui_tho của khung đó", nhưng trong khung() `buoc_goi` (ung_dung_vo.rs:87) đứng SAU
+  `gui_tho` (:77) — không thể vừa liền sau buoc_goi vừa trước gui_tho cùng khung. Chọn: TRƯỚC gui_tho cùng khung (thay đổi do lệnh
+  giao_dien gửi thợ ngay khung đó). Gói nạp nóng ở buoc_goi khung N được nhip_tham_so thấy ở khung N+1.
+- gia::bo_cuc() để tham_so rỗng / cong_cu mặc định: app `--gia` (UngDungXuong::gia) và nhiều test bảng dùng bo_cuc(); khi B1/B2 vẽ thật,
+  dữ liệu giả sẽ hiện thanh ở thẻ Tóc / công cụ giả ở app --gia và có thể đổi test bố cục/ảnh. Chỉ công khai gia::tham_so()/gia::cong_cu().
+- BangCongCu::ten() = "Công cụ" theo đề; lưu ý doc trait Bang nói ten() là "tên máy không dấu" (các bảng khác "chon_toc"…). B2/main tự quyết.
+- Thêm `pub use` các kiểu tham số / công cụ trong xuong-bang::kieu (tiện cho app dùng `xuong_bang::kieu::…`).
+- BangThamSo/BangCongCu derive Clone + Debug vì BangBoCuc derive Clone, Debug.
+- `xuong-loi`, `xuong-tien-trinh` đã có trong [workspace.dependencies] gốc → app khai `.workspace = true`, không sửa Cargo.toml gốc. Không vòng
+  (xuong-tien-trinh → xuong-loi, serde, toml; xuong-loi → serde).
+- gia.rs: 4 tham số (3 số + 1 bật-tắt) thay vì tối thiểu 3.
+
+(7) CẦN MAIN
+- Không có test nào trượt. Thẻ "Công cụ" thêm ở cuối dãy thẻ; test bố cục xuong-bang (bo_cuc, bo_cuc_v2, kiem_gd_3_6…) vẫn qua.
+- Chưa chạy toàn bộ test xuong-app (theo luật) — lượt test chung cần kiểm, nhất là test ảnh/kịch bản có hàng thẻ (thẻ thứ 7 làm cột
+  "Các bước" dài thêm một hàng) và test JSON dự án (DuAn mặc định vẫn ra JSON như cũ nhờ skip_serializing_if).

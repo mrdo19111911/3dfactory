@@ -1,0 +1,14 @@
+THỬ ẨN xuong-app-1812e.exe (23.908.352 B; dựng release 4 phút 01 giây, 0 cảnh báo; log _log/dot_1812e/build.log; lần dựng đầu bị ngắt do app khởi động lại: build_bi_ngat.log).
+Cờ: _log/dot_1812e/xong_bien_dich.txt. Kịch bản/ảnh/log: _log/dot_1812e/thu_an/ (kb_b/d/e.txt, chay.sh, run_*.log, xuat/chan20.glb, tong_dau.png = bảng ghép đầu).
+Mọi kịch bản: bam Bộ công sở + cho_xong trước ảnh đầu; không Cởi hết; không phóng to ngực/hông; chỉ nhân vật mặc định. Không đụng xuong-app-1812d.exe.
+a. Khởi động — ĐẠT: b00_2s.png, b00_4s.png (sau khi mặc xong, giây 2 và 4): tóc trắng dài đầy đủ, không trọc.
+b. Chân tóc — ĐẠT một phần (+20, +40 đạt; -20 KHÔNG ĐẠT).
+   Đo: y điểm da đầu tiên ở trán (cột x=900, ảnh "Trước"): mức 0 → 393; +20 → 379 (mép lên 14 px); +40 → 367 (lên 26 px); -20 → 405 (xuống 12 px). Đúng chiều.
+   Mắt (tong_dau.png): đỉnh đầu và sau gáy không đổi ở mọi mức (ảnh Bên); +20 và +40 sạch, không lộ da đầu lạ, không tóc lún trán;
+   +40 trán hở rộng, có mép thẳng đứng nhẹ ở phía phải trán (nhìn từ trước), chấp nhận được.
+   LỖI NHÌN THẤY ở -20 (b05_m20_truoc.png, b06_m20_ben.png): trên trán, phía trái-trên chân mày trái của nhân vật (khoảng x 770–880, y 350–380 ảnh gốc) có MẢNG TÓC RÁCH/GÃY: các lỗ hổng lộ da/nền và mép lởm chởm, một mảng xám nhạt như lớp tóc lệch mặt; ở góc Bên có mép răng cưa ở trán. Không thấy tóc xuyên qua mặt. → -20 chưa sạch (trùng với báo cáo chan_toc_xong: đẩy khỏi da ở m âm làm mép rách).
+c. Hoàn tác / Đặt lại — ĐẠT: sau chuỗi 20 → -20 → 40, "Hoàn tác" về đúng mức trước (-20): b09 số đo y = 378/405/401, giống hệt b05; "Đặt lại chân tóc" → b10: 395/393/401, giống hệt b01 (mức 0, trùng từng số đo).
+d. Xuất GLB ở +20 — ĐẠT: xuat/chan20.glb 46.835.288 B tồn tại; thanh trạng thái "Sẵn sàng · Đã xuất: chan20.glb (46,8 MB)" (d_xuat.png), log kịch bản 0 dòng lỗi. (Chưa mở GLB kiểm hình tóc trong tệp: KHÔNG THỬ.)
+e. Hồi quy Tách tam giác — ĐẠT: ở 5 mm / 15° bấm Tách → "đã tách: 65.614 → 448.103 tam giác" (e_tach.png, sau 6 s chờ); bam Đóng tách chạy 0 lỗi (kb_e). Lần chạy đầu chụp quá sớm thấy "Đang đội tóc…" (tự hết, e_dong.png "Sẵn sàng").
+f. Thời gian: từ lệnh keo tới khi cho_xong trả (tóc mới tính xong) 0,4–0,5 s mỗi lần (dòng log 17→18, 26→27, 33→34); trong lúc chờ vẫn ~59 khung/s → KHÔNG đứng hình.
+CHƯA KIỂM: tóc ở các mức trên nhân vật khác tóc (chỉ thử "Tóc trắng xoã lệch"); mở lại GLB xuất; ảnh ở giữa lúc đang kéo; -20 trên tóc đuôi ngựa/ngắn.

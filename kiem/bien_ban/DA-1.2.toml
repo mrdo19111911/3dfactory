@@ -1,0 +1,39 @@
+id = "DA-1.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = "cargo test -p xuong-da --no-fail-fast  (từ D:\\single-person-v4\\xuong)"
+lenh_them = "cargo test -p xuong-da --release --test kiem_da_1_dot2 -- --ignored --nocapture ; cargo test -p xuong-da --release --test lbs -- --ignored --nocapture"
+
+[ket_qua_nguyen_van]
+cor_tam_rs = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s"
+da_cu_rs = "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.07s"
+dqs_rs = "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s"
+khung_rs = "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s"
+kiem_da_1_1_rs = "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+kiem_da_1_dot2_rs = "test result: ok. 11 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 40.58s"
+lbs_rs = "test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.38s"
+song_song_rs = "test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.64s"
+
+[so_do]
+test_kiem_da_1_dot2_t12 = "t12_dap_an_antonia, t12_trung_bit_xem_cu_ngau_nhien, t12_tinh_chat_toan, t12_gan_tu_the_day_du: qua; t12_toc_do (release, ignored): qua (≤ 2 ms)"
+antonia_17_tu_the_max_m = 3.855e-7      # ngưỡng 2e-5
+antonia_17_tu_the_rms_m = 6.11e-8       # ngưỡng 5e-6
+lech_f64_tu_tinh_m = 3.249e-7           # Σ w·M·p tự tính f64 từ ma trận da của đáp án
+lech_bit_ban_xem_cu = 0                 # 17 tư thế x 36 030 đỉnh trùng TỪNG BIT với bản chép tay phép tính xuong-xem/src/da.rs (Vec3A)
+trung_bit_xem_cu_ngau_nhien = "5 000 đỉnh, 1-8 xương/đỉnh, 40 xương, có hàng rỗng: trùng bit"
+bien_doi_cung_1_xuong_m = 2.014e-7
+cung_ma_tran_m = 2.597e-7
+tron_1_4_xuong_vs_f64_m = 1.775e-7
+gan_tu_the_vs_f64_tu_tinh_m = 2.628e-7  # nút gạt + FK từ TRS + thiếu xương lấy nghỉ + da; tự viết FK f64
+toc_do_do_cua_toi = "lbs.rs do_lbs_antonia chạy lại bởi tôi (release, --ignored): 'LBS 0.2846 ms/khung' 1 luồng, 36 030 đỉnh (ngưỡng 2 ms); test_t12_toc_do của tôi (3000 khung xoay 17 tư thế) cũng qua assert ≤ 2 ms"
+file_src_lbs_rs = "113 dòng"
+ham_dai_nhat = "lbs_khoi 27 dòng"
+unsafe_todo = "không có unsafe/todo!/unimplemented!/panic! trong lbs.rs"
+
+ly_do = "Đáp án Antonia 17 tư thế lệch tối đa 3,9e-7 m (ngưỡng 2e-5), RMS 6,1e-8 (ngưỡng 5e-6). Tự chép phép tính bản xem cũ (Vec3A) rồi so: trùng từng bit cả trên người thật lẫn lưới ngẫu nhiên. Tính chất toán đúng (biến đổi cứng, cùng ma trận, trộn so f64 tự tính, gan_tu_the đủ chuỗi so FK f64 tự viết). Test cũ của xem (da_cu.rs) 9 qua. Tốc độ 0,28 ms/khung ≪ 2 ms."
+loi_chan = []
+loi_nen_sua_khong_chan = ["lbs_khoi: đỉnh có hàng da nhưng MỌI xương trỏ ngoài ma_tran_da thì giữ nguyên, trong khi bản xem cũ cho ra (0,0,0) — cải tiến chủ ý (ghi trong doc), nhưng nên ghi vào ghi_chu để DA-3.x không ngạc nhiên.",
+  "Xương ngoài lẫn xương trong: xương ngoài bị bỏ, KHÔNG chia lại trọng số (đỉnh co về gốc) — giống bản xem; chỉ là hành vi cần biết.",
+  "Bản 'xem cũ' để so bit là bản CHÉP trong tests/chung_lbs/cu.rs (và bản chép riêng của tôi), không chạy xuong-xem thật (xuong-xem là crate khác, không được đưa vào dev-deps). Tôi đọc xem/src/da.rs đối chiếu: thứ tự phép tính cùng, nhưng phần ma_tran_da (thế giới × nghịch gắn) của xem không được test ở đây."]
+ghi_chu = "Mục 'bộ phụ CŨ 110 xương': tôi không kiểm số xương của Antonia (chỉ biết 36 030 đỉnh, tối đa 6 xương/đỉnh theo tác giả). Test của tôi ở lưới ngẫu nhiên 40-110 xương. Tệp test của tôi dài 496 dòng (dòng dài, test chứ không phải src) — vượt ngưỡng 300 nhưng là bản kiểm, không thuộc mã giao."

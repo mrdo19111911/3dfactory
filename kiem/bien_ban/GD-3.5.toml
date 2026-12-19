@@ -1,0 +1,101 @@
+id = "GD-3.5"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = """
+agent kiểm độc lập đợt 6 (không phải tác giả). Test mới: crates/xuong-ve/tests/kiem_dot6_ve_{a,b,c}.rs, xuong-app/tests/kiem_dot6_app.rs, xuong-bang/tests/kiem_dot6_bang.rs. Ảnh/log: kiem/anh_moi/kiem_dot6/.
+"""
+chat_luong = """
+Khá.
+"""
+ly_do = """
+Space: thử mọi 32 tổ hợp (alt, ctrl, shift, mac_cmd, command) — chỉ tổ hợp rỗng phát đúng 1 Lenh::Phat; 31 tổ hợp còn lại 0 lệnh. Chỉ nhả → 0; nhấn + 5 lần lặp + nhả → 1; hai lần nhấn trong một khung → 1; Ctrl+Space rồi Space trần cùng khung → 1 (của Space trần).
+"""
+lenh = [
+  "cargo test -p xuong-bang --offline --test kiem_dot6_bang -- --nocapture --test-threads=1",
+  "  test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s",
+]
+ghi_chu = "Vòng cũ giữ trong [vong_2] trở xuống. Cổng đợt 6: xem 28/32 đạt, gd 18/27 đạt."
+
+[so_do]
+to_hop_phim_bo_tro=32
+phat_sai=0
+
+[vong_2]
+id = "GD-3.5"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập lượt 5 (không phải tác giả). Chạy lại kiem_gd_3_5.rs, kiem_gd_3_5_treo.rs + chuyen_dong.rs; thêm crates/xuong-bang/tests/kiem_gd_3_5_v2.rs (2 test mới)."
+chat_luong = "Khá. dong_thoi_gian.rs/thoi_gian.rs tách thuần toán khỏi UI; bảng không còn sập với dữ liệu thời lượng xấu."
+ly_do = """
+Ba lỗi vòng 1 ĐÃ HẾT. (1) Space giữ phím: kiem_gd_3_5 10/10 ok; ca mới: nhấn + 30 khung lặp + nhả + nhấn lần 2 + 30 khung lặp (2 sự kiện lặp/khung) → đúng 2 lệnh Phat; 6 sự kiện lặp liên tiếp không có nhấn đầu → ≤ 1 lệnh. (2) dai = NaN: không panic ở mọi tổ hợp giây (0, dai, NaN, −1) × thao tác (phóng 8 lần, kéo đầu đọc suốt thanh, 3 lần bấm khung khoá, Space). (3) dai cực lớn: 10 giá trị dai (f32::MAX, MAX/2, 1e30, 1e20, 1e10, MIN_POSITIVE, 1e-30, NaN, +∞, −5) × 4 giá trị giây = 40 tổ hợp, mỗi cái chạy trong luồng có hạn 12 s: KHÔNG treo, mỗi cái < 10 s (bản debug); kiem_gd_3_5_treo ok (trước: thoát 101).
+"""
+lenh = [
+  "cargo test --offline -p xuong-bang --test kiem_gd_3_5 --test kiem_gd_3_5_treo --test chuyen_dong -- --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  kiem_gd_3_5: test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.01s",
+  "  kiem_gd_3_5_treo: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.69s",
+  "  chuyen_dong: test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s",
+  "cargo test --offline -p xuong-bang --test kiem_gd_3_5_v2 -- --nocapture --test-threads=1   (cwd D:\\single-person-v4\\xuong)",
+  "  kiem_gd_3_5_v2: test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.55s",
+]
+ghi_chu = """
+- Giữ nguyên biên bản vòng 1 trong [vong_1].
+- Quan sát (không phải lỗi mục): Ctrl+Space vẫn phát 1 lệnh Phat (phím tắt có modifier vẫn kích Phát/Dừng).
+"""
+
+[vong_2.so_do]
+space_giu_2_lan = "2 lệnh Phat"
+dai_cuc_doan_tong_hop = "40 tổ hợp, 0 treo, mỗi cái < 10 s"
+
+[[vong_2.loi]]
+muc = "nhe"
+file = "crates/xuong-bang/src/dong_thoi_gian.rs (phím Space)"
+mo_ta = "Ctrl+Space (có modifier) vẫn kích Phát/Dừng. Nên chỉ nhận Space không modifier để không đụng phím tắt khác."
+tai_hien = "cargo test --offline -p xuong-bang --test kiem_gd_3_5_v2 space_cac_kieu -- --nocapture → '[GD-3.5 v2] Ctrl+Space: 1 lệnh Phat'"
+
+[vong_1]
+id = "GD-3.5"
+vong = 1
+ket_luan = "truot"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-bang/tests/kiem_gd_3_5.rs (10 test) + kiem_gd_3_5_treo.rs (2 test, tái hiện treo; có bộ canh thời gian, thoát tiến trình khi treo)."
+chat_luong = "Toán thời gian tách riêng (thoi_gian.rs, cửa sổ nhìn bất biến đúng qua 20 000 ca ngẫu nhiên), bảng chuyển động gọn. Nhưng có 1 lỗi vừa (giữ Space nhấp nháy Phát/Dừng), 1 lỗi vừa-nhẹ (panic khi dai = NaN) và 1 lỗi nhẹ (treo khi dai gần f32::MAX)."
+ly_do = """
+Đạt tiêu chí chính: kéo đầu đọc từ 10 % tới 50 % thanh với 6 độ dài (0,04 s … 3600 s) x 5 fps (24, 30, 60, 144, 0) x 3 độ phóng (1, 2, 8): 90 ca đều BatDauKeo, DatGiay hữu hạn trong [0, dai], KetThucKeo, đích = giữa cửa sổ đang nhìn ± 1 khung (fps = 0: ± 1,5 điểm ảnh); nếu bắt khung trùng giây hiện tại thì không phát gì (hợp lệ). Space (1 lần nhấn, cả đang phát/đang dừng) → đúng 1 Phat(!dang_phat); hai lần nhấn cùng khung → 1 lệnh. Không clip (dai 0, âm, -vô cực): kéo, Space, nút Phát đều 0 lệnh. 726 tổ hợp dữ liệu xấu (dai, giay, fps trong 0, 1e-9, 1e9, 1e30, 1e38, ±vô cực, -5, NaN; khoá rác; lap đảo; kéo + Event::Zoom + bấm 6 nút): 0 panic, 0 treo, mọi DatGiay hữu hạn trong [0, dai]. khoa_truoc/khoa_sau đối chiếu vét cạn 300 ca; bấm 'khoá >' đi đúng 0,4 → 0,8 → 1,2 (khoá trùng/không sắp xếp). CuaSo: 20 000 ca ngẫu nhiên giữ phong ∈ [1,64], dau ∈ [0, dai - tầm], neo đứng yên, giay_tai ∈ [0, dai]; bat_khung luôn bội của 1/fps; buoc_vach không sinh quá nhiều vạch. Bảng chuyển động: bấm từng clip → ChonClip{cu,moi} đúng, 'Không clip', 'Về đầu' → DatGiay(0), Phát/Dừng, kéo tốc độ → Xem(TocDo) trong [0,1; 3]; toc_do NaN/0/âm/vô cực, dai clip NaN, dang_chon lạ, giay NaN: 0 panic. 50 000 khung khoá: 54 ms/khung (debug). TRƯỢT vì 3 lỗi dưới.
+"""
+lenh = [
+  "cargo test -p xuong-bang --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot3/log/final_xuong-bang.txt)",
+  "  tests\\kiem_gd_3_5.rs   test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 42.73s   (FAILED: clip_dai_nan_khong_panic, space_giu_phim_khong_nhap_nhay)",
+  "cargo test -p xuong-bang --offline --test kiem_gd_3_5_treo -- --nocapture",
+  "  '[GD-3.5] TREO: dai = f32::MAX, kéo/phóng/bấm nút → không kết thúc sau 20 s (thoát tiến trình)' ; error: test failed (process::exit 101)",
+  "  tests\\chuyen_dong.rs   test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s   (test của tác giả)",
+]
+ghi_chu = """
+- 3 FAILED/treo là 3 lỗi bên dưới (để lại làm bằng chứng). kiem_gd_3_5_treo chạy riêng vì thoát tiến trình khi phát hiện treo.
+- Lúc đầu tôi để một tiến trình test treo chạy nền (1,7 GB bộ nhớ, do chính tôi mở), đã tự tắt bằng taskkill đúng PID đó.
+"""
+
+[vong_1.so_do]
+keo_50_phan_tram_90_ca = "90/90 trong dai/2 +- 1 khung"
+du_lieu_xau_to_hop = 726
+ms_50000_khoa_debug = 54
+cua_so_nhin_ngau_nhien = "20000 ca, bất biến đúng"
+
+[[vong_1.loi]]
+muc = "vua"
+file = "crates/xuong-bang/src/dong_thoi_gian.rs:171"
+mo_ta = "Giữ phím Space: hệ điều hành gửi Key{repeat: true} liên tục, ui.input(key_pressed) đếm cả lần lặp → mỗi khung phát một Phat(!dang_phat): giữ Space 11 khung = 11 lệnh, Phát/Dừng nhấp nháy. Cần bỏ qua sự kiện repeat (đếm Event::Key{pressed: true, repeat: false})."
+tai_hien = "cargo test -p xuong-bang --offline --test kiem_gd_3_5 space_giu -- --nocapture → '[GD-3.5] giữ Space 11 khung (1 nhấn + 10 lặp) → 11 lệnh Phat'"
+
+[[vong_1.loi]]
+muc = "vua"
+file = "crates/xuong-bang/src/dong_thoi_gian.rs:149 (kiểm tra thiếu ở :119 và :46)"
+mo_ta = "dai = NaN: ve_thanh chỉ chặn 'dai <= 0.0' (NaN lọt qua), rồi xem.giay.clamp(0.0, dai) panic 'min > max, or either was NaN'. Dữ liệu NaN từ miền DONG làm sập UI. Dùng !(dai > 0.0) ở :119."
+tai_hien = "cargo test -p xuong-bang --offline --test kiem_gd_3_5 clip_dai_nan"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-bang/src/dong_thoi_gian.rs:134"
+mo_ta = "dai = f32::MAX (và gần đó), đã phóng/kéo: vòng 'while t <= cs.dau + tam + 1e-6' không kết thúc (nghi do dau + tam tràn vô cực nên t cộng mãi vẫn thoả), bộ nhớ phình ~1,7 GB/phút. Chỉ xảy ra với dữ liệu phi thực tế; thêm chặn số vạch tối đa."
+tai_hien = "cargo test -p xuong-bang --offline --test kiem_gd_3_5_treo dai_max -- --nocapture (tái hiện sau khi kéo + zoom + bấm 'Phóng to' ở giay = 0,001; dai = f32::MAX)"

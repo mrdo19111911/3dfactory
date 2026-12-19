@@ -1,0 +1,34 @@
+ĐO CHÂN TÓC SO VỚI LÔNG MÀY (không sửa mã sản phẩm). Test: crates/xuong-app/tests/do_chan_toc_long_may.rs (#[ignore], ~25 s, 115 dòng).
+Bảng đủ 69 kiểu: ke_hoach/bao_cao/dot_1812d/chan_toc_long_may_bang.txt. Tờ ảnh: _log/dot_1812g/chan_toc/to_truoc_sau.png.
+KẾT LUẬN
+- Mép tóc trước trán (mep, phân vị 2 % dải ≤15°) so với mép trên lông mày: trung vị -1,0 mm (p10 -43, p90 +35). 35/69 kiểu mép THẤP hơn lông mày
+  (tóc trùm lông mày), 23 kiểu 0..30, 10 kiểu 30..45, 1 kiểu 45..55, 0 kiểu >55. Không kiểu nào tự đạt +50.
+- Đạt 5 cm cần nâng can = 50 - mep: 44/69 kiểu cần > +40 mm (ngoài thanh -20..+40); chỉ ~25 kiểu nằm trong thanh. Nâng tối đa 40 chỉ đưa
+  kiểu mép -40 lên ~0 (còn thiếu 50 mm). Nhóm mái (katherine -40,5; straight_bangs -34,8; short03 -32,3) cần ~+82..+90.
+- Đường chân tóc giải phẫu của app y_chan(0°) chỉ cao hơn lông mày 46,7 mm (thiếu 3,3 mm tới 5 cm): nếu "chân tóc 5 cm" hiểu là đường
+  này thì gần đúng sẵn; vấn đề là tóc tệp không theo đường này (kiểu sinh_* thì theo).
+- mep_sat (đỉnh cách da ≤6 mm) KHÔNG tách đáng tin: 6 kiểu trống (mái treo xa da), nhiều kiểu bị nhảy lên da trán/da đầu
+  (toigo_blunt_bob_with_bangs: mep -12 / sat +78; maxwell +22 / +91) vì mái buông thì chỉ còn đỉnh sọ sát da. Chỉ dùng được như
+  chặn trên "chân tóc nếu mái bị bỏ". Trung vị mep_sat +12,9 (n=63), p10 -31,6, p90 +46. Mép trong dải ≤30° (mep_30) thấy mái lệch
+  rõ (daisy: +33,6 vs -112 do tóc rẽ buông hai bên mặt).
+CÁCH LẤY LÔNG MÀY
+- Dùng đúng sợi app mọc: xuong_nguon::doc_mat::nap(NguonMat::mac_dinh) -> ghep::mat_mi::nap(goc,&ncm,&mat.khop) -> PhanMat.long_may
+  (mat_mi.rs:90, mat_mi_soi.rs:229 long_may, mốc joint_brow.T.{L,R}{,.001,.002}_tail) rồi .vi_tri(&nv.dinh,&phap_tuyen) (mat_mi_soi.rs ~line 74).
+  Cần dữ liệu mặt + lông mi (tệp du_lieu) nhưng KHÔNG cần nhân vật đã dựng lông mày trong cảnh. Tốn ~175-190 ms (mỗi lần dựng 2640 điểm sợi;
+  nên nhớ một lần theo nhân vật). Mép trên = phân vị 99 của y các điểm sợi (max 1657,2 / p99 1655,9 / p50 1651,1 mm).
+- Nhanh hơn nếu cần: chỉ lấy y của 3 mốc joint_brow + khoảng ~5 mm (cung mọc sợi nua<=3,8 mm + sợi dài ~4-7 mm), không cần dựng sợi.
+- Kiểm chéo: KHÔNG có xương LeftEye/RightEye trong khung (vrm_xuong trả None; trùng báo cáo do_chan_toc.txt). Thay bằng trọng tâm đỉnh
+  cầu mắt (PhanMat.tam[1]): tâm mắt thấp hơn mép trên lông mày 21,3 mm (thấp hơn p50 sợi 16,5 mm) -> trong khoảng 15-30 mm, khớp.
+SỐ CỦA ĐẦU (mm so với mép trên lông mày, y lên): y_chan(0°) +46,7; đỉnh đầu (hộp = MocDau.y(1)) +93,2; tâm mắt -21,3; cằm -139,3.
+ẢNH 6 KIỂU (nâng 0 và nâng 40, vì cả 6 đều có can>40 nên đều bị kẹp +40; đi qua toc_vai::nang_toc = nang_va_day)
+ katherine (mái bằng), cortu_straight_bangs (mái bằng), island_princess (dài buông, mép -1,9), ashley_may (dài sóng, -9,2),
+ 50s_updo (búi, -10,2), short03 (pixie, -32,3).
+ THẤY: mái bằng (2 kiểu): nâng 40 lộ rõ mắt, mái co thành dải mỏng sát đỉnh trán, không méo/ lệch, nhưng vẫn còn phủ mi-lông mày một ít
+ (vì còn thiếu 40-50 mm); nhìn bên mái dịch lên đều, không gãy. island_princess / ashley_may: tóc ngôi giữa buông phủ mắt được kéo lên lộ mặt, mảng
+ buông hai bên mặt đứng yên (đúng thiết kế PV_GIU 30°) nên thấy "chữ M" gập nhẹ ở thái dương, không thủng. 50s_updo: mái xéo lên, ổn.
+ short03: mái xéo che mắt nâng lên lộ cả mắt, hơi dẹt, không xuyên. Không thấy tam giác lật hay thủng bằng mắt; chưa đo định lượng.
+ Ghi chú: mình KHÔNG vẽ vạch "lông mày + 5 cm" (không đơn giản).
+SỬA TỆP: thêm biến môi trường TOC_NANG_MM vào crates/xuong-app/tests/chup_toc.rs (sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/do_chan_toc/).
+ Script ghép: _log/dot_1812g/chan_toc/ghep_to_truoc_sau.py; ảnh rời a0/ (nâng 0), a40/ (nâng 40).
+CHƯA ĐO: mức nâng > 40 (thanh không cho) và độ méo mái / lật tam giác định lượng ở +82..+90; tác dụng lên kiểu có xương / đung đưa; nâng bằng mức
+ riêng mỗi kiểu (can thật) vì thanh kẹp; "mép" đo trên lưới tóc nghỉ tại đầu mặc định (chưa thử dáng mặt khác); vạch 5 cm trên ảnh.

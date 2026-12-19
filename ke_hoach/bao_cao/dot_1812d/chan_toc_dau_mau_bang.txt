@@ -1,0 +1,230 @@
+NV: mắt -21.3 đỉnh 93.2 cằm -139.3; mẫu đặt: mắt -36.6 đỉnh 91.7 cằm -157.2; lech_mat 15.3 lech_dinh 1.5 lech_cam 17.9
+nhóm rõ: ["mh_long01", "mh_culturalibre_hair_01", "mh_elvs_daisy_hair", "mh_elvs_hazel_hair", "mh_culturalibre_hair_17", "mh_punkduck_alpha7_curly2", "mh_punkduck_alpha7_curly", "mh_cortu_strawberry_cloud_hair", "mh_ponytail01", "mh_rehmanpolanski_hair_bun_brown", "mh_toigo_blunt_bob", "mh_toigo_curled_under_bob", "mh_toigo_inverted_bob", "mh_elvs_short_daisy_hair", "mh_o4saken_chinesebob01", "mh_short04", "mh_short01", "mh_culturalibre_hair_02", "mh_culturalibre_hair_05", "mh_elvs_braided_rows", "mh_elvs_micky_afro", "mh_afro01", "mh_learning_anime_hair", "mh_grinsegold_wig_bun_blonde_braids", "mh_grinsegold_wig_bow_tie"]
+
+== m0 (m = 0.0 mm) ==
+nhóm rõ mep (đích 50): n=25 trung vị 24.1 min 1.2 max 46.0 p10 6.7 p90 41.3
+nhóm có mái (mep0<0, họ) mep (đích 0..10): n=35 trung vị -15.7 min -137.3 max -1.0 p10 -88.1 p90 -5.7
+toàn họ mep: n=67 trung vị -1.9 min -137.3 max 46.0 p10 -43.0 p90 34.9
+2 kiểu cũ: ["white_hair_arraged_to_one_side_with_bones mep 5.3", "voluminous_long_ponytail_with_bones mep 8.6"]
+tam giác lật tổng 0; 5 kiểu tệ nhất (lật, giãn max): ["white_hair_arraged_to_one_side_with_bones lật 0 giãn 1.00", "voluminous_long_ponytail_with_bones lật 0 giãn 1.00", "mh_long01 lật 0 giãn 1.00", "mh_culturalibre_hair_01 lật 0 giãn 1.00", "mh_elvs_daisy_hair lật 0 giãn 1.00"]
+  white_hair_arraged_to_one_side_with_bones | riêng | mep 5.3 | sat 21.0 | lật 0 | giãn 1.00
+  voluminous_long_ponytail_with_bones | riêng | mep 8.6 | sat 6.2 | lật 0 | giãn 1.00
+  mh_long01 | họ | mep 24.3 | sat 24.3 | lật 0 | giãn 1.00
+  mh_culturalibre_hair_01 | họ | mep 24.1 | sat 24.1 | lật 0 | giãn 1.00
+  mh_elvs_daisy_hair | họ | mep 33.6 | sat 33.6 | lật 0 | giãn 1.00
+  mh_elvs_lady_hippy_hair | họ | mep -12.0 | sat 0.9 | lật 0 | giãn 1.00
+  mh_cortu_straight_bangs | họ | mep -34.8 | sat -31.6 | lật 0 | giãn 1.00
+  mh_elvs_katherine_hair | họ | mep -40.5 | sat -42.9 | lật 0 | giãn 1.00
+  mh_punkduck_alpha7_long2 | họ | mep -108.3 | sat -89.3 | lật 0 | giãn 1.00
+  mh_punkduck_alpha7_long | họ | mep -137.3 | sat NaN | lật 0 | giãn 1.00
+  mh_elvs_hazel_hair | họ | mep 6.7 | sat 8.0 | lật 0 | giãn 1.00
+  mh_culturalibre_hair_18 | họ | mep -88.1 | sat NaN | lật 0 | giãn 1.00
+  mh_o4saken_long01 | họ | mep -11.9 | sat 7.7 | lật 0 | giãn 1.00
+  mh_elvs_ashley_may_hair | họ | mep -9.2 | sat -8.4 | lật 0 | giãn 1.00
+  mh_elvs_adrienne_hair | họ | mep 21.0 | sat 14.5 | lật 0 | giãn 1.00
+  mh_culturalibre_hair_17 | họ | mep 4.5 | sat 2.5 | lật 0 | giãn 1.00
+  mh_elvs_island_princess_hair | họ | mep -1.9 | sat 1.0 | lật 0 | giãn 1.00
+  mh_punkduck_alpha7_curly2 | họ | mep 7.8 | sat 7.1 | lật 0 | giãn 1.00
+  mh_punkduck_alpha7_curly | họ | mep 7.9 | sat 7.4 | lật 0 | giãn 1.00
+  mh_elvs_inverted_curly_bob | họ | mep -43.0 | sat 40.4 | lật 0 | giãn 1.00
+  mh_cortu_strawberry_cloud_hair | họ | mep 8.0 | sat 8.0 | lật 0 | giãn 1.00
+  mh_o4saken_curly01 | họ | mep -6.7 | sat -2.3 | lật 0 | giãn 1.00
+  mh_ponytail01 | họ | mep 33.6 | sat 33.6 | lật 0 | giãn 1.00
+  mh_elvs_50s_updo | họ | mep -10.2 | sat 7.0 | lật 0 | giãn 1.00
+  mh_rehmanpolanski_hair_bun_brown | họ | mep 34.9 | sat 34.8 | lật 0 | giãn 1.00
+  mh_braid01 | họ | mep -25.3 | sat 39.0 | lật 0 | giãn 1.00
+  mh_elvs_french_braid_variation | họ | mep -12.5 | sat NaN | lật 0 | giãn 1.00
+  mh_elvs_double_mh_braid | họ | mep -15.7 | sat -15.7 | lật 0 | giãn 1.00
+  mh_elvs_lara_hair | họ | mep -5.7 | sat -6.3 | lật 0 | giãn 1.00
+  mh_elvs_unkempt_french_braid | họ | mep -12.5 | sat NaN | lật 0 | giãn 1.00
+  mh_elvs_reverse_french_braid_bun | họ | mep -8.4 | sat 85.2 | lật 0 | giãn 1.00
+  mh_culturalibre_hair_13 | họ | mep -48.3 | sat 12.0 | lật 0 | giãn 1.00
+  mh_toigo_blunt_bob | họ | mep 25.1 | sat 25.1 | lật 0 | giãn 1.00
+  mh_toigo_curled_under_bob | họ | mep 41.3 | sat 41.3 | lật 0 | giãn 1.00
+  mh_toigo_inverted_bob | họ | mep 23.3 | sat 23.3 | lật 0 | giãn 1.00
+  mh_toigo_blunt_bob_with_bangs | họ | mep -12.2 | sat 77.9 | lật 0 | giãn 1.00
+  mh_toigo_curled_under_bob_with_bangs | họ | mep -18.7 | sat 79.3 | lật 0 | giãn 1.00
+  mh_toigo_inverted_bob_with_bangs | họ | mep -7.8 | sat 64.2 | lật 0 | giãn 1.00
+  mh_elvs_short_daisy_hair | họ | mep 33.6 | sat 33.6 | lật 0 | giãn 1.00
+  mh_elvs_witchy_lil_bob | họ | mep -32.0 | sat NaN | lật 0 | giãn 1.00
+  mh_o4saken_chinesebob01 | họ | mep 1.2 | sat 0.9 | lật 0 | giãn 1.00
+  mh_bob01 | họ | mep -99.5 | sat -88.0 | lật 0 | giãn 1.00
+  mh_bob02 | họ | mep -63.4 | sat -63.4 | lật 0 | giãn 1.00
+  mh_littleright_bobcut_hair | họ | mep -10.5 | sat -10.5 | lật 0 | giãn 1.00
+  mh_short03 | họ | mep -32.3 | sat -38.0 | lật 0 | giãn 1.00
+  mh_short04 | họ | mep 35.7 | sat 35.7 | lật 0 | giãn 1.00
+  mh_short01 | họ | mep 39.1 | sat 38.2 | lật 0 | giãn 1.00
+  mh_short02 | họ | mep -12.7 | sat -14.0 | lật 0 | giãn 1.00
+  mh_culturalibre_hair_02 | họ | mep 15.1 | sat 14.8 | lật 0 | giãn 1.00
+  mh_culturalibre_hair_05 | họ | mep 10.7 | sat 12.1 | lật 0 | giãn 1.00
+  mh_elvs_grump_hair | họ | mep 14.6 | sat 35.9 | lật 0 | giãn 1.00
+  mh_elvs_maxwell_hair | họ | mep 21.9 | sat 90.9 | lật 0 | giãn 1.00
+  mh_elvs_keylth_hair | họ | mep 26.2 | sat 20.9 | lật 0 | giãn 1.00
+  mh_elvs_that_80s_babe_hair | họ | mep 7.6 | sat 1.3 | lật 0 | giãn 1.00
+  mh_sonntag78_blond_with_headband | họ | mep 17.8 | sat 47.7 | lật 0 | giãn 1.00
+  mh_faydaen_hair_1 | họ | mep 39.2 | sat NaN | lật 0 | giãn 1.00
+  mh_elvs_braided_rows | họ | mep 14.8 | sat 14.8 | lật 0 | giãn 1.00
+  mh_elvs_micky_afro | họ | mep 12.9 | sat 12.9 | lật 0 | giãn 1.00
+  mh_afro01 | họ | mep 23.4 | sat 23.4 | lật 0 | giãn 1.00
+  mh_cortu_shaggy_green_hair | họ | mep -29.7 | sat 9.9 | lật 0 | giãn 1.00
+  mh_cortu_short_messy_hair | họ | mep -53.1 | sat -53.1 | lật 0 | giãn 1.00
+  mh_sonntag78_junglebook_hair | họ | mep -22.8 | sat -2.7 | lật 0 | giãn 1.00
+  mh_culturalibre_hair_06 | họ | mep -18.4 | sat 38.0 | lật 0 | giãn 1.00
+  mh_learning_anime_hair | họ | mep 39.8 | sat 39.5 | lật 0 | giãn 1.00
+  mh_elvs_braid_bun | họ | mep -3.3 | sat -3.6 | lật 0 | giãn 1.00
+  mh_elvs_short_side_do | họ | mep -1.0 | sat 37.4 | lật 0 | giãn 1.00
+  mh_culturalibre_hair_14 | họ | mep -10.6 | sat -11.2 | lật 0 | giãn 1.00
+  mh_grinsegold_wig_bun_blonde_braids | họ | mep 46.0 | sat 46.0 | lật 0 | giãn 1.00
+  mh_grinsegold_wig_bow_tie | họ | mep 43.5 | sat 43.5 | lật 0 | giãn 1.00
+
+== m1=lech_mat (m = 15.3 mm) ==
+nhóm rõ mep (đích 50): n=25 trung vị 39.4 min 16.5 max 57.6 p10 22.1 p90 54.1
+nhóm có mái (mep0<0, họ) mep (đích 0..10): n=35 trung vị -0.5 min -122.0 max 14.3 p10 -72.8 p90 9.6
+toàn họ mep: n=67 trung vị 13.4 min -122.0 max 57.6 p10 -28.9 p90 49.3
+2 kiểu cũ: ["white_hair_arraged_to_one_side_with_bones mep 20.7", "voluminous_long_ponytail_with_bones mep 23.9"]
+tam giác lật tổng 92; 5 kiểu tệ nhất (lật, giãn max): ["mh_culturalibre_hair_14 lật 56 giãn 29.82", "mh_bob01 lật 10 giãn 15.79", "mh_o4saken_curly01 lật 8 giãn 1.54", "mh_elvs_braided_rows lật 6 giãn 1.26", "mh_elvs_short_side_do lật 4 giãn 1.22"]
+  white_hair_arraged_to_one_side_with_bones | riêng | mep 20.7 | sat 77.0 | lật 0 | giãn 1.20
+  voluminous_long_ponytail_with_bones | riêng | mep 23.9 | sat 21.4 | lật 0 | giãn 1.21
+  mh_long01 | họ | mep 39.6 | sat 39.6 | lật 0 | giãn 1.20
+  mh_culturalibre_hair_01 | họ | mep 39.4 | sat 80.6 | lật 1 | giãn 1.20
+  mh_elvs_daisy_hair | họ | mep 48.2 | sat 74.0 | lật 0 | giãn 1.27
+  mh_elvs_lady_hippy_hair | họ | mep 3.3 | sat 3.3 | lật 0 | giãn 1.18
+  mh_cortu_straight_bangs | họ | mep -19.5 | sat 83.2 | lật 0 | giãn 1.17
+  mh_elvs_katherine_hair | họ | mep -25.2 | sat 28.0 | lật 0 | giãn 1.22
+  mh_punkduck_alpha7_long2 | họ | mep -93.0 | sat -82.6 | lật 2 | giãn 1.17
+  mh_punkduck_alpha7_long | họ | mep -122.0 | sat NaN | lật 0 | giãn 1.17
+  mh_elvs_hazel_hair | họ | mep 22.1 | sat 24.4 | lật 1 | giãn 1.20
+  mh_culturalibre_hair_18 | họ | mep -72.8 | sat NaN | lật 0 | giãn 1.17
+  mh_o4saken_long01 | họ | mep 3.4 | sat 21.6 | lật 0 | giãn 1.22
+  mh_elvs_ashley_may_hair | họ | mep 6.2 | sat 3.0 | lật 0 | giãn 1.22
+  mh_elvs_adrienne_hair | họ | mep 36.4 | sat 29.5 | lật 0 | giãn 1.21
+  mh_culturalibre_hair_17 | họ | mep 19.8 | sat 17.6 | lật 0 | giãn 1.23
+  mh_elvs_island_princess_hair | họ | mep 13.4 | sat 16.3 | lật 0 | giãn 1.19
+  mh_punkduck_alpha7_curly2 | họ | mep 23.1 | sat 16.0 | lật 1 | giãn 1.21
+  mh_punkduck_alpha7_curly | họ | mep 23.2 | sat 11.7 | lật 0 | giãn 1.30
+  mh_elvs_inverted_curly_bob | họ | mep -28.9 | sat NaN | lật 0 | giãn 1.17
+  mh_cortu_strawberry_cloud_hair | họ | mep 23.4 | sat 86.2 | lật 0 | giãn 1.17
+  mh_o4saken_curly01 | họ | mep 8.6 | sat 3.5 | lật 8 | giãn 1.54
+  mh_ponytail01 | họ | mep 48.3 | sat NaN | lật 0 | giãn 1.21
+  mh_elvs_50s_updo | họ | mep 5.1 | sat 4.7 | lật 0 | giãn 1.21
+  mh_rehmanpolanski_hair_bun_brown | họ | mep 49.3 | sat NaN | lật 0 | giãn 1.24
+  mh_braid01 | họ | mep -9.9 | sat -9.9 | lật 0 | giãn 1.20
+  mh_elvs_french_braid_variation | họ | mep 2.8 | sat NaN | lật 0 | giãn 1.18
+  mh_elvs_double_mh_braid | họ | mep -0.5 | sat -2.7 | lật 0 | giãn 1.17
+  mh_elvs_lara_hair | họ | mep 9.6 | sat 2.8 | lật 0 | giãn 1.21
+  mh_elvs_unkempt_french_braid | họ | mep 2.8 | sat NaN | lật 0 | giãn 1.18
+  mh_elvs_reverse_french_braid_bun | họ | mep 6.9 | sat 87.2 | lật 1 | giãn 1.16
+  mh_culturalibre_hair_13 | họ | mep -33.0 | sat 28.9 | lật 0 | giãn 1.23
+  mh_toigo_blunt_bob | họ | mep 40.4 | sat 38.9 | lật 0 | giãn 1.21
+  mh_toigo_curled_under_bob | họ | mep 54.1 | sat 74.9 | lật 0 | giãn 1.21
+  mh_toigo_inverted_bob | họ | mep 38.6 | sat 38.3 | lật 0 | giãn 1.20
+  mh_toigo_blunt_bob_with_bangs | họ | mep 3.1 | sat 81.4 | lật 0 | giãn 1.20
+  mh_toigo_curled_under_bob_with_bangs | họ | mep -3.4 | sat -5.5 | lật 0 | giãn 1.22
+  mh_toigo_inverted_bob_with_bangs | họ | mep 7.5 | sat 2.7 | lật 0 | giãn 1.22
+  mh_elvs_short_daisy_hair | họ | mep 48.2 | sat 45.2 | lật 0 | giãn 1.23
+  mh_elvs_witchy_lil_bob | họ | mep -16.7 | sat NaN | lật 1 | giãn 1.16
+  mh_o4saken_chinesebob01 | họ | mep 16.5 | sat 15.4 | lật 0 | giãn 1.21
+  mh_bob01 | họ | mep -84.2 | sat -78.4 | lật 10 | giãn 15.79
+  mh_bob02 | họ | mep -48.1 | sat -21.0 | lật 0 | giãn 1.52
+  mh_littleright_bobcut_hair | họ | mep 4.8 | sat 4.8 | lật 0 | giãn 1.13
+  mh_short03 | họ | mep -16.9 | sat -6.8 | lật 0 | giãn 1.17
+  mh_short04 | họ | mep 49.9 | sat 74.4 | lật 0 | giãn 1.20
+  mh_short01 | họ | mep 52.5 | sat NaN | lật 0 | giãn 1.21
+  mh_short02 | họ | mep 2.6 | sat 1.5 | lật 0 | giãn 1.22
+  mh_culturalibre_hair_02 | họ | mep 30.5 | sat 31.8 | lật 0 | giãn 1.21
+  mh_culturalibre_hair_05 | họ | mep 26.0 | sat 31.2 | lật 0 | giãn 1.21
+  mh_elvs_grump_hair | họ | mep 29.9 | sat 75.3 | lật 0 | giãn 1.26
+  mh_elvs_maxwell_hair | họ | mep 37.2 | sat 91.5 | lật 0 | giãn 1.19
+  mh_elvs_keylth_hair | họ | mep 41.5 | sat 36.2 | lật 0 | giãn 1.19
+  mh_elvs_that_80s_babe_hair | họ | mep 23.0 | sat 13.0 | lật 0 | giãn 1.21
+  mh_sonntag78_blond_with_headband | họ | mep 33.1 | sat NaN | lật 0 | giãn 1.18
+  mh_faydaen_hair_1 | họ | mep 52.6 | sat NaN | lật 0 | giãn 1.19
+  mh_elvs_braided_rows | họ | mep 30.1 | sat 29.4 | lật 6 | giãn 1.26
+  mh_elvs_micky_afro | họ | mep 28.3 | sat 28.3 | lật 0 | giãn 1.23
+  mh_afro01 | họ | mep 38.7 | sat 38.7 | lật 0 | giãn 1.20
+  mh_cortu_shaggy_green_hair | họ | mep -14.4 | sat -53.4 | lật 0 | giãn 2.95
+  mh_cortu_short_messy_hair | họ | mep -37.8 | sat -47.8 | lật 0 | giãn 1.18
+  mh_sonntag78_junglebook_hair | họ | mep -7.6 | sat -8.4 | lật 0 | giãn 1.21
+  mh_culturalibre_hair_06 | họ | mep -3.1 | sat -4.5 | lật 0 | giãn 1.19
+  mh_learning_anime_hair | họ | mep 53.0 | sat 74.4 | lật 0 | giãn 1.20
+  mh_elvs_braid_bun | họ | mep 12.0 | sat 11.3 | lật 0 | giãn 1.25
+  mh_elvs_short_side_do | họ | mep 14.3 | sat 74.8 | lật 4 | giãn 1.22
+  mh_culturalibre_hair_14 | họ | mep 4.5 | sat 0.5 | lật 56 | giãn 29.82
+  mh_grinsegold_wig_bun_blonde_braids | họ | mep 57.6 | sat NaN | lật 0 | giãn 1.17
+  mh_grinsegold_wig_bow_tie | họ | mep 55.8 | sat 75.5 | lật 1 | giãn 1.17
+
+== m2=50-med_ro (m = 25.9 mm) ==
+nhóm rõ mep (đích 50): n=25 trung vị 48.7 min 27.1 max 62.8 p10 32.7 p90 59.8
+nhóm có mái (mep0<0, họ) mep (đích 0..10): n=35 trung vị 10.2 min -111.4 max 25.0 p10 -62.1 p90 20.2
+toàn họ mep: n=67 trung vị 24.0 min -111.4 max 62.8 p10 -18.2 p90 55.7
+2 kiểu cũ: ["white_hair_arraged_to_one_side_with_bones mep 31.3", "voluminous_long_ponytail_with_bones mep 34.5"]
+tam giác lật tổng 102; 5 kiểu tệ nhất (lật, giãn max): ["mh_culturalibre_hair_14 lật 49 giãn 2.70", "mh_bob01 lật 15 giãn 9.53", "mh_o4saken_curly01 lật 14 giãn 5.58", "mh_elvs_braided_rows lật 6 giãn 1.45", "mh_elvs_short_side_do lật 5 giãn 1.36"]
+  white_hair_arraged_to_one_side_with_bones | riêng | mep 31.3 | sat 85.4 | lật 0 | giãn 1.37
+  voluminous_long_ponytail_with_bones | riêng | mep 34.5 | sat 83.2 | lật 0 | giãn 1.40
+  mh_long01 | họ | mep 49.0 | sat 86.7 | lật 0 | giãn 1.34
+  mh_culturalibre_hair_01 | họ | mep 48.7 | sat NaN | lật 2 | giãn 1.34
+  mh_elvs_daisy_hair | họ | mep 54.8 | sat 84.4 | lật 0 | giãn 1.48
+  mh_elvs_lady_hippy_hair | họ | mep 13.9 | sat 9.2 | lật 0 | giãn 1.32
+  mh_cortu_straight_bangs | họ | mep -8.8 | sat -5.7 | lật 0 | giãn 1.23
+  mh_elvs_katherine_hair | họ | mep -14.6 | sat -15.4 | lật 0 | giãn 1.42
+  mh_punkduck_alpha7_long2 | họ | mep -82.4 | sat -77.7 | lật 1 | giãn 1.30
+  mh_punkduck_alpha7_long | họ | mep -111.4 | sat NaN | lật 0 | giãn 1.31
+  mh_elvs_hazel_hair | họ | mep 32.7 | sat 85.0 | lật 1 | giãn 1.37
+  mh_culturalibre_hair_18 | họ | mep -62.1 | sat NaN | lật 0 | giãn 1.30
+  mh_o4saken_long01 | họ | mep 14.0 | sat 82.9 | lật 0 | giãn 1.39
+  mh_elvs_ashley_may_hair | họ | mep 16.8 | sat 8.1 | lật 0 | giãn 1.39
+  mh_elvs_adrienne_hair | họ | mep 46.7 | sat NaN | lật 0 | giãn 1.41
+  mh_culturalibre_hair_17 | họ | mep 30.5 | sat NaN | lật 0 | giãn 1.40
+  mh_elvs_island_princess_hair | họ | mep 24.0 | sat 83.4 | lật 0 | giãn 1.33
+  mh_punkduck_alpha7_curly2 | họ | mep 33.0 | sat 83.9 | lật 1 | giãn 1.31
+  mh_punkduck_alpha7_curly | họ | mep 33.8 | sat 18.4 | lật 2 | giãn 1.56
+  mh_elvs_inverted_curly_bob | họ | mep -18.2 | sat NaN | lật 0 | giãn 1.30
+  mh_cortu_strawberry_cloud_hair | họ | mep 34.0 | sat 87.2 | lật 0 | giãn 1.30
+  mh_o4saken_curly01 | họ | mep 18.3 | sat -77.8 | lật 14 | giãn 5.58
+  mh_ponytail01 | họ | mep 54.9 | sat NaN | lật 0 | giãn 1.38
+  mh_elvs_50s_updo | họ | mep 15.7 | sat NaN | lật 0 | giãn 1.41
+  mh_rehmanpolanski_hair_bun_brown | họ | mep 55.7 | sat NaN | lật 0 | giãn 1.37
+  mh_braid01 | họ | mep 0.7 | sat -2.9 | lật 0 | giãn 1.33
+  mh_elvs_french_braid_variation | họ | mep 13.4 | sat NaN | lật 0 | giãn 1.31
+  mh_elvs_double_mh_braid | họ | mep 10.2 | sat 8.0 | lật 0 | giãn 1.30
+  mh_elvs_lara_hair | họ | mep 20.2 | sat 13.4 | lật 0 | giãn 1.40
+  mh_elvs_unkempt_french_braid | họ | mep 13.4 | sat NaN | lật 0 | giãn 1.31
+  mh_elvs_reverse_french_braid_bun | họ | mep 17.6 | sat 88.1 | lật 2 | giãn 1.28
+  mh_culturalibre_hair_13 | họ | mep -22.3 | sat 82.9 | lật 0 | giãn 1.43
+  mh_toigo_blunt_bob | họ | mep 49.3 | sat 83.1 | lật 0 | giãn 1.37
+  mh_toigo_curled_under_bob | họ | mep 59.8 | sat 87.0 | lật 0 | giãn 1.46
+  mh_toigo_inverted_bob | họ | mep 48.1 | sat 85.3 | lật 0 | giãn 1.34
+  mh_toigo_blunt_bob_with_bangs | họ | mep 13.7 | sat NaN | lật 0 | giãn 1.35
+  mh_toigo_curled_under_bob_with_bangs | họ | mep 7.2 | sat 5.1 | lật 0 | giãn 1.45
+  mh_toigo_inverted_bob_with_bangs | họ | mep 18.1 | sat 12.8 | lật 0 | giãn 1.43
+  mh_elvs_short_daisy_hair | họ | mep 54.8 | sat 84.4 | lật 0 | giãn 1.40
+  mh_elvs_witchy_lil_bob | họ | mep -6.1 | sat NaN | lật 1 | giãn 1.31
+  mh_o4saken_chinesebob01 | họ | mep 27.1 | sat 24.2 | lật 0 | giãn 1.38
+  mh_bob01 | họ | mep -73.6 | sat -67.8 | lật 15 | giãn 9.53
+  mh_bob02 | họ | mep -37.5 | sat -10.6 | lật 0 | giãn 4.86
+  mh_littleright_bobcut_hair | họ | mep 15.4 | sat 2.7 | lật 0 | giãn 1.21
+  mh_short03 | họ | mep -6.3 | sat -12.1 | lật 0 | giãn 1.29
+  mh_short04 | họ | mep 56.2 | sat 84.2 | lật 0 | giãn 1.36
+  mh_short01 | họ | mep 58.4 | sat NaN | lật 0 | giãn 1.32
+  mh_short02 | họ | mep 13.3 | sat 11.3 | lật 0 | giãn 1.39
+  mh_culturalibre_hair_02 | họ | mep 41.1 | sat NaN | lật 0 | giãn 1.34
+  mh_culturalibre_hair_05 | họ | mep 36.6 | sat 89.9 | lật 0 | giãn 1.36
+  mh_elvs_grump_hair | họ | mep 40.5 | sat 83.7 | lật 0 | giãn 1.47
+  mh_elvs_maxwell_hair | họ | mep 47.4 | sat 91.7 | lật 0 | giãn 1.34
+  mh_elvs_keylth_hair | họ | mep 50.1 | sat NaN | lật 0 | giãn 1.36
+  mh_elvs_that_80s_babe_hair | họ | mep 33.6 | sat 18.2 | lật 0 | giãn 1.37
+  mh_sonntag78_blond_with_headband | họ | mep 43.7 | sat NaN | lật 0 | giãn 1.28
+  mh_faydaen_hair_1 | họ | mep 58.5 | sat NaN | lật 0 | giãn 1.38
+  mh_elvs_braided_rows | họ | mep 40.7 | sat 84.9 | lật 6 | giãn 1.45
+  mh_elvs_micky_afro | họ | mep 38.9 | sat 88.9 | lật 0 | giãn 1.39
+  mh_afro01 | họ | mep 48.4 | sat NaN | lật 0 | giãn 1.38
+  mh_cortu_shaggy_green_hair | họ | mep -3.8 | sat -43.4 | lật 0 | giãn 1.34
+  mh_cortu_short_messy_hair | họ | mep -27.2 | sat -38.1 | lật 0 | giãn 1.31
+  mh_sonntag78_junglebook_hair | họ | mep 3.2 | sat -1.1 | lật 0 | giãn 1.34
+  mh_culturalibre_hair_06 | họ | mep 7.5 | sat 92.0 | lật 0 | giãn 1.33
+  mh_learning_anime_hair | họ | mep 58.9 | sat 83.0 | lật 0 | giãn 1.35
+  mh_elvs_braid_bun | họ | mep 22.6 | sat 21.8 | lật 0 | giãn 1.44
+  mh_elvs_short_side_do | họ | mep 25.0 | sat 83.0 | lật 5 | giãn 1.36
+  mh_culturalibre_hair_14 | họ | mep 15.3 | sat 11.1 | lật 49 | giãn 2.70
+  mh_grinsegold_wig_bun_blonde_braids | họ | mep 62.8 | sat NaN | lật 0 | giãn 1.26
+  mh_grinsegold_wig_bow_tie | họ | mep 61.3 | sat NaN | lật 3 | giãn 1.30

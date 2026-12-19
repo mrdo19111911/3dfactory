@@ -1,0 +1,15 @@
+[package]
+name = "xuong-do-da"
+version.workspace = true
+edition.workspace = true
+description = "Đo chất lượng da (thể tích, bán kính, lật, xuyên, giãn, nếp, móm, đối xứng) và cổng N/P"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-da = { path = "../xuong-da" }
+xuong-phu = { path = "../xuong-phu" }
+
+[dev-dependencies]
+xuong-vang.workspace = true
+xuong-npz.workspace = true

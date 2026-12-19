@@ -1,0 +1,36 @@
+id = "TOC-3.2"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-toc --test chan_toc   (7 passed, 1 ignored)",
+  "cargo test -p xuong-toc --release --test chan_toc --test cum_soi -- --ignored --nocapture   (52 140 đỉnh: 78,8 ms)",
+  "cargo run --release --bin b   (crate nháp kiem_c; 560 dải TỰ DỰNG × 4 kiểu đường chéo [xuôi, ngược, xen kẽ, ngẫu nhiên]; đáp án = độ dài đường gấp khúc từng CỘT tính từ đỉnh chân của cột đó)",
+]
+ly_do = "Đã đọc lại chan_toc.rs (197 dòng) + do_sau_soi.rs (180): độ sâu = vận chuyển dọc trường hướng sợi (tô-pô BFS), không còn Dijkstra thuần theo cạnh. Tự đo trên dải của mình, lệch tính theo % độ dài cột (max trên mọi cột/đỉnh), tất cả đơn điệu dọc cột, hữu hạn, chân = 0: (A) cột xiên 0/20/46/69° (rộng 3 mm–5 cm): 0,0000 %; (I) chân xiên (hàng chân lệch 2–10 mm/cột, độ dốc chân ≤ 1 cột bề rộng): 0,0000 %; (J) chân xiên + dải uốn R = 0,3 m: ≤ 0,45 % khi độ dốc chân ≤ 2,5 bề rộng cột, 1,97 % ở độ dốc 5; (E) sóng 3D: 0,59 %; (F, F2) thuôn nhọn tới 2 % bề rộng (thẳng / xoắn): 0,0002 % / 0,038 %; (B/H) quạt tròn đồng tâm: 0,06 % (0,05 rad/hàng), 0,5 % (R 0,3 m, 24 hàng), 1,08 % (0,1 rad/hàng); (G) ống kín trụ / trụ xoắn / nón: 0,0000 %; (G) ống cong dốc 11°: 0,38 %. Mọi đường chéo cho kết quả ≤ cùng mức trên. Tiêu chí (gia + dải uốn/xiên thường gặp, lệch < 2 %): ĐẠT. Số đo ngoài tiêu chí xem so_do/ghi_chu."
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: chan_toc.rs 197, do_sau_soi.rs 180, tests/chan_toc.rs 176; hàm dài nhất van_chuyen ~85 dòng (< 100), còn lại < 50; không todo!/unimplemented!/HashMap (BinaryHeap khoá (bit f64, chỉ số)); lặp lại bit (test + gọi hai lần trùng)."
+ghi_chu = """
+- Số đo vượt 2 % (KHÔNG thuộc tiêu chí, nhưng nên biết cho TOC-3.4/3.5): (1) quạt tròn quay > 0,2 rad/hàng (≥ 11°/hàng, vd R 6 cm bước 2 cm): 6,7–9 % — là sai số rời rạc hoá (giảm theo bình phương: 0,2 rad → 3,4 %, 0,1 → 1,1 %, 0,05 → 0,06 %); (2) ống kín cong có độ dốc cột lớn: 11° → 0,4 %, 26° → 3,1 %, 45° → 10 % (ống không có mép bên nên rơi về Dijkstra theo cạnh; đường chéo rút ngắn hơn cột — đáp án 'theo cột' có thể không phải đáp án đúng ở đó); (3) chân xiên cực đoan: hàng chân dốc ≥ 8 lần bề rộng cột (mép chân gần song song với cột) → 3–13 %, đỉnh gần chân lệch tới 50 % tương đối; (4) xoắn ốc 3D 75° so mặt đứng, dải 3 mm: 2,8 %.
+- Thời gian 50k đỉnh: test tác giả 52 140 đỉnh 78,8 ms (biên bản vòng 1 ghi 18 ms — máy bận khác nhau, vẫn < 200 ms); tự đo 50 400 đỉnh (O3) 89,5 ms.
+- Không kiểm: dải không có đỉnh nào dưới ngưỡng chân (đường dự phòng 'hàng gần da nhất') — tác giả có test nhưng tôi không tự dựng.
+"""
+
+[so_do]
+test_tac_gia_debug = "test result: ok. 7 passed; 0 failed; 1 ignored"
+test_tac_gia_release_ignored = "52140 đỉnh: 78.78 ms; test result: ok. 1 passed"
+tu_do_so_dai = 560
+tu_do_lech_max_cot_xien_pt = 0.0
+tu_do_lech_max_chan_xien_pt = 0.0
+tu_do_lech_max_chan_xien_uon_doc_le_2_5_pt = 0.45
+tu_do_lech_max_song_3d_pt = 0.59
+tu_do_lech_max_thuon_nhon_pt = 0.0376
+tu_do_lech_max_quat_R03_24hang_pt = 0.495
+tu_do_lech_max_quat_0_1rad_hang_pt = 1.08
+tu_do_lech_max_quat_0_2rad_hang_pt = 3.4
+tu_do_lech_max_ong_tru_non_pt = 0.0
+tu_do_lech_max_ong_cong_11_26_45_pt = [0.385, 3.10, 10.06]
+tu_do_don_dieu_moi_ca = true
+tu_do_huu_han_moi_ca = true
+tu_do_50k_dinh_ms = 89.5

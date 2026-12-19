@@ -1,0 +1,29 @@
+id = "GD-3.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-bang/tests/kiem_gd_3_1.rs (243 dòng); dùng lại tests/chung/mod.rs của tác giả làm khung chạy RawInput (không sửa)."
+chat_luong = "Tốt. Các file src: thong_tin 39, goc_nhin 52, nut_gat 100, cay_xuong 124, cay_xuong_hang 67, xoay_tay 65, phong 61 dòng; hàm dài nhất ~45 dòng; bảng chỉ ĐỌC dữ liệu xem và PHÁT Lenh (không đổi dữ liệu); cây chỉ dựng hàng đang thấy (show_rows), thanh trượt tự vẽ nhanh hơn Slider. Bề rộng bảng không phụ thuộc nội dung."
+ly_do = """
+'Về 0' phát ĐÚNG 1 XoayXuong { cu: Some(xoay hiện tại), moi: None }: đạt ở 6 quaternion (xoay thường, (0,0,0,0.5), có NaN, (.5,.5,.5,.5), khoá cân bằng Euler 90°, giá trị 1e30) x 2 kiểu đặt (Ui trần, trong dải trái như app): với xoay thật đúng 1 lệnh; với 'chưa xoay' (x=y=z=0) nút khoá và 0 lệnh; quaternion NaN vẫn về 0 được; 6 khung trống sau đó 0 lệnh (bảng không tự phát lại). Chỉ nhấn giữ 10 khung → 0 lệnh; nhấn rồi nhả ngoài nút → 0 lệnh; bấm 2 lần cách nhau → 2 lệnh (1 lệnh/lần). Không chọn xương hoặc chỉ số chọn sai (8, usize::MAX): không có nút 'Về 0', không panic. 'Về 0 tất cả' với n = 0,1,2,50,200 xương đã xoay: 0 lệnh / đúng 1 cặp BatDauKeo..KetThucKeo + n XoayXuong moi None, không trùng xương. Kéo 3 thanh xoay (4 quaternion bắt đầu gồm NaN và khoá cân bằng): 144 lệnh, mọi quaternion phát ra hữu hạn và chuẩn (|q| = 1 ± 1e-3), luôn đúng dạng kéo.
+Bảng không phình rộng: 8 tình huống (dữ liệu giả của 4 bảng; tên tệp 400 ký tự + trạng thái 400 ký tự + số usize::MAX; cây 5 000 xương + tên 400 ký tự Đ và 400 ký tự x; 5 000 nút gạt + tên dài; ô lọc 400 ký tự) trong dải trái chuẩn của app (mặc định 300, co 220-520): dải rộng 300,0 điểm ở MỌI khung (30 khung/tình huống), dao động 0,0 điểm. Dữ liệu 5 000 xương + 5 000 nút: 14,1 ms/lượt (debug); cha vòng tròn / trỏ ra ngoài / tự trỏ: không panic.
+"""
+lenh = [
+  "cargo test -p xuong-bang --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot2/log/bang.txt)",
+  "  tests\\kiem_gd_3_1.rs    test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s",
+  "  tests\\bang_cu.rs        test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s",
+  "  tests\\bang_rong.rs      test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.97s",
+]
+ghi_chu = """
+- Chỉ số bấm lấy từ ô vị trí (ViTri) mà bảng tự ghi — nhưng mọi lệnh đều kiểm lại bằng bấm RawInput thật (nhấn/nhả chuột) chứ không gọi hàm nội bộ.
+- Một crate khác (bao_loi.rs của tác giả khác) từng làm build đỏ vài phút lúc tôi kiểm; đã tự hết, không liên quan mục này.
+"""
+
+[so_do]
+ve0_lenh = "đúng 1 XoayXuong moi=None; 6 ca quaternion x 2 kiểu đặt"
+ve0_tat_ca = "n=0 → 0 lệnh; n≥1 → 1 nhóm n+2 lệnh"
+quaternion_phat_ra = "144 lệnh kéo, 0 không hữu hạn/không chuẩn"
+rong_dai_diem = "300.0 ở 8 tình huống x 30 khung; dao động 0.0"
+du_lieu_lon_ms_debug = 14.1
+
+# không có lỗi

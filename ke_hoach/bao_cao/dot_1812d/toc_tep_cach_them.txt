@@ -1,0 +1,56 @@
+TÓC TỆP: CÁCH THÊM MỘT KIỂU MỚI (chỉ đọc; 18/12)
+KẾT LUẬN: muốn thêm một kiểu tóc tệp cần 5 bước: (1) bỏ GLB (chỉ tóc, y lên, mặt +z, mũ tóc phủ kín đỉnh đầu, có ảnh màu+alpha) vào
+D:\single-person-v4\models\ ; (2) thêm 1 phần tử vào NGUON_TOC_DA_CHOT (xuong-toc/src/kieu.rs:122, kiểu mảng [NguonToc; 2] → [; N]);
+(3) thêm 1 dòng id vào anh_nho![] (xuong-app/src/ghep/toc_that.rs:30-37) + PNG xuong-app/anh_toc/<id>.png (include_bytes, THIẾU PNG = LỖI BIÊN DỊCH);
+(4) (nếu muốn làm mặc định) đổi TEP_TOC_MO_DAU (xuong-app/src/ung_dung_chay.rs:84); (5) sửa các test đếm "đúng 2 tệp". KHÔNG có "gói tóc tệp" (xem mục 2).
+
+1. HAI KIỂU HIỆN CÓ
+- Trên đĩa: D:\single-person-v4\models\white_hair_arraged_to_one_side_with_bones.glb (880.060 B) và voluminous_long_ponytail_with_bones.glb
+  (1.599.828 B; còn bản trùng "voluminous_long_ponytail_with_bones (1).glb"). Không nằm trong xuong/goi/toc/ (thư mục đó CHỈ có 5 gói sinh, mỗi gói 1 goi.toml ~0,5 KB) và
+  không có xuong/ngoai/..., xuong/goc/. Đường dẫn = SP4_GOC.join("models/<tên>.glb") (toc_that.rs:91).
+- Ghi công nằm ở MÃ, không ở NGUON.md: kieu.rs:121-137 → tác giả "zHairezt", giấy phép "CC-BY-4.0"; ghi_cong() (kieu.rs:112-114) = 'Tóc "…" — tác giả zHairezt, giấy phép
+  CC-BY-4.0 (đã căn lại, dựng lại xương)'. ngoai/giay_phep_bo_sung/NGUON.md không nhắc tóc (chỉ thư viện Rust). models/README.md:11 chỉ nói chung "GLB tải về (Meshy, Sketchfab...)".
+  Tải từ đâu: KHÔNG tìm thấy URL / ghi chú tải trong ke_hoach, goi, ngoai (chỉ ke_hoach/05_toc_vai.md:185,263: "đã chốt 2 file zHairezt CC-BY-4.0"). Tên "with_bones" gợi Sketchfab nhưng chưa xác minh.
+- Chỉ đọc; nguon_da_chot() (nguon_toc.rs:75-79) từ chối mọi GLB khác ("không dùng tóc từ GLB nào khác") — dùng trong test can_dau.rs:93, nguon_toc.rs:80-83.
+
+2. ĐỊNH DẠNG "GÓI" — tóc tệp KHÔNG có gói
+- goi.toml (goi/toc/<mã>/goi.toml, xuong-toc/src/goi.rs:30-48) chỉ là THAM SỐ kiểu SINH: ten (bắt buộc), thu_tu, so_lon 1..1000, so_doan 2..40, y_ngon, lech_ngon, rong, re_ngoi/ngoi,
+  phong, song[3], cup, mai, y_mai, bui[2], mau[3], [[tham_so]] thanh trượt; khoá lạ = lỗi (deny_unknown_fields). Không có trường trỏ tới GLB/ảnh/xương. Test: xuong-toc/tests/goi_toc.rs,
+  xuong-app/tests/goi_toc.rs (gói động, bản nhúng 5 gói trùng từng bit). ⇒ thêm tóc tệp KHÔNG qua goi.toml; mô tả = 1 phần tử NguonToc {tep, ten, tac_gia, giay_phep} trong mã.
+- Tệp tóc: GLB; mọi nhóm lưới đọc là tóc (tu_nhom |_| true, nguon_toc.rs:30-34). Cần UV (nếu thiếu → the_tu_nhom trả uv rỗng, vẽ thẻ đặc) và ảnh màu: lấy ảnh_mau của vật liệu ĐẦU TIÊN có ảnh
+  (toc_that.rs:93-96), alpha = hình sợi (anh_tu_tep, toc_the_kieu.rs:98: tính màu TB theo alpha ≥128, làm nhạt RGB ngoài mép). Ảnh hỏng → lỗi rõ. KHÔNG cần xương tóc (xương/da/lò xo dựng lại: dung_toc,
+  them_xuong nguon_toc.rs:164). Đơn vị/vị trí/tỉ lệ trong tệp "không tin được" (nguon_toc.rs:4-7). Không có ràng buộc số tam giác (ponytail ~2,6k đỉnh, white ~7,6k đỉnh theo ks_toc.txt).
+
+3. ĐƯỜNG XỬ LÝ (toc_that.rs:107-155)
+  doc_tep GLB (lần đầu, nhớ mãi) → the_tu_nhom → mỗi lần dung: can_vao_than (nguon_toc.rs:129): can_theo_hop_dau (tỉ lệ đều + dời, KHÔNG xoay) → can_tinh (đồng dạng vào trường kc da thân, can_dau.rs)
+  → day_va_do 1 mm (đẩy khỏi da) → phap (phap_khoi) → LuoiVe; sau đó nang_chan_toc (toc_vai.rs:93, thanh Chân tóc) → dung_toc xương/lò xo.
+  KHUNG ĐẦU CỦA TÓC: KHÔNG lấy từ tệp. Hộp đầu thân đích = hop_dau(nv) (Head≥0,5, toc_that.rs:58); phía TÓC dùng cau_trong_toc (hop_dau.rs:25-): khớp mặt cầu vào "mặt trong" của lưới tóc (đỉnh cao nhất, ô 6 vành×16 kinh).
+  Điều kiện làm căn sai: (a) trục khác (cần y LÊN và mặt +z; thân đích glTF) — không xoay thô; can_tinh chỉ tinh chỉnh; (b) tóc không phủ kín đầu (thưa, vài dải, tóc kèm đầu/cổ/vai/thân) → cầu trong lệch, ghi rõ ở hop_dau.rs:10-13;
+  (c) tệp lẫn mảnh khác (đầu, mũ, trang sức) → hộp bao và cầu sai; (d) đuôi dài thấp hơn đầu OK nhưng râu/đuôi quá lớn kéo hộp bao; (e) nhiều đối tượng/đơn vị lẫn lộn không sửa được.
+  Chưa có bước tự phát hiện trục sai: kết quả chỉ lộ qua lỗi "rỗng/không hữu hạn" (toc_that.rs:134) hoặc ảnh xấu.
+
+4. BẢNG TÓC
+- Danh sách = KHÔNG quét thư mục: danh_muc_tu (toc_that.rs:64-69) = NGUON_TOC_DA_CHOT (đứng đầu; tên "<ten> — <ghi công>") + kiểu sinh từ DsGoi (5 gói nhúng + gói ở thư mục gói động, goi/toc.rs:12-60), thứ tự thu_tu. Id tệp = tên tệp bỏ .glb (id_cua, toc_that.rs:41). Tên kiểu sinh = ten trong goi.toml.
+- Ảnh nhỏ: include_bytes anh_toc/<id>.png (toc_that.rs:25-37), cắt từ ảnh chụp ẩn của xuong-app/tests/chup_toc.rs (#[ignore]; TOC_RA=thư mục, TOC_KIEU=lọc id) — cần dữ liệu thật + GPU; id thiếu PNG trong bảng ANH_NHO → không ảnh (lỗi biên dịch chỉ khi macro trỏ tệp không có).
+- ẨN kiểu sinh: sửa danh_muc_tu (bỏ chuỗi `code`, toc_that.rs:67-69) — 1 chỗ. Hoặc bỏ 5 gói khỏi MAC_DINH (goi.rs:19-25, crate ngoài ý "5 gói nhúng trùng từng bit" → vỡ test goi_toc.rs xuong-toc:28,125 và xuong-app:64). goi/toc.rs:87 dùng NGUON_TOC_DA_CHOT.len() để định chỗ kiểu sinh trong bảng — kiểm lại nếu đổi.
+- THÊM tệp: kieu.rs:122 (+N), toc_that.rs ANH_NHO + png; chup_toc.rs để sinh ảnh nhỏ; test cần đổi: xuong-toc/tests/nguon_toc.rs:65-83 (chỉ 2 tệp), can_dau.rs:88, dau_cuoi.rs:99 duyệt cả mảng (tự phủ kiểu mới, chạy tới thì đo luôn).
+- Tóc mặc định: TEP_TOC_MO_DAU = white_hair_arraged… (ung_dung_chay.rs:84), toc_mo_dau()/dat_toc_mo_dau() (:88-108); thiếu tệp trên đĩa → trọc, không báo lỗi.
+- Dự án cũ toc = "sinh_dai_thang": nếu 5 gói vẫn nhúng (chỉ ẩn khỏi bảng) → vẫn dựng như cũ (dung() tìm theo id trong DsGoi, toc_that.rs:108), nhưng mục chọn trên bảng không còn (chưa xác minh giao diện hiển thị gì). Nếu gỡ hẳn gói → dung() trả Err 'không có kiểu tóc "…"' (toc_that.rs:111) → LoiApp::Tang(Toc) (toc_vai.rs:84-86), tóc không hiện, app không sập; đã có test tương tự xoa_goi_dang_doi_bao_khong_co_kieu (xuong-app/tests/goi_toc.rs:82).
+
+5. CHUYỂN TỆP TẢI VỀ
+- App chỉ đọc GLB (xuong_glb::doc_tep; không OBJ/FBX/.mhclo). Cần ra: 1 GLB chỉ tóc, y lên, +z là mặt, ảnh màu có alpha trong vật liệu đầu tiên, UV; đơn vị tuỳ ý (tự căn tỉ lệ) nhưng đừng kèm đầu/thân.
+- Công cụ sẵn có: Blender nền (D:\single-person-v4\cau_hinh\duong_dan.py: BLENDER = bản mới nhất, chay_an_toan.py: giới hạn RAM/thời gian, log; lệnh `blender -b x.blend --python bl_x.py -- …`) nhập OBJ/FBX/.blend, xoá mảnh không phải tóc, xoay trục, xuất GLB; MCP blender cũng có.
+  plugins/: humancreator (hc_*.py, dựng người), khung, sculta (lưới), ffmpeg… — KHÔNG thấy plugin chuyển định dạng/tách tóc. xuong-cli (xuong-cli/src/lenh_*.rs: chay, kiem, liet_ke, xuat) không có lệnh nhập tóc.
+  Hai kiểu hiện có: dùng THẲNG GLB tải về (không thấy script/ghi chú chuyển trong ke_hoach, nghien_cuu, goi). Bộ MakeHuman (.mhclo+.obj): mhclo chỉ là phép gán đỉnh vào thân MakeHuman — phải bake ra lưới độc lập trong Blender trước.
+- Giấy phép: mỗi kiểu mới PHẢI điền tac_gia + giay_phep (CC-BY cần ghi công; hiện chỉ mẫu zHairezt). Ghi công đi vào tên hiển thị + siêu dữ liệu xuất.
+
+6. CỔNG ĐO SẴN CÓ (đều #[ignore], cần Antonia thật, chạy cargo test --offline --profile thu -p xuong-toc --test <tên> -- --ignored --nocapture)
+- dieu_tra_toc_bep.rs: độ phồng đỉnh đầu (tia từ tâm đầu, nón 25°, mặt ngoài−da p50 mm), ảnh chiếu trước, cạnh cắt sọ — duyệt cả mảng NGUON_TOC_DA_CHOT (:246): tệp mới tự vào. Chỉ in số (không assert): tóc tệp 13,6–15,7 mm vs kiểu sinh 2,3–2,7 mm.
+- do_nang_chan_luoi.rs (cổng lượt 3: tam giác lật, tỉ lệ cạnh, lớp bị ép khi nâng chân tóc) và do_nang_chan.rs; nguon_toc.rs::toc_that_hai_tep_da_chot (sau căn+đẩy: kc ≥0 ở ≥99,5% đỉnh, min ≥ −2 mm); day_toc_that.rs (6 tư thế, 0 đỉnh xuyên > 3 mm);
+  dau_cuoi.rs (dung_toc < 2 s, mô phỏng < 0,3 ms/khung); xuong-app/tests/toc_xuyen_than.rs, toc_trung_bit.rs (mọi kiểu app); ghep_toc_that.rs, glb_toc_mau.rs; chup_toc.rs (ảnh để người nhìn).
+
+CHƯA RÕ / RỦI RO
+- Nguồn tải gốc không ghi → khi tải kiểu mới nên ghi URL + tác giả + giấy phép vào ngoai/giay_phep_bo_sung/NGUON.md (hiện chưa có chỗ cho tóc).
+- NGUON_TOC_DA_CHOT là mảng cứng 2 phần tử, nguon_toc.rs:61-62/nguon_da_chot chỉ cho kiểu trong mảng; các test viết "đúng 2 tệp" sẽ cần chữa chữ.
+- Căn đầu giả định mũ tóc phủ kín (hop_dau.rs:13); tóc thưa/kèm đầu có thể lệch vài cm. Nên cho mỗi kiểu mới chạy dieu_tra_toc_bep + ảnh chup_toc trước khi chốt.
+- Tóc tệp không theo tư thế thân (chỉ tư thế nghỉ, toc_that.rs:6) nhưng lò xo + đẩy chạy lúc phát clip.

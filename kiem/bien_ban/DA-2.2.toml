@@ -1,0 +1,21 @@
+id = "DA-2.2"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-phu --no-fail-fast  (từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-phu --test kiem_da_2_dot3 -- --nocapture --test-threads=2; release: cargo test -p xuong-phu --release --test kiem_da_2_dot3 -- --nocapture --test-threads=1; đáp án Python-ép-f32: PYTHONIOENCODING=utf-8 python xuong/crates/xuong-phu/tests/kiem_dot3/sinh_f32.py (từ D:\\single-person-v4)"
+
+ly_do = "Trùng đáp án và tính chất đúng. Đọc code đối chiếu _phu_da.py: da_bo_ba (w>0), bo_ba_thanh_da (bỏ ≤1e-9, sắp ổn định (đỉnh, −w), cắt k, chia tổng f64 rồi ép f32), mu (kẹp t, hàm mũ tam giác), thay_cot (thứ tự ô giữ nguyên rồi ô mới), tong_theo_dinh, noi_xuong, mui (cos², r, nghi 4 múi), xuong_phu_con: khớp từng dòng. Luật: file src < 300 dòng (lớn nhất can.rs 238), hàm < 100 dòng (lớn nhất khop_cau::them_khop_cau 72), không unsafe/todo!/unimplemented!/panic!/unwrap/expect trong src các mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "tests/trong_so.rs của tác giả chỉ so golden→golden cho bo_ba_thanh_da/da_bo_ba (không chạy thuật toán sinh da) nên ngưỡng 1e-6 gần như vô nghĩa ở đó; thuật toán thật được kiểm ở xoan/ban_le/khop_cau/chuoi (đã bổ sung kiểm cùng-đầu-vào Python-f32 lệch 0).",
+]
+
+[so_do]
+test_ca_crate = "tests\\ban_le 4 passed, can 5 passed, chuoi 3 passed, ghi_chu 3 passed, gia 7 passed, khop_cau 5 passed, kiem_da_2_1 3 passed, kiem_da_2_dot3 17 passed, kieu 5 passed, luat 3 passed, trong_so 4 passed, xoan 4 passed (mọi dòng `test result: ok. N passed; 0 failed; 0 ignored; 0 measured; 0 filtered out`; hai test cũ kieu/ghi_chu đã được sửa song song, nay qua)"
+test_kiem_doc_lap = "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.91s (kiem_da_2_dot3.rs, debug)"
+da_vs_golden_4_ca = "bộ ba golden ra.da.* → bo_ba_thanh_da → CSR golden ra.da_phu: lệch w lớn nhất 5.96e-8 (Antonia), 0 ở ống/háng, 3.7e-9 vai; khác tập xương 0; da_bo_ba(CSR) ≡ bộ ba golden (hàng, cột, giá trị lệch 0)"
+sigma_w = "|Σw−1| ≤ 4.47e-8 (Antonia), cắt k=4: tối đa 4 ô/hàng, |Σw−1| ≤ 4.47e-8, hàng giảm dần"
+mu = "5 cỡ nút × 31 giá trị t: Σ=1 (≤1e-14), tối đa 2 nút ≠ 0, Σ_j w_j·j/(n−1) = clamp(t) (≤1e-14)"
+mui = "8 khớp Antonia: nghi 4 múi trùng `*_sua1..4`/`*_khop1..4` của golden lệch 5.96e-8; Σw múi = 1; đỉnh đặt đúng hướng ±X/±Z của `duoi` → w > 0.999 đúng múi; r = khoảng cách đỉnh–trục (≤1e-9)"
+tat_dinh = "chạy hai lần: da y hệt từng ô"
+tep_kiem = "tests/kiem_da_2_dot3.rs + tests/kiem_dot3/{mod.rs,chay.rs,t_a.rs,t_b.rs,sinh_f32.py,f32chain.npz} (agent kiểm đợt 3; không sửa file nào khác)"

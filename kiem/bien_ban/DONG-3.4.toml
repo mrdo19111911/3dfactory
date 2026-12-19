@@ -1,0 +1,25 @@
+id = "DONG-3.4"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = ["crates/xuong-dong-tac/src/di_bo/goi_tru.rs (126 dong)", "crates/xuong-dong-tac/tests/goi_tru.rs"]
+file_kiem = "crates/xuong-dong-tac/tests/kiem_3_4.rs (~100 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot. Cach lam ro (do nang hong y(t) = tong hai hai bac cua chu ky 1/2, binh phuong toi thieu co rang buoc goi >= 1 deg o moi khung cham, phat hai bac cao de giu gia toc hong), tat = y ban Python (bit-bang mac dinh), tham so goi_tru qua ThamSo [0,1]."
+lenh = ["cargo test -p xuong-dong-tac --test kiem_3_4 -- --nocapture --test-threads=1   (goc goi, gia toc hong = FK loi, T-truot/chim/lap qua xuong-dong-do)", "cargo test -p xuong-dong-tac --test goi_tru"]
+
+[so_do]
+test_kiem = "2/2 qua (kiem_3_4)"
+tieu_chuan_sai_buoc_le_0_65 = "DAT cho sai <= 0,65 m (<= 0,79 x dai chan 0.82 m): goi BAT o u in [0,10; 0,30] CA HAI CHAN (trai pha f/F, phai +0,5): sai 0.40 [3.35, 3.65]; 0.50 [3.37, 3.61]; 0.55 [3.39, 3.57]; 0.60 [3.31, 3.71]; 0.65 [3.33, 3.64] — tat ca trong [1, 6] deg. Goi TAT (Python): [11.5-15.3, 21.9-27.9] deg (Python 'hien ~11 deg' o muc moi: 15-22 deg o sai 0,65)"
+gia_toc_hong = "DAT: bat / tat = 0.42x, 0.63x, 0.80x, 0.97x, 1.12x (sai 0.40, 0.50, 0.55, 0.60, 0.65; tieu chuan <= 1,2x) — sai 0,65 la gan nhat (1.12x)"
+t_truot_chim_lap = "DAT: T-truot <= 1e-4 mm, T-chim >= -1e-5 mm, T-lap 0.33-0.38 o moi sai <= 0,65 (tai cho T/F)"
+tat_g_golden = "DAT: goi_tru = false bang ThamSoDiBo::default() TUNG BIT (xoay); bat khac tat; goi_tru ngoai [0,1] -> Err; thieu Toes/khung khac van chay"
+ton = "TON (ghi so do, khong tinh dat/truot): sai 0.70 (0.85 x chan): goi bat [2.44, 24.05] deg, hong 2.10x, truot 0.000, chim -0.000, lap 0.440; sai 0.75 (0.91 x chan): [0.16, 39.04], hong 4.39x, truot 0.005 mm, lap 0.343; sai 0.85 (1.04 x chan): [0.16, 40.14], hong 5.66x, truot 0.129 mm, lap 0.596 — khi sai dai hon dai chan x 0,79 goi khong the duoi thang ma khong keo hong cao qua (chan can goi gap de dat sai)"
+file_dai_nhat = 126
+
+ly_do = "Dat theo tieu chuan da sua 2026-12-11 (sai <= 0,65 m): goi bat 3.3-3.7 deg trong [1, 6], gia toc hong 1.12x <= 1,2x, T-truot/chim/lap giu; tat = Python bit. Sai dai hon ghi ton."
+
+loi_chan = []
+loi_khong_chan = [
+  "Sai 0,70-0,85 m: goi bat khong dat [1, 6] va gia toc hong 2,1-5,7x (ton, theo quyet dinh).",
+  "gia toc hong sai 0,65 = 1.12x chi con 0,08 du dia so voi 1,2x.",
+]

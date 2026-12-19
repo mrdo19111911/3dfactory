@@ -1,0 +1,48 @@
+id = "MAT-2.4"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+ngay = "2026-12-10"
+tieu_chi = "đầu giả: khe mí 8 mm → ≤ 0,2 mm, không đỉnh nào xuyên qua mí đối diện > 0,05 mm (04_mat.md dòng 117)"
+
+ly_do = """
+Đạt tiêu chí, đo trên vỏ mí do người kiểm tự dựng (chỏm cầu bán kính 15 mm quanh nhãn cầu, khe hạnh nhân, bước cột lệch ngẫu nhiên, bước hàng khác nhau trên/dưới, 6–17 hàng, xoay ngẫu nhiên cả đầu để hướng "lên" không trùng trục y), không dùng gia_mi.rs của tác giả.
+Thước đo riêng: khe = khoảng cách dây cung từng cặp; xuyên = đỉnh bất kỳ (mọi hàng) của mí này vượt qua bờ mí kia theo góc ngẩng quanh tâm nhãn cầu (cùng cột), trừ phần đã sẵn có ở lưới gốc; gấp hàng = đỉnh vượt qua đỉnh hàng kề; ngoài vùng = đỉnh đổi dù cách mọi đỉnh cặp ≥ bán kính lan (cận dưới bằng khoảng cách Euclid, chặt hơn trắc địa).
+- Ca cơ sở (khe 8 mm, ty 0,8, lan 8 mm, 12 hàng): khe 8,00 → 0,1000 mm (tịnh tiến) / 0,1002 mm (xoay quanh tâm nhãn cầu), xuyên 0, gấp hàng 0, ngoài vùng đổi 0, nhãn cầu không bị đâm (xoay: 0,0000 mm).
+- Quét khe 1,5 / 4 / 8 / 14 / 20 mm × (ty, lan) ∈ {(0,8; 8), (0; 8), (1; 8), (0,5; 3), (0,8; 30), (0,8; 0,5)} mm × {xoay, tịnh tiến} × xoay đầu ngẫu nhiên: khe sau khép luôn 0,1000–0,1002 mm; khe ≤ 14 mm không xuyên/gấp ở mọi tổ hợp (khe 14 mm: các số 0,43 mm "gấp hàng" ban đầu là do lưới gốc vượt cực; đã chặn góc ≤ 80° và đo lại = 0).
+- Fuzz 600 ca ở vùng kế hoạch (khe 4–10 mm, ty 0,8, lan 8 mm, mí cao 10–30 mm, xoay/tịnh tiến, đầu xoay ngẫu nhiên): với khe ≤ 8 mm (phạm vi tiêu chí) 0 vi phạm; chỉ 4 ca khe 9,1–9,8 mm có xuyên tới 0,24 mm / gấp 0,34 mm (dời bờ 7,3–7,8 mm sát bán kính lan 8 mm → độ dốc trường ≈ 1).
+- Ngoài mặt nạ giữ nguyên: 0 đỉnh đổi ngoài bán kính lan trong mọi ca.
+- Đầu vào xấu (cặp lệch độ dài, rỗng, chỉ số ngoài phạm vi, dinh/ke/out ngắn hơn, ke của lưới khác, cặp tren==duoi cùng đỉnh, cặp trùng lặp, đỉnh NaN trong/ngoài cặp, khe/ban_kinh_lan/ty NaN, bán kính ≤ 0, so_vong 0, tam_xoay trùng đỉnh/NaN): 0 panic; các ca sai kích thước trả Err đúng.
+- Luật cứng: khep_lan 145, khep_do 58, gia_mi 95 dòng; hàm dài nhất < 50 dòng; 0 unsafe/todo!/unwrap/expect ngoài test.
+"""
+
+ghi_chu = [
+  "Không đảm bảo 'không xuyên' khi dời bờ ≳ 0,9 × bán kính lan (độ dốc trường lan ≈ 1 thì hàng mí gấp/đỉnh vượt qua bờ đối diện). Mặc định (ty 0,8, lan 8 mm) an toàn tới khe ≈ 9 mm; khe 20 mm (gần mở hết nhãn cầu) với ty 0 hoặc lan 30 mm xuyên 0,3–0,45 mm. Nên thêm kiểm 'khe·ty < 0,9·ban_kinh_lan' (trả Err/cảnh báo hoặc tự nới bán kính) trước khi MAT-5.2 dùng (nên sửa, không chặn; tiêu chí kế hoạch là khe 8 mm).",
+  "Hàng mí ngắn hơn bán kính lan (mí chỉ cao 1–3 mm, bán kính lan 8 mm): vùng lan chạm biên lưới tự do (điều kiện Neumann), cả mí gần như dời cứng theo trung bình các cột nên đỉnh gần khoé dời nhiều hơn bờ cột của nó → xuyên 0,7–1,7 mm trong ca thử bất lợi. Trên mặt thật da tiếp tục quanh mí nên ít xảy ra; chỉ cần nhớ khi dựng ca giả có mí quá ngắn.",
+  "Cặp không đúng cột (tren[k] ghép duoi[k+s], hoặc đảo ngược): khe vẫn về 0,1 mm nhưng xuyên 0,17–3,0 mm (s = 1, 3, 8, đảo). Hàm không kiểm hai bờ cùng đi một hướng/đúng đối ứng; đây là đầu vào sai hợp đồng chứ không phải lỗi thuật toán, nhưng nên ghi rõ trong doc CapKhep.",
+  "Giá trị trả khe_lon_nhat có thể nói dối khi tham số NaN: tam_xoay = NaN hoặc ban kính trùng đỉnh → trả Ok với khe_lon_nhat = 0 (fold với f32::max nuốt NaN) trong khi khe thật còn 7,9975 mm (tam_xoay NaN, 0 đỉnh dời). khe NaN / ty_le_tren NaN → out chứa NaN (không panic). Nên chặn tham số không hữu hạn bằng LoiHinh (nên sửa, không chặn).",
+  "tam_xoay trùng một đỉnh của cặp (ra = 0): cos_dich chia 0, khe còn 4,64 mm nhưng vẫn trả Ok với khe_lon_nhat = 4,64 mm (số báo đúng thực tế, không khép được).",
+  "Chế độ tịnh tiến (tam_xoay = None, dành cho môi) đưa đỉnh mí vào trong nhãn cầu tới 1,4–11 mm khi dùng cho mí: đúng thiết kế (chỉ dùng xoay cho mí), ghi nhận.",
+  "Tên file lệch kế hoạch: kế hoạch ghi khep.rs; khep.rs vẫn là bản thô (doc ghi 'MAT-2.4 sẽ thay'), toán tử mới ở khep_lan.rs + khep_do.rs (đo). Nên cập nhật doc cũ.",
+  "Bán kính lan ≤ 0 hoặc NaN chỉ dời đúng các đỉnh cặp (58 đỉnh), không lan — hợp lý.",
+  "Mã đo độc lập: C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad/kiem_mat_dot3/src/khep.rs.",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-hinh --offline",
+  "cd <scratch>/kiem_mat_dot3 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline --bin khep",
+  "D:/single-person-v4/xuong/target/release/khep.exe",
+  "scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad",
+]
+
+[so_do]
+test_xuong_mat_hinh = "test result: ok. 35 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 7.76s"
+co_so_khe_8mm = "khe 8.00 → 0.1000 mm (tịnh tiến), 0.1002 mm (xoay); xuyên 0; gấp hàng 0; ngoài vùng 0"
+quet_khe_le_14mm = "48 tổ hợp (khe 1,5/4/8/14 mm): khe sau 0.1000–0.1002 mm, xuyên 0, gấp 0, ngoài vùng 0"
+fuzz_600_khe_le_8mm = "0 vi phạm (khe sau 0.1 mm, xuyên ≤ 0.05, gấp ≤ 0.05, ngoài vùng 0)"
+fuzz_rong_600_khe_1_10mm_moi_tham_so = "121/600 ca vi phạm (xuyên/gấp > 0,05 mm hoặc khe > 0,2); 116 ca là mí thấp hơn bán kính lan, 5 ca mí cao hơn (2,0–30 mm; xuyên tới 0,49 mm khi dời bờ > bán kính lan, ty 0,17, lan 2,3 mm); khe sau khép luôn 0,1 mm, ngoài vùng 0"
+fuzz_600_khe_4_10mm_mac_dinh = "4 ca vi phạm, tất cả khe 9.1–9.8 mm: xuyên max 0.238 mm, gấp max 0.338 mm"
+khe_20mm = "khe → 0.1 mm; xuyên 0.38 mm (ty 0), 0.29 mm (lan 30 mm xoay), 0.45 mm (lan 30 mm tịnh tiến); ty 0.8 lan 8 mm xuyên 0"
+cap_lech = "khe → 0.1 mm; xuyên 0.17–3.02 mm (lệch 1/3/8 cột/đảo ngược)"
+dau_vao_xau = "9 ca Err/Ok đúng, 11 tham số cực đoan 0 panic; khe NaN/ty NaN → out NaN; tam_xoay NaN → khe_lon_nhat báo 0 sai"
+luat_cung = "khep_lan 145, khep_do 58, gia_mi 95 dòng; 0 unsafe/todo!/unwrap/expect ngoài test"

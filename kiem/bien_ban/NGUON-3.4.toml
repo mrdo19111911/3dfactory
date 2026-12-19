@@ -1,0 +1,44 @@
+id = "NGUON-3.4"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "xuong/crates/xuong-nguon/src/may_trait.rs (134 dòng), may_trait_nhom.rs (111), may_trait_thu.rs (147)"
+lenh = [
+  "cd D:\\single-person-v4\\xuong && XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+  "python <scratchpad>/kiem_dot/k_dot.py   (kiem_52_34_72: đếm thanh dời khớp bằng numpy trên antonia_d.npz; ten_nhom Python cho các ca test)",
+  "đọc newcharmorph/blender/nhom.py::ten_nhom, _tach, _net và so từng nhánh với may_trait_nhom.rs",
+]
+ly_do = "Mọi lệnh EXIT 0. Qua dyn MayHinhNguoi: golden luoi_nghi Antonia (4 bộ đầy đủ, đổi trục glTF) lệch 5,96e-8 ≤ 1e-6 (1/1 khoá). Box<dyn> trùng bit với gọi thẳng MayHinh + doi_truc (so to_bits, 7 bước, cả k=9 ngoài khoảng không panic). thanh() đủ 385, nho_nhat/lon_nhat = nguồn ép f32. thanh_doi_xuong = vét cạn (kéo thanh tới min/max, khop_tu_luoi trên lưới thật) trên gia, gia_rigify × 2 kiểu và 385 thanh Antonia: 358/385. Đối chiếu numpy độc lập cũng ra 358, và con số không nhạy ngưỡng (1e-9 và 1e-6 m/đơn vị cùng ra 358). nhóm: luật Rust trùng nhom.py theo từng nhánh; Python ten_nhom cho đúng cả 14 kỳ vọng của test Rust."
+ket_qua_lenh = """
+- `== ca vàng nguon/luoi_nghi qua MayHinhNguoi (may_trait.rs): 1/1 khoá đạt ==` — `ra.antonia.day_du (glTF) | 5.960e-8 | 175195 | 1.818e-8 | ≤1e-6 | ĐẠT`.
+- `thanh_doi_xuong Antonia: 358 / 385 thanh làm khung bẩn (trùng vét cạn)`; test trait_trung_bit_goi_thang, thanh_truot_gia, thanh_doi_xuong_gia, nhom_theo_luat_python: ok.
+- `81 passed; 0 failed; 4 ignored`; clippy EXIT=0.
+"""
+doi_chieu_rieng = """
+kiem_dot/k_dot.py (numpy trên newcharmorph/du_lieu/antonia_d.npz, không dùng Rust): với mỗi thanh k, mỗi morph bật có trục k,
+khớp j dời Σ k_trong_so·delta; đếm thanh có max_j |dời| > ngưỡng:
+- > 1e-9: 358; > 1e-6: 358; > 1e-4: 346; > 1e-3: 298. Không thanh nào nằm giữa 1e-9 và 1e-6 → 358 là kết quả bền, không do nhiễu số.
+- newcharmorph.blender.nhom.ten_nhom chạy thật cho 11 tên + 3 ca (nguồn chu_vi/mat/la) của test Rust: 0 sai. Antonia có 68 nhóm Python.
+"""
+chan = []
+nen_sua = [
+  "nhom: test Rust chỉ so 14 ca viết tay; nên sinh golden ten_nhom cho cả 385 (và 709 của antonia_e) tên từ Python rồi so bằng tuyệt đối — rẻ và chặn trôi luật.",
+  "thanh_doi_khung tính lại o_khop (sắp toàn bộ ô khớp) mỗi lần gọi; GD gọi cho từng thanh → O(K·nnz log nnz). Antonia vẫn nhanh, nhưng nên dựng sẵn một lần (hoặc bảng bool K thanh trong MayHinh::moi).",
+  "thanh_doi_xuong phụ thuộc kiểu thân hiện tại (bat[kieu]) — đúng, nhưng doc trait nên ghi là cần hỏi lại sau dat_kieu.",
+]
+ghi_chu = """
+- Đối chiếu nhom.py: _tach (tách '_' khi cả hai phía khác rỗng, không thì tách dấu cách sau strip, không thì chính tên) = dau_ten; _net (khoi → 'Nét · khối (tầng thô)', vùng dài nhất khớp đầu, bằng độ dài lấy mục đầu, vùng lạ → từ đầu) = nhom_net; thứ tự nhánh ten_nhom (MR → net (nguồn ≠ charmorph) → theo nguồn → tách) trùng. nhom_thanh(ten) là tiện ích Rust (đoán nguồn 'net_mat' từ tiền tố 'NM ') — không có trong Python, ghi rõ trong doc.
+- dung_nhan_vat = tu_newcharmorph(nv, tham_so(), tc).nv: tham_so() chỉ chứa gia_tri khác mặc định; dung chỉ dùng gia_tri → nhất quán.
+- Không unwrap/panic ngoài test. Dòng ≤ 300, hàm ≤ 30 dòng. Tên không dấu.
+"""
+
+[so_do]
+cargo = { test = "81 passed; 0 failed; 4 ignored; EXIT 0", clippy = "EXIT 0" }
+khoa_dat = "1/1"
+lech_luoi_nghi_glTF = 5.96e-8
+thanh_doi_xuong_antonia = { rust = 358, numpy_nguoi_kiem = 358, tong = 385 }
+dem_theo_nguong = { n1e_9 = 358, n1e_6 = 358, n1e_4 = 346, n1e_3 = 298 }
+nhom_ca_test_sai_so_voi_python = 0
+dong = { may_trait = 134, may_trait_nhom = 111, may_trait_thu = 147 }

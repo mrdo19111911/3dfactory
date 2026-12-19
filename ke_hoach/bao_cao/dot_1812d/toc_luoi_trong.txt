@@ -1,0 +1,73 @@
+TOC "LUOI TRONG" - DIEU TRA GOC (chua sua ma san pham)
+KET LUAN: luoi / cham = alpha-to-coverage (MSAA 4) rac cham cho moi diem anh co alpha LUNG CHUNG (0,02..0,9). Khong phai loi tep tac gia, khong phai
+bo chuyen: do la cach ve toc_the. Alpha lung chung sinh ra tu (a) vien/duoi soi mem trong anh tac gia, (b) mipmap lam mem khi anh bi thu nho tren man hinh.
+Phep thu tach bach (test moi crates/xuong-app/tests/luoi_trong_thu.rs, bien LT_CHE): chi doi MOT yeu to = kenh alpha cua anh toc (alpha>=128 ->255, con lai ->0),
+giu nguyen RGB, ma, goc may, anh sang. Ket qua: cham/luoi bien mat o long2 (halo quanh dinh dau + vet nhat), katherine (mang cham o duoi toc gan nguc:
+duoi toc bi cat gon thay vi mo dan), culturalibre_hair_01 (vien cham). Dat san alpha<30 hay <80 (LT_CHE=san:30/san:80) KHONG xoa duoc cham => nguyen nhan la
+vung alpha TRUNG GIAN o moi muc, khong phai alpha rat thap.
+Con lai sau phep thu (long2): vai net den manh dang "khung day" tren dinh dau = soi that trong anh (alpha>=0.5) tren tam giac bi keo dai (cum tam giac vong dau
+co UV tren duoi soi); la du lieu hinh hoc cua tac gia, KHONG phai alpha rac cham. Chua dao sau (xem muc CHUA KIEM).
+SO KIEU: 70 glb khop; 60 BLEND + 10 OPAQUE. Du doan (cot thap = % dien tich tam giac co alpha .02-.35 sau mip 2x2): NANG(>=5%) 26, NHE(1,5-5%) 22, SACH 22.
+10 kieu nang nhat: o4saken_curly01 21,5 | punkduck_alpha7_long 20,0 | punkduck_alpha7_curly2 17,7 | punkduck_alpha7_long2 13,4 | o4saken_long01 12,6 |
+elvs_grump_hair 12,5 | punkduck_alpha7_curly 11,5 | elvs_ashley_may_hair 11,4 | ponytail01 11,2 | afro01 11,1.   Bang day du: _log/dot_1812g/luoi_trong/bang_du_doan.tsv
+Kiem bang anh that (nhi vs co, cung goc truoc): long2 dinh (rat ro), katherine dinh (ro), hair_01 nhe (vien), curly01 dinh nhe (so xoan); sach dung: braid01,
+culturalibre_hair_18, cortu_straight_bangs. SAI LECH du doan: short01 xep NANG (5,2%) nhung anh gan nhu sach (toc den, nen dam nen cham it lo) - muc do thay duoc con
+phu thuoc tuong phan voi nen phia sau; dinh chinh xac hon can do tren pixel anh chup (chua lam).
+DUONG DI CUA ALPHA (4 chang):
+1 Tep goc .mhmat: punkduck long2 / katherine / culturalibre_01 deu "transparent True, alphaToCoverage True, backfaceCull False|True" (giai_nen/hair0x/hair/<kieu>/*.mhmat);
+  anh: long2 1024^2: 36,6% pixel alpha=0, 12,7% alpha 1..39, ~50% lung chung+; katherine 1024^2: 29% a=0, vien mem 4% (duoi toc mo dan, RGB hong). Tac gia ve voi A2C.
+2 Bo chuyen ngoai/_cong_cu_toc/obj_sang_glb.py:160 ghi alphaMode BLEND (OPAQUE neu anh khong alpha), doubleSided true, KHONG co alphaCutoff; thu_anh.py:
+  chi LANCZOS khi >2048 (nhan truoc alpha "RGBa"), khong lam hong alpha. Doc truc tiep 70 glb: khop voi bang tren. Khong phai nguon loi.
+3 Nap: toc_the.rs:19 MO_TA {tron: None, ghi_sau: true, alpha_phu: true}; ve_vl.rs:70 alpha_to_coverage_enabled = alpha_phu; thiet_bi.rs:24 SO_MAU = 4;
+  sampler nhom_anh_vl.rs:75-79 Repeat + Linear + mipmap Linear (+di huong). Ghi do sau co, khong sap thu tu, khong tron alpha.
+4 Shader toc.wgsl:62 sac = lam sac quanh 0,5 (mep mem ~1px); :67 a = mix(sac, a0, clamp(rho-1,0,1)): khi anh bi thu nho (rho>1) dung THANG a0 trung binh mip
+  => alpha lung chung -> :105 ra_man_a(s,a) -> A2C: MSAA 4 chi co 5 muc phu (0,.25,.5,.75,1) theo mau cham co dinh => luoi/halftone. Chi `a<=0` moi discard (:72).
+  2 kieu cu: CHUA xac minh duong ve (co the toc_soi.wgsl, cung A2C); khong co trong glb_khop.
+GOC (ngan gon): doan :67 co chu y giu mat do soi khi xa (alpha trung binh -> A2C), nhung A2C voi 4 mau chi mo phong duoc 5 muc => voi mang alpha lung chung RONG
+(halo, duoi mo dan, vien mem) cho ra cham thay vi mo muot, va do doc theo nen doi lap.
+DE XUAT (theo luat chung, khong va theo ten):
+ A) Chu hoa do cung alpha trong toc.wgsl: sau khi tinh a, neu vung la "mem rong" (a0 nho trong khi do doc fwidth(a0) nho) thi tron that bang lop ve thu 2 (tron
+    alpha, khong ghi sau, sap tu xa den gan theo thu tu the) chi cho mat co alpha<~0,6; con lai giu A2C. Dinh: cham nhat quan, duoi toc mo muot; tra gia: them 1 luot ve + phai sap the
+    (cham toc cho kieu nhieu tam giac, vi du curly01 120k tam giac) va co nguy co sai thu tu giua the.
+ B) Rat re hon: nang ngưỡng discard len theo do mem: discard khi a < ~0,3 (cat bo halo, chi giu soi dam), dong thoi dung sac (nhon) cho tat ca khi alpha mip nam o khoang giua. Dinh:
+    het cham, khong them luot ve; tra gia: duoi toc/vien mem bi cat cung (nhu anh nhi) va soi manh o xa co the thua. Anh huong 2 kieu cu: neu chung dung toc_soi.wgsl thi khong doi (CHUA xac minh);
+    nho khong doi VlToc/MO_TA chung (chi shader toc_the).
+ C) Sua o khau chuyen/nap anh (khong dung shader): lam sac mep alpha khi tai (nhi hoa co 1 bien do mem ~1 texel) - doi hinh toc, can duyet tung kieu.
+ Khuyen: B truoc (re, do duoc bang test LT_CHE-nhu), A neu nguoi dung muon duoi mo muot.
+ANH: _log/dot_1812g/luoi_trong/cmp_long2_truoc.png (co | nhi | san:30 | san:80, phong x2 dinh dau), cmp_kath.png (co | nhi), luoi_8kieu_co_vs_nhi.png (8 kieu, moi
+ cap trai=co, phai=nhi), thu muc co/ b_co/ (truoc), che_nhi/ b_nhi/ (sau), uv_mh_punkduck_alpha7_long2.png.  Script: bang.py diem.py dome.py tri.py xem_anh.py cmp.py.
+CHUA KIEM: (1) vet khung day den tren dinh long2 sau phep thu: nghi soi that tren tam giac keo dai, chua chung minh bang cach an rieng cum tam giac; (2) chua doi anh theo khoang
+ cach may (rho) de xac nhan nhanh :67 la thu pham chinh cua A2C; chua thu SO_MAU khac; (3) 2 kieu cu khong co trong glb_khop nen bang khong co; (4) chua do % pixel anh chup;
+ (5) dau khong do tren cua so that cua nguoi dung; (6) tep test luoi_trong_thu.rs la tep thu moi (chi ban chup, khong sua ma san pham).
+
+================ LUOT 2 (chi dieu tra; test: crates/xuong-app/tests/luoi_trong_thu.rs, 236 dong) ================
+KET LUAN: huong "lam sac alpha o muc goc truoc mipmap, giu shader" HOP LY cho nhom mh_*, nhung (i) KHONG ap cho 2 kieu cu + kieu sinh (alpha mem la ngoai y tac gia, anh doi 4-9%
+pixel) nen can co cu "chi cho kieu danh muc tep"; (ii) nen dung ngưỡng 0,35 + do doc 8 (a'=clamp((a-0,35)*8+0,5)), khong dung nhi cung 0,5; (iii) net khung day cua long2 KHONG phai alpha
+rac cham: lam sac khong xoa duoc, nen khong the ky vong no di het.
+1. NET KHUNG DAY mh_punkduck_alpha7_long2 (anh: khung_day_truoc_sau.png, khung_day_mieng.png, khung_day_tam_giac.png). Moi lan doi MOT yeu to (tren nen nhi):
+   (a) UV vuot [0,1]: long2 co 0 tam giac UV ngoai; kep UV vao [0,5 texel,1-0,5 texel] (LT_KEP) -> net con nguyen (3341 px khac, deu la mep, khong mat net); zero hang/cot bien anh
+       (LT_BIEN) -> 2 px khac. LOAI (a) Repeat/bien. (c) mip tron qua ranh dao UV: khong tach rieng duoc bang test (khong tat mip), nhung (a) loai ranh bien, va net van o dung toa do tam giac -> khong phai mip.
+   (b) cum 568 tam giac UV nho (<300 texel2, 87 texel2/tam giac, ti le hinh/UV 170-240) = MU TRUM DAU cua tac gia (mieng so 30, 572 tam giac): an no chi doi 126 px, net con; chup rieng
+       (LT_SOLO=30) thay no la chiec mu da dau nau ve vua sat so (hinh solo30). Giu lai chi 56 dai toc (LT_BO_DAI=300) -> dai toc 3 cot x 9 hang, cung 54 tam giac/dai.
+   KET QUA: net duoc tao boi CHINH cac dai toc (56 mieng x 54 tam giac): tung dai la mot tam bi uon 3 cot (3 mang gap khuc) va phan goc dai doi ra xa so, chup tu truoc/ben ta thay mep
+   cac dai o goc gan song song tia nhin -> thanh nhung duong den manh noi thanh da giac (solo0: 1 dai da cho ra mot chum duong gap khuc; an tung nhom 6/12 tam giac (t0_11..t48_53) khong mat net;
+   no nam doc suot dai). Day la HINH DANG cua tac gia, khong phai loi bo nap / sampler / alpha. Khong co lop tam giac nao "mang ten" gay net: bang lop_khung.tsv (70 glb) cho thay UV ngoai
+   [0,1] co o 12 kieu (nhieu nhat culturalibre_hair_12 2282, _14 1643, faydaen_hair_1 787) nhung long2=0; ti le keo/UV khong du doan duoc (culturalibre_hair_05 48,7% van sach).
+   => KHONG dua duoc nguong chung; 10 kieu "keo" nhieu nhat: culturalibre_05, _06, _18, _17, island_princess, grinsegold_bun_braids, learning_anime, culturalibre_14, punkduck_curly2, long2 (chi de
+   tham khao). Neu muon di net nay: la viec cua tac gia (hoac an dai theo huong phap tuyen - chua thu); CHUA co cach chung bao dam.
+2. 2 KIEU CU (zHairezt): CUNG toc_the + toc.wgsl (bang_vl.rs:76-77: chi ANH_SOI moi vao toc_soi). Anh (models/*.glb): white_hair 512^2 LA: a=0 10,1%, 0<a<1 80,9% (0,02-0,98: 51,5%);
+   ponytail 512x1024: a=0 90,9%, lung chung 8,1% (6,9%). Kieu SINH bang ma (anh_soi 1024^2) cung dung chung duong nay: 0<a<255 33,0%, 5..250 22,1%. Ap lam sac (goc truoc, ban chup cung
+   cach, hai_kieu_cu_truoc_sau.png): white_hair khac 27k-39k/648000 px (>8), max 171-175; ponytail 7k-14k px, max 118-163 => ANH DOI THAT. Neu cong GD-8.1 co hai kieu nay/kieu sinh trong anh chuan thi
+   se do. => ap CHI cho kieu danh muc tep (mh_*), khong cho 2 cu va kieu sinh. (Chua doc anh chuan/kiem/ de xem cong GD-8.1 co ve toc khong.)
+3. CHO SUA: ghep/toc_that.rs:119-122 doc GLB -> anh_tu_tep (xuong-toc/toc_the_kieu.rs:98) -> AnhToc{anh,...} dung chung cho XUAT (ghep/xuat_gop.rs:28 anh.nhuom -> PNG vao GLB) va cho VE (canh.rs:209
+   bv.tai_anh(&a.anh) -> kho_anh tinh mipmap TREN CPU cac_muc_nho, kho_anh.rs:76). Diem re nhanh = canh.rs:209: dat lam sac NGAY TRUOC bv.tai_anh (xuat khong doi, mip sinh tu anh da sac).
+   Vi canh.rs khong biet nguon kieu, can 1 co `lam_sac: bool` tren AnhToc (dat true chi o nhanh kieu danh muc trong toc_that.rs `dung`/`doc`) hoac 1 tham so cua dat_anh_toc. Chi phi 2048^2: 1,85 ms
+   (bang tra 256) + mipmap CPU hien co 10,0 ms: them ~18%, chi 1 lan moi lan doi kieu.
+4. HANG SO (so_4kieu_phuong_an.png; cot: co | nhi | doc4 | doc8 | doc8@0,35 | nhi@0,35; so do speckle = px lech >40 so voi trung binh 4 lang gieng, trong vung co toc):
+   long2 co 25819 -> nhi 12686 / d4 12845 / d8 12485 / d8_35 13259 / nhi35 13523 (con lai la net khung day); katherine 5929 -> 1157 / 1762 / 1322 / 1433 / 1258;
+   culturalibre_01 11315 -> 4364 / 4918 / 4562 / 3468 / 3452; curly01 5209 -> 4688 / 4774 / 4721 / 4729 / 4706 (it cham san, doi it).
+   Day toc katherine (y px lo, co=830): nhi 780 (cut 50) / d4 790 / d8 784 / d8_35 798 (cut 32) / nhi35 794. Luu y: phan "duoi" o `co` la quang xam trang mo (RGB nhat), khong phai toc dung mau.
+   CHON: doc8 @ nguong 0,35 (d8_35): het cham ngang nhi, giu duoi dai nhat (cut 32 px thay 50), mep mem hon nhi35. d4 giu cham hon mot chut (1762 vs 1322) nen khong chon.
+CHUA DO: (1) cong GD-8.1 co ve tóc hay khong (khong doc kiem/); (2) chua do cham o khoang cach may khac sau lam sac (mip nho sinh lai 1 pixel alpha lung chung o mep);
+ (3) chua thu co `lam_sac` thuc trong ma (chi mo phong bang test thay anh); (4) net khung day: chua thu "an dai theo phap tuyen"; (5) Cac thu muc anh trung gian nam o
+ _log/dot_1812g/luoi_trong/{w,h,cu}; ban sao thua o crates/xuong-app/_log/dot_1812g/luoi_trong (do TOC_RA tuong doi so voi crate; khong xoa).

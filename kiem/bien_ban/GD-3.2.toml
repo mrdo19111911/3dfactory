@@ -1,0 +1,40 @@
+id = "GD-3.2"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả). File test của tôi: crates/xuong-bang/tests/kiem_gd_3_2.rs (214 dòng); dùng lại tests/chung/mod.rs của tác giả (không sửa)."
+chat_luong = "Tốt. tao_than 33, loc 68, thanh_keo 141, nhom_thanh 133, vi_tri 23 dòng; hàm dài nhất < 50 dòng; lib.rs chỉ khai báo; dùng chung NhomThanh cho bảng thân và bảng mặt; bộ đệm dùng lại giữa các khung; thanh trượt tự vẽ (nhanh hơn egui::Slider). Điểm trừ nhỏ: NhomThanh::xep là O(thanh x nhóm) mỗi khung (501 thanh/500 nhóm tốn 126 ms ở debug — ca không thực tế)."
+ly_do = """
+Kéo 'Chiều cao' bằng RawInput, vòng UI có CẬP NHẬT dữ liệu xem theo lệnh (như app thật), 4 kiểu kéo (phải, trái, vượt biên phải 3 000 điểm, vượt biên trái -3 000): luôn đúng dạng BatDauKeo, ≥ 1 DatThanh { tang: Than, ten: 'Chiều cao' }, KetThucKeo, không lệnh nào khác; mọi giá trị mới hữu hạn và trong [-1, 1]; kéo vượt biên kẹp đúng ở max/min; lệnh đầu có cu = giá trị lúc bắt đầu; sau khi thả 5 khung trống không phát thêm. Hai lần kéo liên tiếp (hai thanh) mỗi lần đúng 1 nhóm; nhấn thanh 0 rồi rê sang hàng bên cạnh rồi nhả vẫn là MỘT lần kéo của thanh 0. 8 khoảng giá trị kỳ lạ (min=max, đảo, NaN, vô cực, ±1e30, hẹp 1e-30, 0..0) x 4 giá trị hiện tại (0, NaN, vô cực, -1e38): 0 panic, mọi DatThanh phát ra hữu hạn và nằm trong [min, max] khi khoảng hợp lệ. 'Về mặc định': nhóm không lệch → nút khoá, 0 lệnh; nhóm lệch → 1 nhóm đúng số thanh lệch, moi None, cu đúng. Lọc không phân biệt hoa thường cả chữ Việt ('đầu' khớp 'Đầu to', 'đầu nhỏ', 'ĐẦU HOA'); lọc kỳ quặc (rỗng, '(', '\\\\', '*', emoji, NUL, 10 000 ký tự, İ, ß) 0 lệnh không panic; nhóm tên rỗng, tên rỗng, tên trùng ở 500 nhóm không panic.
+Thời gian 60 thanh (gia::tao_than) ở bản debug, 300 khung sau làm nóng: p50 1,944 ms (Ui trần) / 2,048 ms (trong dải trái), p99 2,83 / 3,09 ms. CẬP NHẬT (đợt 3) ĐO Ở BẢN TỐI ƯU bằng `cargo test --release -p xuong-bang --offline --test tao_than --test kiem_gd_3_2 -- --include-ignored --nocapture`: 60 thanh p50 0,162 ms / p99 0,262 ms (Ui trần), p50 0,193 / p99 0,314 ms (trong dải trái); 600 thanh p50 0,619 / 0,657 ms; test ngưỡng 2 ms của tác giả ok (0,216 ms) → NGƯỠNG ĐẠT ở bản tối ưu, kết luận giữ nguyên. (Số debug đợt trước:) Tức p50 sát ngưỡng 2 ms ngay ở bản debug; p99 và dải trái hơi trên 2 ms. CHƯA xác nhận được ở bản tối ưu (luật cấm --release); không tự nới ngưỡng và không cho trượt vì điều này. 600 thanh: p50 7,9-8,1 ms.
+"""
+lenh = [
+  "cargo test -p xuong-bang --offline --no-fail-fast   (cwd D:\\single-person-v4\\xuong; log: kiem/anh_moi/kiem_dot2/log/bang.txt)",
+  "  tests\\kiem_gd_3_2.rs    test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.82s",
+  "  tests\\tao_than.rs       test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.26s",
+  "  tests\\tao_mat.rs        test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s",
+]
+ghi_chu = """
+- Số đo thời gian (debug, RTX không liên quan — egui chạy CPU, không tessellate ở bước đo): xem [so_do].
+- Test của tác giả có 1 test #[ignore] (ngưỡng 2 ms); tôi đo lại độc lập và ghi số ở trên.
+"""
+
+[so_do]
+keo_chieu_cao = "4 kiểu kéo, đúng dạng, kẹp biên đúng"
+khoang_ky_la = "8 khoảng x 4 giá trị: 0 panic, 0 giá trị phát ra không hữu hạn"
+ms_60_thanh_p50_ui_tran_debug = 1.944
+ms_60_thanh_p50_trong_dai_debug = 2.048
+ms_60_thanh_p99_ui_tran_debug = 2.826
+ms_60_thanh_p99_trong_dai_debug = 3.093
+ms_600_thanh_p50_debug = 7.885
+nguong_ms = 2.0
+xac_nhan_o_ban_toi_uu = "đạt: p50 0,162 ms, p99 0,262 ms (Ui trần); 0,193/0,314 ms (trong dải) — release, 2026-12-11"
+ms_60_thanh_p50_ui_tran_release = 0.162
+ms_60_thanh_p99_ui_tran_release = 0.262
+ms_501_thanh_500_nhom_debug = 126.2
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-bang/src/nhom_thanh.rs:105"
+mo_ta = "Khi đang lọc, nút 'Về mặc định' của nhóm đặt lại CẢ các thanh lệch bị ẩn bởi bộ lọc (ds duyệt mọi thanh của nhóm, không áp khop_loc). Ví dụ lọc 'to' chỉ thấy 'Đầu to' nhưng bấm nút đặt lại cả 'đầu nhỏ'. Có thể đúng ý ('về mặc định của nhóm') nhưng gây bất ngờ; nên chốt rõ hoặc ghi trên nút."
+tai_hien = "cargo test -p xuong-bang --offline --test kiem_gd_3_2 ve_mac_dinh -- --nocapture → '... bấm Về mặc định của nhóm → 2 lệnh đặt lại: [... \"Đầu to\" ..., ... \"đầu nhỏ\" ...]'"

@@ -1,0 +1,73 @@
+id = "GD-7.3"
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 8 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot8/"
+chat_luong = "Giải pháp tạm khoá '@' đã thay bằng enum + lệnh có kiểu: sạch hơn, ApMau không còn xoá cài đặt."
+ly_do = "kiem_gd_7_3.rs viết lại cho interface mới, giữ ý đối kháng: đổi cách gắn = 1 lệnh DatCachGanDa = 1 bước hoàn tác, tập bẩn đúng {Da, Vai, GanDa, Ve}, Xuong/Than KHÔNG tính lại (so con trỏ Arc), đặt trùng giá trị không bước/không bẩn; DQS/CoR khớp bộ DA gọi trực tiếp (có nút gạt 0,6, ≤ 1e-5); lưu/mở khứ hồi giữ cách gắn (tệp ghi 'cach_gan'/'cor'), mở tệp vào app đang chạy → tầng Da tính lại đúng cách; ApMau (than rỗng + mẫu có tóc + mat rỗng) KHÔNG xoá cài đặt, hoàn tác áp mẫu cũng giữ; DatThanh tên '@da.cach_gan'/'@vai.mo_phong' ở 4 tầng × 3 giá trị KHÔNG còn nghĩa đặc biệt (cách gắn vẫn LBS, vải tắt); nhân vật da xấu (5 ca) không sập; khung đủ ≤ 20 ms khi CoR nền. 6/6 qua. Giá trị lạ nay bị từ chối ở mức kiểu (xem GD-4.1), khứ hồi lưu-mở-lưu trùng byte; đổi cách dồn dập khi tầng đang tính: 400 lệnh/8000 đỉnh, kết quả cuối đúng (xem GD-1.1). Chưa kiểm được: tốc độ CoR tầng thật trên người thật (dữ liệu giả)."
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_7_3",
+  "  test result: ok. 6 passed; 0 failed",
+]
+loi_chan = []
+loi_khong_chan = [
+  "Panic lbs.rs:92 khi tam giác trỏ ngoài lưới vẫn được bắt và in ra stderr (dữ liệu xấu mới gặp).",
+]
+ghi_chu = [
+  "Lỗi nhẹ vòng 1 (khoá @ chung bảng với thanh thật, bị ApMau ghi đè) đã hết.",
+]
+
+[so_do]
+kiem_gd_7_3 = "6 passed"
+
+[vong_1]
+id = "GD-7.3"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = """
+agent kiểm độc lập đợt 7 (không phải tác giả). Dữ liệu GIẢ (MayNguoiGia/MayNguoiCoDinh, KhoTocGia, KhoVaiGia, người giả VRM) — không nạp người thật. Test mới: crates/xuong-app/tests/kiem_gd_7_3.rs (6 test). Tệp: kiem/anh_moi/kiem_dot7/gd_7_3/.
+
+"""
+chat_luong = """
+Tốt. Chọn bộ gắn theo khoá, dùng lại bộ đã chuẩn bị khi cùng nhân vật + cách; lỗi dữ liệu da được bắt, không treo.
+
+"""
+ly_do = """
+ĐẠT ở tầng giả. Đổi cách gắn (LBS↔DQS↔CoR) = 1 lệnh = đúng 1 bước hoàn tác (đo ở 3 chuyển cách), tập bẩn = {Da,Vai,GanDa,Ve}, nhân vật tầng Xuong giữ nguyên Arc và kho[Than].the_he không đổi (không tính lại); đặt lại cùng cách: không thêm bước, không bẩn. DQS và CoR của app KHỚP bộ DA (GanDqs/GanCor) gọi trực tiếp trên cùng nhân vật + tư thế khuỷu 90° + nút gạt jawOpen 0,6: lệch 0e0 m (LBS 1,79e-7 m so lbs_dinh). Giá trị khoá: 0,4→LBS, 0,5→DQS, 1,49→DQS, 1,5→CoR, 2,4→CoR, 3 / −7 / 1e30 / xoá → LBS, NaN bị từ chối (dự án không đổi). Da xấu (không có da, xương 999, trọng số NaN, tam giác trỏ ngoài lưới, đỉnh ∞): 5/5 không panic ra ngoài, app tính xong mọi lần đổi cách (lỗi được ghi 0–5 dòng), không treo. Khung UI khi CoR tính nền (8 000 đỉnh, 3 lệnh đổi cách dồn dập): release khung đủ p99 0,92 ms / max 1,87 ms, phần app p99 0,001 ms, 1147 khung UI trong 397 ms, kết quả cuối đúng cách của lệnh cuối; debug p99 10,78 ms (≤ 20). Cổng GD-7.3 ĐẠT. CHƯA kiểm: 'khuỷu 120° người thật ≤ 0,5 % ảnh chuẩn' — chờ NGUON thật + ảnh duyệt; xương phụ nướng (DA-2.7) chưa nối.
+ĐÁNH GIÁ giải pháp tạm 'khoá cài đặt tầng trong DuAn::than qua DatThanh' (@da.cach_gan, @vai.mo_phong): ĐÚNG ở các ca chính — đổi cách gắn/mô phỏng là 1 lệnh = 1 bước hoàn tác, tập bẩn đúng ({Da,Vai,GanDa,Ve} / {Vai,Ve}), Than/Xuong/Toc KHÔNG tính lại, NaN/∞ bị từ chối, lưu/mở khứ hồi giữ khoá (tệp ghi "than": {"@da.cach_gan": 2.0}), mở tệp vào app đang chạy thì tầng Da tính lại đúng cách (tang_doi), bảng thanh UI không lộ khoá @. RỦI RO còn lại (đo được): (a) áp mẫu `ApMau` có `than` THAY CẢ bảng → cuốn luôn khoá @ (đang CoR, áp mẫu than rỗng → cách gắn về LBS; hoàn tác trả lại CoR) — mẫu cũ không có khoá thì đặt lại về mặc định; (b) khoá chung bảng với thanh thật: thanh có tên bắt đầu '@' không biểu diễn được và bị than_doi_xuong bỏ qua (đổi nó không làm bẩn Xuong); (c) giá trị enum mã hoá số: 0,5 → DQS, 3 / −7 / 1e30 → LBS im lặng; (d) đặt khoá bằng tầng sai (DatThanh{Than,"@da.cach_gan"}) vẫn ghi đúng khoá nhưng bẩn theo Than (kết quả vẫn đúng vì Da đọc Than); (e) tầng giả gia.rs:77 cộng mọi giá trị `than` (kể cả khoá @) vào chiều cao — chỉ ảnh hưởng cảnh giả. Tổng: chấp nhận được là giải pháp TẠM; khi nâng DuAn (GD-4.2) nên có trường riêng/enum thật.
+
+"""
+lenh = [
+  "cargo test -p xuong-app --offline --test kiem_gd_7_3 -- --test-threads=1 --nocapture",
+  "  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.03s",
+  "cargo test --release -p xuong-app --offline --test kiem_gd_7_3 -- --test-threads=1 --nocapture",
+  "  test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s",
+  "target/debug/xuong-kiem.exe cong --muc GD-7.3 → ĐẠT",
+]
+loi_chan = []
+loi_khong_chan = [
+  "Khoá @ chung bảng với thanh thật + bị ApMau ghi đè (xem ly_do) — nhẹ, chấp nhận cho giải pháp tạm; nên có trường/enum riêng khi nâng DuAn (GD-4.2).",
+  "Panic lbs.rs:92 khi tam giác trỏ ngoài lưới được bắt (in ra stderr) — dữ liệu xấu mới gặp.",
+]
+ghi_chu = [
+  "Phần 'ảnh chuẩn khuỷu 120° người thật' chờ người thật/miền NGUON — theo quy ước không tính đạt toàn phần.",
+]
+
+[vong_1.so_do]
+dqs_cor_vs_bo_da_truc_tiep = """
+0e0 m
+
+"""
+lbs_vs_loi = """
+1,79e-7 m
+
+"""
+khung_ui_release_p99 = """
+0,92 ms (≤ 20)
+
+"""
+buoc_hoan_tac_doi_cach = """
+1
+
+"""

@@ -1,0 +1,15 @@
+id = "LOI-1.7"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+lenh = ["cd D:\\single-person-v4\\xuong && cargo check -p xuong-kieu", "cd D:\\single-person-v4\\xuong && cargo test -p xuong-kieu"]
+ly_do = "Trait object-safe (có thanh_doi_xuong theo §6), 2 struct có, check qua."
+loi = []
+ghi_chu = "Không có."
+
+[so_do]
+cargo_test = "unittests: test result: ok. 65 passed; 0 failed; 1 ignored | vang_da 1 passed | vang_fk 3 passed, 1 ignored | vang_toan 1 passed | doc-tests 0"
+clippy = "EXIT 0, không cảnh báo của crate (chỉ cảnh báo manifest gốc: unused workspace dependency xuong-nguon)"
+object_safe = "may_nguoi::thu::object_safe: let mut m: Box<dyn MayHinhNguoi> = Box::new(Rong) biên dịch + chạy; MayNguoiGia cũng cài trait (gia::thu)"
+struct = "ThanhTruot, TuyChonDung (Default: ha_tay_do 0, so_xuong_moi_dinh 0) có, derive Clone/Debug/PartialEq + serde tuỳ chọn"

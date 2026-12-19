@@ -1,0 +1,24 @@
+DAI-XONG: dai "Goc nhin" theo P-E (chu 16, cua so 1280x800, dai trai 520, du lieu day du)
+Ket qua: XONG. cargo test -p xuong-bang --profile thu: 42 tep test "ok", 0 FAILED (tong 190+ test, gom 4 test moi); cargo check -p xuong-app: qua.
+
+SO DO DAI (do that, px; moi trang thai deu MOT dong, y tam 42.5, day dai y=56 o ca 4 trang thai)
+ Thanh tren: [Mo..][Luu][Hoan tac][Lam lai][Xuat GLB..][Xuat VRM..] | San sang ........ [Anh sang: Deu v][Chinh den]  (Area-like, goc phai, y tam 15.5)
+ tat het : [Truoc 528..583][Ben 591..634][Sau 642..683][Vua khung 691..784] [] Khung day 792..885 [] Hien xuong 893..993 [] Lech phap tuyen 1001..1136 [] Chia nho 1144..1225
+ Lech    : giong tat het; chu giai noi tai (528,63)..(989,91), duoi day dai (vung 3D bat dau y 56)
+ Chia    : giong tat het + [...] (Chinh chia nho) x 1233..1260, rong 28 (<= 32)
+ ca hai  : Chia + chu giai noi
+ Con trong cuoi dai: 1280-1260 = 20 px.
+
+DIFF NGAN
+ - crates/xuong-bang/src/goc_nhin.rs (129 -> 91 dong): bo nhan "Goc nhin" (hover text "Goc nhin" tren 4 nut), bo cac dong item_spacing/icon_spacing va dieu kien chu=="Vua khung", bo ham chu_giai, nut "Chinh chia nho" -> nut "..." voi widget_info(Role::Button, "Chinh chia nho") + hover "Chinh chia nho" (vi_tri van ghi "Chinh chia nho"); Anh sang / Chinh den / chu giai chuyen sang goc_nhin_noi, goi cuoi ve(). Truong tham_so thanh pub(crate).
+ - crates/xuong-bang/src/goc_nhin_noi.rs (MOI, 71 dong): ve_anh_sang = Ui con xep phai->trai dat tren tang cua dai o goc phai thanh tren cung (cao tinh tu mep tren dai tru le panel), can giua doc. Khong dung egui::Area cho phan nay vi Area can mot khung dung co nen khung dau lech cho => tests/anh_sang.rs (1 khung roi bam) truot; Ui con khong co van de do. ve_chu_giai = egui::Area o goc trai-tren vung 3D (mep duoi dai + 8 px), nen den mo alpha 130, interactable(false) (khong chan chuot), ghi vi_tri "Chu giai thang mau".
+ - crates/xuong-bang/src/lib.rs: them 1 dong `pub mod goc_nhin_noi;`.
+ - crates/xuong-bang/tests/dai_mot_dong.rs (MOI, 4 test): dai_mot_dong_ca_bon_trang_thai, anh_sang_nam_tren_thanh_tren, chu_giai_khong_chiem_dai, nut_chinh_chia_nho_giu_ten. Da chay tren ma cu: ca 4 TRUOT (Chia nho xuong dong 2 khi bat Lech; Anh sang o y=42 khong o thanh tren; khong co chu giai noi; nut Chinh chia nho rong > 32).
+ - chia_nho.rs: KHONG sua (da sao luu nhung khong doi).
+
+TEST CU DA SUA: khong sua dong nao (bo_cuc.rs, chia_nho.rs, anh_sang.rs... giu nguyen, deu qua; vung_3d_con_it_nhat_nua_cua_so van qua o nguong 50 %).
+
+LUU Y
+ - Voi chu 16, vung 3D app that = (726-56)*760/(1280*800) = 49,7 % (day dai 56 vs 30 thanh tren): van nhu canh bao (a) cua khao sat, test cu dung chu 14 nen khong thay. Neu muon >= 50 % can them ~3 px o cho khac.
+ - Anh sang noi khong co nen che: trang thai qua dai (> ~66 ky tu) co the ve chong len Anh sang (Label da truncate theo be rong thanh tren, khong bi che).
+ - Sao luu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812d/crates/xuong-bang/src/{goc_nhin,chia_nho,lib}.rs

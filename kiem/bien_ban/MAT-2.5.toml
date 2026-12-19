@@ -1,0 +1,53 @@
+id = "MAT-2.5"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+ngay = "2026-12-10"
+tieu_chi = "eyeBlink=1 ở 5 dáng thử: khe mắt ≤ 0,3 mm; mặt gốc lệch L3 < 0,05 mm (04_mat.md dòng 118). Đo trên lưới GIẢ (chưa có L3 thật)."
+
+ly_do = """
+Đạt tiêu chí trên lưới giả do người kiểm tự dựng (không dùng gia_dang.rs/gia_mi.rs của tác giả): vỏ mí chỏm cầu bán kính 15 mm, 41 cột lệch ngẫu nhiên, 12 hàng bước 6 độ; hình L3 'blink' dựng giải tích (quay rời cả hàng mí quanh tâm nhãn cầu, khe sau 0,1 mm); dáng mới = dựng lại với bán kính/khe khác + co giãn không đều theo trục cục bộ + xoay/dịch đầu.
+Thước đo riêng: khe = dây cung từng cặp bờ; xuyên = đỉnh mí này vượt qua bờ mí kia theo góc ngẩng cùng cột (trừ phần đã sẵn có ở dáng gốc); gấp hàng = đỉnh vượt đỉnh hàng kề; ngoài vùng = đỉnh có delta khác chuyen_dang (bước 1) > 1 µm dù cách mọi đỉnh cặp ≥ 8 mm (cận dưới của trắc địa).
+- Mắt to (r×1,1, khe 10,5) / nhỏ (r×0,92, khe 5,5) / rất to (r×1,25, khe 13) / rất nhỏ (r×0,7, khe 3) / khe 1 mm / khe 16 mm / tròn (sx0,85 sy1,5) / dẹt (sx1,3 sy0,7) / co giãn không đều (2 ca) / đầu xoay 25° và 60° + dịch: 12/12 ca khe sau = 0,250 mm (sau bước 1 còn hở 1,1–8,7 mm), xuyên 0, gấp hàng 0, ngoài vùng 0, không NaN, nhãn cầu không bị đâm.
+- Mặt gốc (dáng mới = dáng gốc): L3 khe 0,1 mm → lệch 0,000001 mm (< 0,05); L3 khe 0,28 mm → khép về 0,25, lệch 0,024 mm (< 0,05).
+- Mí đã đè sẵn ở dáng mới (dáng tham chiếu vô lý): ca đè 2,5 mm vẫn khép 0,25 mm, xuyên 0, gấp hàng 0,0095; hai ca đè 5 và 9,5 mm bị VuotNguong (không chặn thì cũng khép 0,25, xuyên 0, gấp ≤ 0,033).
+- Fuzz 600 dáng ngẫu nhiên (khe 1,5–13 mm, r 0,85–1,15, co giãn 0,7–1,5, xoay ≤ 26°, dịch ≤ 5 mm, L3 khe 0,1/0,28): 587 Ok, 0 vi phạm (khe ≤ 0,3, xuyên/gấp ≤ 0,05, ngoài vùng 0); 13 Err VuotNguong (xem điểm 0,9).
+- Môi (tịnh tiến, RangBuocKhep::moi, lưới 31 cột × 10 hàng): 10 dáng (khe 2–12 mm, môi dày 3 mm, rộng ×1,4, hẹp ×0,7, nghiêng 20°, xoay 40°): khe sau 0,100–0,250 mm, xuyên 0.
+- Đầu vào xấu (28 ca: rỗng, goc/moi lệch độ dài, delta ngắn, chỉ số ngoài phạm vi/u32::MAX/trùng lặp, tam giác ngoài/suy biến/rỗng, NaN/inf ở delta/goc/moi, cặp rỗng/lệch/ngoài phạm vi/trên==dưới, tâm nhãn cầu NaN/trùng đỉnh, khe NaN, lan 0/inf, hai ràng buộc cùng cặp): 0 panic; đúng Err cho lỗi kích thước/NaN.
+- Sửa nhỏ: phong_mem/xoay_mem/truot_tren_mat với biên độ/góc/tâm/trục/hướng NaN, inf, 0: không panic, kết quả hữu hạn; BeMat::moi với đỉnh NaN không panic.
+- Luật cứng: mọi file < 200 dòng (lớn nhất khep_lan.rs 191), 0 unsafe/todo!/unwrap/expect ngoài test (chỉ có unwrap_or(0)).
+"""
+
+ghi_chu = [
+  "ĐIỂM 0,9 × bán kính lan (kết luận riêng): ngưỡng KHÔNG chặn ca tiêu chí MAT-2.4 (khe 8 mm, ty 0,8, lan 8 mm → Ok, khe sau 0,1000 mm) và an toàn với tiêu chí MAT-2.5 (5 dáng thử, dời bờ ≤ ~6,5 mm). Nhưng nó là bộ dự đoán xuyên kém: quét 6000 ca ngẫu nhiên (lan 8 mm, xoay, khe 6–10 mm × ty 0,5–1,0, mí 6–17 hàng bước 3–8°): chặn 1500, trong đó chỉ 78 ca thật sự xuyên > 0,05 mm (5%), 1422 ca chặn nhầm (95%); lọt 21 ca có xuyên 0,05–0,29 mm (xuyên tới 0,29 mm khi khe 9,8 ty 0,7 hoặc khe 7,9 ty 0,9). Tất cả ca lọt/xuyên đều là mí THẤP (cao phía trên ≲ 13 mm, thường 4–8 mm, bước hàng ≤ 3,8°), tức mí ngắn hơn hoặc xấp xỉ bán kính lan — nguyên nhân là chiều cao mí so với lan, không phải tỉ lệ dời/lan. Lưới có mí cao (≥ 12 hàng, bước 4–8°, 3 mật độ × 3 hướng/ô): khe 6–10 mm × ty 0,5–1,0 × lan 8 mm xuyên 0, gấp 0 ở MỌI ô, kể cả ty = 1 khe 10 mm (dời 9,9 mm > lan); lan 12 mm cũng 0. Ô bị chặn nhầm trong quét có điều khiển: ty 1,0 từ khe 7,5; ty 0,9 từ khe 8,5; ty 0,8 từ khe 9,0; ty 0,5–0,7 không ô nào bị chặn đến khe 10. Ranh giới bị chặn: ty 0,8 khe ≥ 9 mm (100%), ty 1,0 khe ≥ 7,3 mm.",
+  "Khuyến nghị ngưỡng (nên sửa, không chặn): (a) hạ VuotNguong từ Err cứng xuống cảnh báo trong KetQuaKhep (vd cờ `doi_sat_lan`), vì 95% ca chặn là nhầm và nó không bắt được ca xuyên thật (mí thấp); hoặc (b) nếu giữ Err thì nới lên ≥ 1,0–1,25 × lan (quét có điều khiển không thấy xuyên tới dời 1,24 × lan khi mí cao), hoặc tự nới bán kính lan = max(lan, dời/0,9) thay vì báo lỗi (lan 12 mm không xuyên ở mọi ô quét); (c) kiểm xuyên thật nên dựa vào tỉ lệ cao mí / lan (chưa đo đủ để đặt số, chua_ket_luan cho ngưỡng cụ thể). Không cần sửa để qua MAT-2.5.",
+  "Tác động lên chuyen_dang_khep (lan cố định 8 mm trong RangBuocKhep::mi): trả Err khi phần hở còn lại sau bước 1 ≳ 9,25 mm (0,8 × (hở − 0,25) ≥ 7,2). Dáng ngẫu nhiên khe 1,5–13 mm: 13/600 Err (đều chặn nhầm: không chặn thì khe 0,25, xuyên 0); dáng cực đoan khe 12–30 mm: 475/600 Err, 431 chặn nhầm. Ngoài phạm vi 5 dáng thử, nhưng MAT-6.2 (Eyes big +1) và MAT-5.x nên xử lý Err (vd thử lại với lan lớn hơn) thay vì coi là lỗi.",
+  "Chưa kiểm được trên L3 thật: (1) khe của eyeBlink ở MAT mặt gốc — nếu khe ở mặt gốc > 0,3 mm thì bước khép dời nó về 0,25 và lệch L3 ≈ 0,8·(khe − 0,25) (khe 0,28 mm → 0,024 mm; khe 0,5 mm sẽ ~0,2 mm > 0,05) — PHẢI đo lại lệch khi có L3 thật, không tính trượt vì kế hoạch cho phép đo trên lưới giả; (2) hình mí L3 thật không cứng như 'quay cả hàng' (mí dày, nếp, lông mi); (3) 'Python hiện hở 2,5 / đè 2,4 mm' chưa so lại với dữ liệu thật.",
+  "Hợp đồng chuyen_dang_khep nên ghi rõ trong doc: khép áp vô điều kiện lên mọi cặp (khe > 0,25 mm đều bị kéo về 0,25). Truyền hình KHÔNG phải khép mắt (eyeLook*, eyeWide, browDown...) cùng ràng buộc mí sẽ bị đóng mắt (hình rỗng + khep ở dáng khe 10,5 mm cho Err VuotNguong; ở khe nhỏ hơn thì mắt bị khép về 0,25 mm dù hình rỗng). Chỉ truyền `khep` cho hình thật sự là khép (eyeBlink, mouthClose/Press); các hình khác truyền khep rỗng. Dáng tham chiếu `moi` được dùng làm hướng 'trên': nếu bản thân `moi` đã đè (mí vắt chéo ở dáng nghỉ) thì chỉ có thể trả khe 0,25 chứ hướng tham chiếu mất nghĩa; ca đè sâu 5–9,5 mm còn bị VuotNguong.",
+  "Hình trả về của chuyen_dang_khep mở rộng chi_so ra các đỉnh khép lan (kể cả ngoài hinh.chi_so): đã đúng thiết kế nhưng cần nhớ khi gộp nhiều hình (so khớp với MatNa/chỉ số thưa của MAT-6.x).",
+  "hinh.chi_so trùng lặp không bị từ chối (giá trị chồng nhau ở bước 1 là delta cuối cùng; không panic). Tam giác suy biến/rỗng cũng không Err (chuyen_dang đi tiếp với khung mặc định): nên cân nhắc kiểm tam giác suy biến, không chặn.",
+  "Một tác giả khác đang sửa xuong-mat-xuong: cargo check lần này vẫn Finished (chỉ cảnh báo unused_workspace_dependencies xuong-nguon, không liên quan MAT-2.5).",
+  "Mã đo độc lập: <scratch>/kiem_mat25/src/{dang,moi,nguong,nho}.rs; bản sao xuong-mat-hinh đã tắt kiem_doi để đo ca bị chặn: <scratch>/hinh_copy25 (không đụng mã gốc).",
+]
+
+lenh = [
+  "cd D:/single-person-v4/xuong && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo test -p xuong-mat-hinh --offline",
+  "cd D:/single-person-v4/xuong && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo check -p xuong-mat-xuong -p xuong-mat-khop -p xuong-mat-vung --offline",
+  "cd <scratch>/kiem_mat25 && CARGO_TARGET_DIR=D:/single-person-v4/xuong/target cargo build --release --offline  (bin: dang, moi, nguong, nho)",
+  "D:/single-person-v4/xuong/target/release/{dang.exe, dang.exe fuzz, dang.exe fuzz wide, dang.exe xau, moi.exe, nguong.exe, nguong.exe fuzz, nho.exe}",
+  "scratch = C:/Users/Ryzen/AppData/Local/Temp/claude/s/365154307367/scratchpad",
+]
+
+[so_do]
+test_xuong_mat_hinh = "test result: ok. 43 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 7.70s"
+check_cac_crate_mat_khac = "xuong-mat-xuong, xuong-mat-khop, xuong-mat-vung: Finished dev profile (chỉ cảnh báo workspace)"
+khe_sau_12_dang_thu = "0,250 mm ở 12/12 (sau bước 1 còn hở 1,1–8,7 mm); xuyên 0; gấp hàng 0; ngoài vùng 0"
+mat_goc_lech_L3 = "0,000001 mm (L3 khe 0,1 mm); 0,024 mm (L3 khe 0,28 mm); tiêu chí < 0,05"
+fuzz_600_dang_ngau_nhien = "587 Ok / 0 vi phạm; 13 Err VuotNguong (cả 13 chặn nhầm: không chặn thì khe 0,25 xuyên 0)"
+moi_10_dang = "khe sau 0,100–0,250 mm, xuyên 0"
+dau_vao_xau_28_ca = "0 panic"
+nguong_0_9_quet_6000 = "chặn 1500 (đúng 78, nhầm 1422); lọt 21 ca xuyên 0,05–0,29 mm, đều mí thấp"
+nguong_0_9_mat_2_4 = "khe 8 mm ty 0,8 lan 8 mm: Ok, khe sau 0,1000 mm (qua)"
+nguong_bien_bi_chan = "ty 0,8: khe ≥ 9,0 mm (8,5: 9/114 ca); ty 1,0: khe ≥ 7,3 mm; ty ≤ 0,7: không ô nào đến khe 10 mm"
+quet_co_dieu_khien_mi_cao = "khe 6–10 × ty 0,5–1,0 × lan 8 mm, 3 mật độ × 3 hướng: xuyên 0, gấp 0 mọi ô (cả dời 9,9 mm > lan)"
+luat_cung = "file lớn nhất 191 dòng (khep_lan.rs); 0 unsafe/todo!/unwrap/expect ngoài test"

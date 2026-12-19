@@ -1,0 +1,34 @@
+id = "NGUON-2.4"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả), vòng 1"
+pham_vi = "xuong/crates/xuong-nguon/src/doc_bo_xuong.rs (201 dòng) + doc_bo_xuong_vang.rs."
+lenh = [
+  "python: đọc _mo_ta của xuong/vang/nguon/bx_ky_vong.npz (nguồn sinh) và bx_nhan_vat.npz (đếm ô da)",
+  "XUONG_VANG_BAT_BUOC=1 SP4_GOC=D:\\single-person-v4 cargo test -p xuong-nguon -- --nocapture",
+  "cargo clippy -p xuong-nguon --all-targets -- -D warnings",
+]
+ly_do = "Đạt. Golden bx_ky_vong.npz do Python sinh (`python xuong/vang_py/sinh_nguon_khung.py --ca bx`, tep_nguon gồm bo_xuong/_kieu_tep.py, gia.py, tu_ncm.py…), không phải từ Rust — test so thật. Test vang_bx_doc_bo_xuong: 24/24 khoá đạt (17 nhân vật + 7 chuyển động) + assert meta chuyển động bằng nhau; đỉnh, nghi, dai, tinh_tien lệch 0; ra.cd.xoay lệch max 2,584e-8 (rms 6,46e-9), ra.cd.hinh.phinh 2,372e-8 — dưới ngưỡng 1e-6; tên, cha, lop, ten_vrm (vrm_ten/nguon/xuong), da CSR, delta hình bằng tuyệt đối. Da (N,K) = (300,4): 420 ô ≠ 0 gồm 12 ô −5,55e-17 → giữ 408 ô w > 0, khớp golden Python. Lỗi: thiếu file → LoiNguon::Npz; số xương sai → SaiCo (test). Chữ ký nap_nhan_vat / nap_chuyen_dong khớp nguon_interface.md; clippy sạch."
+loi = []
+de_nghi_khong_chan = [
+  "dinh/tam/tinh_tien/xoay dùng as_chunks — độ dài không chia hết bị cắt im lặng (xoay/tinh_tien đã có so_co nên an toàn; dinh, tam thì không, chỉ nhờ nv.kiem() bắt một phần).",
+  "Tiêu chí ghi 'bỏ ô 0'; code bỏ ô w ≤ 0 (cả 12 ô âm −5,55e-17) — đã thống nhất với golden Python, nên sửa câu tiêu chí cho khớp.",
+  "Golden có 30 khoá ra.*; test này so 24 (+meta), phần còn lại (ra.fk.*) do doi_truc_vang so — ghi nhận.",
+  "File 201 dòng: vượt mức mềm 200 của CLAUDE.md, dưới trần 300 của dự án.",
+]
+ghi_chu = """
+- Lỗi build/clippy gặp trong lúc kiểm nằm ở file agent khác (thanh.rs:185), không tính.
+- JSON 'meta' chuyển động được chuyển thành chuỗi qua serde_json Value::to_string; số trong đó đi qua bộ phân tích serde_json mặc định (xem NGUON-2.3, lệch ≤ 1 ULP có thể đổi chữ số in ra) — test so bằng Value nên không lộ; bật float_roundtrip (sửa của 2.3) cũng che luôn chỗ này.
+"""
+
+[so_do]
+khoa_dat = "24/24"
+xoay_lech_max = 2.584e-8
+xoay_rms = 6.463e-9
+hinh_phinh_lech_max = 2.372e-8
+da_o_giu = 408
+da_o_khac_0 = 420
+da_o_am = 12
+clippy_ma_thoat = 0
+dong = { doc_bo_xuong = 201, doc_bo_xuong_vang = 89 }

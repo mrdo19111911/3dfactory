@@ -1,0 +1,10 @@
+# Khối XUAT-3.9 tạm gỡ 2026-12-15 vì chờ phép người dùng chạy test xuong-vrm;
+# thêm lại nguyên văn vào cuối xuat.toml khi được phép, rồi đo bằng do_cong.py
+
+[[cong]]
+id = "XUAT-3.9"
+ten = "vrm_ao_toc_bieu_cam"
+mo_ta = "VRM áo+tóc+biểu cảm: bảng tu_arkit (17 preset + 52 custom, bind theo tên) và .vrm qua BoXuatVrm + kiem-vrm 0 lỗi, có preset blink/aa/happy"
+# chưa đo, đo lại khi có phép chạy test xuong-vrm
+lenh = ["cargo", "test", "--offline", "-p", "xuong-vrm", "--test", "vrm_ao_toc_bieu_cam"]
+doc = "ma_thoat"

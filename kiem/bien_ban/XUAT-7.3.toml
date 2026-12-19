@@ -1,0 +1,119 @@
+id = "XUAT-7.3"
+ket_luan = "dat"
+vong = 3
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 3 (không phải tác giả, không phải người kiểm vòng 1-2)"
+chat_luong = "HUONG_DAN.md 172 dòng, đủ 5 việc, lệnh PowerShell; chạy thật từng lệnh không cần GPU đều đúng như viết (trừ vài câu nêu ở lỗi không chặn). Cổng đạt do hết dấu [CHỜ MIỀN ...] (miền GD đã xong lệnh xuat). Còn 1 dòng [CHỜ NGƯỜI DÙNG: duyệt 12 ảnh chuẩn] không bị cổng đếm, đúng thực tế."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc <ID>",
+  "target/debug/xuong.exe luong luong/nguoi_khung.toml --ra <scratchpad>/kiem_v9/a1_nguoi ; kiem-vrm.exe <vrm>",
+  "PowerShell: chép từng lệnh HUONG_DAN.md (exe debug) ra scratchpad/kiem_v9/hd: luong --ra, --bien dong_tac=ngoi k=4, thanh sai, --kiem, xuat glb/vrm/web (cả ghi đè), kiem-vrm, python kiem\\thu_vrm\\chay.py, xuong-kiem co, python kiem\\cong_tong.py --khung",
+]
+ly_do = "Cổng san_pham_XUAT-7.3 = 0 ĐẠT. Đã chạy bằng exe debug (release cũ 12-10 không có lệnh xuat; hướng dẫn nói rõ phải build lại ở Việc 1 bước 1): luong --ra mới (rc 0), dong_tac=ngoi k=4 (rc 0), thanh sai -> rc 2 đúng như hướng dẫn, --kiem rc 0, xuat glb gia (23668 B), ghi đè -> rc 2 'tệp đã có' đúng như hướng dẫn, xuat --clip di_bo --k 8, xuat vrm (kèm cảnh báo CHO_NGUOI_DUNG), xuat web, kiem-vrm trên .vrm 0 lỗi, thu_vrm DO so_loi=0, xuong-kiem co, cong_tong --khung rc 0. Không chạy lệnh cargo build --release và test cargo ở Việc 3.2 (ràng buộc), cũng không mở cửa sổ xuong-app/xuong-xem theo hướng dẫn."
+loi_chan = [
+]
+loi_khong_chan = [
+  "HUONG_DAN.md Việc 5.1 nói kiem-vrm kiểm 'VRM hoặc GLB, 0 lỗi mới đạt': GLB thường (nguoi_gia.glb) cho 1 lỗi META_THIEU_VRM, rc 1. Nên sửa: kiem-vrm chỉ cho .vrm.",
+  "HUONG_DAN.md Việc 4 cuối: 'Kiểm tệp vừa ra bằng kiem-vrm' gồm cả tệp web: nguoi_gia_web.glb cho 1 lỗi META_THIEU_VRM, rc 1. Nên ghi: chỉ kiểm tệp .vrm.",
+  "Hướng dẫn mặc định exe ở target\\release (build lại ở Việc 1 bước 1): người dùng chạy đúng thứ tự thì được; chép lệnh Việc 3 khi chưa build sẽ báo xuat không có trong exe release cũ.",
+  "xuong-app --help ghi '[tệp.glb]' nhưng hướng dẫn nói app chưa mở được GLB: đúng với code (ung_dung.rs:146-148 ghi 'chưa mở được GLB'), cách dùng của xuong-app (ung_dung_chay.rs:25) gây hiểu nhầm, thuộc miền GD.",
+  "Cổng chỉ đếm [CHỜ MIỀN ...] (không đếm [CHỜ NGƯỜI DÙNG ...]); chấp nhận được. Khối lệnh rỗng/chú thích vẫn qua như vòng 2.",
+]
+ghi_chu = [
+  "Tác giả báo sửa HUONG_DAN.md (172 dòng) và VAI_TRO_CLI_CU.md: đã đối chiếu, lệnh/cờ khớp --help của xuong.exe debug.",
+]
+
+[so_do]
+cong_XUAT_7_3 = "ĐẠT (DO 0)"
+so_dong_HUONG_DAN = "172 (≤ 200)"
+lenh_khong_GPU_da_chay = "xuong luong x3, xuat x5, kiem-vrm x3, thu_vrm, co, cong_tong --khung"
+lenh_sai_hoac_thieu_ra = "0 lệnh lỗi; 2 câu mô tả sai về kiem-vrm (GLB/web)"
+
+[vong2]
+# ===== VÒNG 2 (giữ nguyên, chuyển vào bảng vong2) =====
+id = "XUAT-7.3"
+ket_luan = "truot"
+vong = 2
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 2 (không phải tác giả, không phải người kiểm vòng 1)"
+chat_luong = "Hướng dẫn 141 dòng, tiếng Việt có dấu, dễ hiểu; mọi lệnh viết cho PowerShell ($env:...), tên crate/cờ đều có thật. Cổng đã siết: mỗi Việc phải có khối ```powershell + ≥ 3 dòng chữ. Còn lỏng ở chỗ khối lệnh rỗng/không phải lệnh vẫn qua, và dấu chờ viết thường hoặc ngoặc tròn không bị đếm."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien <miền> --muc <ID>  (7 mục: XUAT-7.1..7.4, KIEM-3.1, KIEM-4.2, KIEM-4.1)",
+  "python -I kiem/cong_tong.py --khung ; python phat_hanh/dong_goi.py --tu-kiem",
+  "python phat_hanh/dong_goi.py --thu-sach --ra phat_hanh/ra/kiem2_015856   (chạy khô, thư mục MỚI; mã thoát 1 vì còn 2 chờ miền GD)",
+  "cargo tree --offline --prefix none -e normal --target x86_64-pc-windows-msvc -p xuong-cli|xuong-xem|xuong-kiem|xuong-kiem-vrm|xuong-app (chỉ đọc)",
+  "python scratchpad/kiem_v7_pha.py ; kiem_v7_tsv.py ; kiem_v7_e2e.py  (ca phá trên bản sao kiem/*.py trong scratchpad/kiem_v7/)",
+  "xuong.exe luong luong/nguoi_khung.toml --bien 'thanh=Breast big=1' --kiem ; kiem-vrm.exe <vrm> ; xuong-kiem.exe co crates/xuong-xuat ; python kiem/thu_vrm/chay.py",
+]
+ly_do = "Cổng san_pham_XUAT-7.3 = 6 (ngưỡng ≤ 0): 6 chỗ [CHỜ MIỀN ...] phân biệt (GD 4: bản phát hành đầu, lệnh xuat glb, xuất web, dựng người không Python; TOC 1: cổng cuối; XEM 1: biến chụp tất định). TRƯỢT đúng thực trạng (kết luận theo tiêu chí: ≤ 200 dòng, đủ 5 việc làm được — còn chờ miền khác). Đã chạy thử từng lệnh không cần GPU/giao diện trong PowerShell: xuong.exe --help, xuong.exe luong luong\\nguoi_khung.toml --bien 'thanh=Breast big=1' --kiem (hợp lệ, 2 bước nguoi → anh), xuong-app.exe --help, kiem-vrm.exe <vrm> (0 lỗi, thoát 0) và file không có (thoát 2), xuong-kiem.exe co/cong, python kiem\\thu_vrm\\chay.py (DO thu_vrm_so_loi=0), python kiem\\cong_tong.py --khung. Tên crate cargo (xuong-cli, xuong-kiem, xuong-kiem-vrm, xuong-app, xuong-xem, xuong-xuat, xuong-vrm, xuong-xuat-web) và test (bo_glb, ghi_tep_vrm) đều có thật; không chạy lệnh cargo build/test theo ràng buộc. Cờ --cua-so của luong có trong --help. Biến XUONG_XEM_GOC/CO/GIAY/DT/AN_BANG chưa có trong xuong-xem.exe release (12-10): đúng như dòng chờ miền XEM. Phần khung của miền Xuất + Kiểm thử: ĐÃ KIỂM ĐẠT, còn chờ GD/XEM/TOC."
+loi_chan = [
+  "Còn 6 chỗ [CHỜ MIỀN ...] (GD ×4, TOC, XEM) trong HUONG_DAN.md; hết chờ thì cập nhật hướng dẫn, đạt khi cổng = 0.",
+]
+loi_khong_chan = [
+  "phu_san_pham.py:69-81: khối ```powershell rỗng/chỉ dòng trắng/chỉ chú thích vẫn tính là 1 khối (ca H1-H3), chuỗi vô nghĩa cũng qua (H6): nên đòi ≥ 1 dòng lệnh không phải chú thích trong khối.",
+  "phu_san_pham.py:82: regex [CHỜ MIỀN ...] phân biệt hoa/thường và cần ngoặc vuông: '[chờ miền GD]' hay '(CHỜ MIỀN GD: ...)' không bị đếm (H4, H5); chấp nhận được vì hướng dẫn tự viết đúng mẫu, nhưng có thể thêm re.I.",
+  "HUONG_DAN.md:71: dòng chờ miền lồng dấu ` trong dấu ` (markdown hiển thị lệch); nhẹ.",
+  "HUONG_DAN.md:26,44,48...: <tệp.glb>/<thư mục viewer> là chỗ điền; trong PowerShell dấu < là toán tử, chép nguyên sẽ báo lỗi: đã nói rõ là chỗ điền ở ví dụ, nhưng nên ghi một câu 'thay <...> bằng đường dẫn thật'.",
+  "HUONG_DAN.md:106: ..\\cau_hinh\\chay_an_toan.py chỉ có trong cây dự án, không có trong gói zip: đã ghi 'chỉ máy làm việc'.",
+]
+ghi_chu = [
+  "Vòng 1 nêu hướng dẫn sai cú pháp bash (XUAT_B_RA=..., XUONG_XEM_CHUP=...), thiếu -p xuong-app/xuong-xem, đường dẫn D: cứng: ĐÃ SỬA hết (dùng $env:, đủ -p, nói rõ 2 cách dùng a/b).",
+  "Vòng 1 nêu cổng không đo nội dung từng việc (5 tiêu đề trống qua): ĐÃ BẮT (khối lệnh + ≥ 3 dòng chữ); còn khối rỗng qua (nhẹ).",
+  "vòng 2b: đã siết thêm (khối powershell phải có lệnh thật, dấu chờ không phân biệt hoa/thường và ngoặc tròn), kiểm lại 2026-12-12: HUONG_DAN.md 141 dòng ≤ 200; cổng đo 6 chỗ chờ, đếm tay đúng 6 chỗ \"[CHỜ MIỀN ...]\" (dòng 9, 33, 54, 71, 91, 120; hai chữ \"chờ miền\" ở dòng 129, 133 không nằm trong ngoặc nên không bị đếm nhầm); cổng vẫn TRƯỢT đúng. Bản sao đã bỏ hết chỗ chờ -> đạt; ca phá \"[chờ miền ...]\" thường, \"(CHỜ MIỀN ...)\", khối powershell chỉ chú thích, 211 dòng đều trượt.",
+]
+
+[vong2.so_do]
+so_dong = "141 (≤ 200)"
+so_viec = "5/5, mỗi việc có khối ```powershell + chữ"
+cho_mien_con = "6 (GD 4, TOC 1, XEM 1)"
+ca_pha_H0_hop_le = "DO 0 (đúng)"
+ca_pha_H1_H2_H3_khoi_lenh_rong_trong_chu_thich = "QUA MẶT (DO 0) — nhẹ"
+ca_pha_H4_H5_cho_mien_viet_thuong_ngoac_tron = "QUA MẶT (DO 0) — chấp nhận được"
+lenh_thu_ok = "xuong --help, luong --kiem, xuong-app --help, kiem-vrm (2 ca), thu_vrm/chay.py, xuong-kiem co/cong, cong_tong --khung"
+phan_khung_xuat_kiem_thu = "đạt"
+cong_7_1_7_2_7_3_7_4 = "7.1 TRƯỢT (3); 7.2 TRƯỢT (1: chưa có zip); 7.3 TRƯỢT (6 chỗ chờ miền: GD 4, TOC 1, XEM 1); 7.4 ĐẠT (0)"
+kich_co_ma = "file lớn nhất kiem/*.py + phat_hanh/*.py = 157 dòng (cong_tong.py, phu_cong.py, phu_san_pham.py); hàm dài nhất 40 dòng (cong_tong.main); HUONG_DAN.md 141 dòng"
+
+[vong1]
+# ===== VÒNG 1 (giữ nguyên, chuyển vào bảng vong1) =====
+id = "XUAT-7.3"
+ket_luan = "truot"
+vong = 1
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["xuong/HUONG_DAN.md (88 dòng)", "xuong/kiem/phu_san_pham.py (hàm huong_dan, dòng 86-97)"]
+chat_luong = "Văn bản tiếng Việt có dấu, dễ hiểu, chia 5 việc rõ, có bảng sự cố; mọi chỗ chưa làm được đều đánh dấu CHỜ MIỀN thay vì giả vờ xong. Phần lớn lệnh chạy được thật (xem so_do). Yếu: vài lệnh viết theo cú pháp bash trong khi cả hướng dẫn dùng đường dẫn Windows, lệnh build ở Việc 1 thiếu hai crate dùng ngay sau đó, và đường dẫn D: cứng không đúng khi giải nén zip."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien xuat --muc XUAT-7.3",
+  "python -I kiem/phu_cong.py huong-dan   (kiểm HUONG_DAN_XUAT.md, 84 dòng)",
+  "target/release/xuong.exe --help ; xuong.exe luong luong/nguoi_khung.toml --bien 'thanh=Breast big=1' --kiem ; xuong-app.exe --help",
+  "target/debug/kiem-vrm.exe kiem/thu_vrm/ra/nguoi_k8.vrm ; kiem-vrm.exe --json nguoi_gia.vrm ; kiem-vrm.exe nonexist.vrm",
+  "python kiem/thu_vrm/chay.py ; xuong-kiem.exe bien-ban --gon ; xuong-kiem.exe co crates/xuong-xuat ; python -I kiem/cong_tong.py --khung",
+  "đối chiếu tên crate/bin trong crates/*/Cargo.toml, XUAT_B_RA trong crates/xuong-xuat/tests/bo_glb.rs:52, ghi_tep_vrm.rs",
+  "scratchpad/kiem_v6_pha.py ca I và J (hướng dẫn còn CHỜ MIỀN; hướng dẫn chỉ 5 tiêu đề)",
+]
+ly_do = "Tiêu chí: ≤ 200 dòng, làm được 5 việc. Cổng đo san_pham_XUAT-7.3 = 7 điều thiếu (ngưỡng ≤ 0): 7 chỗ [CHỜ MIỀN ...] phân biệt còn trong file (GD: bản phát hành, nút/lệnh dựng người không Python, lệnh xuat glb, lệnh xuất web; XEM: biến chụp tất định; TOC: cổng cuối). TRƯỢT là đúng thực trạng. Số đo: 88 dòng (≤ 200 đạt), 5/5 mục Việc 1-5. Ca phá: hướng dẫn thêm một chỗ CHỜ MIỀN thì cổng bắt (DO 1); NHƯNG hướng dẫn chỉ gồm 5 tiêu đề trống không có nội dung vẫn cho DO = 0 (ca J): cổng không đo nội dung từng việc. Chạy thử từng lệnh (không GUI): có thật và đúng tên: xuong.exe luong ... --kiem (hợp lệ, 2 bước nguoi → anh), xuong.exe xem, xuong-app.exe --gia/--nguon/<glb> (--help in đúng cách dùng, thoát 0), kiem-vrm <tep> [--json] (nguoi_k8.vrm: 0 lỗi, 0 cảnh báo, thoát 0; nonexist: thoát 2; đúng mô tả), python kiem/thu_vrm/chay.py (DO thu_vrm_so_loi=0), xuong-kiem cong/co/bien-ban --gon (đúng), python kiem/cong_tong.py --khung (thoát 0), các crate xuong-cli/xuong-kiem/xuong-kiem-vrm/xuong-xuat/xuong-vrm/xuong-xuat-web và test bo_glb, ghi_tep_vrm đều tồn tại; XUAT_B_RA ghi <ca>_dac.glb đúng như nói. Sai/lệch: xem loi_khong_chan. Số liệu khớp HUONG_DAN_XUAT.md (54 xương, K=8, 1,7468 m, +z, VRM 4 xương, lệch 2,59 mm, lưới A/nút T): không mâu thuẫn. Chưa chạy được: xuong-xem.exe (cần GPU/cửa sổ), blender_nhap.py (cần Blender), cargo build/test (cấm), xuong xem (đẩy lên trang xem)."
+
+loi_chan = ["Còn 7 chỗ [CHỜ MIỀN ...] (GD, XEM, TOC) trong HUONG_DAN.md; chờ các miền đó xong rồi cập nhật hướng dẫn, đạt khi cổng = 0."]
+loi_khong_chan = [
+  "HUONG_DAN.md:30 và :38: XUONG_XEM_CHUP=... và XUAT_B_RA=ra_glb cargo test là cú pháp bash; trên PowerShell báo lỗi term not recognized (đã thử). Nên ghi $env:XUAT_B_RA='ra_glb' (PowerShell) hoặc set trong cmd.",
+  "HUONG_DAN.md:15: cargo build --release -p xuong-cli -p xuong-kiem -p xuong-kiem-vrm không build xuong-app và xuong-xem nhưng Việc 1-2 dùng xuong-app.exe, xuong-xem.exe ngay sau đó; cần thêm -p xuong-app -p xuong-xem.",
+  "HUONG_DAN.md:8 ghi cứng D:/single-person-v4/xuong và :26 dùng ../viewer; trong bản zip phát hành không có viewer/ và thư mục là nơi giải nén; cần ghi cách dùng cho cách (a) tách khỏi cách (b).",
+  "Hướng dẫn Việc 2.4 liệt kê biến XUONG_XEM_* nhưng xuong-xem.exe release (12-10) chưa có các biến đó (đã đánh dấu CHỜ MIỀN XEM; ổn).",
+  "phu_san_pham.py:86-97: cổng chỉ đếm tiêu đề Việc và CHỜ MIỀN; không kiểm có lệnh/bước thật trong mỗi việc.",
+  "Cổng chỉ bắt CHỜ MIỀN; các CHỜ NGƯỜI DÙNG (HUONG_DAN.md:50, :70) không bị tính: chấp nhận được nhưng nên ghi.",
+]
+ghi_chu = [
+  "Tác giả khai 7.3 TRƯỢT có chủ ý (chờ GD/XEM/TOC): đúng, cổng ra 7 điều thiếu.",
+]
+
+[vong1.so_do]
+cong_XUAT_7_3 = "TRƯỢT, san_pham_XUAT-7.3 = 7 (ngưỡng ≤ 0)"
+so_dong = "88 (≤ 200)"
+so_muc_viec = "5/5"
+cho_mien_con = "7 chỗ CHỜ MIỀN phân biệt (GD, XEM, TOC)"
+ca_pha_I_them_CHO_MIEN = "bắt (DO 1)"
+ca_pha_J_5_tieu_de_trong = "ĐẠT NHẦM (DO 0)"
+lenh_thu_ok = "xuong luong --kiem; xuong-app --help; kiem-vrm (3 ca); thu_vrm/chay.py (so_loi 0); xuong-kiem cong/co/bien-ban; cong_tong --khung"
+lenh_sai_cu_phap = "XUAT_B_RA=ra_glb cargo test (dòng 38) và XUONG_XEM_CHUP=... (dòng 30) trên PowerShell"
+phu_cong_huong_dan_xuat = "DO dong_huong_dan=84; Blender 7 bước, Unity 8, Unreal 8: đạt"

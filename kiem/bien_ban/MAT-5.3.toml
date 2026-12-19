@@ -1,0 +1,51 @@
+id = "MAT-5.3"
+vong = 1
+ket_qua = "dat"
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-10"
+ket_luan_goc = "dat"
+ket_luan_mi_nhin_xuong = "dat_co_ghi_chu_dinh_nghia_tam_quay"
+tieu_chi = "Theo 04_mat.md dòng MAT-5.3: 8 eyeLook*: góc đúng +-0,5 độ (lên 25, xuống 30, ngang 35); mí trên theo nhìn xuống >= 40 % góc; cộng luật chung, đối xứng L/R, rò <= 0,05 mm, tất định, chất lượng code."
+
+ly_do = """
+KẾT LUẬN: ĐẠT (kèm một ghi chú về định nghĩa tâm quay cho tỉ lệ mí). Đo trên bản chép workspace bằng mã riêng kiem_dot6/b (cmd_b.rs: góc theo vector đỉnh trước/sau quanh tâm khớp joint_eye.{B}_head, góc trục theo khớp head->tail trên dáng đã trộn). Test mat_that của tác giả: 1 passed (bản chép), cùng số.
+
+(1) GÓC NHÃN CẦU (w = 1; góc lớn nhất trên mọi đỉnh lưới mắt = cầu + mống). Lên 25,001 độ (trục khớp 24,902), xuống 30,000 (29,881), ra 35,000 (35,000), vào 35,000 (35,000): cả hai bên. Sai số so mục tiêu <= 0,001 độ theo đỉnh, <= 0,12 độ theo trục khớp, trong +-0,5. Theo hệ số w = 0,25 / 0,5 / 0,75: tỉ lệ đúng (lên 6,250 / 12,500 / 18,750; xuống 7,500 / 15,000 / 22,500; ra/vào 8,750 / 17,500 / 26,250). Chuyển động là QUAY CỨNG quanh tâm khớp: lệch bán kính tới tâm <= 0,00018 mm, dời tâm <= 0,00012 mm ở mọi núm. (Trục khớp ra 24,902 / 29,881 thay vì 25 / 30 vì đầu/đuôi khớp là tổ hợp đỉnh nên nhiễm biến dạng da nhỏ; đỉnh nhãn cầu đúng tuyệt đối.) Co giãn đầu x0,8 / x1,25: góc không đổi (thấy cùng bảng).
+
+(2) MÍ TRÊN THEO NHÌN XUỐNG >= 40 % (khớp bảng lái mi.rs, theo[0] = 0,6). Đo góc nâng quanh tâm quay thật (khớp joint_eye head) của 5 đỉnh da gần 5 khớp viền mí trên (joint_lid.T head, tail, .001, .002, .003) với EyeLookDown 1: [9,5; 42,9; 59,7; 12,9; 1,5] % góc nhãn cầu (2 bên giống nhau, độc lập w: 0,25..1 cùng số). Đỉnh giữa viền (.001_tail) 59,7 % (và 42,9 % kế bên) >= 40; hai khoé 9,5 và 1,5 % (khoé hầu như đứng yên, đúng). Tác giả báo 71,8 % ở đỉnh .001_tail: tôi tái lập ĐÚNG 71,8 % khi đo quanh tâm = trọng tâm đỉnh mảnh cầu (tam_mat) — nhưng tâm đó lệch tâm khớp 2,547 mm ở Antonia (cầu có giác mạc lồi), còn nhãn cầu quay quanh KHỚP; quanh khớp là 59,7 %. Cả hai đều >= 40 % -> ĐẠT; nhưng con số 71,8 % trong test bị thổi phồng bởi tâm đo (đề nghị đổi test sang tâm khớp). Mí dưới theo nhìn xuống: [35,1; 59,2; 53,0; 9,5] %. Nhìn lên: mí trên [4,8; 43,0; 59,7; 12,9; 1,5] %, dưới [17,6; 29,6; 26,5; 4,8] %. Nhìn ngang (ra/vào): mí đứng yên (0,0 %), theo thiết kế (theo[4] = 0). Chú thích: kế hoạch chỉ đòi >= 40 % cho mí trên khi nhìn xuống; ở 3 trong 5 đỉnh viền dưới 40 % (đỉnh giữa >= 40); diễn giải 'mí trên' = đỉnh giữa viền (như tác giả), nên ĐẠT.
+
+(3) ĐỐI XỨNG, RÒ, TẤT ĐỊNH, THỜI GIAN. Gương băm riêng: 36 030 / 36 030 đỉnh có cặp. 4 cặp núm nhìn L/R: p95 0,0000, max 0,0002 mm (ngưỡng 0,1 / 0,3); rò (đỉnh xa > 40 mm cả hai tâm mắt) 0,00012 mm (<= 0,05). Không có hình sửa (nhan_cau 0 hình sửa; 3 xương: goc + L + R). Hai lần dựng bit-giống nhau; dựng NhanCau 55 ms (gồm bảng bán kính 91 x 24 tia), trộn cả 14 núm mắt 0,89 ms / khung.
+
+(4) Đầu vào xấu (thử cả hai vùng qua catch_unwind): NaN, Inf, khớp rỗng, thiếu nhóm/tam giác mắt, chỉ số vượt biên, mọi đỉnh trùng 0, không đỉnh: Err, không panic. nen_goc ngắn: Ok (không dùng).
+
+(5) Luật chung: nhan_cau*.rs không có chỉ số đỉnh riêng nhân vật, không chữ 'antonia' trong mã chạy (chỉ chú thích); góc 25 / 30 / 35 là hằng của KẾ HOẠCH (GOC_LEN / GOC_XUONG / GOC_NGANG), hợp lệ. Tâm quay lấy từ khớp rigify theo tên (joint_eye hoặc joint_mat), có phương án thay. Bảng bán kính ngoài lấy max theo phương vị (bảo thủ), dựng bằng tia từ tâm; co giãn đầu x0,8 / x1,25 chạy được, góc và tỉ lệ mí 59,7 % không đổi.
+
+(6) chat_luong: ĐẠT. wc -l: nhan_cau.rs 114, nhan_cau_hinh.rs 140, tests/mat_that.rs 128; hàm dài nhất 45 (tim_mat); 0 unsafe / todo! / unwrap / expect ở mã sản xuất (nhan_cau.rs 2 unwrap trong mod thu cfg(test)). Lib test: nhan_cau::thu::quay_dung_goc_va_doi_xung, dung_tren_dau_gia ok.
+"""
+
+diem_chan = []
+
+diem_nen_sua = [
+  "Test mat_that đo tỉ lệ mí trên quanh tâm = trọng tâm đỉnh mảnh cầu (tam_mat), lệch tâm khớp 2,547 mm: cho 71,8 % thay vì 59,7 % quanh tâm quay thật. Nên đổi sang tâm khớp (cùng tâm quay của xương).",
+  "Chỉ mí ở đỉnh giữa viền theo nhìn xuống >= 40 %; 3/5 đỉnh viền dưới 40 % (khoé, phần ngoài). Kế hoạch nên nói rõ 'mí trên' = đỉnh nào (hoặc trung bình diện tích).",
+  "Góc trục khớp ra 24,902 / 29,881 (đỉnh đúng 25,001 / 30,000): nếu app dùng trục khớp làm hướng nhìn (MAT-8.1), sai 0,1 độ; chấp nhận được.",
+]
+
+diem_cho_nguoi_dung = [
+  "Xác nhận định nghĩa 'mí trên theo nhìn xuống >= 40 %' = đỉnh giữa viền mí trên quanh tâm khớp mắt (59,7 %), không phải trung bình cả viền (25 %).",
+]
+
+lenh = [
+  "cd scratchpad/kiem_dot6/ws && CARGO_TARGET_DIR=../tgt_b XUONG_VANG_BAT_BUOC=1 cargo test -p xuong-mat-vung --offline --release --test mat_that -- --nocapture ; --lib",
+  "cd scratchpad/kiem_dot6/b && ../tgt_b2/release/kb.exe nhin ; kb.exe tong ; kb.exe xau ; SC=0.8|1.25 kb.exe nhin",
+]
+
+[so_do]
+goc_nhan_cau = "lên 25,001 / xuống 30,000 / ra 35,000 / vào 35,000 độ (đỉnh); trục khớp 24,902 / 29,881 / 35,000 / 35,000"
+tuyen_tinh_theo_w = "chính xác theo w 0,25 / 0,5 / 0,75"
+quay_cung = "lệch bán kính <= 0,00018 mm, dời tâm <= 0,00012 mm"
+mi_tren_nhin_xuong = "59,7 % quanh tâm khớp (đỉnh .001_tail); 71,8 % quanh tâm cầu (số tác giả); viền [9,5; 42,9; 59,7; 12,9; 1,5]"
+doi_xung_ro = "p95 0,0000 max 0,0002 mm; rò 0,00012 mm"
+thoi_gian = "dựng NhanCau 55 ms; trộn 14 núm mắt 0,89 ms/khung"
+chat_luong = "file lớn nhất 140 dòng; hàm dài nhất 45; 0 unsafe/todo/unwrap/expect ở mã sản xuất"

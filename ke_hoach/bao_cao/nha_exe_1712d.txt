@@ -1,0 +1,32 @@
+DUNG xuong-app 1712d: bat dau 12:28:21, xong 12:32:39 ngay 2026-12-17 (4m18s). Chep luc 12:32:48
+Tep: target/release/xuong-app-1712d.exe
+Kich thuoc: 22018048 byte
+SHA-256: 29270f783e804f60fde740dc20276dd48b08ae5c2daa29d9e550816f8ababef8
+Tep .rs doi so voi 1712c (sao luu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/ghep_1712d/):
+ - crates/xuong-app/src/ghep/do_lot.rs
+ - crates/xuong-app/src/ghep/do_lot_glb.rs
+ - crates/xuong-app/src/ghep/go_bo.rs
+ - crates/xuong-app/src/ghep/mac_san_glb.rs
+ - crates/xuong-app/src/ghep/mat_mi.rs
+ - crates/xuong-app/src/ghep/may_san_glb.rs
+ - crates/xuong-app/src/ghep/mod.rs
+ - crates/xuong-app/src/ghep/nguon_glb.rs
+ - crates/xuong-app/src/ghep/tu_the_gan.rs
+ - crates/xuong-app/src/ghep/vai_that.rs
+ - crates/xuong-app/src/gia_ghep.rs
+ - crates/xuong-app/src/kieu_ghep.rs
+ - crates/xuong-app/src/ung_dung_ao_song.rs
+ - crates/xuong-app/src/ung_dung_ghep.rs
+ - crates/xuong-app/src/ung_dung_mo.rs
+ - crates/xuong-app/src/ung_dung_toc_song.rs
+ - crates/xuong-app/tests/ao_dung_yen.rs
+ - crates/xuong-app/tests/ao_lang_do.rs
+ - crates/xuong-app/tests/glb_than_tep.rs
+ - crates/xuong-app/tests/toc_doi_do.rs
+ - crates/xuong-toc/src/toc_khung.rs
+ - crates/xuong-vai/src/ao_nhanh.rs
+ - crates/xuong-vai/src/lang_yen.rs
+ - crates/xuong-vai/src/lib.rs
+ - crates/xuong-vai/src/rong_nhanh.rs
+ - crates/xuong-vai/tests/ao_nhanh_dat_lai.rs
+Khong co tep .rs nao moi hon exe (find -newer: 0 tep).

@@ -1,0 +1,9 @@
+Bản GIAO: target/release/xuong-app-1812d.exe (đã có; dựng release 4 ph 12 s, 0 cảnh báo, 0 lỗi; log _log/dot_1812d/thu_an2/build.log).
+Thử ẩn 2 lần chạy (kb_1, kb_2), ảnh ở _log/dot_1812d/thu_an2/, mọi ảnh đã mặc Bộ công sở.
+a ĐẠT   Có tóc trắng ngay ở giây 2, 4, 6 (a_2s/a_4s/a_6s.png; ba ảnh cùng 455 điểm trắng vùng đầu, a_2s xem trực tiếp có tóc).
+b ĐẠT   Xem trước 5 mm/15°: "sẽ tách 15.519 tam giác"; trung vị 7.555 điểm tô trên váy/giày = (255,160,0): cam, không còn vàng (b_xem_truoc.png). Mảng đen/đỏ lẫn trong vùng tô VẪN còn (z-fighting/lưới mặc ở dưới).
+c ĐẠT   `keo Cạnh dài hơn 2`, `keo Lệch hơn 5`, `bam Đóng tách` đều chạy được, không báo lỗi. 2 mm/5°: "sẽ tách 55.290 tam giác" (c_2_5.png).
+        (Lỗi "không thấy… đang có: []" chỉ do lỗi kịch bản của tôi: gọi keo sau khi đã đóng popup; không phải lỗi app.)
+d ĐẠT   5 mm/15°, bấm Tách: "đã tách: 65.614 → 448.103 tam giác" (d_sau_tach.png), không đổi so với lượt trước.
+e KHÔNG THỬ ĐƯỢC  Cả e_truoc.png và e_vua_khung.png đều không vẽ vòng tròn điều hướng ở góc (đường chụp ẩn không có/không vẽ) nên không so được to/lệch. Khung hình hai ảnh y hệt nhau (nhân vật đã vừa khung).
+f ĐẠT   Xuất GLB sau tách: "Sẵn sàng · Đã xuất: tach_glb.glb (66,8 MB, tách: 107.226 → 489.759 tam giác (tệp nặng))" đủ số, không bị cắt, dùng chữ "tách:" (f_xuat.png). Tệp: _log/dot_1812d/thu_an2/xuat/tach_glb.glb.

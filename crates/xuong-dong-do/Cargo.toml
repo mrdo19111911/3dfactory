@@ -1,0 +1,14 @@
+[package]
+name = "xuong-dong-do"
+version.workspace = true
+edition.workspace = true
+description = "Đo chuyển động (miền DONG): trượt, chìm, lặp kín, gia tốc, đối xứng, giới hạn, sai số IK, trọng tâm, báo cáo, SVG"
+
+[dependencies]
+xuong-kieu.workspace = true
+glam.workspace = true
+xuong-dong = { path = "../xuong-dong" }
+
+[dev-dependencies]
+xuong-vang.workspace = true
+xuong-npz.workspace = true

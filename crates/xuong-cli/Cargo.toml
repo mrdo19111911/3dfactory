@@ -1,0 +1,25 @@
+[package]
+name = "xuong-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "xuong"
+path = "src/main.rs"
+
+[dependencies]
+xuong-loi.workspace = true
+xuong-tien-trinh.workspace = true
+xuong-luong.workspace = true
+serde_json.workspace = true
+# GD-9.1/9.2: `xuong xuat` + `khung_rs.nguoi` dùng chung đường ghép của app; `xuong kiem` gọi thẳng xuong-kiem.
+xuong-app = { path = "../xuong-app" }
+xuong-kieu.workspace = true
+xuong-phu = { path = "../xuong-phu" }
+xuong-kiem = { path = "../xuong-kiem" }
+
+[dev-dependencies]
+# Test GD-9.x: đọc lại GLB bằng crate `gltf` (đã có trong khoá), kiểm VRM, so với đọc của xuong-glb.
+gltf = "1.4.1"
+xuong-glb = { path = "../xuong-glb" }
+xuong-kiem-vrm = { path = "../xuong-kiem-vrm" }

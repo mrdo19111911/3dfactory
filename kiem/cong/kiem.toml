@@ -1,0 +1,145 @@
+# Cổng miền KIỂM (KIEM-*; KIEM-4.1). Chạy: `xuong-kiem cong --mien kiem` (cwd = xuong/). Định dạng: crates/xuong-kiem/src/doc_toml.rs.
+# Mục "bỏ"/ĐÃ GỘP không có cổng: KIEM-1.1 (→NGUON-1.1/1.2), KIEM-1.3 (→LOI-3.1), KIEM-2.1 (→LOI-3.2).
+# CHƯA KIỂM (KHÔNG viết cổng luôn-đạt):
+#  - KIEM-4.2 (cổng toàn dự án, đợt 5): cổng TRƯỢT cho tới khi đủ cổng cuối miền *-99.1 (LOI/DA/DONG/MAT/TOC/XEM);
+#    "11 miền ≤15 phút, in bảng, mục xong 100% ĐẠT" CHƯA KIỂM tự động.
+#  - KIEM-1.6 phần chụp thật: 2 lần chụp cùng GLB ≤0,1% px lệch, PSNR ≥40 dB, ≤10 s/ảnh cần xuong-xem chạy thật; cổng chỉ kiểm phần so ảnh.
+#  - KIEM-3.1: ảnh chuẩn XUAT chưa tồn tại (cần xuong-xem + người dùng duyệt); cổng đếm ảnh và TRƯỢT cho tới khi có (đúng thực trạng).
+#  - KIEM-1.8: "quét xuong/crates ≤2 s" đo ở bản dev; `xuong-kiem co` trên 7 crate chạy tay mỗi lượt kiểm.
+
+[[cong]]
+id = "KIEM-1.2"
+mo_ta = "khung xuong-kiem: dữ liệu giả dựng được, TOML giả parse đúng, bin không tham số in trợ giúp + mã 2"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem", "--test", "khung"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "KIEM-1.4"
+mo_ta = "báo đáp án cũ: sửa 1 byte nguồn → đúng ca bị ảnh hưởng; không đổi → 0 ca"
+# KIEM-4.2: tầng nhanh: đo 9.9 s (dat) < 10 s; 3 lần, trung vị (12.2, 9.9, 9.9); đo sạch 2026-12-14g sau opt-level 3 (0-0 tiến trình cargo/rustc, CPU nền <= 25% theo bộ đếm hiệu năng; WMI do_cong ghi 14-99%, nhiễu)
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem", "--lib", "--", "dap_an::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "KIEM-1.5"
+mo_ta = "xuong-anh: PNG/BMP/PPM khứ hồi từng byte, so_anh (0%/1px/1%), mipmap, tệp hỏng → Err"
+# KIEM-4.2: về tầng nhanh 2026-12-14: số đo SẠCH lớn nhất 9.3 s < 10 s (do_lai_2026-12-13.json); số 10-25 s cũ là số bẩn lúc máy bận
+lenh = ["cargo", "test", "--offline", "-p", "xuong-anh"]
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "KIEM-1.6"
+mo_ta = "so ảnh chụp (chup.rs: so_thu_muc, ngưỡng 0,1%/PSNR); phần CHỤP THẬT qua xuong-xem chưa kiểm ở đây"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem", "--lib", "--", "chup::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "KIEM-1.7"
+ten = "tep"
+mo_ta = "đo hiệu năng: thống kê trung vị/p90, mốc 1,2×, JSON, đọc TOML bài đo"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem", "--test", "do_hn"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "KIEM-1.7"
+ten = "lib"
+mo_ta = "đo hiệu năng: test đơn vị trong do_hn.rs"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem", "--lib", "--", "do_hn::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "KIEM-1.8"
+ten = "ca"
+mo_ta = "kiểm cỡ file/hàm: 6 file giả đúng, ca khó, lib.rs chỉ khai báo"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem", "--test", "co_file"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "KIEM-1.8"
+ten = "giay"
+mo_ta = "quét thật xuong/crates ≤2 s (release)"
+# KIEM-4.2: tầng nhanh: đo 3.1 s (dat) < 10 s; 3 lần, trung vị (3.2, 3.1, 3.1); đo sạch 2026-12-14g sau opt-level 3 (0-0 tiến trình cargo/rustc, CPU nền <= 25% theo bộ đếm hiệu năng; WMI do_cong ghi 12-62%, nhiễu)
+lenh = ["python", "-I", "kiem/do/lay_do.py", "xuong-kiem", "co_file", "quet_that_xuong_crates", "quet_giay", "quet_giay"]
+doc = "DO quet_giay"
+toi_da = 2
+
+[[cong]]
+id = "KIEM-1.9"
+ten = "cong"
+mo_ta = "chạy cổng: 4 cổng giả 3 đạt 1 trượt, hết giờ → LoiChay, JSON, lọc"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem", "--test", "cong"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "KIEM-1.9"
+ten = "env_ten"
+mo_ta = "ô env ({goc}) và ô ten (khoá duy nhất (id, ten)); đọc 5 file cổng thật"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem", "--test", "env_ten"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "KIEM-1.10"
+ten = "that"
+mo_ta = "biên bản + bin: tổng hợp xong/đang/chưa trên dữ liệu thật"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem", "--test", "bien_ban_that"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "KIEM-1.10"
+ten = "lib"
+mo_ta = "test đơn vị bien_ban/doi_chieu/lenh"
+lenh = ["cargo", "test", "--offline", "-p", "xuong-kiem", "--lib", "--", "bien_ban::", "doi_chieu::", "lenh::"]
+doc = "ma_thoat"
+
+[[cong]]
+id = "KIEM-2.2"
+mo_ta = "golden XUAT: sinh_xuat.py chạy lại vào %TEMP% trùng GLB từng byte + mảng npz, tổng ≤200 MB, sinh ≤300 s (11 ca)"
+# KIEM-4.2: tầng nhanh: đo 9.3 s (dat) < 10 s; 3 lần, trung vị (10.5, 9.3, 9.2); đo sạch 2026-12-14g sau opt-level 3 (0-0 tiến trình cargo/rustc, CPU nền <= 25% theo bộ đếm hiệu năng; WMI do_cong ghi 8-46%, nhiễu)
+lenh = ["python", "-I", "kiem/phu_cong.py", "golden-xuat"]
+doc = "DO giay_sinh"
+toi_da = 300
+qua_gio_giay = 900
+
+[[cong]]
+id = "KIEM-3.1"
+mo_ta = "ảnh chuẩn XUAT: kiem/anh_chuan/kiem phải có ≥12 ảnh (4 ca × 3 góc) + DUYET.toml (người dùng duyệt, sha256 khớp). đã duyệt 2026-12-12 (người dùng xác nhận qua điều phối): 12 ảnh = gia, dung_nghi, di_bo_0_5s, mat_cuoi × 3 góc (truoc, ben, sau); cổng đếm ảnh PNG khớp sha256 trong DUYET.toml"
+lenh = ["python", "-I", "kiem/phu_cong.py", "anh-chuan"]
+doc = "DO so_anh_chuan"
+toi_thieu = 12
+
+[[cong]]
+id = "KIEM-3.2"
+mo_ta = "mốc hiệu năng XUAT: xuong-kiem do kiem/do/xuat.toml (glb/vrm/web; trượt khi trung vị >1,2× mốc trong moc.json)"
+lenh = ["cargo", "run", "--offline", "-q", "-p", "xuong-kiem", "--", "do", "kiem/do/xuat.toml"]
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "KIEM-4.1"
+mo_ta = "mọi mục XUAT/KIEM của 07_xuat_kiem.md (trừ bỏ/đã gộp/đợt sau) có ≥1 cổng"
+lenh = ["python", "-I", "kiem/phu_cong.py", "phu-id"]
+doc = "DO so_id_thieu_cong"
+toi_da = 0
+
+[[cong]]
+id = "KIEM-5.1"
+mo_ta = "kiem/QUY_TRINH.md ≤80 dòng + bien_ban/_mau.toml + biên bản thử XUAT-1.2"
+lenh = ["python", "-I", "kiem/phu_cong.py", "quy-trinh"]
+doc = "DO dong_quy_trinh"
+toi_da = 80
+
+[[cong]]
+id = "KIEM-4.2"
+mo_ta = "cổng toàn dự án: mọi miền có cổng cuối *-99.1 (LOI,DA,DONG,MAT,TOC,XEM); thiếu = TRƯỢT. CHỜ MIỀN TOC: TOC-99.1 (phu_cong.py san-pham KIEM-4.2); cổng tổng đầy đủ chạy bằng kiem/cong_tong.py"
+lenh = ["python", "-I", "kiem/phu_cong.py", "san-pham", "KIEM-4.2"]
+doc = "DO san_pham_KIEM-4.2"
+toi_da = 0
+
+[[cong]]
+id = "KIEM-4.2"
+ten = "khung_tong"
+mo_ta = "khung cổng tổng dựng được: kiem/cong_tong.py --khung đọc được mọi kiem/cong/*.toml + biên bản + checklist (0 lỗi đọc). KHÔNG thay cổng san-pham ở trên: mục chỉ xong khi cả hai đạt và `cong_tong.py` chạy đầy đủ đạt ≤15 phút"
+lenh = ["python", "-I", "kiem/cong_tong.py", "--khung"]
+doc = "DO tong_khung_loi"
+toi_da = 0

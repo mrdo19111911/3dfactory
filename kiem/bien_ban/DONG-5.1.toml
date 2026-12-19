@@ -1,0 +1,114 @@
+id = "DONG-5.1"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = [
+  "cargo test -p xuong-dong-tron --test noi_suy -- --nocapture",
+  "cargo test -p xuong-dong-tron --test khung",
+  "cargo test -p xuong-dong-tron --test kiem_5_1 -- --nocapture --test-threads=1   (test rieng cua agent kiem)",
+  "cargo test -p xuong-dong-tron --test noi_suy --test khung --test kiem_5_1   (chay lai cuoi, 14:30, sau khi gia.rs cua DONG-0.3 doi luc 14:29:59)",
+  "wc -l + ls --time-style cho src/, tests/ cua xuong-dong-tron; doc noi_suy.rs, tests/noi_suy.rs, kieu.rs, lib.rs, xuong-kieu toan::slerp_ngan, chuyen_dong.rs",
+]
+
+[so_do]
+test_tac_gia = "8/8 qua (noi_suy) + 2/2 (khung)"
+test_kiem = "6/6 qua (kiem_5_1)"
+khung_nguyen_bang_tung_bit = true          # 40 khung x 7 xuong, q trai dau xen ke, lap va khong lap (xoay, tinh_tien, hinh)
+lech_slerp_f64_so_giai_tich_rad = 7.87e-16  # slerp_ban_cau vs a*exp(t*log(a^-1 * s*b)), goc 179.9/180.1 do/khung + ngau nhien
+lech_lay_mau_f32_so_giai_tich_rad = 8.94e-8
+lech_tinh_tien_giua_khung_m = 5.16e-8
+q_chuan_f64_toi_da = 3.33e-16               # 20000 cap: ngau nhien, gan trung trai dau, gan 180, dung 180 (a.b = 0)
+q_chuan_f32_toi_da = 5.96e-8
+khu_hoi_30_60_30 = "bang tung bit (assert_eq ChuyenDong) cho lap F=40, khong lap F=40, lap F=7, khong lap F=2"
+khu_hoi_24_30_24_rad = "lap 1.162, khong lap 1.093 (du lieu ngau nhien moi khung, khong muot - chi ghi nhan, khong bat buoc)"
+doi_30_25 = "lap: F 31->26, thoi luong 1.033333->1.040000 s (+0.65%, da ghi trong doc); khong lap: F 31->26, 1.000000->1.000000 s, giu khung dau/cuoi"
+moi_noi_lap_rad = "eps=1e-3: 9.32e-2; 1e-5: 9.32e-4; 1e-7: 9.31e-6 (tuyen tinh theo eps -> lien tuc)"
+thoi_luong = "lap 40/30, khong lap 39/30 (sai < 1e-12); 30->60 giu nguyen thoi luong"
+ca_bien = "F=0/1/2 x lap/khong x giay {-5,-0,0,1e-300,0.5,1e9,1e300,NaN,+-inf} x doi_fps {0,-1,NaN,1e-6,1,120}, cd.fps=0: khong panic, ket qua huu han"
+slerp_f32_bang_slerp_ngan = "bang tung bit"
+dong_noi_suy_rs = 168
+dong_tests_noi_suy_rs = 185
+ham_dai_nhat = "mau_tai_vi_tri ~29 dong"
+
+ly_do = "Dat moi tieu chuan: khung nguyen tra y nguyen tung bit; |q|-1 f64 3.3e-16, f32 6e-8; 30->60->30 bang tung bit ca lap va khong lap (du lieu rieng cua kiem, q trai dau xen ke, goc gan 180); slerp chon ban cau ngan, khop slerp giai tich 7.9e-16 rad (f64), 8.9e-8 rad (f32); khong panic voi F=0/1, giay am/NaN/inf/vuot cuoi; giu ten/lap/meta/ten kenh hinh; slerp_ban_cau_f32 goi thang toan::slerp_ngan. File 168 dong, ham < 30 dong. Quy uoc thoi luong (lap F/fps, khong lap (F-1)/fps) nhat quan voi doc cua ChuyenDong.lap trong loi va voi cach doi_fps chon buoc (lap: vong kin; khong lap: giu dau/cuoi)."
+
+ghi_chu = """
+Lan chay dau test kiem_5_1 co 2 ca do: do thuoc do goc cua chinh agent kiem dung 2*acos(|a.b|) (f32 acos gan 1 sai ~4.5e-4 rad).
+Doi sang 4*atan2(|a-s b|,|a+s b|) thi het; khong phai loi cua muc.
+
+Khong dung git nen khong chung minh duoc 'khong sua file ngoai'. Theo mtime: noi_suy.rs 14:26:51, tests/noi_suy.rs 14:26:52;
+lib.rs/kieu.rs/Cargo.toml van 14:14:50 (khung DONG-0.2). src/gia.rs + tests/gia.rs doi 14:29:59 la cua DONG-0.3 (doc dau file), khong tinh cho 5.1.
+
+Luu y (khong lam truot):
+1. KIEN_TRUC #14: duong lay mau tinh f64 bang slerp_ban_cau rieng (KIEN_TRUC #6 bat f64 ben trong, toan::slerp_ngan chi co f32),
+   nen co 2 ban slerp (f64 o day, f32 o loi). Neu loi them slerp f64 thi nen gop.
+2. HoatAnh::dai_giay cua loi luon tra F/fps; noi_suy::thoi_luong tra (F-1)/fps cho clip khong lap. DONG-5.5 (dong thoi gian) va XEM
+   phai dung noi_suy::thoi_luong cho ChuyenDong, khong tu tinh F/fps.
+3. doi_fps clip lap khi F*fps'/fps khong nguyen thi thoi luong lech <= 1/2 khung moi (co ghi doc). Muc dung dong bo pha (5.2) nen
+   tinh pha theo thoi_luong cua clip sau khi doi, khong theo clip goc.
+4. Loop clip voi giay >= ~6e306 (giay*fps tran thanh inf): rem_euclid(inf) = NaN -> q NaN (khong panic). Bien cuc doan, chi ghi nhan.
+5. doi_fps khong gioi han fps' (fps' rat lon -> cap phat rat lon). Noi goi (giao dien, dong thoi gian) nen kep fps'.
+6. meta tinh theo so khung khong tu quy doi (da ghi doc) - DONG-5.5/nhap nen luu moc theo giay.
+7. NGUONG_KHUNG = 1e-9 khung (loi doi_hoat dung 1e-4): khac nhau nhung deu hop ly; 5.5 cat/toc do nen giu giay o f64 de khu hoi bang bit.
+"""
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong-tron --test noi_suy -- --nocapture
+warning: unused workspace dependency `xuong-nguon`
+  --> Cargo.toml:20:1
+warning: workspace (manifest) generated 1 warning
+   Compiling xuong-dong v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-dong)
+   Compiling xuong-dong-ik v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-dong-ik)
+   Compiling xuong-dong-do v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-dong-do)
+   Compiling xuong-dong-tron v0.1.0 (D:\\single-person-v4\\xuong\\crates\\xuong-dong-tron)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.66s
+     Running tests\\noi_suy.rs (target\\debug\\build\\xuong-dong-tron/4af55f970fe24030\\out\\noi_suy-4af55f970fe24030.exe)
+running 8 tests
+test dau_mut_t0_t1 ... ok
+test slerp_q_va_tru_q_di_duong_ngan ... ok
+test clip_mot_khung_va_rong_khong_panic ... ok
+test quan_vong_va_kep ... ok
+test giu_ten_meta_lap_hinh ... ok
+khứ hồi lap=true: lệch tối đa 0e0
+test khung_nguyen_bang_tung_bit ... ok
+khứ hồi lap=false: lệch tối đa 0e0
+test khu_hoi_30_60_30 ... ok
+|q|−1: f64 tối đa 3.3306690738754696e-16, f32 sau ép tối đa 5.9604645e-8
+test chuan_quaternion ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo test -p xuong-dong-tron --test khung
+     Running tests\\khung.rs (target\\debug\\build\\xuong-dong-tron/113cdc5ee4761995\\out\\khung-113cdc5ee4761995.exe)
+running 2 tests
+test dong_thoi_gian_chay ... ok
+test noi_suy_tron_lop_chay ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo test -p xuong-dong-tron --test kiem_5_1 -- --nocapture --test-threads=1
+running 6 tests
+test ca_bien_khong_panic ... ok
+test chuan_q_f64_va_f32 ... |q|-1: f64 3.3306690738754696e-16, f32 5.9604645e-8
+ok
+test fps_le_ghi_nhan ... 24→30→24 lap=true: F 48→60→48, thời lượng 2→2, lệch góc tối đa 1.1620 rad
+30→25 lap=true: F 31→26, thời lượng 1.033333→1.040000
+24→30→24 lap=false: F 48→60→48, thời lượng 1.9583333333333333→1.9666666666666666, lệch góc tối đa 1.0928 rad
+30→25 lap=false: F 31→26, thời lượng 1.000000→1.000000
+ok
+test khu_hoi_30_60_30_bit ... 30→60→30 lap=true F=40: F60=80 lệch 0e0
+30→60→30 lap=false F=40: F60=79 lệch 0e0
+30→60→30 lap=true F=7: F60=14 lệch 0e0
+30→60→30 lap=false F=2: F60=3 lệch 0e0
+ok
+test khung_nguyen_bit_va_giua_khung_so_giai_tich ... lap=true: góc lệch so giải tích f64 7.874956775073054e-16 rad, f32 8.939394743111417e-8 rad, tịnh tiến 5.1619136e-8 m
+lap=false: góc lệch so giải tích f64 7.874956775073054e-16 rad, f32 8.939394743111417e-8 rad, tịnh tiến 5.1619136e-8 m
+ok
+test moi_noi_clip_lap_lien_tuc_va_thoi_luong ... mối nối ε=1e-3: góc 9.319700078209833e-2 rad
+mối nối ε=1e-5: góc 9.319806692045023e-4 rad
+mối nối ε=1e-7: góc 9.311824890115391e-6 rad
+ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+$ cargo test -p xuong-dong-tron --test noi_suy --test khung --test kiem_5_1   (chay lai cuoi)
+     Running tests\\khung.rs ...    test result: ok. 2 passed; 0 failed
+     Running tests\\kiem_5_1.rs ... test result: ok. 6 passed; 0 failed
+     Running tests\\noi_suy.rs ...  test result: ok. 8 passed; 0 failed
+"""

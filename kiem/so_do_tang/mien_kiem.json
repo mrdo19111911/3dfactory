@@ -1,0 +1,192 @@
+[
+  {
+    "id": "KIEM-1.2",
+    "ten": "",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.6575455,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-1.4",
+    "ten": "",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 12.6379504,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-1.5",
+    "ten": "",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 12.9378413,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-1.6",
+    "ten": "",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 6.238466,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-1.7",
+    "ten": "tep",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 2.698839,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-1.7",
+    "ten": "lib",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.3965545,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-1.8",
+    "ten": "ca",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 3.1083738,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-1.8",
+    "ten": "giay",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": 0.317,
+    "nguong": "quet_giay ≤ 2",
+    "giay": 35.4400767,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-1.9",
+    "ten": "cong",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.7188259000000001,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-1.9",
+    "ten": "env_ten",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.5364608,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-1.10",
+    "ten": "that",
+    "mien": "kiem",
+    "trang_thai": "truot",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 1.0217963,
+    "ghi_chu": "mã thoát 101"
+  },
+  {
+    "id": "KIEM-1.10",
+    "ten": "lib",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 0.3761351,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-2.2",
+    "ten": "",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": 12.7,
+    "nguong": "giay_sinh ≤ 300",
+    "giay": 14.3163502,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-3.1",
+    "ten": "",
+    "mien": "kiem",
+    "trang_thai": "truot",
+    "do_duoc": 0.0,
+    "nguong": "12 ≤ so_anh_chuan",
+    "giay": 0.5110748,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-3.2",
+    "ten": "",
+    "mien": "kiem",
+    "trang_thai": "truot",
+    "do_duoc": null,
+    "nguong": "mã thoát 0",
+    "giay": 555.8164506,
+    "ghi_chu": "mã thoát 1"
+  },
+  {
+    "id": "KIEM-4.1",
+    "ten": "",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "so_id_thieu_cong ≤ 0",
+    "giay": 0.1697412,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-5.1",
+    "ten": "",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": 50.0,
+    "nguong": "dong_quy_trinh ≤ 80",
+    "giay": 0.1698789,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-4.2",
+    "ten": "",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "san_pham_KIEM-4.2 ≤ 0",
+    "giay": 0.1893748,
+    "ghi_chu": ""
+  },
+  {
+    "id": "KIEM-4.2",
+    "ten": "khung_tong",
+    "mien": "kiem",
+    "trang_thai": "dat",
+    "do_duoc": 0.0,
+    "nguong": "tong_khung_loi ≤ 0",
+    "giay": 0.5337149,
+    "ghi_chu": ""
+  }
+]

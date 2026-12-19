@@ -1,0 +1,24 @@
+id = "DA-4.1"
+vong = 1
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập DA-4 (không phải tác giả)"
+ket_luan_chi_tiet = '''ĐẠT tiêu chí (`02_da.md`: "RBF nội suy đúng mẫu ≤ 1e-9; kích không đổi khi chỉ vặn"). Tự chạy, không tin số tác giả.
+(1) RBF đúng mẫu: test `kich_rbf::rbf_noi_suy_dung_mau` đo 1,40e-15 (≤ 1e-9; n = 1, 3, 8, 17, 31 tâm); Cholesky tự viết lệch 8,9e-16; tâm trùng và quá TOI_DA_TAM báo lỗi (không panic).
+(2) Kích không đổi khi chỉ vặn: `kich_khong_doi_khi_chi_van` đo 1,06e-7 rad (≤ 1e-5) trên gập 0–150° × vặn −170…179°; `tach_lac_van_dung` lắc không đổi khi nhân phải xoay quanh trục xương.
+(3) THỬ PHÁ (test của người kiểm `kiem_da_4_ngoai_mau::pha_thu_rbf_va_kich`, chỉ đọc API): đổi 1 hệ số RBF thêm 1e-3 → lệch mẫu nhảy từ 3,3e-16 lên 1,0e-3 (bị bắt); dời 1 tâm mẫu 0,01 → lệch 3,0e-3 (bị bắt); vặn cẳng tay 60° → kích đổi 5,5e-8 (không đổi); thêm lắc 5° → kích đổi 0,0873 rad (đổi đúng). Oracle của tác giả nhạy.
+(4) File theo tiêu chí: Cargo.toml, lib.rs, kieu.rs, gia.rs (dữ liệu giả), kich.rs, rbf.rs + tests/kich_rbf.rs có đủ; test tác giả chạy lại: kich_rbf 4/4, sinh_gia 3/3 passed.
+Cách làm so với kế hoạch: đúng chữ (kích = góc lắc, RBF nội suy). Hạn chế đã biết nhưng KHÔNG thuộc tiêu chí: RBF Gauss thuần không đa thức ⇒ ngoại suy/xen giữa góc mẫu chỉ là "mượt về 0" chứ không đảm bảo đúng (xem biên bản DA-4.2 bảng ngoài mẫu); SO_SANH_HINH_SUA.md đã ghi lựa chọn này.'''
+tong_ket = '''cargo test -p xuong-hinh-sua --release (kich_rbf 4/4, sinh_gia 3/3, pha_thu 1/1 passed; test nặng --ignored chạy ở DA-4.2). cargo clippy -p xuong-hinh-sua --release --all-targets: 0 lỗi; 4 cảnh báo ở lib (src: dich.rs kiểu phức tạp, phong.rs vòng chỉ số + hàm 8 tham số, rbf.rs so sánh float phủ định) và vài cảnh báo test.'''
+lenh = [
+  "cargo test -p xuong-hinh-sua",
+  "cargo test -p xuong-hinh-sua --release --test kich_rbf --test sinh_gia --test kiem_da_4_ngoai_mau -- --nocapture",
+  "cargo clippy -p xuong-hinh-sua --release --all-targets",
+]
+chat_luong_so_lieu = '''Dòng mỗi file src: ap 68, cham 49, dich 177, gia 74, guong 56, kich 60, kieu 107, lib 19, nuong 53, phong 125, rbf 107, sinh 104, ung_vien 33 — không file nào > 300. Quét hàm bằng đếm ngoặc: không hàm nào > 60 dòng (≤ 100 đạt). lib.rs chỉ `pub mod` / `pub use`. Vòng nóng: `ap::cong_sau_lbs` và `Rbf::trong_so` dùng mảng ngăn xếp [f64; 32], không cấp phát. Cấp phát chỉ ở lúc dựng (rbf::dung, sinh) và nướng (nuong). Clippy: 0 lỗi, 4 cảnh báo lib (nên dọn, không chặn).'''
+loi_chan = []
+loi_nen_sua_khong_chan = [
+  "Cảnh báo clippy lib: dich.rs:119 kiểu trả về phức tạp (nên đặt struct), phong.rs:100 hàm 8 tham số, phong.rs:33 vòng chỉ số, rbf.rs:14 so sánh float phủ định.",
+  "RBF Gauss không đa thức: xem DA-4.2 (xen giữa góc mẫu không đảm bảo); cân nhắc thêm số hạng tuyến tính nếu muốn nội suy tốt hơn.",
+]

@@ -1,0 +1,29 @@
+REVIEW 3 — LƯỢT SỬA "CHẶNG A" (kho gói / đèn / tóc / đồ) — 2026-12-17
+Chỉ đọc mã, so với bản sao lưu goi_a_sua/. Không chạy cargo.
+
+KHÔNG CÓ LỖI NẶNG, KHÔNG CÓ LỖI VỪA.
+
+1. Cờ `vang` (crates/xuong-goi/src/kho.rs:129-140, 148, 173) — đã lần từng chuyển trạng thái, ĐÚNG LUẬT:
+   - có → vắng 1 nhịp → có lại, dấu giống: xet() xoá cờ (148) và return, không thay đổi. Dấu khác: đọc lại → Sua (hoặc NghiHong nếu hỏng, giữ bản tốt, báo ở nhịp sau). Đúng.
+   - có → vắng 2 nhịp: nhịp 1 đặt vang, nhịp 2 vào `mat` → khoi_phuc: có bản nhúng → Sua (bản nhúng), không → Mat. Đúng.
+   - NghiHong rồi vắng 2 nhịp: lỗi không báo (tệp đã mất), bản tốt từ đĩa được thay bằng bản nhúng / Mat. Hợp lý. NghiHong, vắng 1 nhịp, có lại cùng dấu → báo Loi một lần (chậm thêm một nhịp). DaBao rồi vắng → không báo lại.
+   - Chỉ có trên đĩa, hỏng lúc mở (DaBao, không vào dang_dung) rồi bị xoá: khoi_phuc thoát sớm (178), không sự kiện, mục `dia` được dọn. Đúng.
+   - `<goc>/<loai>` hay cả `<goc>` mất: read_dir lỗi → co_tep rỗng → cùng luật 2 nhịp; có lại trong 1 nhịp cùng dấu → không gì xảy ra. Đúng.
+   - Gói mới xuất hiện rồi mất ngay: Them → (vắng) → Mat sau 2 nhịp; nếu xuất hiện đã hỏng thì không bao giờ vào dang_dung, mục dia được dọn, không báo. Đúng.
+   - Rò bộ nhớ: `dia` gỡ sau 2 nhịp vắng, `ten_sai` dựng lại mỗi nhịp, `dang_dung` gỡ ở khoi_phuc. Không rò. Không có đường báo lỗi hai lần cho cùng một dấu tệp.
+2. doc_toml / kiem_ten dời sang xuong-goi (lib.rs:77-101): nội dung doc_toml giữ nguyên từng chữ → đèn/màu/đồ không đổi; kiem_ten thêm chặn ký tự điều khiển (đúng yêu cầu). Gói tóc: grep "goi.toml lỗi" và "ngoài khoảng 1..40" toàn crates → không còn chỗ nào so chuỗi cũ. tim_goc(Option<&Path>): chỉ hai nơi gọi (ung_dung_chay.rs:94, tests/kho.rs:187-197), đều khớp; chuỗi rỗng lọc bằng `.filter(|v| !v.is_empty())` (ung_dung_chay.rs:93, 99). Đúng.
+3. anh_sang.rs:91-93: hộp chọn (xuong-bang/src/goc_nhin.rs:82-90) chọn theo MÃ (`AnhSang(ma.clone())`), chữ đang chọn tra theo mã → hai chiều nhất quán; dòng có hậu tố trả đúng mã. Chỉ `lay_anh_sang` (dùng trong test) khoá theo tên, nay đã khác nhau.
+4. goi/mod.rs:88-89: mọi ThayDoi vẫn qua ghi_loi trước khi xét trả về → lỗi vẫn vào nhật ký. Mọi đường đổi dữ liệu trong kho (đọc tốt, khoi_phuc) đều phát Them/Sua/Mat; Loi đi một mình không bao giờ kèm đổi dữ liệu → không bỏ sót lần áp nào.
+5. bo_do.rs:89-112 / toc.rs:56-69: so tập món đang mặc có mặt trong danh sách trước/sau đúng cả khi mặc nhiều món và khi danh sách rỗng (tập rỗng = tập rỗng → không bẩn). Không khoá lồng: khoá ghi chỉ bọc so + gán; tóc đã dời danh_muc_tu ra ngoài khoá; đồ vẫn gọi danh_muc_tu khi giữ khoá nhưng chỉ chép chuỗi (rẻ). noi_goi (ung_dung_ghep.rs:35-39) chỉ gọi từ doi_nguon, mà doi_nguon tự đánh dấu Than + gui_tho (ung_dung_mo.rs:98-99) → bỏ qua giá trị trả về là đúng; moi_ghep có du_an thì tự đánh dấu Vai (ung_dung_ghep.rs:25-29); dat_goc_goi đi qua ap_nhip. Không sót.
+6. vai_that.rs:166-169 và 244-245: không đổi hành vi (chan_manh_loai vốn trả Ok khi hong rỗng — dòng 181; co_do_may nhận bản chép, kết quả như cũ, khoá đọc nhả cuối câu lệnh 244).
+7. Test: các ca mới đều thất bại được với mã cũ (vd. tep_vang_mot_nhip_roi_co_lai_giu_lua_chon: luật 1 nhịp cũ sẽ đưa đèn về "deu"; bo_dang_mac_xoa_them_lai_ban_vai: `ap` cũ không đánh dấu Vai). Ca dùng `u.du_an.do_mac.insert(..)` (goi_do.rs:69, 85) bỏ qua đường Lenh::MacDo nhưng vẫn kiểm đúng điều tên ca nói (chep so tập đang mặc); đường mặc thật có ca #[ignore] mac_xoa_goi_them_lai_ao_tro_ve. Không thấy ca khẳng định rỗng.
+8. Cỡ tệp: lớn nhất vai_that.rs 270, kho.rs 192, tests/kho.rs 237 dòng; hàm dài nhất Kho::nhip ~40 dòng. Đạt ≤300 / ≤100.
+
+PHÁT HIỆN (đều NHẸ):
+
+- NHẸ, chắc chắn — crates/xuong-app/Cargo.toml:23 `toml.workspace = true  # đọc goi.toml`: sau khi doc_toml dời đi, xuong-app không còn dòng nào dùng `toml::` (grep src + tests) → phụ thuộc thừa, chú thích sai. Không gây lỗi. Sửa: xoá 1 dòng.
+- NHẸ, chắc chắn — crates/xuong-goi/src/kho.rs:128 `ten_sai` không theo luật 2 nhịp: `<goc>/<loai>` biến mất (hay read_dir lỗi) MỘT nhịp rồi có lại → thư mục tên sai bị báo lần hai. Đúng như chú thích "quên khi thư mục biến mất" (thiết kế cũ), ảnh hưởng nhỏ. Không cần sửa trong chặng này; nếu muốn: chỉ gán `self.ten_sai = ten_sai_nay` khi read_dir thành công (~2 dòng).
+- NHẸ, chắc chắn nhưng hiếm — crates/xuong-app/src/goi/anh_sang.rs:92-93: hậu tố vẫn có thể trùng nếu một gói đặt sẵn tên dạng "<tên> (<mã khác>)" (vd. a,b tên "X" và c tên "X (b)" → hai dòng "X (b)"). Chỉ do người dùng cố ý; hộp chọn vẫn chọn đúng theo mã, chỉ `lay_anh_sang` (test) lẫn. Không cần sửa.
+- NHẸ (độ phủ test) — crates/xuong-goi/tests/kho_luc_chay.rs:71-77: nửa sau ca xoa_roi_tao_lai chỉ khẳng định "không có Mat"; chưa có ca "vắng 1 nhịp rồi có lại nhưng hỏng → giữ bản tốt, báo Loi một lần ở nhịp sau". Mã đúng (đã lần tay ở mục 1). Thêm nếu muốn: ~8 dòng.
+
+KẾT LUẬN: ĐƯỢC DỰNG BẢN THỬ

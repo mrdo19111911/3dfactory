@@ -1,0 +1,133 @@
+tai luc bat dau: 2 tien trinh cargo/rustc
+== luot 1 vsync
+    Finished `release` profile [optimized] target(s) in 0.42s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 605 khung / 10.01 s = 60.5 khung/giây · gắn da 0.019 ms (605 lần) · ghi GPU 0.029 ms · vẽ 0.518 ms · ghi lưới 6241728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 4
+== luot 2 vsync
+    Finished `release` profile [optimized] target(s) in 0.44s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 605 khung / 10.00 s = 60.5 khung/giây · gắn da 0.019 ms (605 lần) · ghi GPU 0.029 ms · vẽ 0.506 ms · ghi lưới 6241728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 2
+== luot 3 vsync
+    Finished `release` profile [optimized] target(s) in 0.38s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 605 khung / 10.01 s = 60.4 khung/giây · gắn da 0.018 ms (605 lần) · ghi GPU 0.027 ms · vẽ 0.471 ms · ghi lưới 6241728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 4
+== luot 4 vsync
+    Finished `release` profile [optimized] target(s) in 0.43s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 605 khung / 10.01 s = 60.4 khung/giây · gắn da 0.019 ms (605 lần) · ghi GPU 0.027 ms · vẽ 0.446 ms · ghi lưới 6241728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 2
+== luot 5 vsync
+    Finished `release` profile [optimized] target(s) in 0.41s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 605 khung / 10.00 s = 60.5 khung/giây · gắn da 0.020 ms (605 lần) · ghi GPU 0.030 ms · vẽ 0.517 ms · ghi lưới 6241728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 2
+== luot 6 vsync
+    Finished `release` profile [optimized] target(s) in 0.42s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 605 khung / 10.01 s = 60.5 khung/giây · gắn da 0.019 ms (605 lần) · ghi GPU 0.029 ms · vẽ 0.545 ms · ghi lưới 6241728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 2
+== luot 7 vsync
+    Finished `release` profile [optimized] target(s) in 0.43s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 605 khung / 10.00 s = 60.5 khung/giây · gắn da 0.018 ms (605 lần) · ghi GPU 0.026 ms · vẽ 0.436 ms · ghi lưới 6241728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 2
+== luot 8 vsync
+    Finished `release` profile [optimized] target(s) in 0.40s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 605 khung / 10.00 s = 60.5 khung/giây · gắn da 0.019 ms (605 lần) · ghi GPU 0.028 ms · vẽ 0.518 ms · ghi lưới 6241728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 29
+== luot 9 vsync
+    Finished `release` profile [optimized] target(s) in 0.49s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 605 khung / 10.00 s = 60.5 khung/giây · gắn da 0.019 ms (605 lần) · ghi GPU 0.028 ms · vẽ 0.507 ms · ghi lưới 6241728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 4
+== luot 10 vsync
+    Finished `release` profile [optimized] target(s) in 0.42s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 606 khung / 10.01 s = 60.5 khung/giây · gắn da 0.020 ms (606 lần) · ghi GPU 0.029 ms · vẽ 0.529 ms · ghi lưới 6251928 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 6
+== luot 1 khong vsync
+    Finished `release` profile [optimized] target(s) in 0.56s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 2823 khung / 10.00 s = 282.3 khung/giây · gắn da 0.018 ms (2823 lần) · ghi GPU 0.027 ms · vẽ 0.317 ms · ghi lưới 28865328 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo không-vsync — 2823 khung / 10.00 s = 282.3 khung/giây · gắn da 0.018 ms (2823 lần) · ghi GPU 0.027 ms (nhỏ nhất 0.022) · vẽ 0.317 ms (nhỏ nhất 0.241) · 127 cửa sổ 20 khung · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 6
+== luot 2 khong vsync
+    Finished `release` profile [optimized] target(s) in 0.42s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 2820 khung / 10.00 s = 282.0 khung/giây · gắn da 0.018 ms (2820 lần) · ghi GPU 0.026 ms · vẽ 0.326 ms · ghi lưới 28834728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo không-vsync — 2820 khung / 10.00 s = 282.0 khung/giây · gắn da 0.018 ms (2820 lần) · ghi GPU 0.026 ms (nhỏ nhất 0.022) · vẽ 0.326 ms (nhỏ nhất 0.244) · 127 cửa sổ 20 khung · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 2
+== luot 3 khong vsync
+    Finished `release` profile [optimized] target(s) in 0.38s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 2845 khung / 10.00 s = 284.4 khung/giây · gắn da 0.018 ms (2845 lần) · ghi GPU 0.024 ms · vẽ 0.283 ms · ghi lưới 29089728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo không-vsync — 2845 khung / 10.00 s = 284.4 khung/giây · gắn da 0.018 ms (2845 lần) · ghi GPU 0.024 ms (nhỏ nhất 0.021) · vẽ 0.283 ms (nhỏ nhất 0.220) · 127 cửa sổ 20 khung · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 2
+== luot 4 khong vsync
+    Finished `release` profile [optimized] target(s) in 0.43s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 2821 khung / 10.00 s = 282.0 khung/giây · gắn da 0.018 ms (2821 lần) · ghi GPU 0.026 ms · vẽ 0.313 ms · ghi lưới 28844928 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo không-vsync — 2821 khung / 10.00 s = 282.0 khung/giây · gắn da 0.018 ms (2821 lần) · ghi GPU 0.026 ms (nhỏ nhất 0.022) · vẽ 0.313 ms (nhỏ nhất 0.236) · 127 cửa sổ 20 khung · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 2
+== luot 5 khong vsync
+    Finished `release` profile [optimized] target(s) in 0.45s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 2765 khung / 10.00 s = 276.5 khung/giây · gắn da 0.018 ms (2765 lần) · ghi GPU 0.027 ms · vẽ 0.317 ms · ghi lưới 28273728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo không-vsync — 2765 khung / 10.00 s = 276.5 khung/giây · gắn da 0.018 ms (2765 lần) · ghi GPU 0.027 ms (nhỏ nhất 0.021) · vẽ 0.317 ms (nhỏ nhất 0.227) · 125 cửa sổ 20 khung · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 2
+== luot 6 khong vsync
+    Blocking waiting for file lock on package cache
+    Finished `release` profile [optimized] target(s) in 0.73s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 2818 khung / 10.00 s = 281.8 khung/giây · gắn da 0.018 ms (2818 lần) · ghi GPU 0.025 ms · vẽ 0.288 ms · ghi lưới 28814328 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo không-vsync — 2818 khung / 10.00 s = 281.8 khung/giây · gắn da 0.018 ms (2818 lần) · ghi GPU 0.025 ms (nhỏ nhất 0.021) · vẽ 0.288 ms (nhỏ nhất 0.218) · 126 cửa sổ 20 khung · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 4
+== luot 7 khong vsync
+    Finished `release` profile [optimized] target(s) in 0.41s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 2800 khung / 10.00 s = 280.0 khung/giây · gắn da 0.018 ms (2800 lần) · ghi GPU 0.026 ms · vẽ 0.312 ms · ghi lưới 28630728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo không-vsync — 2800 khung / 10.00 s = 280.0 khung/giây · gắn da 0.018 ms (2800 lần) · ghi GPU 0.026 ms (nhỏ nhất 0.021) · vẽ 0.312 ms (nhỏ nhất 0.224) · 126 cửa sổ 20 khung · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 4
+== luot 8 khong vsync
+    Finished `release` profile [optimized] target(s) in 0.38s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 2824 khung / 10.00 s = 282.4 khung/giây · gắn da 0.018 ms (2824 lần) · ghi GPU 0.026 ms · vẽ 0.299 ms · ghi lưới 28875528 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo không-vsync — 2824 khung / 10.00 s = 282.4 khung/giây · gắn da 0.018 ms (2824 lần) · ghi GPU 0.026 ms (nhỏ nhất 0.022) · vẽ 0.299 ms (nhỏ nhất 0.237) · 127 cửa sổ 20 khung · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 4
+== luot 9 khong vsync
+    Finished `release` profile [optimized] target(s) in 0.53s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 2810 khung / 10.00 s = 280.9 khung/giây · gắn da 0.018 ms (2810 lần) · ghi GPU 0.027 ms · vẽ 0.322 ms · ghi lưới 28732728 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo không-vsync — 2810 khung / 10.00 s = 280.9 khung/giây · gắn da 0.018 ms (2810 lần) · ghi GPU 0.027 ms (nhỏ nhất 0.022) · vẽ 0.322 ms (nhỏ nhất 0.240) · 126 cửa sổ 20 khung · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 4
+== luot 10 khong vsync
+    Finished `release` profile [optimized] target(s) in 0.37s
+     Running tests\do_khung.rs (target\release\build\xuong-ve/25aa2ed8be675616\out\do_khung-25aa2ed8be675616.exe)
+xuong-ve: dùng NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo — 2782 khung / 10.00 s = 278.2 khung/giây · gắn da 0.019 ms (2782 lần) · ghi GPU 0.027 ms · vẽ 0.328 ms · ghi lưới 28447128 byte · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+xuong-ve: đo không-vsync — 2782 khung / 10.00 s = 278.2 khung/giây · gắn da 0.019 ms (2782 lần) · ghi GPU 0.027 ms (nhỏ nhất 0.023) · vẽ 0.328 ms (nhỏ nhất 0.248) · 125 cửa sổ 20 khung · NVIDIA GeForce RTX 4060 Ti (Vulkan)
+tai: 4
+done

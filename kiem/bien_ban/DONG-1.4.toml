@@ -1,0 +1,76 @@
+id = "DONG-1.4"
+ket_luan = "dat"
+ngay = "2026-12-11"
+vong = 2
+nguoi_kiem = "agent kiem doc lap (khong phai tac gia)"
+file_muc = [
+  "crates/xuong-dong/src/gioi_han.rs (210 dong), src/gioi_han_bang.rs (~135 dong)",
+  "crates/xuong-dong/tests/gioi_han.rs (240), tests/gioi_han_bang.rs (137)",
+]
+file_kiem = "crates/xuong-dong/tests/kiem_1_4.rs (230 dong, cua agent kiem, giu lai)"
+chat_luong = "Tot. Dinh nghia goc ro (xoan quanh d, gap quanh g = d x f, dang quanh a), tach swing-twist dung, tang thuan f64 tach khoi tang BoKhung; kep dung hop gioi han roi tach lai nen kep lap lai khong doi den 1e-16; bang chep tay co nguon ghi ro va canh bao 'CAN DOI CHIEU'. Diem yeu: kiem_chuyen_dong de lot quaternion NaN (khong bao vuot), cac ham pub panic voi dau vao sai chi so/mang ngan/gioi han dao; bang tong xoan cang tay + ban tay = 160 do."
+lenh = [
+  "cargo test -p xuong-dong --test kiem_1_4 -- --nocapture --test-threads=1",
+  "cargo test -p xuong-dong --test gioi_han --test gioi_han_bang   (6 passed; 3 passed + 1 ignored = thu_bien_do_python_trong_gioi_han)",
+  "cargo test -p xuong-dong --test gioi_han_bang -- --ignored --nocapture   (do bai thu_bien_do thuc te)",
+  "XUONG_VANG=<scratchpad>/vang_thu cargo test -p xuong-dong --test gioi_han_bang -- --ignored --nocapture   (cung bai, dung bo golden sinh thu theo Python MOI 08:28; ket qua giong het)",
+]
+
+[so_do]
+test_tac_gia = "gioi_han 6/6 (30 ca viet tay, nghi, kep lap lai, trong gioi han, roll 10 hat, kep ca clip); gioi_han_bang 3/3 + 1 ignored"
+test_kiem = "6/6 qua (kiem_1_4)"
+cau_chu_tieu_chuan = "03_chuyen_dong.md dong DONG-1.4: 'bai thu_bien_do mac dinh nam trong gioi han (0 khung vuot)'; CHECKLIST: '30 ca dung; 0 khung vuot'"
+thu_bien_do = "KHONG DAT theo cau chu: ca h0_ngon 26 khung vuot > 0,5 deg, ca h0_thieu 26 khung (khung 100 va lan can): leftHand/rightHand xoan = +-89.96 deg so voi gioi han +-80 -> vuot 9.960 deg (gap -1.72, dang 1.72 trong gioi han). Chi hai xuong ban tay, chi thanh phan xoan; moi xuong khac 0 khung vuot. Do tren ca golden cu trong vang/dong (14:16) va bo sinh thu theo Python moi (08:28): giong het."
+phu_55_xuong = "bang_gioi_han() = 55 muc, tra_gioi_han(t) = Some cho ca 55; min < max, min <= 0 <= max, trong [-180, 180]; ben phai = guong ben trai (xoan -(max,min), gap/dang giu) dung cho moi cap"
+goc_phep_quay_biet_truoc = "gap/dang/xoan quanh truc, va gap*xoan, 7 goc (-170..170), 53 xuong x 2 khung (hat 0, 3): sai lon nhat 4.4e-13 deg (tieu chuan 0,01); dau gap/dang: quay duong dua dau xuong ve phia f / l dung"
+bat_bien_roll = "6 hat, 12 phep quay, 53 xuong: 8.9e-14 deg"
+guong_trai_phai = "phan chieu qua x: xoan doi dau, gap/dang giu: 7.1e-14 deg"
+kep = "11453 ca vuot + 4147 ca trong (53 xuong x 2 khung x 150 q): |kep(kep) - kep| 1.2e-16 rad (tieu chuan 1e-12); vuot sau kep 5.7e-14 deg; trong gioi han tra NGUYEN q (assert_eq); thanh phan khong vuot giu nguyen (< 1e-8 deg, tru truong hop swing phai co ve < 180 deg); kep ca clip 20 khung x 21 xuong (khung thieu Toes/RightShoulder/LeftEye, 290 vuot): con lai 4.5e-6 deg (ghi lai f32), kep lan 2 doi 5.3e-8 rad; hips (+-180) khong bao gio vuot"
+ca_xau = "khong panic: q NaN/0/khong chuan/-identity/inf (xem duoi), clip 0 khung, khung rong, bang rong, khung thieu xuong; PANIC (3 ca, da ghi nhan): cd.xoay ngan hon F*B (gioi_han.rs:178), chi so xuong ngoai pham vi (huong.rs:65), gioi han dao min > max/NaN (f64::clamp)"
+file_dai_nhat = 240
+
+ly_do = "TRUOT theo dung cau chu tieu chuan: 'bai thu_bien_do mac dinh nam trong gioi han (0 khung vuot)' — do duoc 26 khung vuot (9.96 deg o leftHand/rightHand, thanh phan xoan 90 deg so voi +-80). Cac tieu chuan con lai DAT: bang du 55 xuong, 30 ca viet tay dung, goc phep quay biet truoc +-0,01 deg (4e-13), bat bien roll, guong, kep lap lai <= 1e-12 (1e-16), het vuot sau kep, thanh phan khong vuot giu nguyen, trong gioi han tra nguyen. Khong tu noi bang: viec nay can quyet dinh cua nguoi dung/dieu phoi (nang gioi han xoan Hand len >= 90 / chia xoan can tay giua LowerArm va Hand / doi bai thu_bien_do dung nguong AAOS 80 deg) roi do lai; toan bo phan khac san sang. Golden thu_bien_do cu (#[ignore]) la ly do tac gia neu, nhung bo sinh thu theo Python moi cung cho ket qua nhu vay nen khong phai chi do golden cu."
+
+loi_chan = [
+  "tests/gioi_han_bang.rs:131-136 (thu_bien_do_python_trong_gioi_han, #[ignore]) / gioi_han_bang.rs `dong`: leftHand, rightHand dong_ben(3): xoan (-80, 80) nho hon xoan 89.96 deg ma bai thu_bien_do dat o khung 100 (26 khung vuot tren moi ca h0_ngon va h0_thieu). Cau chu tieu chuan: 0 khung vuot. Can quyet dinh: (a) nang xoan ban tay (vd +-90) — nhung kep cang tay + ban tay cho tong 170-180 > 80/80 AAOS; (b) giu 80 va doi bai thu (Python dat xoan 90 > 80 AAOS sap/ngua) hoac chia xoan 90 giua LowerArm va Hand; (c) bo bai thu khoi tieu chuan. Khong tu nang bang mu quang.",
+]
+loi_khong_chan = [
+  "gioi_han.rs:178-190 kiem_chuyen_dong: quaternion NaN trong clip KHONG duoc bao vuot (vuot_thanh_phan dung f64::max bo NaN -> 0), clip hong PASS 'trong gioi han'. kep_xuong voi q NaN/inf tra NaN. De xuat: coi non-finite la vuot (hoac tra rieng).",
+  "gioi_han.rs:178 `cd.xoay[cd.o(f, *i)]` panic khi cd.xoay ngan hon F*B; huong.rs:65 xoay_nghi panic khi chi so xuong ngoai pham vi (kiem_xuong/kep_xuong/goc_khop pub); GioiHanKhop co min > max hoac NaN lam f64::clamp panic (gioi_han.rs kep_the_gioi:141). Doc dau file khong khoi tao 'tien dieu kien hop le'.",
+  "BANG CHEP TAY (soat giai phau): khong con so nao ro rang vo ly (khong cong nao min >= max, khong co khoang > 200 deg ngoai hips; chi UpperArm gap/dang rong 230 do vi tinh tu tu the nghi dang T/A — duoc ghi ro trong doc). Cac diem dang chu y: (1) xoan LowerArm +-80 va Hand +-80 cung luc cho phep tong 160 deg sap/ngua cang tay (AAOS: 80 sap + 80 ngua = 160 la khoang, nhung moi huong toi da 80; tong lech ca hai cung chieu toi 160 vuot 80) — day chinh la ly do thu_bien_do 90 deg vuot o Hand; (2) tong gap tuc spine 45 + chest 35 + upperChest 25 = 105 deg > ~80 deg AAOS thac lung + nguc, tong duoi 25 + 20 + 15 = 60 deg > 25 deg; (3) Neck gap +-40 xoan +-50 nho hon AAOS 45/45/60-80 (an toan, khong vo ly); (4) cac so dua tren 'chep tay, can doi chieu' van chua so voi van ban goc.",
+  "gioi_han_bang.rs: bang dua so rieng cho Jaw/Eye (rig, khong AAOS) — da ghi trong doc.",
+]
+
+ket_qua_nguyen_van = """
+$ cargo test -p xuong-dong --test kiem_1_4 -- --nocapture --test-threads=1
+bang_du_55_xuong_va_guong ... khoang rong > 200: [LeftUpperArm.gap 230, LeftUpperArm.dang 230, Right...]; tong xoan cang tay+ban tay = 160; tong gap spine+chest+upperChest = 105 ... ok
+goc_cua_phep_quay_biet_truoc_0_01_do ... sai lon nhat 4.4e-13 deg ... ok
+bat_bien_roll_va_guong_trai_phai ... roll 8.9e-14 deg; guong 7.1e-14 deg ... ok
+kep_lap_lai_het_vuot_thanh_phan_va_trong_gioi_han ... 11453 vuot, 4147 trong; kep(kep) 1.2e-16 rad; vuot sau kep 5.7e-14 deg ... ok
+kep_chuyen_dong_lap_lai_va_khung_thieu ... vuot truoc 290, con lai 4.5e-6 deg; lan 2 doi 5.3e-8 rad ... ok
+ca_xau_ghi_nhan_panic ... q NaN: kiem 0.0, kep huu han false; clip NaN: bao 0 lan vuot; PANIC x3 (cd.xoay ngan, chi so ngoai, gioi han dao) ... ok
+test result: ok. 6 passed
+
+$ cargo test -p xuong-dong --test gioi_han_bang -- --ignored --nocapture
+thu_bien_do_h0_ngon_chot_sau: 651 khung, 26 khung vuot > 0,5 deg
+  leftHand  vuot 9.960 deg o khung 100; [xoan, gap, dang] = [89.96, -1.72, 1.72]; gioi han x(-80,80) g(-70,80) d(-30,20)
+  rightHand vuot 9.960 deg o khung 100; [-89.96, -1.72, 1.72]
+thu_bien_do_h0_thieu_chot_sau: 582 khung, 26 khung vuot > 0,5 deg (giong)
+assertion `left == right` failed: T-gioi-han: left: (26, 26) right: (0, 0)
+"""
+
+[sua_sau_kiem]
+ngay = "2026-12-11"
+da_het = "gioi_han.rs: quaternion NaN trong clip nay duoc bao vuot VO CUC dung (khung, xuong) (kiem_chuyen_dong tra 1 muc do_vuot = inf; khoa bang assert); cd.xoay ngan hon F*B va gioi han dao min > max/NaN KHONG con panic (kiem_1_4.rs khoa)."
+con_lai = "(1) lỗi chặn khong doi: bai thu_bien_do van vuot 9.96 deg o leftHand/rightHand (26 khung/ca) -> ket_luan giu 'truot'. (2) kiem_xuong/kep_xuong voi chi so xuong ngoai pham vi van panic (huong.rs:65 xoay_nghi, tien dieu kien pub; test khoa danh sach panic con lai = ['chi so xuong ngoai pham vi']). (3) kep_xuong voi q NaN van tra NaN; kiem_xuong(q NaN) van 0.0 (chi kiem_chuyen_dong bao)."
+kiem_lai = "6/6 kiem_1_4 xanh nguyen nguong (goc 4.4e-13 deg, roll 8.9e-14, guong 7.1e-14, kep lap 1.2e-16); 6/6 + 3/3 + 1 ignored cua tac gia."
+
+[vong_2]
+ngay = "2026-12-11"
+vong = 2
+quyet_dinh = "2026-12-11 (nguoi dung qua dieu phoi): gioi han xoan leftHand/rightHand +-90 deg; giu tieu chuan 'thu_bien_do 0 khung vuot' (03_chuyen_dong.md dong DONG-1.4 da sua)."
+ket_luan_doi = "truot -> dat"
+bai_thu_bien_do = "DAT: do bang kiem_chuyen_dong voi nguong 1e-10 deg (khong phai 0,5): ca h0_ngon 651 khung, h0_thieu 582 khung, 0 khung vuot; vuot lon nhat 0e0; xoan leftHand lon nhat 89.960 deg (gioi han +-90, xem kiem_1_4.rs::thu_bien_do_0_khung_vuot). Do ca bo golden trong repo (14:16, 'tam') lan bo sinh thu theo Python moi (scratchpad vang_thu, 08:28): giong het. CHU Y: golden thu_bien_do trong repo van la ban tam, khi sinh lai theo Python chot can do lai (xoan 89.96 chi con du 0,04 deg)."
+chi_so_ngoai_pham_vi = "DAT: kiem_xuong -> +inf, kep_xuong -> quaternion NaN, thu_kiem_xuong/thu_kep_xuong -> Err(NgoaiTam) (kiem_1_4.rs::ca_xau_ghi_nhan_panic: 0 ca panic, khang dinh ca ba hanh vi + thu_* = kiem/kep khi chi so hop le). 'kep_xuong tra NaN' CHAP NHAN DUOC: loi lan truyen ro rang (NaN lan ra khung hinh/FK) thay vi lang le ra so dep, co thu_kep_xuong cho ai can Result; kep_chuyen_dong chi lap qua xuong co that nen khong bao gio goi voi chi so sai. Khong chan; chi nen noi goi dung thu_* khi chi so den tu ngoai."
+con_lai = "khong co loi chan. Khong chan: kiem_xuong(q NaN) van 0.0 (chi kiem_chuyen_dong bao vuot vo cuc); bang van 'chep tay, can doi chieu'; tong xoan LowerArm +-80 + Hand +-90 = 170 deg cho phep (AAOS 80/80) — da biet."
+lenh = "cargo test -p xuong-dong --test kiem_1_4 -- --nocapture --test-threads=1 (7/7 qua, gom 6 test vong 1 giu nguyen nguong); cargo test -p xuong-dong --test gioi_han --test gioi_han_bang (6/6 + 4/4, khong con ignored); XUONG_VANG=<vang_thu> cargo test ... thu_bien_do"

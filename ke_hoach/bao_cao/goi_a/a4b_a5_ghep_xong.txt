@@ -1,0 +1,68 @@
+A4b + A5: tóc và đồ lấy từ kho gói (17/12/2026). XONG, mọi test được giao đều qua.
+
+TỆP ĐÃ SỬA (bản cũ sao lưu ở ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/goi_a/)
+- crates/xuong-toc/src/sinh_kieu.rs: gỡ KIEU_SINH, kieu(id), và trường id/ten của KieuSinh. Hàm sinh và số liệu giữ nguyên.
+- crates/xuong-toc/src/goi.rs: chỉ sửa chú thích.
+- crates/xuong-toc/tests/goi_toc.rs, tests/sinh_kieu.rs: bỏ id/ten khỏi mốc. Số liệu mốc và ngưỡng không đổi.
+- crates/xuong-app/src/kieu_ghep.rs:
+  - thêm `DsGoi<T> = Arc<RwLock<Vec<(mã, T)>>>` và hàm `doc_ds`;
+  - thêm `KhoToc::goi()` và `KhoVai::goi()`, mặc định trả None.
+- ghep/toc_that.rs:
+  - kho giữ một DsGoi<GoiToc>, khởi tạo bằng 5 gói nhúng;
+  - `danh_muc_tu(ds)`: kiểu từ tệp đứng trước, rồi tới kiểu gói. Ảnh nhỏ tra theo mã, nên kiểu chỉ có trên đĩa không có ảnh;
+  - `dung` tra gói theo mã, không thấy thì báo lỗi sẵn có "không có kiểu tóc";
+  - Arc ảnh cũ chỉ được dùng lại khi mau_goc không đổi.
+- ghep/vai_that.rs:
+  - TÁCH trước: chuyển mod test sang ghep/vai_that/thu.rs, chỉ dời mã;
+  - sau đó gỡ BO. Kho giữ DsGoi<String> (mã, tên), khởi tạo bằng 2 gói nhúng;
+  - danh_muc, mac, tên trong lời "Bộ … không vừa thân này" và co_do_may (xét MỌI bộ trong danh sách) đều đọc bản này;
+  - thêm `danh_muc_tu`. Hàm chan_manh_loai nhận thêm tham số tên.
+- ghep/mac_san_glb.rs: nhan_bo dùng danh sách bộ nhúng (`goi::bo_do::nhung()`) thay cho BO.
+- ghep/do_lot.rs, ghep/do_lot_glb.rs: hai lớp bọc uỷ quyền `goi()` cho kho bên trong.
+- goi/toc.rs:
+  - thêm trường `ds: Option<DsGoi>`, các hàm `ds_nhung()` và `chep(u)`;
+  - `ap`: chép danh sách, rồi nếu số liệu của kiểu đang đội đổi (kể cả bị xoá) thì đánh dấu tầng Toc bẩn và gọi gui_tho.
+- goi/bo_do.rs:
+  - thêm trường `ds`, các hàm `nhung()`, `ds_nhung()`;
+  - `ap` chép vào ds và cập nhật xem.chon_do.mon. Không đánh dấu tầng bẩn.
+- ung_dung_ghep.rs:
+  - moi_ghep nối `u.goi.{toc,bo_do}.ds` với kho của nguồn;
+  - thêm `noi_goi(&n)` (pub(crate)).
+- ung_dung_mo.rs (ngoài phần tôi giữ; main đã thêm theo tin tôi gửi): `self.noi_goi(&n);` là dòng đầu của doi_nguon.
+- Tệp mới: tests/goi_toc.rs, tests/goi_do.rs, src/ghep/vai_that/thu.rs.
+
+CƠ CHẾ ĐƯA DANH SÁCH GÓI TỚI LUỒNG THỢ
+- Mỗi kho tóc/đồ thật tự tạo một Arc<RwLock<Vec<(mã, dữ liệu)>>>, ban đầu là gói nhúng, nên kho vẫn chạy độc lập.
+- Lúc dựng app (moi_ghep) hoặc đổi nguồn (doi_nguon → noi_goi), app lấy handle qua `KhoToc::goi()` / `KhoVai::goi()` trước khi kho bị chuyển sang luồng thợ.
+- Khi kho gói đổi, `ap` ở luồng chính khoá ghi trong thời gian ngắn và thay cả Vec. Kho ở luồng thợ khoá đọc mỗi lần gọi danh_muc, dung hoặc mac.
+- Không có trạng thái toàn cục: mỗi app một handle. Luồng giao diện không bị chặn, vì sinh tóc chạy ở luồng thợ khi tầng Toc bẩn.
+- Lock bị poison thì vẫn đọc tiếp (PoisonError::into_inner).
+- Nguồn giả (KhoTocGia/KhoVaiGia) có goi() = None, nên ap không làm gì.
+
+LỆNH TEST VÀ KẾT QUẢ
+- cargo test --offline -p xuong-toc --profile thu: 59 qua, 0 trượt, 8 ignored (ignored có từ trước).
+- cargo check --offline -p xuong-app --profile thu --tests: sạch, không cảnh báo.
+- cargo test ... -p xuong-app --lib --test goi_toc --test goi_do --test ghep_vai_that --test ghep_toc_that --test goi_luc_chay:
+  - lib 20/0 (1 ignored);
+  - goi_toc 4/0 (1 ignored);
+  - goi_do 1/0 (1 ignored);
+  - ghep_vai_that 1/0 (2 ignored);
+  - ghep_toc_that 1/0 (1 ignored);
+  - goi_luc_chay 5/0.
+- Các test ignored (dữ liệu Antonia thật), chạy bằng --ignored, đều qua:
+  - goi_toc::sua_goi_dang_doi_doi_luoi_hong_thi_giu (sửa y_ngon làm lưới khác; gói hỏng thì tóc giữ nguyên);
+  - goi_do::bo_thieu_tep_may_thi_khong_nhan_than (K8: than_antonia trả None, 2 bộ mặc định vẫn mặc được; chỉ 2 bộ thì nhận thân);
+  - ghep_vai_that::mac_hai_bo_len_antonia;
+  - ghep_vai_that::mo_du_an_cu_co_vay_da_bo.
+- Thêm (vì có thể vỡ theo thay đổi): de_dung_toc_song 1/0, glb_may_san 4/0, kiem_gd_7_5 0/0 (5 ignored), de_dung_trang_thai 6/0.
+- Có thêm ca "đổi nguồn giữa chừng vẫn thấy gói đĩa" (goi_toc::doi_nguon_van_thay_goi_dia), qua.
+
+CHƯA CHẠY / CHƯA KIỂM
+- Không chạy toàn bộ test xuong-app, theo giao việc. Không chạy các test ignored khác (vai_that::thu::duong_lui..., ghep_toc_that::toc_that_nam_gan_dau, glb_may_san ignored, de_dung_toc_song ignored).
+- Chưa thử trong cửa sổ thật.
+
+GIỚI HẠN ĐÃ BIẾT (chưa làm)
+1. Thân GLB mở lúc chạy (nguon_glb → mac_san_glb::nhan_bo) chỉ nhận các bộ nhúng (do_chien, bo_cong_so): nguồn được dựng ở luồng nền, trước khi nối kho gói.
+2. KhoVaiThat::than_antonia ghi nhớ kết quả theo tệp. Nếu thêm gói đồ đĩa thiếu tệp may sẵn SAU lần gọi đầu thì kết quả nhớ không tính lại cho tới khi đổi tệp. Test K8 thêm gói trước lần gọi đầu.
+3. Gói đồ chỉ có mã và tên. Bộ mới trên đĩa chỉ mặc được nếu quan_ao có dữ liệu cho mã đó; không có thì báo lỗi sẵn có khi mặc.
+4. Xoá gói đồ đang mặc: không đánh dấu bẩn (theo giao việc). Lần tính tầng Vai kế tiếp sẽ báo "không có món đồ …".

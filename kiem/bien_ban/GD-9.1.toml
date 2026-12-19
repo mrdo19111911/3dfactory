@@ -1,0 +1,77 @@
+id = "GD-9.1"
+vong = 3
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 11 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot11/"
+chat_luong = "Lỗi nhẹ của đợt 10 (tên có dấu hai chấm → mã 1 + tệp rỗng) đã sửa: mã 2, không tạo tệp."
+ly_do = "Trên exe RELEASE mới build: xuong xuat --dang glb gia a.glb → mã 0 (glTF); --dang vrm gia a.vrm → mã 0, kiem-vrm 0 lỗi 0 cảnh báo; đích có sẵn → mã 2; ab:c.glb, a*b.glb, a?.vrm, ký tự điều khiển, a\"b.glb → mã 2, thư mục không có tệp lạ; đường D:\\... hợp lệ → mã 0; xuong luong luong/nguoi_khung.toml --ra <tạm> → mã 0; xuong kiem cong --muc LOI-1.1 → mã 0. Cổng GD-9.1 ĐẠT 13,1 s (chạy cargo test xuong-cli, không phụ thuộc xuong-app.exe)."
+lenh = [
+  "target/release/xuong.exe (bộ lệnh trên, log kiem/anh_moi/kiem_dot11/exe_release.log)",
+  "target/debug/xuong-kiem.exe cong --mien gd (GD-9.1 ĐẠT, GD-9.2 ĐẠT)"
+]
+loi_chan = []
+loi_khong_chan = []
+ghi_chu = []
+
+[so_do]
+exe_release = "mã 0/2 đúng như mong đợi"
+
+[vong_2]
+vong = 2
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 10 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot10/"
+chat_luong = "Điểm nhẹ của đợt 9 (--dang mâu thuẫn đuôi tệp) đã sửa: mã 2 nêu rõ mâu thuẫn, không tạo tệp. Tên thiết bị Windows bị chặn nhanh. Còn một lỗi nhẹ: tên tệp có dấu hai chấm."
+ly_do = "kiem_gd_9_1 10/10 (thêm dot10_dang_mau_thuan_duoi_hoa_va_ten_thiet_bi): --dang glb x.vrm → mã 2, stderr chứa mâu thuẫn, không tệp; --dang vrm y.glb → mã 2; --dang web w.glb → mã 0, gltf đọc được; X.GLB, V.VRM, m.GlB (đuôi hoa/thường lẫn) → mã 0, đọc được; AUX.glb, con.glb, NUL.tar.glb, COM1.vrm, 'LPT9 .glb', aux..glb → mã 2 dưới 5 s, không tệp thiết bị. Cổng GD-9.1 ĐẠT 16,5 s."
+lenh = [
+  "cargo test -p xuong-cli --offline --test kiem_gd_9_1 --test kiem_gd_9_2",
+  "target/debug/xuong-kiem.exe cong --mien gd → 27/27 ĐẠT",
+]
+loi_chan = []
+loi_khong_chan = [
+  "crates/xuong-app/src/ghep/xuat.rs:ghi_tep: xuong xuat gia 'D:/x/a:b.glb' → mã 1 (lỗi đĩa, os error 87) thay vì mã 2 và để lại tệp rỗng a (luồng dữ liệu NTFS). Nên từ chối ký tự cấm (: * ? và dấu ngoặc) ở phần tên.",
+]
+ghi_chu = []
+
+[vong_2.so_do]
+kiem_gd_9_1 = "10 passed"
+
+[[loi]]
+muc = "nhe"
+file = "crates/xuong-app/src/ghep/xuat.rs:ghi_tep"
+mo_ta = "Tên có dấu hai chấm tạo luồng NTFS: mã 1 và tệp rỗng a bị bỏ lại."
+tai_hien = "target/debug/xuong.exe xuat gia D:/tam/a:b.glb"
+
+[vong_1]
+id = "GD-9.1"
+vong = 1
+ket_luan = "dat"
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập đợt 9 (không phải tác giả). Dữ liệu GIẢ, không nạp người thật. Log/tệp thử: kiem/anh_moi/kiem_dot9/"
+chat_luong = "Tốt. Lệnh `xuong xuat` không bao giờ ghi đè (kể cả 3 tiến trình cùng đích: đúng 1 thắng), mã thoát đúng 0/1/2, không để tệp .tam; lỗi đầu vào đều có kiểu. Một điểm nhẹ: --dang glb mà đuôi .vrm thì ghi GLB vào tệp .vrm im lặng."
+ly_do = "Test mới crates/xuong-cli/tests/kiem_gd_9_1.rs (9 test, 8,8 s) + toàn bộ test sẵn có của xuong-cli (39 unit, tac_gia_xuat 6, tac_gia_khung_rs 5) đều xanh. (1) glb/vrm/web từ `gia`: crate gltf import_slice đọc được (nút > 10, skin ≥ 1), VRM qua kiem-vrm 0 lỗi, thư mục chỉ có đúng các tệp ra (0 .tam). (2) Đích có sẵn (glb, vrm, web, và đích là THƯ MỤC): mã 2, byte cũ nguyên. (3) --dang lạ (fbx, GLBX, rỗng, 'glb,vrm') mã 2, không tệp. (4) vào không có / .npz rỗng / .npz hỏng / .xuong.json rỗng / hỏng / vào là thư mục: mã 1 hoặc 2, có thông báo, không panic, không tệp. (5) .xuong.json hợp lệ thiếu --nguon/--gia: mã 2 nêu 'nguồn'; thêm --gia ra GLB đọc được; --nguon trỏ tệp không có: mã 2. (6) --k: abc/300/-1/rỗng/5 (glb)/6 (web) lỗi không ra tệp; 4 (glb), 8 (web), 0 (vrm) ra tệp. (7) Đường dẫn có dấu cách + tiếng Việt (tuyệt đối và tương đối từ cwd) ra GLB/VRM đọc được; thư mục đích không có: lỗi mã 1/2 không panic. (8) 3 tiến trình cùng đích × 3 lần: đúng 1 mã 0, hai mã 2, tệp thắng đọc được, 0 .tam. (9) `xuong kiem cong --muc LOI-1.1` bằng exe thật (không lồng trong cargo test): ĐẠT 6,77 s, mã 0; `xuong kiem --help` 0, lệnh lạ 2. Đuôi mâu thuẫn: `--dang glb … x.vrm` mã 0 và nội dung là GLB (không có VRMC_vrm)."
+lenh = [
+  "cargo test -p xuong-cli --offline --test kiem_gd_9_1",
+  "cargo test -p xuong-cli --offline",
+  "target/debug/xuong.exe kiem cong --muc LOI-1.1 → ĐẠT 6,77 s",
+  "target/debug/xuong-kiem.exe cong --mien gd → GD-9.1 ĐẠT 6,82 s",
+]
+loi_chan = [
+]
+loi_khong_chan = [
+  "crates/xuong-cli/src/lenh_xuat.rs:chon_dang: `--dang glb` + tệp ra đuôi `.vrm` (hoặc ngược lại) vẫn ghi tệp, mã 0, tên tệp nói dối định dạng (đo: kiem/anh_moi/kiem_dot9/gd_9_1_duoi_mau_thuan.txt). Nên từ chối (mã 2) khi đuôi glb/vrm trái --dang, hoặc cảnh báo.",
+]
+ghi_chu = [
+]
+
+[vong_1.so_do]
+kiem_gd_9_1 = "9 passed"
+xuong_cli_tat_ca = "39 + 9 + 7 + 5 + 6 passed"
+song_song = "3 tiến trình × 3 lần: 1 thắng/2 thua mã 2"
+LOI_1_1_exe_that = "ĐẠT 6,77 s"
+
+[[vong_1.loi]]
+muc = "nhe"
+file = "crates/xuong-cli/src/lenh_xuat.rs:34-47 (chon_dang)"
+mo_ta = "--dang glb + ra x.vrm ghi GLB vào tệp .vrm im lặng, mã 0."
+tai_hien = "cargo test -p xuong-cli --offline --test kiem_gd_9_1 dang_la_va_duoi_mau_thuan"

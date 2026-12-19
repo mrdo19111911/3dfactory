@@ -1,0 +1,28 @@
+ten = "nguoi"
+mo_ta = "Người sinh từ thanh trượt (humancreator) → Sculta đo → Jolteon chụp ảnh"
+xem = ["nguoi.mesh"]
+
+[bien]
+thanh = "-"       # vd "ten_thanh=0.5;ten_khac=-0.3" (xem: xuong chay humancreator.thanh)
+
+[[buoc]]
+id = "nguoi"
+dung = "humancreator.sinh"
+ra = { mesh = "nguoi.glb", bao_cao = "nguoi.json" }
+tham_so = { thanh = "${thanh}" }
+
+[[buoc]]
+id = "do"
+dung = "sculta.do"
+vao = { mesh = "${nguoi.mesh}" }
+ra = { bao_cao = "nguoi_do.json" }
+[buoc.tham_so]
+chat = "--no-strict"
+code = 'p = load("{{vao.mesh}}")'
+
+[[buoc]]
+id = "anh"
+dung = "jolteon.render"
+vao = { mesh = "${nguoi.mesh}" }
+ra = { anh = "nguoi.png" }
+tham_so = { az = "0", el = "5" }

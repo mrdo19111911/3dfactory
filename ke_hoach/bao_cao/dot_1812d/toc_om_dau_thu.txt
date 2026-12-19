@@ -1,0 +1,156 @@
+TOC OM DAU - THU "CHONG THEO MAT + CHIEU XUYEN TAM" (f = R o M')        2026-12-19, ban THU ngoai ma san pham
+=====================================================================================================
+1. BO THU, LENH, THOI GIAN
+- Ma: crates/xuong-app/tests/om_dau/xuyen_tam.rs (195 dong, ham thuan, chep duoc vao xuong-toc/src), do_f.rs (D1, D5),
+  do_xt.rs (D2-D4), om_dau_thu.rs (+4 bai: hinh_gia_xt_cau_sang_elip, hinh_gia_xt_trung_bit_khi_cung_dau, do_xt, anh_xt);
+  anh.rs them chay_ds (sao luu truoc o giao_dien_sao_luu_2026-12-15/tron_thu/).
+- cargo test --offline --profile thu -p xuong-app --test om_dau_thu -- hinh_gia_xt --nocapture      (2 qua, 0,7 s)
+- ... -- --ignored --nocapture do_xt   (67 kieu x 10 bien the, 102 s)  -> _log/dot_1812h/om_dau/do_xt_*.tsv, do_xt_f.txt
+- python -I _log/dot_1812h/om_dau/tom_xt.py > tom_xt.txt ;  ... -- --ignored anh_xt ; python -I .../ghep_xt.py -> to_xuyen_tam.png
+- Luot 1 (chua lam tron ben, chua co gian trong da) giu o _log/dot_1812h/om_dau/xt_v1/ de so.
+
+2. G-8 (cach dang co trong ma) TOM TAT
+- G-8 ban cuoi: dich theo truong khoang cach dau mau -> da (khop 4/8 mm, sigma 20 mm, gan 30, xa 80, kep 25).
+- Cach A/B/C bi loai vi tam giac lat tang gap doi (A 5863, B 6718, C 5518 so voi T 3249): he so s nhay quanh vanh tai.
+- G-8 khong doi cao do: dau mau van dat theo so (M), mat nhan vat va mat mau lech 15,3 mm.
+
+3. CONG THUC (ban de xuat = "s8 luoi3")
+- M' = T(0, dy, 0)*M, dy = y_mat_nv - y_mat_mau (helper_l/r_eye cua dau mau dat qua M). Do duoc dy = +15,3 mm.
+- O = tam cau hop so (0; 1,6453; -0,0168). Luoi kinh-vi buoc 3 do (61x120 nut), moi nut h^: r_A, r_B = mat ngoai cung cua dau
+  mau (da dich dy) / da nhan vat doc tia (do tia sphere tracing); delta = r_B - r_A, hop le khi |delta| <= 25 mm va -h^.y < 0,85.
+- Lam tron tren mat cau (Gauss, trong so goc khoi sin): luot rong sigma 12 do -> bo tia lech > 5 mm (vanh tai, mui) -> luot
+  sigma 8 do cho delta_bar; r_bar_A va tin c = Sum G*hop_le / Sum G (tinh tu moi tia trung, khong tu tap da loc).
+- Moi dinh: tra song tuyen tinh, h = |x-O| - r_bar_A; w = tron(h: 40->80 mm) * tron(-h^.y: 0,60->0,85) * c * min(1, |x-O|/r_bar_A);
+  x' = x + w*delta_bar*h^  (ngoai da mau: cong doc tia, giu do day toc; trong da mau: co gian xuyen tam, ve 0 o O).
+  Sau do day_va_do nhu cu. Bang dung MOT lan cho moi (nhan vat, dau mau), dung chung cho ca 67 kieu.
+- Bat buoc: dau mau = da, dy = 0 -> trung tung bit (bai hinh_gia_xt_trung_bit QUA). Hinh gia cau 90 -> elip (95,83,100) mm:
+  lech dinh gan <= 0,48 mm, dinh xa khong doi (QUA).
+
+4. D1 - lech da dau (196 dinh da dau mau, |d_da| sau f, mm: trung vi / p90 / max)
+  truoc (M)             2,18 / 5,12 / 6,96
+  chi chong mat         6,33 / 14,24 / 16,89  (dinh nhoi vao da 12,9 mm TB: chong mat lam dinh lech NHIEU hon)
+  chong + chieu s4      0,42 / 1,18 / 2,04    (luoi 2 do; dinh 0,97/1,56/2,04; tran 0,19/0,36; ben 0,36/0,73; gay 0,46/1,32)
+  chong + chieu s8      0,64 / 1,70 / 3,02
+  s8 luoi3 (de xuat)    0,64 / 1,71 / 3,01    (dinh 1,41/2,59/3,01; tran 0,27/0,70/1,08; ben 0,44/0,97/1,30; gay 0,80/1,70/2,30)
+  O ngang mat (s4)      0,44 / 1,23 / 2,12 ; nguong 60->150 trung voi 40->80 tren da dau.
+  Vung mat/tai (3918 dinh): truoc 4,05/12,54/33,75 -> s8 1,52/8,53/30,81 (mat va tai khong cung hinh, khong khop duoc bang ban kinh).
+  LUU Y: do tren chinh mat dung bang (do trong mau).
+5. D2 - Lip(u) tren canh tam giac toc (u = x' - x sau M')
+  s8 luoi3: max 0,475 (elvs_braid_bun), p99 trung vi 0,167, p99 max 0,300   -> DAT (< 1)
+  s4 (luoi 2): max 1,20 (short_side_do) p99 0,204/0,319 ; s4 khong lam tron ben: max 1,58, p99 0,269/0,595 ; G-8: max 4,59, p99 0,101/0,272
+  Nguyen nhan Lip > 1 da sua: (a) dinh sau trong dau gan O (curly01 r 16 mm) -> them min(1, r/r_bar_A); (b) delta tho nhay ~20 mm
+  o vanh tai -> luot lam tron ben. Con lai s4: canh sau tai short_side_do (h -4 mm), vi sigma 4 do qua hep.
+6. D3 - bang tong (67 kieu; lo da = vung dinh 40 mm)
+  bien the         lo>=1%/>=3%  >=3% ngoai von ho  lat / lat that  phong tv  day_a/day_b/day_c (tong)  ap ms tv/max  dung bang
+  T (hien nay)       12 / 5        4                3249 / 2074     11,07     13525/58748/17253           -             -
+  S (G-8)             3 / 0        0                3234 / 2044     11,93      7679/61229/17205          26,6 / 709    (moi kieu)
+  chi chong mat       3 / 3        3                1767 / 1152     20,99      4773/36182/8004            0             0
+  s4 (luoi 2)         3 / 2        2                2196 / 1492     11,85      4135/67838/8004            0,35 / 8,0    700 ms
+  s8 (luoi 2)         3 / 2        2                2213 / 1504     12,08      5111/66619/8004            0,33 / 8,0    1010 ms
+  s8 luoi3 (de xuat)  3 / 2        2                2212 / 1499     12,08      5140/66585/8004            0,32 / 7,7    259 ms
+  s4 O ngang mat      3 / 2        2                2186 / 1453     11,89      4141/67911/8004            0,33 / 8,0    700 ms
+  (60->150 trung 40->80 o moi cot; phong tren dau mau 11,75 mm; profile thu; T_xau%/S_xau% khop do.tsv 67/67.)
+  Lo >= 1 %: short04 2,3 %, elvs_short_side_do 3,1 %, grinsegold_wig_bun_blonde_braids 8,5 % (T: 1,55 %). Wig_bun tang do buoc
+  CHONG (chi chong: 7,75 %): toc nang len 15 mm thi lo chan; short_side_do la no cu (ngoi sau vao dau mau, xem G-7).
+  day_c (dinh day ma o xa da mau > 40 mm) giam 17253 -> 8004 o moi bien the co chong: phan lon la toc dai cham vai, nho chong len.
+7. D4 - chan toc / mai
+- Luat 2 (15 kieu): chan toc tren long may, trung vi: hien nay 33,6 mm -> s8 46,1 [36,4..56,1]; muc nen con phai them de toi 50 mm:
+  hien nay 17,4 [4,0..29,1] -> 3,9 [-11,8..14,4] (4 kieu da qua 50: curled_under_bob, learning_anime, 2 kieu wig_* grinsegold).
+- Luat 5 + vuot tran (11 kieu): mep mai thap hon tam mat (-21,3 mm): truoc 11 kieu, sau 7 (mai len ~15 mm, vd straight_bangs
+  -34,8 -> -19,4; katherine -40,5 -> -24,9; bob01 -99,5 -> -83,4). 7 kieu con lai (bob, alpha7_long...) la toc dai buong truoc.
+8. D5 - lech con lai sau chong (nv - mau, mm): cam +17,9 -> +2,6; dinh +1,5 -> -13,8. Tia r_B - r_A truoc -> sau: dinh -0,2 -> -15,6;
+  tran 30 do +0,6 -> -5,5; tai -4,8 -> -3,9; tren tai -3,4 -> -6,7; gay -30 do -12,6 -> -5,1; sau 0 do -0,8 -> -0,4; cam -60 do -18,9 -> -5,8.
+  => chong mat dung cho mat/cam, nhung day dinh dau mau cao hon dinh nv 15 mm; buoc chieu keo lai (con 1,4 mm trung vi o dinh).
+9. D6 - to_xuyen_tam.png (6 kieu x hien nay|moi x truoc|ben; "hien nay" = T, chua G-8). Toi da xem:
+  short04: hien nay thung lo dinh (nhin ben), moi kin. straight_bangs: mai len, thay mat ro hon. ponytail01, braid_bun: duong chan
+  toc tran cao va gon hon. long01: gan nhu nhau. short_side_do: gan nhu nhau. Khong thay meo, gai hay lat tren anh.
+
+10. KET LUAN (s8 luoi3)
+  - Lech da dau <= 1-2 mm:  trung vi 0,64, p90 1,71 -> DAT; max 3,0 mm o dinh -> chua dat neu doi MOI dinh <= 2 mm (s4 dat 2,04 nhung Lip 1,2).
+  - Lip < 1: max 0,475 -> DAT.
+  - Lo da >= 1 % <= 7 kieu: 3 -> DAT.  Khong kieu >= 3 % ngoai von ho: 2 kieu (short_side_do 3,1; wig_bun_blonde_braids 8,5) -> KHONG DAT
+    (G-8 dat 0). Ca hai do buoc chong, khong do buoc chieu.
+  - Tam giac lat khong tang: 2212 vs T 3249 / G-8 3234 -> DAT (giam 32 %; lat that 1499 vs 2074).
+  - Them <= 30 ms/kieu: ap 0,32 ms tv, 7,7 ms max (curly01, 123k dinh) -> DAT; dung bang 259 ms MOT lan / nhan vat (G-8 26,6 ms tv
+    nhung moi kieu, max 709 ms).
+  - Khong hon G-8 o: lo da >= 3 % (2 vs 0), lech da dau cua G-8 (chua do bang
+    cung thuoc do_f::d1, nen chua so duoc), phong trung vi (12,08 vs 11,93, ngang nhau). Hon o: lat (-32 %), Lip (0,475 vs 4,59), toc do, chan toc / mai (+15 mm).
+  Hang so: buoc 3 do, sigma 8 do, sigma_ben 12 do, loc 5 mm, kep 25 mm, gan/xa 40/80 mm, y_tat 0,60/0,85, O = tam cau hop so.
+
+11. CHUA KIEM / RUI RO
+  - Bai CO SAN hinh_gia_cau_sang_elip (G-8, nan.rs) FAIL: "dinh gan da lech 4.995 mm" - bai cua agent truoc, toi khong sua.
+  - Da thu 4 than cuc tri thanh dau/mat (muc 13); chua thu than dang nguoi that, chua thu ket hop nhieu thanh. D1 la do trong mau.
+  - Cot lo da (do_da_ho) la THUOC SAI khi chan toc nang: dai 25-40 mm duoi dinh an vao tran (muc 12). Can thuoc moi (theo da dau mau
+    chieu sang, hoac theo duong chan toc) truoc khi dung cot nay lam tieu chi; tieu chi ">= 3 %" o muc 10 vi the chua ket luan duoc.
+  - Chua do lech khop G-8 bang cung do_f::d1 (so 2,18/5,12 la "truoc", khong phai G-8).
+  - Chua dua vao src/, chua co bai cho dong nhat ky; anh chi 6 kieu, 2 goc.
+
+12. GOC LO DA TANG (do them 2026-12-19; to anh _log/dot_1812h/om_dau/to_lo_da.png, to_lo_da_dau_nho.png - toi da xem)
+  - Kieu tang so voi T (Antonia, s8 luoi3): wig_bun_blonde_braids 1,55 -> 8,53; elvs_short_side_do 0 -> 3,10; toigo_blunt_bob_with_bangs
+    0 -> 0,53. Moi phan tang nam o dai "tren" (25-40 mm duoi dinh) va cot "cam" (nhin tu truoc); cot dinh (0-25 mm) khong tang.
+  - wig_bun (THUNG_CT): T co 7 tam giac ho rai rac o gay (z -60..-100 mm); moi bien the co chong: ~10 tam giac cung mot dai PHIA TRUOC
+    z +44..+53 mm, x -29..+25 mm, dh 38-40 mm (sat mep duoi cua dai do 40 mm), phan lon "0 giao" (khong co toc phia tren = da tran).
+  - Hinh hoc: dinh nv cao hon mep tren long may 93,2 mm => mep duoi dai do = 53 mm tren long may. Chan toc wig_bun: T 46 mm, chi chong
+    59 mm, moi 56 mm tren long may (dich 50 cua luat 2). Chong giu khoang mat-chan toc cua dau mau, nen chan toc len tren 53 mm va dai
+    do an vao tran. Tren dau mau kieu nay ho: dinh 0 %, tren 1,8 %, cam 0 % (do.tsv cu).
+  - Anh: truoc / ben / tren deu kin, khong lo nao; tran cao hon, tu nhien. short_side_do: anh hai ban nhu nhau, khong thay lo.
+  => KET LUAN: loi cua THUOC DO (dai co dinh 25-40 mm duoi dinh dau nv), khong phai cua buoc chong hay tai san. Bang chung: vi tri
+     (mep truoc, dh 38-40 mm, khong co toc phia tren), chan toc 56 mm nam trong khoang tran nguoi binh thuong, anh khong co lo.
+13. NHAN VAT KHAC (bai do_xt_than; OM_THAN, 67 kieu, T vs s8 luoi3 tren CUNG than; _log/dot_1812h/om_dau/than/, tom_than.py)
+  than (thanh)       dy mm   D1 da dau tv/p90/max: truoc -> moi    lip max   lo>=1%/>=3% T -> moi   lat (that) T -> moi
+  goc Antonia        +15,3   2,18/5,12/6,96 -> 0,64/1,71/3,01     0,475     12/5 -> 3/2            3249 (2074) -> 2212 (1499)
+  dau to (Head big=1)  +17,0 2,40/5,41/7,73 -> 0,70/1,98/3,33     0,553     10/4 -> 1/0            3259 (2208) -> 2176 (1549)
+  dau nho (Head big=-1)+13,6 2,07/4,88/7,62 -> 0,55/1,37/2,69     0,431     11/6 -> 6/5            3429 (2106) -> 2484 (1660)
+  mat dai (Face long=1)+15,3 = goc                                0,475     12/5 -> 3/2            3266 (2091) -> 2212 (1504)
+  mat ngan (Face short=1)+15,3 = goc                              0,475     12/5 -> 3/2            3243 (2068) -> 2217 (1498)
+  - Face long/short chi doi cam (day hop dau -11 / +11 mm); mat va so giu nguyen => dy va D1 trung goc. Dung bang 259-265 ms moi than.
+  - Dau nho: 8 kieu lo tang (wig_bun 1,4 -> 15,4; short04 8,5 -> 13,3; short_side_do 0 -> 6,3; hair_bun_brown 0 -> 7,0;
+    curled_under_bob 0,5 -> 3,5; 3 kieu < 1,5 %), tat ca o dai "tren"; chan toc 43-50 mm tren long may. Dau nho thi khoang dinh-long may
+    ngan hon nen dai do an vao tran nhieu hon. Anh dau nho (to_lo_da_dau_nho.png): short04 ban T THUNG LO tren dinh (nhin tren / ben),
+    ban moi kin; wig_bun ban moi kin. => cung loi thuoc do o muc 12.
+14. THUOC MOI "LO DA DO DAT TOC" ho_fit (tests/om_dau/do_ho_fit.rs, bai do_ho_fit + tu kiem hinh_gia_ho_fit_bang_0 QUA = 0 dung)
+  Dinh nghia: diem = tam tam giac da dau mau (trong so dien tich) DUOC TOC CHE tren dau mau (tia phap tuyen <= 150 mm, alpha >= 0,5 nhu
+  do_da_ho) -> diem gan nhat tren da nv cua f(p) (T: f = id; moi: dy + chieu) -> thu che voi toc da dat xong. ho_fit = dt(mat che)/dt(che).
+  Vung a: y > mat mau + 50 % (mat -> dinh mau) (khong chinh nguong; chi 222 tam giac vi dinh dau mau thua); vung b: moi diem che tren cam mau.
+  than / bien the      fit_a >=1% / >=3% (ngoai von ho)   tv / max fit_a   5 kieu te nhat (fit_a %)                          fit_b tv / max
+  goc T                9 / 2 (1: culturalibre_05)         0 / 14,7         short04 14,7; culturalibre_05 3,9; micky_afro 2,6; braid01 2,4    3,8 / 8,8
+  goc moi              1 / 0 (0)                          0 / 1,5          witchy_lil_bob 1,5; ponytail01 0,3; wig_bun 0,3; faydaen_1 0,2    4,5 / 8,5
+  dau to T / moi       10 / 3 (2) -> 1 / 0 (0)            max 13,7 -> 1,5  T: short04, culturalibre_05, micky_afro; moi: witchy 1,5          4,0 -> 4,6
+  dau nho T / moi      8 / 2 (1) -> 1 / 0 (0)             max 14,1 -> 1,5  T: short04, culturalibre_05; moi: witchy 1,5, wig_bun 0,3        3,9 -> 4,5
+  Von ho tren dau mau (ho_mau_a >= 3 %): braided_rows, wig_bun, ponytail01, hair_bun_brown, short04.
+  6 kieu rieng (goc, fit_a T -> moi): wig_bun 0 -> 0,26; short_side_do 0,21 -> 0; short04 14,7 -> 0; blunt_bob_with_bangs 0 -> 0;
+  hair_bun_brown 0 -> 0; curled_under_bob 0 -> 0 (dau to 0,29). Dau to / nho tuong tu (sai khac <= 0,3).
+  Kiem bang mat (to_ho_fit.png, to_lo_da*.png): short04 T 14,7 -> anh T thung lo tren dinh, moi kin (dung). ponytail01 T 1,3 / moi 0,3 ->
+  anh T co dom sang o dinh, moi khong (dung). witchy_lil_bob 1,5 ca hai -> anh khong thay ho ro (co the la duong re ngoi): thuoc co the bao du.
+  KET LUAN theo thuoc moi (vung a): T dat "<= 7 kieu >= 1 %"? KHONG (8-10); "khong kieu >= 3 % ngoai von ho"? KHONG (1-2). Ban moi: DAT ca
+  hai tren ca 3 than (1 kieu >= 1 %, 0 kieu >= 3 %). Vung b (ca ben / gay): moi hoi cao hon T (tv 4,5 vs 3,8-4,0), chua xem anh vung nay.
+  CHUA KIEM: vung b cao do vien toc / tai hay do ho that; vung a thua (222 diem); khong tinh nhin tu may anh; chua thu than dang that.
+15. CONG G-9 TREN MA THAT (2026-12-19; bai #[ignore] cong_g9 o tests/om_dau/cong_g9.rs; so tung kieu _log/dot_1812h/om_dau/cong_g9.tsv,
+  tom tat cong_g9_tom.txt; than khac cong_g9_<nhan>.tsv / cong_g9_tom_<nhan>.txt; log cong_g9_{goc,dau_to,dau_nho}.log)
+  Duong THAT = KhoTocThat::dung sau dat_dinh_mat (pm.tam[1]); Dy lay tu chinh kho (xuyen_tam().dy_gan_nhat). Duong so sanh G-5b =
+  ma_tran_dau_mau + dat_theo_dau_mau, do trong CUNG bai. Do pre-day: dat_xuyen_tam + bang_dau_mau(ThamSoXt::default()) cua xuong_toc;
+  kiem: luoi kho tra ve TRUNG TUNG BIT dat_xuyen_tam 67/67 kieu (ca 3 than) => cac so duoi day la cua duong app.
+  Antonia mac dinh (profile thu, 67 kieu; Dy +15,32 mm; kho dung bang 1 lan cho 67 kieu):
+  cong  noi dung                                        G-5b            G-9 ma that          ket qua
+  (b)   lech da dau f tv / p90 / max (mm)               -               0,64 / 1,71 / 3,01   DAT (<= 1,0 / 2,0)
+  (b)   Lip(u) lon nhat tren canh toc                   -               0,475                DAT (< 1)
+  (c)   tam giac lat tong (lat that)                    3249 (2074)     2213 (1501)          DAT
+  (d)   day loai a / b / c                              13525/58748/17253  5140/66585/8004   DAT (a <= 6762)
+  (e)   ho_fit vung a: kieu >= 1 % / >= 3 % ngoai von ho  9 / 1         1 / 0 (lon nhat witchy_lil_bob 1,54 %)  DAT (<= 7 / 0)
+  (f)   ap bang: tv / max (ms)                          -               0,33 / 7,94          DAT (<= 30)
+  Thoi gian (in, khong chan): bang that bang_dau_mau 96 ms (nhieu luong, <= 8) vs ban thu 1 luong 268 ms; KhoTocThat::dung tron moi kieu
+  tv 336 ms / max 1284 ms (o4saken_curly01; gom doc GLB + anh, kieu da nho thi khong doc lai); lan dung dau tien 439 ms (gom dung bang).
+  (g) than khac (OM_CHI_IN, khong assert; cung cong deu dat neu ap):
+    dau to (Head big=1)   Dy +17,00; da dau 0,70/1,98/3,33; Lip 0,553; lat 3259 -> 2179 (that 2208 -> 1549); day a 12347 -> 4707;
+                          ho_fit 10 / 2 -> 1 / 0; ap max 8,58 ms
+    dau nho (Head big=-1) Dy +13,63; da dau 0,55/1,37/2,69; Lip 0,431; lat 3429 -> 2484 (that 2106 -> 1660); day a 15341 -> 5838;
+                          ho_fit 8 / 1 -> 1 / 0; ap max 8,81 ms
+  SO MA THAT - BAN THU "s8 luoi 3" (cung Dy, ban thu = ban sao luu g9_cong/.../om_dau/xuyen_tam.rs, Doi(kc_m, Dy), 1 luong): do lech vi tri
+  dinh lon nhat sau day_va_do tren 67 kieu = 0,0000 mm (Antonia) / 0,0001 mm (dau to, dau nho) => chi la sai so lam tron (ban thu doi
+  truong bang Doi, ma that dung truong tren dinh da cong Dy). Bang hop le trung (5835/7320). So voi muc 11-14: lat 2212 -> 2213, lat that
+  1499 -> 1501 (lech 1-2 tam giac, cung co lam tron); con lai trung.
+  Bo do: tests/om_dau/xuyen_tam.rs nay chi re-export xuong_toc::xuyen_tam; hinh_gia_xt_* truyen tuong minh buoc 2 / sigma 4 (Default cu),
+  van qua (lech 0,478 mm <= 0,5). Bai G-8 danh dau #[ignore = "G-8 da bi G-9 thay ..."]: hinh_gia_cau_sang_elip, hinh_gia_trung_bit_khi_cung_dau,
+  do_67, anh_6 (nan.rs giu nguyen). do_xt / do_xt_than van goi truong_lech (bien the S cua G-8) qua do_xt::chay: de nguyen ly do "du lieu that".
+  CHUA KIEM: chi 3 than (Antonia + dau to / nho); lech da dau do tren chinh mat dung bang; khong xem anh lai (anh muc 11-14 la cua ban thu,
+  nay da chung minh trung ma that); thoi gian la profile thu (khong do --release); chua chay qua exe app.

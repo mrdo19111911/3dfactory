@@ -1,0 +1,22 @@
+{
+ "dung_cu": {
+  "lun": 0,
+  "lun_thay": 0,
+  "lun_pt": 0.0,
+  "lun_sau_mm": -3.7,
+  "dao": 404,
+  "cap": 2514,
+  "dao_pt": 16.07,
+  "gian_p99": 2.73
+ },
+ "dung_moi": {
+  "lun": 5,
+  "lun_thay": 3,
+  "lun_pt": 0.02,
+  "lun_sau_mm": 5.5,
+  "dao": 98,
+  "cap": 2514,
+  "dao_pt": 3.9,
+  "gian_p99": 1.74
+ }
+}

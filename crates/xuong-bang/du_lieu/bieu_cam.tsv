@@ -1,0 +1,14 @@
+# Biểu cảm dựng sẵn (xuong_bang::ten_viet::bieu_cam). Cột cách TAB: tên, preset VRM (- = không), núm=giá,…
+# CHỈ dùng núm có hình (37 núm của ghep/mat_nguon.rs; test xuong-app/tests/de_dung_mat_song.rs kiểm). "Mặt nghỉ" = mọi núm về 0.
+Mặt nghỉ	neutral	
+Cười	happy	mouthSmileLeft=0.8,mouthSmileRight=0.8,cheekSquintLeft=0.4,cheekSquintRight=0.4
+Cười mỉm	-	mouthSmileLeft=0.35,mouthSmileRight=0.35
+Ngạc nhiên	surprised	browInnerUp=0.8,browOuterUpLeft=0.7,browOuterUpRight=0.7,eyeWideLeft=0.7,eyeWideRight=0.7,jawOpen=0.35
+Nhắm mắt	blink	eyeBlinkLeft=1,eyeBlinkRight=1
+Nháy mắt	-	eyeBlinkLeft=1,mouthSmileLeft=0.4
+Buồn	sad	browInnerUp=0.7,mouthFrownLeft=0.6,mouthFrownRight=0.6
+Giận	angry	browDownLeft=0.9,browDownRight=0.9,noseSneerLeft=0.5,noseSneerRight=0.5,mouthFrownLeft=0.4,mouthFrownRight=0.4
+Chu môi	ou	mouthPucker=0.8
+Há miệng	aa	jawOpen=0.6
+Ngái ngủ	-	eyeBlinkLeft=0.6,eyeBlinkRight=0.6,eyeLookDownLeft=0.4,eyeLookDownRight=0.4,jawOpen=0.2
+Khó chịu	-	browDownLeft=0.5,browDownRight=0.5,noseSneerLeft=0.7,noseSneerRight=0.7,mouthUpperUpLeft=0.4,mouthUpperUpRight=0.4

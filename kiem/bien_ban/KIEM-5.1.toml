@@ -1,0 +1,27 @@
+id = "KIEM-5.1"
+ket_luan = "dat"
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["kiem/QUY_TRINH.md (50 dòng)", "kiem/bien_ban/_mau.toml", "kiem/bien_ban/XUAT-1.2.toml (biên bản chạy thử)", "kiem/phu_cong.py (cổng quy-trinh)"]
+chat_luong = "QUY_TRINH.md ngắn gọn, đủ bốn bước, định dạng biên bản (bảng khoá + quy tắc dat/truot/khong_dat), lệnh chuẩn và ngoại lệ bộ kiểm VRM; mọi lệnh được nhắc đều có thật trong xuong-kiem (cong --muc, co, bien-ban). _mau.toml là TOML hợp lệ, đủ khoá bắt buộc. Yếu nhẹ: bảng khoá trong QUY_TRINH không liệt kê file_muc/chat_luong chi tiết (mẫu có); cổng chỉ đếm dòng + kiểm file tồn tại, không kiểm nội dung biên bản."
+lenh = [
+  "python -I kiem/phu_cong.py quy-trinh",
+  "python -I (tomllib) đọc kiem/bien_ban/_mau.toml, liệt kê khoá",
+  "target/debug/xuong-kiem.exe bien-ban --goc <scratch>/kiem_dot/k51   (chép _mau.toml thành MIEN-1.1.toml, sửa id)",
+  "ls ke_hoach/00_quy_uoc.md ke_hoach/KIEN_TRUC.md; grep '## 7' KIEN_TRUC.md",
+]
+ly_do = "Tiêu chuẩn: kiem/QUY_TRINH.md <=80 dòng + bien_ban/_mau.toml; chạy thử trọn trên XUAT-1.2 ra 1 biên bản. Đo: QUY_TRINH.md = 50 dòng (<=80); _mau.toml parse được, có đủ khoá id, ket_luan, vong, ngay, nguoi_kiem, file_muc, chat_luong, lenh, ly_do, loi_chan, loi_khong_chan, ghi_chu, [so_do]; chép mẫu thành biên bản thật thì `xuong-kiem bien-ban` đọc được (1 đọc được, 0 hỏng, XONG (1)); _mau.toml bị bỏ qua khi tổng hợp (không xuất hiện). Biên bản chạy thử XUAT-1.2.toml tồn tại, ket_luan=dat, có lenh/ly_do/so_do. Tài liệu tham chiếu (00_quy_uoc.md, KIEN_TRUC §7) có thật. Chính các biên bản của lượt này (8 file) đã được viết theo đúng mẫu và quy trình này, và `bien-ban` đọc được."
+loi_chan = []
+loi_khong_chan = [
+  "XUAT-1.2.toml dùng khoá cũ `loi = []` (không phải loi_chan/loi_khong_chan) và thiếu chat_luong: biên bản chạy thử có trước mẫu; vẫn đọc được vì trình đọc khoan dung. Nên chuẩn hoá khi ghi vòng sau.",
+  "QUY_TRINH không nói rõ cách đánh số `vong` khi tác giả sửa nhiều hơn 1 lượt ngoài câu 'Quá 2 vòng: báo người điều phối' - đủ dùng.",
+]
+ghi_chu = [
+  "Cổng KIEM-5.1 (phu_cong.py quy-trinh): DO dong_quy_trinh=50, mã 0. Cổng phụ KIEM-4.1 (phu-id) mã 0 nhưng loại 5 ID đợt sau bằng danh sách cứng (xem biên bản KIEM-4.1).",
+]
+
+[so_do]
+dong_quy_trinh = "DO dong_quy_trinh=50 (<=80)"
+mau_toml = "hợp lệ; khoá: chat_luong, file_muc, ghi_chu, id, ket_luan, loi_chan, loi_khong_chan, ly_do, ngay, nguoi_kiem, so_do, vong; so_do: cargo_test, file_dai_nhat, ham_dai_nhat, xuong_kiem_co"
+bien_ban_thu = "XUAT-1.2.toml: ket_luan = dat"
+doc_mau_qua_bien_ban = "ID | kết luận | ngày; MIEN-1.1 | dat | 2026-12-11; 1 biên bản đọc được, 0 file hỏng; XONG (1): MIEN-1.1"

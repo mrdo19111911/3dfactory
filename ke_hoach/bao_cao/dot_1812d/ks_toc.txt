@@ -1,0 +1,33 @@
+KS-toc (2026-12-18) - khao sat "Tang toc toc" (chi doc ma, chay exe 1812c an, khong sua gi)
+
+1. DA GHI SAN
+- Chua co muc "Tang toc toc" trong TODOS/ke_hoach. Co so lien quan: TOC-3.8 (mo phong < 0,3 ms/khung, assert luot nhanh nhat), TOC-3.6 (buoc day < 1 ms/khung), GD-2.3 (tre doi toc <= 100 ms, tre.rs). Handoff thu-vai: toc 0,75-1,17 ms/khung (do trong test, lan 2026-12-15).
+- Chua co muc tieu khung/s rieng cho toc; chua co cong GD-2.x nao do ms/khung toc dang phat.
+
+2. SO DO NEN (exe 1812c an, 1280x800, clip Di bo, 5 doan x 3 s, chay lan luot; cargo.exe=0 nhung may khong ranh: nguoi dung dang mo app + agent khac, CPU ~33 %)
+ ca                                   khung/s trung vi (min-max)     ms/khung
+ a  mac do, KHONG toc                 57,0 (55,7-57,3)               17,5
+ b  + Toc duoi ngua dai (dung dua)    49,0 (41,7-49,7)               20,4
+ c  + Toc trang xoa lech              50,0 (48,0-50,7)               20,0
+ c2 + Dai gon song (sinh, nang nhat)  45,7 (43,3-47,0)               21,9
+ d  nhu b, DUNG YEN (khong clip)      63,0 (63,0-63,0)               15,9 (tran 63 khung/s)
+ e  nhu b nhung tat "Toc dung dua"    55,3 (55,0-55,7)               18,1 (toc cung theo Head)
+=> Toc duoi ngua: +2,9 ms/khung so voi khong toc; trong do mo phong (b - e) ~ 2,3 ms, con lai ~0,6 ms (ve + LBS cung). Ca toc dang sinh nang hon: +4,4 ms.
+Khong co bang cong doan: XUONG_DO_KHUNG chi in trong vong chinh (vong.rs het_khung), duong kich ban khong goi => khong co. (Khong them ma do.)
+Kich ban/log: _log/dot_1812d/toc/kb_{a,b,c,c2,d,e}.txt, run_*.log. So lon cho thay: chua do rieng tung pha cua buoc_toc_song.
+
+3. MOI KHUNG TOC LAM GI (khi phat clip, toc_song.bat)
+- Toc la THE (the/dai tam giac) cho 2 tep GLB (ponytail ~2,6k dinh, 9,9k chi so; white hair ~7,6k dinh) va dai/soi sinh bang code (dai_song 320 lon x 29 diem x 2 dinh ~ 18k dinh). Ve: 1 luot/vat lieu (toc_the hoac toc_soi), khong sap thu tu: alpha-to-coverage MSAA4 co ghi do sau, khong ve bong rieng, khong nhieu luot trong suot. Pipeline GPU khong doi moi khung ngoai bo dem dinh.
+- CPU, thu tu trong khung (xuong-app/src/ung_dung_vo.rs:53-65): (1) tao_dang_toc_vai (ung_dung_theo.rs:40-60): CLONE ca KetQuaTang cua toc (vi_tri, phap, uv, tam), LBS cung theo Head + chuan hoa phap tuyen, dat dong=true; (2) buoc_toc_song (ung_dung_toc_song.rs:79-144) GHI DE ket qua (1): lbs than neu khong co dinh_gan; tich dt, n=round(tich*60) buoc (toi da 4); moi buoc TocSong::buoc (xuong-toc/toc_khung.rs:44): dat_than, MoPhongToc::buoc (FK khung gop + collider ra the gioi + buoc_loc lo xo pha rong), gan_da (ma_tran_da + lbs_dinh, cap phat Vec), day_toi (DayTocNhanh::day: cap_nhat TAT CA phan than - dau/co/nguc + 4 tay, viem nang tay quet het dinh vung tay; loc can du; di bo tam giac; 1 luong neu < 2048 do/khung); sau do gan_phap (tinh lai ma_tran_da lan 2 + normalize) vao l.phap; (3) canh.cap_nhat -> dua_len: cung_cau_truc so tam + uv, doan_doi (canh_luoi.rs:158), roi ghi_dinh -> KhoLuoi so lai doan_doi lan 2 (xuong-ve doan_doi.rs) va chep lai vao ban CPU; chi ghi cac doan doi len GPU (toc dong het -> ~24 B/dinh/khung: ponytail ~63 KB).
+- Khong dung nhieu luong cho toc (day chi chia luong khi >= 4096 lot do); khong lam lai khi dung yen CHI KHI khong co clip (ung_dung_toc_song.rs:52); khi clip dang TAM DUNG (dang_phat=false) van chay lo xo + day moi khung. Cap phat trong vong nong: clone KetQuaTang moi khung, 2 Vec<Mat4> moi khung trong gan_da/gan_phap, lbs `p` Vec trong tao_dang.
+
+4. TOI UU DE XUAT (xep theo loi ich/cong suc)
+ #1 Dung toc dung dua thi KHONG tao_dang toc (bo clone + LBS Head + normalize cua ket qua se bi ghi de). Dieu kien: ts.song san sang va khung nay se chay buoc_toc_song. Tep: ung_dung_theo.rs (+ ung_dung_toc_song.rs de dam bao khung dat_lai van co ban LBS). Loi: ~0,1-0,3 ms (uoc: ca duong toc cung = <= 0,6 ms theo ca e-a; chua do rieng). Hinh: TRUNG TUNG BIT (ket qua cuoi la ban sim). Rui ro thap. Test: so anh GD-8.1 0,0000 %, test de_dung_toc_song (do vi tri toc khung N giong truoc sua), ms/khung ca b.
+ #2 Gop gan_da/gan_phap dung chung ma tran da (tinh 1 lan/khung, khong cap phat Vec; neu khung khong co nghich_gan thi ma_tran_da con nghich dao f64 moi lan). Tep: xuong-toc/toc_khung.rs, mo_phong.rs. Loi nho ~0,03-0,1 ms. TRUNG BIT. Test: tests/toc_khung* (bit so voi truoc), TOC-3.8.
+ #3 DUNG YEN / TAM DUNG: neu tu the (cuc_bo) trung bit khung truoc va lo xo da lang (|v| < eps, state khong doi), bo qua buoc + gan_da + day + gan_phap, giu `ra`; cap nhat `luc`. Loi: ~2,3 ms/khung ca luc bam "Dung" va dung o dang bat ky (luc nguoi dung xem/chup). Hinh: trung bit neu dieu kien lang chat (nen chay buoc den khi state khong doi giua 2 buoc roi dong bang) - can test 2 s dung yen so anh bit; rui ro trung binh (lo xo co the troi cham). Tep: ung_dung_toc_song.rs, mo_phong.rs.
+ #4 Dua mo phong toc ra luong rieng, chay song song voi ao_song/LBS, ket qua tre 1 khung (nhu RongNhanh::buoc_tre cua vai). Loi: ~2,3 ms ra khoi luong chinh (lon nhat, nhung khung/s chi tang neu CPU con ranh; hien ao_song ~5 ms cung dung 4 luong). Hinh: tinh dung yen giong, DONG co tre 1 khung -> KHONG bit tren chuyen dong (khong anh chuan nao cham, nhung nho nguoi dung). Cong suc M-L (so huu `TocSong` qua luong, Arc nv/tt copy). Tep: ung_dung_toc_song.rs.
+ #5 Khung cham (n >= 2): chi gan_da + day_toi o buoc CUOI (lo xo chay du n buoc). Loi: chi khi < ~30 khung/s (hien khong thay: 45-50 khung/s => n = 1). Khong bit tren chuyen dong. De sau cung.
+ #6 Day tay: DayTocNhanh::cap_nhat quet het dinh vung tay + viem nang moi buoc; neu hop bao toc cach viem nang tay > XET + r thi khoi tinh r2 (chi giu than). Loi uoc ~0,1-0,5 ms (CHUA DO). Trung bit neu can bao thu. Tep: xuong-toc/day_phan.rs.
+ #7 Bo doan_doi lan 2 + so cau truc: cho lưới toc `dong` da biet doi het thi ghi thang (canh_luoi.rs:91-96, kho_luoi.rs). Loi ~0,03-0,05 ms. Trung bit.
+ Khong dang lam: ve toc (1 luot, khong sap, chi ~0,6 ms ca rigid+ve).
+ BUOC 0 (truoc khi viet code, S): chen dong ho 5 pha trong buoc_toc_song (lbs than / lo xo / gan_da / day / gan_phap) in qua XUONG_DO_KHUNG de biet 2,3 ms nam o dau; ts.ms da do san nhung khong in. Test TOC-3.8 bao <0,3 ms nhung app do ~2,3 ms => nghi tranh luong voi ao_song (4 luong) hoac day/cap_nhat tay; nen do truoc khi chon #3/#4/#6.

@@ -1,0 +1,2 @@
+GHEP XONG 2026-12-17 01:16. Bản: target/release/xuong-app-1612e.exe (kiểm: ke_hoach/bao_cao/kiem_1612d.txt = MO_DUOC).
+Tệp còn bị giữ tới khi có dau_do_may_xong.txt: xem mục "17/12 00:20" trong chia_tep_2026-12-16.md (gồm ghep/{mat_mi,xuat_mat}.rs, canh.rs). Các tệp khác của crates/** rảnh.

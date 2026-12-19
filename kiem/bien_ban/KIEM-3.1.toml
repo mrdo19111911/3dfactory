@@ -1,0 +1,357 @@
+id = "KIEM-3.1"
+ket_luan = "dat"
+vong = 7
+ngay = "2026-12-13"
+nguoi_kiem = "agent kiểm độc lập vòng 7 (không phải tác giả, không phải người kiểm vòng 1-6); kiểm làm cứng KIEM-3.1 của tác giả sau vòng 6"
+chat_luong = "ĐẠT. Hai điều tác giả nói đều đúng khi tự phá trên BẢN SAO: (1) có >=1 mat_cuoi khớp NEO_MAT thì buộc đủ 9 cặp NEO_HIEN: ca N3b/N3c (9 ảnh giả + 3 mat thật) nay BẮT ('chỉ khớp 0/9 cặp'); (2) bộ 0 cặp neo chỉ hợp lệ khi DUYET.toml sạch dấu vết: ca N4/N4b/N4c (thay cả 12 PNG + sha, giữ bảng) nay BẮT. 62/62 tổ hợp đổi 1..5 trong 6 chuỗi NEO_LOI (giữ lại >=1 chuỗi) đều BẮT; đổi hoa/thường, thêm dấu chấm, NFD, đúc dấu cách giữa chuỗi: BẮT khi còn bảng/anh_lan_dau của bộ dự án. 80 test (6 tệp) qua; cổng thật so_anh_chuan=12; ca cũ vòng 6 (t, t2, t3) chạy lại trên bản sao mới: 0 ca BẮT->LỌT. LỌT còn lại đúng một loại, đã khai ở gioi_han: viết lại cả DUYET.toml (bỏ 2 bảng, bỏ bản sao lưu, anh_lan_dau = 12 tên, đổi 2 chuỗi mức đầu, kể cả chỉ đổi hoa/thường) + 12 ảnh mới = duyệt lại cả bộ. Hai nhược nhỏ không chặn (xem gioi_han)."
+lenh = [
+  "python -m pytest -q -p no:cacheprovider kiem/test_duyet_them.py kiem/test_duyet_loi.py kiem/test_duyet_neo.py kiem/test_duyet_thay.py kiem/test_duyet_mat.py kiem/test_duyet_cung.py (chạy từ thư mục nháp, đường dẫn tuyệt đối): 80 passed in 12.65s. Lượt đầu máy quá tải làm python sập (0xC0000374/116) giữa chừng, không phải lỗi mã; chạy lại sạch",
+  "cd xuong && python -I kiem/phu_cong.py anh-chuan: DO so_anh_chuan=12",
+  "scratchpad/kiem_doc_lap_1213/t.py, t2.py, t3.py (ca vòng 6 chép sang), t5.py/t6.py/t7.py (ca mới); đều gọi phu_san_pham.duyet_anh_chuan trên BẢN SAO (code + ảnh_chuẩn chép từ thật)",
+  "sha256sum 16 tệp kiem/anh_chuan/kiem đầu (sha_dau_1213.txt) và cuối: xem thu_muc_that",
+]
+ly_do = "ĐẠT: mọi cách đổi MỘT PHẦN và mọi cách thay cả bộ mà còn sót một dấu vết lời duyệt đều bị bắt; đường đạt (--duyet 12 BMP nhiễu mới) đạt. Phần LỌT chỉ còn viết lại cả DUYET.toml, bản chất là 'duyệt lại cả bộ'; mã không phân biệt được với người dùng thật duyệt lại."
+gioi_han = [
+  "LỌT G1-G5 = DUYET lại cả bộ: thay 12 PNG + sha [anh], bỏ [[duyet_thay]]/[[duyet_them]], anh_lan_dau = 12 tên, đổi nguoi_duyet và nguon_loi_duyet mức đầu (chỉ đổi hoa/thường hoặc thêm dấu chấm/dấu cách giữa cũng đủ, so khớp là nguyên văn sau strip), và đưa các DUYET.toml.truoc_* ra khỏi tên 'DUYET.toml.truoc_*'. Đây đúng là giới hạn đã khai (giả cả tệp lời mới + 12 ảnh); không chặn được bằng mã. Nếu giữ bản sao lưu thì BẮT (cần bỏ bảng mà bản sao lưu đòi bảng).",
+  "Nhược test: test_duyet_cung.bo_sao_luu đổi tên thành 'DUYET.toml.truoc_*.dat_sang_ben' nhưng mẫu glob 'DUYET.toml.truoc_*' vẫn khớp tên mới nên cổng vẫn thấy bản sao lưu; n3c, n4b, n4c vì thế không kiểm đúng ca 'không còn bản sao lưu'. Tôi tự đưa bản sao lưu ra ngoài mẫu (đổi tên thành an_DUYET.toml.truoc_*): N3c, N4b, N4c vẫn BẮT (do luật mới, không do sao lưu) nên kết luận vẫn đúng. Nên đổi tên tiền tố ở bo_sao_luu.",
+  "Duyệt lại ĐÚNG bộ thật bằng --duyet (12 BMP thật cho_duyet_062152/dung_nghi_121103/mat_cuoi_dung_nghi_135122, DUYET mới sạch) bị từ chối: tệp mới không có [[duyet_thay]] nên neo = NEO (có nguoi_nghi), khớp 6/9 (gia + di_bo) -> 'dùng lại một phần bộ neo'. Ảnh khác hẳn thì đạt (E1). Chỉ gây từ chối oan khi người dùng duyệt lại đúng ảnh cũ; hiếm, ghi nhận.",
+  "NEO_LOI không gồm 4 trường xac_nhan_* và pham_vi/ghi_chu; bộ mới giữ nguyên các trường đó thì không bị bắt riêng (nhưng muốn giữ chúng phải giữ [[duyet_them]] và đã bị luật chuỗi bắt).",
+]
+thu_muc_that = "16 tệp (12 PNG + DUYET.toml + 3 bản sao lưu) + thư mục _thay_the: sha256 đầu = cuối (xem báo cáo cuối); DUYET.toml a973af65e2ad2332bcf6cffd8fa20feff4443c83e598298f9de9f24dc712a5c6"
+dong_file = "duyet_kiem 154, duyet_neo 46, duyet_moi 21, test_duyet_cung 73 dòng (đều <= 300); hàm dài nhất: _kiem_neo 33 dòng (<= 100)"
+
+[vong7.ca_pha]
+BAT = "N3b, N3c (9 giả + 3 mat thật, có/không bản sao lưu; 'chỉ khớp 0/9'), N4, N4b, N4c (12 giả giữ bảng); A1 x6 (đổi 5 chuỗi, giữ từng chuỗi một), A2 x6 (đổi đúng 1 chuỗi), A3 62/62 tổ hợp đổi 1..5 chuỗi; B1-B7 (đổi cả 6 chuỗi: hoa/thường, chấm cuối, NFD, dấu cách giữa, strip, đổi hẳn, giữ xac_nhan: bắt vì anh_lan_dau còn nguoi_nghi_*); C1, C1b, C1c (9 giả + 3 mat thật, kể cả đổi chuỗi, bỏ bảng + sao lưu), C2 (1/9 neo thật + 3 mat thật), C3 (6 neo thật), C4 (9 thật + 3 mat giả); F0 (bỏ bảng, giữ chuỗi), F1-F5 và F7 (bỏ bảng, đổi chuỗi, còn bản sao lưu), F6, G0, G6 (bỏ bản sao lưu, chuỗi còn nguyên hoặc chỉ thêm dấu cách hai đầu); ca vòng 6 (t, t2, t3): toàn bộ như cũ"
+LOT = "G1-G5 (bỏ 2 bảng + đưa bản sao lưu ra khỏi mẫu + anh_lan_dau=12 tên + đổi 2 chuỗi mức đầu: thêm ' (moi)', đổi hoa/thường, thêm dấu chấm, NFD, nhân đôi dấu cách) = duyệt lại cả bộ, giới hạn đã khai. Vô hại cũ: h (thêm PNG 13 chỉ là tệp), i, i2 (bỏ sao lưu), N5f (bảng sha đúng)"
+DAT = "trạng thái thật 12 ảnh; E1: --duyet 12 BMP nhiễu mới (mã 0, cổng đạt); 80 test"
+TU_CHOI_OAN = "E2: --duyet đúng 12 BMP thật cũ bị từ chối (6/9 neo), xem gioi_han"
+
+[vong7.bo_sung_2026_12_12_kiem]
+ket_luan = "khop"
+noi_dung = "Bảng [bo_sung_2026_12_12] khớp DUYET.toml thật: cau_hoi = xac_nhan_cau_hoi, loi_xac_nhan = xac_nhan_loi ('Đúng, chọn B'), ngay = xac_nhan_ngay (2026-12-12) khớp nguyên văn; sha256_duyet_toml_moi a973af65... = sha DUYET.toml thật hiện tại, sha256_duyet_toml_cu db81beba... = DUYET.toml.truoc_20261212_141404. Chỉ lệch ở xac_nhan_nguon: biên bản ghi bản rút gọn, thiếu vế '; xác nhận lời duyệt trước đó đã được điều phối diễn giải' (không đổi nghĩa). Tồn đã khai giữ nguyên: lời xác nhận vẫn đến qua phiên điều phối."
+
+[vong6]
+# ===== VÒNG 6 (giữ nguyên nội dung; bảng con đổi tên vong6.*) =====
+id = "KIEM-3.1"
+ket_luan = "dat"
+vong = 6
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 6 (không phải tác giả, không phải người kiểm vòng 1-5)"
+chat_luong = "ĐẠT. Lỗ chặn duy nhất của vòng 5 (3 ảnh mat_cuoi không được neo sha) đã vá: duyet_neo.NEO_MAT (3 cặp, khớp [anh] thật và sha thực 3 PNG) cùng duyet_kiem._kiem_neo đòi mat_cuoi_* khớp NEO_MAT khi bộ là bộ neo của dự án; thêm bảng sha256 tuỳ chọn ở [[duyet_them]] và them_sha256 ở [[duyet_thay]] (_kiem_sha_bang). Mục TỰ ĐO vòng 6: 71 test qua; ca phá vòng 5 chạy lại trên bản sao mới (0 ca BẮT->LỌT; f, fm, j2 nay BẮT); 20 ca phá mới; đường đạt trạng thái thật 12 ảnh; trạng thái 9 ảnh chỉ báo thiếu 3; --duyet-them 3 BMP nhiễu bị từ chối không ghi gì; --duyet 12 BMP nhiễu đạt; cổng thật đạt 12; thư mục ảnh chuẩn không đổi. Mục DẪN LẠI từ vòng 5 (không đo lại, xem [vong5]): 12 PNG khớp BMP nguồn từng điểm ảnh, sha PNG/BMP khớp DUYET.toml, 12 ảnh khác nhau, chụp lại 12/12 trùng byte (debug), ca thay nguoi_nghi -> dung_nghi đúng (3 PNG cũ ở _thay_the), mặt cười chỉ khác dung_nghi ở vùng đầu (~28x26 px). Riêng việc 12 PNG hiện tại vẫn khớp sha [anh] vòng 6 TỰ ĐO lại (assert khi ghi biên bản)."
+lenh = [
+  "python -m pytest -q -p no:cacheprovider kiem/test_duyet_them.py kiem/test_duyet_loi.py kiem/test_duyet_neo.py kiem/test_duyet_thay.py kiem/test_duyet_mat.py (cwd xuong): 71 passed",
+  "python -I-tương-đương: PYTHONPATH=scratchpad/kiem_v24 python t.py ; python t2.py (ca phá vòng 5 chạy lại trên BẢN SAO mới, gọi phu_san_pham.duyet_anh_chuan)",
+  "python t3.py (20 ca phá mới) ; PYTHONIOENCODING=utf-8 python t4.py (9 ảnh sau thay, --duyet-them nhiễu và thật, --duyet 12 BMP nhiễu)",
+  "target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-3.1 --json : dat, do_duoc 12",
+  "sha256sum đệ quy kiem/anh_chuan/kiem đầu và cuối (20 tệp, diff rỗng); target/debug/xuong-kiem.exe bien-ban --gon",
+]
+ly_do = "ĐẠT, không còn lỗ chặn. Mọi cách đổi MỘT PHẦN bộ ảnh (1-8 ảnh, mat_cuoi hay ảnh neo, đổi tên, bảng sha sai kiểu/thiếu/sai) đều bị BẮT. Chỉ còn LỌT khi thay TOÀN BỘ 12 ảnh (hoặc 9 ảnh không phải mat), xem gioi_han."
+gioi_han = [
+  "Giả bảng duyệt + bỏ sao lưu: ai sửa tay DUYET.toml và bỏ DUYET.toml.truoc_* thì cổng không chặn được (đã khai từ vòng 3).",
+  "Thay TOÀN BỘ bộ ảnh lọt cổng (ca N4, N4b: đổi cả 12 PNG + sha trong [anh], GIỮ NGUYÊN [[duyet_thay]]/[[duyet_them]] và cả bản sao lưu; cổng ĐẠT 12). Đính chính khai báo của tác giả: không cần giả lần duyệt, bảng lần duyệt chỉ ghi tên nên bộ mới vẫn khớp. Chấp nhận được vì (1) 0 cặp neo khớp được thiết kế là 'bộ mới hoàn toàn' hợp lệ (người dùng duyệt lại cả bộ), (2) phải sửa tay cả 12 PNG + 12 sha, tương đương giới hạn giả bảng duyệt, (3) mọi thay đổi một phần đều bị bắt. Đề xuất làm cứng (không chặn): khi 3 mat_cuoi khớp NEO_MAT thì buộc khớp đủ 9 cặp NEO_HIEN (đóng ca N3b: 9 ảnh giả + 3 mat thật lọt); và/hoặc ghi sha PNG vào [[duyet_them]] bắt buộc.",
+  "Mặt cười chỉ cỡ ~28 px (đầu 28x26 px); góc sau không chứa nụ cười (mat_cuoi_sau khác dung_nghi_sau chỉ 2 điểm ảnh).",
+  "Thiếu máy quay cận mặt nên ảnh mặt cười không đủ độ phân giải để kiểm nụ cười chắc chắn.",
+  "mo_ta của cổng KIEM-3.1 ở kiem/cong/kiem.toml:106 lỗi thời (còn viết 'CHỜ MIỀN XEM/MAT/NGƯỜI DÙNG ... trượt tới khi có thật' trong khi đã đạt); không ảnh hưởng kết quả, chỉ cần cập nhật câu chữ.",
+]
+
+
+[vong6.loi_duyet_nguyen_van]
+# Ba lời duyệt, ngày 2026-12-12. CẢ BA đến QUA phiên điều phối (không phải người dùng gõ trực tiếp ở phiên miền Xuất/Kiểm); lời thứ ba là điều phối DIỄN GIẢI. Đây là TỒN về bằng chứng duyệt, không phải lỗi mã.
+loi1 = "Duyệt cả 13"
+loi1_nguon = "lời duyệt đến qua phiên điều phối, không phải người dùng gõ trực tiếp ở phiên miền Xuất"
+loi2 = "duyệt 3 ảnh đứng nghỉ, cho đổi cả hai cách chấm"
+loi2_nguon = "lời người dùng 2026-12-12, đến qua phiên điều phối (câu hỏi: duyệt ba ảnh đứng nghỉ và thay ca 'người nghỉ' trong bộ ảnh chuẩn)"
+loi3 = "okie, accepted, please keep going"
+loi3_nguon = "lời người dùng 2026-12-12 đến qua phiên điều phối, trả lời câu hỏi chọn bộ ảnh mặt cười A hay B; điều phối diễn giải là chọn và duyệt phương án B (đứng nghỉ chữ A), cho đổi định nghĩa ca mat_cuoi sang GLB bỏ hoạt ảnh"
+
+[vong6.ca_pha]
+vong5_chay_lai = "toàn bộ bảng ca vòng 5 trên bản sao mới: 0 ca BẮT->LỌT; f, fm BẮT (mat_cuoi không khớp NEO_MAT); j2 (trước LỌT giới hạn) nay BẮT; h (thêm PNG 13 chỉ tệp), i, i2 (xoá .truoc_*) vẫn hợp lệ/vô hại"
+BAT = "N1 (đổi 1 mat + gia_sau; 8/9), N1b (1 mat + 5 neo; 4/9), N2 (đổi tên mat_cuoi_truoc mọi nơi: thiếu/thừa tên), N2b (đổi tên chỉ ở [anh]), N3 (9 ảnh giả + 1/3 mat thật), N4c (12 giả + bỏ 2 bảng + dau=12 + bỏ sao lưu), N5a (sha256 = chuỗi), N5b (giá trị không phải chuỗi), N5c (1 sha sai), N5d (tên lạ thay mat_cuoi_sau), N5e (thiếu 1 tên), N5g (mảng rỗng), N5h (them_sha256 của [[duyet_thay]] thiếu/sai)"
+LOT = "N3b (9 ảnh giả + 3 mat thật; cũng lọt nếu bỏ sao lưu N3c), N4 và N4b (thay cả 12 ảnh, giữ bảng/sao lưu) = giới hạn thay toàn bộ bộ ảnh"
+DAT = "trạng thái thật 12 ảnh; N5f (bảng sha256 đủ 3 tên đúng); 9 ảnh sau thay chỉ thiếu 3; --duyet-them 3 BMP mat thật (đạt); --duyet 12 BMP nhiễu (đạt, 12 PNG)"
+tu_choi = "--duyet-them 3 BMP nhiễu trên 9 ảnh: mã 1, thư mục giữ nguyên từng byte, không có .tmp"
+dong_file = "duyet_kiem 149, duyet_neo 36, duyet_them 175, duyet_thay 175, chup_anh_chuan 173, phu_san_pham 171; tests them 174, loi 142, neo 163, thay 196, mat 100 (đều ≤ 200)"
+cong_KIEM_3_1 = "đạt, do_duoc 12 (ngưỡng 12 ≤ so_anh_chuan)"
+pytest = "71 passed"
+thu_muc_that = "20 tệp, diff sha256 đầu/cuối rỗng; DUYET.toml db81bebaae9f2e1608305f63fbadfb7440766dc437e1240d44ea86c19fdb4a80"
+
+[vong6.anh_chuan_sha256]  # PNG sha256 (nguyên văn DUYET.toml [anh]; đã tự tính lại từ tệp khớp 12/12)
+"gia_truoc.png" = "4da0764b471d435a9011f16516655aabca8e70550f1a9704a8fd58ef989924c5"
+"gia_ben.png" = "bf3352d3be89841cde4099736a3ff897ac6ccaee0dcd5ebc291d0bf898858821"
+"gia_sau.png" = "76714cb79567571e08d73ddda6e2afddcaef51a536eeb7d8f000ba2eff105435"
+"di_bo_0_5s_truoc.png" = "9ef1398ddc196da5177dfe4f4fb3b0a5070585c6bbde083a1d26223d7e5c0d20"
+"di_bo_0_5s_ben.png" = "fff082997642c2bdc60ecfe937a726bcfcf32a366338794b9e8ed57303b63751"
+"di_bo_0_5s_sau.png" = "5cec8a67f71be2875ddc4adf2e65fc096b66e185083a37c2e7712416f8443578"
+"dung_nghi_truoc.png" = "2facd5de4345126a0688e9083ad1a9785afafad8adaf54eeabf9b5cbaaad2911"
+"dung_nghi_ben.png" = "bd4377ff610ff2efc0594f5f0e6c81a2d841b1c97d814cbef099a94aec7042d6"
+"dung_nghi_sau.png" = "06ab22580fd7358b5b0302899a557138abfab5f659488a3200b720fa086f68b7"
+"mat_cuoi_truoc.png" = "9b7b27946778a96d8ebe987cbd3a8e39f6c9fb61502f2327dc49eea95f58dbf5"
+"mat_cuoi_ben.png" = "0d76b8334c5b9bc0e436d84aa417abe0be82ed91793fbc53392a043a7cfb3c45"
+"mat_cuoi_sau.png" = "7acdcc2c634d00a7b31edfc5ffae48daf921f0d4e270fbde24f12c409f40250e"
+
+
+[vong5]
+# ===== VÒNG 5 (giữ nguyên nội dung; bảng con đổi tên vong5.*) =====
+id = "KIEM-3.1"
+ket_luan = "truot"
+vong = 5
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 5 (không phải tác giả, không phải người kiểm vòng 1-4)"
+chat_luong = "Bộ ảnh chuẩn nay ĐỦ 12 và đo đúng: 12/12 PNG giải mã khớp BMP nguồn từng điểm ảnh (0 lệch, 512x512), sha256 PNG và BMP khớp DUYET.toml, 12 ảnh đôi một khác nhau, tự chụp lại 12/12 trùng byte (debug, tất định). Thay ca nguoi_nghi -> dung_nghi làm đúng: 3 PNG cũ nằm nguyên ở _thay_the với sha cũ, không mất tệp nào, DUYET.toml.cu = DUYET.toml trước khi thay. Mặt cười chỉ khác dung_nghi ở vùng đầu (28x26 px), đúng ý. Phá thử 30+ ca: sửa điểm ảnh, xoá ảnh, đưa lại ca cũ, xoá bảng duyệt, thêm ảnh 13, ca f/f2/B2 cũ trên trạng thái mới đều BẮT; riêng ĐỔI ẢNH mat_cuoi (PNG + sha trong [anh], giữ nguyên bảng [[duyet_them]]) cổng vẫn ĐẠT 12: đây là lỗ CHẶN mới, cùng loại ca B2 đã sửa ở vòng 3-4 nhưng chỉ neo 9/12 cặp (mat_cuoi không có sha nào được ghim ở đâu trong mã)."
+lenh = [
+  "python -I scratchpad/kiem_v22/m1.py  (giải mã 12 PNG + 12 BMP nguồn bằng PIL, so điểm ảnh, sha256, khác nhau; so 3 PNG _thay_the với scratchpad/thay_ca/truoc_khi_thay; so dung_nghi vs mat_cuoi)",
+  "python -I scratchpad/kiem_v22/chup.py  (nhập kiem/chup_anh_chuan.py từ BẢN SAO code, đặt NHAP = thư mục nháp scratchpad/kiem_v22/chup, XUONG_XEM_EXE = target/debug/xuong-xem.exe, gọi chup(goc, None); cmp 12 BMP với 12 BMP nguồn)",
+  "target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-3.1 --json",
+  "python scratchpad/kiem_v22/t.py ; python scratchpad/kiem_v22/t2.py  (ca phá trên BẢN SAO scratchpad/kiem_v22/sb/*, gọi phu_san_pham.duyet_anh_chuan(bản sao))",
+  "python -m pytest -q -p no:cacheprovider kiem/test_duyet_them.py kiem/test_duyet_loi.py kiem/test_duyet_neo.py kiem/test_duyet_thay.py",
+  "Read dung_nghi_truoc.png, mat_cuoi_truoc.png, mat_cuoi_ben.png, mat_cuoi_sau.png ; sha256sum + find thư mục anh_chuan/kiem đầu và cuối (diff rỗng)",
+  "target/debug/xuong-kiem.exe bien-ban --gon",
+]
+ly_do = "TRƯỢT vì MỘT lỗ CHẶN (mục 4), mọi mục khác đạt. Cổng thật: đạt, so_anh_chuan = 12. Lỗ: kiem/duyet_neo.py:27 (cuối tệp, chỉ có NEO, DA_THAY, NEO_THAY, NEO_HIEN; không có sha nào của mat_cuoi) + kiem/duyet_kiem.py:_kiem_neo (dòng 43-66) chỉ so [anh] với NEO_HIEN (6 cặp đợt 1 + 3 cặp dung_nghi). Ca f (đổi 1 mat_cuoi: sinh PNG khác, sửa sha trong [anh]) và fm (đổi cả 3) cho DUYET.toml còn nguyên bảng [[duyet_them]] (bảng này chỉ ghi ngày, lời, tên ảnh, KHÔNG ghi sha): phu_san_pham.duyet_anh_chuan trả [] = cổng ĐẠT 12 với ảnh KHÔNG phải ảnh người dùng duyệt. Cùng thao tác trên 1 ảnh neo (g2: gia_ben; g: dung_nghi_ben; R_B2: gia_sau) thì BẮT (8/9 cặp khớp). Tác giả cố ý không neo mat_cuoi (xuat_kiem.md: 'neo 12 cặp sẽ làm trạng thái 9 ảnh bị coi là dùng một phần bộ neo'): lý do đó không đứng vững vì chỉ cần kiểm sha mat_cuoi KHI tên mat_cuoi có trong [anh]. Đã loại trừ: chèn mat_cuoi qua anh_lan_dau (BẮT: ngoài bộ neo), xoá [[duyet_them]] (BẮT: ảnh không thuộc lần duyệt nào), mat_cuoi chép từ ảnh gia (BẮT: trùng sha). Giới hạn đã khai vẫn đúng (j2: xoá .truoc_*, giả lại cả hai bảng và đổi 3 mat_cuoi -> LỌT)."
+loi_chan = [
+  "Lỗ neo mat_cuoi: kiem/duyet_neo.py (hết tệp, dòng 27) thiếu NEO_MAT = {mat_cuoi_truoc/ben/sau.png: sha256 PNG 9b7b2794…58dbf5, 0d76b833…3c45, 7acdcc2c…250e} và kiem/duyet_kiem.py:_kiem_neo (dòng 43-66) không đòi [anh] khớp NEO_MAT khi tên mat_cuoi có trong [anh]. Sửa gợi ý: trong _kiem_neo, nếu có mat_cuoi_* trong [anh] thì tính khop_mat = số cặp khớp NEO_MAT; 0 < khop_mat < 3 hoặc (khop_mat == 3 mà [[duyet_them]] không liệt kê đúng 3 tên) -> báo lỗi; khop_mat == 0 chỉ hợp lệ khi toàn bộ bộ ảnh là 'bộ mới hoàn toàn' (khop neo = 0) như đường --duyet cũ. Thêm test: đổi 1 và đổi 3 mat_cuoi (PNG + sha) trên bản sao -> phải có lỗi.",
+]
+loi_khong_chan = [
+  "kiem/cong/kiem.toml dòng 106: mo_ta cổng KIEM-3.1 còn ghi 'CHỜ MIỀN XEM ... CHỜ MIỀN MAT ... CHỜ NGƯỜI DÙNG ... trượt tới khi có thật' (lỗi thời; cổng đã đạt 12).",
+  "Chứng cứ duyệt: cả ba lời duyệt ('Duyệt cả 13', 'duyệt 3 ảnh đứng nghỉ, cho đổi cả hai cách chấm', 'okie, accepted, please keep going') đến QUA phiên điều phối, không ai gõ trực tiếp ở phiên miền Xuất; lời thứ ba là DIỄN GIẢI của điều phối (câu hỏi chọn A hay B). Nguyên văn nằm trong DUYET.toml ([[duyet_thay]], [[duyet_them]]) nhưng không có chứng cứ độc lập; đây là tồn về bằng chứng duyệt, người dùng nên xác nhận lại trực tiếp một lần. Trường nguoi_duyet vẫn là câu 'Duyệt cả 13' (lời, không phải tên người).",
+  "mat_cuoi_sau.png chỉ lệch dung_nghi_sau.png 2 điểm ảnh (mỗi điểm lệch 1 mức màu), tức góc sau gần như không chứa nụ cười: ảnh này KHÔNG có giá trị kiểm biểu cảm, chỉ kiểm được GLB mặt cười tải được và tư thế/khung hình không đổi (hồi quy hình học vùng thân). Mặt cười chỉ thấy rõ ở truoc (467 điểm) và ben (316 điểm); khuôn mặt ~28 px trong ảnh 512 nên chỉ phát hiện được thay đổi lớn (đổi miệng); thiếu máy quay cận mặt.",
+  "Ca dung_nghi vs nguoi_nghi cũ: tư thế nghỉ thật nên khác đi bộ; ca gia vẫn chỉ là vòng tròn rỗng (không đổi so vòng trước).",
+  "Thêm một PNG thứ 13 vào thư mục (không vào [anh]) cổng vẫn đạt (chỉ đếm theo [anh]); không ảnh hưởng độ tin cậy nhưng không bị báo.",
+  "Xoá riêng cả hai bản .truoc_* khi bảng [[duyet_*]] còn nguyên vẫn đạt (trạng thái hợp lệ); xoá bản .truoc_*(2) riêng cũng đạt, xoá bản .truoc_*(1) thì BẮT.",
+]
+ghi_chu = [
+  "Không sửa code/ảnh chuẩn/DUYET.toml/_thay_the/cổng/CHECKLIST/xuat_kiem.md. Ca phá chạy trên bản sao trong scratchpad/kiem_v22/sb. Bản chụp lại dùng bản sao mã chup_anh_chuan.py với NHAP trỏ vào scratchpad/kiem_v22/chup (không ghi vào anh_chuan; --chup gốc chỉ ghi vào kiem/anh_moi/kiem_cho_duyet). Bản biên bản vòng 4 sao ở scratchpad/kiem_v22/KIEM-3.1.toml.vong4_cu.",
+  "Ca ba lời duyệt: 'Duyệt cả 13' (2026-12-12, phạm vi 9 ảnh lần đầu), 'duyệt 3 ảnh đứng nghỉ, cho đổi cả hai cách chấm' (thay nguoi_nghi -> dung_nghi), 'okie, accepted, please keep going' (3 ảnh mat_cuoi phương án B). Ca đổi: nguoi_nghi (GLB nguoi_k8.glb, khung đầu đi bộ giây 0, còn hoạt ảnh) -> dung_nghi (nguoi_k8.glb bỏ hoạt ảnh, đứng nghỉ chữ A). Định nghĩa mat_cuoi: cũ = GLB chờ miền MAT, truyền --glb-mat-cuoi, có hoạt ảnh -> mới = vang/mat/nguoi_k8_cuoi.glb sha256 c664653b5961dc81fe1115919fd23d9e1aa1e0ceafb668c3b803778cb3f16d19, bỏ hoạt ảnh (đã tự kiểm sha tệp khớp).",
+  "Thư mục thật anh_chuan/kiem: 20 tệp (12 PNG, DUYET.toml, 2 .truoc_*, 5 trong _thay_the), sha256 từng tệp đầu = cuối (diff rỗng). DUYET.toml sha256 db81bebaae9f2e1608305f63fbadfb7440766dc437e1240d44ea86c19fdb4a80; .truoc_20261212_135559 = d4616de65383e1877f808a190d5a4fbb44e4b3e49378200d4289ac7c1c318b6a (đúng), .truoc_20261212_135605 = 15e774ef773a8122434c5ecbe7acc43d796ea23c73b4ee7da027e467d29d5495.",
+  "Sau khi sửa lỗ neo mat_cuoi: chạy lại t.py/t2.py (ca f, fm phải BẮT), ca 0 (trạng thái thật) phải còn LỌT-cổng-đạt 12, pytest 61 + test mới. Nếu chỉ vá đó thì vòng 6 có thể đạt.",
+]
+
+[vong5.so_do]
+png_khop_bmp_nguon_diem_anh = "12/12 (0 điểm lệch, 512x512)"
+sha256_png_khop_DUYET = "12/12"
+sha256_bmp_khop_DUYET = "12/12"
+anh_doi_mot_khac_nhau = "12/12 (12 sha khác nhau)"
+chup_lai_trung_byte_debug = "12/12 (gia, dung_nghi, di_bo_0_5s, mat_cuoi x truoc/ben/sau; 15,7 s tuần tự, DO chup_anh_chuan_loi=0)"
+png_cu_trong_thay_the_khop_sha_cu = "3/3 (1ee70821, 03c7de8c, 07b77b6b); 6 PNG còn lại khớp bản trước khi thay; DUYET.toml.cu = bản trước thay; tệp mất = 0"
+mat_cuoi_vs_dung_nghi_truoc = "467 điểm lệch, hộp bao x242-269 y95-120 (đầu); ngoài hộp 0"
+mat_cuoi_vs_dung_nghi_ben = "316 điểm lệch, hộp bao x234-261 y98-120; ngoài hộp 0"
+mat_cuoi_vs_dung_nghi_sau = "2 điểm lệch ((244,109) và (267,112), mỗi điểm 1 mức màu): không đủ kiểm nụ cười"
+cong_KIEM_3_1 = "ĐẠT, do_duoc 12 (ngưỡng 12 ≤ so_anh_chuan)"
+pytest = "61 passed (9,2 s)"
+dong_file = "duyet_kiem 125, duyet_neo 27, duyet_thay 174, duyet_them 174, chup_anh_chuan 173, phu_san_pham 171; tests 142/163/200/161 (đều ≤ 200)"
+ca_pha_BAT = "a, a2, a3 (sửa 1 điểm ảnh gia/dung_nghi/mat_cuoi, không sửa sha), b (xoá 1 PNG), c, c2 (đưa lại nguoi_nghi), d (xoá [[duyet_thay]]), e (xoá [[duyet_them]]), e2 (xoá cả hai), g, g2, R_B2 (đổi sha+PNG 1 ảnh neo), R_dn (đổi 3 dung_nghi), h2 (13 ảnh vào [anh]), i1 (xoá .truoc_ đầu), f/f2/f2b/B2/B2b/B2c/B6 cũ, R_mc (mat_cuoi chép từ gia)"
+ca_pha_LOT = "f (đổi 1 mat_cuoi PNG+sha) = CHẶN; fm (đổi cả 3 mat_cuoi) = CHẶN; h (thêm PNG 13 chỉ tệp) = vô hại; i, i2 (xoá .truoc_*) = trạng thái hợp lệ; j, j2 (xoá .truoc_* + đổi mat_cuoi / giả lại hai bảng) = giới hạn đã khai"
+thu_muc_that = "20 tệp, diff sha256 đầu/cuối rỗng; DUYET.toml db81bebaae9f2e1608305f63fbadfb7440766dc437e1240d44ea86c19fdb4a80"
+
+[vong5.anh_chuan_sha256]  # PNG sha256 (nguyên văn DUYET.toml [anh], đã tự tính lại khớp)
+"gia_truoc.png" = "4da0764b471d435a9011f16516655aabca8e70550f1a9704a8fd58ef989924c5"
+"gia_ben.png" = "bf3352d3be89841cde4099736a3ff897ac6ccaee0dcd5ebc291d0bf898858821"
+"gia_sau.png" = "76714cb79567571e08d73ddda6e2afddcaef51a536eeb7d8f000ba2eff105435"
+"di_bo_0_5s_truoc.png" = "9ef1398ddc196da5177dfe4f4fb3b0a5070585c6bbde083a1d26223d7e5c0d20"
+"di_bo_0_5s_ben.png" = "fff082997642c2bdc60ecfe937a726bcfcf32a366338794b9e8ed57303b63751"
+"di_bo_0_5s_sau.png" = "5cec8a67f71be2875ddc4adf2e65fc096b66e185083a37c2e7712416f8443578"
+"dung_nghi_truoc.png" = "2facd5de4345126a0688e9083ad1a9785afafad8adaf54eeabf9b5cbaaad2911"
+"dung_nghi_ben.png" = "bd4377ff610ff2efc0594f5f0e6c81a2d841b1c97d814cbef099a94aec7042d6"
+"dung_nghi_sau.png" = "06ab22580fd7358b5b0302899a557138abfab5f659488a3200b720fa086f68b7"
+"mat_cuoi_truoc.png" = "9b7b27946778a96d8ebe987cbd3a8e39f6c9fb61502f2327dc49eea95f58dbf5"
+"mat_cuoi_ben.png" = "0d76b8334c5b9bc0e436d84aa417abe0be82ed91793fbc53392a043a7cfb3c45"
+"mat_cuoi_sau.png" = "7acdcc2c634d00a7b31edfc5ffae48daf921f0d4e270fbde24f12c409f40250e"
+
+
+[vong4]
+# ===== VÒNG 4 (giữ nguyên nội dung; bảng con đổi tên vong4.*) =====
+id = "KIEM-3.1"
+ket_luan = "truot"
+vong = 4
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 4 (không phải tác giả, không phải người kiểm vòng 1-3)"
+loi_duyet = "Duyệt cả 13"
+nguon_loi_duyet = "Lời duyệt 'Duyệt cả 13' ngày 2026-12-12 đến QUA phiên điều phối (không phải người dùng gõ trực tiếp ở phiên miền Xuất); DUYET.toml ghi rõ điều này ở trường nguon_loi_duyet."
+chat_luong = "Đủ 9/12 ảnh đã duyệt (3 ca gia, nguoi_nghi, di_bo_0_5s x 3 góc): PNG giải mã khớp BMP nguồn từng điểm ảnh (0 lệch trên 9 ảnh), sha256 PNG và BMP khớp DUYET.toml, 9 ảnh đôi một khác nhau; chụp lại 3 ảnh bằng xuong-xem.exe debug trùng từng byte (tất định). Ảnh Read: gia_ben là vòng tròn rỗng nhỏ trên sàn lưới (ca giả, không có giá trị so hình người); nguoi_nghi_truoc và di_bo_0_5s_ben là người thân trần không tóc/áo, đúng góc, không đen/trống. Điểm yếu: ca nguoi_nghi là khung đầu của đi bộ nên gần trùng di_bo_0_5s (lệch 23-27 % điểm ảnh, cùng góc); trường nguoi_duyet chứa lời duyệt chứ không phải tên người. Cổng vẫn trượt đúng vì thiếu 3 ảnh mat_cuoi."
+lenh = [
+  "python -I scratchpad/kiem_v15/do.py  (giải mã 9 PNG + 9 BMP bằng PIL, so điểm ảnh, sha256, khác nhau, đếm điểm lệch nguoi_nghi vs di_bo_0_5s)",
+  "Read gia_ben.png, nguoi_nghi_truoc.png, di_bo_0_5s_ben.png",
+  "XUONG_XEM_CHUP=<scratchpad>/kiem_v15/chup/<ten>.bmp XUONG_XEM_GOC=<góc> XUONG_XEM_CO=512x512 XUONG_XEM_GIAY=<s> XUONG_XEM_DT=1/60 XUONG_XEM_THOAT_SAU=10k XUONG_XEM_AN_CUA_SO=1 XUONG_XEM_KHONG_VSYNC=1 XUONG_XEM_AN_BANG=1 target/debug/xuong-xem.exe vang/xuat/{gia,nguoi_k8}.glb ; cmp với kiem/anh_moi/cho_duyet_062152/<ten>.bmp (gia_ben, nguoi_nghi_truoc, di_bo_0_5s_ben)",
+  "target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-3.1 --json ; python -I kiem/phu_cong.py anh-chuan",
+  "python -I scratchpad/kiem_v15/pha.py  (cwd = bản sao scratchpad/kiem_v15/pha: sửa 1 điểm ảnh; thêm 3 tên mat_cuoi giả; 3 mat_cuoi chép từ gia)",
+  "target/debug/xuong-kiem.exe bien-ban --gon",
+]
+ly_do = "Cổng KIEM-3.1 đo so_anh_chuan = 9 < 12 → TRƯỢT (thoát 0, đúng nhãn): DUYET.toml [anh] chỉ có 9 tên, thiếu mat_cuoi_{truoc,ben,sau}.png (chờ miền Mặt, MAT-7.4, rồi người dùng duyệt riêng). Phần đã có đạt: 9/9 PNG khớp BMP nguồn 0 điểm lệch, sha khớp, 9 sha khác nhau, 3/3 chụp lại trùng byte. Ca phá trên BẢN SAO: (A) sửa 1 điểm ảnh gia_ben.png → bắt (sha không khớp, so_anh_chuan 9); (B) thêm 3 tên mat_cuoi giả không có ảnh → bắt (thiếu hoặc không khớp sha, so 9); (C) 3 mat_cuoi chép từ ảnh gia có sha khớp DUYET → cổng cho DO 11 + báo 'ảnh trùng nội dung' (bắt nhờ luật đôi một khác nhau). Tiêu chí 'lệch ≤ 0,5 %' thuộc KIEM-1.6, chưa kiểm ở mục này. Chưa kiểm: nội dung mat_cuoi (chưa tồn tại); ảnh chụp bằng bản debug, người trần không tóc/áo."
+loi_chan = [
+  "Thiếu 3 ảnh mat_cuoi_{truoc,ben,sau}: chờ GLB mặt cười (MAT-7.4), chụp, rồi người dùng duyệt riêng; đường bổ sung ảnh xem đề nghị ở ghi_chu (chup_anh_chuan.py --duyet từ chối khi thư mục chuẩn đã có ảnh).",
+]
+loi_khong_chan = [
+  "DUYET.toml: nguoi_duyet = \"Duyệt cả 13\" là LỜI duyệt, không phải tên người. Cổng (phu_san_pham.py:144) chỉ kiểm nguoi_duyet và ngay không rỗng, không đọc nội dung; chup_anh_chuan.py:105 ghi nguoi_duyet từ tham số --duyet. Đề nghị (không sửa): tách nguoi_duyet (tên người dùng thật) và loi_duyet (nguyên văn), giữ nguon_loi_duyet; cổng nên đòi cả loi_duyet khi nguon_loi_duyet là qua điều phối.",
+  "Ca gia = vòng tròn rỗng; ca nguoi_nghi là khung đầu của đi bộ: gần trùng di_bo_0_5s (lệch 27,30 % / 22,97 % / 26,02 % điểm ảnh ở truoc / ben / sau; trùng hẳn một nửa tư thế chân tay không có). Chỉ đổi nếu người dùng muốn.",
+  "Cổng so_anh_chuan thoát 0 và chặn ở 11 khi DUYET lỗi; ở trạng thái hiện tại báo 9 (đếm PNG hợp lệ) — đúng.",
+]
+ghi_chu = [
+  "Đề nghị bổ sung 3 ảnh mat_cuoi: thêm tuỳ chọn --duyet-them (hoặc --duyet-bo-sung) vào chup_anh_chuan.py: nhận đúng 3 BMP mat_cuoi trong thư mục nháp mới, ghi 3 PNG + thêm 3 dòng vào [anh] của DUYET.toml (và [sha256_bmp_nguon]), từ chối nếu tên đã có hoặc không đủ 3; ghi thêm trường duyet_them = [{ngay, loi_duyet, nguon_loi_duyet}] thay vì sửa ngày duyệt cũ. Không nên xoá thư mục chuẩn hay nới luật 'không ghi đè' của --duyet.",
+  "Không đụng ảnh chuẩn, DUYET.toml, code, cổng, CHECKLIST; ca phá chỉ chạy trên bản sao scratchpad/kiem_v15/pha; bản biên bản cũ sao ở scratchpad/kiem_v15/KIEM-3.1.toml.vong3_cu.",
+]
+
+[vong4.duong_duyet_them]  # bảng phụ: đường duyệt bổ sung 3 ảnh mat_cuoi (ket_luan KHÔNG đổi, vẫn truot)
+ngay = "2026-12-12"
+kiem_doc_lap = "3 vòng kiểm độc lập: vòng 1 tìm 2 lỗi chặn; vòng 2 tìm ca f (chèn tay tệp kiểu cũ); vòng 3 tìm ca B2 (đổi sha 1 ảnh neo + chèn tay 3 mat_cuoi, khớp 8/9 lọt). Cả 3 đã sửa."
+sua_b2 = "kiem/duyet_kiem.py _kiem_neo: có anh_lan_dau mà 0 < số cặp neo khớp < 9 thì báo lỗi 'dùng lại một phần bộ neo'. Bộ --duyet mới (cùng 12 tên, sha khác hết, khớp 0) vẫn hợp lệ."
+trung_thuc = "Bản sửa B2 cuối do TÁC GIẢ tự chạy lại script phá của người kiểm vòng 3 (scratchpad/kiem_v19/t1.py): B2, B2c, B3 và cả B6 đều BẮT; đường đạt (A, A2) vẫn đạt; B5 vẫn lọt (giới hạn). CHƯA có vòng kiểm độc lập thứ 4 cho bản sửa này."
+test = "39 test qua (test_duyet_them + test_duyet_loi + test_duyet_neo, gồm test ca B2 và ca khớp 0 cùng tên)"
+gioi_han = "Kẻ sửa tay giả hẳn [[duyet_them]] (lời + ngày) cùng anh_lan_dau, hoặc đổi sha cả 9 ảnh neo, thì không cổng nào phân biệt được với lần duyệt thật."
+cong = "KIEM-3.1 vẫn truot, do 9, chỉ thiếu 3 mat_cuoi_*; DUYET.toml sha256 d4616de65383e1877f808a190d5a4fbb44e4b3e49378200d4289ac7c1c318b6a, thư mục anh_chuan/kiem 10 tệp (không đổi)"
+
+[vong4.so_do]
+png_khop_bmp_nguon_diem_anh = "9/9 (0 điểm lệch, 512x512)"
+sha256_png_khop_DUYET = "9/9"
+sha256_bmp_khop_DUYET = "9/9"
+anh_doi_mot_khac_nhau = "9/9 (9 sha khác nhau)"
+chup_lai_trung_byte_debug = "3/3 (gia_ben, nguoi_nghi_truoc, di_bo_0_5s_ben)"
+tac_gia_bao_chup_lai_debug_va_phat_hanh_trung = "không tự kiểm bản phát hành (đề bài chỉ yêu cầu debug)"
+lech_nguoi_nghi_vs_di_bo_0_5s_truoc = "71572 điểm = 27,30 %"
+lech_nguoi_nghi_vs_di_bo_0_5s_ben = "60220 điểm = 22,97 %"
+lech_nguoi_nghi_vs_di_bo_0_5s_sau = "68204 điểm = 26,02 %"
+cong_KIEM_3_1 = "TRƯỢT (so_anh_chuan = 9, ngưỡng ≥ 12; thoát 0)"
+ca_pha_sua_1_diem_anh = "BẮT"
+ca_pha_3_ten_mat_cuoi_gia_khong_anh = "BẮT"
+ca_pha_3_mat_cuoi_chep_tu_gia_trung_sha = "BẮT (DO 11 + báo trùng nội dung)"
+anh_trong_hoac_den = "0/9"
+
+[vong4.anh_da_duyet]  # PNG sha256 (nguyên văn DUYET.toml, đã tự tính lại khớp)
+"gia_truoc.png" = "4da0764b471d435a9011f16516655aabca8e70550f1a9704a8fd58ef989924c5"
+"gia_ben.png" = "bf3352d3be89841cde4099736a3ff897ac6ccaee0dcd5ebc291d0bf898858821"
+"gia_sau.png" = "76714cb79567571e08d73ddda6e2afddcaef51a536eeb7d8f000ba2eff105435"
+"nguoi_nghi_truoc.png" = "1ee7082148f32b78ce16b2500f3e5d8f69fee8ff111fcdc22fd36e9b1e05a2c7"
+"nguoi_nghi_ben.png" = "03c7de8c51e4bad5bff73c35b134db8b6e27aa9d8924b9ed58544ae82c57becc"
+"nguoi_nghi_sau.png" = "07b77b6b91b8f8d6ddb437618e96fbbffc2ac276ec975cb0ccb5c37e812e724d"
+"di_bo_0_5s_truoc.png" = "9ef1398ddc196da5177dfe4f4fb3b0a5070585c6bbde083a1d26223d7e5c0d20"
+"di_bo_0_5s_ben.png" = "fff082997642c2bdc60ecfe937a726bcfcf32a366338794b9e8ed57303b63751"
+"di_bo_0_5s_sau.png" = "5cec8a67f71be2875ddc4adf2e65fc096b66e185083a37c2e7712416f8443578"
+
+
+[vong3]
+# ===== VÒNG 3 (giữ nguyên) =====
+id = "KIEM-3.1"
+ket_luan = "truot"
+vong = 3
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 3 (không phải tác giả, không phải người kiểm vòng 1-2)"
+chat_luong = "Chụp ứng viên làm đúng quy trình: 9 ảnh BMP 512x512 (786486 B = 512*512*3+54) có thật, sha256 đôi một khác nhau, chưa có DUYET.toml, ảnh chuẩn chưa bị ghi. Chụp lại 2 ảnh (gia_ben, di_bo_0_5s_truoc) bằng xuong-xem.exe debug: trùng từng byte (tất định). Nội dung: người thật đúng góc, không ảnh trống/đen; ca gia chỉ là vòng tròn rỗng (đã ghi rõ trong DOC_TOI.md). Hai ca nguoi_nghi và di_bo_0_5s gần như cùng tư thế đi bộ (nguoi_nghi là khung đầu đi bộ chứ không phải tư thế nghỉ)."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-3.1",
+  "sha256sum + PIL đo 9 ảnh (cỡ, % điểm khác nền) ; Read 3 ảnh PNG chuyển từ BMP",
+  "XUONG_XEM_CHUP=<scratchpad>/kiem_v9/anh/<ten>.bmp XUONG_XEM_GOC=<góc> XUONG_XEM_CO=512x512 XUONG_XEM_GIAY=<s> XUONG_XEM_DT=1/60 XUONG_XEM_THOAT_SAU=10k XUONG_XEM_AN_CUA_SO=1 XUONG_XEM_KHONG_VSYNC=1 XUONG_XEM_AN_BANG=1 target/debug/xuong-xem.exe vang/xuat/{gia,nguoi_k8}.glb ; cmp với ảnh ứng viên",
+]
+ly_do = "Cổng 12 ≤ so_anh_chuan: đo 0 TRƯỢT, đúng ý (chưa DUYET.toml, không có ai duyệt, thiếu 3 ảnh mat_cuoi chờ miền MAT-7.4). Ứng viên: 9/9 ảnh sha khác nhau, % điểm khác nền 7,2 đến 19,5 %. cmp: gia_ben và di_bo_0_5s_truoc chụp lại 2 lần cách xa nhau (06:22 và về sau) trùng từng byte. Ảnh đã xem: di_bo_0_5s_truoc người đứng thẳng, da trơn không tóc, chân bước; nguoi_nghi_ben người đi bên hông; gia_ben vòng tròn rỗng nhỏ trên sàn lưới. Tiêu chí 'người dùng duyệt' và lệch ≤ 0,5 % chưa kiểm được."
+loi_chan = [
+  "Chờ người dùng duyệt 12 ảnh; chờ GLB mặt cười (MAT-7.4) để chụp 3 ảnh mat_cuoi; sau đó chép 12 ảnh sang kiem/anh_moi/kiem_cho_duyet/ rồi chup_anh_chuan.py --duyet.",
+]
+loi_khong_chan = [
+  "Ca gia (vòng tròn rỗng) không có giá trị so sánh hình người; nguoi_nghi (khung đầu đi bộ) và di_bo_0_5s gần trùng tư thế: nên chọn tư thế nghỉ thật hoặc giây khác. Chỉ nên làm nếu người dùng muốn.",
+  "Ảnh ứng viên là bản debug và người thân trần không tóc/áo: nếu duyệt sau khi có tóc/áo thì phải chụp lại.",
+]
+ghi_chu = [
+  "Đã kiểm: không có DUYET.toml do agent tạo; kiem/anh_chuan/ chỉ có thư mục xem cũ.",
+]
+
+
+[vong3.so_do]
+anh_ung_vien = "9 BMP 512x512, sha khác nhau"
+chup_lai_trung_byte = "2/2"
+anh_trong_hoac_den = "0/9"
+cong_KIEM_3_1 = "TRƯỢT (đo 0, ngưỡng ≥ 12)"
+
+[vong2]
+# ===== VÒNG 2 (giữ nguyên, chuyển vào bảng vong2) =====
+id = "KIEM-3.1"
+ket_luan = "truot"
+vong = 2
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập vòng 2 (không phải tác giả, không phải người kiểm vòng 1)"
+chat_luong = "Quy trình chụp → người dùng duyệt → PNG + sha256 giữ nguyên tách bạch, không đường tắt, --duyet từ chối ghi đè. Cổng đã siết: DUYET.toml phải có ĐÚNG 12 tên, mỗi ảnh là PNG hợp lệ (chữ ký + IHDR + IEND, > 1 KB), sha khớp, người duyệt + ngày; thiếu thì so_anh_chuan bị chặn ở 11 và cổng TRƯỢT (không còn LỖI CHẠY). Còn lỏng ở nội dung ảnh (chỉ cần là PNG hợp lệ)."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien <miền> --muc <ID>  (7 mục: XUAT-7.1..7.4, KIEM-3.1, KIEM-4.2, KIEM-4.1)",
+  "python -I kiem/cong_tong.py --khung ; python phat_hanh/dong_goi.py --tu-kiem",
+  "python phat_hanh/dong_goi.py --thu-sach --ra phat_hanh/ra/kiem2_015856   (chạy khô, thư mục MỚI; mã thoát 1 vì còn 2 chờ miền GD)",
+  "cargo tree --offline --prefix none -e normal --target x86_64-pc-windows-msvc -p xuong-cli|xuong-xem|xuong-kiem|xuong-kiem-vrm|xuong-app (chỉ đọc)",
+  "python scratchpad/kiem_v7_pha.py ; kiem_v7_tsv.py ; kiem_v7_e2e.py  (ca phá trên bản sao kiem/*.py trong scratchpad/kiem_v7/)",
+  "xuong.exe luong luong/nguoi_khung.toml --bien 'thanh=Breast big=1' --kiem ; kiem-vrm.exe <vrm> ; xuong-kiem.exe co crates/xuong-xuat ; python kiem/thu_vrm/chay.py",
+]
+ly_do = "Cổng 12 ≤ so_anh_chuan: đo 0 → TRƯỢT (không còn LỖI CHẠY, thoát 0 đúng cách). Còn thiếu (theo tiêu chí: người dùng duyệt, lệch ≤ 0,5 %): chưa có ảnh nào và chưa có DUYET.toml (chờ người dùng); xuong-xem.exe release (12-10) thiếu biến XUONG_XEM_GOC/CO/GIAY/DT/AN_BANG (chờ miền XEM build lại); ca mat_cuoi chưa có GLB mặt cười (chờ miền MAT, MAT-7.4). Thử phá: 12 ảnh rỗng BỊ BẮT (DO 0); không DUYET, DUYET thiếu bảng [anh], nguoi_duyet rỗng đều chặn ở 11. Nhưng 12 PNG GIỐNG HỆT nhau, PNG 1x1 đệm tEXt rác > 1 KB, và ngày duyệt 2099 đều cho DO = 12 (qua mặt; chấp nhận được vì ảnh chuẩn phải do người duyệt, nhưng 12 ảnh trùng sha nên bị bắt rẻ). Phần khung của miền Xuất + Kiểm thử: ĐÃ KIỂM ĐẠT (quy trình, cổng, kế hoạch chụp), chờ XEM + MAT + người dùng."
+loi_chan = [
+  "Chờ miền XEM (build xuong-xem có biến chụp tất định), miền MAT (GLB mặt cười), và người dùng duyệt 12 ảnh (chup_anh_chuan.py --duyet).",
+]
+loi_khong_chan = [
+  "phu_san_pham.py:129-151 duyet_anh_chuan: không đòi 12 sha khác nhau, không đọc kích thước PNG (khung 512x512), không kiểm ngày ≤ hôm nay: qua mặt cố ý được (chấp nhận được); nên thêm 'sha256 đôi một khác nhau' (1 dòng).",
+  "Tiêu chí lệch ≤ 0,5 % do xuong-kiem anh (KIEM-1.6) đảm nhiệm khi có ảnh mới; cổng KIEM-3.1 chỉ kiểm bộ ảnh chuẩn đã duyệt (như vòng 1).",
+]
+ghi_chu = [
+  "Vòng 1: DUYET lỏng (12 ảnh rỗng qua) → ĐÃ SỬA; LỖI CHẠY thay vì TRƯỢT → ĐÃ SỬA; ghi đè ảnh chưa có DUYET → ĐÃ SỬA (duyet() từ chối khi đã có ảnh/DUYET).",
+  "Không chạy --chup (cần GPU và xuong-xem mới).",
+  "vòng 2b: đã siết thêm (12 ảnh sha khác nhau, IHDR rộng/cao ≥ 64), kiểm lại 2026-12-12: cổng vẫn TRƯỢT đúng (đo 0 < 12, thiếu DUYET.toml do chờ người dùng duyệt). Bản sao 12 PNG hợp lệ 80x80 + DUYET.toml -> đạt; ca phá trùng sha, rộng 63, cao 40, thiếu 1 ảnh đều trượt.",
+]
+
+[vong2.so_do]
+so_anh_chuan = "0/12"
+ca_pha_12_anh_rong = "BẮT"
+ca_pha_thieu_DUYET_bang_anh_nguoi_duyet_rong = "BẮT (chặn ở 11)"
+ca_pha_12_png_giong_het_png_rac_ngay_tuong_lai = "QUA MẶT (DO 12) — chấp nhận được/nhẹ"
+phan_khung_xuat_kiem_thu = "đạt"
+cong_3_1_4_2_4_1 = "KIEM-3.1 TRƯỢT (so_anh_chuan = 0, ngưỡng ≥ 12, không còn LỖI CHẠY); KIEM-4.2 san_pham TRƯỢT (1: TOC-99.1), khung_tong ĐẠT; KIEM-4.1 ĐẠT (so_id_thieu_cong = 0)"
+kich_co_ma = "file lớn nhất kiem/*.py + phat_hanh/*.py = 157 dòng (cong_tong.py, phu_cong.py, phu_san_pham.py); hàm dài nhất 40 dòng (cong_tong.main); HUONG_DAN.md 141 dòng"
+xoa_ghi_de = "grep rmtree/unlink/remove/rename: 0 kết quả; mọi ghi vào thư mục ra MỚI hoặc thư mục tạm; chup_anh_chuan --duyet từ chối ghi đè; tao_zip từ chối ghi đè"
+
+[vong1]
+# ===== VÒNG 1 (giữ nguyên, chuyển vào bảng vong1) =====
+id = "KIEM-3.1"
+ket_luan = "truot"
+vong = 1
+ngay = "2026-12-12"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = ["xuong/kiem/chup_anh_chuan.py (117 dòng)", "xuong/kiem/phu_cong.py (152 dòng, hàm anh_chuan)", "xuong/kiem/phu_san_pham.py (hàm duyet_anh_chuan, dòng 128-139)", "xuong/kiem/cong/kiem.toml (cổng KIEM-3.1)"]
+chat_luong = "Quy trình tách bạch đúng ý tiêu chí: --chup ra thư mục nháp, chỉ --duyet (sau khi người dùng xem) mới chép sang kiem/anh_chuan/kiem và ghi sha256; không đường tắt. Kế hoạch in rõ điều còn thiếu. Điểm yếu: bộ kiểm DUYET.toml lỏng (qua mặt được bằng file rỗng), và trạng thái 'chưa có ảnh' báo LỖI CHẠY thay vì TRƯỢT."
+lenh = [
+  "target/debug/xuong-kiem.exe cong --mien kiem --muc KIEM-3.1",
+  "python kiem/chup_anh_chuan.py   (chỉ kế hoạch)",
+  "python -I kiem/phu_cong.py anh-chuan",
+  "scratchpad/kiem_v6_pha.py ca G (DUYET.toml sha sai) và H (12 ảnh rỗng, DUYET không có bảng sha)",
+]
+ly_do = "Tiêu chí: người dùng duyệt; lệch ≤ 0,5 %. Chưa có ảnh nào: kiem/anh_chuan/kiem không tồn tại, DO so_anh_chuan = 0 (ngưỡng ≥ 12). Cổng báo LỖI CHẠY (phu_cong.py anh-chuan thoát mã 1 vì có LỖI, cổng coi thoát khác 0 là lỗi chạy) chứ không TRƯỢT: không đạt là đúng, nhưng nhãn sai. Kế hoạch chụp: 2 điều thiếu (DO chup_anh_chuan_thieu = 2): (1) xuong-xem.exe release (12-10) thiếu 4 biến chụp tất định XUONG_XEM_GOC/AN_BANG/DT/GIAY, chờ miền XEM build lại; (2) ca mat_cuoi chưa có GLB mặt cười (MAT-7.4). 3/4 ca có GLB (gia.glb, nguoi_k8.glb x2). Chưa người dùng nào duyệt. Ca phá: DUYET.toml có sha sai cho một ảnh thì bắt (G); NHƯNG 12 ảnh rỗng + DUYET.toml chỉ có nguoi_duyet/ngay và không có bảng [anh] cho DO so_anh_chuan = 12 và KHÔNG báo lỗi (H, ĐẠT NHẦM): cổng không đòi bảng sha phủ đúng 12 ảnh. Chưa kiểm được: so lệch ≤ 0,5 % (cần ảnh thật và xuong-kiem anh)."
+
+loi_chan = [
+  "Chờ miền XEM: build lại xuong-xem release có biến chụp tất định; miền MAT: GLB mặt cười (MAT-7.4); người dùng: duyệt 12 ảnh (chup_anh_chuan.py --duyet).",
+  "phu_san_pham.py:128-139 (duyet_anh_chuan) qua mặt được: nếu DUYET.toml không có bảng [anh] hoặc thiếu ảnh trong bảng thì vòng for không chạy, không báo lỗi; 12 ảnh rỗng + DUYET.toml hợp lệ về chữ là ĐẠT. Cần: bảng [anh] phải có đúng 12 tên (4 ca x 3 góc theo chup_anh_chuan.py:15-20), mỗi ảnh có sha, cỡ tệp > 0.",
+]
+loi_khong_chan = [
+  "phu_cong.py:148: anh-chuan thoát mã 1 khi thiếu ảnh nên cổng báo LỖI CHẠY (kết quả thực: LỖI CHẠY, lệnh đo thoát mã 1); nên cho thoát 0 như san-pham/quan-ao để cổng chấm số DO và ghi TRƯỢT.",
+  "chup_anh_chuan.py:90-98: --duyet không đổi tên thư mục nháp; nếu kiem/anh_chuan/kiem đã có ảnh nhưng chưa có DUYET.toml thì copyfile ghi đè ảnh cũ cùng tên (chỉ chặn khi đã có DUYET.toml). Dòng 77 --chup cũng ghi đè ảnh nháp cùng tên (nháp, chấp nhận).",
+  "chup_anh_chuan.py:19: ca nguoi_nghi dùng khung đầu của đi bộ (chưa có GLB tư thế nghỉ riêng): tác giả đã ghi chú.",
+  "Tiêu chí lệch ≤ 0,5 % thuộc xuong-kiem anh (KIEM-1.6); cổng KIEM-3.1 không so lại ảnh mới với ảnh chuẩn.",
+]
+ghi_chu = [
+  "Tác giả khai KIEM-3.1 LỖI CHẠY (thiếu ảnh): đúng (tự chạy lại: LỖI CHẠY, 0 ảnh).",
+  "Không chạy --chup (xuong-xem release thiếu biến; cũng cần GPU).",
+]
+
+[vong1.so_do]
+cong_KIEM_3_1 = "LỖI CHẠY (không đạt), so_anh_chuan = 0 (ngưỡng ≥ 12)"
+ke_hoach_chup = "DO chup_anh_chuan_thieu=2 (xuong-xem thiếu 4 biến; ca mat_cuoi thiếu GLB)"
+so_anh_chuan = "0/12"
+duyet_toml = "không có"
+ca_pha_G_sha_sai = "bắt"
+ca_pha_H_12_anh_rong_khong_bang_sha = "ĐẠT NHẦM (DO 12, không lỗi)"
+file_dai_nhat = "phu_cong.py 152 dòng; mọi file ≤ 300"
+ham_dai_nhat = "chup_anh_chuan.chup ~14 dòng; mọi hàm ≤ 100"
+
+[bo_sung_2026_12_12]
+# GHI BỔ SUNG CỦA TÁC GIẢ sau vòng 6 (ket_luan vòng 6 vẫn "dat"); CHƯA qua kiểm độc lập riêng, gộp vào lượt kiểm kế.
+cau_hoi = "Bạn xác nhận chọn phương án B (mặt cười ở dáng đứng nghỉ) cho bộ ảnh chuẩn chứ?"
+loi_xac_nhan = "Đúng, chọn B"
+ngay = "2026-12-12"
+nguon = "lời người dùng, đến qua phiên điều phối (không gõ trực tiếp ở phiên miền Xuất)"
+sha256_duyet_toml_cu = "db81bebaae9f2e1608305f63fbadfb7440766dc437e1240d44ea86c19fdb4a80"
+sha256_duyet_toml_moi = "a973af65e2ad2332bcf6cffd8fa20feff4443c83e598298f9de9f24dc712a5c6"
+ban_sao_luu = "kiem/anh_chuan/kiem/DUYET.toml.truoc_20261212_141404 (= DUYET.toml cũ)"
+da_sua = "kiem/anh_chuan/kiem/DUYET.toml: thêm 4 trường xac_nhan_* vào [[duyet_them]] mặt cười; không đổi [anh], sha, tên; 12 PNG không đổi; mo_ta cổng KIEM-3.1 ở kiem/cong/kiem.toml đã cập nhật (đóng giới hạn mo_ta lỗi thời)"
+ton_da_dong = "lời thứ ba (okie, accepted, please keep going) là điều phối diễn giải: ĐÃ ĐÓNG nhờ lời xác nhận trực tiếp 'Đúng, chọn B' trả lời câu hỏi chọn B"
+ton_con = "mọi lời duyệt (cả lời xác nhận này) vẫn đến QUA phiên điều phối, không phải người dùng gõ trực tiếp ở phiên miền Xuất"
+kiem_lai = "cổng KIEM-3.1 đạt 12; 71 test duyệt đạt; chưa có người kiểm độc lập xem bổ sung này"
+

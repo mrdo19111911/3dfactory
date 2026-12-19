@@ -1,0 +1,101 @@
+KS-DAI: sap lai dai "Goc nhin" (crates/xuong-bang/src/goc_nhin.rs) - khao sat, chi doc, khong sua ma
+(Tieng Viet khong dau, theo quy uoc tep bao cao.)
+
+=== 1. DO LAI ===
+1.1 Hai the gioi do khac nhau - day la phat hien quan trong nhat
+ - App that dat co chu Body/Button 16, Small 13 (ung_dung_trang_thai.rs::dat_co_chu). Test bo_cuc.rs dung ctx_moi() CHI nap phong,
+   KHONG goi dat_co_chu => chu mac dinh egui 14. Chu 16 rong hon ~1,16 lan (do: tong 4 nut + 4 o + nhan: app 732 px, test ~610 px khong tinh hop chon).
+ - Du lieu test gia::goc_nhin(): tham_so = rong (KHONG co nut "Chinh den"), lech_phap_tuyen = None (khong chu giai), chia_nho = None (khong
+   "Chinh chia nho"). Tuc test chi dung: nhan + 4 nut + 4 o + hop Anh sang.
+ => Test 1 dong o 50,1 %, nhung app that (chu 16 + Chinh den) hien dang 2-3 dong: 47,6 % / 45,6 %. Test khong bat duoc loi nay.
+   (Khuyen: them 1 test bo cuc goi dat_co_chu va dung du lieu co tham_so + chia nho + lpt.)
+
+1.2 Be rong dai (cua so 1280, dai trai mac dinh = 212 cot buoc + 308 noi dung = 520; kiem tra tay RONG_TRAI.min(toi_da_noi_dung)=308)
+ - Dai Goc nhin x 520..1280 = 760 px; le tren 8 px moi ben => noi dung toi da 736 px (= "752" nguoi dung noi, tru le).
+ - 1812c (khoang 6/2 px, icon_spacing 1): hang 1 ket thuc o x=1254..1260 (nhan -> Chia nho = 732 px); hop Anh sang + Chinh den XUONG hang 2 (anh a_1812c.png). Bat Lech: hang 3.
+ - Ca 1812a ("thoang", 8 px) cung 2 hang: hang 1 = nhan..Lech phap tuyen (677 px), hang 2 = Anh sang + Chinh den (anh a_1812a.png). Nghia la "Anh sang tren dong 1"
+   chua tung dung trong app that o 760 px; chi test (chu 14, khong Chinh den) cho cam giac do.
+ - Bang do rong app that (px, chu 16, tu anh + he so 1,16 tren bao cao sua_dai_xong): nhan "Goc nhin" 63 | Truoc 55 | Ben 44 | Sau 43 | Vua khung 91 |
+   Khung day 95 | Hien xuong 101 | Lech phap tuyen 134 | Chia nho 83 (o tich da tinh icon_spacing mac dinh 4, +3 so voi 1812c) |
+   hop Anh sang: Deu 136 | Chinh den 88 | Chinh chia nho 120 | nut "..." ~21 | "Hien thi v" ~92 | chu giai thang mau ~452 (dai mau 120 + chu 324).
+
+1.3 Chieu cao (cua so 800, app that - do pixel tren a_1812a.png / a_1812c.png)
+ - Thanh tren (Mo.. Luu Hoan tac Lam lai Xuat GLB.. Xuat VRM.. | San sang): 30 px (0..29 + vach).
+ - Dai Goc nhin: 1 hang 28 px, 2 hang 55 px (y 30..85), 3 hang 82 px (buoc hang 27 px).
+ - Thanh dong thoi gian duoi: 74 px (y 726..800). (CAO thanh gio 44 + hang nut + le.)
+ - Vung 3D = 760 x (696 - dai): 1 hang 49,6 % | 2 hang 47,6 % | 3 hang 45,6 % | khong dai 51,7 %. (moi hang = 2,0 %).
+ - Test (chu 14, buoc hang ~24,3 px - suy tu bao cao: 1 hang 50,1 %, 2 hang 48,3 % TRUOT, 3 hang ~46,5 %): chi <= 1 hang moi qua. Du dia chi 0,1 % = ~1,3 px.
+   Bo hang thu 2 can lay lai ~23 px o cho khac - khong co cho hop ly (dong thoi gian 44 -> 21 px khong dung duoc).
+1.4 Thanh tren con trong ben phai
+ - Nut ket thuc x ~477, vach 487, "San sang" 499..562. Le phai 1272. Con trong ~700 px khi "San sang".
+ - Trang thai dai nhat thuong gap: "Dang dung dang nguoi… 99 s" ~ 26 ky tu ~ 215 px + spinner 22 => het ~742. Con trong ~530 px.
+   Thong bao hiem dai hon ("Da lay lai mau cho n/m vat lieu tu nhan vat cu (cong cu khong tra anh mau)." ~800 px) bi Label.truncate cat - da vay.
+ - Nhom "Anh sang + Chinh den" = 136 + 8 + 88 = 232 px => vua, du 300 px; chi bi che khi trang thai > ~66 ky tu (da truncate).
+
+=== 2. PHUONG AN (be rong noi dung 736 px, khoang 8 px, icon_spacing 4 mac dinh, so hang o app that: tat het / Lech / Chia nho / ca hai) ===
+(Mo phong xep dong bang tay cho tung phuong an; so rong = tong rong + 8 x khoang.)
+
+Hien tai khi dua khoang ve mac dinh 8 px:  2 / 3 / 2 / 3 hang. (khong co phuong an nao "dung nguyen" - dai 1812c chi vua nho bop khoang 6/2/1 px.)
+
+P-A  Anh sang + Chinh den len thanh tren (ben phai); dai con nhan + 4 nut + 4 o + "..." (Chinh chia nho)
+  A1 giu nhan "Goc nhin": 773 px > 736 => Chia nho rot hang 2 => luon 2 hang (2/2/2/2). KHONG dat.
+  A2 bo nhan: tat het 702 | Lech: chu giai 452 khong vua, xuong hang 2 (2 hang) | Chia: them "..." 731 vua (1 hang) | ca hai: 2 hang
+     => 1 / 2 / 1 / 2 hang.
+  Phuong an A2+ (xem P-D): chu giai ve de len 3D => 1 / 1 / 1 / 1 hang.
+  So do (A2+):
+   tat het : [Truoc][Ben][Sau][Vua khung]  [] Khung day  [] Hien xuong  [] Lech phap tuyen  [] Chia nho              (thanh tren: ...San sang      [Anh sang: Deu v][Chinh den])
+   Lech    : nhu tren, Lech tich; chu giai [dai mau] e 0,001.. nam goc trai-tren VUNG 3D (ve de)
+   Chia    : [Truoc][Ben][Sau][Vua khung]  [] Khung day  [] Hien xuong  [] Lech phap tuyen  [x] Chia nho [...]
+   ca hai  : giong Chia, them chu giai tren 3D
+  Bam: Lech phap tuyen 1 (canh Hien xuong: DAT); doi goi den 2 (mo hop + chon, nhu cu) nhung o tren cung goc phai.
+  Rui ro: "..." lam dai sat 731/736 (du 5 px) - neu chu "..." rong hon thi no tut xuong hang 2 (van dung chuc nang). Co the dat icon_spacing 2 (-8 px) de co du dia.
+  Test: bo_cuc.rs QUA (1 hang, 50,1 %; khong noi nguong). Phai sua (neu cai bang Area dat trong BangGocNhin::ve): 0 ham, neu giu nhan AccessKit "Chinh chia nho" cho nut "..."
+     (widget_info). Neu khong giu duoc: chia_nho.rs 4 ham + 23/24 kb_*.txt cua _log/k1812c (30 dong "bam Chinh chia nho" -> doi ten). Cac khoa vi_tri
+     "Anh sang"/"Chinh den" van nam o BangGocNhin::vi_tri nen anh_sang.rs, tham_so.rs khong doi.
+  Ma: goc_nhin.rs +~35 dong (khoi Area cho hop Anh sang + Chinh den; "..." ; chu giai Area); goc_nhin.rs hien 129 dong -> ~165 (< 200).
+      Khong chu y interface (Bang::ve, XemGocNhin giu nguyen); khong dung tep khac.
+
+P-B  Gop 4 o tich vao nut "Hien thi v" (menu co o tich + thanh Nguong goc / So luot), nhan + nut + Hien thi + Anh sang + Chinh den tren 1 hang
+  Rong: 668 px (1 hang ca 4 trang thai neu chu giai ve de len 3D; neu chu giai o trong dai: 2 hang khi bat Lech).
+  => 1 / 1(2) / 1 / 1(2) hang.
+  Bam: Lech phap tuyen = mo menu + tich (+ bam ngoai de dong) = 2-3 lan; doi goi den 2. KHONG cạnh Hien xuong, mat "de bam" ma nguoi dung da doi.
+  Test: bo_cuc qua. Phai sua: bang_cu.rs 1 ham (Khung day/Hien xuong), chia_nho.rs ~6 ham (tat_co_o.., bam_o.., bat_co_nut.., keo_thanh.., dai_khong_tran..),
+     anh_sang.rs 1 ham (danh sach khoa), + 23 kb_*.txt (them "bam Hien thi" truoc ~22 dong Lech/Chia nho) => khoang 8 ham + 23 tep.
+  Ma: them hien_thi.rs ~70 dong (menu + 4 o + ve_chia_nho vao menu), goc_nhin.rs -25 => +45 dong, 2 tep.
+
+P-C  Hai hang co dinh: hang 1 = nhan + 4 nut + Anh sang + Chinh den (568 px); hang 2 = 4 o + Chinh chia nho (565 px) (+ chu giai)
+  Hang: 2 / 3 (chu giai 452 xuong hang 3) / 2 / 3. Neu chu giai ve de len 3D: 2 / 2 / 2 / 2.
+  Test bo_cuc.rs: TRUOT (2 hang = 48,3 % < 50 %; app that 47,6 %). Lay lai chieu cao o dau? Khong co cho: dong thoi gian chi 44 px gio + hang nut,
+  thanh tren 30 px dung chung. Chi con cach dua hang 2 len thanh tren/ve de len 3D (= P-A / P-D). Khong nu noi nguong 50 %.
+  Bam: Lech 1; den 2. Test sua: 0 ham ve khoa, nhung bo_cuc.rs khong the qua => LOAI.
+  Ma: goc_nhin.rs +~12 dong (2 ui.horizontal).
+
+P-D  Bo nhan "Goc nhin" va dua chu giai thang mau xuong goc vung 3D (ve de, Area duoi dai); hop Anh sang + Chinh den van o trong dai, khoang 8 px
+  Hang: 2 / 2 / 2 / 2 (hang 1 = 4 nut + 4 o = 702; hang 2 = hop Anh sang + Chinh den [+ Chinh chia nho]) - luon 2 hang. Anh sang khong len hang 1 => khong dap ung yeu cau.
+  Test: bo_cuc.rs (chu 14, khong Chinh den): 4 nut + 4 o + hop = ~739 px > 736 -> tran nhe (3,5 px) => co the TRUOT (48,3 %); neu qua chi nho le.
+  Ma: goc_nhin.rs +~25; chu giai Area. Test sua: 0-1 ham.
+  Dung rieng thi KHONG tot; chi la thanh phan cua P-A2+.
+
+P-E (de xuat cua toi) = P-A2 + thanh phan chu giai cua P-D  ("A2+")
+  Gom: (1) hop Anh sang + Chinh den ve bang egui::Area neo goc phai-tren man hinh (Align2::RIGHT_TOP, offset [-8, 3]) NGAY TRONG BangGocNhin::ve - nen khong doi
+  interface, khong doi bo cuc.rs / thanh_tren.rs; (2) bo nhan "Goc nhin"; (3) khoang mac dinh 8 px + icon_spacing mac dinh (bo 4 dong spacing trong goc_nhin.rs);
+  (4) nut "Chinh chia nho" -> nut nho "..." (widget_info giu ten AccessKit "Chinh chia nho"); (5) chu giai thang mau ve bang Area tai goc trai-tren vung 3D
+  (ui.min_rect().left_bottom() + (8, 6)), khong tinh vao dai nen khong an chieu cao.
+  Hang: 1 / 1 / 1 / 1. Rong tat het 702 px (thoang nhu 1812a: 8 px), bat Chia nho 731.
+  Bam: Lech 1 (canh Hien xuong); doi goi den 2.
+  Test: bo_cuc.rs qua (1 hang 50,1 %; khong nu nguong). Sua test: 0 ham neu giu nhan AccessKit; (4 ham chia_nho.rs + 23 kb) neu khong.
+
+=== 3. XEP HANG ===
+1. P-E (A2+)  - 1 hang moi trang thai, thoang (8 px), Lech cạnh Hien xuong, 1 tep ma (+~35 dong), khong doi interface, bo_cuc.rs qua khong noi nguong.
+2. P-B        - 1 hang nhung doi thoi quen (2-3 lan bam), 8 ham test + 23 kb, them tep.
+3. P-D        - 2 hang, Anh sang khong len hang 1 (khong dung y).
+4. P-C        - 2 hang co dinh, test bo_cuc.rs truot; khong the sua ma khong noi nguong => loai.
+(P-A1 co nhan: 2 hang, loai.)
+
+=== 4. KHUYEN: P-E ===
+Ly do: de len 1 hang o ca 4 trang thai; cac o xem van sat nhau theo thu tu cu (Khung day, Hien xuong, Lech phap tuyen, Chia nho) nen mot lan bam;
+hop Anh sang "len" thanh tren vi o do con ~530 px trong; test bo_cuc.rs qua nguyen ven; it ma nhat; ten AccessKit khong doi thi kich ban kb_*.txt khong phai sua.
+Canh bao: (a) app that 1 hang = 49,6 % (< 50) vi chu 16 - test khong thay; muon >= 50 % o app that can them ~5 px (vd hang dai 28 -> 22 bang le nho) - de dot sau;
+ (b) Area de len thanh tren: trang thai > ~66 ky tu bi hop che; co the dat set_max_width cho Label trang thai neu can; (c) khi an nhan "Goc nhin" nen them
+ hover_text "Goc nhin" cho cum nut; (d) kiem "..." co vua (731/736) bang test them goi dat_co_chu.
+Test nen them: bo_cuc.rs - mot ca goi dat_co_chu(16) + du lieu co tham_so/lech/chia (gia::goc_nhin_day_du) de bao dai <= 1 hang.

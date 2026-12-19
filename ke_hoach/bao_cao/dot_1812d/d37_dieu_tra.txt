@@ -1,0 +1,31 @@
+D37 dieu tra lot (khong sua ma; chi tao tests/dieu_tra_lot.rs #[ignore], chi in so)
+
+CAU 1 - vi sao 1787 -> 2179, 0 -> 18 dinh
+KET LUAN: do luat moi viet NGUOC luat cu, khong phai khong tat dinh / du lieu / ma khac.
+- Tat dinh: chay do_lot_manh 3 lan -> giong het (chi khac thoi gian). 
+- Du lieu khong doi: do_lot/*.glb (16/12 16:10), do_mac/* (16/12 23:21), antonia_e.npz (9/12), goi/do/* (17/12 23:44); khong co tep du lieu nao doi sau 11:11 hom nay.
+- Ma tren duong tinh (do_lot_che.rs, do_lot_kc.rs, vai_that.rs, xuong-vai) khong doi tu 17/12; log 1787 giu nguyen tu 17/12 08:26 den 18/12 11:11 (chia_nho_D).
+- Ban sao luu sua_1812d/.../do_lot.rs: luat goc = `t.iter().all(|&i| !che[i])` (giu tam giac chi khi KHONG dinh nao bi che). Luat moi (do_lot_manh.rs loc: `!t.iter().all(che)`, tam_luat_cu cung the) chi bo khi CA 3 dinh bi che. Tac gia goi nham "luat cu" (ks_hinh.txt:28 cung ghi nham "chi bo khi CA 3").
+- Xac nhan bang do: dem tam giac "khong dinh nao che" tren cung du lieu = do_chien 1787 (khop moc cu), bo_cong_so 1314 (moc 1312, lech 2 do toi tinh phap tuyen gan dung, khong dang ke). 2179 / 1548 la so theo luat "ca 3 dinh".
+- 18 dinh phan (a): THAT, nho. Tam giac bien (1-2 dinh che) nay duoc giu nen dinh che van o lai. 3 cum (x,y,z): (-0.085,1.431,-0.142), (0.0815,1.415,-0.146), (0.090,1.4306,-0.1414); vung TRUOC nguc tren (sat co ao/yem), manh 0; mat ao nam 0.5-0.8 mm DUOI dinh lot (cach da 2.0 mm) => lot nho cao hon ao 0.5-0.8 mm o mep ao. Khong phai nhieu, khong xuyen vai.
+- Sua: dung lai `all(!che)` cho tam giac (giu luat manh them ben ngoai) thi (a) = 0 va 1787 lai dung; hoac ha khoang lui.
+
+CAU 2 - phan KHONG che cua manh 0 (manh 0 = bra + day, 3272 dinh; truc truoc = -z; "truoc" = phap tuyen than z*(-1) > 0.5)
+DO_CHIEN (che 0,461, dang GIU):
+- Dinh khong che: truoc 764 / sau 646 / suon 352 (tong 1762); che: truoc 208 / sau 720 / suon 582.
+- Tam giac dang hien (>=1 dinh khong che): truoc 906 tam = 138 cm2; sau 847 = 266 cm2; suon 426 = 47 cm2. Ho han (3 dinh khong che): truoc 127 cm2, sau 177, suon 30.
+- Theo do cao: day (y 1.26-1.30) khong che ca vong; truoc ngoai dai: 74+76+72+36+72+28+18+16 dinh o y 1.30-1.46.
+- ANH (do_chien_truoc.png): mat truoc nguc CHINH LA bra den vien trang, khong co ao ngoai che. => KHONG duoc an manh nay: an di thi mat truoc nguc thanh da tran (~127-138 cm2) + dai duoi nguc + lung.
+CONG SO (che 0,660, dang AN):
+- Dinh khong che: truoc 732 / sau 228 / suon 152; che: truoc 240 / sau 1138 / suon 782.
+- Tam giac hien: truoc 882 = 150 cm2; sau 267 = 47 cm2; suon 177 = 23 cm2. Ho han truoc 117 cm2.
+- Cao: truoc khong che trai het y 1.28-1.48 (day duoi nguc 1.28-1.30; day deo o y>=1.38; vung nguc 1.30-1.36 ~436 dinh).
+- MAU THUAN CHUA GIAI THICH (chua do xong): trong luoi `ao` cua bai test, o nguc truoc (|x|<0.12, 1.29<y<1.37) tia ra 1 m KHONG gap ao nao (436 dinh), tia vao 20 cm chi 48 dinh gap; dinh ao trong dai nguc chi z>=+0.051 (phia sau). Tuc luoi ao tu kho.mac khong co mat ao o truoc nguc, trong khi anh cong_so_truoc.png cho thay ao leotard trang che kin nguc va chi lo 2 day lot mong o vai. Co the luoi ao la dang nhieu manh/da dung dang khac; can doi chieu voi luoi app that truoc khi tin ty le 0,66. NGUY CO: neu luoi ao that khong che nguc thi viec an manh o Cong so se de ho da tran truoc nguc; anh hien tai khong thay vi bo nay mac kin.
+BANG NGUONG (chi 2 bo trong danh muc app: do_chien, bo_cong_so; cac bo khac trong quan_ao/ khong co trong goi nen KhoVaiThat tu choi - chua do):
+- do_chien: manh0 0,461, manh1 1,000. Nguong 0,5/0,6/0,7: an manh1, con 2179 tam; nguong <=0,45 (0,4, 0,3): an ca hai, con 0 -> LO DA TRAN mat truoc.
+- bo_cong_so: manh0 0,660, manh1 0,930. Nguong 0,3-0,6: an ca hai (0); nguong 0,7: chi an manh1, con 1326.
+=> ha 0,5 -> 0,4 doi ket qua Do chien (xau: mat bra truoc nguc). Khong ha.
+
+KHUYEN NGHI: giu 0,5 (khong ha). Sua nguoc luat tam giac ve `all(!che)`. Truoc khi tin ty le che Cong so, doi chieu luoi ao that voi anh (mau thuan tren). Rui ro lo da truoc nguc: Do chien neu an manh0 (chac chan); Cong so neu luoi ao that khong che nguc.
+CHUA DO: bo khac ngoai 2 bo; chup/xuat anh (khong lam).
+Tep tao: crates/xuong-app/tests/dieu_tra_lot.rs (#[ignore], co the xoa sau).

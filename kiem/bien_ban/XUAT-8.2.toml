@@ -1,0 +1,39 @@
+id = "XUAT-8.2"
+ket_luan = "dat"
+vong = 2
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+file_muc = [
+  "crates/xuong-glb/src/doc/{manh 149, anh 65, vat_lieu 53, chi_so 134}.rs (dòng; doc_uv ở manh.rs)",
+  "crates/xuong-glb/tests/{doc_vat_lieu, doc_vat_lieu_hong, doc_quan_ao, chung_doc/{anh, vl}}.rs",
+]
+chat_luong = "File ≤ 149 dòng, hàm < 100 dòng, tên/chú thích đúng luật; doc_bo có ngân sách đỉnh+chỉ số cả file 2^26 (chung với đường doc), kiểm UV count/NaN, chữ ký ảnh, texture/ảnh/vật liệu ngoài mảng → Err; duyệt scene cha-trước-con có chặn vòng bằng ngăn xếp (không đệ quy). Đường mo() đã vá panic Target::property/node. Điểm yếu còn lại (không chặn): bộ da JOINTS_k nhiều tầng không bị ngân sách tính (cấp phát tuyến tính theo K), ảnh nhiều bản sao từ một bufferView."
+lenh = [
+  'fuzz_glb.exe (kiem_dot2\fuzz_glb2) 25000 {1,2,31,47} ; 1500 0 ; 3000 7 + 2 file tóc + 2 GLB vàng — doc_bo và doc mỗi biến thể (chi tiết ở biên bản XUAT-8.1)',
+  'toc.exe white_hair_arraged_to_one_side_with_bones.glb voluminous_long_ponytail_with_bones.glb (doc_bo, băm 2 lần)',
+  'moi.exe (accessor không view; thưa 2^24 dùng chung P primitive; K bộ da)',
+  'target/debug/xuong-kiem.exe cong --muc XUAT-8.2 ; target/debug/xuong-kiem.exe co crates/xuong-glb',
+]
+ly_do = """ĐẠT (vòng 2). Vòng 1 trượt vì doc_bo PANIC ở kiem.rs:135 (Target::property) khi target.path hỏng. Đã vá: chi_so.rs kiểm path ∈ {translation, rotation, scale, weights} và node < số nút trên JSON thô trước mọi lời gọi gltf.
+Tự đo vòng 2: fuzz doc_bo + doc trên 424000 biến thể (848000 lượt; seed 1, 2, 31, 47 mỗi seed 100000; seed 0 6000; seed 7 24000 gồm hạt có UV+ảnh PNG tự dựng, 2 tóc, 2 người) → PANIC = 0 (vòng 1: doc_bo 100 + 7 + 3 + …). File tái hiện 'tSanslation' → doc_bo Err 'animations[0].channels[13].target.path = tSanslation không hợp lệ'. doc_bo trên 2 file tóc: white_hair và ponytail Ok, băm lần 1 == lần 2; doc_bo trên người thật: nguoi_k8 Ok 7,7 ms manh=1 tam=71980 xuong=54 dinh=36030; nguoi_phu Ok 8,8 ms xuong=174, băm 2 lần giống nhau. Accessor không view không thưa → doc_bo Ok dinh=3 toan_0=true (vòng 1: Err). Accessor thưa 2^24 dùng chung: P=1 335,6 MB/314 ms; P=2 604,0 MB/649 ms; P=4 và P=40 Err sau 604,0 MB (677 ms / 652 ms); M=40 nút Err 604,1 MB/604 ms.
+Các vế đã đạt từ vòng 1 (có assert thật) không đổi: GLB tự dựng UV + PNG 4×4 → UV 100 %, điểm ảnh 16/16, baseColorFactor/kim loại/nhám/alpha/hai mặt đúng; hợp đồng VAI (tên '<nút>|<vật liệu>', ma trận thế giới, đảo quấn scale âm, nút ngoài scene bị bỏ, cha trước con); doc 2 lần trùng bit; quan_ao 15/15 (test --ignored, vòng 1). Cổng XUAT-8.2: 3 ĐẠT (doc 0,29 s, hong 1,63 s, quan_ao 1 ≤ so_bo_khop_dat, 1,17 s)."""
+loi_chan = []
+loi_khong_chan = [
+  "Xem XUAT-8.1 loi_khong_chan: JOINTS_k nhiều bộ (doc_bo K=16, n=2^23: 3456,2 MB/3291 ms từ file 1772 byte) và cây nút chuỗi 60000 nút (doc_bo 8783 ms) — cùng đường đọc dùng chung.",
+  "Ngân sách 2^26 đỉnh+chỉ số vẫn cho 604 MB từ file ~1 KB (P=2), vẫn quá lớn cho đường quần áo (≤ 40 MB file); nên hạ ngân sách hoặc kiểm accessor thưa count so với sparse.count.",
+  "Ảnh dùng uri/data URI bị bỏ + cảnh báo; KHR_texture_transform/KHR_materials_* bỏ (ghi ở tài liệu mod.rs); chưa có test khẳng định số cảnh báo.",
+  "doc_quan_ao là #[ignore] nên cổng không chạy; số 15/15 do người kiểm vòng 1 chạy tay (vòng 2 cổng quan_ao ĐẠT 1 ≤ so_bo_khop_dat nhưng đó là cổng riêng, không phải test này).",
+]
+ghi_chu = [
+  "Số fuzz đầy đủ và đường dẫn crate nháp: xem XUAT-8.1.",
+  "Kho quan_ao chỉ đọc; không sinh lại gì.",
+]
+
+[so_do]
+fuzz_doc_bo_panic = "0 / 848000 lượt (doc + doc_bo trên 424000 biến thể) (vòng 1: 100 trên 100000 biến thể seed 1, riêng doc_bo)"
+tai_hien_path_hong = "doc_bo Err 'animations[0].channels[13].target.path = tSanslation không hợp lệ'"
+acc_khong_view = "doc_bo Ok dinh=3 toan_0=true tam=2"
+doc_bo_thua_2_24 = "P=1 335.6 MB/314.4 ms; P=2 604.0 MB/648.8 ms; P=4 Err 604.0 MB/676.6 ms; P=40 Err 604.1 MB/652.0 ms; M=40 nút Err 604.1 MB/604.1 ms"
+toc_doc_bo = "white_hair và ponytail Ok, băm 2 lần giống nhau (xem mã nguồn toc.exe); người thật: k8 manh=1 tam=71980 xuong=54 7.7 ms; phu xuong=174 8.8 ms, băm true"
+cong_xuat_8_2 = "Tổng 3 cổng: 3 ĐẠT, 0 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY"
+xuong_kiem_co = "0 lỗi, 1 cảnh báo (kieu.rs 202 dòng, ngoài phạm vi)"

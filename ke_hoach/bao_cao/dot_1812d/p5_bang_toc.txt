@@ -1,0 +1,19 @@
+P-5 bang Toc chia hai muc "Kieu toc" / "Dieu chinh" - XONG (xuong-bang)
+Da lam: BangChonToc co 2 CollapsingHeader (id_salt toc_kieu / toc_dieu_chinh, deu mo mac dinh).
+ - "Kieu toc": nut "Khong toc", luoi o trong ScrollArea cao toi da CAO_LUOI = 290 (hang so pub), dong ghi cong.
+ - "Dieu chinh": thanh "Chan toc" + "Dat lai chan toc" (goi y khi re chuot, hang GOI_Y_CHAN_TOC), roi "Mau toc".
+ - API moi: ve_kieu(), ve_dieu_chinh(xem, Option<(ngoai_hinh, bang_mau)>). Bang::ve() giu nguyen chu ky = ve_kieu + Dieu chinh (chi Chan toc);
+   ve_mau() giu nguyen (test mau_toc.rs goi truc tiep). Khong doi Lenh/DuAn/chu ky xuong-app dang goi (xuong-app khong goi chon_toc truc tiep).
+ - Nhat ky: crate khong co cho ghi nhat ky cho bang -> bo qua.
+Tep (dong): src/chon_toc.rs 172 (sua), src/chon_toc/dieu_chinh.rs 96 (moi; ve_nang + ve_mau chuyen sang day), src/bo_cuc.rs 273 (the Toc goi
+ ve_kieu + ve_dieu_chinh; 2 dong), tests/chon_toc_muc.rs 119 (moi), tests/kiem_gd_3_4.rs (sua). Sao luu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/p5_bang_toc/.
+Test: cargo test -p xuong-bang --no-fail-fast: 216 qua / 0 truot / 1 bo qua (truoc 212/0/1; +4 test moi).
+Test moi (chon_toc_muc.rs): (a,b) hai tieu de dung thu tu, thanh Chan tóc + Dat lai + Mau goc nam trong man hinh voi 67 o o 1280x800, 500x800, 300x700;
+ (c) dong "Kieu toc" -> o khong ve, "Bo toc" khong co, keo Chan toc van ra DatNangToc 40; (d) keo ra DatNangToc + BatDauKeo, bam o ra ChonToc dung; hang goi y.
+Bai da sua: kiem_gd_3_4::bam_tung_o_trong_8_o_ca_hai_kieu_khung - o rong 240 / dai trai, luoi 1 cot nen o 4..7 nam ngoai vung cuon 290 (dung hop dong P-5):
+ them ham cuon_toi() cuon chuot toi o roi moi bam; khang dinh khong doi, khong noi nguong.
+Co the anh huong xuong-app/tests (CHUA chay): chan_toc.rs:278 (kich ban "the Toc" + "keo Chan toc 20": thanh nam trong muc "Dieu chinh" mo mac dinh, thay duoc
+ ma khong can cuon; nen kiem), toc_nang_theo_kieu.rs, mau_toc.rs (nhan "Mau toc"/"Tu chon" van co, nam trong "Dieu chinh" mo san). chup_toc.rs / luoi_trong_thu.rs /
+ de_dung_toc_song.rs / do_chan_toc_long_may.rs / sinh_chan_toc.rs: chi nhac chu, khong dung giao dien bang.
+Anh chuan: khong thay anh chup bang Toc trong crates/xuong-bang/tests, kiem/ chi co cac TOC-*.toml (khong phai anh); khong sua gi.
+Chua kiem: tooltip hien thuc te khi re chuot (chi kiem qua cargo check, chua co test hover); nhin bang mat tren app that; kich ban xuong-app chay that.

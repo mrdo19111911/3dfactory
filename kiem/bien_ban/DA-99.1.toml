@@ -1,0 +1,37 @@
+id = "DA-99.1"
+vong = 1
+ket_luan = "dat"
+chat_luong = "dat"
+ngay = "2026-12-10"
+nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+ket_luan_chi_tiet = '''ĐẠT tiêu chí mục DA-99.1 (`02_da.md`: "mỗi mục DA có ≥ 1 [[cong]] (id = ID mục); xuong-kiem cong --mien da chạy hết, in bảng"). Đây là ĐẠT về FILE CỔNG, KHÔNG phải miền Da xanh hết: có cổng TRƯỢT ở bảng dưới (cổng trượt là đúng sự thật, không phải lỗi của DA-99.1).
+(1) ID: 42 ID trong bảng B của 02_da.md = 42 `[[cong]]` trong da.toml, diff trống, không trùng. (2) Lệnh `cd xuong && cargo run -q -p xuong-kiem -- cong --mien da` chạy hết 42 cổng, in bảng ID/miền/đo/ngưỡng/kết quả/giây đủ 42 dòng, 0 BỎ QUA, 0 LỖI CHẠY, thoát mã 1 (vì có cổng trượt). Dòng tổng lần chạy của người kiểm (nguyên văn): "Tổng 42 cổng: 36 ĐẠT, 6 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY" (tác giả ghi 37 ĐẠT / 5 TRƯỢT; khác 1 cổng là DA-1.9 chập chờn, xem dưới). Lần chạy này nhanh hơn 8 phút vì đã build sẵn.
+BẢNG CỔNG TRƯỢT (lần chạy người kiểm: DA-0.3, DA-1.9, DA-2.10, DA-4.1, DA-4.2, DA-5.2):
+- DA-2.10 (nam_tay_o_p_thieu = 13, đích 0): TỒN THEO QUYẾT ĐỊNH NGƯỜI DÙNG 2026-12-10. Ngưỡng giữ nguyên 0.
+- DA-5.2 (ty_le_o_p = 35.82, đích ≥ 90): TỒN THEO QUYẾT ĐỊNH NGƯỜI DÙNG 2026-12-10. Ngưỡng giữ nguyên 90.
+- DA-4.1, DA-4.2 (crate xuong-hinh-sua chưa có, mã 101): HOÃN theo quyết định người dùng.
+- DA-0.3 (so_bit KET_QUA KHAC 167): CẦN QUYẾT. Nguyên nhân đã xác nhận độc lập: mtime `bo_xuong/_dong_di.py`, `_dong_khop.py`, `_dong_thu.py` = 14:52, `dong_tac.py` = 14:22, đều SAU golden `do_khuyu_dibo_f15/f31` (14:19) ngày 2026-12-10; các `_dong_*` khác (chan 13:16, gia/tay/ve/xoay ~11:06) trước golden. Chạy lại sinh_da_do.py vào scratchpad (XUONG_VANG tạm, không đụng xuong/vang): đúng 2 file lệch (f15 khác 83 khoá, f31 khác 84 = 167), 17 file do_* còn lại trùng từng bit. Lệch lớn nhất: dinh_moi 0,052 m (52 mm), the_gioi/ma_tran_da 0,78 m (tuyệt đối, là phần tư thế đi bộ đổi chứ không phải nhiễu số). Cần điều phối: sinh lại golden đi bộ (ghi đè xuong/vang/da) hoặc chốt/khôi phục `_dong_*`.
+- DA-1.9 (do_song_song ≤ 4 ms): CẦN QUYẾT — KHÔNG ỔN ĐỊNH. Người kiểm chạy test riêng 5 lần: 3,588 / 3,757 / 3,925 / 3,589 / 4,073 ms, đạt 4/5 (lần 5 trượt); cổng trong lần chạy đầy đủ cũng trượt (mã 101). Ngưỡng nằm ngay mép nhiễu máy; cần quyết tối ưu pháp tuyến hay đo trung vị nhiều lần. Không nới ở đây.
+KIỂM TỪNG CỔNG CÓ ĐO ĐÚNG TIÊU CHÍ KHÔNG (đọc 42 cổng + grep assert trong test): phần lớn đo thật (assert số, hoặc DO + ngưỡng cho DA-2.10/5.2). Cổng YẾU, không chặn DA-99.1 (không đổi kết luận), nên sửa:
+ (a) DA-3.8: tiêu chí "Antonia toàn thân ≤ 50 ms/tư thế" KHÔNG được khẳng định: `do_xuyen_toan_than` (xuyen.rs) chỉ println trung vị, không assert → cổng chỉ chứng minh test chạy được (phần "số cặp trùng golden" thì có assert ở test khác).
+ (b) DA-1.7: tiêu chí gốc "k=4, w cắt lớn nhất ≤ 3 %, lệch ≤ 1 mm"; cổng chạy ở k = 6 (người dùng chốt, biên bản DA-1.7 vòng 3) và chỉ assert lệch ≤ 1 mm, Σw = 1, w mất = 0; "w ≤ 3 %" KHÔNG được assert (biên bản ghi w bỏ 3,94 %, trên 3 %). Tiêu chí 02_da.md chưa được cập nhật theo k = 6.
+ (c) DA-1.9: vế "36k đỉnh không chậm hơn 1 luồng" chỉ in, không assert (vế 500k ≤ 4 ms có assert).
+ (d) DA-0.2: tiêu chí "chạy < 120 s" không kiểm (timeout cổng 600 s; chạy ~50 s thực tế).
+ (e) DA-2.9: "≥ 3 chỉ số tốt hơn nền, không chỉ số nào tệ > 5 %" không có assert trực tiếp trong tim_he_so.rs (chỉ khẳng định hằng số/cấu hình, chot_da và N 67/67); DA-1.8: bảng in ra, assert cấu trúc bảng chứ không kiểm "cách chọn đạt P nhiều ô nhất".
+ (f) DA-0.1 (mục đã bỏ): chỉ `dir` file CHOT_PYTHON.md, đúng với mục "bỏ"; DA-99.1 gate = chạy `--muc DA-3.7` (nhẹ, tránh đệ quy), không kiểm bảng.
+ Không cổng nào bị đổi ngưỡng so với 02_da.md ngoài (b). DA-2.10 (≤ 0) và DA-5.2 (≥ 90) giữ nguyên, đúng.
+DA-0.2: `sinh_da_so_lai.py` chỉ đọc (chỉ np.load, không open/ghi/xoá). Thử phá trên BẢN SAO trong scratchpad (61 file lbs_/phu_, 1203 mảng): bản trùng → OK; sửa 1 số trong phu_antonia.npz → LOI "KHÁC BIT"; đổi md5 của `_phu_*.py` trong _mo_ta → LOI "_mo_ta khác"; xoá lbs_ong.npz → LOI "tập file khác"; chỉ đổi md5 sinh_da_phu.py → OK (đúng ý, vì dữ liệu mảng vẫn so từng bit). Việc bỏ qua băm script sinh KHÔNG che lỗi dữ liệu thật. Lưu ý nhỏ: file phu14_* không được so (không thuộc sinh_da_phu.py); script cần PYTHONIOENCODING=utf-8 (cổng đã đặt; thiếu thì in lỗi mã hoá và thoát 1 — lỗi an toàn).'''
+chat_luong_so_lieu = '''da.toml 293 dòng (42 cổng); tests/cong_da_99.rs 47 dòng; vang_py/sinh_da_so_lai.py 74 dòng. Mọi file < 200 dòng trừ da.toml (dữ liệu, không phải code). Hàm dài nhất ≈ 35 dòng (so() trong sinh_da_so_lai.py), mọi hàm ≤ 100 dòng. cong_da_99.rs dùng lại chung_cong (không lặp code).'''
+lenh = [
+  "cd xuong && cargo run -q -p xuong-kiem -- cong --mien da (1 lần; Tổng 42 cổng: 36 ĐẠT, 6 TRƯỢT, 0 BỎ QUA, 0 LỖI CHẠY; mã 1)",
+  "cargo test -q -p xuong-da --release --test song_song -- --ignored --exact do_song_song --nocapture (5 lần: 3,588 / 3,757 / 3,925 / 3,589 / 4,073 ms; 4/5 đạt)",
+  "python vang_py/sinh_da_do.py + kiem_da_0_3/so_bit.py với XUONG_VANG trong scratchpad (KET_QUA KHAC 167: chỉ do_khuyu_dibo_f15/f31)",
+  "python scratchpad/v02/vang_py/sinh_da_so_lai.py trên bản sao + 4 ca phá (xem ket_luan_chi_tiet)",
+  "diff ID bảng B 02_da.md với id trong da.toml (khớp 42/42); grep assert trong test từng cổng",
+]
+loi_chan = []
+loi_nen_sua_khong_chan = [
+  "DA-0.3 (CẦN QUYẾT): sinh lại golden do_khuyu_dibo_f15/f31 hoặc chốt _dong_*.py/dong_tac.py.",
+  "DA-1.9 (CẦN QUYẾT): 4/5 đạt, mép 4 ms; tối ưu pháp tuyến hoặc đo trung vị.",
+  "Cổng yếu: DA-3.8 không assert 50 ms; DA-1.7 k=6 không assert w ≤ 3 % và 02_da.md chưa cập nhật; DA-1.9 vế 36k; DA-0.2 vế < 120 s; DA-2.9, DA-1.8 vế so sánh.",
+]

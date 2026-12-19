@@ -1,0 +1,13 @@
+[package]
+name = "xuong-bang"
+version.workspace = true
+edition.workspace = true
+description = "Các bảng egui của xưởng: chỉ ĐỌC dữ liệu xem, chỉ PHÁT Lenh (không wgpu, không winit)"
+
+[dependencies]
+xuong-kieu.workspace = true
+# Chỉ để có `EulerRot` (Quat của xuong-kieu chính là glam::Quat); cùng bản workspace, không thêm crate mới.
+glam.workspace = true
+egui = "0.38.0"
+# Dòng "Nhật ký: <đường>" ở bảng Thông tin (N-4); crate nội bộ, không phụ thuộc gì.
+xuong-nhat-ky = { path = "../xuong-nhat-ky" }

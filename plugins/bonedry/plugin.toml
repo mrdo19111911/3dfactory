@@ -1,0 +1,30 @@
+ten = "bonedry"
+mo_ta = "xương và chuyển động: dựng xương, gắn da, động học, vải, tóc, hoạt ảnh"
+chuong_trinh = "${env:XUONG_SRC|C:/Users/Ryzen/src}/bonedry/target/release/bonedry.exe"
+qua_gio_giay = 300
+
+[[lenh]]
+ten = "eval"
+mo_ta = "chạy mã BoneDry (phải tạo ra một bộ xương), xuất GLB có xương/hoạt ảnh. Lưới vào đọc bằng load(\"-\") trong mã"
+doi_so = ["eval", ["--in", "${vao.mesh}"], "--out", "${ra.mesh}", "${tep:code}"]
+vao = [{ ten = "mesh", loai = "glb", tuy_chon = true }]
+ra = [{ ten = "mesh", loai = "glb" }]
+[lenh.tham_so]
+code = ""
+
+[[lenh]]
+ten = "soi"
+mo_ta = "báo cáo JSON về bộ xương, đoạn hoạt ảnh sau khi chạy mã"
+doi_so = ["inspect", ["--in", "${vao.mesh}"], "${tep:code}"]
+vao = [{ ten = "mesh", loai = "glb", tuy_chon = true }]
+ra = [{ ten = "bao_cao", loai = "json" }]
+van_ban_ra = "bao_cao"
+[lenh.tham_so]
+code = ""
+
+[[lenh]]
+ten = "chay_tep"
+mo_ta = "chạy một FILE mã BoneDry (vd do humancreator.sinh_xuong viết) trên lưới vào, xuất GLB có xương + hoạt ảnh và ảnh các khung hình"
+doi_so = ["eval", "--in", "${vao.mesh}", "--out", "${ra.mesh}", "--out", "${ra.anh}", "${vao.ma}"]
+vao = [{ ten = "mesh", loai = "glb" }, { ten = "ma", loai = "bd" }]
+ra = [{ ten = "mesh", loai = "glb" }, { ten = "anh", loai = "png" }]

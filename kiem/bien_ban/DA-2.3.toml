@@ -1,0 +1,19 @@
+id = "DA-2.3"
+ket_luan = "dat"
+ngay = "2026-12-10"
+lenh = "cargo test -p xuong-phu --no-fail-fast  (từ D:\\single-person-v4\\xuong); riêng phần kiểm: cargo test -p xuong-phu --test kiem_da_2_dot3 -- --nocapture --test-threads=2; release: cargo test -p xuong-phu --release --test kiem_da_2_dot3 -- --nocapture --test-threads=1; đáp án Python-ép-f32: PYTHONIOENCODING=utf-8 python xuong/crates/xuong-phu/tests/kiem_dot3/sinh_f32.py (từ D:\\single-person-v4)"
+
+ly_do = "Antonia đúng 8 luật xoắn (UpperArm/UpperLeg duoi=None, LowerArm→Hand, LowerLeg→Foot, hai bên), 4 bản lề, 4 khớp cầu; trùng từng cặp (tren, nguon/duoi) với ra.phu_json của golden ở 4 ca (ống/vai/háng: khớp cầu Rust ⊇ khớp Python vì Python bỏ khớp không vùng trộn khi THÊM). Ngón 30 luật/2 tay khi có 15 đốt/tay (Python không có luật ngón — chỉ kiểm tính chất: con trực tiếp của cha). Không phụ thuộc tên xương/model: đổi tên mọi xương thành b0..b53 cho luật trỏ đúng cùng chỉ số; nửa trái/phải cùng kiểu (chỉ đổi left↔right); thiếu rightLowerArm → 7 xoắn, 3 bản lề, luật khác giữ. Luật: file src < 300 dòng (lớn nhất can.rs 238), hàm < 100 dòng (lớn nhất khop_cau::them_khop_cau 72), không unsafe/todo!/unimplemented!/panic!/unwrap/expect trong src các mục này: đạt."
+loi_chan = [
+]
+loi_nen_sua_khong_chan = [
+  "Chuỗi 'left'/'right' + tên VRM (BEN/XOAN_VRM/SUA_VRM/KHOP_VRM/NGON_VRM) là hằng chuẩn VRM như Python — chấp nhận được, không phải số riêng model.",
+]
+
+[so_do]
+test_ca_crate = "tests\\ban_le 4 passed, can 5 passed, chuoi 3 passed, ghi_chu 3 passed, gia 7 passed, khop_cau 5 passed, kiem_da_2_1 3 passed, kiem_da_2_dot3 17 passed, kieu 5 passed, luat 3 passed, trong_so 4 passed, xoan 4 passed (mọi dòng `test result: ok. N passed; 0 failed; 0 ignored; 0 measured; 0 filtered out`; hai test cũ kieu/ghi_chu đã được sửa song song, nay qua)"
+test_kiem_doc_lap = "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.91s (kiem_da_2_dot3.rs, debug)"
+antonia = "xoan 8, ban_le 4, khop_cau 4, ngon 30 (py: 8/4/4/—)"
+doi_ten_xuong = "luat_*_mac_dinh trước/sau đổi tên: cùng chỉ số (4 hàm)"
+thieu_xuong = "bỏ rightLowerArm: (xoắn, bản lề) = (7, 3)"
+tep_kiem = "tests/kiem_da_2_dot3.rs + tests/kiem_dot3/{mod.rs,chay.rs,t_a.rs,t_b.rs,sinh_f32.py,f32chain.npz} (agent kiểm đợt 3; không sửa file nào khác)"

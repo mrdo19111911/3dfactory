@@ -1,0 +1,16 @@
+TEST-3 dot 1812d (log: _log/dot_1812d/test_3/*.log, chay.sh, tong.txt). Lệnh: cargo test --offline --profile thu --no-fail-fast -p <crate>.
+Máy bận (agent khác giữ 2 cargo ~25 phút) nên chờ cổng cargo; không phải thử lại vì lỗi xuong-toc. Không chạy -p xuong-toc.
+KẾT QUẢ: 0 TRƯỢT.
+mục                    | nền lượt 2 | nay (qua/trượt/bỏ qua)
+xuong-bang             | 207/0/1    | 207/0/1
+xuong-app (toàn bộ)    | 512/1/91   | 517/0/92  (+5 qua, +1 bỏ qua = toc_khung_dau ignore)
+  kiem_dot6_app::nut_goc_nhin_gizmo_theo_may_moi: trượt cũ -> nay QUA (sửa gizmo sau "Vừa khung" đạt)
+GD-8.1 (kich_ban, kiem_gd_8_1, kiem_gd_7_1, kiem_gd_7_5, --nocapture) | 17/0/0 | 17/0/0; dòng lệch ảnh: 0
+#[ignore] mới tests/toc_khung_dau.rs (--ignored --nocapture): d_that_khoi_dong QUA (20 s; 3 bài khác của tệp bị lọc)
+BÀI TRƯỢT: không có (không cần chạy lại).
+TỆP .rs > 300 DÒNG (xuong-app src+tests, xuong-bang src+tests): chỉ crates/xuong-app/tests/mat_mi.rs = 309 (như nền);
+  do_lot.rs đã về ≤ 300.
+CẢNH BÁO BIÊN DỊCH (xuong-bang, xuong-app):
+  - cũ: xuong-bang tests/kiem_gd_3_5.rs:63:13 (biến không cần mut)
+  - MỚI 1: xuong-bang src/chia_nho.rs:97:62 — dùng egui::WidgetType::Button (deprecated, đổi thành egui::Role); do sửa tên truy cập "Đóng tách".
+  - (ngoài phạm vi, của agent khác) xuong-toc src/day_nhanh/xu_ly.rs:60 doc comment trên macro (unused_doc_comments).

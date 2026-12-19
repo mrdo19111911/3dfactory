@@ -1,0 +1,8 @@
+F5 — xong, mọi việc đạt (cargo check + 5 bộ test: chia_da_hinh 4, chia_xuat 5, chia_xuat_vua4 2, toc_mo_dau 5, tu_vua_khung 14 đều qua).
+1. D1: test n (phát clip + đổi "phinh" + 120 khung) TRƯỢT trên mã cũ: TuVua bắn 117 lần → lỗi có thật. Sửa may_tu_vua.rs: khi dang_phat, `xong` không xét GanDa (giống ung_dung_trang_thai.rs:59). Sau sửa ≤ 2 lần.
+2. D2: may_tu_vua.rs thêm trường `nho`: lệnh góc nhìn bấm lúc dáng đang tính được nhớ; chờ xong thì áp lại đúng lệnh đó (thay TuVua, không TuVua trong lúc chờ). ~12 dòng. Test o (đổi Chiều cao + Cận mặt cùng lượt → Cận mặt xuất hiện ≥ 2 lần, 0 TuVua). Test k cũ vẫn qua.
+3. D3: ung_dung_chay.rs: tóc mặc định chỉ đặt khi tệp NGUON_MAC_DINH tồn tại. D4: toc_mo_dau.rs co_tep() kiểm cả hai tệp, thiếu thì eprintln "BỎ QUA (thiếu dữ liệu thật)…" (kiểu các test khác); ca a/b vẫn return nhưng nói rõ.
+4. B1+B2: chia_xuat.rs thêm `so_luong(viec)` = min(lõi−1, viec, 4), ≥1; chia_xuat_rap.rs dùng `super::so_luong`. Test tất định hai lần cùng byte vẫn qua.
+5. B3: chia_xuat.rs::xuat_glb_vrm_doc_lai: tên morph đọc lại phải đủ và ĐÚNG THỨ TỰ (so Vec sau lọc), cho cả glb và vrm.
+Lệch/chưa chắc: ca o chưa chạy trên mã cũ để xem trượt (logic: mã cũ chỉ áp CanMat 1 lần). Test không thử nhánh đổi nhân vật (D5).
+Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/sua_1812d_tach2/.

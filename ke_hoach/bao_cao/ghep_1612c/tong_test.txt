@@ -1,0 +1,7 @@
+test_xuong-app.log qua=329 truot=2 bo=42
+test_xuong-bang.log qua=167 truot=0 bo=1
+test_xuong-glb.log qua=60 truot=0 bo=2
+test_xuong-toc.log qua=51 truot=0 bo=7
+test_xuong-vai.log qua=152 truot=0 bo=66
+test_xuong-ve.log qua=268 truot=0 bo=3
+test_xuong-xuat.log qua=58 truot=0 bo=2

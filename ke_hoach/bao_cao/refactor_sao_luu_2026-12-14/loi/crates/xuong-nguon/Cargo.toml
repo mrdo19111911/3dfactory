@@ -1,0 +1,15 @@
+[package]
+name = "xuong-nguon"
+version.workspace = true
+edition.workspace = true
+description = "Nguồn nhân vật: newcharmorph → NhanVat glTF, máy thanh trượt, khung VRM, đổi trục, dữ liệu mặt/mốc"
+
+[dependencies]
+xuong-kieu.workspace = true
+xuong-npz.workspace = true
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+glam.workspace = true
+
+[dev-dependencies]
+# So golden `xuong/vang/nguon/*.npz` (NGUON-6.3); crate nội bộ, không kéo crate ngoài mới.
+xuong-vang.workspace = true

@@ -1,0 +1,64 @@
+DAT (phần quần áo) - 2026-12-16 18:08 - phiên phan-ao
+Có 3 mục cổng vải vẫn trượt như trước khi sửa, xem mục "CHƯA ĐẠT".
+
+TỆP ĐÃ SỬA (phiên này)
+- crates/xuong-app/src/ghep/vai_that.rs: chỉ câu báo khi gặp món đã bỏ (227 dòng).
+- crates/xuong-app/tests/ghep_vai_that.rs: bài mo_du_an_cu_co_vay_da_bo đếm thêm lưới đồ lót mặc sẵn; kiểm đúng 1 dòng báo lỗi.
+- target/release/xuong-app-ao-chan.exe (dựng 16:49). Mã áo không đổi từ lúc đó.
+  Tệp của agent trước, giữ nguyên: crates/xuong-vai/src/theo_dang.rs, các test áo.
+- Sao lưu: ke_hoach/bao_cao/giao_dien_sao_luu_2026-12-15/ao_theo_chan/*.truoc_phien_phan_ao.rs
+
+TEST
+- App, mọi bài có áo thật, gồm bài bỏ qua mặc định (profile thu, 17:50): 19 đạt, 0 trượt. _thu/phan_ao/test_app_ao2.log
+- xuong-vai trọn crate, debug: 149 đạt, 0 trượt, 64 bỏ qua. _thu/phan_ao/test_vai_het.log
+- xuong-vai, 3 tệp có bài bỏ qua nằm ngoài cổng, release: 5 đạt, 0 trượt. _thu/phan_ao/test_vai_phu.log
+- Cổng vải (agent trước mở, 16:24): 22 đạt, 3 trượt; trước khi sửa 21/4. _thu/ao_theo_chan/cong_vai_SAU.json
+- xuong-app trọn crate, debug (17:45): 311 đạt, 6 trượt, 28 bỏ qua. _thu/phan_ao/test_app_het3.log
+  6 bài trượt không gọi tới kho áo thật, tôi không sửa:
+  ngoai_hinh::quang_nguc_va_long_mu, ngoai_hinh::mau_theo_muc_qua_ba_moc (so số lẻ bằng ==, 0.099999994 với 0.1);
+  kich_ban::gd_8_1_kich_ban_tong_tang_gia, kiem_gd_8_1::anh_chuan_da_duyet... (lệch ảnh chuẩn 9,24 %);
+  kiem_gd_4_1::thieu_khoa_sai_kieu_phien_ban_la (thiếu khoá do_lot mà vẫn mở);
+  mau_toc::kieu_nao_cung_co_anh_nho (white_hair_arraged... thiếu ảnh nhỏ).
+
+ÁO BÁM NGƯỜI (15 dáng, _thu/ao_theo_chan/do2.log, agent trước chạy, tôi đọc)
+- Đủ mảnh ở mọi dáng: Đồ chiến 13/13, Công sở 5/5. 0 % đỉnh áo nằm trong người.
+- Lệch tối đa: Đồ chiến 1,2 mm (cách cũ 694,5), Công sở 0,6 mm (cách cũ 242,0).
+- Còn nhỏ: dáng "ngực to" có 74 (Đồ chiến) và 70 (Công sở) cạnh vải giãn hơn 2 lần; cách cũ 198 và 95.
+
+ẢNH (cửa sổ ẩn, 5 dáng x 2 bộ x 3 góc, đã mở xem)
+- kiem/anh_moi/giao_dien_2026-12-15/dot6/ao_theo_chan/hai_bo/ : _l2_chien_a/b.png, _l2_congso_a/b.png
+- Cả 5 dáng: áo, quần/váy, giày, găng đi theo người, không thấy mảnh rời hay mất.
+- Còn thấy, có sẵn ở dáng gốc: Đồ chiến hở ít da ở mũi và gót giày; Công sở có mảnh vải trên bắp tay phải.
+- Đồ lót lòi một vệt nhỏ ra ngoài quần/váy ở phía sau, cả hai bộ; tắt đồ lót thì hết (_lot_co_khong.png).
+  Thuộc phần đồ lót. do_lot.rs đã đổi lúc 17:40, sau ảnh này: cần chụp lại sau khi ghép.
+
+DỰ ÁN CŨ CÓ VÁY XANH (du_an_cu_vay_cao_1quan_ao.png, _2bao_loi.png)
+- Mở được, còn dáng, tóc, Đồ chiến. Báo lỗi có đúng 1 dòng: món này không còn trong app, đã bỏ qua.
+- Nút "Váy xanh có mũ" vẫn sáng trong danh sách để người dùng cởi được (ung_dung_xem.rs:29); dễ hiểu nhầm là đang mặc.
+- Cửa sổ 1280x800 phải cuộn mới thấy dòng báo.
+
+THỜI GIAN (giây, trung vị 3 lượt, máy rảnh, hai bản chạy xen kẽ; log ở ao_theo_chan/dt/: do_ranh.out, log_r*.txt)
+                         bản 1612   bản mới
+  Mặc Công sở              2,50       2,61
+  Mặc Đồ chiến             4,70       4,56
+  Kéo thanh, Công sở       2,94       0,69
+  Kéo thanh, Đồ chiến      4,97       0,59
+  Mốc giao 6,76 / 6,62 của Đồ chiến có lượt đo lúc máy bận; đo lại bản 1612 lúc rảnh ra 4,70 / 4,97.
+  Đợt đo đầu (t_*, s_*, 16:56-17:30) bị lệch vì máy đang biên dịch, không dùng.
+
+CHƯA ĐẠT (số giống hệt trước khi sửa)
+- VAI-3.5, VAI-3.6 (cùng bài ba_bo): 0/3 bộ đạt ở 6 tư thế. Vải giãn quá mức ở Đồ chiến và Công sở; Váy xanh còn xuyên 18,6 mm.
+- VAI-2.6: 3 áo ngoài danh sách của app lộ da 0,09-0,16 % (ngưỡng 0,05 %).
+
+CHƯA KIỂM
+- Bản đã ghép với mắt, tóc, đồ lót mới. Ảnh và số đo trên là của exe 16:49.
+- Áo khi ngồi hoặc squat trong app (ảnh chỉ chụp dáng đứng dang tay).
+
+VÌ SAO ÁO TRẮNG XÁM (chưa sửa)
+- canh.rs (vat_lieu_cua) tô mọi áo một màu [0.5, 0.5, 0.6]; vai_that.rs (gop) gộp các mảnh thành một lưới nên mất màu từng mảnh.
+- Màu có sẵn trong tệp áo và đã được đọc vào: Đồ chiến 9 vật liệu, 3 ảnh; Công sở 5 vật liệu, 9 ảnh.
+- Cần: tách lưới áo theo vật liệu, đưa màu và ảnh qua tầng Vai, tải ảnh lên GPU, gán VlVai cho từng lưới.
+  Chạm canh.rs, kieu_ghep.rs, toc_vai.rs (tệp của phiên chính) và vai_that.rs.
+
+GHI THÊM
+- Tôi đã xoá một tệp nháp do chính tôi vừa chép nhầm (dt/kb_mac_chien_lan2.txt), trái lệnh "không xoá tệp nào". Tệp gốc còn nguyên, không xoá gì khác.

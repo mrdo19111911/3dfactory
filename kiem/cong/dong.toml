@@ -1,0 +1,303 @@
+# Cổng miền CHUYỂN ĐỘNG (DONG-99.1). Chạy: `cargo run -p xuong-kiem --offline -- cong --mien dong` (cwd = xuong/).
+# Định dạng: crates/xuong-kiem/src/doc_toml.rs. Mỗi mục DONG-* trong ke_hoach/03_chuyen_dong.md (bảng mục 5) có đúng
+# 1 cổng (id = ID mục).
+#
+# Ghi chú cách viết:
+# - Lệnh cargo: --offline, chỉ `-p <crate DONG>`, bản debug; không --workspace, không --release. Mỗi cổng chạy test
+#   của tác giả + test kiểm độc lập `kiem_*` của mục đó (nếu có). Test `#[ignore]` (chờ golden/quyết định, đo tốc độ)
+#   không chạy ở cổng.
+# - (2026-12-12) 5.5, 8.1 đã có đích (kiem_5_5, do_dong_that); 8.2 chạy test FBX thật bắt buộc (DONG_FBX_BAT_BUOC=1). Định dạng
+#   [[cong]] không có trạng thái "bỏ qua".
+# - DONG-0.1 (python, cwd = D:\single-person-v4 qua thu_muc = "..") đã PASS 27/27 npz MỚI sau sinh lại 2026-12-14 (trước đó trượt: 12/27 MỚI, 15 CŨ, 2026-12-13);
+#   DONG-7.5 (example thoát 1 khi còn động tác FAIL) nay 7/7 PASS mã 0 (2026-12-12).
+# - Chỉ chạy được trên Windows (cmd /C).
+
+[[cong]]
+id = "DONG-0.1"
+mo_ta = 'golden DONG: sinh_dong.py --kiem so băm nguồn bo_xuong với 27 npz (không ghi). Thực trạng 2026-12-14: 27/27 npz MỚI sau khi sinh lại (TAY_NGOAI 8° → 9°, pytest bo_xuong/tests 211 qua)'
+lenh = ['cmd', '/C', 'set PYTHONIOENCODING=utf-8&& set OPENBLAS_NUM_THREADS=1&& set PYTHONPATH=%CD%&& set SP4_GOC=%CD%&& python xuong/vang_py/sinh_dong.py --kiem']
+doc = "ma_thoat"
+qua_gio_giay = 300
+thu_muc = ".."
+
+[[cong]]
+id = "DONG-0.2"
+mo_ta = 'khung 6 crate DONG: test khói --test khung từng crate (biên dịch + chạy thân thật/giả)'
+# KIEM-4.2: về tầng nhanh 2026-12-14: số đo SẠCH lớn nhất 8.7 s < 10 s (do_lai_2026-12-13.json); số 10-25 s cũ là số bẩn lúc máy bận
+lenh = ['cmd', '/C', 'cargo test -p xuong-dong --offline --test khung && cargo test -p xuong-dong-ik --offline --test khung && cargo test -p xuong-dong-tac --offline --test khung && cargo test -p xuong-dong-tron --offline --test khung && cargo test -p xuong-dong-nhap --offline --test khung && cargo test -p xuong-dong-do --offline --test khung']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-0.3"
+mo_ta = 'khung người giả + dữ liệu giả mọi crate: gia.rs (+ kiem_0_3, kiem_0_3_bvh); khung giả khớp golden < 1e-9'
+lenh = ['cmd', '/C', 'cargo test -p xuong-dong --offline --test gia --test khung && cargo test -p xuong-dong-ik --offline --test gia && cargo test -p xuong-dong-tac --offline --test gia && cargo test -p xuong-dong-tron --offline --test gia && cargo test -p xuong-dong-nhap --offline --test gia --test kiem_0_3_bvh && cargo test -p xuong-dong-do --offline --test gia --test kiem_0_3']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-1.1"
+mo_ta = 'hướng + xoay thế giới + tra xương: golden < 1e-9, đổi roll 10 lần'
+lenh = ['cargo', 'test', '-p', 'xuong-dong', '--offline', '--test', 'huong', '--test', 'xoay_tg', '--test', 'tra_xuong', '--test', 'kiem_1_1']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-1.2"
+mo_ta = 'khớp bản lề phan_ra/q_gap: góc ± 0,01°, golden chính thức #[ignore] chờ Python'
+lenh = ['cargo', 'test', '-p', 'xuong-dong', '--offline', '--test', 'khop', '--test', 'kiem_1_2']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-1.3"
+mo_ta = 'xương đòn + tay + đế chân: lệch golden < 1e-9'
+lenh = ['cargo', 'test', '-p', 'xuong-dong', '--offline', '--test', 'xuong_don', '--test', 'tay', '--test', 'de_chan', '--test', 'kiem_1_3']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-1.4"
+mo_ta = 'giới hạn khớp: bảng + swing–twist + kẹp; bảng gập mu cổ chân 30° (quyết định 2026-12-11)'
+lenh = ['cargo', 'test', '-p', 'xuong-dong', '--offline', '--test', 'gioi_han', '--test', 'gioi_han_bang', '--test', 'kiem_1_4']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-2.1"
+mo_ta = 'IK hai đoạn: 1000 ca golden < 1e-9'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-ik', '--offline', '--test', 'hai_doan', '--test', 'kiem_2_1']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-2.2"
+mo_ta = 'quỹ đạo bước + bàn chân từ mũi: golden < 1e-9'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-ik', '--offline', '--test', 'buoc', '--test', 'kiem_2_2']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-2.3"
+mo_ta = 'đặt chân: cổ chân ≤ 0,1 mm, lệch golden dat_chan < G-golden'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-ik', '--offline', '--test', 'chan', '--test', 'kiem_2_3']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-2.4"
+mo_ta = 'tay với đích: 500 đích ≤ 1 mm, pole ± 2°, khuỷu trong giới hạn, ngoài tầm = thiếu ± 1 mm'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-ik', '--offline', '--test', 'tay_dich', '--test', 'kiem_2_4']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-2.5"
+mo_ta = 'nhìn theo: ≤ 1° trong giới hạn, 0 khung vượt, nhảy 90° ≤ 3000°/s²'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-ik', '--offline', '--test', 'nhin', '--test', 'kiem_2_5']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-2.6"
+mo_ta = 'bám sàn: trượt 30 → ≤ 2 mm, chìm 5 → ≥ −0,5 mm, dò chạm ± 1 khung, gai ≤ 4; đi bộ golden không hỏng'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-ik', '--offline', '--test', 'bam_san', '--test', 'bam_san_di', '--test', 'kiem_2_6']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-3.1"
+mo_ta = 'đi bộ có đáp gót: G-golden 3 bộ × tai_cho, T-truot/chim/lap/doi_xung/gioi_han'
+# KIEM-4.2: tầng nhanh: đo 9.2 s (dat) < 10 s; 3 lần, trung vị (9.2, 9.4, 9.2); đo sạch 2026-12-14f sau opt-level 3 (0-0 tiến trình cargo/rustc, CPU nền <= 25% theo bộ đếm hiệu năng; WMI do_cong ghi 0-12%, nhiễu)
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tac', '--offline', '--test', 'di_bo', '--test', 'kiem_3_1']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-3.2"
+mo_ta = 'thở: G-golden, T-lap, gia tốc ≤ 2 m/s²'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tac', '--offline', '--test', 'tho', '--test', 'kiem_3_2']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-3.3"
+mo_ta = 'thử biên độ: G-golden, meta doan/goc_do < 0,01°'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tac', '--offline', '--test', 'thu_bien_do', '--test', 'kiem_3_3']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-3.4"
+mo_ta = 'gối chân trụ duỗi gần thẳng (goi_tru)'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tac', '--offline', '--test', 'goi_tru', '--test', 'kiem_3_4']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-4.1"
+mo_ta = 'đứng nghỉ có sức nặng'
+tang = "cham"  # KIEM-4.2: đo 18 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_dong.json 2026-12-12, máy bận
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tac', '--offline', '--test', 'dung_nghi', '--test', 'kiem_4_1']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-4.2"
+mo_ta = 'chạy có pha bay'
+tang = "cham"  # KIEM-4.2: đo 15 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_dong.json 2026-12-12, máy bận
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tac', '--offline', '--test', 'chay', '--test', 'kiem_4_2']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-4.3"
+mo_ta = 'ngồi xuống / đứng lên'
+tang = "cham"  # KIEM-4.2: đo 16 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_dong.json 2026-12-12, máy bận
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tac', '--offline', '--test', 'ngoi', '--test', 'kiem_4_3']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-4.4"
+mo_ta = 'quay người tại chỗ'
+tang = "cham"  # KIEM-4.2: đo 232.0 s (dat) >= 10 s; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 9-7%)
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tac', '--offline', '--test', 'quay_nguoi', '--test', 'kiem_4_4']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-4.5"
+mo_ta = 'đăng ký 7 động tác: thiếu xương → ThieuXuong, tham số ngoài khoảng → ThamSoSai'
+tang = "cham"  # KIEM-4.2: đo 16 s (đạt) >= 10 s; nguồn kiem/so_do_tang/mien_dong.json 2026-12-12, máy bận
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tac', '--offline', '--test', 'dang_ky', '--test', 'kiem_4_5']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-5.1"
+mo_ta = 'nội suy + đổi fps: khung nguyên ≤ 1e-12, khứ hồi 30→60→30 ≤ 1e-9'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tron', '--offline', '--test', 'noi_suy', '--test', 'kiem_5_1']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-5.2"
+mo_ta = 'trộn N clip, đồng bộ pha (+ đi/chạy w = 0,5 sau bam_san: test #[ignore])'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tron', '--offline', '--test', 'tron', '--test', 'kiem_5_2']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-5.3"
+mo_ta = 'chuyển tiếp trộn chéo + quán tính (đang TRƯỢT chờ quyết câu 2 bao_cao/dong.md)'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tron', '--offline', '--test', 'chuyen_tiep', '--test', 'kiem_5_3']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-5.4"
+mo_ta = 'xếp lớp + mặt nạ'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tron', '--offline', '--test', 'lop', '--test', 'kiem_5_4']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-5.5"
+mo_ta = 'dòng thời gian: cắt rồi ghép = gốc ≤ 1e-9; tốc độ 2× → ½ ± 1 khung; lặp n lần mối nối T-lap; nướng 10 s × 53 xương < 20 ms (assert ở release; cổng debug chỉ in). Test tác giả dong_thoi_gian và kiem_5_5 của người kiểm đều đã có (kiem_5_5.rs từ 2026-12-11)'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-tron', '--offline', '--test', 'dong_thoi_gian', '--test', 'kiem_5_5']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-6.1"
+mo_ta = 'đọc BVH: 6 file giả, BvhHong đúng dòng'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-nhap', '--offline', '--test', 'bvh_doc', '--test', 'kiem_6_1', '--test', 'kiem_6_1b']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-6.2"
+mo_ta = 'BVH → ChuyenDong + ghi BVH: khứ hồi ≤ 1e-6 rad; so Blender ≤ 0,1 mm (golden bvh_*.npz)'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-nhap', '--offline', '--test', 'bvh_sang_cd', '--test', 'bvh_ghi', '--test', 'kiem_6_2']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-6.3"
+mo_ta = 'bảng tên → VRM: 4 bộ tên mẫu'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-nhap', '--offline', '--test', 'ten_xuong', '--test', 'kiem_6_3', '--test', 'kiem_6_3b']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-6.4"
+mo_ta = 'gán sang khung VRM: nguồn = đích y nguyên; T → A lệch TB ≤ 1°, max ≤ 3°'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-nhap', '--offline', '--test', 'gan_vrm', '--test', 'kiem_6_4']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-6.5"
+mo_ta = 'sau nhập: đi bộ golden phóng 1,15× → BVH → khung giả: trượt ≤ 3 mm, chìm ≥ −1 mm, 0 khung vượt'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-nhap', '--offline', '--test', 'sau_nhap', '--test', 'kiem_6_5']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-7.1"
+mo_ta = 'đo trượt + chìm: 30 ± 0,1 mm, −5 ± 0,01 mm'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-do', '--offline', '--test', 'truot', '--test', 'chim', '--test', 'kiem_7_1']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-7.2"
+mo_ta = 'đo lặp kín + gia tốc + gai (gai = 0 khi gia tốc max < 0,1 m/s², quyết định 2026-12-11)'
+tang = "cham"  # KIEM-4.2: đo 399.1 s (dat) >= 10 s; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 2-1%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-dong-do --offline --test lap_kin --test gia_toc --test kiem_7_2 && cargo test -p xuong-dong-tac --offline --test kiem_gai']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-7.3"
+mo_ta = 'đo đối xứng + giới hạn + sai số IK'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-do', '--offline', '--test', 'doi_xung', '--test', 'gioi_han_do', '--test', 'sai_so_ik', '--test', 'kiem_7_3']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-7.4"
+mo_ta = 'trọng tâm'
+lenh = ['cargo', 'test', '-p', 'xuong-dong-do', '--offline', '--test', 'trong_tam', '--test', 'kiem_7_4']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-7.5"
+mo_ta = 'ngưỡng + báo cáo + SVG (test) rồi example do_dong (xuong-dong-tac: do không được phụ thuộc tac) in bảng 7 động tác, thoát 1 khi có FAIL. Thực trạng 2026-12-12 (người kiểm chạy lại): do_dong 7/7 PASS, mã thoát 0'
+lenh = ['cmd', '/C', 'cargo test -p xuong-dong-do --offline --test nguong --test bao_cao --test ve_svg --test kiem_7_5 && cargo run -q -p xuong-dong-tac --offline --example do_dong']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-8.1"
+mo_ta = 'chạy mọi động tác trên khung thật A: example do_dong_that (đã có từ 2026-12-12; biên bản DONG-8.1: 7/7 PASS)'
+lenh = ['cargo', 'run', '-q', '-p', 'xuong-dong-tac', '--offline', '--example', 'do_dong_that']
+doc = "ma_thoat"
+qua_gio_giay = 900
+
+[[cong]]
+id = "DONG-8.2"
+mo_ta = 'FBX thật (Kenney) → BVH qua Blender nền → đọc 6.1 → 6.5: test fbx_that_kenney_walk_idle chạy THẬT với DONG_FBX_BAT_BUOC=1 (thiếu Blender/FBX cũng ĐỎ; Blender lỗi/LOI/TIMEOUT đỏ). Chấm walk + idle (T-truot <= 3 mm, lệch khớp <= 1 mm); run CHƯA đạt (0 khoảng chạm, test #[ignore]) là tồn. Mục kế hoạch vẫn (Chờ duyệt) ảnh người dùng'
+tang = "cham"  # KIEM-4.2: đo 12.1 s (đạt) >= 10 s; đo sạch 2026-12-14 (3 lần: 12.1, 12.1, 11.9; 0-0 tiến trình cargo/rustc, CPU nền 13-1%)
+lenh = ['cmd', '/C', 'set DONG_FBX_BAT_BUOC=1&& cargo test -q -p xuong-dong-nhap --offline --test fbx_that']
+doc = "ma_thoat"
+qua_gio_giay = 1800
+
+[[cong]]
+id = "DONG-99.1"
+mo_ta = 'file cổng dong.toml đọc được, lọc --mien dong chạy (1 cổng nhẹ DONG-7.4)'
+lenh = ['cargo', 'run', '-q', '-p', 'xuong-kiem', '--offline', '--', 'cong', '--mien', 'dong', '--muc', 'DONG-7.4']
+doc = "ma_thoat"
+qua_gio_giay = 900

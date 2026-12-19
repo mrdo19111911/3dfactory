@@ -1,0 +1,65 @@
+# ===== VÒNG 3 (2026-12-11, người kiểm độc lập, không phải tác giả) =====
+id = "TOC-2.2"
+ket_luan = "dat"
+vong = 3
+ngay = "2026-12-11"
+nguoi_kiem = "agent kiểm độc lập vòng 3 (không phải tác giả)"
+lenh = [
+  "cargo test -p xuong-lo-xo   (39 passed, 0 failed, 1 ignored; cwd D:\\single-person-v4\\xuong)",
+  "cargo run --release --offline -- 22   (crate nháp C:\\Users\\Ryzen\\AppData\\Local\\Temp\\claude\\s\\279084766631\\scratchpad\\kiem_dot_3\\lx; splitmix64 seed 0xBADC0FFEE và 0x7000+s, KHÁC tác giả; sai số tính lại bằng f64 từ trạng thái lưu)",
+]
+ly_do = "ĐẠT. Chấm theo chữ tiêu chí 'sau mọi bước |đốt − l0|/l0 < 1e-5' trên trạng thái hạt f64 (hiện = đuôi lưu trong TrangThaiLoXo). (A) giu_do_dai_d trên 2·10⁶ ca ngẫu nhiên mỗi cấu hình (đầu |p| ≤ 2 m, đốt 3–20 mm, khoảng cách đuôi 1e-6..5 m, 40 % hướng song song trục X/Z): sai tương đối max 5,2e-14 (nan = 0); mở rộng |p| ≤ 5 m: 1,5e-13; đốt 1–3 mm ở |p| ≤ 2: 1,5e-13. (B) Chạy qua buoc() thật trên cây 4 chuỗi × 8 khớp (đốt 3–20 mm, hướng xương ngẫu nhiên, tham số khớp ngẫu nhiên, hitRadius 0–15 mm), 24 cảnh × 600 bước × 32 khớp = 460 800 khớp-bước mỗi cấu hình, gốc rung 3 trục biên 0,2 m tần số ngẫu nhiên 0,5–12 Hz: đo |hien[j] − đầu_j|/l0 − 1 sau MỖI bước, đầu_j tính lại ở f64 từ mt[cha]·cuc_bo.t: gốc ở 0: 3,6e-14; gốc xa (toạ độ 1,5–1,9 m): 7,3e-14; gốc xa + 4 collider chồng nhau: 6,9e-14; gốc ở 0 + collider chồng (14 442 ca va chạm bất khả): 3,6e-14. Mọi cấu hình < 1e-5 với biên an toàn 8 bậc độ lớn (vòng 2 trượt vì f32: 1,7e-5)."
+chat_luong = "dat"
+chat_luong_so_lieu = "wc -l: do_dai.rs 97 (python đếm 98), tests/do_dai.rs 127, buoc.rs 143; hàm dài nhất lam_tron_giu_do_dai 14 dòng, buoc.rs::chay 34; không todo!/unimplemented!/HashMap; lib.rs chỉ khai báo mod; mọi file src lo-xo ≤ 209 dòng (tim_ngoai.rs 209 > mốc 200 nhưng < 300)."
+ghi_chu = """
+- Bản f32 giu_do_dai (vỏ tương thích) vẫn chịu giới hạn lưới f32 (vòng 2: 1,7e-5 ở đốt 3 mm, |p| ~1 m); buoc() đã chuyển sang bản _d nên tiêu chí đạt. Không dùng bản f32 cho trạng thái.
+- Đo ở trạng thái lưu f64; mt/quaternion đầu ra là f32 nên độ dài đốt nhìn từ ma trận f32 (đầu ra) vẫn có sai số f32 — tiêu chí không đòi.
+- KHÔNG CHẶN: tim_ngoai.rs 209 dòng (> mốc ~200 của CLAUDE.md, < 300).
+"""
+
+[so_do]
+test_tac_gia = "xuong-lo-xo: 39 passed; 0 failed; 1 ignored"
+tu_do_A_giu_do_dai_d_sai_max_p2m = 5.2e-14
+tu_do_A_sai_max_p5m_thong_tin = 1.49e-13
+tu_do_A_sai_max_dot_1_3mm_thong_tin = 1.50e-13
+tu_do_A_so_ca = 2000000
+tu_do_B_sai_max_goc_0 = 3.65e-14
+tu_do_B_sai_max_goc_xa = 7.31e-14
+tu_do_B_sai_max_goc_xa_collider_chong = 6.95e-14
+tu_do_B_sai_max_goc_0_collider_chong = 3.60e-14
+tu_do_B_so_khop_buoc_moi_cau_hinh = 460800
+tu_do_nan = 0
+
+# ===== VÒNG 2 (cũ, giữ để tra; đã chuyển thành chú thích để file là TOML hợp lệ) =====
+# id = "TOC-2.2"
+# ket_luan = "truot"
+# vong = 2
+# ngay = "2026-12-10"
+# nguoi_kiem = "agent kiểm độc lập (không phải tác giả)"
+# lenh = [
+#   "cargo test -p xuong-lo-xo   (cwd D:\\single-person-v4\\xuong; tất cả xanh, do_dai 6 passed)",
+#   "cargo run --release --bin a / a2   (crate nháp kiem_c ở scratchpad/kiem_dot_ke/c; splitmix64 seed 0xA11CE; sai số tính lại bằng f64 từ kết quả f32)",
+# ]
+# ly_do = "Chấm chặt theo chữ tiêu chí (< 1e-5, đốt 3–20 mm, |p| ≤ 1 m): đo được max 1,2e-5 (4e5 ca) và 1,7e-5 ở đốt ≈ 3 mm, |p| 0,8–1 m (17/4e6 ca) — vượt ngưỡng; nguyên nhân là lưới f32, không phải lỗi thuật toán. Điều phối cần quyết: nới ngưỡng hoặc đặt |p| ≲ 0,8 m / đốt ≥ 6 mm / tính f64. Đã đọc lại src/do_dai.rs (88 dòng): giu_do_dai tính ở f64 rồi chọn trong 8 điểm f32 kề (lệch lưới f32), đầu vào không hữu hạn → NaN (không che), trùng đầu → dau + Y·l0 (có ghi doc). Tự đo 4·10⁵ ca, |dau| ≤ 1 m (hệ cục bộ), l0 3–20 mm, khoảng cách đuôi 1e-6..5 m, 40 % hướng song song trục: sai tương đối max 1,2e-5 (cả giu_do_dai lẫn giu_do_dai_goc), gồm ca vượt 1e-5 chỉ ở l0 ≈ 3 mm, |dau| gần 1 m, hướng dọc trục: tìm riêng 4·10⁶ ca l0 3–4 mm, |dau| 0,8–1: 17 ca ≥ 1e-5, max 1,7e-5; DÒ LẠI bằng vét cạn ±3 ulp mỗi trục quanh kết quả: 16/17 ca vẫn ≥ 1e-5 (không f32 nào tốt hơn) → là GIỚI HẠN LƯỚI f32 (ulp 1,2e-7 ở [1,2), 3 mm → 2e-5), không phải lỗi thuật toán. |dau| ≤ 0,5: max 4,9e-6; l0 ≥ 6 mm, |dau| ≤ 1: max 5,6e-6. Chuỗi 20 × 10 hạt, 600 bước (verlet + giu_do_dai, đốt 3–20 mm, hệ cục bộ): sai max 9,3e-6. Đầu vào NaN/Inf ở dau, duoi hoặc l0 → NaN (đúng như doc); giu_do_dai_kiem: Err(ViTriKhongHuuHan)/Err(DoDaiSai); duoi = 1e30 hoặc 1e-38 → đúng l0, không NaN. Chấm ĐẠT với điều kiện ghi ở ghi_chu."
+# chat_luong = "dat"
+# chat_luong_so_lieu = "wc -l: do_dai.rs 88, tests/do_dai.rs 127; hàm dài nhất < 20 dòng; không todo!/unimplemented!/HashMap; kết quả tất định (8 ứng viên, hoà giữ điểm đứng trước)."
+# ghi_chu = """
+# - Điều kiện của 'dat': mô phỏng giữ ở HỆ CỤC BỘ và đốt ≥ 3 mm cần |p| ≲ 0,8 m (ca xấu nhất: đốt 3 mm, song song trục, toạ độ ≥ 1 m → 1,7e-5; vượt 1e-5 là không tránh được bằng f32). Với đốt ≥ 6 mm thì |p| ≤ 1 m đều < 1e-5. Nếu TOC-2.6 đặt gốc cục bộ ở hông, tóc ở ~0,6–0,9 m: nằm trong giới hạn.
+# - Ở hệ thế giới |p| ≤ 2 m, đốt 3 mm: tự đo 2,0e-5 (không thuộc tiêu chí; đã ghi trong doc do_dai.rs).
+# - Chuỗi chạy bằng giu_do_dai (thế giới) vẫn nên giữ trạng thái cục bộ; TOC-2.6 phải dùng giu_do_dai_goc/ve_cuc_bo.
+# """
+#
+# [so_do]
+# test_tac_gia = "xuong-lo-xo do_dai: 6 passed; 0 failed"
+# tu_do_so_ca = 400000
+# tu_do_sai_max_cuc_bo_1m = 1.2156e-5
+# tu_do_sai_max_cuc_bo_0_5m = 4.9e-6
+# tu_do_sai_max_l0_ge_6mm = 5.6e-6
+# tu_do_ca_xau_4e6_l0_3_4mm_dau_0_8_1m_so_ca_vuot = 17
+# tu_do_ca_xau_max = 1.7e-5
+# tu_do_ca_xau_van_vuot_sau_vet_can_3ulp = 16
+# tu_do_chuoi_600_buoc_sai_max = 9.34e-6
+# tu_do_the_gioi_2m_sai_max = 1.97e-5
+# tu_do_nan_tu_dau_vao_huu_han = 0
+# tu_do_nan_lan_truyen = true
+#
