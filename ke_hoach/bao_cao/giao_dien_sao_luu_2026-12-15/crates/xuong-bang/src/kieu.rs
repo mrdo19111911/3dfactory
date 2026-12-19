@@ -1,0 +1,139 @@
+//! Interface công khai của `xuong-bang` (GD-1.0): lệnh bảng phát ra, trait `Bang`, và dữ liệu CHỈ ĐỌC (`Xem*`)
+//! của từng bảng. Bảng không sửa trạng thái nào: chỉ đọc `Xem*` và đẩy `Lenh` vào `ra`.
+//! Kiểu `Xem*` của từng bảng nằm ở `kieu_xem.rs` (chỉ để file ngắn), được `pub use` lại ở đây.
+use std::collections::{BTreeMap, BTreeSet};
+
+pub use crate::kieu_xem::*;
+pub use xuong_kieu::kieu::{AnhRgba8, Quat};
+
+/// Tầng tính của app (KIEN_TRUC #35: đặt ở đây vì `Lenh::DatThanh` dùng; `xuong-app` `pub use` lại).
+/// Thứ tự khai báo = thứ tự tính: Than → Xuong → Da → {Mat, Toc, Vai} → Dong → GanDa → Ve.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum TangId {
+    Than,
+    Xuong,
+    Da,
+    Mat,
+    Toc,
+    Vai,
+    Dong,
+    GanDa,
+    Ve,
+}
+
+impl TangId {
+    /// Mọi tầng theo thứ tự tính.
+    pub const TAT_CA: [TangId; 9] = [
+        TangId::Than,
+        TangId::Xuong,
+        TangId::Da,
+        TangId::Mat,
+        TangId::Toc,
+        TangId::Vai,
+        TangId::Dong,
+        TangId::GanDa,
+        TangId::Ve,
+    ];
+}
+
+/// Phần dự án mà một mẫu thư viện thay (KIEN_TRUC #35). `None` = mẫu không đụng phần đó.
+/// Cùng kiểu với các ô của `xuong_app::DuAn` để `ApMau { cu, moi }` đảo được chính xác.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct DuAnTomTat {
+    pub than: Option<BTreeMap<String, f32>>,
+    pub mat: Option<BTreeMap<String, f32>>,
+    /// `Some(None)` = mẫu đặt "không tóc".
+    pub toc: Option<Option<String>>,
+    pub do_mac: Option<BTreeSet<String>>,
+    pub clip: Option<Option<String>>,
+}
+
+/// Góc đặt sẵn của máy quay (app đổi sang `xuong_ve::LenhCam`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GocNhin {
+    Truoc,
+    Ben,
+    Sau,
+    VuaKhung,
+}
+
+/// Cách gắn da (cài đặt tầng Da). Cùng ba cách với `xuong_da::kieu::CachGan` (app đổi qua lại; bảng không phụ thuộc DA).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum CachGanDa {
+    /// Trộn tuyến tính ma trận (chuẩn glTF).
+    #[default]
+    Lbs,
+    /// Trộn quaternion kép.
+    Dqs,
+    /// Tâm xoay tối ưu.
+    Cor,
+}
+
+/// Định dạng tệp xuất (nút "Xuất GLB…" / "Xuất VRM…").
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum DangXuat {
+    Glb,
+    Vrm,
+}
+
+impl DangXuat {
+    /// Đuôi tệp (không dấu chấm).
+    pub fn duoi(self) -> &'static str {
+        match self {
+            DangXuat::Glb => "glb",
+            DangXuat::Vrm => "vrm",
+        }
+    }
+}
+
+/// Lệnh chỉ đổi cách XEM: không vào lịch sử hoàn tác, không làm tầng nào bẩn (trừ `Ve`).
+#[derive(Clone, Debug, PartialEq)]
+pub enum LenhXem {
+    Goc(GocNhin),
+    KhungDay(bool),
+    HienXuong(bool),
+    /// Chọn xương theo tên (`None` = bỏ chọn).
+    ChonXuong(Option<String>),
+    /// Tốc độ phát (1.0 = thường).
+    TocDo(f32),
+    /// Xoá danh sách lỗi trên bảng báo lỗi.
+    XoaLoi,
+    /// Xuất nhân vật hiện tại ra tệp mới (app chọn đường dẫn, không ghi đè; kết quả hiện ở thông tin/báo lỗi).
+    Xuat(DangXuat),
+}
+
+/// Lệnh bảng phát ra. Mọi lệnh sửa dự án mang cả giá trị CŨ để app đảo được (hoàn tác).
+#[derive(Clone, Debug, PartialEq)]
+pub enum Lenh {
+    /// Đặt một thanh trượt; `tang` = `Than` (thanh thân) hoặc `Mat` (núm mặt / thanh hình mặt).
+    /// `None` = khoá vắng mặt (thanh ở mặc định): `moi: None` XOÁ khoá. `Some(NaN/vô cực)` bị app TỪ CHỐI.
+    DatThanh { tang: TangId, ten: String, cu: Option<f32>, moi: Option<f32> },
+    ChonToc { cu: Option<String>, moi: Option<String> },
+    MacDo { id: String, mac: bool },
+    ChonClip { cu: Option<String>, moi: Option<String> },
+    DatGiay(f32),
+    Phat(bool),
+    /// Xoay tay một xương. `None` = không chỉnh tay (về tư thế hoạt ảnh): `moi: None` XOÁ khoá.
+    /// `Some(q)` có thành phần NaN/vô cực bị app TỪ CHỐI.
+    XoayXuong { xuong: String, cu: Option<Quat>, moi: Option<Quat> },
+    /// `None` = nút gạt theo hoạt ảnh (không chỉnh tay).
+    DatNutGat { ten: String, cu: Option<f32>, moi: Option<f32> },
+    ApMau { cu: Box<DuAnTomTat>, moi: Box<DuAnTomTat> },
+    /// Đặt cách gắn da (cài đặt tầng Da: bẩn Da → Vai, GanDa, Ve). Đặt đúng giá trị đang có = không đổi gì.
+    DatCachGanDa(CachGanDa),
+    /// Bật/tắt mô phỏng vải (cài đặt tầng Vai: bẩn Vai → Ve). Đặt đúng giá trị đang có = không đổi gì.
+    BatMoPhongVai(bool),
+    Xem(LenhXem),
+    /// Mọi lệnh giữa `BatDauKeo` và `KetThucKeo` gộp thành MỘT bước hoàn tác.
+    BatDauKeo,
+    KetThucKeo,
+}
+
+/// Một bảng egui. `ve` chỉ đọc `xem` và đẩy lệnh vào `ra`; trạng thái riêng của bảng (chữ lọc, nhóm đang mở…)
+/// nằm trong chính struct bảng.
+pub trait Bang {
+    type Xem;
+    /// Tên máy (không dấu, duy nhất) — dùng cho `examples/bang.rs` và id egui.
+    fn ten(&self) -> &'static str;
+    fn ve(&mut self, ui: &mut egui::Ui, xem: &Self::Xem, ra: &mut Vec<Lenh>);
+}

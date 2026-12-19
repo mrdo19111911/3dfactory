@@ -1,0 +1,676 @@
+   Compiling xuong-pbd v0.1.0 (D:\single-person-v4\xuong\crates\xuong-pbd)
+   Compiling xuong-vai v0.1.0 (D:\single-person-v4\xuong\crates\xuong-vai)
+warning: unused variable: `ti`
+  --> crates\xuong-vai\tests\chong_than.rs:71:14
+   |
+71 |         for (ti, tr) in nv.tam.iter().enumerate().filter(|(ti, _)| duoi[*ti]) {
+   |              ^^ help: if this is intentional, prefix it with an underscore: `_ti`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `xuong-vai` (test "chong_than") generated 1 warning (run `cargo fix --test "chong_than" -p xuong-vai` to apply 1 suggestion)
+    Finished `thu` profile [optimized] target(s) in 32.90s
+     Running unittests src\lib.rs (target\thu\build\xuong-vai/9e20e5bcb38342ff\out\xuong_vai-9e20e5bcb38342ff.exe)
+
+running 31 tests
+test ao_nhanh::thu::bo_rong_la_send ... ok
+test chon_om::thu::diem_vuot_kep_chon ... ok
+test cung_xuong::thu::hai_manh_roi ... ok
+test giai_lap::test::dinh_trung_dung_chung_dai_dien_va_khong_rang_tra_0 ... ok
+test can_giay::thu::doi_giay_dung_ve_tung_ban_chan ... ok
+test be_day::thu::mat_lot_o_trong ... ok
+test lech_cung::thu::dich_nho_hon_5cm_khong_tinh_la_lech_cung ... ok
+test kiem_dau_vao::thu::chi_mieng_om_lech_cung_xa_hon_5cm_bi_loai_va_duoc_bao ... ok
+test lech_cung::thu::lech_cung_dong_deu_duoc_nhan_ra ... ok
+test giai_lap::test::tat_dinh_tung_bit ... ok
+test lop_hinh::thu::nua_duoi_long_la_rong_ao_long_va_vai_sat_van_om ... ok
+test lech_cung::thu::lech_tang_dan_khong_phai_lech_cung ... ok
+test kiem_dau_vao::thu::co_gian_theo_chieu_cao_va_khong_do_duoc_khong_ket_luan ... ok
+test giai_lap::test::hoi_tu_phan_du_nho_ca_co_trong_so ... ok
+test giai_lap::test::khoi_dong_am_giam_so_vong ... ok
+test kiem_dau_vao::thu::xa_nhung_lech_dan_khong_bi_loai ... ok
+test mac_nghi::thu::do_rach_bo_qua_co_bat_canh_keo ... ok
+test lop_hinh::thu::phu_kien_treo_chi_o_khoang_5_den_10cm_va_khong_dinh_than ... ok
+test nap_bit::thu::chi_bo_quat_trong_than ... ok
+test no_ong_lat::thu::tam_than_lech_va_bao_kin ... ok
+test no_ong_lat::thu::truc_chinh_tru_dung ... ok
+test no_ong_quat::thu::bao_tren_va_noi_suy_khong_duoi_o_goc ... ok
+test can_cung::thu::bo_lech_15cm_theo_z_duoc_doi_ve_than ... ok
+test om_gioi_han::thu::rut_canh_theo_da_co ... ok
+test om_gioi_han::thu::ti_so_nhanh_trung_ti_so_da ... ok
+test can_cung::thu::manh_dung_cho_khong_bi_doi ... ok
+test lop_duoi::thu::lun_qua_do_om_thi_day_ra_con_bay_ra_thi_giu ... ok
+test mac_nghi::thu::than_tran_bo_vai_om_giu_bo_phan_roi ... ok
+test gioi_han_nhanh::thu::trung_bit_ban_goc ... ok
+test can_cung::thu::bo_cham_san_khoa_truc_dung ... ok
+test thu_tu_lop::thu::ong_ngoai_van_o_ngoai ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\ao_nhanh_dat_lai.rs (target\thu\build\xuong-vai/7adf5bd353e18a66\out\ao_nhanh_dat_lai-7adf5bd353e18a66.exe)
+
+running 2 tests
+test chan_dung_dua_chu_ky ... ok
+test dat_lai_ve_tu_the_moi ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+
+     Running tests\ao_nhanh_daydep.rs (target\thu\build\xuong-vai/00cd4c87eb53f891\out\ao_nhanh_daydep-00cd4c87eb53f891.exe)
+
+running 2 tests
+test dinh_nhanh_trung_bit_that ... ignored, cần model thật
+test dinh_nhanh_trung_bit_dinh_voi ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+     Running tests\ao_nhanh_om.rs (target\thu\build\xuong-vai/cca60b2bad6571c4\out\ao_nhanh_om-cca60b2bad6571c4.exe)
+
+running 2 tests
+test day_om_het_xuyen_khong_gai ... ok
+test ao_nhanh_bat_buoc_tat ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running tests\ao_theo_dang.rs (target\thu\build\xuong-vai/3108e42e99dbff72\out\ao_theo_dang-3108e42e99dbff72.exe)
+
+running 2 tests
+test do_ba_bo ... ignored, đo: cần Antonia + quan_ao thật
+test ao_di_theo_vung_than ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\ba_bo.rs (target\thu\build\xuong-vai/de6d7676fa7248d7\out\ba_bo-de6d7676fa7248d7.exe)
+
+running 1 test
+test ba_bo_chuan_6_tu_the ... ignored, 3 bộ chuẩn GLB thật + thân A: chạy --release -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\bam_mat.rs (target\thu\build\xuong-vai/1c7120bb6f592186\out\bam_mat-1c7120bb6f592186.exe)
+
+running 9 tests
+test loang_giu_do_doi_va_lan_ra ... ok
+test day_tron_giu_do_doi_trai_doc_va_lap_lai_bit ... ok
+test trong_so_muot_chuan_hoa_va_lien_tuc ... ok
+test loc_huong_giu_mot_chan ... ok
+test nghi_dung_lai_dung_dinh_goc ... ok
+test theo_phep_cung ... ok
+test gian_theo_than_vuot_gan_khong ... ok
+test poisson_theo_gian_da_khi_bam_hong ... ok
+test dinh_trung_chung_cho_bam_va_lap_lai_bit ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\bam_truot.rs (target\thu\build\xuong-vai/d8f3db43c17ff995\out\bam_truot-d8f3db43c17ff995.exe)
+
+running 6 tests
+test toc_do_release ... ignored, đo tốc độ: chạy tay --release -- --ignored --nocapture
+test luc_nghi_dung_lai_dung_dinh_goc ... ok
+test than_bien_doi_cung_ao_di_theo ... ok
+test dau_vao_hong_tra_loi ... ok
+test lap_lai_tung_bit ... ok
+test muoi_thanh_truot_giu_khoang_ho ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\chan_doan.rs (target\thu\build\xuong-vai/15b5afcd09be96da\out\chan_doan-15b5afcd09be96da.exe)
+
+running 3 tests
+test chan_doan_gian_om ... ignored, chẩn đoán trên GLB thật: CHAN_DOAN=... --release -- --ignored --nocapture
+test chan_doan_thuoc_than ... ignored, chẩn đoán thân A: --release --test chan_doan chan_doan_thuoc_than -- --ignored --nocapture
+test chan_doan_vuot ... ignored, chẩn đoán: CHAN_DOAN=mai__ CHAN_TU_THE=squat --release --test chan_doan chan_doan_vuot -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chan_doan_bam.rs (target\thu\build\xuong-vai/97c1e86363146cc9\out\chan_doan_bam-97c1e86363146cc9.exe)
+
+running 1 test
+test chan_doan_bam_mat ... ignored, chẩn đoán GLB thật: --release --test chan_doan_bam -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chan_doan_can_cum.rs (target\thu\build\xuong-vai/0bf038fca1174fab\out\chan_doan_can_cum-0bf038fca1174fab.exe)
+
+running 1 test
+test chan_doan_can_cum ... ignored, chẩn đoán xuyên/giãn sau căn cứng
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chan_doan_da_trai_phai.rs (target\thu\build\xuong-vai/b5bc51932278faef\out\chan_doan_da_trai_phai-b5bc51932278faef.exe)
+
+running 1 test
+test da_trai_phai_do_chien ... ignored, cần model thật; chẩn đoán
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chan_doan_hong_hinh.rs (target\thu\build\xuong-vai/686012c5b7461413\out\chan_doan_hong_hinh-686012c5b7461413.exe)
+
+running 1 test
+test chan_doan_hong_hinh ... ignored, chẩn đoán hỏng hình: cần Antonia + quan_ao thật
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chan_doan_lech_ao.rs (target\thu\build\xuong-vai/cef1bef6ee88abab\out\chan_doan_lech_ao-cef1bef6ee88abab.exe)
+
+running 1 test
+test chan_doan_lech_ao ... ignored, chẩn đoán lệch áo–thân
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chan_doan_ong_cung.rs (target\thu\build\xuong-vai/d1613a02ecdfd0fc\out\chan_doan_ong_cung-d1613a02ecdfd0fc.exe)
+
+running 2 tests
+test chan_doan_ong_cung ... ignored, chẩn đoán nở ống: cần Antonia + quan_ao thật
+test chan_doan_ong_day ... ignored, chẩn đoán: cần Antonia + quan_ao thật
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chan_doan_proxy_rong.rs (target\thu\build\xuong-vai/7dcff5ba5f533500\out\chan_doan_proxy_rong-7dcff5ba5f533500.exe)
+
+running 1 test
+test chan_doan_proxy_rong ... ignored, chẩn đoán vòng 2: --release --test chan_doan_proxy_rong -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chan_doan_rong.rs (target\thu\build\xuong-vai/0b89862093c48089\out\chan_doan_rong-0b89862093c48089.exe)
+
+running 1 test
+test chan_doan_rong ... ignored, chẩn đoán mảnh rộng: CHAN_DOAN=vay_xanh_mu --release --test chan_doan_rong -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chan_doan_vua.rs (target\thu\build\xuong-vai/dd20a0e7b52b3995\out\chan_doan_vua-dd20a0e7b52b3995.exe)
+
+running 2 tests
+test chan_doan_tinh_tien ... ignored, chẩn đoán: tìm tịnh tiến cứng khớp thân nhất
+test chan_doan_vua ... ignored, chẩn đoán trên GLB thật: --release -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chan_doan_xoay_giay.rs (target\thu\build\xuong-vai/fd98c4f5f0864e8f\out\chan_doan_xoay_giay-fd98c4f5f0864e8f.exe)
+
+running 1 test
+test chan_doan_xoay_giay ... ignored, chẩn đoán xuyên/giãn sau căn cứng
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chan_doan_xuyen_gian.rs (target\thu\build\xuong-vai/13d08b0eb5ffb86a\out\chan_doan_xuyen_gian-13d08b0eb5ffb86a.exe)
+
+running 1 test
+test chan_doan_xuyen_gian ... ignored, chẩn đoán xuyên/giãn sau căn cứng
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chong_than.rs (target\thu\build\xuong-vai/e62691ccf089ec07\out\chong_than-e62691ccf089ec07.exe)
+
+running 1 test
+test chong_than ... ignored, đo thân tự chồng dưới mảnh rộng: --release --test chong_than -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\chuyen_trong_so.rs (target\thu\build\xuong-vai/73f9f9550c080632\out\chuyen_trong_so-73f9f9550c080632.exe)
+
+running 8 tests
+test toc_do_release ... ignored, đo tốc độ: chạy tay --release -- --ignored --nocapture
+test dau_vao_hong_tra_loi ... ok
+test vay_non_xa_than_noi_suy_laplace ... ok
+test ao_tru_khop_trong_so_giai_tich ... ok
+test than_3_xuong_cong_45_45_giu_khoang_ho ... ok
+test mot_khop_90_do_khong_kem_ly_tuong_qua_3_diem ... ok
+test lap_lai_tung_bit ... ok
+test than_cong_90_do_giu_khoang_ho ... ok
+
+test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\cung_theo.rs (target\thu\build\xuong-vai/cd9aa8ba2bb7d2e4\out\cung_theo-cd9aa8ba2bb7d2e4.exe)
+
+running 6 tests
+test cung_khop_ben_bo_neo_da_gap ... ok
+test cung_theo_hai_khoi_di_rieng ... ok
+test cung_theo_tat_dinh_trung_bit ... ok
+test cung_theo_than_gap_theo_doan_tren ... ok
+test cung_theo_chuyen_dong_cung_ca_than ... ok
+test cung_theo_day_ra_khi_than_phinh ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\dat_manh_lech.rs (target\thu\build\xuong-vai/cdaf9d7f4dbdb36f\out\dat_manh_lech-cdaf9d7f4dbdb36f.exe)
+
+running 3 tests
+test manh_sat_than_khong_bi_dong ... ok
+test manh_khong_khop_dang_than_thi_khong_nhan_va_giu_cho ... ok
+test cum_lech_cung_duoc_doi_ve_than_cung_nhau_khong_doi_tam_giac ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\dau_cuoi.rs (target\thu\build\xuong-vai/adbe69b317edbd28\out\dau_cuoi-adbe69b317edbd28.exe)
+
+running 1 test
+test ba_bo_that_dau_cuoi ... ignored, GLB thật + thân A + mô phỏng: chạy --release -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\day_ao.rs (target\thu\build\xuong-vai/b9f0ffeda27ceb07\out\day_ao-b9f0ffeda27ceb07.exe)
+
+running 6 tests
+test toc_do_20k_release ... ignored, đo tốc độ: chạy tay --release -- --ignored --nocapture
+test tong_quat_khop_giai_tich_va_giu_bit_dinh_xa ... ok
+test dinh_khong_huu_han_duoc_dem ... ok
+test sau_tu_the_khong_xuyen ... ok
+test ngau_nhien_nhieu_hat_giong_lap_lai_bit ... ok
+test cui_gap_sau_khong_xuyen ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.87s
+
+     Running tests\do_ao_nhanh.rs (target\thu\build\xuong-vai/dcb6a6d0809b1e33\out\do_ao_nhanh-dcb6a6d0809b1e33.exe)
+
+running 1 test
+test ms_khung_duong_nhanh ... ignored, đo đường nhanh áo theo khung, 3 bộ thật
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\do_ao_nhanh_6.rs (target\thu\build\xuong-vai/c9c2b701651eb557\out\do_ao_nhanh_6-c9c2b701651eb557.exe)
+
+running 1 test
+test chat_luong_duong_app ... ignored, đo chất lượng đường mặc định app, 3 bộ × 6 tư thế
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\do_ao_nhanh_kb.rs (target\thu\build\xuong-vai/308126fc875e8685\out\do_ao_nhanh_kb-308126fc875e8685.exe)
+
+running 1 test
+test ao_nhanh_tung_khung ... ignored, đo từng khung đường app, 3 bộ thật × 3 kịch bản
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\do_lop_ao.rs (target\thu\build\xuong-vai/57237a7ca0157b3a\out\do_lop_ao-57237a7ca0157b3a.exe)
+
+running 2 tests
+test do_lop_ao ... ignored, xuất lưới đo chồng lấn giữa các lớp áo
+test do_lop_dang ... ignored, xuất lưới đo chồng lấn giữa các lớp áo khi đổi dáng
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\do_may.rs (target\thu\build\xuong-vai/df2a0feff4722b5e\out\do_may-df2a0feff4722b5e.exe)
+
+running 5 tests
+test do_thoi_gian ... ignored, đo thời gian: chạy riêng, máy rảnh
+test tep_hong ... ok
+test than_nho_tinh_tay ... ok
+test than_khong_doi_va_tinh_tien ... ok
+test so_voi_python ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\do_ms_khung.rs (target\thu\build\xuong-vai/06c6470a48405170\out\do_ms_khung-06c6470a48405170.exe)
+
+running 1 test
+test ms_khung_buoc_theo_khung ... ignored, đo ms/khung bước theo khung, 3 bộ thật
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\do_thoi_gian.rs (target\thu\build\xuong-vai/5d97f35c1920598f\out\do_thoi_gian-5d97f35c1920598f.exe)
+
+running 4 tests
+test do_bo ... ignored, đo từng bước một bộ (DO_BO=<tên>)
+test do_khung_om ... ignored, tách thời gian một khung Om: lbs thân / lbs áo / đẩy áo (DO_BO=<tên>)
+test do_tach_day ... ignored, tách thời gian trong day(): phần thân / phần áo (DO_BO=<tên>)
+test khao_sat ... ignored, khảo sát thời gian nạp/phân loại/vừa dáng mọi bộ
+
+test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\do_xuyen.rs (target\thu\build\xuong-vai/4264c38e4d97e45a\out\do_xuyen-4264c38e4d97e45a.exe)
+
+running 7 tests
+test toc_do_release ... ignored, đo tốc độ: chạy tay --release -- --ignored --nocapture
+test ao_ho_5mm_khong_xuyen ... ok
+test thu_nho_dem_dung_va_do_sau_giai_tich ... ok
+test dau_vao_hong_tra_loi ... ok
+test lap_lai_tung_bit ... ok
+test dem_tam_giac_da_lo_duoi_ao ... ok
+test mat_na_an_loai_vung_an_va_khop_vet_can ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\do_xuyen_dem.rs (target\thu\build\xuong-vai/0f2ac7fa801894d3\out\do_xuyen_dem-0f2ac7fa801894d3.exe)
+
+running 1 test
+test dem_dinh_khong_huu_han ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\ghim_than.rs (target\thu\build\xuong-vai/01b202582f8b548d\out\ghim_than-01b202582f8b548d.exe)
+
+running 6 tests
+test chu_trinh_tu_giac_nho_khong_tinh_la_vong ... ok
+test dau_vao_hong_tra_loi ... ok
+test chon_dung_vong_eo_kin ... ok
+test than_xoay_90_do_lech_dich_0 ... ok
+test vay_chi_cung_60_do_bao_khong_kin_roi_ghim_vong_om_than ... ok
+test xoay_ngau_nhien_hat_giong_lap_lai_bit ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\gia.rs (target\thu\build\xuong-vai/2c6fe3219fedae85\out\gia-2c6fe3219fedae85.exe)
+
+running 5 tests
+test kho_gia_hai_bo_co_lop ... ok
+test vay_non_eo_va_phap_tuyen ... ok
+test ten_loai_lop_khu_hoi ... ok
+test than_tru_hop_le ... ok
+test khung_goi_duoc ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\gian_vuot.rs (target\thu\build\xuong-vai/cc877a9cae7e87e5\out\gian_vuot-cc877a9cae7e87e5.exe)
+
+running 4 tests
+test ti_so_da_theo_huong ... ok
+test bo_canh_ngan ... ok
+test ao_keo_gap_doi_so_voi_than_vuot_100 ... ok
+test ao_theo_dung_than_vuot_bang_0 ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\han_trung.rs (target\thu\build\xuong-vai/51b8f3445a04b600\out\han_trung-51b8f3445a04b600.exe)
+
+running 3 tests
+test da_ca_nhom_theo_dinh_dau ... ok
+test dinh_trung_bi_doi_lech_thi_duoc_dong_bo_ve_trung_binh ... ok
+test hai_manh_trung_ten_ghep_theo_chi_so ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\kiem_anh.rs (target\thu\build\xuong-vai/131fd5543b0c972c\out\kiem_anh-131fd5543b0c972c.exe)
+
+running 1 test
+test dung_anh_cho_duyet ... ignored, dựng ảnh duyệt bằng mắt: chạy --release -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\kiem_dau_vao.rs (target\thu\build\xuong-vai/2c9272eadc9d0d41\out\kiem_dau_vao-2c9272eadc9d0d41.exe)
+
+running 1 test
+test kiem_dau_vao_ba_bo ... ignored, GLB thật + thân A
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\mac_ba_bo_giu_manh.rs (target\thu\build\xuong-vai/dc9d1007593eaed4\out\mac_ba_bo_giu_manh-dc9d1007593eaed4.exe)
+
+running 1 test
+test mac_ba_bo_giu_du_manh_va_tam_giac ... ignored, cần model thật: thân Antonia (newcharmorph) + quan_ao/ 3 bộ chuẩn
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\mac_nghi_co_da.rs (target\thu\build\xuong-vai/ca0fb86fc9d55324\out\mac_nghi_co_da-ca0fb86fc9d55324.exe)
+
+running 2 tests
+test ba_bo_that_co_da_va_do_ms ... ignored, cần model thật: da từng mảnh sau mac_nghi
+test moi_manh_co_da_khop_dinh_tong_mot ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\mat_na_an.rs (target\thu\build\xuong-vai/068322ab47378ea0\out\mat_na_an-068322ab47378ea0.exe)
+
+running 8 tests
+test dau_vao_hong_tra_loi ... ok
+test gia_dung_tap_gia_dinh_100 ... ok
+test ngau_nhien_hat_giong_dung_100_lap_lai_bit ... ok
+test khong_mat_na_thi_do_thay_da_lo ... ok
+test toc_do_than_day ... ok
+test tai_hien_thung_ngoai_ao_ao_ngan ... ok
+test sau_tu_the_da_lo_duoi_tieu_chi ... ok
+test quet_do_cao_nhin_khong_thung ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.83s
+
+     Running tests\mat_na_cd.rs (target\thu\build\xuong-vai/464627319c870475\out\mat_na_cd-464627319c870475.exe)
+
+running 2 tests
+test bien_the_mat_na ... ignored, GLB thật
+test chan_doan_mat_na ... ignored, GLB thật
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\mat_na_cd_phu.rs (target\thu\build\xuong-vai/99b722bf8b37f37d\out\mat_na_cd_phu-99b722bf8b37f37d.exe)
+
+running 2 tests
+test ao_duoi_da_o_nghi ... ignored, GLB thật
+test phan_loai_mau_lun ... ignored, GLB thật
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\mat_na_ngoai.rs (target\thu\build\xuong-vai/272704deeafe57f6\out\mat_na_ngoai-272704deeafe57f6.exe)
+
+running 3 tests
+test ao_lun_trong_than_khong_lat ... ok
+test dao_chieu_quan_ao_khong_doi_so_do ... ok
+test ao_vo_day_lop_trong_khong_tinh_la_mat_ngoai ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\mat_na_nhom.rs (target\thu\build\xuong-vai/4381aaeb859a9d3c\out\mat_na_nhom-4381aaeb859a9d3c.exe)
+
+running 2 tests
+test cau_truc_mat_ao ... ignored, GLB thật + thân A
+test phan_nhom_da_lo ... ignored, GLB thật + thân A
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\mat_na_px.rs (target\thu\build\xuong-vai/298e4106038649fe\out\mat_na_px-298e4106038649fe.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\mat_na_that.rs (target\thu\build\xuong-vai/7e3b3f0c311600d6\out\mat_na_that-7e3b3f0c311600d6.exe)
+
+running 1 test
+test than_a_ao_that_trong_dai_cham ... ignored, GLB thật + thân A: chạy --release -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\nap_kho.rs (target\thu\build\xuong-vai/7e13bba4ab762c5b\out\nap_kho-7e13bba4ab762c5b.exe)
+
+running 6 tests
+test nhan_bo_di_ca_hai_kieu_gach ... ok
+test json_hong_hoac_thieu_truong_tra_loi ... ok
+test doc_json_gia_dung_so_muc_va_truong ... ok
+test khong_bo_loai_tru_nao_lot_ra ... ok
+test nap_qua_doc_glb_gia_kiem_khop ... ok
+test doc_file_that_quan_ao ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\no_ong.rs (target\thu\build\xuong-vai/d40f10c21a296faf\out\no_ong-d40f10c21a296faf.exe)
+
+running 2 tests
+test manh_khong_dang_ong_giu_nguyen ... ok
+test ong_hep_lech_no_ra_khong_xuyen_khong_gian ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\phan_loai_manh.rs (target\thu\build\xuong-vai/53c26b17a4a71b48\out\phan_loai_manh-53c26b17a4a71b48.exe)
+
+running 7 tests
+test bo_nghia_lop_trong_theo_ten ... ok
+test tach_tu_va_loai_tru ... ok
+test hinh_hoc_tren_than_gia ... ok
+test ghi_de_thang_luat ... ok
+test ngau_nhien_hat_giong_on_dinh_va_lap_lai ... ok
+test ten_that_khop_bang_tay_nhap ... ok
+test hinh_hoc_suy_lop_va_bat_bien_doi_ten ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\phan_loai_that.rs (target\thu\build\xuong-vai/a3437476156d6663\out\phan_loai_that-a3437476156d6663.exe)
+
+running 2 tests
+test bang_phan_loai_kho_that ... ignored, nặng: kho GLB thật + thân A, chạy tay --release -- --ignored --nocapture
+test bat_bien_doi_ten_va_ghi_de_tren_kho_that ... ignored, nặng: kho GLB thật + thân A, chạy tay --release -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\proxy.rs (target\thu\build\xuong-vai/842649a4001a60f6\out\proxy-842649a4001a60f6.exe)
+
+running 5 tests
+test bo_531k_tam_giac_duoi_5s ... ignored, đo tốc độ: chạy tay --release -- --ignored --nocapture
+test nho_hon_toi_da_la_chinh_no ... ok
+test dau_vao_hong_tra_loi ... ok
+test vay_20k_dinh_proxy_5k_lech_duoi_1mm ... ok
+test ngau_nhien_hat_giong_lap_lai_bit ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+     Running tests\proxy_ca_kiem.rs (target\thu\build\xuong-vai/89b62b961c2f512e\out\proxy_ca_kiem-89b62b961c2f512e.exe)
+
+running 6 tests
+test ca_nang_release ... ignored, nặng: bộ ≥ 531k tam giác, tấm 300×250; chạy --release
+test luoi_ban_bao_loi_hoac_canh_bao ... ok
+test bo_nhieu_hinh_nho ... ok
+test lap_lai_bit_ca_kiem ... ok
+test co_lo_va_tam_giac_roi ... ok
+test tam_ho_nhieu_co_goc ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+     Running tests\proxy_cung.rs (target\thu\build\xuong-vai/eb3bbc29abd9ffd9\out\proxy_cung-eb3bbc29abd9ffd9.exe)
+
+running 2 tests
+test proxy_chuyen_dong_cung_luoi_dep_theo_dung ... ok
+test luoi_truoc_day_ket_nay_co_proxy ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+
+     Running tests\rong_giai_doan.rs (target\thu\build\xuong-vai/dc191c4eca437a01\out\rong_giai_doan-dc191c4eca437a01.exe)
+
+running 1 test
+test rong_giai_doan ... ignored, B0 vòng cuối: --release --test rong_giai_doan -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\so_bit.rs (target\thu\build\xuong-vai/0413f6662ae5ab6d\out\so_bit-0413f6662ae5ab6d.exe)
+
+running 1 test
+test so_bit_mot_tu_the ... ignored, so bit một bộ một tư thế (SO_BIT_TEP=<tệp>)
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\toan_kho.rs (target\thu\build\xuong-vai/a40328de0c9c6931\out\toan_kho-a40328de0c9c6931.exe)
+
+running 1 test
+test toan_kho_6_tu_the_81_phan_tram ... ignored, toàn kho GLB thật + thân A: chạy --release -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\trong_so_sach.rs (target\thu\build\xuong-vai/f8c6ecb585f4611c\out\trong_so_sach-f8c6ecb585f4611c.exe)
+
+running 4 tests
+test dinh_trung_khac_trong_so_thanh_giong_nhau ... ok
+test xuong_la_bi_chan ... ok
+test dinh_sat_than_lay_trong_so_than ... ok
+test lap_lai_tung_bit ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\vai_rong.rs (target\thu\build\xuong-vai/e87d9f8e37db2a53\out\vai_rong-e87d9f8e37db2a53.exe)
+
+running 5 tests
+test di_10s_release ... ignored, nặng: 10 s, so bit 1/8 luồng và chạy lại; chạy --release
+test luoi_day_gian_duoi_5_phan_tram ... ignored, nặng: 2 lưới 5k × 3 hạt giống × 12 s; chạy --release
+test di_bo_gia_lap_lai_va_nghi_luc_dau ... ok
+test khoi_tao_ghim_vong_eo ... ok
+test vay_non_lang_va_di_2s ... ok
+
+test result: ok. 3 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 1.83s
+
+     Running tests\vay_lo_xo.rs (target\thu\build\xuong-vai/277bc6ab1ff2b387\out\vay_lo_xo-277bc6ab1ff2b387.exe)
+
+running 3 tests
+test dau_vao_hong_tra_loi ... ok
+test so_chuoi_va_tong_trong_so ... ok
+test sau_tu_the_khong_xuyen_dui_qua_5mm ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+     Running tests\vay_than_that.rs (target\thu\build\xuong-vai/829021465caff08d\out\vay_than_that-829021465caff08d.exe)
+
+running 1 test
+test than_that_6_tu_the_khong_xuyen_chan ... ignored, thân A thật, chậm ở debug: chạy --release -- --ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\vo_theo.rs (target\thu\build\xuong-vai/c8c4a10e326e0ba7\out\vo_theo-c8c4a10e326e0ba7.exe)
+
+running 2 tests
+test vo_roi_di_theo_khong_mo_phong ... ok
+test day_dep_day_luoi_hien_thi_ra_khoi_than ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\vua_canh.rs (target\thu\build\xuong-vai/4194c6276eb34cc5\out\vua_canh-4194c6276eb34cc5.exe)
+
+running 4 tests
+test gian_canh_thoi_tung_buoc ... ignored, GLB thật
+test gian_canh_tung_buoc ... ignored, GLB thật
+test gian_canh_vua_dang ... ignored, GLB thật
+test soi_canh_xau ... ignored, GLB thật
+
+test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\vua_dang.rs (target\thu\build\xuong-vai/443c9c0effa63b46\out\vua_dang-443c9c0effa63b46.exe)
+
+running 9 tests
+test that_kho_xuyen_nghi_2mm ... ignored, kho GLB thật + thân A: chạy --release -- --ignored --nocapture
+test tron_giu_truong_deu_va_lap_lo ... ok
+test ti_le_cao_theo_than ... ok
+test vay_rong_khong_bi_bop ... ok
+test nan_dem_khong_che ... ok
+test ao_tru_to_13_ban_kinh_vua_5mm ... ok
+test ao_tru_to_13_deu_vua_5mm ... ok
+test ao_tru_lot_trong_than_no_ra_5mm ... ok
+test lap_lai_bit ... ok
+
+test result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\vua_goc.rs (target\thu\build\xuong-vai/dc9e84ed037e9fc2\out\vua_goc-dc9e84ed037e9fc2.exe)
+
+running 1 test
+test vua_goc_vuot_than ... ignored, chẩn đoán GLB thật: --release -- --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\vua_goc_chi.rs (target\thu\build\xuong-vai/3558f07d4369c423\out\vua_goc_chi-3558f07d4369c423.exe)
+
+running 1 test
+test sat_dung_chi ... ignored, chẩn đoán GLB thật
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\vua_mau.rs (target\thu\build\xuong-vai/7a1aae36a749f1fd\out\vua_mau-7a1aae36a749f1fd.exe)
+
+running 1 test
+test mau_mat_nghi_va_a ... ignored, GLB thật + thân A
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\vua_soi.rs (target\thu\build\xuong-vai/9609f938697b61f2\out\vua_soi-9609f938697b61f2.exe)
+
+running 1 test
+test soi_dau_vao ... ignored, GLB thật
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\xuat_anh_lech_ao.rs (target\thu\build\xuong-vai/a8c0442822b8ef62\out\xuat_anh_lech_ao-a8c0442822b8ef62.exe)
+
+running 1 test
+test xuat_anh_lech_ao ... ignored, xuất ảnh kiểm lệch áo
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests xuong_vai
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

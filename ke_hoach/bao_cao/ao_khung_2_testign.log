@@ -1,0 +1,54 @@
+    Finished `thu` profile [optimized] target(s) in 0.40s
+     Running tests\ao_dung_dua_lop.rs (target\thu\build\xuong-app/bad4261b82806ffa\out\ao_dung_dua_lop-bad4261b82806ffa.exe)
+
+running 1 test
+test do_om_khong_loi_ra_ngoai_vai_rong ... [bo_cong_so] mảnh: [("Object_329|MI_LowerBody_NPC002", "rong", 4971), ("Object_330|MI_Skirt_NPC002", "om", 1285), ("Object_333|MI_Shoes_NPC002", "om", 5748), ("Object_335|MI_UpperBody_NPC002", "om", 2054), ("Object_336|MI_Gloves_NPC002", "om", 6087)]
+[bo_cong_so/ngoi] khung 30: lòi 1 (vải chìm cả vào da 0), hở 33, sâu 5.6 mm
+[bo_cong_so/ngoi] khung 90: lòi 10 (vải chìm cả vào da 8), hở 103, sâu 32.3 mm
+[bo_cong_so/ngoi] khung 150: lòi 9 (vải chìm cả vào da 6), hở 107, sâu 32.4 mm
+[bo_cong_so/ngoi] khung 210: lòi 1 (vải chìm cả vào da 0), hở 29, sâu 5.6 mm
+[bo_cong_so/ngoi] ms mỗi bước p50 6.04 p95 7.54
+[bo_cong_so/ngoi] theo xương: lòi tb 1.1 max 3 / 735 đỉnh được che; hở tb 11.0 max 19; chìm sâu nhất 7.3 mm
+[bo_cong_so/ngoi] đung đưa: lòi tb 3.6 max 12 / 735 đỉnh được che; hở tb 73.9 max 119; chìm sâu nhất 32.4 mm
+[bo_cong_so/ngoi] lệch so theo xương: tb 95.3 mm, max 449.2 mm; gia tốc p99 tb/max mm/khung²: đung đưa 2.88/35.63, xương 0.45/1.42; giãn p99,9 tb/max: đung đưa 253.2/456.9 %, xương 307.6/467.8 %
+[bo_cong_so/di_bo] khung 30: lòi 0 (vải chìm cả vào da 0), hở 32, sâu 0.0 mm
+[bo_cong_so/di_bo] khung 90: lòi 0 (vải chìm cả vào da 0), hở 28, sâu 0.0 mm
+[bo_cong_so/di_bo] khung 150: lòi 1 (vải chìm cả vào da 0), hở 26, sâu 5.3 mm
+[bo_cong_so/di_bo] ms mỗi bước p50 5.22 p95 5.85
+[bo_cong_so/di_bo] theo xương: lòi tb 0.3 max 1 / 735 đỉnh được che; hở tb 1.4 max 4; chìm sâu nhất 5.3 mm
+[bo_cong_so/di_bo] đung đưa: lòi tb 0.7 max 5 / 735 đỉnh được che; hở tb 22.6 max 36; chìm sâu nhất 13.1 mm
+[bo_cong_so/di_bo] lệch so theo xương: tb 45.0 mm, max 272.6 mm; gia tốc p99 tb/max mm/khung²: đung đưa 10.21/51.88, xương 4.23/19.00; giãn p99,9 tb/max: đung đưa 112.0/154.2 %, xương 98.2/198.0 %
+[do_chien] mảnh: [("Object_4|material", "cung", 72), ("Object_6|material", "cung", 72), ("Object_15|equipment_metal", "om", 80), ("Object_16|equipment", "om", 1731), ("Object_17|material_4", "cung", 84), ("Object_19|equipment", "om", 288), ("Object_21|bra_metal", "om", 538), ("Object_22|material_6", "om", 1443), ("Object_30|Gloves", "om", 728), ("Object_40|equipment", "om", 217), ("Object_42|panties", "om", 1339), ("Object_55|stocking", "om", 2543)]
+[do_chien] không có mảnh rộng
+[do_chien/ngoi] ms mỗi bước p50 0.00 p95 0.00
+[do_chien/ngoi] theo xương: lòi tb 0.0 max 0 / 0 đỉnh được che; hở tb 0.0 max 0; chìm sâu nhất 0.0 mm
+[do_chien/ngoi] đung đưa: lòi tb 0.0 max 0 / 0 đỉnh được che; hở tb 0.0 max 0; chìm sâu nhất 0.0 mm
+[do_chien/ngoi] lệch so theo xương: tb -0.0 mm, max 0.0 mm; gia tốc p99 tb/max mm/khung²: đung đưa -0.00/0.00, xương -0.00/0.00; giãn p99,9 tb/max: đung đưa -0.0/0.0 %, xương -0.0/0.0 %
+[do_chien/di_bo] ms mỗi bước p50 0.00 p95 0.00
+[do_chien/di_bo] theo xương: lòi tb 0.0 max 0 / 0 đỉnh được che; hở tb 0.0 max 0; chìm sâu nhất 0.0 mm
+[do_chien/di_bo] đung đưa: lòi tb 0.0 max 0 / 0 đỉnh được che; hở tb 0.0 max 0; chìm sâu nhất 0.0 mm
+[do_chien/di_bo] lệch so theo xương: tb -0.0 mm, max 0.0 mm; gia tốc p99 tb/max mm/khung²: đung đưa -0.00/0.00, xương -0.00/0.00; giãn p99,9 tb/max: đung đưa -0.0/0.0 %, xương -0.0/0.0 %
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.99s
+
+     Running tests\ao_dung_yen.rs (target\thu\build\xuong-app/6736440e286e93b6\out\ao_dung_yen-6736440e286e93b6.exe)
+
+running 1 test
+test ao_dung_yen_ve_lai_mot_lan ... ngồi, tua: lệch mô phỏng so LBS max 28.7 cm
+xoay tay đùi: lệch mô phỏng so LBS max 40.2 cm
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.21s
+
+     Running tests\de_dung_ao_song.rs (target\thu\build\xuong-app/38865e9a51ef3ef4\out\de_dung_ao_song-38865e9a51ef3ef4.exe)
+
+running 1 test
+test antonia_ao_di_bo_dung_dua ... [bo_cong_so] dựng AoNhanh + BoRong (luồng riêng, chưa bật ô): 2.7 s
+[bo_cong_so] lệch so LBS max 22.8 cm; p95 kc áo–thân (max qua khung) LBS 45.3 mm, sống 83.1 mm; ms/khung tb 5.82 p50 5.52 p95 7.97 (debug)
+[do_chien] dựng AoNhanh + BoRong (luồng riêng, chưa bật ô): 0.1 s
+[do_chien] lệch so LBS max 0.0 cm; p95 kc áo–thân (max qua khung) LBS 27.8 mm, sống 27.8 mm; ms/khung tb 0.12 p50 0.00 p95 0.00 (debug)
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 31.66s
+

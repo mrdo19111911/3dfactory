@@ -1,0 +1,31 @@
+   Compiling xuong-bang v0.1.0 (D:\single-person-v4\xuong\crates\xuong-bang)
+   Compiling xuong-ve v0.1.0 (D:\single-person-v4\xuong\crates\xuong-ve)
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.40s
+     Running tests\can_mat_doi_the.rs (target\debug\build\xuong-app/690c3493a564edbe\out\can_mat_doi_the-690c3493a564edbe.exe)
+
+running 1 test
+test doi_the_dat_may_quay_can_mat_roi_ve_toan_than ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\de_dung_kich_ban.rs (target\debug\build\xuong-app/57f1e2ab1d1c5dbf\out\de_dung_kich_ban-57f1e2ab1d1c5dbf.exe)
+
+running 3 tests
+test doc_dong_dung_cu_phap ... ok
+test bin_dong_sai_tra_ma_loi ... ok
+test bam_quan_ao_bieu_cam_roi_chup ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.80s
+
+     Running tests\kiem_dot6_app.rs (target\debug\build\xuong-app/8a9e55049f6f09b6\out\kiem_dot6_app-8a9e55049f6f09b6.exe)
+
+running 5 tests
+test keo_ra_roi_ve_ghi_nhan_buoc ... ok
+test cuon_chuot_muc_do_lech_gizmo ... ok
+test nut_goc_nhin_gizmo_theo_may_moi ... ok
+test khong_buoc_hoan_tac_rong ... ok
+test app_dung_nen_app_va_san ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.61s
+

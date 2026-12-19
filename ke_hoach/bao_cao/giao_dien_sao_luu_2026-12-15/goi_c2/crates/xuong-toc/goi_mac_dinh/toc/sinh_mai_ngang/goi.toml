@@ -1,0 +1,8 @@
+ten = "Ngang vai, mái trước"
+thu_tu = 2
+y_ngon = -0.28
+lech_ngon = 0.05
+phong = 0.013
+cup = 0.35
+mai = 40.0
+mau = [0.07, 0.035, 0.018]

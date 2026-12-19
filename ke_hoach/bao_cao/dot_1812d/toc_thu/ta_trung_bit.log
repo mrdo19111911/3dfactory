@@ -1,0 +1,24 @@
+warning: use of deprecated type alias `egui::WidgetType`: Renamed to `egui::Role` (a re-export of `accesskit::Role`). Note that some variants were renamed too, e.g. `WidgetType::TextEdit` is now `Role::TextInput`.
+  --> crates\xuong-bang\src\chia_nho.rs:97:62
+   |
+97 |             r.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, "Đóng tách")); // tên truy cập theo hợp đồng
+   |                                                              ^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `xuong-bang` (lib) generated 1 warning
+    Finished `thu` profile [optimized] target(s) in 0.39s
+     Running tests\toc_trung_bit.rs (target\thu\build\xuong-app/029d0e9620dcab0d\out\toc_trung_bit-029d0e9620dcab0d.exe)
+
+running 1 test
+white_hair_arraged_to_one_side_with_bones    vùng cũ:   0 khung khác | vùng mới:   0 khung khác; gần phần đổi 1.3 cm ⇒ có thể chạm (được đổi)
+voluminous_long_ponytail_with_bones          vùng cũ:   0 khung khác | vùng mới:   0 khung khác; gần phần đổi 7.5 cm ⇒ không chạm (phải trùng)
+sinh_ngang_cam                               vùng cũ:   0 khung khác | vùng mới:   0 khung khác; gần phần đổi 33.2 cm ⇒ không chạm (phải trùng)
+sinh_mai_ngang                               vùng cũ:   0 khung khác | vùng mới:   0 khung khác; gần phần đổi 25.3 cm ⇒ không chạm (phải trùng)
+sinh_dai_thang                               vùng cũ:   0 khung khác | vùng mới:  96 khung khác; gần phần đổi 0.1 cm ⇒ có thể chạm (được đổi)
+sinh_dai_song                                vùng cũ:   0 khung khác | vùng mới:   0 khung khác; gần phần đổi 6.4 cm ⇒ có thể chạm (được đổi)
+sinh_bui_cao                                 vùng cũ:   0 khung khác | vùng mới:   0 khung khác; gần phần đổi 42.5 cm ⇒ không chạm (phải trùng)
+test toc_song_moi_trung_bit_cu_di_bo ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.80s
+

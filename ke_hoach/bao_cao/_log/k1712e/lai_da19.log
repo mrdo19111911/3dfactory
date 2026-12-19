@@ -1,0 +1,35 @@
+    Finished `release` profile [optimized] target(s) in 0.26s
+     Running tests\song_song.rs (target\release\build\xuong-da/6da5fd6cad4b3838\out\song_song-6da5fd6cad4b3838.exe)
+
+running 8 tests
+test nguong_roi_ve_mot_luong ... ok
+test trung_bit_luoi_gia ... ok
+test trung_bit_tam_giac_ngau_nhien ... ok
+test panic_nem_lai_va_be_van_chay ... ok
+test trung_bit_antonia ... ok
+test do_chi_phi_chia ... ok
+test do_phap_cu_moi ... ok
+test do_song_song ... FAILED
+
+failures:
+
+---- do_song_song stdout ----
+lưới giả 501264 đỉnh, 999698 tam giác, 1–4 xương/đỉnh
+  500k 1 luồng (p50): LBS 8.857 ms + pháp 14.538 ms; khung p50 23.966 ms, p90 52.285 ms
+  500k 2 luồng (p50): LBS 4.475 ms + pháp 9.453 ms; khung p50 13.901 ms, p90 17.775 ms
+  500k 4 luồng (p50): LBS 2.487 ms + pháp 4.869 ms; khung p50 7.326 ms, p90 11.636 ms
+  500k 8 luồng (p50): LBS 1.999 ms + pháp 3.515 ms; khung p50 5.839 ms, p90 9.261 ms
+DO da_song_song_p50_ms=5.839
+DO da_song_song_p90_ms=9.261
+  Antonia 36030 đỉnh (p50): 1 luồng 1.4448 ms, xin 8 luồng (dùng 1) 1.4357 ms/khung
+
+thread 'do_song_song' (50192) panicked at crates\xuong-da\tests\song_song.rs:234:5:
+500k 8 luồng p90 9.261 ms > 4 ms
+
+
+failures:
+    do_song_song
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.12s
+
+error: test failed, to rerun pass `-p xuong-da --test song_song`

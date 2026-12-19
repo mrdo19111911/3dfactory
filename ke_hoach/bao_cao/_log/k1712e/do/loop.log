@@ -1,0 +1,9 @@
+17:44:08 F5_old_1 cpu_truoc 100 F5_old_1 pid 26912 rc 0 30.7s
+17:44:42 F5_new_1 cpu_truoc 96 F5_new_1 pid 27552 rc 0 32.1s
+17:44:58 D_old_1 cpu_truoc 80 D_old_1 pid 14772 rc 0 14.0s
+17:45:16 D_new_1 cpu_truoc 100 D_new_1 pid 43452 rc 0 14.7s
+17:45:50 F5_new_2 cpu_truoc 100 F5_new_2 pid 20508 rc 0 29.8s
+17:46:23 F5_old_2 cpu_truoc 100 F5_old_2 pid 15872 rc 0 29.7s
+17:46:39 D_new_2 cpu_truoc 79 D_new_2 pid 42812 rc 0 14.1s
+17:46:56 D_old_2 cpu_truoc 94 D_old_2 pid 41580 rc 0 13.7s
+XONG

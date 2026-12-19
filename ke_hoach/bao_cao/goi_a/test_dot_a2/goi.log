@@ -1,0 +1,47 @@
+    Finished `thu` profile [optimized] target(s) in 0.18s
+     Running unittests src\lib.rs (target\thu\build\xuong-goi/48601d4846eecf5c\out\xuong_goi-48601d4846eecf5c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\kho.rs (target\thu\build\xuong-goi/998e0e16fc6ac497\out\kho-998e0e16fc6ac497.exe)
+
+running 13 tests
+test do_xem_lai_khong_doi ... ignored
+test chi_goi_nhung ... ok
+test ds_xep_theo_thu_tu ... ok
+test ma_hop_le_cac_ca ... ok
+test dau_tep_co_va_gio ... ok
+test tim_goc_bon_nhanh ... ok
+test goi_moi_luc_chay ... ok
+test goi_dia_hong_luc_mo ... ok
+test goi_dia_thay_nhung_va_hien_lai ... ok
+test khong_doi_thi_khong_doc_lai ... ok
+test goi_moi_hong_tu_dau ... ok
+test loi_luc_mo_nhieu_kieu ... ok
+test cho_mot_nhip ... ok
+
+test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\kho_luc_chay.rs (target\thu\build\xuong-goi/b523cdb5991264a5\out\kho_luc_chay-b523cdb5991264a5.exe)
+
+running 9 tests
+test kiem_ten_cac_ca ... ok
+test thu_muc_loai_xuat_hien_sau ... ok
+test vang_mot_nhip_chua_mat_hai_nhip_moi_mat ... ok
+test tep_qua_lon_luc_chay_loi_giu_ban_tot ... ok
+test ten_thu_muc_sai_loai_vang_mot_nhip_khong_bao_lan_hai ... ok
+test vang_mot_nhip_co_lai_hong_giu_ban_tot_bao_mot_lan ... ok
+test dia_che_nhung_hong_luc_chay_giu_ban_dia ... ok
+test hong_kieu_khac_bao_lan_hai_dung_mot_lan ... ok
+test xoa_roi_tao_lai_truoc_nhip_sau_khong_mat ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests xuong_goi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

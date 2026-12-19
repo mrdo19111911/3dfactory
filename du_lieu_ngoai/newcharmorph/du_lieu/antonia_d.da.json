@@ -1,0 +1,40 @@
+{
+ "dinh_dang": "newcharmorph-da",
+ "phien_ban": 1,
+ "tep_blend": "nhan_vat_A/charmorph/tai/CharMorph/data/characters/Antonia/char.blend",
+ "doi_tuong": "cm_antonia",
+ "vat_lieu": [
+  "cm_antonia_cornea",
+  "cm_antonia_iris",
+  "cm_antonia_skin",
+  "cm_antonia_skin",
+  "cm_antonia_mouth",
+  "cm_antonia_nails",
+  "cm_antonia_nails",
+  "charmorph_pupil",
+  "cm_antonia_sclera",
+  "cm_antonia_skin",
+  "cm_antonia_skin",
+  "cm_antonia_skin",
+  "cm_antonia_skin",
+  "cm_antonia_mouth",
+  "cm_antonia_mouth",
+  "charmorph_eyelashes"
+ ],
+ "thu_muc_anh": "nhan_vat_A/charmorph/tai/CharMorph/data/characters/Antonia/textures",
+ "anh": {
+  "albedo": {
+   "tep": "albedo.<UDIM>.png",
+   "khong_gian_mau": "sRGB"
+  },
+  "gloss": {
+   "tep": "gloss.<UDIM>.png",
+   "khong_gian_mau": "Non-Color"
+  },
+  "bump": {
+   "tep": "bump.<UDIM>.png",
+   "khong_gian_mau": "Non-Color"
+  }
+ },
+ "ghi_cong": "Antonia Polygon (CC-BY) — Olaf Delgado-Friedrichs; CC-BY 3.0; https://sites.google.com/site/antoniapolygon/"
+}

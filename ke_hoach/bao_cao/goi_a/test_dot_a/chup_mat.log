@@ -1,0 +1,25 @@
+    Finished `thu` profile [optimized] target(s) in 0.55s
+     Running tests\chup_mat.rs (target\thu\build\xuong-app/f46d1cc8c9c4eb00\out\chup_mat-f46d1cc8c9c4eb00.exe)
+
+running 3 tests
+test chup_glb_ao ... FAILED
+test chup_glb ... ok
+test chup_can_mat ... ok
+
+failures:
+
+---- chup_glb_ao stdout ----
+
+thread 'chup_glb_ao' (23824) panicked at crates\xuong-app\tests\chup_mat.rs:146:53:
+GLB_AO: NotPresent
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    chup_glb_ao
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.78s
+
+error: test failed, to rerun pass `-p xuong-app --test chup_mat`
+error: 1 target failed:
+    `-p xuong-app --test chup_mat`

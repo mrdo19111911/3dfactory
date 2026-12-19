@@ -1,0 +1,343 @@
+   Compiling xuong-toc v0.1.0 (D:\single-person-v4\xuong\crates\xuong-toc)
+    Finished `thu` profile [optimized] target(s) in 2.81s
+     Running unittests src\lib.rs (target\thu\build\xuong-toc/49332c3365b4a7e3\out\xuong_toc-49332c3365b4a7e3.exe)
+
+running 1 test
+test toc_the_kieu::thu::vien_den_bi_lap_va_nhuom_dung_mau ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\can_dau.rs (target\thu\build\xuong-toc/5c0df8ff20baadbf\out\can_dau-5c0df8ff20baadbf.exe)
+
+running 2 tests
+test that_than_a_hai_toc_da_chot ... ignored, nặng: thân A thật + 2 tóc thật; chạy --release -- --ignored
+lần 0: tỉ lệ đơn vị 0.010; căn tinh: 272 mốc, 5 vòng, 8273 truy vấn, tỉ lệ 1.0029, xoay 0.24°, dời 0.9 mm, 61.5 ms
+  chỉ hộp    trước đẩy ≥0  98.460 % (min   -3.34 mm) | sau đẩy ≥0 100.000 % (min  1.00 mm) | dời>10mm  0.000 % | dời max   4.34 mm | NaN 0
+  căn tinh   trước đẩy ≥0  99.419 % (min   -2.37 mm) | sau đẩy ≥0 100.000 % (min  1.00 mm) | dời>10mm  0.000 % | dời max   3.37 mm | NaN 0
+lần 1: tỉ lệ đơn vị 1.008; căn tinh: 265 mốc, 9 vòng, 12136 truy vấn, tỉ lệ 1.0522, xoay 0.11°, dời 0.5 mm, 64.4 ms
+  chỉ hộp    trước đẩy ≥0  94.700 % (min   -5.02 mm) | sau đẩy ≥0 100.000 % (min  1.00 mm) | dời>10mm  0.000 % | dời max   6.02 mm | NaN 0
+  căn tinh   trước đẩy ≥0  99.117 % (min   -1.00 mm) | sau đẩy ≥0 100.000 % (min  1.00 mm) | dời>10mm  0.000 % | dời max   2.00 mm | NaN 0
+lần 2: tỉ lệ đơn vị 94.486; căn tinh: 247 mốc, 7 vòng, 8919 truy vấn, tỉ lệ 0.9898, xoay 0.23°, dời 2.5 mm, 62.8 ms
+  chỉ hộp    trước đẩy ≥0  98.132 % (min   -1.56 mm) | sau đẩy ≥0 100.000 % (min  1.00 mm) | dời>10mm  0.000 % | dời max   2.56 mm | NaN 0
+  căn tinh   trước đẩy ≥0  99.849 % (min   -0.99 mm) | sau đẩy ≥0 100.000 % (min  1.00 mm) | dời>10mm  0.000 % | dời max   1.99 mm | NaN 0
+lần 3: tỉ lệ đơn vị 0.010; căn tinh: 259 mốc, 9 vòng, 9808 truy vấn, tỉ lệ 1.0461, xoay 0.17°, dời 0.2 mm, 64.3 ms
+  chỉ hộp    trước đẩy ≥0  95.734 % (min   -5.55 mm) | sau đẩy ≥0 100.000 % (min  1.00 mm) | dời>10mm  0.000 % | dời max   6.55 mm | NaN 0
+  căn tinh   trước đẩy ≥0  99.091 % (min   -1.64 mm) | sau đẩy ≥0 100.000 % (min  1.00 mm) | dời>10mm  0.000 % | dời max   2.64 mm | NaN 0
+lần 4: tỉ lệ đơn vị 1.084; căn tinh: 266 mốc, 8 vòng, 9387 truy vấn, tỉ lệ 1.0231, xoay 0.20°, dời 0.6 mm, 62.0 ms
+  chỉ hộp    trước đẩy ≥0  96.542 % (min   -3.58 mm) | sau đẩy ≥0 100.000 % (min  1.00 mm) | dời>10mm  0.000 % | dời max   4.58 mm | NaN 0
+  căn tinh   trước đẩy ≥0  99.419 % (min   -1.76 mm) | sau đẩy ≥0 100.000 % (min  1.00 mm) | dời>10mm  0.000 % | dời max   2.76 mm | NaN 0
+tổng % dời>10mm khi chỉ căn hộp: 0.00
+test gia_dau_ellipsoid_toc_doi_don_vi_xoay ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.85s
+
+     Running tests\chan_toc.rs (target\thu\build\xuong-toc/d5f42d4c73f9c973\out\chan_toc-d5f42d4c73f9c973.exe)
+
+running 8 tests
+dải                                  xuoi    nguoc   xen_ke  (lệch max %, độ sâu thật > 1 cm)
+test do_toc_do_50k_dinh ... ignored, đo tốc độ 50k đỉnh: chạy tay --release -- --ignored
+test luoi_xau_khong_nan_khong_panic ... ok
+thang 4c 3cm                        0.000    0.000    0.000
+xien 2mm 5c 5cm                     0.000    0.000    0.000
+test dinh_co_lap_la_vo_cung ... ok
+lệch tương đối max = 0.0407 %
+test chan_dung_hang_goc ... ok
+test don_dieu_va_lech_duoi_2_phan_tram ... ok
+test thanh_phan_thieu_chan_lay_dinh_gan_nhat ... xien 10mm 4c 3cm                    0.000    0.000    0.000
+ok
+xien 10mm 3c 1cm                    0.000    0.000    0.000
+uon ngoai r8 4c 3cm                 0.455    0.455    0.455
+test lap_lai_bit ... ok
+uon trong R10 5c 5cm                1.036    1.112    1.112
+uon trong R10 3c 1cm                0.952    1.079    1.093
+uon trong R10 4c 3cm xien 2mm       1.023    1.068    1.066
+khong chan, uon ngoai 4c 3cm        0.455    0.455    0.455
+test bang_lech_dai_nhieu_cot ... ok
+
+test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\cum_soi.rs (target\thu\build\xuong-toc/cad1930545fb55e5\out\cum_soi-cad1930545fb55e5.exe)
+
+running 9 tests
+test do_50k_dinh ... ignored, đo tốc độ 50k đỉnh: chạy tay --release -- --ignored
+test tom_cum_dung ... ok
+test dinh_le_la_thanh_phan_rieng ... ok
+test thanh_phan_gia_dung_dai ... ok
+test gia_30_cum_khop_dai ... ok
+test gop_30_thanh_10 ... ok
+test it_dinh_chan_hon_so_cum_tra_it_cum_hon ... ok
+đổi seed cho kết quả khác: true
+test lap_lai_bit ... ok
+test tach_tam_lien_5_cum ... ok
+
+test result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\da_toc.rs (target\thu\build\xuong-toc/a154694cf856dab6\out\da_toc-a154694cf856dab6.exe)
+
+running 4 tests
+test duong_ong_50k_duoi_2_giay ... ignored, đo tốc độ đường ống 50k đỉnh: chạy tay --release -- --ignored
+30 dải: nghỉ lệch 3.67e-7 m, tổng lệch 3.82e-8
+test toc_gia_30_cum ... ok
+test sau_dang_dai_gia ... ok
+test ngau_nhien_co_hat_giong ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests\dau_cuoi.rs (target\thu\build\xuong-toc/222ac59327716e84\out\dau_cuoi-222ac59327716e84.exe)
+
+running 2 tests
+giả: dựng 0.257 s; mô phỏng min 0.0285 ms/khung (5 lượt [0.0285, 0.0286, 0.0287, 0.0285, 0.0285]; 30 chuỗi; băm ddb1f39493971e55)
+test gia_dau_cuoi ... ok
+White hair arraged to one side (with bones): 7649 đỉnh; dựng 0.836 s; mô phỏng A↔cúi-quay min 0.2205 ms/khung (lượt [0.2245, 0.2216, 0.2214, 0.2219, 0.2205]; 40 chuỗi, 320 khớp, 45 collider, 21.1/45.0 hình/khớp, 120 ca bất khả; băm 4591b2b69dd28ab4)
+Voluminous long ponytail (with bones): 21273 đỉnh; dựng 0.899 s; mô phỏng A↔cúi-quay min 0.1494 ms/khung (lượt [0.1534, 0.1517, 0.1579, 0.1494, 0.1494]; 40 chuỗi, 320 khớp, 45 collider, 12.1/45.0 hình/khớp, 180 ca bất khả; băm 732dca6c9c6c6452)
+ảnh: D:\single-person-v4\xuong\crates\xuong-toc\..\..\_thu\toc
+test that_dau_cuoi ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.39s
+
+     Running tests\day_ngoai_mep.rs (target\thu\build\xuong-toc/60fabd1a1c128a7c\out\day_ngoai_mep-60fabd1a1c128a7c.exe)
+
+running 2 tests
+test moi_dinh_ngoai_than_khong_bi_day_qua_kc ... ignored, còn lớp lỗi khác: điểm ngoài thân sau mặt trong của phần 0 hở bị đẩy tới ~14 mm (lượt 2 D45)
+đỉnh 2416, khung 30: |δ| 0.00 mm, kc trước đẩy 0.00 mm
+test diem_ngoai_vet_cat_khong_bi_nem ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 8.54s
+
+     Running tests\day_nhanh.rs (target\thu\build\xuong-toc/e5a5ede2fe9e1601\out\day_nhanh-e5a5ede2fe9e1601.exe)
+
+running 3 tests
+test ke_canh_cau_kin ... ok
+test khong_huu_han_dem_khong_che ... ok
+giả: lún trước đẩy max 17.2 mm, sau đẩy thiếu hở 0, đếm DemDay { so_xet: 202408, so_day: 110915, so_bo_sau: 0, so_nhay: 0, khong_huu_han: 0 }
+test gia_day_nhanh_doc_lap_va_lap_lai ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.51s
+
+     Running tests\day_toc_that.rs (target\thu\build\xuong-toc/196e3a957c2d1532\out\day_toc_that-196e3a957c2d1532.exe)
+
+running 3 tests
+test do_ms_khung_toc_song ... ignored, đo ms/khung TocSong, 2 tóc thật
+test toc_co_xuong_trung_bit_cach_ghep_cu ... ignored, cần model thật: toc_co_xuong
+thân 36030 đỉnh / 71980 tam giác; phần đẩy (đỉnh, tam giác): [(17034, 33945), (577, 1094), (595, 1130), (569, 1081), (571, 1083)]
+White hair arraged to one side (with bones): 7649 đỉnh tóc, dựng TocSong 441.8 ms (một lần), 23053 tam giác nghi ngờ
+  A                chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  T                chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  gio_tay_160      chỉ lò xo: đầu/cổ/vai    3 (max   9.4 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  squat            chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  ngoi             chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  cui_40_quay_70   chỉ lò xo: đầu/cổ/vai   48 (max  28.4 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  nhả A → cui_40_quay_70: max 3.00 mm/khung ngoài ngoại lệ (thô 27.47; không giới hạn: 27.47), đổi dấu 0, ngoại lệ D45 2 (không chứng minh được 0), |Δδ| max 27.74 mm (chỉ đo, không chặn); ngay khung cuối chuyển (chưa lắng): đầu/cổ/vai 0 (max 0.0 mm)
+Voluminous long ponytail (with bones): 21273 đỉnh tóc, dựng TocSong 502.5 ms (một lần), 23053 tam giác nghi ngờ
+  A                chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  T                chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  gio_tay_160      chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  squat            chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  ngoi             chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  cui_40_quay_70   chỉ lò xo: đầu/cổ/vai   17 (max  16.4 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  nhả A → cui_40_quay_70: max 3.00 mm/khung ngoài ngoại lệ (thô 3.00; không giới hạn: 21.34), đổi dấu 0, ngoại lệ D45 0 (không chứng minh được 0), |Δδ| max 21.90 mm (chỉ đo, không chặn); ngay khung cuối chuyển (chưa lắng): đầu/cổ/vai 0 (max 0.0 mm)
+ms/khung (tb/p99/max): đẩy 0.604/1.215/1.864, lò xo 0.193/0.266/0.331, gắn da tóc 0.097/0.170/0.318; khung đầu sau đặt lại max 1.509; 1786 khung, xét tb 1352 đỉnh/khung, đẩy tb 76, bỏ sâu 1513, nhảy mặt 943
+ngoại lệ D45 (vị trí giữ lại trong thân → đẩy ngay): 2, không chứng minh được: 0
+test that_6_tu_the_tieu_chi_app ... ok
+
+test result: ok. 1 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 8.25s
+
+     Running tests\dieu_tra_chan_toc.rs (target\thu\build\xuong-toc/f181ad21ed73c83e\out\dieu_tra_chan_toc-f181ad21ed73c83e.exe)
+
+running 1 test
+test do_chan_toc_cac_kieu ... ignored, đo chân tóc trên Antonia thật
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\dung_chuoi.rs (target\thu\build\xuong-toc/f850d1252948042c\out\dung_chuoi-f850d1252948042c.exe)
+
+running 5 tests
+test cum_suy_bien_khong_nan ... ok
+test chia_deu_cung_tron ... ok
+thang       Xuoi cụm 0: lệch đốt 0.000 %, dây/sâu 1.000
+thang       Xuoi cụm 3: lệch đốt 0.000 %, dây/sâu 1.000
+thang       Nguoc cụm 0: lệch đốt 0.000 %, dây/sâu 1.000
+30 dải: lệch đốt max 0.0002 %, dây/độ sâu min 0.995
+test toc_gia_30_cum ... ok
+thang       Nguoc cụm 3: lệch đốt 0.000 %, dây/sâu 1.000
+thang       XenKe cụm 0: lệch đốt 0.000 %, dây/sâu 1.000
+thang       XenKe cụm 3: lệch đốt 0.000 %, dây/sâu 1.000
+uon ngoai   Xuoi cụm 0: lệch đốt 0.000 %, dây/sâu 0.977
+uon ngoai   Xuoi cụm 3: lệch đốt 0.000 %, dây/sâu 0.977
+uon ngoai   Nguoc cụm 0: lệch đốt 0.000 %, dây/sâu 0.977
+uon ngoai   Nguoc cụm 3: lệch đốt 0.000 %, dây/sâu 0.977
+uon ngoai   XenKe cụm 0: lệch đốt 0.000 %, dây/sâu 0.977
+uon ngoai   XenKe cụm 3: lệch đốt 0.000 %, dây/sâu 0.977
+uon trong   Xuoi cụm 0: lệch đốt 0.000 %, dây/sâu 0.820
+uon trong   Xuoi cụm 3: lệch đốt 0.001 %, dây/sâu 0.747
+uon trong   Nguoc cụm 0: lệch đốt 0.000 %, dây/sâu 0.821
+uon trong   Nguoc cụm 3: lệch đốt 0.000 %, dây/sâu 0.760
+uon trong   XenKe cụm 0: lệch đốt 0.000 %, dây/sâu 0.820
+uon trong   XenKe cụm 3: lệch đốt 0.000 %, dây/sâu 0.761
+ong kin     Xuoi cụm 0: lệch đốt 0.000 %, dây/sâu 1.000
+ong kin     Xuoi cụm 3: lệch đốt 0.000 %, dây/sâu 1.000
+ong kin     Nguoc cụm 0: lệch đốt 0.000 %, dây/sâu 1.000
+ong kin     Nguoc cụm 3: lệch đốt 0.000 %, dây/sâu 1.000
+ong kin     XenKe cụm 0: lệch đốt 0.000 %, dây/sâu 1.000
+ong kin     XenKe cụm 3: lệch đốt 0.000 %, dây/sâu 1.000
+thuon nhon  Xuoi cụm 0: lệch đốt 0.000 %, dây/sâu 0.999
+thuon nhon  Xuoi cụm 3: lệch đốt 0.000 %, dây/sâu 0.999
+thuon nhon  Nguoc cụm 0: lệch đốt 0.000 %, dây/sâu 0.999
+thuon nhon  Nguoc cụm 3: lệch đốt 0.000 %, dây/sâu 0.999
+thuon nhon  XenKe cụm 0: lệch đốt 0.000 %, dây/sâu 0.999
+thuon nhon  XenKe cụm 3: lệch đốt 0.000 %, dây/sâu 0.999
+quat tron   Xuoi cụm 0: lệch đốt 0.000 %, dây/sâu inf
+quat tron   Xuoi cụm 3: lệch đốt 0.000 %, dây/sâu 0.805
+quat tron   Nguoc cụm 0: lệch đốt 0.000 %, dây/sâu inf
+quat tron   Nguoc cụm 3: lệch đốt 0.000 %, dây/sâu 0.805
+quat tron   XenKe cụm 0: lệch đốt 0.000 %, dây/sâu inf
+quat tron   XenKe cụm 3: lệch đốt 0.000 %, dây/sâu 0.805
+test sau_dang_dai_gia ... ok
+test ngau_nhien_co_hat_giong ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests\gia.rs (target\thu\build\xuong-toc/0ff58be84bb77f42\out\gia-0ff58be84bb77f42.exe)
+
+running 4 tests
+test ba_muoi_dai_hop_le ... ok
+test lap_lai_bit ... ok
+test than_toc_gia_hop_le ... ok
+test khung_ghep_chay_duoc ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests\gia_dai.rs (target\thu\build\xuong-toc/9e301f28d93be6c4\out\gia_dai-9e301f28d93be6c4.exe)
+
+running 1 test
+ong kin r1cm             lệch độ sâu max % (xuoi/nguoc/xen_ke):   0.000   0.000   0.000
+thuon nhon 4cm→0.8cm     lệch độ sâu max % (xuoi/nguoc/xen_ke):   0.003   0.003   0.003
+khuyen r0 2cm            lệch độ sâu max % (xuoi/nguoc/xen_ke):   0.000   0.000   0.000
+test hop_le_va_lech_do_sau ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\goi_toc.rs (target\thu\build\xuong-toc/ee8073224ba943f3\out\goi_toc-ee8073224ba943f3.exe)
+
+running 9 tests
+test ten_toan_dau_cach_la_loi ... ok
+test ten_qua_dai ... ok
+test thieu_ten_la_loi ... ok
+test re_ngoi_va_ngoi ... ok
+test khong_huu_han_bi_tu_choi ... ok
+test khoa_la_la_loi ... ok
+test danh_sach_nhung_khop_thu_muc ... ok
+test khoang_so ... ok
+test mac_dinh_trung_moc_kieu_sinh ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\nguon_toc.rs (target\thu\build\xuong-toc/b8c92096a448d2a4\out\nguon_toc-b8c92096a448d2a4.exe)
+
+running 4 tests
+test tach_nhom_toc_va_nguon_da_chot ... ok
+test phuc_hoi_theo_moc_duoi_1mm ... ok
+lần 0: tỉ lệ 0.009, lệch max sau căn 0.077 mm
+lần 1: tỉ lệ 0.352, lệch max sau căn 0.001 mm
+lần 2: tỉ lệ 0.955, lệch max sau căn 0.000 mm
+lần 3: tỉ lệ 2.687, lệch max sau căn 0.000 mm
+lần 4: tỉ lệ 92.233, lệch max sau căn 0.000 mm
+lần 5: tỉ lệ 0.010, lệch max sau căn 0.033 mm
+lần 6: tỉ lệ 0.342, lệch max sau căn 0.001 mm
+lần 7: tỉ lệ 0.910, lệch max sau căn 0.000 mm
+lần 8: tỉ lệ 2.402, lệch max sau căn 0.000 mm
+lần 9: tỉ lệ 103.921, lệch max sau căn 0.000 mm
+test can_theo_hop_dau_phuc_hoi_toc_gia ... ok
+White hair arraged to one side (with bones): 7649 đỉnh, tỉ lệ 1.0628; trước đẩy ≥0 99.32 % (min -18.4 mm); đẩy 70 đỉnh, dời>10mm 0.10 %, max 19.4 mm; sau ≥0 100.000 %, min 1.00 mm; đọc 0.002 s, căn 0.134 s
+  đường ống so_cum 0: 85 chuỗi, 340 xương, loại 0 cụm suy biến, 0 đốt dài 0, 0.027 s
+  đường ống so_cum 48: 48 chuỗi, 192 xương, loại 0 cụm suy biến, 0 đốt dài 0, 0.026 s
+  ghi công: Tóc "White hair arraged to one side (with bones)" — tác giả zHairezt, giấy phép CC-BY-4.0 (đã căn lại, dựng lại xương)
+Voluminous long ponytail (with bones): 21273 đỉnh, tỉ lệ 1.2135; trước đẩy ≥0 99.67 % (min -3.7 mm); đẩy 116 đỉnh, dời>10mm 0.00 %, max 4.7 mm; sau ≥0 100.000 %, min 1.00 mm; đọc 0.005 s, căn 0.234 s
+  đường ống so_cum 0: 1627 chuỗi, 6508 xương, loại 92 cụm suy biến, 0 đốt dài 0, 0.114 s
+  đường ống so_cum 48: 48 chuỗi, 192 xương, loại 0 cụm suy biến, 0 đốt dài 0, 0.084 s
+  ghi công: Tóc "Voluminous long ponytail (with bones)" — tác giả zHairezt, giấy phép CC-BY-4.0 (đã căn lại, dựng lại xương)
+test toc_that_hai_tep_da_chot ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+     Running tests\sinh_kieu.rs (target\thu\build\xuong-toc/517ccd878e475955\out\sinh_kieu-517ccd878e475955.exe)
+
+running 3 tests
+test do_thoi_gian_sinh ... ignored
+test bang_kieu_va_anh_soi ... ok
+sinh_ngang_cam: 23858 đỉnh, 30496 tam giác
+sinh_mai_ngang: 23858 đỉnh, 30496 tam giác
+sinh_dai_thang: 32858 đỉnh, 42496 tam giác
+sinh_dai_song: 36158 đỉnh, 47296 tam giác
+sinh_bui_cao: 20969 đỉnh, 26672 tam giác
+ngọn thấp nhất (lần chiều cao đầu, 0 = cằm): [-0.072170235, -0.31011137, -1.3964317, -1.186155, 0.23258315]
+test moi_kieu_dung_tren_dau_that ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.02s
+
+     Running tests\tam_soi.rs (target\thu\build\xuong-toc/71ad3f810c4a7429\out\tam_soi-71ad3f810c4a7429.exe)
+
+running 1 test
+seed 1: lệch tâm 0.0000 mm, lệch r 0.0000 mm
+seed 2: lệch tâm 0.0000 mm, lệch r 0.0000 mm
+seed 3: lệch tâm 0.0000 mm, lệch r 0.0000 mm
+seed 4: lệch tâm 0.0000 mm, lệch r 0.0000 mm
+seed 5: lệch tâm 0.0000 mm, lệch r 0.0000 mm
+seed 6: lệch tâm 0.0000 mm, lệch r 0.0000 mm
+seed 7: lệch tâm 0.0000 mm, lệch r 0.0000 mm
+seed 8: lệch tâm 0.0000 mm, lệch r 0.0000 mm
+test phuc_hoi_cau_dau ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\va_cham_toc.rs (target\thu\build\xuong-toc/e678344d237b5a6d\out\va_cham_toc-e678344d237b5a6d.exe)
+
+running 5 tests
+test that_6_tu_the_tieu_chi_lo_xo ... ignored, TOC-3.6 đường chỉ lò xo (xuất VRM) chưa đạt: gio_tay_160, cui_40_quay_70 còn đỉnh xuyên > 3 mm
+test tham_so_noi_suy_va_kep ... ok
+test nhuong_goc_khong_nuot ... ok
+giả tư thế 0: xuyên>3mm 0 (+0 vùng khác), kc min 0.01 mm, đếm DemBuoc { khop: 14400, bo_qua: 0, bat_kha: 0, khong_huu_han: 0, dt_sai: false }
+giả tư thế 1: xuyên>3mm 0 (+0 vùng khác), kc min -0.06 mm, đếm DemBuoc { khop: 14400, bo_qua: 0, bat_kha: 0, khong_huu_han: 0, dt_sai: false }
+giả tư thế 2: xuyên>3mm 0 (+0 vùng khác), kc min -0.05 mm, đếm DemBuoc { khop: 14400, bo_qua: 0, bat_kha: 0, khong_huu_han: 0, dt_sai: false }
+giả tư thế 3: xuyên>3mm 0 (+0 vùng khác), kc min -0.08 mm, đếm DemBuoc { khop: 14400, bo_qua: 0, bat_kha: 0, khong_huu_han: 0, dt_sai: false }
+giả tư thế 4: xuyên>3mm 0 (+0 vùng khác), kc min 0.01 mm, đếm DemBuoc { khop: 14400, bo_qua: 0, bat_kha: 0, khong_huu_han: 0, dt_sai: false }
+giả tư thế 5: xuyên>3mm 0 (+0 vùng khác), kc min -0.06 mm, đếm DemBuoc { khop: 14400, bo_qua: 0, bat_kha: 0, khong_huu_han: 0, dt_sai: false }
+test gia_6_tu_the_dau_khong_xuyen ... ok
+  thu collider theo 6 tư thế: 2 lần co
+White hair arraged to one side (with bones): 7649 đỉnh, 40 chuỗi × 8 khớp, 45 collider / 8 nhóm, dựng 0.83 s
+  A                LÒ XO: đầu/cổ/vai    0 (max   0.0 mm), khác    0 | bất khả 0 | hình/khớp 21.2/45.0
+  T                LÒ XO: đầu/cổ/vai    0 (max   0.0 mm), khác    0 | bất khả 0 | hình/khớp 21.2/45.0
+  gio_tay_160      LÒ XO: đầu/cổ/vai    3 (max   9.4 mm), khác    0 | bất khả 0 | hình/khớp 21.5/45.0
+  squat            LÒ XO: đầu/cổ/vai    0 (max   0.0 mm), khác    0 | bất khả 0 | hình/khớp 21.5/45.0
+  ngoi             LÒ XO: đầu/cổ/vai    0 (max   0.0 mm), khác    0 | bất khả 0 | hình/khớp 21.4/45.0
+  cui_40_quay_70   LÒ XO: đầu/cổ/vai   48 (max  28.4 mm), khác    0 | bất khả 0 | hình/khớp 21.4/45.0
+  thu collider theo 6 tư thế: 3 lần co
+Voluminous long ponytail (with bones): 21273 đỉnh, 40 chuỗi × 8 khớp, 45 collider / 8 nhóm, dựng 0.87 s
+  A                LÒ XO: đầu/cổ/vai    0 (max   0.0 mm), khác    0 | bất khả 0 | hình/khớp 12.2/45.0
+  T                LÒ XO: đầu/cổ/vai    0 (max   0.0 mm), khác    0 | bất khả 0 | hình/khớp 12.2/45.0
+  gio_tay_160      LÒ XO: đầu/cổ/vai    0 (max   0.0 mm), khác    0 | bất khả 0 | hình/khớp 12.5/45.0
+  squat            LÒ XO: đầu/cổ/vai    0 (max   0.0 mm), khác    0 | bất khả 0 | hình/khớp 12.5/45.0
+  ngoi             LÒ XO: đầu/cổ/vai    0 (max   0.0 mm), khác    0 | bất khả 0 | hình/khớp 12.4/45.0
+  cui_40_quay_70   LÒ XO: đầu/cổ/vai   17 (max  16.4 mm), khác    0 | bất khả 240 | hình/khớp 12.4/45.0
+test that_hoi_quy_4_tu_the ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.61s
+
+     Running tests\xuat_lo_xo.rs (target\thu\build\xuong-toc/c2de918882e9c916\out\xuat_lo_xo-c2de918882e9c916.exe)
+
+running 4 tests
+test kep_mien_ngau_nhien ... ok
+test kiem_mien_bat_loi ... ok
+test gia_xuat_dung_va_khu_hoi ... ok
+White hair arraged to one side (with bones): 40 chuỗi, 320 khớp, 45 collider / 8 nhóm — xuất hợp lệ, khứ hồi bằng
+Voluminous long ponytail (with bones): 40 chuỗi, 320 khớp, 45 collider / 8 nhóm — xuất hợp lệ, khứ hồi bằng
+test that_hai_toc_xuat_dung ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.37s
+
+   Doc-tests xuong_toc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

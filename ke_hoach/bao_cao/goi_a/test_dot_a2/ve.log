@@ -1,0 +1,649 @@
+    Finished `thu` profile [optimized] target(s) in 0.41s
+     Running unittests src\lib.rs (target\thu\build\xuong-ve/e453992fe7496818\out\xuong_ve-e453992fe7496818.exe)
+
+running 54 tests
+test bang_vl::thu::moi_loai_co_mo_ta_va_ten_khac_nhau ... ok
+test bo_do::thu::chua_co_mau_ra_0 ... ok
+test bo_do::thu::dong_khong_vsync_rieng_va_doc_lai ... ok
+test bo_do::thu::trung_vi_cua_so_bo_khung_giat ... ok
+test chuot::thu::diem_trong_vung_3d ... ok
+test bo_do::thu::thong_ke_va_dong_doc_lai ... ok
+test bo_do::thu::het_khung_bo_khoi_dong ... ok
+test bo_do::thu::sai_lech_tuong_doi ... ok
+test chup::thu::bmp_3x2_dung_khuon ... ok
+test chup::thu::ppm_co_dau_de ... ok
+test den::thu::dong_goi_den_huong_diem_va_gioi_han ... ok
+test doan_doi::thu::doan_giua_va_gop_cho_ho ... ok
+test doan_doi::thu::khong_doi_thi_khong_co_doan ... ok
+test chup::thu::doc_lai_bmp_va_so ... ok
+test dong_ho::thu::chup_mac_dinh_khung_60_khi_khong_hen_thoat ... ok
+test dong_ho::thu::thoat_theo_so_khung ... ok
+test duong::thu::doan_thanh_hai_dinh ... ok
+test doan_doi::thu::so_tung_bit_va_chi_phap_doi ... ok
+test duong::thu::san_rong_4m_tai_day_hop ... ok
+test gia::thu::anh_gia_ban_co ... ok
+test dong_ho::thu::dt_co_dinh_va_thoat_theo_giay_gia_lap ... ok
+test gia::thu::bo_ve_gia_bo_qua_loi_goi_sai ... ok
+test gia::thu::cau_phap_tuyen_huong_ra_ngoai ... ok
+test gia::thu::ong_dinh_cung_thu_tu_voi_luoi_dau ... ok
+test gia::thu::luoi_gia_hop_le_du_5_loai ... ok
+test gia::thu::than_gia_cua_ham_toan_khong_panic ... ok
+test giao_dien::thu::vung_hong_hoac_rong_thi_lay_ca_khung ... ok
+test giao_dien::thu::vung_tru_bang_trai_theo_ti_le_diem ... ok
+test kho_luoi::thu::bo_tam_tro_ra_ngoai ... ok
+test gia::thu::ung_dung_gia_chay_3_khung ... ok
+test mau_vat::thu::moi_loai_vat_lieu_ra_mot_mau ... ok
+test mau_vat::thu::nen_mac_dinh_la_troi_cu ... ok
+test may_quay::thu::ba_huong_dat_may_dung_phia ... ok
+test may_quay::thu::can_mat_nham_hop_dau_roi_ve_toan_than ... ok
+test may_quay::thu::dat_co_nhu_phong_nguoi_k_lan ... ok
+test may_quay::thu::phong_va_doi ... ok
+test may_quay::thu::truc_vuong_goc_va_thuan_tay_phai ... ok
+test may_quay::thu::tu_dong_chi_dat_lai_khi_can ... ok
+test may_quay::thu::vua_khung_giu_huong ... ok
+test shader_nong::thu::du_9_nguon_nhung_va_lay_uu_tien_nguon_dua_vao ... ok
+test kho_luoi::thu::canh_khong_lap ... ok
+test toc_soi_luoi::thu::luoi_dung_so_lieu_va_chi_so_hop_le ... ok
+test toc_the::thu::dong_goi_sach_so_hong ... ok
+test tong_mau::thu::aces_don_dieu_va_kep ... ok
+test tong_mau::thu::phoi_sang_mac_dinh_giu_xam_18 ... ok
+test tong_mau::thu::srgb_dung_chuan ... ok
+test may_quay::thu::vua_khung_thay_het_8_goc_hop ... ok
+test vl_toc::thu::chon_dung_ong_theo_anh_soi ... ok
+test vl_da::thu::dong_goi_va_hang_so_khop_shader ... ok
+test vl_mat::thu::dong_goi_kep_so_hong ... ok
+test vl_vai::thu::dong_goi_kep_sheen ... ok
+test vl_da::bang::thu::a_khong_la_lambert_dung ... ok
+test vl_da::bang::thu::loang_qua_vach_toi_va_tang_theo_a ... ok
+test gia::thu::ham_cap_crate_khong_panic ... ok
+
+test result: ok. 54 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+     Running tests\anh_nap_muon.rs (target\thu\build\xuong-ve/b4bc040dfca6281e\out\anh_nap_muon-b4bc040dfca6281e.exe)
+
+running 1 test
+test anh_nap_sau_khi_nhom_da_dung_van_duoc_dung ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+
+     Running tests\bong.rs (target\thu\build\xuong-ve/dae34651ac934796\out\bong-dae34651ac934796.exe)
+
+running 5 tests
+test den_bong_theo_luat_dong_goi ... ok
+test khung_bong_om_khit_va_khong_bo_i ... ok
+test khong_mun_bong_tren_mat_cheo ... ok
+test bong_duoi_khoi_cau_toi_hon_40_phan_tram ... ok
+test ton_it_hon_1_5_ms_moi_khung ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.07s
+
+     Running tests\chon.rs (target\thu\build\xuong-ve/3b16ce0d4db68aba\out\chon-3b16ce0d4db68aba.exe)
+
+running 6 tests
+test ca_hong_khong_panic ... ok
+test diem_giua_ra_huong_nhin ... ok
+test doan_sau_may_bi_cat ... ok
+test khu_hoi_1000_diem ... ok
+test chon_dung_100_tren_100 ... ok
+test tia_tam_giac_dung ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests\chup_lon.rs (target\thu\build\xuong-ve/f552def6faea17a2\out\chup_lon-f552def6faea17a2.exe)
+
+running 2 tests
+test nhan_duoi_png ... ok
+test chup_4k_dung_co_nhanh_va_trung_ve_ngoai ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.99s
+
+     Running tests\co_nguoi.rs (target\thu\build\xuong-ve/0178ef380aae188e\out\co_nguoi-0178ef380aae188e.exe)
+
+running 1 test
+test co_nguoi_cho_anh_nhu_phong_moi_dinh ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+
+     Running tests\den.rs (target\thu\build\xuong-ve/4ef75cd3c913eb6a\out\den-4ef75cd3c913eb6a.exe)
+
+running 4 tests
+test do_roi_cuc_lon_ra_trang_khong_den ... ok
+test o_xam_18_duoi_den_1_ra_118 ... ok
+test canh_gia_3_den_tat_dinh_va_ghi_anh ... ok
+test canh_gia_3_den_v3_san_khong_chay_va_ghi_anh ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+     Running tests\do_khung.rs (target\thu\build\xuong-ve/1ebde5b5440dd5b8\out\do_khung-1ebde5b5440dd5b8.exe)
+BỎ QUA do_khung: cần XUONG_XEM_AN_CUA_SO=1 và XUONG_XEM_THOAT_SAU
+     Running tests\dung_lai_shader.rs (target\thu\build\xuong-ve/facbee44b564280d\out\dung_lai_shader-facbee44b564280d.exe)
+
+running 4 tests
+test dung_san_roi_cho_xong_dung_lai_duoc ... ok
+test nguon_y_het_anh_khong_doi ... ok
+test nguon_hong_giu_ong_cu ... ok
+test nguon_doi_anh_doi ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s
+
+     Running tests\ghi_doan.rs (target\thu\build\xuong-ve/4bbdf1a7ce904077\out\ghi_doan-4bbdf1a7ce904077.exe)
+
+running 2 tests
+test luoi_tinh_ghi_nguyen_doan ... ok
+test chi_ghi_doan_doi ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
+
+     Running tests\gizmo.rs (target\thu\build\xuong-ve/cdf52857dcef1f1d\out\gizmo-cdf52857dcef1f1d.exe)
+
+running 8 tests
+test ban_kinh_co_dinh_theo_px_khi_phong ... ok
+test keo_vong_ham_don ... ok
+test chon_vong_theo_px_va_nua_truoc ... ok
+test ve_vao_tai_dung_bo_dem ... ok
+test keo_qua_180_do_tich_luy_khong_nhay ... ok
+test mat_vong_gan_song_song_tia_nhin_khong_nhay_goc ... ok
+test keo_cung_90_do_nhieu_huong_may_ca_3_truc ... ok
+test anh_canh_gia_va_gizmo_chup_2_lan_trung ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+
+     Running tests\gizmo_sat_canh.rs (target\thu\build\xuong-ve/d790c29340d9bf29\out\gizmo_sat_canh-d790c29340d9bf29.exe)
+
+running 2 tests
+test keo_0_px_goc_dung_0 ... ok
+test vong_sat_canh_keo_buoc_tho_sai_duoi_nua_do ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests\gpu_da.rs (target\thu\build\xuong-ve/fd88037c29159304\out\gpu_da-fd88037c29159304.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\kho_anh.rs (target\thu\build\xuong-ve/6f0b8d074e2c76e1\out\kho_anh-6f0b8d074e2c76e1.exe)
+
+running 5 tests
+test mip_anh_deu_giu_nguyen_va_2x2_dung ... ok
+test mip_cuoi_bang_trung_binh_anh ... ok
+test mip_4096_do_thoi_gian ... ok
+test kho_tu_choi_id_anh_soi ... ok
+test tai_4096_duoi_150ms ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+
+     Running tests\kiem_dot6_ve_a.rs (target\thu\build\xuong-ve/0470a124bacd9183\out\kiem_dot6_ve_a-0470a124bacd9183.exe)
+
+running 7 tests
+test aces_kep_cpu ... ok
+test nen_chon_theo_bien_the_khong_theo_gia_tri ... ok
+test vai_thu_nho_it_moire_so_voi_sieu_mau ... ok
+test da_uv_hong_giu_phap_tuyen_hinh_hoc ... ok
+test toc_thu_nho_giu_do_phu_trung_binh ... ok
+test aces_kep_gpu_den_cuc_manh ... ok
+test da_khong_cham_toi_o_mep ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+
+     Running tests\kiem_dot6_ve_b.rs (target\thu\build\xuong-ve/f75543a97a3f557b\out\kiem_dot6_ve_b-f75543a97a3f557b.exe)
+
+running 4 tests
+test ung_dung_dung_nhieu_khong_bi_thu_hoi ... ok
+test anh_nap_muon_doi_bo_nap_lai ... ok
+test luoi_bi_tu_don_dung_lai_ra_err_khong_ra_anh_trong ... ok
+test muoi_hai_ung_dung_khong_err_vinh_vien ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.91s
+
+     Running tests\kiem_dot6_ve_c.rs (target\thu\build\xuong-ve/c2f8ce5d0e5fc8ec\out\kiem_dot6_ve_c-c2f8ce5d0e5fc8ec.exe)
+
+running 6 tests
+test do_on_dinh_nho_nhat_va_so_hong ... ok
+test dong_khong_vsync_khong_pha_dong_cu ... ok
+test keo_0_px_dung_don_vi ... ok
+test keo_ra_roi_ve ... ok
+test dung_canh_muc_sai ... ok
+test sat_canh_ngau_nhien_sai_duoi_nua_do ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+
+     Running tests\kiem_dot7_anh.rs (target\thu\build\xuong-ve/a7157272592e7d71\out\kiem_dot7_anh-a7157272592e7d71.exe)
+
+running 3 tests
+test bon_anh_hien_tai_va_hieu ... ok
+test tat_bat_tung_yeu_to ... ok
+test bon_anh_voi_vat_lieu_that ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+
+     Running tests\kiem_nhom_anh_vl.rs (target\thu\build\xuong-ve/c48afc7270e4e2d7\out\kiem_nhom_anh_vl-c48afc7270e4e2d7.exe)
+
+running 2 tests
+test nhom_1_theo_vi_tri_khong_nham_khi_an_hien_va_doi_vat_lieu ... ok
+test anh_nap_muon_o_vai_toc_mat_dang_dung_hay_chua ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.85s
+
+     Running tests\kiem_so_chuan_phan_chung.rs (target\thu\build\xuong-ve/a0f4348c7afc96e8\out\kiem_so_chuan_phan_chung-a0f4348c7afc96e8.exe)
+
+running 2 tests
+test chinh_anh_chuan_qua_nhieu_nho_qua_nhieu_lon_truot ... ok
+test canh_that_khac_tren_bo_ve_that_truot ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+
+     Running tests\kiem_xem_1_0.rs (target\thu\build\xuong-ve/f4028bd41e3bd059\out\kiem_xem_1_0-f4028bd41e3bd059.exe)
+
+running 4 tests
+test kiem_bo_ve_gia_dem ... ok
+test kiem_luoi_gia ... ok
+test kiem_ung_dung_gia_100_khung ... ok
+test kiem_chay_ve_ngoai_tra_err ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+     Running tests\kiem_xem_1_4.rs (target\thu\build\xuong-ve/83848c33e8955aa1\out\kiem_xem_1_4-83848c33e8955aa1.exe)
+
+running 4 tests
+test e_san_khung_day_doan ... ok
+test a_b_c_an_hai_mau_bo ... ok
+test d_ghi_dinh_doan_con ... ok
+test f_tai_bo_200_khung ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.31s
+
+     Running tests\kiem_xem_2_1.rs (target\thu\build\xuong-ve/f531a15da18008a0\out\kiem_xem_2_1-f531a15da18008a0.exe)
+
+running 7 tests
+test co_bien_va_dau_vao_xau ... ok
+test goi_long_tra_err_khong_treo ... ok
+test kho_luoi_khong_ro_khi_ung_dung_tam_cung_dia_chi ... ok
+test panic_giua_chung_khong_lam_hong_luong_sau ... ok
+test da_luong_ket_qua_trung_tham_chieu ... ok
+test toc_do_va_cung_goi_nho ... ok
+test lap_nhieu_lan_nhieu_co_lech_0 ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+
+     Running tests\kiem_xem_2_1_v2.rs (target\thu\build\xuong-ve/39530081d0bbf988\out\kiem_xem_2_1_v2-39530081d0bbf988.exe)
+
+running 7 tests
+test hai_ung_dung_song_lau_xen_ke_qua_ve_ngoai_chung ... ignored, hạn chế đã biết: ve_ngoai chung dọn lưới của ứng dụng sống lâu khi ứng dụng khác vẽ xen (chạy: --ignored)
+test thay_toan_bo_luoi_trong_mot_khung ... ok
+test panic_sau_khi_tai_luoi_roi_van_ve_duoc ... ok
+test thay_ca_anh_va_luoi_khong_ro_anh ... ok
+test goi_long_xong_roi_ve_tiep_cung_luong ... ok
+test giu_luoi_ngoai_canh ... ok
+test nhieu_ung_dung_tam_va_thay_lien_tuc_khong_phinh ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.85s
+
+     Running tests\kiem_xem_2_1_v3.rs (target\thu\build\xuong-ve/d74d0648bc442921\out\kiem_xem_2_1_v3-d74d0648bc442921.exe)
+
+running 3 tests
+test hai_luong_moi_luong_mot_ung_dung_xen_ke_deu_dung ... ok
+test vuot_so_kho_toi_da_ung_dung_bi_bo_nhan_err_hoac_dung_khong_bao_gio_sai_im_lang ... ok
+test xen_ke_a_b_a_va_nhieu_ung_dung_song_lau_khong_bao_gio_ra_anh_sai ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+
+     Running tests\kiem_xem_2_3.rs (target\thu\build\xuong-ve/4a5d38897c36ac99\out\kiem_xem_2_3-4a5d38897c36ac99.exe)
+
+running 5 tests
+test anh_xau_tra_err_khong_panic ... ok
+test cuc_tri_va_khong_luy_thua_2 ... ok
+test moi_muc_bang_trung_binh_khoi_dung_sai_1 ... ok
+test tren_gpu_moi_muc_khop_cpu ... ok
+test tat_dinh_va_do_toc_do_4096 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
+
+     Running tests\kiem_xem_3_2.rs (target\thu\build\xuong-ve/0b3a1135c3ad76a1\out\kiem_xem_3_2-0b3a1135c3ad76a1.exe)
+
+running 4 tests
+test ca_hong ... ok
+test bat_bien ... ok
+test so_blender ... ok
+test cau_tru_xuyen ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\kiem_xem_3_3.rs (target\thu\build\xuong-ve/65053b3a8be6a9dc\out\kiem_xem_3_3-65053b3a8be6a9dc.exe)
+
+running 4 tests
+test id_la_va_anh_nap_muon ... ok
+test anh_mau_dung_khong_gian_mau_va_nhan_voi_mau_goc ... ok
+test anh_phap_phang_khong_doi_anh_uv_suy_bien_khong_nan_anh_le_cuc_doan ... ok
+test thong_so_xau_ra_nhu_thong_so_sach_va_cuc_tri_khong_panic ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
+
+     Running tests\kiem_xem_4_1.rs (target\thu\build\xuong-ve/5b0e8e33278ccac3\out\kiem_xem_4_1-5b0e8e33278ccac3.exe)
+
+running 4 tests
+test dong_goi_den_hong_khong_chiem_cho_va_gioi_han_8 ... ok
+test cpu_tong_mau_khop_tham_chieu_f64_va_hang_so_duoc_khoa ... ok
+test xam_18_ra_118_qua_nhieu_duong_vao_o_phoi_sang_mac_dinh ... ok
+test den_xau_khong_cho_anh_xau_va_den_nhieu_hon_8_bi_bo ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+
+     Running tests\kiem_xem_4_2.rs (target\thu\build\xuong-ve/ae9a3c5db83be956\out\kiem_xem_4_2-ae9a3c5db83be956.exe)
+
+running 4 tests
+test khung_bong_ca_bien_va_on_dinh_duoi_mot_texel ... ok
+test hop_hong_vat_an_khong_vat_khong_panic_va_nhieu_khung_on_dinh ... ok
+test huong_bong_dung_theo_huong_den_va_cac_luat_chon_den ... ok
+test chi_phi_luot_bong_voi_cau_nhieu_tam_giac ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+
+     Running tests\kiem_xem_4_3.rs (target\thu\build\xuong-ve/fc0645b6fe93b459\out\kiem_xem_4_3-fc0645b6fe93b459.exe)
+
+running 3 tests
+test khung_tiep_xuc_on_dinh_va_ca_bien ... ok
+test nen_dai_mau_qua_aces_srgb_khong_vat_va_so_xau ... ok
+test san_tat_bat_hop_hong_va_bong_tiep_xuc_theo_do_cao ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+
+     Running tests\kiem_xem_5_1.rs (target\thu\build\xuong-ve/aac4bf44c5f76bf5\out\kiem_xem_5_1-aac4bf44c5f76bf5.exe)
+
+running 6 tests
+test mat_do_on_dinh_nghiem_ngat ... ignored
+test chon_ong_qua_ma_anh_soi ... ok
+test bat_bong_do_khong_hong_soi ... ok
+test dau_vao_xau_khong_panic_khong_tran_man ... ok
+test soi_manh_khong_bien_mat_o_do_phan_giai_thap ... ok
+test toc_soi_100k_du_60_khung_giay_moi_khoang_cach ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.77s
+
+     Running tests\kiem_xem_5_1_ma.rs (target\thu\build\xuong-ve/b072cd4095d13951\out\kiem_xem_5_1_ma-b072cd4095d13951.exe)
+
+running 6 tests
+test giai_ma_uv_y_dung_moi_ma_va_moi_diem ... ok
+test do_on_dinh_ma_khi_goc_soi_dich_chuyen ... ok
+test luoi_that_giai_ma_dung_va_ma_phan_bo_deu ... ok
+test ma_dinh_danh_giu_nguyen_khi_soi_doi_con_ma_mac_dinh_doi ... ok
+test kho_anh_tu_choi_anh_soi_khong_doi_trang_thai_va_nhan_id_ke_ben ... ok
+test nhap_nhay_khi_toc_doi_1_mm_ma_cap_san_so_voi_mac_dinh ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
+
+     Running tests\kiem_xem_5_1_nhap_nhay.rs (target\thu\build\xuong-ve/44f258297b8176d2\out\kiem_xem_5_1_nhap_nhay-44f258297b8176d2.exe)
+
+running 1 test
+test bam_ngau_nhien_khong_nhap_nhay_khi_dung_yen_va_khi_nhich_nhe ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s
+
+     Running tests\kiem_xem_5_2.rs (target\thu\build\xuong-ve/a99e8626d79ade9d\out\kiem_xem_5_2-a99e8626d79ade9d.exe)
+
+running 3 tests
+test khong_phu_thuoc_thu_tu_ve_va_vat_duc_che_toc ... ok
+test cat_alpha_dung_ti_le_va_cac_ca_alpha_cuc_doan ... ok
+test thong_so_xau_ra_nhu_so_sach_va_khong_uv_khong_panic ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+
+     Running tests\kiem_xem_5_3.rs (target\thu\build\xuong-ve/f5c3dc304f8979be\out\kiem_xem_5_3-f5c3dc304f8979be.exe)
+
+running 2 tests
+test don_vi_anh_sang_hai_mat_doi_xung_va_bong_mo_don_dieu ... ok
+test thong_so_xau_anh_mau_dung_khong_gian_va_id_la ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+
+     Running tests\kiem_xem_5_4.rs (target\thu\build\xuong-ve/6433371e778897c6\out\kiem_xem_5_4-6433371e778897c6.exe)
+
+running 3 tests
+test anh_mong_do_thi_mong_do_va_ve_sau_vat_duc_khong_doi_theo_thu_tu ... ok
+test doi_mong_don_dieu_theo_do_sau_doi_xung_va_chiet_suat ... ok
+test thong_so_xau_ra_nhu_so_sach ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s
+
+     Running tests\kiem_xem_6_1.rs (target\thu\build\xuong-ve/14a2d5026cd701ab\out\kiem_xem_6_1-14a2d5026cd701ab.exe)
+
+running 5 tests
+test k5_ca_hong_khong_panic ... ok
+test k1_giua_k2_khu_hoi_goc ... ok
+test k3_sau_lung_va_cat_mat_phang ... ok
+test k4_tia_tam_giac ... ok
+test k3_chon_doan ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+     Running tests\kiem_xem_6_2.rs (target\thu\build\xuong-ve/aa77d1bea66bc09a\out\kiem_xem_6_2-aa77d1bea66bc09a.exe)
+
+running 7 tests
+test quat_delta_chuan_hoa_khi_he_lech ... ignored, lỗi nhẹ đã ghi biên bản: quat delta không chuẩn hoá khi he chưa chuẩn hoá (chạy: --ignored)
+test quaternion_chua_chuan_hoa_va_nan ... ok
+test qua_180_do_va_nhieu_vong_khong_nhay ... ok
+test keo_90_do_ngau_nhien_nhieu_huong ... ok
+test ca_xau_khong_panic_va_huu_han ... ok
+test keo_90_tu_nua_truoc_theo_buoc_va_cos ... ok
+test anh_tat_dinh_va_so_anh_chuan ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+     Running tests\kiem_xem_6_2_v2.rs (target\thu\build\xuong-ve/6a17abf75eda2363\out\kiem_xem_6_2_v2-6a17abf75eda2363.exe)
+
+running 3 tests
+test he_nan_khong_va_vo_cuc_khong_panic_khong_nan ... ok
+test he_chua_chuan_hoa_van_ra_quaternion_don_vi_va_goc_dung ... ok
+test vong_sat_canh_keo_voi_buoc_tho_va_min ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests\kiem_xem_7_1.rs (target\thu\build\xuong-ve/ab5849e6a787e7ca\out\kiem_xem_7_1-ab5849e6a787e7ca.exe)
+
+running 3 tests
+test nhan_duoi_va_ghi_png_thuan ... ok
+test co_bien_va_xau ... ok
+test bon_k_dung_co_trung_ve_ngoai_va_thoi_gian ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.58s
+
+     Running tests\kiem_xem_7_2.rs (target\thu\build\xuong-ve/c744f2f133514d45\out\kiem_xem_7_2-c744f2f133514d45.exe)
+
+running 6 tests
+test plugin_toml_va_doi_so_khop_nhau ... ok
+test xem_7_3_khong_ffmpeg_bao_loi_ro_va_giu_day_anh ... ok
+test xem_7_3_bo_doc_ffprobe_bang_tep_cmd_gia ... ok
+test tham_so_xau ... ok
+test file_trung_ten_le_loi_giua_day_va_thu_muc_khong_lien_quan ... ok
+test hai_giay_30_fps_dung_60_file_trung_anh_don ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+     Running tests\kiem_xem_7_3.rs (target\thu\build\xuong-ve/0d65591db082c98b\out\kiem_xem_7_3-0d65591db082c98b.exe)
+
+running 8 tests
+test suy_ffprobe_tu_thu_muc_cua_ffmpeg ... ok
+test day_anh_thung_co_bao_hay_cat_cut ... ok
+test ffmpeg_thieu_hoac_hong_loi_ro_day_anh_con ... ok
+test kich_thuoc_le_duoc_dem_chan_va_khong_mat_khung ... ok
+test duong_dan_co_dau_va_khoang_trang_va_dich_khong_ton_tai ... ok
+test tep_dich_co_san_khong_bi_ghi_de ... ok
+test sau_muoi_anh_ra_mp4_dung_khung_fps_kich_thuoc ... ok
+test fps_la_khong_panic_khong_dung_gia ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running tests\kiem_xem_8_1.rs (target\thu\build\xuong-ve/92fe647ca485a70d\out\kiem_xem_8_1-92fe647ca485a70d.exe)
+
+running 4 tests
+test dong_tom_tat_du_4_so_va_doc_lai ... ok
+test sai_lech_tuong_doi_bien ... ok
+test hai_lan_chay_that_lech_toi_da_10_phan_tram ... ok
+test thong_ke_bien_va_da_luong_bao_gan_da ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\kiem_xem_8_3.rs (target\thu\build\xuong-ve/cdb2f163801cef27\out\kiem_xem_8_3-cdb2f163801cef27.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\kiem_xem_8_4.rs (target\thu\build\xuong-ve/9b36bf766e79c24d\out\kiem_xem_8_4-9b36bf766e79c24d.exe)
+
+running 3 tests
+test doan_doi_thuan_khop_vet_can ... ok
+test byte_theo_tinh_huong ... ok
+test ket_qua_ve_trung_ghi_toan_bo ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.85s
+
+     Running tests\moi_truong.rs (target\thu\build\xuong-ve/90de1e5f91637fac\out\moi_truong-90de1e5f91637fac.exe)
+
+running 4 tests
+test canh_chi_moi_truong_di_kieu_moi ... ok
+test chi_canh_dat_moi_truong_moi_bat ... ok
+test do_roi_duong_trung_binh_1_sang_phia_den ... ok
+test sh9_khop_anh_hdr ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\nen.rs (target\thu\build\xuong-ve/9afa4ec390ad605c\out\nen-9afa4ec390ad605c.exe)
+
+running 3 tests
+test hang_nen_va_khung_tiep_xuc ... ok
+test nen_qua_tong_aces_srgb_va_tat_san_khong_con_diem_san ... ok
+test bong_tiep_xuc_va_anh_nen_tat_dinh ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+
+     Running tests\ngoai_man.rs (target\thu\build\xuong-ve/dd81882404ee2048\out\ngoai_man-dd81882404ee2048.exe)
+
+running 6 tests
+test kho_anh_qua_bove_va_ve_ngoai_cung_luong ... ok
+test nhieu_khung_cung_ung_dung_giu_kho_luoi ... ok
+test ung_dung_tam_khong_ro_va_kho_bi_chan ... ok
+test hai_lan_ve_canh_gia_trung_tung_byte ... ok
+test toc_do_ve_ngoai ... ok
+test hai_ung_dung_xen_ke_giu_kho_rieng ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+     Running tests\quay.rs (target\thu\build\xuong-ve/bb0b1b79e3cc469e\out\quay-bb0b1b79e3cc469e.exe)
+
+running 7 tests
+test dt_cong_don_dung_tung_bit_moc_giay ... ok
+test phan_tich_ten_va_so_khung ... ok
+test plugin_ffmpeg_khai_dung_mau_ten_anh ... ok
+test co_anh_sai_khong_tao_thu_muc ... ok
+test co_anh_cu_trung_ten_thi_bao_loi_khong_ghi_de ... ok
+test quay_60_anh_trung_chup_don_va_ghep_video ... ok
+test do_luong_ghi_phu_so_voi_ghi_ngay ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.14s
+
+     Running tests\quay_thung.rs (target\thu\build\xuong-ve/64f6858a879d8b19\out\quay_thung-64f6858a879d8b19.exe)
+
+running 1 test
+test day_anh_thung_bi_tu_choi ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\tat_dinh.rs (target\thu\build\xuong-ve/aa092090e9ec1504\out\tat_dinh-aa092090e9ec1504.exe)
+
+running 8 tests
+test co_bat_tat ... ok
+test doc_du_bo_chup_tat_dinh ... ok
+test giay_goc_co ... ok
+test dt_hai_dang ... ok
+test khong_dat_bien_nao_la_mac_dinh ... ok
+test khung_cuoi_theo_so_khung_khong_can_dt ... ok
+test sai_cu_phap_thi_canh_bao_va_bo_qua ... ok
+test thoat_sau_giay_hoac_khung ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\tiep_tuyen.rs (target\thu\build\xuong-ve/339adda90ffc1149\out\tiep_tuyen-339adda90ffc1149.exe)
+
+running 4 tests
+test ca_hong_khong_panic ... ok
+test tam_phang_dau_tay ... ok
+test cau_uv_vuong_goc_va_dung_huong ... ok
+test toc_do_100k_dinh ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\tiep_tuyen_blender.rs (target\thu\build\xuong-ve/1bb7590135c9a7d8\out\tiep_tuyen_blender-1bb7590135c9a7d8.exe)
+
+running 1 test
+test so_voi_blender_mikktspace ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\tim_ffmpeg_goc.rs (target\thu\build\xuong-ve/315a54ae84ba7698\out\tim_ffmpeg_goc-315a54ae84ba7698.exe)
+
+running 3 tests
+test goc_that_tim_ra_khi_khong_dat_bien ... ok
+test goc_thu_tu_bien_roi_exe_roi_manifest ... ok
+test chon_thu_muc_con_dau_theo_ten_co_du_file ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\ve_canh_gpu.rs (target\thu\build\xuong-ve/df1f74e4447fe7a1\out\ve_canh_gpu-df1f74e4447fe7a1.exe)
+
+running 1 test
+test ve_canh_gia_ngoai_man_hinh ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.75s
+
+     Running tests\vl_da.rs (target\thu\build\xuong-ve/8c07be5d529786db\out\vl_da-8c07be5d529786db.exe)
+
+running 3 tests
+test bang_cpu_khop_tinh_truc_tiep ... ok
+test anh_mau_anh_phap_va_anh_thieu ... ok
+test cau_da_den_ben_tat_dinh_vung_chuyen_va_tat_tan_xa ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s
+
+     Running tests\vl_mat.rs (target\thu\build\xuong-ve/927a14c46c4127dd\out\vl_mat-927a14c46c4127dd.exe)
+
+running 3 tests
+test mat_thieu_anh_khong_panic ... ok
+test mat_mong_doi_theo_goc_nhin ... ok
+test mat_tat_dinh_va_ghi_anh ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+     Running tests\vl_toc.rs (target\thu\build\xuong-ve/6d5a953480c19cb0\out\vl_toc-6d5a953480c19cb0.exe)
+
+running 3 tests
+test toc_the_thieu_anh_khong_panic ... ok
+test toc_the_tat_dinh_va_ghi_anh ... ok
+test toc_the_xoay_360_khong_nhap_nhay ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+
+     Running tests\vl_toc_soi.rs (target\thu\build\xuong-ve/4d910f4a20425b92\out\vl_toc_soi-4d910f4a20425b92.exe)
+
+running 3 tests
+test soi_hai_vet_sang_doi_theo_lech_bong ... ok
+test soi_manh_hon_diem_anh_van_thay_va_thu_tu_khong_doi_anh ... ok
+test soi_100k_chay_tren_60_khung_giay_va_ghi_anh ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
+
+     Running tests\vl_vai.rs (target\thu\build\xuong-ve/98db9606f403e96b\out\vl_vai-98db9606f403e96b.exe)
+
+running 3 tests
+test vai_mat_trong_khong_den ... ok
+test vai_thieu_anh_khong_panic ... ok
+test vai_tat_dinh_va_ghi_anh ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.75s
+
+   Doc-tests xuong_ve
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

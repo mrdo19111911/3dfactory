@@ -1,0 +1,388 @@
+# Cổng miền MẶT (MAT-99.1). Chạy: `cargo run -p xuong-kiem --offline -- cong --mien mat` (cwd = xuong/).
+# Định dạng: crates/xuong-kiem/src/doc_toml.rs. Mỗi mục MAT-* trong ke_hoach/04_mat.md (bảng mục 5) có đúng 1 cổng
+# (id = ID mục; 44 mục).
+#
+# Ghi chú cách viết:
+# - Lệnh cargo: --offline, chỉ `-p <crate MAT>`, không --workspace. Bản debug, trừ mục đo tốc độ (7.1, 7.2, 9.2) và
+#   MAT-10.1 dùng --release. Mỗi cổng chạy test của tác giả (tests/ + lọc --lib theo module của mục). Test #[ignore]
+#   không chạy ở cổng.
+# - Cổng chạy NGUYÊN test hiện có, không nới ngưỡng: mục đang đỏ (5.2 ghi tồn đỉnh 0,338 mm, 5.7 ham_xuyen_that,
+#   6.1 Smile L/R, 6.3 phoi_that) sẽ TRƯỢT đúng thực trạng; crate đang được tác giả sửa mà không biên dịch cũng TRƯỢT.
+# - MAT-10.1 chạy example do_mat (khung chấm tổng kiểm): thoát 0 đạt hết, 1 có ý trượt, 2 còn ý chưa chạy (cờ tắt).
+# - MAT-0.0 dùng python (cwd = D:\single-person-v4 qua thu_muc = ".."). MAT-0.3 không chạy sinh_mat.py vì nó GHI ĐÈ golden.
+# - Mọi cổng chạy test thật có env XUONG_VANG_BAT_BUOC=1: thiếu golden thì test TRƯỢT chứ không bỏ qua xanh.
+# - Chỉ chạy được trên Windows (cmd /C).
+[[cong]]
+id = "MAT-0.0"
+mo_ta = 'pytest bo_xuong/tests/test_arkit.py (7 ca lái ngay 37 núm bằng Python); cwd = D:\single-person-v4'
+lenh = ['cmd', '/C', 'set PYTHONIOENCODING=utf-8&& set OPENBLAS_NUM_THREADS=1&& set PYTHONPATH=%CD%&& set SP4_GOC=%CD%&& python -m pytest -q -p no:cacheprovider bo_xuong/tests/test_arkit.py']
+doc = "ma_thoat"
+qua_gio_giay = 600
+thu_muc = ".."
+
+[[cong]]
+id = "MAT-0.1"
+mo_ta = 'interface kieu + gia của xuong-mat: toàn bộ test lib (52 tên ARKit, tron trên đầu giả)'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat --offline --lib']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-0.2"
+mo_ta = 'khung 8 crate MAT biên dịch + test lib từng crate (không --workspace); trượt nếu crate nào đang không biên dịch'
+tang = "cham"  # KIEM-4.2: đo 61.2 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 68-64%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat --offline --lib && cargo test -p xuong-mat-hinh --offline --lib && cargo test -p xuong-mat-xuong --offline --lib && cargo test -p xuong-mat-vung --offline --lib && cargo test -p xuong-mat-khop --offline --lib && cargo test -p xuong-mat-tach --offline --lib && cargo test -p xuong-mat-song --offline --lib && cargo test -p xuong-mat-nep --offline --lib']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 3600
+
+[[cong]]
+id = "MAT-0.3"
+mo_ta = 'golden vang_mat.npz đọc được + 370 lưới khớp công thức (test vang_mat); sinh lại bằng sinh_mat.py ghi đè golden nên KHÔNG chạy ở cổng'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat --offline --test vang_mat']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-1.1"
+mo_ta = 'bảng 52 núm + đối xứng + đặc tả'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat --offline --lib -- bang_arkit nut']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-1.2"
+mo_ta = 'công thức lái ngay + áp: 37 núm × 5 dáng lệch golden < 1e-6 m'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat --offline --test vang_mat && cargo test -p xuong-mat --offline --lib -- cong_thuc ap']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-1.3"
+mo_ta = 'báo cáo khả năng 37/8/7 trên dữ liệu thật'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat --offline --test kha_nang_that && cargo test -p xuong-mat --offline --lib -- kha_nang']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-1.4"
+mo_ta = 'cặp đỉnh gương + đo đối xứng: lưới nghỉ thật >= 98 % cặp < 0,5 mm'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat --offline --test doi_xung_that && cargo test -p xuong-mat --offline --lib -- doi_xung']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-1.5"
+mo_ta = 'bảng ngưỡng biên độ 52 núm + combo 20'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat --offline --lib -- bien_do']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-2.1"
+mo_ta = 'trắc địa + mặt nạ Gauss'
+tang = "cham"  # KIEM-4.2: đo 10.4 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 90-90%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-hinh --offline --lib -- trac_dia']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-2.2"
+mo_ta = 'khung đỉnh'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-hinh --offline --lib -- khung_dinh']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-2.3"
+mo_ta = 'toán tử trượt / phồng / xoay (+ phép mềm)'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-hinh --offline --lib -- truot phong xoay phep_mem mem']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-2.4"
+mo_ta = 'ràng buộc khép'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-hinh --offline --lib -- khep']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-2.5"
+mo_ta = 'chuyển dáng L3'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-hinh --offline --lib -- chuyen_dang']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-3.1"
+mo_ta = 'tách lưới riêng (giả + thật + theo vật liệu)'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-tach --offline --test tach_that --test tach_vat_lieu && cargo test -p xuong-mat-tach --offline --lib -- tach']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-3.2"
+mo_ta = 'lọc đỉnh lạc nhóm'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-tach --offline --test loc_gia --test loc_that && cargo test -p xuong-mat-tach --offline --lib -- loc']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-3.3"
+mo_ta = 'xương riêng mắt/răng/lưỡi'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-tach --offline --test xuong_phu_gia --test xuong_phu_that && cargo test -p xuong-mat-tach --offline --lib -- xuong_phu']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-4.1"
+mo_ta = '83 xương rigify, cha nhóm cằm/hàm = jaw (MỞ LẠI 2026-12-11)'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-xuong --offline --test rigify_that && cargo test -p xuong-mat-xuong --offline --lib -- rigify cay']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-4.2"
+mo_ta = 'đường trên bề mặt: 16 đường, trên da < 0,1 mm'
+tang = "cham"  # KIEM-4.2: đo 47.1 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 82-63%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-xuong --offline --test duong_that && cargo test -p xuong-mat-xuong --offline --lib -- duong bang_duong']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-4.3"
+mo_ta = 'rải lớp xương mới: 150–200 xương, đều ±15 %'
+tang = "cham"  # KIEM-4.2: đo 44.5 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 51-71%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-xuong --offline --test lop_that && cargo test -p xuong-mat-xuong --offline --lib -- lop rai']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-4.4"
+mo_ta = 'trọng số + cắt 8 ảnh hưởng + mặt nạ vùng mặt'
+tang = "cham"  # KIEM-4.2: đo 76.4 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 94-93%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-xuong --offline --test trong_so_that --test doi_xung_that && cargo test -p xuong-mat-xuong --offline --lib -- trong_so mat_na cat']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-5.1"
+mo_ta = 'vùng mày: biên độ, đối xứng, rò (chung vung_that với 5.4, 5.5)'
+tang = "cham"  # KIEM-4.2: đo 44.7 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 63-77%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-vung --offline --test vung_that && cargo test -p xuong-mat-vung --offline --lib -- may']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-5.2"
+mo_ta = 'vùng mí: khe blink, xuyên THÊM > 0,1 mm, nhãn cầu. Biên bản vòng 3 ĐẠT; 3 test ngoài lời (khe_nham_theo_nhin, mi_khong_xuyen_w_nho, mi_ngau_nhien_co_nghia) #[ignore] nên cổng không chạy'
+tang = "cham"  # KIEM-4.2: đo 394.2 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 58-100%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-vung --offline --test mat_that --test mi_xuyen_that && cargo test -p xuong-mat-vung --offline --lib -- mi']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-5.3"
+mo_ta = 'vùng nhãn cầu: góc 25/30/35 ± 0,5°, mí theo nhìn xuống >= 40 % (mat_that)'
+tang = "cham"  # KIEM-4.2: đo 245.6 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 100-88%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-vung --offline --test mat_that && cargo test -p xuong-mat-vung --offline --lib -- nhan_cau']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-5.4"
+mo_ta = 'vùng mũi: noseSneer >= 2,5 mm, đối xứng'
+tang = "cham"  # KIEM-4.2: đo 45.3 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 69-79%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-vung --offline --test vung_that && cargo test -p xuong-mat-vung --offline --lib -- mui']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-5.5"
+mo_ta = 'vùng má: cheekPuff phồng đúng chiều >= 5 mm'
+tang = "cham"  # KIEM-4.2: đo 46 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 85-79%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-vung --offline --test vung_that && cargo test -p xuong-mat-vung --offline --lib -- ma']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-5.6"
+mo_ta = 'vùng môi: 15 núm, 0 xuyên THÊM > 0,1 mm, khe Press <= 0,3 / Close <= 0,5 mm'
+tang = "cham"  # KIEM-4.2: đo 233.9 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 76-76%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-vung --offline --test moi_that && cargo test -p xuong-mat-vung --offline --lib -- moi']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-5.7"
+mo_ta = 'vùng hàm: khe 22–30 mm, tâm quay, jaw* + tiếp xúc hàm–môi (ham_xuyen_that). Ghi chú lịch sử: 2026-12-12 từng bỏ theo lời người dùng, sau đó làm lại; đợt 20 (2026-12-13) đạt lại, ham_xuyen_that xanh'
+tang = "cham"  # KIEM-4.2: đo 492.7 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 72-90%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-vung --offline --test ham_that --test ham_moi_that --test ham_gian_that && cargo test -p xuong-mat-vung --offline --lib -- ham']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-5.8"
+mo_ta = 'vùng lưỡi: tongueOut >= 15 mm, không xuyên răng'
+tang = "cham"  # KIEM-4.2: đo 24.2 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 93-75%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-vung --offline --test luoi_that && cargo test -p xuong-mat-vung --offline --lib -- luoi']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-6.1"
+mo_ta = 'khớp bảng lái theo L3, 24 núm (khop_l3_that: max da <= 3 mm, RMS <= 1,0 mm; biên bản vòng 4 ĐẠT 24/24). 2026-12-14: lệnh cổng thiếu --release (debug 36 s, release ~1,5 s); thêm --release, ngưỡng 10 s không đổi'
+# KIEM-4.2: tầng nhanh: đo 8.2 s (dat); 3 lần, trung vị; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 2-14%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-khop --offline --release --test khop_l3_that && cargo test -p xuong-mat-khop --offline --release --lib -- khop']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-6.2"
+mo_ta = 'hình sửa từ phần dư: RMS <= 0,2 mm, max <= 0,8 mm'
+tang = "cham"  # KIEM-4.2: đo 125.9 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 94-68%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-khop --offline --test sua_that && cargo test -p xuong-mat-khop --offline --lib -- sua']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-6.3"
+mo_ta = 'hình sửa phối hợp combo 20 (phoi_that: 0 cặp xuyên thêm > 0,1 mm, giãn cạnh <= 2x không há / <= 5x có jawOpen; biên bản vòng 6 ĐẠT, combo 0 và 18 nay 0 cặp)'
+tang = "cham"  # KIEM-4.2: đo 614.3 s (dat) >= 10 s; đo sạch 2026-12-14d (0-0 tiến trình cargo/rustc, CPU nền 12-7%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-khop --offline --release --test phoi_that && cargo test -p xuong-mat-khop --offline --release --lib -- phoi']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 3600
+
+[[cong]]
+id = "MAT-7.1"
+mo_ta = 'trộn toàn mặt: <= 1,5 ms/khung (release): rig cỡ chuẩn + mặt thật'
+tang = "cham"  # KIEM-4.2: đo 47.9 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 68-66%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat --offline --release --test tron_toc_do && cargo test -p xuong-mat-khop --offline --release --test tron_that']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 3600
+
+[[cong]]
+id = "MAT-7.2"
+mo_ta = 'nướng mức game: sàn biên độ 52 núm, nướng <= 300 ms, game vs phim <= 0,05 mm'
+tang = "cham"  # KIEM-4.2: đo 54.3 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 65-83%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-khop --offline --release --test nuong_that && cargo test -p xuong-mat --offline --lib -- nuong']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 3600
+
+[[cong]]
+id = "MAT-7.3"
+mo_ta = 'luật chặn B1 (môi–cằm lệch <= 0,05 mm khi cúi/ngửa/nghiêng/xoay)'
+tang = "cham"  # KIEM-4.2: đo 36.3 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 73-88%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-xuong --offline --test b1 && cargo test -p xuong-mat-xuong --offline --lib -- b1']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-7.4"
+mo_ta = 'bảng ARKit → 18 preset VRM 1.0'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat --offline --test vrm_preset && cargo test -p xuong-mat --offline --lib -- vrm_preset']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-8.1"
+mo_ta = 'nhìn theo + liếc nhỏ'
+tang = "cham"  # KIEM-4.2: đo 37 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 86-82%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-song --offline --test nhin_theo_that && cargo test -p xuong-mat-song --offline --lib -- nhin_theo liec']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-8.2"
+mo_ta = 'chớp tự động: seed cố định, chu kỳ 4 ± 0,5 s'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-song --offline --lib -- chop']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-8.3"
+mo_ta = 'âm vị → viseme → núm: khe PP <= 0,5 mm, không lật hơn jawOpen riêng'
+tang = "cham"  # KIEM-4.2: đo 216.9 s (dat) >= 10 s; đo sạch 2026-12-13 (0-0 tiến trình cargo/rustc, CPU nền 88-51%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-song --offline --test viseme_that && cargo test -p xuong-mat-song --offline --lib -- am_vi viseme']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-8.4"
+mo_ta = 'đồng phát âm: 40 ms >= 70 % đỉnh, đạo hàm <= 25 /s, <= 5 ms/phút thoại'
+tang = "cham"  # KIEM-4.2: đo 233.3 s (dat) >= 10 s; đo sạch 2026-12-13 (0-2 tiến trình cargo/rustc, CPU nền 33-96%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-song --offline --test dong_phat_that && cargo test -p xuong-mat-song --offline --lib -- dong_phat']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-9.1"
+mo_ta = 'vùng nếp + trọng số theo núm'
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-nep --offline --lib -- vung_nep trong_so_nep']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 1800
+
+[[cong]]
+id = "MAT-9.2"
+mo_ta = 'độ nén cạnh: p95 <= 0,3 ms, lưới nén 20 % → 1,0'
+tang = "cham"  # KIEM-4.2: đo 18.1 s (dat) >= 10 s; đo sạch 2026-12-13 (2-2 tiến trình cargo/rustc, CPU nền 100-58%)
+lenh = ['cmd', '/C', 'cargo test -p xuong-mat-nep --offline --release --test nen_canh_that && cargo test -p xuong-mat-nep --offline --release --lib -- nen_canh']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 3600
+
+[[cong]]
+id = "MAT-10.1"
+mo_ta = 'TỔNG KIỂM do_mat (release, --chay-test): bảng 52 núm + tốc độ + test thật. Nhóm ham và phoi_hop TẮT mặc định (chờ tầng hàm / MAT-6.3): khi xong thêm --bat ham,phoi_hop vào lệnh. Thoát 2 = còn ý chưa chạy (không phải đạt). Ghi chú lịch sử: 2026-12-12 từng bỏ theo lời người dùng, sau đó làm lại; đợt 20 (2026-12-13) đạt lại, thoát 0 (28 đạt / 0 trượt)'
+tang = "cham"  # KIEM-4.2: đo 818.9 s (dat) >= 10 s; đo sạch 2026-12-14b (0-0 tiến trình cargo/rustc, CPU nền 3-8%)
+lenh = ['cargo', 'run', '-q', '-p', 'xuong-mat', '--offline', '--release', '--example', 'do_mat', '--', '--chay-test', '--bat', 'ham,phoi_hop']
+doc = "ma_thoat"
+env = { XUONG_VANG_BAT_BUOC = "1" }
+qua_gio_giay = 7200
+
+[[cong]]
+id = "MAT-99.1"
+mo_ta = 'file cổng mat.toml đọc được, lọc --mien mat chạy (1 cổng nhẹ MAT-7.4)'
+lenh = ['cargo', 'run', '-q', '-p', 'xuong-kiem', '--offline', '--', 'cong', '--mien', 'mat', '--muc', 'MAT-7.4']
+doc = "ma_thoat"
+qua_gio_giay = 900

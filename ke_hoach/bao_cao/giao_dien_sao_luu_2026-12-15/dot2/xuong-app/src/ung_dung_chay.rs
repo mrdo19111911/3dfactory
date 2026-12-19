@@ -1,0 +1,128 @@
+//! Khởi chạy app từ dòng lệnh: đọc đối số, chọn tầng (thật / giả), bật tự lưu, mở cửa sổ (`xuong_ve::chay`).
+//! `main.rs` chỉ gọi các hàm ở đây.
+use crate::kieu::LoiApp;
+use crate::tu_luu::{TuLuu, CHU_KY};
+use crate::ung_dung::UngDungXuong;
+use std::path::{Path, PathBuf};
+
+/// Đối số dòng lệnh: `xuong-app [--gia] [--mo <tệp.xuong.json>] [--thu-vien <thư mục>] [--nguon <tệp.npz>]`.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct DoiSo {
+    /// In cách dùng rồi thoát.
+    pub tro_giup: bool,
+    /// Dùng tầng giả (`gia::bo_tang_gia`) thay tầng thật.
+    pub gia: bool,
+    /// Tệp dự án mở lúc đầu.
+    pub du_an: Option<PathBuf>,
+    /// Tệp GLB để xem (GD-7.2).
+    pub glb: Option<PathBuf>,
+    /// Thư mục thư viện mẫu (vắng → biến `XUONG_THU_VIEN`, vắng nữa → bỏ qua).
+    pub thu_vien: Option<PathBuf>,
+    /// Tệp nguồn NGUON (npz newcharmorph) cho tầng thân thật (GD-7.1); vắng → nguồn giả của lõi.
+    pub nguon: Option<PathBuf>,
+    /// Đối số sai (vd tệp .glb/.vrm trần): `main` in ra và thoát mã 2.
+    pub loi: Option<String>,
+}
+
+pub const CACH_DUNG: &str = "Cách dùng: xuong-app [--gia] [--mo <tệp.xuong.json>] [--thu-vien <thư mục>] [--nguon <tệp.npz>]\n  --gia       dùng tầng giả (không cần dữ liệu thật)\n  --mo        mở tệp dự án .xuong.json lúc đầu\n  --thu-vien  thư mục thư viện mẫu (không có thì dùng biến XUONG_THU_VIEN)\n  --nguon     tệp nguồn .npz cho thân thật\n  App chưa mở được tệp .glb (dùng xuong-xem để xem GLB); mở dự án bằng --mo.";
+
+/// Đọc đối số (không gồm tên chương trình). Đối số lạ bắt đầu bằng `-` bị bỏ qua.
+pub fn doi_so(ds: &[String]) -> DoiSo {
+    let mut d = DoiSo::default();
+    let mut it = ds.iter();
+    while let Some(a) = it.next() {
+        match a.as_str() {
+            "-h" | "--help" => d.tro_giup = true,
+            "--gia" => d.gia = true,
+            "--mo" => d.du_an = it.next().map(PathBuf::from),
+            "--thu-vien" => d.thu_vien = it.next().map(PathBuf::from),
+            "--nguon" => d.nguon = it.next().map(PathBuf::from),
+            s if s.starts_with('-') => eprintln!("xuong-app: bỏ qua đối số lạ {s}"),
+            s => {
+                let thap = s.to_ascii_lowercase();
+                if thap.ends_with(".glb") || thap.ends_with(".vrm") {
+                    d.loi = Some(format!("app chưa mở được .glb ({s}); dùng xuong-xem"));
+                } else if thap.ends_with(crate::tep::DUOI) {
+                    d.du_an = Some(PathBuf::from(s)); // như --mo
+                } else {
+                    d.glb = Some(PathBuf::from(s));
+                }
+            }
+        }
+    }
+    d
+}
+
+/// Thư mục gốc dữ liệu app: `~/.xuong/` (không biết thư mục nhà → `<tạm>/xuong`).
+pub fn goc_mac_dinh() -> PathBuf {
+    TuLuu::thu_muc_mac_dinh().and_then(|p| p.parent().map(PathBuf::from)).unwrap_or_else(|| std::env::temp_dir().join("xuong"))
+}
+
+/// Tệp log panic: `~/.xuong/xuong.log` (không biết thư mục nhà → thư mục tạm).
+pub fn duong_log() -> PathBuf {
+    let goc = TuLuu::thu_muc_mac_dinh().and_then(|p| p.parent().map(PathBuf::from)).unwrap_or_else(std::env::temp_dir);
+    let _ = std::fs::create_dir_all(&goc);
+    goc.join("xuong.log")
+}
+
+/// Nhân vật mặc định khi mở app không tham số (tính từ thư mục gốc dự án).
+pub const NGUON_MAC_DINH: &str = r"newcharmorph\du_lieu\antonia_e.npz";
+
+/// App nạp nhân vật mặc định `npz`; thiếu tệp hoặc lỗi nạp → vẫn mở (nguồn giả) + lỗi dễ hiểu trên bảng lỗi.
+pub fn app_mac_dinh(npz: &Path) -> UngDungXuong {
+    if npz.is_file() {
+        return UngDungXuong::moi_tu_nguon(npz, None);
+    }
+    let mut u = UngDungXuong::moi(None);
+    let noi_dung = format!("Không thấy nhân vật mặc định Antonia ở {} — bấm Mở… để chọn tệp.", npz.display());
+    u.nhat_ky.ghi(&LoiApp::Tep { duong: npz.display().to_string(), noi_dung });
+    u
+}
+
+/// Dựng app theo đối số (chưa mở cửa sổ) với dữ liệu ở `~/.xuong/` (= `dung_app_tai(d, &goc_mac_dinh())`).
+pub fn dung_app(d: &DoiSo) -> UngDungXuong {
+    dung_app_tai(d, &goc_mac_dinh())
+}
+
+/// Dựng app theo đối số, mọi tệp của app nằm dưới `goc`:
+/// - hook panic ghi `goc/xuong.log` (`loi::cai_hook_panic`; cài một lần/tiến trình, gọi lại chỉ đổi tệp);
+///   nhật ký lỗi (bảng lỗi) cũng ghi nối vào tệp đó; dòng tóm tắt trễ (`DoTre::ghi_log`) mỗi 10 s có mẫu mới;
+/// - tự lưu `goc/tu_luu/` mỗi `CHU_KY`; Ctrl+S khi dự án chưa có tệp → `goc/du_an/`;
+/// - tầng thật/giả, mở dự án nếu có, quét thư viện mẫu nếu có thư mục.
+pub fn dung_app_tai(d: &DoiSo, goc: &Path) -> UngDungXuong {
+    let _ = std::fs::create_dir_all(goc);
+    let log = goc.join("xuong.log");
+    crate::loi::cai_hook_panic(&log);
+    let mut u = match (&d.nguon, d.gia) {
+        (_, true) => UngDungXuong::gia(0),
+        (Some(n), false) => UngDungXuong::moi_tu_nguon(n, d.glb.clone()),
+        (None, false) if d.glb.is_some() => UngDungXuong::moi(d.glb.clone()),
+        (None, false) => app_mac_dinh(&crate::ghep::goc_du_an().join(NGUON_MAC_DINH)),
+    };
+    u.xuat_nen.bat = true; // nút Xuất ghi tệp ở luồng riêng, giao diện không đứng
+    u.hoi_duong = !d.gia; // hộp thoại hệ điều hành chỉ ở app thật (test/`--gia` dùng tên tự sinh)
+    u.toc_song.bat = !d.gia; // tóc đung đưa chỉ ở app thật (test cũ giữ tóc cứng theo Head)
+    u.mat_song.chop = !d.gia; // chớp mắt tự động chỉ ở app thật (test cũ không bị Mat bẩn định kỳ)
+    u.nhat_ky.duong = Some(log.clone());
+    u.log_tre = Some(log);
+    u.thu_muc_du_an = Some(goc.join("du_an"));
+    u.bat_tu_luu(goc.join("tu_luu"), CHU_KY);
+    if let Some(p) = &d.du_an {
+        let _ = u.mo(p); // lỗi đã vào bảng lỗi
+    }
+    let bien = std::env::var_os(crate::ung_dung_thu_vien::BIEN_THU_VIEN);
+    if let Some(goc) = crate::ung_dung_thu_vien::chon_thu_muc(d.thu_vien.as_deref(), bien) {
+        u.nap_thu_vien(&goc);
+    }
+    u
+}
+
+/// Mở cửa sổ với app `u` (phải gọi từ luồng chính; luồng khác → lỗi, không mở cửa sổ).
+pub fn chay_voi(u: UngDungXuong) -> Result<(), LoiApp> {
+    xuong_ve::chay(Box::new(u)).map_err(|e| LoiApp::Tep { duong: "cửa sổ".into(), noi_dung: e })
+}
+
+/// Chạy app với tầng thật, xem `tep` (nếu có).
+pub fn chay(tep: Option<PathBuf>) -> Result<(), LoiApp> {
+    chay_voi(dung_app(&DoiSo { glb: tep, ..Default::default() }))
+}

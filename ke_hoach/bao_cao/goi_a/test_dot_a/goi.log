@@ -1,0 +1,32 @@
+    Finished `thu` profile [optimized] target(s) in 0.28s
+     Running unittests src\lib.rs (target\thu\build\xuong-goi/1d7fe98cc8143b27\out\xuong_goi-1d7fe98cc8143b27.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\kho.rs (target\thu\build\xuong-goi/3162a6691ca9e00d\out\kho-3162a6691ca9e00d.exe)
+
+running 13 tests
+test do_xem_lai_khong_doi ... ignored
+test chi_goi_nhung ... ok
+test ds_xep_theo_thu_tu ... ok
+test ma_hop_le_cac_ca ... ok
+test dau_tep_co_va_gio ... ok
+test tim_goc_bon_nhanh ... ok
+test goi_dia_hong_luc_mo ... ok
+test goi_moi_luc_chay ... ok
+test khong_doi_thi_khong_doc_lai ... ok
+test goi_dia_thay_nhung_va_hien_lai ... ok
+test loi_luc_mo_nhieu_kieu ... ok
+test goi_moi_hong_tu_dau ... ok
+test cho_mot_nhip ... ok
+
+test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests xuong_goi
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

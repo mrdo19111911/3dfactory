@@ -1,0 +1,34 @@
+    Checking hashbrown v0.17.2
+    Checking simd-adler32 v0.3.10
+    Checking windows-sys v0.61.2
+    Checking xuong-va-cham v0.1.0 (D:\single-person-v4\xuong\crates\xuong-va-cham)
+    Checking xuong-phu v0.1.0 (D:\single-person-v4\xuong\crates\xuong-phu)
+    Checking xuong-da v0.1.0 (D:\single-person-v4\xuong\crates\xuong-da)
+    Checking serde_json v1.0.157
+    Checking serde v1.0.230
+    Checking miniz_oxide v0.9.1
+    Checking xuong-lo-xo v0.1.0 (D:\single-person-v4\xuong\crates\xuong-lo-xo)
+    Checking xuong-pbd v0.1.0 (D:\single-person-v4\xuong\crates\xuong-pbd)
+    Checking toml_datetime v0.6.11
+    Checking serde_spanned v0.6.9
+    Checking indexmap v2.14.2
+    Checking flate2 v1.1.11
+    Checking toml_edit v0.22.27
+    Checking xuong-do-da v0.1.0 (D:\single-person-v4\xuong\crates\xuong-do-da)
+    Checking zip v9.9.0
+    Checking toml v0.8.23
+    Checking xuong-goi v0.1.0 (D:\single-person-v4\xuong\crates\xuong-goi)
+    Checking xuong-toc v0.1.0 (D:\single-person-v4\xuong\crates\xuong-toc)
+    Checking xuong-npz v0.1.0 (D:\single-person-v4\xuong\crates\xuong-npz)
+    Checking xuong-nguon v0.1.0 (D:\single-person-v4\xuong\crates\xuong-nguon)
+    Checking xuong-vai v0.1.0 (D:\single-person-v4\xuong\crates\xuong-vai)
+warning: unused variable: `ti`
+  --> crates\xuong-vai\tests\chong_than.rs:71:14
+   |
+71 |         for (ti, tr) in nv.tam.iter().enumerate().filter(|(ti, _)| duoi[*ti]) {
+   |              ^^ help: if this is intentional, prefix it with an underscore: `_ti`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `xuong-vai` (test "chong_than") generated 1 warning (run `cargo fix --test "chong_than" -p xuong-vai` to apply 1 suggestion)
+    Finished `thu` profile [optimized] target(s) in 9.19s

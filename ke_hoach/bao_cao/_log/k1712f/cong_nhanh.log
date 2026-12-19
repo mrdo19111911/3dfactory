@@ -1,0 +1,127 @@
+TẦNG: nhanh — 333 cổng nhanh, 48 cổng chậm (cổng chậm KHÔNG chạy; chạy bằng --tang day-du)
+
+== Dựng sẵn: 68 lệnh dựng, 170.8 s (tính vào trần), 1 lỗi, 2 cổng không dựng sẵn được, 3 lệnh bị loại ==
+LỖI DỰNG SẴN: cargo test -p xuong-hinh-sua --release --no-run --test sinh: mã thoát 101;     va_cham_chan |     va_cham_cong
+  không dựng sẵn được: LOI-3.5 (miền loi): cargo test --doc: doctest biên dịch lúc chạy, không dựng sẵn được; cargo doc: không có --no-run, biên dịch lúc chạy, không dựng sẵn được
+  không dựng sẵn được: XUAT-2.11 (miền xuat): lệnh/script tự gọi cargo, không suy được lệnh dựng
+  BỊ LOẠI (không chạy): cargo test --offline -p xuong-vrm --no-run --lib --test humanoid --test meta --test bieu_cam --test lo_xo --test nhin --test tu_the_t --test bo_vrm --test tu_the_t_phu --test tu_the_t_nguoi: chờ phép người dùng
+  BỊ LOẠI (không chạy): cargo test --offline --release -p xuong-vrm --no-run --test bo_vrm --test tu_the_t_nguoi: chờ phép người dùng
+  BỊ LOẠI (không chạy): cargo test --offline -p xuong-vrm --test vrm_4_xuong_nguoi nguoi_that_vrm_chi_4_xuong --no-run: chờ phép người dùng
+xuong-kiem dùng: target\release\xuong-kiem.exe [release] sửa lúc 2026-12-14 19:13:43
+  miền da: xong sau 151 s
+  miền dong: xong sau 100 s
+  miền gd: xong sau 146 s
+  miền kiem: xong sau 100 s
+  miền loi: xong sau 15 s
+  miền mat: xong sau 86 s
+  miền nguon: xong sau 41 s
+  miền toc: xong sau 23 s
+  miền vai: xong sau 29 s
+  miền xem: qua_gio sau 38 s
+    DỪNG VÌ QUÁ GIỜ ở cổng XEM-4.1 (đã xong 14 cổng của miền)
+  miền xuat: CHƯA CHẠY (hết trần tổng 729.19 s)
+thư mục ra: ke_hoach\bao_cao\_log\k1712f\ra_tong
+== Cổng theo miền (kiem/cong/<miền>.toml) ==
+miền  | số cổng | đạt | trượt | bỏ qua | lỗi chạy | giây  | tình trạng
+----- | ------- | --- | ----- | ------ | -------- | ----- | -------------------------
+da    | 38      | 34  | 4     | 0      | 0        | 149.9 | xong
+dong  | 33      | 33  | 0     | 0      | 0        | 98.4  | xong
+gd    | 22      | 20  | 2     | 0      | 0        | 144.9 | xong
+kiem  | 19      | 19  | 0     | 0      | 0        | 99.9  | xong
+loi   | 22      | 22  | 0     | 0      | 0        | 14.5  | xong
+mat   | 37      | 37  | 0     | 0      | 0        | 85.1  | xong
+nguon | 22      | 22  | 0     | 0      | 0        | 40.4  | xong
+toc   | 18      | 18  | 0     | 0      | 0        | 23.1  | xong
+vai   | 18      | 17  | 1     | 0      | 0        | 29.2  | xong
+xem   | 24      | 0   | 0     | 0      | 0        | 0.0   | QUÁ GIỜ
+xuat  | 80      | 0   | 0     | 0      | 0        | 0.0   | CHƯA CHẠY (hết trần tổng)
+
+== 10 cổng chậm nhất ==
+cổng     | giây | trạng thái
+-------- | ---- | ----------
+KIEM-1.8 | 45.3 | dat
+DA-3.14  | 24.7 | dat
+DA-5.1   | 17.7 | dat
+GD-5.1   | 17.1 | dat
+GD-9.1   | 17.1 | dat
+DA-1.9   | 16.8 | truot
+GD-1.0   | 14.9 | dat
+DA-3.15  | 14.8 | dat
+GD-3.3   | 14.7 | dat
+DONG-3.1 | 13.2 | dat
+
+== 7 cổng không đạt ==
+  DA-1.9: truot, mã thoát 101; mã thoát 101; stderr: error: test failed, to rerun pass `-p xuong-da --test song_song`
+  DA-2.10: truot, mã thoát 0; ; stderr:      Running tests\cong_da_99.rs (target\release\build\xuong-do-da/d56
+  DA-4.2: truot, mã thoát 101; mã thoát 101; stderr:     va_cham_cong
+  DA-5.2: truot, mã thoát 0; ; stderr:      Running tests\cong_da_99.rs (target\release\build\xuong-do-da/d56
+  GD-3.2: truot, mã thoát 101; mã thoát 101; stderr: error: test failed, to rerun pass `-p xuong-bang --test kiem_gd_3_2`
+  GD-8.1: truot, mã thoát 101; mã thoát 101; stderr: error: test failed, to rerun pass `-p xuong-app --test kich_ban`
+  VAI-2.7: truot, mã thoát 101; mã thoát 101; stderr: error: test failed, to rerun pass `-p xuong-vai --test day_ao`
+
+== Biên bản kiểm độc lập theo nhóm ID ==
+nhóm  | dat | truot | khong_dat | khác
+----- | --- | ----- | --------- | ----
+DA    | 40  | 2     | 2         | 0
+DONG  | 41  | 0     | 0         | 0
+GD    | 26  | 0     | 0         | 0
+GHEP  | 3   | 0     | 0         | 0
+KIEM  | 13  | 1     | 0         | 0
+LOI   | 26  | 0     | 0         | 0
+MAT   | 44  | 0     | 0         | 0
+NGUON | 28  | 1     | 0         | 0
+PY    | 1   | 0     | 0         | 0
+TOC   | 24  | 0     | 0         | 0
+VAI   | 22  | 3     | 0         | 0
+XEM   | 25  | 0     | 0         | 0
+XUAT  | 45  | 0     | 0         | 0
+
+== Tầng chậm: 48 cổng chưa chạy ở lượt này (trạng thái gần nhất đã biết: 42 đạt, 6 trượt, 0 quá giờ, 0 chưa có số) ==
+  DA-2.9 (miền da): truot lần đo gần nhất (91.2764 s, SẠCH 2026-12-14b: do_lai_2026-12-14b.json, 1 lần, 0-0 tiến trình cargo/rustc, CPU nền 4-8%; trượt THẬT 57/67 ô (biên bản miền Da ghi truot))
+  VAI-1.8 (miền vai): truot lần đo gần nhất (38.8146 s, SẠCH 2026-12-14b: do_lai_2026-12-14b.json, 3 lần (trung vị), 0-0 tiến trình cargo/rustc, CPU nền 7-8%)
+  VAI-2.6 (miền vai): truot lần đo gần nhất (66.1988 s, SẠCH 2026-12-14b: do_lai_2026-12-14b.json, 1 lần, 0-0 tiến trình cargo/rustc, CPU nền 7-4%)
+  VAI-3.5 (miền vai): truot lần đo gần nhất (62.6046 s, SẠCH 2026-12-14b: do_lai_2026-12-14b.json, 1 lần, 0-0 tiến trình cargo/rustc, CPU nền 2-2%)
+  VAI-3.6 (miền vai): truot lần đo gần nhất (62.3186 s, SẠCH 2026-12-14b: do_lai_2026-12-14b.json, 1 lần, 0-0 tiến trình cargo/rustc, CPU nền 1-5%)
+  XEM-7.3 (miền xem): truot lần đo gần nhất (29.4099 s, SẠCH 2026-12-14b: do_lai_2026-12-14b.json, 3 lần (trung vị), 0-0 tiến trình cargo/rustc, CPU nền 1-12%)
+  mục 'xong' có cổng chậm trượt/quá giờ lần đo gần nhất: VAI-1.8, XEM-7.3
+  CHÚ Ý: mã thoát tầng nhanh KHÔNG phản ánh 6 cổng chậm trượt đã biết (chạy --tang day-du trước khi phát hành)
+
+== Cổng cuối miền *-99.1 ==
+đủ cả 6 miền
+
+Mục 'xong' trong CHECKLIST: 324; không có cổng và không có biên bản đạt: 0; cổng không đạt: 4
+LỖI TẦNG: cổng tầng nhanh DA-1.9 (miền da): lượt này chạy 16.7538 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh DA-3.14 (miền da): lượt này chạy 24.6987 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh DA-3.15 (miền da): lượt này chạy 14.8007 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh DA-5.1 (miền da): lượt này chạy 17.6744 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh DONG-0.2 (miền dong): lượt này chạy 12.075 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh DONG-3.1 (miền dong): lượt này chạy 13.2018 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-1.0 (miền gd): lượt này chạy 14.9497 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-3.3 (miền gd): lượt này chạy 14.6647 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-5.1 (miền gd): lượt này chạy 17.1268 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-9.1 (miền gd): lượt này chạy 17.0963 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh KIEM-1.4 (miền kiem): lượt này chạy 12.2001 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh KIEM-1.8 (miền kiem): lượt này chạy 45.276 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh MAT-8.4 (miền mat): lượt này chạy 10.6238 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh NGUON-6.2 (miền nguon): lượt này chạy 10.1022 s >= ngưỡng 10 s → phải là tang = "cham"
+CẢNH BÁO: chỉ có 229/333 cổng trong kết quả → không tính là cổng toàn dự án
+MIỀN KHÔNG CÓ KẾT QUẢ ĐỦ: xem (QUÁ GIỜ), xuat (CHƯA CHẠY (hết trần tổng))
+DO tong_khung_loi=14
+DO tong_cong_nhanh=333
+DO tong_cong_cham=48
+DO tong_cham_chua_chay=48
+DO tong_cham_truot_biet=6
+DO tong_cham_qua_gio_biet=0
+TRƯỢT TRẦN: tầng nhanh 900 s tường > 900 s
+DO tong_thieu_99_1=0
+DO tong_dung_san_giay=170.8
+DO tong_dung_san_loi=1
+DO tong_dung_san_khong_duoc=2
+DO tong_dung_san_bi_loai=3
+DO tong_cong_khong_dat=7
+DO tong_xong_khong_dat=4
+DO tong_giay=724
+DO tong_id_cong_loi=0
+DO tong_giay_tuong=900
+DO tong_tran_chua_do=0
+rc=1

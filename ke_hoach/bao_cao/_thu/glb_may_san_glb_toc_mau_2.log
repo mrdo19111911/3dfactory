@@ -1,0 +1,139 @@
+    Finished `thu` profile [optimized] target(s) in 0.43s
+     Running tests\glb_toc_mau.rs (target\thu\build\xuong-app/30a5e3ec914c1bee\out\glb_toc_mau-30a5e3ec914c1bee.exe)
+
+running 4 tests
+test ao_khong_doi_vi_toc ... KQ không tóc                                      Object_329|MI_LowerBody_NPC002           lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ không tóc                                      Object_330|MI_Skirt_NPC002               lệch tối đa    0.000 mm   do_rach 1.62 (mốc 5)
+KQ không tóc                                      Object_333|MI_Shoes_NPC002               lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ không tóc                                      Object_335|MI_UpperBody_NPC002           lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ không tóc                                      Object_336|MI_Gloves_NPC002              lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+CĂN CỨNG [bo_cong_so]: co 0.9875, dời cả bộ (2.6, 0.0, -9.1) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.5, 0.0, 10.3) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.9, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_335|MI_UpperBody_NPC002': 71 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.9°, 27 lát (kín 18), dời tâm max 6.8 cm, nở 1.000–1.812, 1 đỉnh nở tới trần vẫn sát, 28 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 47.0°, 27 lát (kín 16), dời tâm max 9.6 cm, nở 1.091–1.909, 1 đỉnh nở tới trần vẫn sát, 27 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+KQ voluminous_long_ponytail_with_bones / cách cũ  Object_329|MI_LowerBody_NPC002           lệch tối đa      inf mm   do_rach không so được (mốc 5)
+KQ voluminous_long_ponytail_with_bones / cách cũ  Object_330|MI_Skirt_NPC002               lệch tối đa  201.734 mm   do_rach 9.54 (mốc 5)
+KQ voluminous_long_ponytail_with_bones / cách cũ  Object_333|MI_Shoes_NPC002               lệch tối đa      inf mm   do_rach 1.45 (mốc 5)
+KQ voluminous_long_ponytail_with_bones / cách cũ  Object_335|MI_UpperBody_NPC002           lệch tối đa      inf mm   do_rach không so được (mốc 5)
+KQ voluminous_long_ponytail_with_bones / cách cũ  Object_336|MI_Gloves_NPC002              lệch tối đa      inf mm   do_rach 13.17 (mốc 5)
+KQ voluminous_long_ponytail_with_bones / app      Object_329|MI_LowerBody_NPC002           lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ voluminous_long_ponytail_with_bones / app      Object_330|MI_Skirt_NPC002               lệch tối đa    0.000 mm   do_rach 1.62 (mốc 5)
+KQ voluminous_long_ponytail_with_bones / app      Object_333|MI_Shoes_NPC002               lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ voluminous_long_ponytail_with_bones / app      Object_335|MI_UpperBody_NPC002           lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ voluminous_long_ponytail_with_bones / app      Object_336|MI_Gloves_NPC002              lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+CĂN CỨNG [bo_cong_so]: co 0.9847, dời cả bộ (1.9, 0.0, -9.2) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-10.8, 0.0, 10.4) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.1, 0.0, -1.3) cm về bàn chân
+CẢNH BÁO kiểm đầu vào [bo_cong_so] Object_335|MI_UpperBody_NPC002: trung vị 5.5 cm, p10 1.2 cm (còn sát thân một phần), dời cứng tham khảo 7.6 cm còn 4.3 cm → không lệch cứng, giữ lại cho vừa dáng
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_335|MI_UpperBody_NPC002': 64 tam giác xuyên ngang thân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_336|MI_Gloves_NPC002': 16 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.9°, 27 lát (kín 18), dời tâm max 6.9 cm, nở 1.000–1.827, 1 đỉnh nở tới trần vẫn sát, 43 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 47.0°, 27 lát (kín 16), dời tâm max 9.5 cm, nở 1.097–1.900, 1 đỉnh nở tới trần vẫn sát, 42 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+KQ sinh_dai_song / cách cũ                        Object_329|MI_LowerBody_NPC002           lệch tối đa      inf mm   do_rach không so được (mốc 5)
+KQ sinh_dai_song / cách cũ                        Object_330|MI_Skirt_NPC002               lệch tối đa   92.732 mm   do_rach 2.59 (mốc 5)
+KQ sinh_dai_song / cách cũ                        Object_333|MI_Shoes_NPC002               lệch tối đa      inf mm   do_rach 1.44 (mốc 5)
+KQ sinh_dai_song / cách cũ                        Object_335|MI_UpperBody_NPC002           lệch tối đa      inf mm   do_rach không so được (mốc 5)
+KQ sinh_dai_song / cách cũ                        Object_336|MI_Gloves_NPC002              lệch tối đa      inf mm   do_rach không so được (mốc 5)
+KQ sinh_dai_song / app                            Object_329|MI_LowerBody_NPC002           lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ sinh_dai_song / app                            Object_330|MI_Skirt_NPC002               lệch tối đa    0.000 mm   do_rach 1.62 (mốc 5)
+KQ sinh_dai_song / app                            Object_333|MI_Shoes_NPC002               lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ sinh_dai_song / app                            Object_335|MI_UpperBody_NPC002           lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ sinh_dai_song / app                            Object_336|MI_Gloves_NPC002              lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+CĂN CỨNG [bo_cong_so]: co 1.0063, dời cả bộ (2.5, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.2, 0.0, 10.1) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-11.4, 0.0, -1.8) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 6.8 cm, nở 1.000–1.792, 1 đỉnh nở tới trần vẫn sát, 24 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+KQ sinh_bui_cao / cách cũ                         Object_329|MI_LowerBody_NPC002           lệch tối đa      inf mm   do_rach không so được (mốc 5)
+KQ sinh_bui_cao / cách cũ                         Object_330|MI_Skirt_NPC002               lệch tối đa   97.338 mm   do_rach 2.58 (mốc 5)
+KQ sinh_bui_cao / cách cũ                         Object_333|MI_Shoes_NPC002               lệch tối đa      inf mm   do_rach 1.76 (mốc 5)
+KQ sinh_bui_cao / cách cũ                         Object_335|MI_UpperBody_NPC002           lệch tối đa      inf mm   do_rach 3.48 (mốc 5)
+KQ sinh_bui_cao / cách cũ                         Object_336|MI_Gloves_NPC002              lệch tối đa      inf mm   do_rach 2.33 (mốc 5)
+KQ sinh_bui_cao / app                             Object_329|MI_LowerBody_NPC002           lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ sinh_bui_cao / app                             Object_330|MI_Skirt_NPC002               lệch tối đa    0.000 mm   do_rach 1.62 (mốc 5)
+KQ sinh_bui_cao / app                             Object_333|MI_Shoes_NPC002               lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ sinh_bui_cao / app                             Object_335|MI_UpperBody_NPC002           lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ sinh_bui_cao / app                             Object_336|MI_Gloves_NPC002              lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+CĂN CỨNG [bo_cong_so]: co 0.9842, dời cả bộ (2.9, 0.0, -9.2) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.9, 0.0, 10.4) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-11.1, 0.0, -1.3) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_335|MI_UpperBody_NPC002': 36 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.9°, 27 lát (kín 18), dời tâm max 6.9 cm, nở 1.000–1.813, 1 đỉnh nở tới trần vẫn sát, 44 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 47.0°, 27 lát (kín 16), dời tâm max 9.6 cm, nở 1.097–1.917, 1 đỉnh nở tới trần vẫn sát, 38 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+KQ sinh_ngang_cam / cách cũ                       Object_329|MI_LowerBody_NPC002           lệch tối đa      inf mm   do_rach không so được (mốc 5)
+KQ sinh_ngang_cam / cách cũ                       Object_330|MI_Skirt_NPC002               lệch tối đa   82.073 mm   do_rach 2.32 (mốc 5)
+KQ sinh_ngang_cam / cách cũ                       Object_333|MI_Shoes_NPC002               lệch tối đa      inf mm   do_rach 1.45 (mốc 5)
+KQ sinh_ngang_cam / cách cũ                       Object_335|MI_UpperBody_NPC002           lệch tối đa      inf mm   do_rach không so được (mốc 5)
+KQ sinh_ngang_cam / cách cũ                       Object_336|MI_Gloves_NPC002              lệch tối đa      inf mm   do_rach 2.11 (mốc 5)
+KQ sinh_ngang_cam / app                           Object_329|MI_LowerBody_NPC002           lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ sinh_ngang_cam / app                           Object_330|MI_Skirt_NPC002               lệch tối đa    0.000 mm   do_rach 1.62 (mốc 5)
+KQ sinh_ngang_cam / app                           Object_333|MI_Shoes_NPC002               lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ sinh_ngang_cam / app                           Object_335|MI_UpperBody_NPC002           lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+KQ sinh_ngang_cam / app                           Object_336|MI_Gloves_NPC002              lệch tối đa    0.000 mm   do_rach không so được (mốc 5)
+ok
+test chep_nhan_vat_ton_bao_nhieu ... KQ 87656 đỉnh; chép cả nhân vật 1.12 ms; riêng ghi_chu 0.00 ms, 0.0 MB
+ok
+test do_chien_van_bi_tu_choi ... KQ None: lưới tầng Vai 1 → 2, XemBaoLoi { loi: [] }
+
+thread 'do_chien_van_bi_tu_choi' (7284) panicked at crates\xuong-app\tests\glb_toc_mau.rs:117:9:
+không được mặc
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test mo_lai_dung_mau_tung_phan ... KQ voluminous_long_ponytail_with_bones Be(Da): tam giác 49856 → 49856; trước ("da", [[0.66, 0.4, 0.29], [0.52800006, 0.17999999, 0.1595]], false); mở lại ("da", [[0.65837485, 0.40197787, 0.2917707], [0.5271152, 0.18116423, 0.15896086]], false); lệch màu 0.0020; pháp tuyến p50 0.0° p95 0.0°
+KQ voluminous_long_ponytail_with_bones Be(Mat): tam giác 2048 → 2048; trước ("mat", [], false); mở lại ("mat", [], true); lệch màu 0.0000; pháp tuyến p50 0.0° p95 0.0°
+KQ voluminous_long_ponytail_with_bones Be(Rang): tam giác 6912 → 6912; trước ("da", [[0.0912, 0.084, 0.0696], [0.76, 0.7, 0.58]], false); mở lại ("da", [[0.09084173, 0.084376216, 0.07036011], [0.76052463, 0.701102, 0.5775805]], false); lệch màu 0.0024; pháp tuyến p50 0.0° p95 0.0°
+KQ voluminous_long_ponytail_with_bones Be(Loi): tam giác 9500 → 9500; trước ("da", [[0.055200003, 0.016800001, 0.0156000005], [0.46, 0.14, 0.13]], false); mở lại ("da", [[0.05448028, 0.016807375, 0.015996292], [0.46207705, 0.1412633, 0.13013649]], false); lệch màu 0.0021; pháp tuyến p50 0.0° p95 0.0°
+KQ voluminous_long_ponytail_with_bones Be(Luoi): tam giác 1136 → 1136; trước ("da", [[0.060000002, 0.0204, 0.0192], [0.5, 0.17, 0.16]], false); mở lại ("da", [[0.05951124, 0.020288562, 0.019382361], [0.5028866, 0.1714411, 0.15896086]], false); lệch màu 0.0029; pháp tuyến p50 0.0° p95 0.0°
+KQ voluminous_long_ponytail_with_bones Be(Mong): tam giác 1760 → 1760; trước ("da", [[0.702, 0.43, 0.338]], false); mở lại ("da", [[0.702, 0.43, 0.338]], false); lệch màu 0.0000; pháp tuyến p50 0.0° p95 0.0°
+KQ voluminous_long_ponytail_with_bones Be(LongMi): tam giác 5592 → 5592; trước ("da", [[0.012, 0.008, 0.006], [0.66, 0.4, 0.29]], false); mở lại ("da", [[0.012286487, 0.008023192, 0.0060488326], [0.65837485, 0.40197787, 0.2917707]], false); lệch màu 0.0020; pháp tuyến p50 0.0° p95 0.0°
+KQ voluminous_long_ponytail_with_bones Be(LongMay): tam giác 4768 → 4768; trước ("da", [[0.035, 0.021, 0.014], [0.66, 0.4, 0.29]], false); mở lại ("da", [[0.035601314, 0.02121901, 0.013702081], [0.65837485, 0.40197787, 0.2917707]], false); lệch màu 0.0020; pháp tuyến p50 0.0° p95 0.0°
+KQ voluminous_long_ponytail_with_bones Toc: tam giác 23174 → 23174; trước ("toc", [[0.3839378, 0.3839257, 0.38392913]], true); mở lại ("toc", [[0.389931, 0.38966206, 0.38991663]], true); lệch màu 0.0060; pháp tuyến p50 0.5° p95 3.7°
+KQ sinh_dai_song Be(Da): tam giác 49856 → 49856; trước ("da", [[0.66, 0.4, 0.29], [0.52800006, 0.17999999, 0.1595]], false); mở lại ("da", [[0.65837485, 0.40197787, 0.2917707], [0.5271152, 0.18116423, 0.15896086]], false); lệch màu 0.0020; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_dai_song Be(Mat): tam giác 2048 → 2048; trước ("mat", [], false); mở lại ("mat", [], true); lệch màu 0.0000; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_dai_song Be(Rang): tam giác 6912 → 6912; trước ("da", [[0.0912, 0.084, 0.0696], [0.76, 0.7, 0.58]], false); mở lại ("da", [[0.09084173, 0.084376216, 0.07036011], [0.76052463, 0.701102, 0.5775805]], false); lệch màu 0.0024; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_dai_song Be(Loi): tam giác 9500 → 9500; trước ("da", [[0.055200003, 0.016800001, 0.0156000005], [0.46, 0.14, 0.13]], false); mở lại ("da", [[0.05448028, 0.016807375, 0.015996292], [0.46207705, 0.1412633, 0.13013649]], false); lệch màu 0.0021; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_dai_song Be(Luoi): tam giác 1136 → 1136; trước ("da", [[0.060000002, 0.0204, 0.0192], [0.5, 0.17, 0.16]], false); mở lại ("da", [[0.05951124, 0.020288562, 0.019382361], [0.5028866, 0.1714411, 0.15896086]], false); lệch màu 0.0029; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_dai_song Be(Mong): tam giác 1760 → 1760; trước ("da", [[0.702, 0.43, 0.338]], false); mở lại ("da", [[0.702, 0.43, 0.338]], false); lệch màu 0.0000; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_dai_song Be(LongMi): tam giác 5592 → 5592; trước ("da", [[0.012, 0.008, 0.006], [0.66, 0.4, 0.29]], false); mở lại ("da", [[0.012286487, 0.008023192, 0.0060488326], [0.65837485, 0.40197787, 0.2917707]], false); lệch màu 0.0020; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_dai_song Be(LongMay): tam giác 4768 → 4768; trước ("da", [[0.035, 0.021, 0.014], [0.66, 0.4, 0.29]], false); mở lại ("da", [[0.035601314, 0.02121901, 0.013702081], [0.65837485, 0.40197787, 0.2917707]], false); lệch màu 0.0020; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_dai_song Toc: tam giác 47296 → 47296; trước ("toc", [[0.11, 0.05, 0.022]], true); mở lại ("toc", [[0.11001396, 0.050005484, 0.022011915]], true); lệch màu 0.0000; pháp tuyến p50 12.3° p95 33.5°
+KQ sinh_bui_cao Be(Da): tam giác 49856 → 49856; trước ("da", [[0.66, 0.4, 0.29], [0.52800006, 0.17999999, 0.1595]], false); mở lại ("da", [[0.65837485, 0.40197787, 0.2917707], [0.5271152, 0.18116423, 0.15896086]], false); lệch màu 0.0020; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_bui_cao Be(Mat): tam giác 2048 → 2048; trước ("mat", [], false); mở lại ("mat", [], true); lệch màu 0.0000; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_bui_cao Be(Rang): tam giác 6912 → 6912; trước ("da", [[0.0912, 0.084, 0.0696], [0.76, 0.7, 0.58]], false); mở lại ("da", [[0.09084173, 0.084376216, 0.07036011], [0.76052463, 0.701102, 0.5775805]], false); lệch màu 0.0024; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_bui_cao Be(Loi): tam giác 9500 → 9500; trước ("da", [[0.055200003, 0.016800001, 0.0156000005], [0.46, 0.14, 0.13]], false); mở lại ("da", [[0.05448028, 0.016807375, 0.015996292], [0.46207705, 0.1412633, 0.13013649]], false); lệch màu 0.0021; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_bui_cao Be(Luoi): tam giác 1136 → 1136; trước ("da", [[0.060000002, 0.0204, 0.0192], [0.5, 0.17, 0.16]], false); mở lại ("da", [[0.05951124, 0.020288562, 0.019382361], [0.5028866, 0.1714411, 0.15896086]], false); lệch màu 0.0029; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_bui_cao Be(Mong): tam giác 1760 → 1760; trước ("da", [[0.702, 0.43, 0.338]], false); mở lại ("da", [[0.702, 0.43, 0.338]], false); lệch màu 0.0000; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_bui_cao Be(LongMi): tam giác 5592 → 5592; trước ("da", [[0.012, 0.008, 0.006], [0.66, 0.4, 0.29]], false); mở lại ("da", [[0.012286487, 0.008023192, 0.0060488326], [0.65837485, 0.40197787, 0.2917707]], false); lệch màu 0.0020; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_bui_cao Be(LongMay): tam giác 4768 → 4768; trước ("da", [[0.035, 0.021, 0.014], [0.66, 0.4, 0.29]], false); mở lại ("da", [[0.035601314, 0.02121901, 0.013702081], [0.65837485, 0.40197787, 0.2917707]], false); lệch màu 0.0020; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_bui_cao Toc: tam giác 26672 → 26672; trước ("toc", [[0.045, 0.026, 0.016]], true); mở lại ("toc", [[0.0450101, 0.026006715, 0.016001679]], true); lệch màu 0.0000; pháp tuyến p50 8.7° p95 16.0°
+KQ sinh_ngang_cam Be(Da): tam giác 49856 → 49856; trước ("da", [[0.66, 0.4, 0.29], [0.52800006, 0.17999999, 0.1595]], false); mở lại ("da", [[0.65837485, 0.40197787, 0.2917707], [0.5271152, 0.18116423, 0.15896086]], false); lệch màu 0.0020; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_ngang_cam Be(Mat): tam giác 2048 → 2048; trước ("mat", [], false); mở lại ("mat", [], true); lệch màu 0.0000; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_ngang_cam Be(Rang): tam giác 6912 → 6912; trước ("da", [[0.0912, 0.084, 0.0696], [0.76, 0.7, 0.58]], false); mở lại ("da", [[0.09084173, 0.084376216, 0.07036011], [0.76052463, 0.701102, 0.5775805]], false); lệch màu 0.0024; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_ngang_cam Be(Loi): tam giác 9500 → 9500; trước ("da", [[0.055200003, 0.016800001, 0.0156000005], [0.46, 0.14, 0.13]], false); mở lại ("da", [[0.05448028, 0.016807375, 0.015996292], [0.46207705, 0.1412633, 0.13013649]], false); lệch màu 0.0021; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_ngang_cam Be(Luoi): tam giác 1136 → 1136; trước ("da", [[0.060000002, 0.0204, 0.0192], [0.5, 0.17, 0.16]], false); mở lại ("da", [[0.05951124, 0.020288562, 0.019382361], [0.5028866, 0.1714411, 0.15896086]], false); lệch màu 0.0029; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_ngang_cam Be(Mong): tam giác 1760 → 1760; trước ("da", [[0.702, 0.43, 0.338]], false); mở lại ("da", [[0.702, 0.43, 0.338]], false); lệch màu 0.0000; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_ngang_cam Be(LongMi): tam giác 5592 → 5592; trước ("da", [[0.012, 0.008, 0.006], [0.66, 0.4, 0.29]], false); mở lại ("da", [[0.012286487, 0.008023192, 0.0060488326], [0.65837485, 0.40197787, 0.2917707]], false); lệch màu 0.0020; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_ngang_cam Be(LongMay): tam giác 4768 → 4768; trước ("da", [[0.035, 0.021, 0.014], [0.66, 0.4, 0.29]], false); mở lại ("da", [[0.035601314, 0.02121901, 0.013702081], [0.65837485, 0.40197787, 0.2917707]], false); lệch màu 0.0020; pháp tuyến p50 0.0° p95 0.0°
+KQ sinh_ngang_cam Toc: tam giác 30496 → 30496; trước ("toc", [[0.045, 0.026, 0.016]], true); mở lại ("toc", [[0.0450101, 0.026006715, 0.016001679]], true); lệch màu 0.0000; pháp tuyến p50 13.3° p95 32.6°
+ok
+
+failures:
+
+failures:
+    do_chien_van_bi_tu_choi
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 197.92s
+
+error: test failed, to rerun pass `-p xuong-app --test glb_toc_mau`

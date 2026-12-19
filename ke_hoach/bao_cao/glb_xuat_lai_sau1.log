@@ -1,0 +1,19 @@
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+    Finished `thu` profile [optimized] target(s) in 10.95s
+     Running tests\glb_xuat_lai.rs (D:\single-person-v4\xuong\target\thu\build\xuong-app/467508f71513880e\out\glb_xuat_lai-467508f71513880e.exe)
+
+running 1 test
+test mo_lai_xuat_lai ... 
+thread 'mo_lai_xuat_lai' (39204) panicked at crates\xuong-app\tests\glb_xuat_lai.rs:112:63:
+xuất lại VRM (tran): lỗi tệp D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\sau\lai_tran: xuất vrm: thiếu xương VRM bắt buộc: hips
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    mo_lai_xuat_lai
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1.56s
+
+error: test failed, to rerun pass `-p xuong-app --test glb_xuat_lai`

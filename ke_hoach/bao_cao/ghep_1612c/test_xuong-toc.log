@@ -1,0 +1,162 @@
+   Compiling xuong-toc v0.1.0 (D:\single-person-v4\xuong\crates\xuong-toc)
+    Finished `thu` profile [optimized] target(s) in 3.16s
+     Running unittests src\lib.rs (target\thu\build\xuong-toc/11f9a71adc7cfaba\out\xuong_toc-11f9a71adc7cfaba.exe)
+
+running 1 test
+test toc_the_kieu::thu::vien_den_bi_lap_va_nhuom_dung_mau ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\can_dau.rs (target\thu\build\xuong-toc/ef4876f8f868bd17\out\can_dau-ef4876f8f868bd17.exe)
+
+running 2 tests
+test that_than_a_hai_toc_da_chot ... ignored, nặng: thân A thật + 2 tóc thật; chạy --release -- --ignored
+test gia_dau_ellipsoid_toc_doi_don_vi_xoay ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.88s
+
+     Running tests\chan_toc.rs (target\thu\build\xuong-toc/52573b7c0cace35e\out\chan_toc-52573b7c0cace35e.exe)
+
+running 8 tests
+test do_toc_do_50k_dinh ... ignored, đo tốc độ 50k đỉnh: chạy tay --release -- --ignored
+test luoi_xau_khong_nan_khong_panic ... ok
+test don_dieu_va_lech_duoi_2_phan_tram ... ok
+test thanh_phan_thieu_chan_lay_dinh_gan_nhat ... ok
+test chan_dung_hang_goc ... ok
+test dinh_co_lap_la_vo_cung ... ok
+test lap_lai_bit ... ok
+test bang_lech_dai_nhieu_cot ... ok
+
+test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\cum_soi.rs (target\thu\build\xuong-toc/1841086d7690aa74\out\cum_soi-1841086d7690aa74.exe)
+
+running 9 tests
+test do_50k_dinh ... ignored, đo tốc độ 50k đỉnh: chạy tay --release -- --ignored
+test tom_cum_dung ... ok
+test thanh_phan_gia_dung_dai ... ok
+test dinh_le_la_thanh_phan_rieng ... ok
+test gia_30_cum_khop_dai ... ok
+test gop_30_thanh_10 ... ok
+test it_dinh_chan_hon_so_cum_tra_it_cum_hon ... ok
+test lap_lai_bit ... ok
+test tach_tam_lien_5_cum ... ok
+
+test result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\da_toc.rs (target\thu\build\xuong-toc/a8eeea43c269c5ba\out\da_toc-a8eeea43c269c5ba.exe)
+
+running 4 tests
+test duong_ong_50k_duoi_2_giay ... ignored, đo tốc độ đường ống 50k đỉnh: chạy tay --release -- --ignored
+test toc_gia_30_cum ... ok
+test sau_dang_dai_gia ... ok
+test ngau_nhien_co_hat_giong ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests\dau_cuoi.rs (target\thu\build\xuong-toc/099f4ba2c1766556\out\dau_cuoi-099f4ba2c1766556.exe)
+
+running 2 tests
+test gia_dau_cuoi ... ok
+test that_dau_cuoi ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.62s
+
+     Running tests\day_nhanh.rs (target\thu\build\xuong-toc/5ead9d0121cb809c\out\day_nhanh-5ead9d0121cb809c.exe)
+
+running 3 tests
+test ke_canh_cau_kin ... ok
+test khong_huu_han_dem_khong_che ... ok
+test gia_day_nhanh_doc_lap_va_lap_lai ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.63s
+
+     Running tests\day_toc_that.rs (target\thu\build\xuong-toc/ed3c4fd670715bed\out\day_toc_that-ed3c4fd670715bed.exe)
+
+running 3 tests
+test do_ms_khung_toc_song ... ignored, đo ms/khung TocSong, 2 tóc thật
+test toc_co_xuong_trung_bit_cach_ghep_cu ... ignored, cần model thật: toc_co_xuong
+test that_6_tu_the_tieu_chi_app ... ok
+
+test result: ok. 1 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 8.24s
+
+     Running tests\dung_chuoi.rs (target\thu\build\xuong-toc/c97d3b2bf534588a\out\dung_chuoi-c97d3b2bf534588a.exe)
+
+running 5 tests
+test chia_deu_cung_tron ... ok
+test cum_suy_bien_khong_nan ... ok
+test toc_gia_30_cum ... ok
+test sau_dang_dai_gia ... ok
+test ngau_nhien_co_hat_giong ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\gia.rs (target\thu\build\xuong-toc/d270d6031a0bd8ad\out\gia-d270d6031a0bd8ad.exe)
+
+running 4 tests
+test ba_muoi_dai_hop_le ... ok
+test lap_lai_bit ... ok
+test than_toc_gia_hop_le ... ok
+test khung_ghep_chay_duoc ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests\gia_dai.rs (target\thu\build\xuong-toc/0a7b66e13dc418cd\out\gia_dai-0a7b66e13dc418cd.exe)
+
+running 1 test
+test hop_le_va_lech_do_sau ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\nguon_toc.rs (target\thu\build\xuong-toc/fde218dce10c922d\out\nguon_toc-fde218dce10c922d.exe)
+
+running 4 tests
+test tach_nhom_toc_va_nguon_da_chot ... ok
+test phuc_hoi_theo_moc_duoi_1mm ... ok
+test can_theo_hop_dau_phuc_hoi_toc_gia ... ok
+test toc_that_hai_tep_da_chot ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+     Running tests\sinh_kieu.rs (target\thu\build\xuong-toc/18e5dfa6290a9e07\out\sinh_kieu-18e5dfa6290a9e07.exe)
+
+running 2 tests
+test bang_kieu_va_anh_soi ... ok
+test moi_kieu_dung_tren_dau_that ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+
+     Running tests\tam_soi.rs (target\thu\build\xuong-toc/94a55f69784cc4ad\out\tam_soi-94a55f69784cc4ad.exe)
+
+running 1 test
+test phuc_hoi_cau_dau ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\va_cham_toc.rs (target\thu\build\xuong-toc/78f68a1d48a08e5d\out\va_cham_toc-78f68a1d48a08e5d.exe)
+
+running 5 tests
+test that_6_tu_the_tieu_chi_lo_xo ... ignored, TOC-3.6 đường chỉ lò xo (xuất VRM) chưa đạt: gio_tay_160, cui_40_quay_70 còn đỉnh xuyên > 3 mm
+test tham_so_noi_suy_va_kep ... ok
+test nhuong_goc_khong_nuot ... ok
+test gia_6_tu_the_dau_khong_xuyen ... ok
+test that_hoi_quy_4_tu_the ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.66s
+
+     Running tests\xuat_lo_xo.rs (target\thu\build\xuong-toc/dbaaf3b7134fbfe6\out\xuat_lo_xo-dbaaf3b7134fbfe6.exe)
+
+running 4 tests
+test kep_mien_ngau_nhien ... ok
+test kiem_mien_bat_loi ... ok
+test gia_xuat_dung_va_khu_hoi ... ok
+test that_hai_toc_xuat_dung ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.47s
+
+   Doc-tests xuong_toc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

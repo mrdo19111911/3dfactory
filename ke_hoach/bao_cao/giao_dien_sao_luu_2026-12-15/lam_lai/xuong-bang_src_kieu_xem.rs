@@ -1,0 +1,224 @@
+//! Dữ liệu CHỈ ĐỌC của từng bảng (`Xem*`). Phần của `kieu.rs` (được `pub use` ở đó) — tách riêng chỉ để file ngắn.
+//! Mọi kiểu: `Clone, Debug, PartialEq, Default`. Tên xương/thanh/món là khoá ổn định (lệnh dùng tên, không dùng chỉ số).
+use crate::kieu::{AnhRgba8, CachGanDa, DuAnTomTat, Quat, TangId};
+use crate::ngoai_hinh::NgoaiHinh;
+
+/// Bảng Thông tin: tên tệp, trạng thái, các con số của nhân vật đang xem.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemThongTin {
+    pub tep: String,
+    pub trang_thai: String,
+    pub so_dinh: usize,
+    pub so_tam: usize,
+    pub so_xuong: usize,
+    pub so_nut_gat: usize,
+    pub so_hoat_anh: usize,
+    pub xuong_moi_dinh: usize,
+    pub ms_gan_da: f32,
+    /// Số bước còn hoàn tác được (nút "Hoàn tác" mờ khi 0).
+    pub so_buoc_lui: usize,
+}
+
+/// Bảng Góc nhìn: hai ô bật tắt đang ở trạng thái nào.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemGocNhin {
+    pub khung_day: bool,
+    pub hien_xuong: bool,
+}
+
+/// Bảng Cài đặt & xuất: hai cài đặt tầng của dự án đang có (cách gắn da, mô phỏng vải). Bảng chỉ ĐỌC; đổi bằng
+/// `Lenh::DatCachGanDa` / `Lenh::BatMoPhongVai`. (Cố ý KHÔNG nhét vào `XemGocNhin`: test kiểm dựng literal đủ trường.)
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemCaiDat {
+    pub cach_gan: CachGanDa,
+    pub mo_phong_vai: bool,
+}
+
+/// Một nút gạt (shape key) của lưới đang xem.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct NutGatXem {
+    pub ten: String,
+    /// Giá trị đang hiện trên màn hình (theo hoạt ảnh hoặc tay).
+    pub gia_tri: f32,
+    /// Giá trị chỉnh tay; `None` = theo hoạt ảnh.
+    pub tay: Option<f32>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemNutGat {
+    pub nut: Vec<NutGatXem>,
+}
+
+/// Một xương trên cây (danh sách cha trước con).
+#[derive(Clone, Debug, PartialEq)]
+pub struct XuongXem {
+    pub ten: String,
+    pub cha: Option<usize>,
+    /// Xoay tay hiện tại (đơn vị = chưa xoay).
+    pub xoay_tay: Quat,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemCayXuong {
+    pub xuong: Vec<XuongXem>,
+    /// Chỉ số xương đang chọn trong `xuong`.
+    pub chon: Option<usize>,
+}
+
+/// Một thanh trượt (thân hoặc mặt).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ThanhXem {
+    pub ten: String,
+    /// Nhóm (thân) hoặc vùng (mặt), để gom thành mục gập mở.
+    pub nhom: String,
+    pub min: f32,
+    pub max: f32,
+    pub mac_dinh: f32,
+    pub gia_tri: f32,
+}
+
+/// Bảng tạo thân: mọi thanh thân (lệnh phát với `TangId::Than`).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemTaoThan {
+    pub thanh: Vec<ThanhXem>,
+    /// Cỡ người (1 = gốc).
+    pub co_nguoi: f32,
+    /// Chiều cao lưới nghỉ ở cỡ gốc (m); 0 = chưa biết (không hiện thanh Chiều cao).
+    pub cao_goc_m: f32,
+    pub ngoai_hinh: NgoaiHinh,
+}
+
+/// Bảng tạo mặt (lệnh phát với `TangId::Mat`).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemTaoMat {
+    /// 52 núm ARKit (nhóm = "ARKit"), min 0, max 1.
+    pub num: Vec<ThanhXem>,
+    /// Thanh hình mặt, nhóm = vùng (mắt, mũi, miệng…).
+    pub hinh: Vec<ThanhXem>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct KieuTocXem {
+    pub id: String,
+    pub ten: String,
+    pub anh_nho: Option<AnhRgba8>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemChonToc {
+    pub kieu: Vec<KieuTocXem>,
+    pub dang_chon: Option<String>,
+}
+
+/// Một món đồ. `lop` là tên lớp (trong/ngoài/giày/phụ kiện…) — chuỗi để không phụ thuộc miền VAI.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct MonDoXem {
+    pub id: String,
+    pub ten: String,
+    pub lop: String,
+    pub dang_mac: bool,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemChonDo {
+    pub mon: Vec<MonDoXem>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ClipXem {
+    pub ten: String,
+    /// Độ dài (giây).
+    pub dai: f32,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemChuyenDong {
+    pub clip: Vec<ClipXem>,
+    pub dang_chon: Option<String>,
+    pub giay: f32,
+    pub dang_phat: bool,
+    pub toc_do: f32,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemDongThoiGian {
+    /// Độ dài clip đang chọn (giây); 0 = không có clip.
+    pub dai: f32,
+    pub giay: f32,
+    pub fps: f32,
+    pub dang_phat: bool,
+    /// Thời điểm các khung khoá (giây).
+    pub khoa: Vec<f32>,
+    /// Vùng lặp (đầu, cuối) giây.
+    pub lap: Option<(f32, f32)>,
+}
+
+/// Một mẫu trong thư viện. `loai` = "than" | "mat" | "toc" | "do" | "dong".
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct MauXem {
+    pub id: String,
+    pub ten: String,
+    pub loai: String,
+    pub anh_nho: Option<AnhRgba8>,
+    pub noi_dung: DuAnTomTat,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemThuVien {
+    pub mau: Vec<MauXem>,
+    /// Dự án hiện tại (để bảng dựng `ApMau { cu }` đúng các phần mẫu thay).
+    pub hien_tai: DuAnTomTat,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct DongLoi {
+    /// Tầng gây lỗi (`None` = lỗi chung: tệp, nạp…).
+    pub tang: Option<TangId>,
+    pub noi_dung: String,
+    /// Số lần lỗi này lặp lại.
+    pub lan: u32,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemBaoLoi {
+    pub loi: Vec<DongLoi>,
+}
+
+/// Dải trên + thẻ Biểu cảm: trạng thái app bằng lời thường (app điền mỗi khung).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemDeDung {
+    /// Việc đang làm ("Đang mặc áo… 12 s") hoặc "Sẵn sàng".
+    pub trang_thai: String,
+    pub dang_tinh: bool,
+    /// Lỗi mới nhất bằng lời thường (`None` = không có).
+    pub loi_moi: Option<String>,
+    pub chop_mat: bool,
+    pub nhin_theo: bool,
+    /// Thẻ Chuyển động: ô "Tóc đung đưa".
+    pub toc_dung_dua: bool,
+    /// Thẻ Chuyển động: ô "Áo đung đưa".
+    pub ao_dung_dua: bool,
+    /// Lý do chưa bật được áo đung đưa ("đang chuẩn bị…", "chưa mặc áo"…); `Some` → ô mờ (trừ khi đang bật).
+    pub ao_cho: Option<String>,
+}
+
+/// Bố cục chung: dữ liệu của MỌI bảng con.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct XemBoCuc {
+    pub de_dung: XemDeDung,
+    pub thong_tin: XemThongTin,
+    pub goc_nhin: XemGocNhin,
+    pub cai_dat: XemCaiDat,
+    pub nut_gat: XemNutGat,
+    pub cay_xuong: XemCayXuong,
+    pub tao_than: XemTaoThan,
+    pub tao_mat: XemTaoMat,
+    pub chon_toc: XemChonToc,
+    pub chon_do: XemChonDo,
+    /// Đồ lót mặc sẵn (khối trong thẻ Quần áo).
+    pub do_lot: crate::do_lot::DoLot,
+    pub chuyen_dong: XemChuyenDong,
+    pub dong_thoi_gian: XemDongThoiGian,
+    pub thu_vien: XemThuVien,
+    pub bao_loi: XemBaoLoi,
+}

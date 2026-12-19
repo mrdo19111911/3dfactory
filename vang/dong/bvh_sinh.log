@@ -1,0 +1,28 @@
+# lenh: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --python xuong/vang_py/sinh_dong_bvh.py
+	parsing bvh 'D:\\single-person-v4\\xuong\\vang\\dong\\bvh_nguoi_zxy.bvh'...	zero length node found: Hips
+0.0027
+	importing to blender...	zero length bone found: Hips
+Done in 0.0148
+
+DA GHI D:\single-person-v4\xuong\vang\dong\bvh_nguoi_zxy.npz  F=20 B=22
+	parsing bvh 'D:\\single-person-v4\\xuong\\vang\\dong\\bvh_nguoi_yxz.bvh'...	zero length node found: Hips
+0.0018
+	importing to blender...	zero length bone found: Hips
+Done in 0.0113
+
+DA GHI D:\single-person-v4\xuong\vang\dong\bvh_nguoi_yxz.npz  F=25 B=22
+	parsing bvh 'D:\\single-person-v4\\xuong\\vang\\dong\\bvh_nho_xyz.bvh'...	zero length node found: Goc
+0.0005
+	importing to blender...Done in 0.0045
+
+DA GHI D:\single-person-v4\xuong\vang\dong\bvh_nho_xyz.npz  F=12 B=4
+	parsing bvh 'D:\\single-person-v4\\xuong\\vang\\dong\\bvh_zlen_zyx.bvh'...	zero length node found: Hips
+0.0011
+	importing to blender...	zero length bone found: Hips
+Done in 0.0096
+
+DA GHI D:\single-person-v4\xuong\vang\dong\bvh_zlen_zyx.npz  F=15 B=22
+OK sinh_dong_bvh
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,19 @@
+{
+ "_mo_ta": {
+  "lenh": "python xuong/vang_py/sinh_xuat_vrm.py",
+  "dap_an": "vrm_mo_rong(...)['meta']",
+  "tep_nguon": [
+   {
+    "duong_dan": "D:/single-person-v4/bo_xuong/_glb_vrm.py",
+    "bam": "sha256=4267a840233a7282d3e54bea6ca107d5176a5180e2d56e6dec41e98ed8967dd3 md5=0504cf018ab39f1ece12e3daeb01e233"
+   }
+  ]
+ },
+ "meta": {
+  "name": "nhan_vat",
+  "authors": [
+   "bo_xuong"
+  ],
+  "licenseUrl": "https://vrm.dev/licenses/1.0/"
+ }
+}

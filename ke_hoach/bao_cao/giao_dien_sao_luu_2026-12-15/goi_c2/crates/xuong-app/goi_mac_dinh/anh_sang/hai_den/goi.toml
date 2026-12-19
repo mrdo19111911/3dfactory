@@ -1,0 +1,17 @@
+# 2 đèn: đèn chính có bóng + đèn phụ phía đối diện (yếu hơn, không bóng) + môi trường.
+# Độ rọi trung bình trên cầu: (1 + 0,5) · 1/4 + 0,625 = 1.
+# Thứ tự [[den]] có nghĩa: đốm sáng mắt lấy đèn đầu, bóng lấy đèn `bong = true` đầu tiên.
+ten = "2 đèn"
+thu_tu = 3
+moi_truong = 0.625
+
+[[den]]
+huong = [-0.4, -1.0, -0.6]
+cuong_do = 1.0
+bong = true
+
+# đèn phụ: đối diện đèn chính theo trục ngang, chếch ra trước, tia đi xuống nhẹ
+[[den]]
+huong = [0.7, -0.2, -0.7]
+cuong_do = 0.5
+bong = false

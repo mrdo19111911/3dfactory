@@ -1,0 +1,136 @@
+//! Chia nhỏ tam giác theo độ lệch pháp tuyến ở tầng HIỂN THỊ (`xuong_chia`): lưới da (GanDa lưới 0) và mọi lưới
+//! tầng Vai được thay bằng lưới con đã chia. Bật → `canh()` đưa `vat` này thay vật thường; tắt → bỏ hết lưới con.
+//! Lập lại bảng khi id nguồn đổi, tham số đổi hoặc vừa bật; vị trí đổi cùng id → chỉ đặt lại đỉnh + `ghi_dinh`.
+use crate::canh_luoi::LuoiDaTai;
+use crate::kieu::{LuoiVe, TangId};
+use xuong_chia::{lap_bang, BangChia, ThamSo};
+use xuong_ve::kieu::{BoVe, IdLuoi, VatVe, Vec3};
+
+/// Lưới thứ `i` của tầng `t` có được chia không: da (GanDa lưới 0, kể cả lưới đơn và phần 0 của thân từ tệp)
+/// và mọi lưới tầng Vai. Mắt, răng, móng, lông, tóc… không chia.
+pub(crate) fn duoc_chia(t: TangId, i: usize) -> bool {
+    t == TangId::Vai || (t == TangId::GanDa && i == 0)
+}
+
+/// Bảng chia + lưới con của một lưới nguồn.
+#[derive(Clone, Debug, Default, PartialEq)]
+struct Mem {
+    nguon: IdLuoi,
+    /// Bản chép vị trí nguồn lúc đặt đỉnh gần nhất.
+    vi_tri: Vec<Vec3>,
+    bang: BangChia,
+    /// None = bảng không chia gì (dùng thẳng lưới nguồn).
+    con: Option<LuoiDaTai>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ChiaCanh {
+    pub bat: bool,
+    pub ts: ThamSo,
+    /// Vật vẽ khi bật: bản chép `vat` thường, `luoi` đổi sang lưới con ở mục được chia.
+    pub vat: Vec<VatVe>,
+    /// Theo chỉ số `vat` thường; None = không chia (không thuộc diện chia, hoặc đang ẩn chưa lập).
+    mem: Vec<Option<Mem>>,
+    /// Tham số lúc lập các bảng đang giữ; None = chưa bật / vừa tắt.
+    ts_cu: Option<ThamSo>,
+}
+
+impl ChiaCanh {
+    /// Gọi mỗi khung TRƯỚC `lpt.cap_nhat`, với (được chia?, lưới, vật thường) theo thứ tự `vat` thường.
+    pub(crate) fn cap_nhat<'a>(&mut self, nguon: impl Iterator<Item = (bool, &'a LuoiDaTai, &'a VatVe)>, bv: &mut dyn BoVe) {
+        if !self.bat {
+            if self.ts_cu.take().is_some() {
+                self.bo_het(bv);
+                self.vat = Vec::new();
+            }
+            return;
+        }
+        if self.ts_cu != Some(self.ts) {
+            self.bo_het(bv);
+            self.ts_cu = Some(self.ts);
+        }
+        self.vat.clear();
+        let mut k = 0;
+        for (chia, l, v) in nguon {
+            if k == self.mem.len() {
+                self.mem.push(None);
+            }
+            let m = &mut self.mem[k];
+            k += 1;
+            if m.as_ref().is_some_and(|m| !chia || m.nguon != l.id) {
+                bo(m.take(), bv);
+            }
+            if let Some(m) = m.as_mut() {
+                if v.hien {
+                    dat_lai(m, &l.luoi, bv); // đang ẩn: không đặt đỉnh / ghi bộ vẽ; hiện lại thì vị trí lệch → đặt đúng
+                }
+            } else if chia && v.hien {
+                *m = Some(lap(l, &self.ts, bv));
+            }
+            let id = m.as_ref().and_then(|m| m.con.as_ref()).map_or(v.luoi, |c| c.id);
+            self.vat.push(VatVe { luoi: id, ..v.clone() });
+        }
+        for m in self.mem.drain(k..) {
+            bo(m, bv);
+        }
+    }
+
+    /// Thay lưới nguồn bằng lưới con (cho chế độ Lệch pháp tuyến tô màu lưới đã chia). Tắt → giữ nguyên.
+    pub(crate) fn thay<'a>(&'a self, nguon: impl Iterator<Item = (&'a LuoiDaTai, &'a VatVe)> + 'a) -> impl Iterator<Item = (&'a LuoiDaTai, &'a VatVe)> + 'a {
+        nguon.enumerate().map(move |(k, (l, v))| (self.mem.get(k).and_then(|m| m.as_ref()?.con.as_ref()).unwrap_or(l), v))
+    }
+
+    /// Chép lại vật liệu / hiện / mã chọn từ `vat` thường (đổi sau `cap_nhat` trong cùng khung), giữ nguyên `luoi`.
+    pub(crate) fn dong_bo_vat(&mut self, vat: &[VatVe]) {
+        if self.bat {
+            for (c, v) in self.vat.iter_mut().zip(vat) {
+                *c = VatVe { luoi: c.luoi, ..v.clone() };
+            }
+        }
+    }
+
+    /// Tổng số tam giác (trước, sau khi chia) của các lưới đang giữ bảng.
+    pub fn so_tam(&self) -> (usize, usize) {
+        self.mem.iter().flatten().fold((0, 0), |(a, b), m| {
+            (a + m.bang.so_tam_goc(), b + m.con.as_ref().map_or(m.bang.so_tam_goc(), |c| c.luoi.tam.len()))
+        })
+    }
+
+    fn bo_het(&mut self, bv: &mut dyn BoVe) {
+        for m in self.mem.drain(..) {
+            bo(m, bv);
+        }
+    }
+}
+
+fn bo(m: Option<Mem>, bv: &mut dyn BoVe) {
+    if let Some(c) = m.and_then(|m| m.con) {
+        bv.bo(c.id);
+    }
+}
+
+/// Lập bảng trên vị trí hiện tại; có chia thì tải lưới con.
+fn lap(l: &LuoiDaTai, ts: &ThamSo, bv: &mut dyn BoVe) -> Mem {
+    let lv = &l.luoi;
+    let bang = lap_bang(&lv.vi_tri, &lv.tam, ts);
+    let con = (!bang.khong_chia()).then(|| {
+        let (mut vi_tri, mut phap) = (Vec::new(), Vec::new());
+        bang.dat_dinh(&lv.vi_tri, &lv.phap, &mut vi_tri, &mut phap);
+        let uv = lv.uv.as_ref().map(|uv| bang.noi_suy(uv, |a, b| (*a + *b) * 0.5));
+        let luoi = LuoiVe { vi_tri, phap, uv, tam: bang.tam.clone(), dong: true };
+        LuoiDaTai { id: bv.tai_luoi(&luoi), luoi }
+    });
+    Mem { nguon: l.id, vi_tri: lv.vi_tri.clone(), bang, con }
+}
+
+/// Cùng id nguồn (cùng cấu trúc), vị trí đổi → đặt lại đỉnh theo bảng cũ, ghi lên bộ vẽ (không cấp phát bộ đệm).
+fn dat_lai(m: &mut Mem, lv: &LuoiVe, bv: &mut dyn BoVe) {
+    if m.vi_tri == lv.vi_tri {
+        return;
+    }
+    m.vi_tri.clone_from(&lv.vi_tri);
+    if let Some(c) = &mut m.con {
+        m.bang.dat_dinh(&lv.vi_tri, &lv.phap, &mut c.luoi.vi_tri, &mut c.luoi.phap);
+        bv.ghi_dinh(c.id, 0, &c.luoi.vi_tri, &c.luoi.phap);
+    }
+}

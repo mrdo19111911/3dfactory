@@ -1,0 +1,81 @@
+    Finished `thu` profile [optimized] target(s) in 0.39s
+     Running tests\glb_mac_do.rs (target\thu\build\xuong-app/d5113c8e72baf143\out\glb_mac_do-d5113c8e72baf143.exe)
+
+running 3 tests
+test bam_do_may_antonia ... BĂM do_chien x1: 9135 đỉnh 10238d42d6b10099
+BĂM bo_cong_so x1: 20145 đỉnh 848ed53124f4f2b6
+BĂM do_chien x1.02: 9135 đỉnh 445770f0e0e9c390
+BĂM bo_cong_so x1.02: 20145 đỉnh b2bf63123f415298
+ok
+test do_khoi_roi ... 703 khối; khối lớn nhất 69164 tam giác
+  3736 tam giác, kc tới khối lớn nhất (mm): p05    1.47 p50    1.92 p95    2.41 max    4.38; y 1.24–1.48, rộng 0.30
+  3088 tam giác, kc tới khối lớn nhất (mm): p05    1.58 p50    1.98 p95    5.54 max   14.79; y 0.87–1.04, rộng 0.33
+  1024 tam giác, kc tới khối lớn nhất (mm): p05   -3.55 p50   -1.37 p95    2.88 max    4.75; y 1.62–1.65, rộng 0.02
+  1024 tam giác, kc tới khối lớn nhất (mm): p05   -3.60 p50   -1.37 p95    2.93 max    4.82; y 1.62–1.65, rộng 0.02
+   184 tam giác, kc tới khối lớn nhất (mm): p05    0.16 p50    0.23 p95    0.30 max    0.36; y 1.64–1.66, rộng 0.04
+   184 tam giác, kc tới khối lớn nhất (mm): p05    0.16 p50    0.24 p95    0.30 max    0.36; y 1.64–1.66, rộng 0.04
+   138 tam giác, kc tới khối lớn nhất (mm): p05    0.21 p50    0.33 p95    0.44 max    0.53; y 1.63–1.64, rộng 0.03
+   138 tam giác, kc tới khối lớn nhất (mm): p05    0.23 p50    0.35 p95    0.41 max    0.42; y 1.62–1.63, rộng 0.03
+   138 tam giác, kc tới khối lớn nhất (mm): p05    0.21 p50    0.34 p95    0.44 max    0.53; y 1.63–1.64, rộng 0.03
+   138 tam giác, kc tới khối lớn nhất (mm): p05    0.24 p50    0.35 p95    0.41 max    0.42; y 1.62–1.63, rộng 0.03
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.09 p50    0.62 p95    1.01 max    1.01; y 1.63–1.63, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.09 p50    0.49 p95    0.82 max    0.82; y 1.63–1.63, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.02 p50    0.47 p95    1.27 max    1.27; y 1.63–1.63, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.10 p50    0.55 p95    1.40 max    1.40; y 1.63–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.04 p50    0.51 p95    1.58 max    1.58; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.08 p50    0.48 p95    1.14 max    1.14; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.04 p50    0.35 p95    1.08 max    1.08; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.12 p50    0.68 p95    1.29 max    1.29; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.07 p50    0.64 p95    1.60 max    1.60; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.12 p50    0.83 p95    1.73 max    1.73; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.08 p50    0.86 p95    1.96 max    1.96; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.11 p50    0.60 p95    1.43 max    1.43; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.04 p50    0.70 p95    1.53 max    1.53; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.11 p50    0.87 p95    1.85 max    1.85; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.01 p50    0.68 p95    1.50 max    1.50; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.02 p50    0.64 p95    1.57 max    1.57; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05   -0.01 p50    0.56 p95    1.43 max    1.43; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.05 p50    0.72 p95    1.64 max    1.64; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.06 p50    0.87 p95    1.99 max    1.99; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05   -0.02 p50    0.62 p95    1.49 max    1.49; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.03 p50    0.84 p95    1.99 max    1.99; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.09 p50    0.87 p95    1.81 max    1.81; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.04 p50    0.94 p95    2.02 max    2.02; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.10 p50    1.06 p95    2.21 max    2.21; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.02 p50    0.92 p95    2.10 max    2.10; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.15 p50    1.10 p95    2.22 max    2.22; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.05 p50    0.98 p95    2.25 max    2.25; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.11 p50    1.05 p95    2.26 max    2.26; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.02 p50    1.09 p95    2.28 max    2.28; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.09 p50    1.27 p95    2.44 max    2.44; y 1.64–1.64, rộng 0.00
+ok
+test do_lot_glb_loi_ra ... CĂN CỨNG [do_chien]: co 0.9587, dời cả bộ (-6.2, 0.0, -8.6) cm, khoá y (chạm sàn)
+CĂN CỨNG [do_chien] mảnh 'Object_4|material': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_19|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_22|material_6': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_44|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (-9.2, 0.0, -1.1) cm về bàn chân
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (9.1, 0.0, -1.1) cm về bàn chân
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal", "Object_22|material_6"]: dời (41.4, 6.1, -7.0) cm, trung vị |kc| 12.1 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (39.6, 1.3, -7.0) cm, trung vị |kc| 22.8 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-42.0, 3.9, 0.8) cm, trung vị |kc| 25.5 → 1.5 cm (nhận khi < 2 cm): NHẬN
+CẢNH BÁO kiểm đầu vào [do_chien] Object_30|Gloves: trung vị 8.0 cm, p10 1.9 cm (còn sát thân một phần), dời cứng tham khảo 11.3 cm còn 1.5 cm → không lệch cứng, giữ lại cho vừa dáng
+do_chien: mặc được sau 8.6 s
+  đồ lót trong GLB: 5874 đỉnh, áo che 3008, lòi ra ngoài áo 822, không có áo phía trên 2055
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.8, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.8, 0.0, 10.2) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.8, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 29 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 28 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+bo_cong_so: mặc được sau 6.0 s
+  đồ lót trong GLB: 5874 đỉnh, áo che 3624, lòi ra ngoài áo 992, không có áo phía trên 1275
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 16.86s
+

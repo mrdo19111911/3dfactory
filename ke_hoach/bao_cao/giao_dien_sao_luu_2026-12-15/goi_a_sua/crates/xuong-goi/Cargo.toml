@@ -1,0 +1,8 @@
+[package]
+name = "xuong-goi"
+version.workspace = true
+edition.workspace = true
+description = "Kho gói dữ liệu nạp nóng: tìm thư mục, đọc goi.toml, dò thay đổi, giữ bản tốt gần nhất, gom lỗi"
+
+# Chỉ dùng thư viện chuẩn. Kho không biết định dạng tệp: mỗi loại gói đưa vào một hàm đọc.
+[dependencies]

@@ -1,0 +1,11 @@
+# 1 đèn: đèn chính có bóng + môi trường yếu. Độ rọi trung bình trên cầu: 4/3 · 1/4 + 2/3 = 1.
+# Thứ tự [[den]] có nghĩa: đốm sáng mắt lấy đèn đầu, bóng lấy đèn `bong = true` đầu tiên.
+# Ánh sáng môi trường không xoay theo hướng đèn. `huong` là hướng tia ĐI (từ đèn tới cảnh), app tự chuẩn hoá.
+ten = "1 đèn"
+thu_tu = 2
+moi_truong = 0.6666667
+
+[[den]]
+huong = [-0.4, -1.0, -0.6]
+cuong_do = 1.3333334
+bong = true

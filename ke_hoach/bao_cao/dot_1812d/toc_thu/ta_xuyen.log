@@ -1,0 +1,178 @@
+warning: use of deprecated type alias `egui::WidgetType`: Renamed to `egui::Role` (a re-export of `accesskit::Role`). Note that some variants were renamed too, e.g. `WidgetType::TextEdit` is now `Role::TextInput`.
+  --> crates\xuong-bang\src\chia_nho.rs:97:62
+   |
+97 |             r.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, "Đóng tách")); // tên truy cập theo hợp đồng
+   |                                                              ^^^^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `xuong-bang` (lib) generated 1 warning
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+    Finished `thu` profile [optimized] target(s) in 15.22s
+     Running tests\toc_xuyen_than.rs (target\thu\build\xuong-app/286c151334433363\out\toc_xuyen_than-286c151334433363.exe)
+
+running 1 test
+white_hair_arraged_to_one_side_with_bones: 7649 đỉnh tóc, dựng 1.2 s
+voluminous_long_ponytail_with_bones: 21273 đỉnh tóc, dựng 1.3 s
+sinh_ngang_cam: 23858 đỉnh tóc, dựng 1.4 s
+sinh_mai_ngang: 23858 đỉnh tóc, dựng 1.4 s
+sinh_dai_thang: 32858 đỉnh tóc, dựng 1.5 s
+sinh_dai_song: 36158 đỉnh tóc, dựng 1.5 s
+sinh_bui_cao: 20969 đỉnh tóc, dựng 1.3 s
+kiểu tóc                                     tư thế                  số  max mm xương gần chỗ sâu nhất
+white_hair_arraged_to_one_side_with_bones    A                        0     0.0 -
+white_hair_arraged_to_one_side_with_bones    cui_40_quay_70           0     0.0 -
+white_hair_arraged_to_one_side_with_bones    gio_tay_160              0     0.0 -
+white_hair_arraged_to_one_side_with_bones    ngoi                     0     0.0 -
+white_hair_arraged_to_one_side_with_bones    di_bo#0                  0     0.0 -
+white_hair_arraged_to_one_side_with_bones    di_bo#1                  0     0.0 -
+white_hair_arraged_to_one_side_with_bones    di_bo#2                  0     0.0 -
+white_hair_arraged_to_one_side_with_bones    di_bo#3                  0     0.0 -
+white_hair_arraged_to_one_side_with_bones    di_bo#4                  0     0.0 -
+white_hair_arraged_to_one_side_with_bones    di_bo#5                  0     0.0 -
+white_hair_arraged_to_one_side_with_bones    di_bo#6                  0     0.0 -
+white_hair_arraged_to_one_side_with_bones    di_bo#7                  0     0.0 -
+white_hair_arraged_to_one_side_with_bones    chay#0                   0     0.0 -
+white_hair_arraged_to_one_side_with_bones    chay#1                   0     0.0 -
+white_hair_arraged_to_one_side_with_bones    chay#2                   0     0.0 -
+white_hair_arraged_to_one_side_with_bones    chay#3                   0     0.0 -
+white_hair_arraged_to_one_side_with_bones    chay#4                   0     0.0 -
+white_hair_arraged_to_one_side_with_bones    chay#5                   0     0.0 -
+white_hair_arraged_to_one_side_with_bones    chay#6                   0     0.0 -
+white_hair_arraged_to_one_side_with_bones    chay#7                   0     0.0 -
+voluminous_long_ponytail_with_bones          A                        0     0.0 -
+voluminous_long_ponytail_with_bones          cui_40_quay_70           0     0.0 -
+voluminous_long_ponytail_with_bones          gio_tay_160              0     0.0 -
+voluminous_long_ponytail_with_bones          ngoi                     0     0.0 -
+voluminous_long_ponytail_with_bones          di_bo#0                  0     0.0 -
+voluminous_long_ponytail_with_bones          di_bo#1                  0     0.0 -
+voluminous_long_ponytail_with_bones          di_bo#2                  0     0.0 -
+voluminous_long_ponytail_with_bones          di_bo#3                  0     0.0 -
+voluminous_long_ponytail_with_bones          di_bo#4                  0     0.0 -
+voluminous_long_ponytail_with_bones          di_bo#5                  0     0.0 -
+voluminous_long_ponytail_with_bones          di_bo#6                  0     0.0 -
+voluminous_long_ponytail_with_bones          di_bo#7                  0     0.0 -
+voluminous_long_ponytail_with_bones          chay#0                   0     0.0 -
+voluminous_long_ponytail_with_bones          chay#1                  31    38.6 head
+voluminous_long_ponytail_with_bones          chay#2                   0     0.0 -
+voluminous_long_ponytail_with_bones          chay#3                   0     0.0 -
+voluminous_long_ponytail_with_bones          chay#4                   1     8.5 head
+voluminous_long_ponytail_with_bones          chay#5                  27    25.8 head
+voluminous_long_ponytail_with_bones          chay#6                   3    11.4 neck
+voluminous_long_ponytail_with_bones          chay#7                   0     0.0 -
+sinh_ngang_cam                               A                        0     0.0 -
+sinh_ngang_cam                               cui_40_quay_70           0     0.0 -
+sinh_ngang_cam                               gio_tay_160              0     0.0 -
+sinh_ngang_cam                               ngoi                     0     0.0 -
+sinh_ngang_cam                               di_bo#0                  0     0.0 -
+sinh_ngang_cam                               di_bo#1                  0     0.0 -
+sinh_ngang_cam                               di_bo#2                  0     0.0 -
+sinh_ngang_cam                               di_bo#3                  0     0.0 -
+sinh_ngang_cam                               di_bo#4                  0     0.0 -
+sinh_ngang_cam                               di_bo#5                  0     0.0 -
+sinh_ngang_cam                               di_bo#6                  0     0.0 -
+sinh_ngang_cam                               di_bo#7                  0     0.0 -
+sinh_ngang_cam                               chay#0                   0     0.0 -
+sinh_ngang_cam                               chay#1                   0     0.0 -
+sinh_ngang_cam                               chay#2                   0     0.0 -
+sinh_ngang_cam                               chay#3                   2     9.0 head
+sinh_ngang_cam                               chay#4                   0     0.0 -
+sinh_ngang_cam                               chay#5                   0     0.0 -
+sinh_ngang_cam                               chay#6                   0     0.0 -
+sinh_ngang_cam                               chay#7                   0     0.0 -
+sinh_mai_ngang                               A                        0     0.0 -
+sinh_mai_ngang                               cui_40_quay_70           2    20.7 spine.003
+sinh_mai_ngang                               gio_tay_160              0     0.0 -
+sinh_mai_ngang                               ngoi                     0     0.0 -
+sinh_mai_ngang                               di_bo#0                  0     0.0 -
+sinh_mai_ngang                               di_bo#1                  0     0.0 -
+sinh_mai_ngang                               di_bo#2                  0     0.0 -
+sinh_mai_ngang                               di_bo#3                  0     0.0 -
+sinh_mai_ngang                               di_bo#4                  0     0.0 -
+sinh_mai_ngang                               di_bo#5                  0     0.0 -
+sinh_mai_ngang                               di_bo#6                  0     0.0 -
+sinh_mai_ngang                               di_bo#7                  0     0.0 -
+sinh_mai_ngang                               chay#0                   0     0.0 -
+sinh_mai_ngang                               chay#1                   0     0.0 -
+sinh_mai_ngang                               chay#2                   0     0.0 -
+sinh_mai_ngang                               chay#3                   0     0.0 -
+sinh_mai_ngang                               chay#4                   0     0.0 -
+sinh_mai_ngang                               chay#5                   0     0.0 -
+sinh_mai_ngang                               chay#6                   0     0.0 -
+sinh_mai_ngang                               chay#7                   0     0.0 -
+sinh_dai_thang                               A                        0     0.0 -
+sinh_dai_thang                               cui_40_quay_70          12     6.3 head
+sinh_dai_thang                               gio_tay_160              0     0.0 -
+sinh_dai_thang                               ngoi                     0     0.0 -
+sinh_dai_thang                               di_bo#0                  5     9.4 upper_arm.L
+sinh_dai_thang                               di_bo#1                  0     0.0 -
+sinh_dai_thang                               di_bo#2                  0     0.0 -
+sinh_dai_thang                               di_bo#3                  0     0.0 -
+sinh_dai_thang                               di_bo#4                  1     5.5 upper_arm.R
+sinh_dai_thang                               di_bo#5                  0     0.0 -
+sinh_dai_thang                               di_bo#6                  9    24.2 spine.003
+sinh_dai_thang                               di_bo#7                  0     0.0 -
+sinh_dai_thang                               chay#0                   6     8.4 spine.003
+sinh_dai_thang                               chay#1                   0     0.0 -
+sinh_dai_thang                               chay#2                   0     0.0 -
+sinh_dai_thang                               chay#3                  21    23.6 upper_arm.R
+sinh_dai_thang                               chay#4                  11     8.4 spine.003
+sinh_dai_thang                               chay#5                   0     0.0 -
+sinh_dai_thang                               chay#6                   1     8.2 upper_arm.L
+sinh_dai_thang                               chay#7                  36    18.1 upper_arm.L
+sinh_dai_song                                A                        0     0.0 -
+sinh_dai_song                                cui_40_quay_70           7     9.7 spine.003
+sinh_dai_song                                gio_tay_160              0     0.0 -
+sinh_dai_song                                ngoi                     0     0.0 -
+sinh_dai_song                                di_bo#0                  0     0.0 -
+sinh_dai_song                                di_bo#1                  0     0.0 -
+sinh_dai_song                                di_bo#2                  0     0.0 -
+sinh_dai_song                                di_bo#3                  0     0.0 -
+sinh_dai_song                                di_bo#4                  0     0.0 -
+sinh_dai_song                                di_bo#5                  0     0.0 -
+sinh_dai_song                                di_bo#6                  0     0.0 -
+sinh_dai_song                                di_bo#7                  0     0.0 -
+sinh_dai_song                                chay#0                   0     0.0 -
+sinh_dai_song                                chay#1                   0     0.0 -
+sinh_dai_song                                chay#2                   0     0.0 -
+sinh_dai_song                                chay#3                   1     5.2 upper_arm.L
+sinh_dai_song                                chay#4                   0     0.0 -
+sinh_dai_song                                chay#5                   0     0.0 -
+sinh_dai_song                                chay#6                   0     0.0 -
+sinh_dai_song                                chay#7                   0     0.0 -
+sinh_bui_cao                                 A                        0     0.0 -
+sinh_bui_cao                                 cui_40_quay_70           0     0.0 -
+sinh_bui_cao                                 gio_tay_160              0     0.0 -
+sinh_bui_cao                                 ngoi                     0     0.0 -
+sinh_bui_cao                                 di_bo#0                  0     0.0 -
+sinh_bui_cao                                 di_bo#1                  0     0.0 -
+sinh_bui_cao                                 di_bo#2                  0     0.0 -
+sinh_bui_cao                                 di_bo#3                  0     0.0 -
+sinh_bui_cao                                 di_bo#4                  0     0.0 -
+sinh_bui_cao                                 di_bo#5                  0     0.0 -
+sinh_bui_cao                                 di_bo#6                  0     0.0 -
+sinh_bui_cao                                 di_bo#7                  0     0.0 -
+sinh_bui_cao                                 chay#0                   0     0.0 -
+sinh_bui_cao                                 chay#1                   0     0.0 -
+sinh_bui_cao                                 chay#2                   0     0.0 -
+sinh_bui_cao                                 chay#3                   0     0.0 -
+sinh_bui_cao                                 chay#4                   0     0.0 -
+sinh_bui_cao                                 chay#5                   0     0.0 -
+sinh_bui_cao                                 chay#6                   0     0.0 -
+sinh_bui_cao                                 chay#7                   0     0.0 -
+
+thread 'toc_khong_xuyen_than_khi_cu_dong' (33584) panicked at crates\xuong-app\tests\toc_xuyen_than.rs:184:5:
+assertion `left == right` failed: đỉnh tóc sâu > 3 mm trong thân (bảng trên)
+  left: 176
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test toc_khong_xuyen_than_khi_cu_dong ... FAILED
+
+failures:
+
+failures:
+    toc_khong_xuyen_than_khi_cu_dong
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 42.02s
+
+error: test failed, to rerun pass `-p xuong-app --test toc_xuyen_than`

@@ -1,0 +1,184 @@
+    Finished `release` profile [optimized] target(s) in 0.18s
+     Running unittests src\lib.rs (target\release\build\xuong-va-cham/2151a2faa251f990\out\xuong_va_cham-2151a2faa251f990.exe)
+
+running 2 tests
+lưới giả: 48 thành phần, 6004 điểm trùng bit
+test kc_hop::kc_hop_thu::trung_tung_bit_luoi_gia_nhieu_khoi ... ok
+thân thật: 5 thành phần, 6004 điểm trùng bit
+test kc_hop::kc_hop_thu::trung_tung_bit_luoi_than_that ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests\cau.rs (target\release\build\xuong-va-cham/f1239f16fa4c90e9\out\cau-f1239f16fa4c90e9.exe)
+
+running 3 tests
+test kc_co_dau_va_phap_tuyen ... ok
+test trung_tam_day_theo_y ... ok
+TOC-1.1: min(|q−c| − (r+r_hat)) = -1.4901161e-7; số điểm ngoài = 84536
+test day_1e5_diem_ra_ngoai ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\day_ra.rs (target\release\build\xuong-va-cham/3a0931593f177046\out\day_ra-3a0931593f177046.exe)
+
+running 3 tests
+test nhom_rong_khong_doi_bit_va_ca_bat_kha ... ok
+2 cầu giao nhau: thoát 10000/10000, còn trong 0
+3 hình chồng: thoát 10000/10000, còn trong 0
+test hai_cau_giao_nhau_mot_phan ... ok
+test ba_hinh_chong_nhau ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\gia.rs (target\release\build\xuong-va-cham/24c2981b1e1b996c\out\gia-24c2981b1e1b996c.exe)
+
+running 6 tests
+test hinh_gia_hop_le ... ok
+test khung_rong_van_chay ... ok
+test xorshift_lap_lai_va_trong_mien ... ok
+test luoi_cau_kin_dung_ban_kinh ... ok
+test than_tru_hop_le ... ok
+test than_kin_20k ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\han_dinh.rs (target\release\build\xuong-va-cham/baa6cb3e3647e2d9\out\han_dinh-baa6cb3e3647e2d9.exe)
+
+running 4 tests
+test han_xac_dinh_va_dung_sai ... ok
+lỗi: lưới hở: 9 cạnh biên (BaoCaoLuoi { so_canh_bien: 9, so_canh_da_tap: 0, so_tam_suy_bien: 0, huong_nhat_quan: true, so_canh_lech_huong: 0 })
+test luoi_thung_bao_loi_so_canh_bien ... ok
+test da_tap_lech_huong_lat_nguoc ... ok
+seam đã hàn: sai dấu 0/9882
+test seam_sau_han_kin_dau_dung ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\kc_luoi.rs (target\release\build\xuong-va-cham/86373cc81a63517b\out\kc_luoi-86373cc81a63517b.exe)
+
+running 8 tests
+test do_toc_do_than_20k ... ignored, đo tốc độ: chạy tay --release -- --ignored --nocapture
+test diem_gan_tam_giac_cac_vung ... ok
+test luoi_bam_chua_moi_tam_giac_tang_dan ... ok
+test suy_bien_khong_nan_va_rong ... ok
+test dau_than_dung_hinh_hoc ... ok
+cầu: lệch giải tích max 0.2401 mm, xét dấu 9981 điểm
+test cau_so_giai_tich ... ok
+test lap_lai_bit_va_diem_xa ... ok
+so vét cạn: lệch max 0e0 m, sai dấu 0/10000
+test so_vet_can_1e4_diem ... ok
+
+test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.73s
+
+     Running tests\suy_khung.rs (target\release\build\xuong-va-cham/5da0e39a3c7a2351\out\suy_khung-5da0e39a3c7a2351.exe)
+
+running 7 tests
+r suy hong = 0.10000
+r suy nguc = 0.10000
+cầu đầu: tâm Vec3(2.0344673e-9, 0.12935095, -6.1350053e-10) r 0.1206
+test ra_the_gioi_dung_cho ... ok
+test ban_kinh_va_nhom ... ok
+test bien_khong_panic ... ok
+lệch hệ xương sau xoay+dời: 1.1920929e-7
+test khop_ten_vrm_va_bo_ten_la ... ok
+test lap_lai_bit ... ok
+test bat_bien_xoay_doi ... ok
+hong: bao 73.9% (737 đỉnh), lồi max 0.00 mm
+nguc: bao 100.0% (672 đỉnh), lồi max 0.00 mm
+dau: bao 60.1% (641 đỉnh), lồi max 20.65 mm
+test bao_va_loi ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\suy_luoi.rs (target\release\build\xuong-va-cham/e66c5c38ebcb7e8f\out\suy_luoi-e66c5c38ebcb7e8f.exe)
+
+running 4 tests
+r suy hong = 0.10000
+r suy nguc = 0.10000
+trụ kín r 0.10:
+  hong            6 hình   737 đỉnh  bao  92.8 %  lồi  9.64 mm (KcLuoi cả lưới   9.64)
+  nguc            1 hình   672 đỉnh  bao 100.0 %  lồi  0.43 mm (KcLuoi cả lưới   0.43)
+  dau             7 hình   641 đỉnh  bao  92.7 %  lồi  9.64 mm (KcLuoi cả lưới   9.64)
+test tru_ban_kinh_bao_loi ... ok
+thân elip bo tròn (rx 0.125, rz 0.10):
+test bien_khong_panic ... ok
+  hong            3 hình  1585 đỉnh  bao  98.7 %  lồi  5.56 mm (KcLuoi cả lưới   5.56)
+  nguc            2 hình  1536 đỉnh  bao 100.0 %  lồi  3.60 mm (KcLuoi cả lưới   3.60)
+  dau             2 hình  1441 đỉnh  bao  93.0 %  lồi  6.46 mm (KcLuoi cả lưới   6.46)
+test elip_bo_tron_bao_loi ... ok
+  hong            3 hình  1585 đỉnh  bao  98.7 %  lồi  5.56 mm (KcLuoi cả lưới   5.56)
+  nguc            2 hình  1536 đỉnh  bao 100.0 %  lồi  3.60 mm (KcLuoi cả lưới   3.60)
+  dau             2 hình  1441 đỉnh  bao  93.0 %  lồi  6.46 mm (KcLuoi cả lưới   6.46)
+  hong            3 hình  1585 đỉnh  bao  94.3 %  lồi  7.68 mm (KcLuoi cả lưới   7.68)
+  nguc            2 hình  1536 đỉnh  bao  95.7 %  lồi  3.70 mm (KcLuoi cả lưới   3.70)
+  dau             3 hình  1441 đỉnh  bao  97.2 %  lồi  7.67 mm (KcLuoi cả lưới   7.67)
+test bat_bien_xoay_doi_va_lap_lai ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s
+
+     Running tests\suy_than_that.rs (target\release\build\xuong-va-cham/28251d17a14bd268\out\suy_than_that-28251d17a14bd268.exe)
+
+running 1 test
+thân A: 36030 đỉnh, 71980 tam giác, 54 xương
+suy 84 hình / 14 xương trong 1.14 s
+  goc             7 hình  1122 đỉnh  bao  94.4 %  lồi  9.65 mm (KcLuoi cả lưới   9.65)
+  spine.001       5 hình   489 đỉnh  bao  95.9 %  lồi  7.70 mm (KcLuoi cả lưới   7.70)
+  spine.002       4 hình   326 đỉnh  bao  93.9 %  lồi  7.68 mm (KcLuoi cả lưới   7.68)
+  spine.003      10 hình  1612 đỉnh  bao  92.7 %  lồi  9.62 mm (KcLuoi cả lưới   9.62)
+  neck            2 hình   433 đỉnh  bao  93.3 %  lồi  9.55 mm (KcLuoi cả lưới   9.55)
+  head           18 hình 15425 đỉnh  bao  92.9 %  lồi  9.67 mm (KcLuoi cả lưới  71.24)
+  shoulder.L      3 hình   153 đỉnh  bao  98.7 %  lồi  6.57 mm (KcLuoi cả lưới   6.57)
+  upper_arm.L     3 hình   511 đỉnh  bao  94.9 %  lồi  7.29 mm (KcLuoi cả lưới   7.29)
+  forearm.L       2 hình   231 đỉnh  bao 100.0 %  lồi  4.34 mm (KcLuoi cả lưới   4.34)
+  thigh.L         7 hình   706 đỉnh  bao  93.3 %  lồi  7.12 mm (KcLuoi cả lưới   7.12)
+  shin.L          9 hình   667 đỉnh  bao  92.8 %  lồi  9.66 mm (KcLuoi cả lưới   9.66)
+  foot.L          4 hình   762 đỉnh  bao  93.7 %  lồi  7.55 mm (KcLuoi cả lưới   7.55)
+  upper_arm.R     3 hình   514 đỉnh  bao  96.9 %  lồi  7.00 mm (KcLuoi cả lưới   7.00)
+  thigh.R         7 hình   706 đỉnh  bao  94.1 %  lồi  7.75 mm (KcLuoi cả lưới   7.75)
+KcLuoi cả lưới báo lồi > 10 mm ở 1976 điểm mẫu; số cuộn nhỏ nhất trên 48 điểm kiểm = 1.003
+test than_a_bao_va_loi ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.68s
+
+     Running tests\the_gioi.rs (target\release\build\xuong-va-cham/8c1baa325b4b3076\out\the_gioi-8c1baa325b4b3076.exe)
+
+running 8 tests
+test day_ra_giao_nhau_lap_va_ca_bat_kha ... ok
+test bo_ra_the_gioi_giu_nhom_va_xuong ... ok
+test day_ra_nhom_rong_khong_va_cham ... ok
+test xuong_ngoai_mt_duoc_dem ... ok
+test ti_le_lay_truc_lon_nhat ... ok
+TOC-1.3: lệch điểm max = 1.7537556000589205e-7 m; lệch tỉ lệ max = 7.1525574e-7
+test khop_nhan_ma_tran_tay ... ok
+test day_ra_lap_lai_tung_bit ... ok
+TOC-1.3 day_ra lồng nhau: min(kc − r_hat) = -7.8231096e-8
+test day_ra_hinh_long_nhau_ra_ngoai_tat_ca ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\toc_do_kc.rs (target\release\build\xuong-va-cham/49fe74eedc68524a\out\toc_do_kc-49fe74eedc68524a.exe)
+
+running 2 tests
+test do_ba_nhom_than_20k ... ignored, đo tốc độ: chạy tay --release -- --ignored --nocapture
+test than_20k_trung_bit_vet_can ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+     Running tests\vien_nang.rs (target\release\build\xuong-va-cham/a572e0cb0f11d65c\out\vien_nang-a572e0cb0f11d65c.exe)
+
+running 4 tests
+test tren_truc_va_suy_bien_khong_nan ... ok
+test diem_gan_doan_dung ... ok
+TOC-1.2: min(kc − (r+r_hat)) = -1.937151e-7; ngoài = 74879; vùng đầu mút = 49952
+test day_1e5_diem_ra_ngoai ... ok
+TOC-1.2 ulp: min(kc − muc) đầu a = -1.6864335189437085e-7, đầu b = -1.7969114327054392e-7, trên trục = -1.9838472026245668e-7
+test dau_mut_va_truc_lech_ulp ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests xuong_va_cham
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

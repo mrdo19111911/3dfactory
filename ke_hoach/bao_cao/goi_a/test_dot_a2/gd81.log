@@ -1,0 +1,80 @@
+    Finished `thu` profile [optimized] target(s) in 0.41s
+     Running tests\kich_ban.rs (target\thu\build\xuong-app/0db0e736a70325ce\out\kich_ban-0db0e736a70325ce.exe)
+
+running 1 test
+gd_8_1: ảnh mở lại vs dựng trực tiếp lệch 0.0000 %
+gd_8_1: lệch ảnh chuẩn 0.0000 %
+gd_8_1: 0.80 s, 35 khung UI, ms/khung trung vị 0.44, p99 5.95
+test gd_8_1_kich_ban_tong_tang_gia ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+
+     Running tests\kiem_gd_7_1.rs (target\thu\build\xuong-app/02de724d1b21a6cb\out\kiem_gd_7_1-02de724d1b21a6cb.exe)
+
+running 7 tests
+[kiem_7_1] nhân vật 0 đỉnh: xong=true, lỗi=XemBaoLoi { loi: [] }
+test nguon_gia_voi_may_nguoi_trong_khong_sap ... ok
+[kiem_7_1] tệp hỏng 'không tồn tại': Ok((true, true, 1, true))
+[kiem_7_1] máy hỏng ErrDung: Ok((true, true, 1))  (ok_khi_hỏng, hồi_phục, số lỗi ghi)
+[kiem_7_1] sau lệnh trùng + thanh lạ, tầng bẩn: {Than, Xuong, Da, Mat, Toc, Vai, Dong, GanDa, Ve}
+test tap_ban_dung_theo_thanh_co_doi_xuong_hay_khong ... ok
+test luoi_va_khung_khop_may_truc_tiep ... ok
+[kiem_7_1] tệp hỏng 'rỗng': Ok((true, true, 1, true))
+
+thread 'xuong-tho-tang' (30164) panicked at crates\xuong-app\tests\kiem_gd7_chung\mod.rs:82:36:
+máy thử: dung_nhan_vat panic khi x > 0,9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[kiem_7_1] máy hỏng PanicDung: Ok((true, true, 1))  (ok_khi_hỏng, hồi_phục, số lỗi ghi)
+[kiem_7_1] tệp hỏng 'rác 4 KB': Ok((true, true, 1, true))
+test hoan_tac_lam_lai_chuoi_dung_tung_bit ... ok
+[kiem_7_1] tệp hỏng 'zip cụt': Ok((true, true, 1, true))
+[kiem_7_1] 300 lệnh dồn dập: dựng khung 6 lần (thay vì 300), 29 ms tới ổn định
+
+thread 'xuong-tho-tang' (39496) panicked at crates\xuong-app\tests\kiem_gd7_chung\mod.rs:64:13:
+máy thử: luoi_nghi panic khi x > 0,9
+test don_dap_300_lenh_huy_theo_the_he_chi_con_ket_qua_cuoi ... ok
+[kiem_7_1] máy hỏng PanicLuoi: Ok((true, true, 1))  (ok_khi_hỏng, hồi_phục, số lỗi ghi)
+[kiem_7_1] tệp hỏng 'zip rỗng (chỉ EOCD)': Ok((true, true, 1, true))
+[kiem_7_1] tệp hỏng 'là thư mục': Ok((true, true, 1, true))
+[kiem_7_1] máy hỏng NanLuoi: Ok((true, true, 1))  (ok_khi_hỏng, hồi_phục, số lỗi ghi)
+[kiem_7_1] tệp hỏng 'tên có dấu + khoảng trắng': Ok((true, true, 1, true))
+test nguon_tep_hong_khong_sap_va_app_van_chay ... ok
+[kiem_7_1] máy hỏng LuoiNgan: Ok((true, true, 0))  (ok_khi_hỏng, hồi_phục, số lỗi ghi)
+
+thread 'xuong-tho-tang' (36936) panicked at crates\xuong-kieu\src\lbs.rs:92:43:
+index out of bounds: the len is 10 but the index is 12
+[kiem_7_1] máy hỏng NhanVatNgan: Ok((true, true, 1))  (ok_khi_hỏng, hồi_phục, số lỗi ghi)
+test may_nguoi_hong_khong_sap_app_va_phuc_hoi ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\kiem_gd_7_5.rs (target\thu\build\xuong-app/f91618bf8afd5d45\out\kiem_gd_7_5-f91618bf8afd5d45.exe)
+
+running 6 tests
+[kiem_7_5] id tóc lạ: xong=true, vật trên cảnh 2, lỗi 1
+[kiem_7_5] áo 192 đỉnh: tư thế nghỉ xuyên 0 (0.00 mm); khuỷu 90° xuyên 12 (28.80 mm); áo dời theo tư thế 0.0000 m (tầng giả = 0)
+test ghi_so_do_ao_khong_theo_tu_the_cho_vai_3_5 ... ok
+[kiem_7_5] mở tệp có 1 món tốt + 1 món lạ: xong=true, lưới vải hiện 1, lỗi 1
+test mon_la_trong_tep_khong_duoc_lam_mat_ca_ao ... ok
+test id_toc_la_loi_ro_app_van_chay_va_chon_lai_duoc ... ok
+test mo_phong_mot_lenh_tap_ban_va_gia_tri_la ... ok
+[kiem_7_5] 300 lệnh đổi tóc dồn dập: dựng tóc 4 lần
+test don_dap_300_lenh_doi_toc_huy_the_he ... ok
+[kiem_7_5] đổi tóc → cảnh p50 1.05 p95 1.08 max 1.55 ms (tối ưu)
+test doi_toc_ban_dung_tap_tre_va_hoan_tac ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\kiem_gd_8_1.rs (target\thu\build\xuong-app/e9462537a939c3fd\out\kiem_gd_8_1-e9462537a939c3fd.exe)
+
+running 3 tests
+[GD-8.1] thoát lần 1: KetQuaThoat { ghi_log_tre: false, tu_luu: Some("C:\\Users\\Ryzen\\AppData\\Local\\Temp\\kiem_gd_8_1 hong 29552_1797525830910394600\\tu_luu\\tu_luu_001797525830916_000001.xuong.json") }; lần 2: KetQuaThoat { ghi_log_tre: false, tu_luu: None }
+test tep_hong_va_thieu_giu_du_an_hien_tai_khong_panic_va_thoat_idempotent ... ok
+[GD-8.1] kịch bản tầng giả: 0.04 s
+test kich_ban_lam_lai_luu_hai_lan_ten_co_dau_mo_lai ... ok
+[GD-8.1] DuAn mong đợi dựng độc lập vs ảnh chuẩn: lệch 0.0000 %
+[GD-8.1] phản chứng: DuAn khác vs ảnh chuẩn: lệch 8.2008 %
+test anh_chuan_da_duyet_cham_dung_du_an_va_phan_chung ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s
+

@@ -1,0 +1,78 @@
+//! D36: mở app thật → tóc "trắng xoã lệch" hiện sẵn; app giả / `DuAn::default()` / `--mo` giữ nguyên (không tóc).
+use std::path::{Path, PathBuf};
+use xuong_app::kieu::DuAn;
+use xuong_app::tep;
+use xuong_app::ung_dung::{dung_app_tai, DoiSo};
+use xuong_app::ung_dung_chay::{goc_mac_dinh, toc_mo_dau, TEP_TOC_MO_DAU};
+use xuong_bang::kieu::KieuTocXem;
+
+const ID: &str = "white_hair_arraged_to_one_side_with_bones";
+
+fn goc_du_an() -> PathBuf {
+    xuong_app::ghep::goc_du_an()
+}
+
+fn co_tep() -> bool {
+    let c = goc_du_an().join("models").join(TEP_TOC_MO_DAU).is_file();
+    if !c {
+        println!("bỏ qua: không có models/{TEP_TOC_MO_DAU} trên máy");
+    }
+    c
+}
+
+fn tam(ten: &str) -> PathBuf {
+    let p = std::env::temp_dir().join(format!("xuong_toc_mo_dau_{ten}_{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&p);
+    p
+}
+
+fn dm(id: &str) -> Vec<KieuTocXem> {
+    vec![KieuTocXem { id: id.into(), ten: "x".into(), anh_nho: None }]
+}
+
+#[test]
+fn a_mo_app_that_co_toc_trang_xoa_lech() {
+    if !co_tep() {
+        return;
+    }
+    let goc = tam("a");
+    let u = dung_app_tai(&DoiSo::default(), &goc);
+    assert_eq!(u.du_an.toc.as_deref(), Some(ID));
+    // (d) không vào Hoàn tác, không tính là đã sửa
+    assert_eq!(u.lich_su.so_buoc_lui(), 0);
+    assert!(!u.tu_luu.as_ref().unwrap().ban(&u.du_an), "dự án không được đánh dấu chưa lưu");
+    let _ = std::fs::remove_dir_all(&goc);
+}
+
+#[test]
+fn b_danh_muc_khong_co_kieu_do_thi_none() {
+    if !co_tep() {
+        return;
+    }
+    assert_eq!(toc_mo_dau(&dm(ID), &goc_du_an()).as_deref(), Some(ID));
+    assert_eq!(toc_mo_dau(&dm("sinh_dai_thang"), &goc_du_an()), None);
+    assert_eq!(toc_mo_dau(&[], &goc_du_an()), None);
+    // thiếu tệp trên đĩa → None
+    assert_eq!(toc_mo_dau(&dm(ID), Path::new("Z:/khong/co/thu/muc/nay")), None);
+}
+
+#[test]
+fn c_app_gia_va_mac_dinh_van_khong_toc() {
+    let goc = tam("c");
+    let u = dung_app_tai(&DoiSo { gia: true, ..Default::default() }, &goc);
+    assert_eq!(u.du_an.toc, None);
+    assert_eq!(DuAn::default().toc, None);
+    let _ = std::fs::remove_dir_all(&goc);
+    let _ = goc_mac_dinh; // chỉ để chắc đường dẫn mặc định không bị đụng
+}
+
+#[test]
+fn e_mo_tep_toc_none_van_none() {
+    let goc = tam("e");
+    std::fs::create_dir_all(&goc).unwrap();
+    let f = goc.join("t.xuong.json");
+    tep::luu(&DuAn::default(), &f).unwrap();
+    let u = dung_app_tai(&DoiSo { du_an: Some(f), ..Default::default() }, &goc);
+    assert_eq!(u.du_an.toc, None);
+    let _ = std::fs::remove_dir_all(&goc);
+}

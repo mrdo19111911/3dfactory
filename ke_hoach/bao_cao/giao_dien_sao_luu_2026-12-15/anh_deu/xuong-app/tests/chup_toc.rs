@@ -1,0 +1,86 @@
+//! Chụp ẩn từng kiểu tóc trên đầu Antonia (không cửa sổ): `cargo test --release --offline -p xuong-app --test chup_toc -- --ignored`.
+//! Biến môi trường: `TOC_RA` = thư mục ra, `TOC_KIEU` = lọc id (chứa chuỗi), `TOC_MAU` = "r,g,b" tuyến tính, `TOC_MUC` = mức đậm nhạt 0..1.
+//! Chỉ vẽ đầu + vai (bỏ tam giác thân dưới vai).
+use std::path::{Path, PathBuf};
+use xuong_app::ghep::toc_that::{hop_dau, KhoTocThat};
+use xuong_app::kieu_ghep::KhoToc;
+use xuong_app::ngoai_hinh::NgoaiHinh;
+use xuong_kieu::kieu::{NhanVat, TuyChonDung, Vec3};
+use xuong_ve::kieu::*;
+
+struct Canh1 {
+    luoi: Vec<(LuoiVe, VatLieu)>,
+    anh: Option<AnhRgba8>,
+    vat: Vec<VatVe>,
+    den: Vec<Den>,
+    hop: (Vec3, Vec3),
+}
+
+impl UngDung for Canh1 {
+    fn giao_dien(&mut self, _: &egui::Context) {}
+    fn tieu_de(&self) -> String {
+        "toc".into()
+    }
+    fn khung(&mut self, _: f32, bv: &mut dyn BoVe) -> Canh<'_> {
+        if self.vat.is_empty() {
+            let anh = self.anh.as_ref().map(|a| bv.tai_anh(a));
+            for (l, vl) in &self.luoi {
+                let mut vl = vl.clone();
+                if let VatLieu::Toc(t) = &mut vl {
+                    t.anh_alpha = anh;
+                }
+                self.vat.push(VatVe { luoi: bv.tai_luoi(l), vat_lieu: vl, hien: true, ma_chon: 0 });
+            }
+        }
+        Canh { vat: &self.vat, den: &self.den, nen: Nen::default(), san: false, doan: &[], gizmo: None, khung_day: false, lenh_cam: None, hop: self.hop, co_nguoi: 1.0 }
+    }
+}
+
+fn bien(t: &str) -> Option<String> {
+    std::env::var(t).ok()
+}
+
+fn than_tren(nv: &NhanVat, y: f32) -> LuoiVe {
+    let mut phap = Vec::new();
+    xuong_kieu::kieu::phap_tuyen(&nv.dinh, &nv.tam, &mut phap);
+    let tam = nv.tam.iter().copied().filter(|t| t.iter().all(|&i| nv.dinh[i as usize].y > y)).collect();
+    LuoiVe { vi_tri: nv.dinh.clone(), phap, uv: None, tam, dong: false }
+}
+
+#[test]
+#[ignore = "chụp ảnh, cần dữ liệu thật + GPU"]
+fn chup_tung_kieu() {
+    let g = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+    let ra = PathBuf::from(bien("TOC_RA").expect("TOC_RA"));
+    std::fs::create_dir_all(&ra).unwrap();
+    let ncm = xuong_nguon::doc_ncm::nap(&xuong_nguon::doc_ncm::tep_mac_dinh(&g)).expect("nạp Antonia");
+    let nv = xuong_nguon::dung::tu_newcharmorph(&ncm, &xuong_nguon::kieu::ThamSo::default(), &TuyChonDung::default()).expect("dựng").nv;
+    let hop = hop_dau(&nv).unwrap();
+    let mut k = KhoTocThat::moi(g);
+    let mut n = NgoaiHinh::default();
+    n.mau_toc = bien("TOC_MAU").map(|s| s.split(',').map(|x| x.parse().unwrap()).collect::<Vec<f32>>().try_into().unwrap());
+    n.muc.toc = bien("TOC_MUC").map_or(n.muc.toc, |s| s.parse().unwrap());
+    for m in k.danh_muc().into_iter().filter(|m| bien("TOC_KIEU").is_none_or(|b| m.id.contains(&b))) {
+        let t0 = std::time::Instant::now();
+        let l = k.dung(&m.id, &nv).expect("dựng tóc").remove(0);
+        println!("{}: {:?}, {} đỉnh, {} tam giác", m.id, t0.elapsed(), l.vi_tri.len(), l.tam.len());
+        let a = k.anh(&m.id);
+        let vl = VatLieu::Toc(xuong_app::canh::vl_toc(a.as_deref().map(|a| (0, a)), &n));
+        let da = than_tren(&nv, hop.0.y - 0.14);
+        let day = l.vi_tri.iter().fold(hop.0.y - 0.16, |a, p| a.min(p.y)).max(hop.0.y - 0.5);
+        let khung = (Vec3::new(-0.17, day, -0.17), Vec3::new(0.17, hop.1.y + 0.05, 0.17));
+        for (ten, goc_do) in [("truoc", 0.0f32), ("cheo", 40.0), ("ben", 90.0), ("sau", 180.0), ("tren", 20.0)] {
+            let mut c1 = Canh1 { luoi: vec![(da.clone(), VatLieu::Da(VlDa::default())), (l.clone(), vl.clone())], anh: a.as_ref().map(|a| a.anh.clone()), vat: vec![], den: vec![Den { bong: true, ..Den::default() }], hop: khung };
+            let mut q = MayQuay::default();
+            q.ti_le = 0.8;
+            q.vua_khung(khung);
+            q.khoang_cach *= 0.62;
+            q.huong = goc_do.to_radians();
+            if ten == "tren" {
+                q.nghieng = 0.9;
+            }
+            let anh = xuong_ve::ve_ngoai(&mut c1, 720, 900, &q, 1.0 / 60.0).expect("vẽ");
+            std::fs::write(ra.join(format!("{}_{ten}.png", m.id)), xuong_anh::png::ghi_png(&anh).unwrap()).unwrap();
+        }
+    }
+}

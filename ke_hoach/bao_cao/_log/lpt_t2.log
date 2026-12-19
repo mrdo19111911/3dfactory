@@ -1,0 +1,17 @@
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+    Finished `thu` profile [optimized] target(s) in 7.90s
+     Running tests\lech_phap_tuyen.rs (target\thu\build\xuong-app/662ddbe393b03a6b\out\lech_phap_tuyen-662ddbe393b03a6b.exe)
+
+running 8 tests
+test suy_bien_va_khong_co_lang_gieng_la_nan ... ok
+test hai_tam_giac_gap_goc_theta ... ok
+test tam_giac_lat_chieu_cho_e_gan_4 ... ok
+test thang_mau_log_co_chan_va_bac_cuoi ... ok
+test mat_phang_cho_e_bang_0 ... ok
+test luoi_tach_dinh_o_duong_may_bang_luoi_lien ... ok
+test bat_tat_tren_canh_tra_lai_y_nhu_cu ... ok
+LPT: 9 lưới, 88396 tam giác; dựng bảng kề 29.9 ms; tính+bậc trung vị 2.06 ms, max 3.08 ms (4200)
+test do_thoi_gian_tren_antonia ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s
+

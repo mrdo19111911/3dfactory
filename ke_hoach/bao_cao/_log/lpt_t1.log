@@ -1,0 +1,29 @@
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+    Finished `thu` profile [optimized] target(s) in 6.64s
+     Running tests\lech_phap_tuyen.rs (target\thu\build\xuong-app/662ddbe393b03a6b\out\lech_phap_tuyen-662ddbe393b03a6b.exe)
+
+running 8 tests
+test do_thoi_gian_tren_antonia ... ignored
+test hai_tam_giac_gap_goc_theta ... ok
+test suy_bien_va_khong_co_lang_gieng_la_nan ... ok
+test tam_giac_lat_chieu_cho_e_gan_4 ... ok
+test mat_phang_cho_e_bang_0 ... ok
+test luoi_tach_dinh_o_duong_may_bang_luoi_lien ... ok
+test thang_mau_log_co_chan_va_bac_cuoi ... FAILED
+test bat_tat_tren_canh_tra_lai_y_nhu_cu ... ok
+
+failures:
+
+---- thang_mau_log_co_chan_va_bac_cuoi stdout ----
+
+thread 'thang_mau_log_co_chan_va_bac_cuoi' (38288) panicked at crates\xuong-app\tests\lech_phap_tuyen.rs:88:5:
+assertion failed: bac(0.03) > bac(0.003) && bac(0.003) > bac(0.0003) - 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    thang_mau_log_co_chan_va_bac_cuoi
+
+test result: FAILED. 6 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p xuong-app --test lech_phap_tuyen`

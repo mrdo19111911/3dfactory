@@ -1,0 +1,522 @@
+    Finished `thu` profile [optimized] target(s) in 0.38s
+     Running tests\glb_mac_do.rs (target\thu\build\xuong-app/b44a8327896aa0aa\out\glb_mac_do-b44a8327896aa0aa.exe)
+
+running 5 tests
+test bam_do_may_antonia ... BĂM do_chien x1: 9135 đỉnh 10238d42d6b10099
+BĂM bo_cong_so x1: 20145 đỉnh 848ed53124f4f2b6
+BĂM do_chien x1.02: 9135 đỉnh 445770f0e0e9c390
+BĂM bo_cong_so x1.02: 20145 đỉnh b2bf63123f415298
+ok
+test do_khoi_roi ... Antonia: 71980 tam giác, lọc còn 71212; GLB: 88396, lọc còn 71212
+703 khối; khối lớn nhất 69164 tam giác
+  3736 tam giác, kc tới khối lớn nhất (mm): p05    1.47 p50    1.92 p95    2.41 max    4.38; y 1.24–1.48, rộng 0.30
+  3088 tam giác, kc tới khối lớn nhất (mm): p05    1.58 p50    1.98 p95    5.54 max   14.79; y 0.87–1.04, rộng 0.33
+  1024 tam giác, kc tới khối lớn nhất (mm): p05   -3.55 p50   -1.37 p95    2.88 max    4.75; y 1.62–1.65, rộng 0.02
+  1024 tam giác, kc tới khối lớn nhất (mm): p05   -3.60 p50   -1.37 p95    2.93 max    4.82; y 1.62–1.65, rộng 0.02
+   184 tam giác, kc tới khối lớn nhất (mm): p05    0.16 p50    0.23 p95    0.30 max    0.36; y 1.64–1.66, rộng 0.04
+   184 tam giác, kc tới khối lớn nhất (mm): p05    0.16 p50    0.24 p95    0.30 max    0.36; y 1.64–1.66, rộng 0.04
+   138 tam giác, kc tới khối lớn nhất (mm): p05    0.21 p50    0.33 p95    0.44 max    0.53; y 1.63–1.64, rộng 0.03
+   138 tam giác, kc tới khối lớn nhất (mm): p05    0.23 p50    0.35 p95    0.41 max    0.42; y 1.62–1.63, rộng 0.03
+   138 tam giác, kc tới khối lớn nhất (mm): p05    0.21 p50    0.34 p95    0.44 max    0.53; y 1.63–1.64, rộng 0.03
+   138 tam giác, kc tới khối lớn nhất (mm): p05    0.24 p50    0.35 p95    0.41 max    0.42; y 1.62–1.63, rộng 0.03
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.09 p50    0.62 p95    1.01 max    1.01; y 1.63–1.63, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.09 p50    0.49 p95    0.82 max    0.82; y 1.63–1.63, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.02 p50    0.47 p95    1.27 max    1.27; y 1.63–1.63, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.10 p50    0.55 p95    1.40 max    1.40; y 1.63–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.04 p50    0.51 p95    1.58 max    1.58; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.08 p50    0.48 p95    1.14 max    1.14; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.04 p50    0.35 p95    1.08 max    1.08; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.12 p50    0.68 p95    1.29 max    1.29; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.07 p50    0.64 p95    1.60 max    1.60; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.12 p50    0.83 p95    1.73 max    1.73; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.08 p50    0.86 p95    1.96 max    1.96; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.11 p50    0.60 p95    1.43 max    1.43; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.04 p50    0.70 p95    1.53 max    1.53; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.11 p50    0.87 p95    1.85 max    1.85; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.01 p50    0.68 p95    1.50 max    1.50; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.02 p50    0.64 p95    1.57 max    1.57; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05   -0.01 p50    0.56 p95    1.43 max    1.43; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.05 p50    0.72 p95    1.64 max    1.64; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.06 p50    0.87 p95    1.99 max    1.99; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05   -0.02 p50    0.62 p95    1.49 max    1.49; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.03 p50    0.84 p95    1.99 max    1.99; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.09 p50    0.87 p95    1.81 max    1.81; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.04 p50    0.94 p95    2.02 max    2.02; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.10 p50    1.06 p95    2.21 max    2.21; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.02 p50    0.92 p95    2.10 max    2.10; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.15 p50    1.10 p95    2.22 max    2.22; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.05 p50    0.98 p95    2.25 max    2.25; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.11 p50    1.05 p95    2.26 max    2.26; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.02 p50    1.09 p95    2.28 max    2.28; y 1.64–1.64, rộng 0.00
+    20 tam giác, kc tới khối lớn nhất (mm): p05    0.09 p50    1.27 p95    2.44 max    2.44; y 1.64–1.64, rộng 0.00
+ok
+test do_lot_glb_loi_ra ... CĂN CỨNG [do_chien]: co 0.9587, dời cả bộ (-6.2, 0.0, -8.6) cm, khoá y (chạm sàn)
+CĂN CỨNG [do_chien] mảnh 'Object_4|material': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_19|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_22|material_6': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_44|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (-9.2, 0.0, -1.1) cm về bàn chân
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (9.1, 0.0, -1.1) cm về bàn chân
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal", "Object_22|material_6"]: dời (41.4, 6.1, -7.0) cm, trung vị |kc| 12.1 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (39.6, 1.3, -7.0) cm, trung vị |kc| 22.8 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-42.0, 3.9, 0.8) cm, trung vị |kc| 25.5 → 1.5 cm (nhận khi < 2 cm): NHẬN
+CẢNH BÁO kiểm đầu vào [do_chien] Object_30|Gloves: trung vị 8.0 cm, p10 1.9 cm (còn sát thân một phần), dời cứng tham khảo 11.3 cm còn 1.5 cm → không lệch cứng, giữ lại cho vừa dáng
+KHÔNG MẶC [do_chien]: mảnh hỏng [("Object_42|panties", 7.955464)]
+do_chien: Bộ Đồ chiến không vừa thân này nên không mặc. sau 5.0 s
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.8, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.8, 0.0, 10.2) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.8, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 25 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 24 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+bo_cong_so: mặc được sau 2.2 s
+  đồ lót trong GLB: 5874 đỉnh, áo che 3624
+    lòi ra ngoài áo ≤ 0.5 mm: 19
+    lòi ra ngoài áo ≤ 1 mm: 38
+    lòi ra ngoài áo ≤ 2 mm: 120
+    lòi ra ngoài áo ≤ 3 mm: 387
+    lòi ra ngoài áo ≤ 5 mm: 732
+    lòi ra ngoài áo ≤ 10 mm: 992
+ok
+test do_moc_rach ... CĂN CỨNG [bo_cong_so]: co 1.0000, dời cả bộ (2.5, 0.0, -8.9) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.2, 0.0, 10.1) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-11.2, 0.0, -1.8) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 6.8 cm, nở 1.000–1.793, 1 đỉnh nở tới trần vẫn sát, 24 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.4 cm, nở 1.074–1.923, 1 đỉnh nở tới trần vẫn sát, 23 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+RÁCH bo_cong_so / Antonia: MI_UpperBody_NPC002 3.67, MI_Skirt_NPC002 2.71, MI_Gloves_NPC002 2.12, MI_Shoes_NPC002 1.46
+CĂN CỨNG [bo_cong_so]: co 1.0000, dời cả bộ (1.5, 0.0, -8.5) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-10.2, 0.0, 9.6) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.2, 0.0, -2.2) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_336|MI_Gloves_NPC002': 16 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 6.8 cm, nở 1.000–1.793, 1 đỉnh nở tới trần vẫn sát, 25 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.4 cm, nở 1.074–1.923, 1 đỉnh nở tới trần vẫn sát, 24 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+RÁCH bo_cong_so / hông rộng: MI_UpperBody_NPC002 3.36, MI_Skirt_NPC002 3.34, MI_Shoes_NPC002 1.46
+CĂN CỨNG [bo_cong_so]: co 1.0000, dời cả bộ (2.8, -4.0, -9.2) cm
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 143 tam giác xuyên ngang thân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_336|MI_Gloves_NPC002': 16 tam giác xuyên ngang thân
+RÁCH bo_cong_so / chân dài: MI_UpperBody_NPC002 3.26, MI_Skirt_NPC002 2.43, MI_Shoes_NPC002 2.18
+CĂN CỨNG [bo_cong_so]: co 1.0000, dời cả bộ (2.5, 0.0, -8.9) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.2, 0.0, 10.1) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-11.2, 0.0, -1.8) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 6.8 cm, nở 1.000–1.793, 1 đỉnh nở tới trần vẫn sát, 24 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.4 cm, nở 1.074–1.923, 1 đỉnh nở tới trần vẫn sát, 23 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+RÁCH bo_cong_so / GLB đã lọc: MI_UpperBody_NPC002 3.67, MI_Skirt_NPC002 2.71, MI_Gloves_NPC002 2.12, MI_Shoes_NPC002 1.46
+CĂN CỨNG [bo_cong_so]: co 1.0000, dời cả bộ (2.4, 0.0, -8.9) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.2, 0.0, 10.1) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-11.1, 0.0, -1.8) cm về bàn chân
+CẢNH BÁO kiểm đầu vào [bo_cong_so] Object_329|MI_LowerBody_NPC002: trung vị 5.2 cm, p10 0.8 cm (còn sát thân một phần), dời cứng tham khảo 7.6 cm còn 2.4 cm → không lệch cứng, giữ lại cho vừa dáng
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 193 tam giác xuyên ngang thân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_335|MI_UpperBody_NPC002': 18 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 6.8 cm, nở 1.000–1.793, 1 đỉnh nở tới trần vẫn sát, 58 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.4 cm, nở 1.074–1.923, 1 đỉnh nở tới trần vẫn sát, 65 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+RÁCH bo_cong_so / GLB đủ (trường sai): MI_Gloves_NPC002 12.15, MI_Skirt_NPC002 7.33, MI_Shoes_NPC002 1.46
+CĂN CỨNG [do_chien]: co 1.0000, dời cả bộ (-6.2, 0.0, -2.1) cm, khoá y (chạm sàn)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_40|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (-2.5, 0.0, 0.8) cm về bàn chân
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (14.7, 0.0, 0.8) cm về bàn chân
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal", "Object_22|material_6"]: dời (44.5, -3.0, -5.9) cm, trung vị |kc| 9.8 → 0.6 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (42.4, 1.5, -6.0) cm, trung vị |kc| 24.8 → 0.5 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-44.5, 1.8, -5.7) cm, trung vị |kc| 27.7 → 1.3 cm (nhận khi < 2 cm): NHẬN
+RÁCH do_chien / Antonia: equipment_metal 10.73, panties 8.21, Gloves 4.63, material_6 3.58, bra_metal 2.93, equipment 2.06, material 1.54, equipment 1.48, stocking 1.43, equipment 1.40, material 1.30, equipment 1.25, material_4 1.00
+CĂN CỨNG [do_chien]: co 1.0000, dời cả bộ (-7.8, 0.0, -7.4) cm, khoá y (chạm sàn)
+CĂN CỨNG [do_chien] mảnh 'Object_4|material': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_19|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_44|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (-8.7, 0.0, -1.3) cm về bàn chân
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (8.5, 0.0, -1.3) cm về bàn chân
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal"]: dời (50.8, -51.4, -5.7) cm, trung vị |kc| 5.8 → 0.1 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (41.4, -2.1, -7.2) cm, trung vị |kc| 23.2 → 0.3 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-41.4, -0.5, -0.7) cm, trung vị |kc| 24.4 → 1.6 cm (nhận khi < 2 cm): NHẬN
+CẢNH BÁO kiểm đầu vào [do_chien] Object_22|material_6: trung vị 12.7 cm, p10 5.0 cm (còn sát thân một phần), dời cứng tham khảo 17.9 cm còn 7.5 cm → không lệch cứng, giữ lại cho vừa dáng
+CẢNH BÁO kiểm đầu vào [do_chien] Object_40|equipment: trung vị 5.0 cm, p10 1.2 cm (còn sát thân một phần), dời cứng tham khảo 7.5 cm còn 0.6 cm → không lệch cứng, giữ lại cho vừa dáng
+RÁCH do_chien / hông rộng: Gloves 4.27, material_6 3.28, equipment 3.10, bra_metal 3.04, equipment_metal 3.02, panties 2.94, material 2.00, equipment 1.85, material 1.68, equipment 1.59, stocking 1.52, equipment 1.40, material_4 1.05
+CĂN CỨNG [do_chien]: co 1.0000, dời cả bộ (-7.1, 5.0, -7.9) cm
+CĂN CỨNG [do_chien] mảnh 'Object_4|material': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_16|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_30|Gloves': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_44|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal"]: dời (35.4, -3.5, -5.7) cm, trung vị |kc| 5.8 → 0.1 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (41.5, -2.3, -7.1) cm, trung vị |kc| 24.8 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-45.0, -3.9, 0.6) cm, trung vị |kc| 27.0 → 1.2 cm (nhận khi < 2 cm): NHẬN
+CẢNH BÁO kiểm đầu vào [do_chien] Object_30|Gloves: trung vị 5.2 cm, p10 1.4 cm (còn sát thân một phần), dời cứng tham khảo 7.8 cm còn 2.2 cm → không lệch cứng, giữ lại cho vừa dáng
+CẢNH BÁO kiểm đầu vào [do_chien] Object_40|equipment: trung vị 5.5 cm, p10 1.6 cm (còn sát thân một phần), dời cứng tham khảo 7.4 cm còn 0.7 cm → không lệch cứng, giữ lại cho vừa dáng
+RÁCH do_chien / chân dài: equipment_metal 6.06, Gloves 4.19, equipment 3.80, bra_metal 3.53, panties 3.02, equipment 2.76, equipment 2.28, equipment 1.85, stocking 1.66, material 1.44, material_6 1.36, material 1.33, material_4 1.00
+CĂN CỨNG [do_chien]: co 1.0000, dời cả bộ (-6.2, 0.0, -2.1) cm, khoá y (chạm sàn)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_40|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (-2.5, 0.0, 0.8) cm về bàn chân
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (14.7, 0.0, 0.8) cm về bàn chân
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal", "Object_22|material_6"]: dời (44.5, -3.0, -5.9) cm, trung vị |kc| 9.8 → 0.6 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (42.4, 1.5, -6.0) cm, trung vị |kc| 24.8 → 0.5 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-44.5, 1.8, -5.7) cm, trung vị |kc| 27.7 → 1.3 cm (nhận khi < 2 cm): NHẬN
+RÁCH do_chien / GLB đã lọc: equipment_metal 10.73, panties 8.21, Gloves 4.40, material_6 3.58, bra_metal 2.93, equipment 2.06, material 1.54, equipment 1.48, stocking 1.43, equipment 1.40, material 1.30, equipment 1.25, material_4 1.00
+CĂN CỨNG [do_chien]: co 1.0000, dời cả bộ (-7.3, 0.0, -7.9) cm, khoá y (chạm sàn)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_19|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_30|Gloves': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_44|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (-8.7, 0.0, -1.3) cm về bàn chân
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (8.5, 0.0, -1.3) cm về bàn chân
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal"]: dời (28.5, -51.5, -5.7) cm, trung vị |kc| 5.8 → 0.1 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (42.0, 5.2, -4.8) cm, trung vị |kc| 24.9 → 0.9 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-44.3, 2.7, 0.3) cm, trung vị |kc| 26.6 → 1.4 cm (nhận khi < 2 cm): NHẬN
+CẢNH BÁO kiểm đầu vào [do_chien] Object_22|material_6: trung vị 12.4 cm, p10 4.7 cm (còn sát thân một phần), dời cứng tham khảo 18.1 cm còn 7.5 cm → không lệch cứng, giữ lại cho vừa dáng
+CẢNH BÁO kiểm đầu vào [do_chien] Object_30|Gloves: trung vị 5.2 cm, p10 1.4 cm (còn sát thân một phần), dời cứng tham khảo 7.8 cm còn 2.2 cm → không lệch cứng, giữ lại cho vừa dáng
+CẢNH BÁO kiểm đầu vào [do_chien] Object_40|equipment: trung vị 5.3 cm, p10 1.4 cm (còn sát thân một phần), dời cứng tham khảo 8.0 cm còn 0.7 cm → không lệch cứng, giữ lại cho vừa dáng
+RÁCH do_chien / GLB đủ (trường sai): panties 20.74, equipment 12.78, equipment_metal 10.87, stocking 4.85, bra_metal 4.29, Gloves 4.22, material_6 2.95, material 2.93, material 2.63, equipment 2.22, equipment 1.85, equipment 1.40, material_4 1.00
+ok
+test do_rach_tung_manh ... nhóm 0: 49856 tam giác, vật liệu Some("da")
+nhóm 1: 2048 tam giác, vật liệu Some("mat")
+nhóm 2: 6912 tam giác, vật liệu Some("rang")
+nhóm 3: 9500 tam giác, vật liệu Some("loi")
+nhóm 4: 1136 tam giác, vật liệu Some("luoi")
+nhóm 5: 1760 tam giác, vật liệu Some("mong")
+nhóm 6: 5592 tam giác, vật liệu Some("long_mi")
+nhóm 7: 4768 tam giác, vật liệu Some("long_may")
+nhóm 8: 6824 tam giác, vật liệu Some("vai")
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.8, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.8, 0.0, 10.2) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.8, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 26 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 25 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+
+#### bo_cong_so trên Antonia: 36030 đỉnh thân, 5 khối kín, 1.9 s, loại []
+== bo_cong_so / Antonia
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_329|MI_LowerBody_NPC002: không thấy mảnh gốc cùng số đỉnh
+Object_330|MI_Skirt_NPC002          1285   1.00   2.54    4.2   2.88    0.74    0.67     8.8    0.00     NaN     NaN
+Object_333|MI_Shoes_NPC002          5777   1.32   1.93    3.1   0.23    0.02    0.01    33.1    0.00     NaN     NaN
+Object_335|MI_UpperBody_NPC002      2055   0.99   2.79    5.5   2.92    5.69    4.69     5.7    0.00     NaN     NaN
+Object_336|MI_Gloves_NPC002         6099   1.02   2.11    8.5   1.29    1.48    2.01    27.4    0.00     NaN     NaN
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.5, 0.0, -8.9) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.5, 0.0, 10.1) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.6, 0.0, -1.5) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 221 tam giác xuyên ngang thân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_336|MI_Gloves_NPC002': 16 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 61 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 59 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+
+#### bo_cong_so trên GLB đủ: 50832 đỉnh thân, 703 khối kín, 3.4 s, loại []
+== bo_cong_so / GLB đủ
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_329|MI_LowerBody_NPC002: không thấy mảnh gốc cùng số đỉnh
+Object_330|MI_Skirt_NPC002          1285   1.07   7.50   56.1  14.70    4.24   12.60    11.5    0.00     4.4    88.5
+Object_333|MI_Shoes_NPC002          5777   1.32   1.93    3.1   0.23    0.02    0.01    33.1    0.00     0.0     0.0
+Object_335|MI_UpperBody_NPC002      2055   1.05   7.63   48.2  13.25    8.27   15.83     6.7    0.15     4.2    64.7
+Object_336|MI_Gloves_NPC002: không thấy mảnh gốc cùng số đỉnh
+  trường kc tại áo Antonia, Object_329|MI_LowerBody_NPC002     chênh p05  -125.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_330|MI_Skirt_NPC002         chênh p05   -74.1 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_333|MI_Shoes_NPC002         chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_335|MI_UpperBody_NPC002     chênh p05   -48.9 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_336|MI_Gloves_NPC002        chênh p05     0.0 p50     0.0 p95     0.0 mm
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.8, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.8, 0.0, 10.2) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.8, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 26 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 25 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+
+#### bo_cong_so trên GLB đã lọc: 50832 đỉnh thân, 3 khối kín, 1.9 s, loại []
+== bo_cong_so / GLB đã lọc
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_329|MI_LowerBody_NPC002: không thấy mảnh gốc cùng số đỉnh
+Object_330|MI_Skirt_NPC002          1285   1.00   2.54    4.2   2.88    0.74    0.67     8.8    0.00     0.0     0.0
+Object_333|MI_Shoes_NPC002          5777   1.32   1.93    3.1   0.23    0.02    0.01    33.1    0.00     0.0     0.0
+Object_335|MI_UpperBody_NPC002      2055   0.99   2.79    5.5   2.92    5.69    4.69     5.7    0.00     0.0     0.0
+Object_336|MI_Gloves_NPC002         6099   1.02   2.11    8.5   1.29    1.48    2.01    27.4    0.00     0.0     0.0
+  trường kc tại áo Antonia, Object_329|MI_LowerBody_NPC002     chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_330|MI_Skirt_NPC002         chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_333|MI_Shoes_NPC002         chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_335|MI_UpperBody_NPC002     chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_336|MI_Gloves_NPC002        chênh p05     0.0 p50     0.0 p95     0.0 mm
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.8, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.8, 0.0, 10.2) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.8, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 61 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 59 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+
+#### bo_cong_so trên GLB bỏ nhóm cuối: 50832 đỉnh thân, 701 khối kín, 2.6 s, loại []
+== bo_cong_so / GLB bỏ nhóm cuối
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_329|MI_LowerBody_NPC002: không thấy mảnh gốc cùng số đỉnh
+Object_330|MI_Skirt_NPC002          1285   1.00   2.54    4.2   2.88    0.74    0.67     8.8    0.00     0.0     0.0
+Object_333|MI_Shoes_NPC002          5777   1.32   1.93    3.1   0.23    0.02    0.01    33.1    0.00     0.0     0.0
+Object_335|MI_UpperBody_NPC002      2055   0.99   2.79    5.5   2.92    5.69    4.69     5.7    0.00     0.0     0.0
+Object_336|MI_Gloves_NPC002         6099   1.02   2.11    8.5   1.29    1.48    2.01    27.4    0.00     0.0     0.0
+  trường kc tại áo Antonia, Object_329|MI_LowerBody_NPC002     chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_330|MI_Skirt_NPC002         chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_333|MI_Shoes_NPC002         chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_335|MI_UpperBody_NPC002     chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_336|MI_Gloves_NPC002        chênh p05     0.0 p50     0.0 p95     0.0 mm
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.8, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.8, 0.0, 10.2) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.8, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 26 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 24 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+
+#### bo_cong_so trên GLB chỉ nhóm đầu: 50832 đỉnh thân, 1 khối kín, 1.6 s, loại []
+== bo_cong_so / GLB chỉ nhóm đầu
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_329|MI_LowerBody_NPC002: không thấy mảnh gốc cùng số đỉnh
+Object_330|MI_Skirt_NPC002          1285   1.00   2.54    4.2   2.88    0.74    0.67     8.8    0.00     0.0     0.0
+Object_333|MI_Shoes_NPC002          5777   1.32   1.93    3.1   0.23    0.02    0.01    33.1    0.00     0.0     0.0
+Object_335|MI_UpperBody_NPC002      2055   0.99   2.79    5.5   2.92    5.69    4.69     5.7    0.00     0.0     0.0
+Object_336|MI_Gloves_NPC002         6099   1.02   2.11    8.5   1.29    1.48    2.01    27.4    0.00     0.0     0.0
+  trường kc tại áo Antonia, Object_329|MI_LowerBody_NPC002     chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_330|MI_Skirt_NPC002         chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_333|MI_Shoes_NPC002         chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_335|MI_UpperBody_NPC002     chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_336|MI_Gloves_NPC002        chênh p05     0.0 p50     0.0 p95     0.0 mm
+CĂN CỨNG [do_chien]: co 0.9587, dời cả bộ (-6.2, 0.0, -8.6) cm, khoá y (chạm sàn)
+CĂN CỨNG [do_chien] mảnh 'Object_4|material': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_19|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_22|material_6': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_44|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (-9.2, 0.0, -1.1) cm về bàn chân
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (9.1, 0.0, -1.1) cm về bàn chân
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal", "Object_22|material_6"]: dời (41.4, 6.1, -7.0) cm, trung vị |kc| 12.1 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (39.6, 1.3, -7.0) cm, trung vị |kc| 22.8 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-42.0, 3.9, 0.8) cm, trung vị |kc| 25.5 → 1.5 cm (nhận khi < 2 cm): NHẬN
+CẢNH BÁO kiểm đầu vào [do_chien] Object_30|Gloves: trung vị 8.0 cm, p10 1.9 cm (còn sát thân một phần), dời cứng tham khảo 11.3 cm còn 1.5 cm → không lệch cứng, giữ lại cho vừa dáng
+
+#### do_chien trên Antonia: 36030 đỉnh thân, 5 khối kín, 4.7 s, loại []
+== do_chien / Antonia
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_4|material                     72   1.00   1.85    1.9   0.00    0.83    3.33    12.3    0.00     NaN     NaN
+Object_6|material                     72   1.00   1.69    2.5   0.83    3.33    2.50     6.9    0.00     NaN     NaN
+Object_15|equipment_metal             84   0.98   4.11    7.1   2.56    3.21    9.52    20.2    0.00     NaN     NaN
+Object_16|equipment                 1732   1.00   2.81    9.0   2.65    4.62    5.33    11.6    0.12     NaN     NaN
+Object_17|material_4                  84   1.00   1.00    1.0   0.00    0.00    0.00    28.0    0.00     NaN     NaN
+Object_19|equipment                  288   1.00   1.42    1.7   0.00    0.00    0.00    16.0    0.00     NaN     NaN
+Object_21|bra_metal                  538   1.00   2.51    6.0   2.03    1.93    0.91     5.7    0.00     NaN     NaN
+Object_22|material_6                1443   1.00   3.08   15.7   2.71    2.87    5.00     5.7    0.00     NaN     NaN
+Object_30|Gloves                     728   1.01   4.35   14.0   7.76    3.85   10.86     6.1    0.27     NaN     NaN
+Object_40|equipment                  218   0.98   1.73    2.2   0.70    4.57    4.28    10.7    0.00     NaN     NaN
+Object_42|panties                   1339   1.09   8.36   58.6   5.87    1.87    7.26     8.9    0.00     NaN     NaN
+Object_44|equipment                   32   0.93   1.19    1.2   0.00    0.00    4.17     7.0    0.00     NaN     NaN
+Object_55|stocking                  2543   1.01   1.51    2.7   0.08    0.21    0.16     5.0    0.00     NaN     NaN
+CĂN CỨNG [do_chien]: co 0.9587, dời cả bộ (-6.4, 0.0, -8.6) cm, khoá y (chạm sàn)
+CĂN CỨNG [do_chien] mảnh 'Object_4|material': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_19|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_22|material_6': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_44|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (-9.2, 0.0, -1.1) cm về bàn chân
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (9.1, 0.0, -1.1) cm về bàn chân
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal", "Object_22|material_6"]: dời (34.0, 4.9, -6.6) cm, trung vị |kc| 12.1 → 0.5 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (41.2, 2.0, -7.7) cm, trung vị |kc| 22.8 → 0.3 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-39.8, 11.3, 2.6) cm, trung vị |kc| 25.5 → 2.1 cm (nhận khi < 2 cm): KHÔNG NHẬN, giữ chỗ cũ
+CẢNH BÁO kiểm đầu vào [do_chien] Object_30|Gloves: trung vị 8.0 cm, p10 1.9 cm (còn sát thân một phần), dời cứng tham khảo 11.6 cm còn 1.6 cm → không lệch cứng, giữ lại cho vừa dáng
+BỘ CHƯA MẶC ĐỦ [do_chien]: loại 1 mảnh, mất 2543/9173 đỉnh: [("Object_55|stocking", 0.25471428)]
+
+#### do_chien trên GLB đủ: 50832 đỉnh thân, 703 khối kín, 9.3 s, loại [("Object_55|stocking", 0.25471428)]
+== do_chien / GLB đủ
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_4|material                     72   1.03   5.24    5.3   5.00    3.33   15.83     8.6    0.00     3.1    94.3
+Object_6|material                     72   1.04   6.03    7.1  14.17    5.00   12.50     8.0    0.00     2.6    82.8
+Object_15|equipment_metal             84   0.98  13.19   53.9  11.54   18.59   38.10    17.1    0.00    24.4   163.8
+Object_16|equipment                 1732   0.98   4.54   16.4   8.87   10.43   15.53    11.0    0.35    48.2   238.1
+Object_17|material_4                  84   1.00   1.00    1.0   0.00    0.00    0.00    28.0    0.00     0.0     0.0
+Object_19|equipment                  288   1.00   1.42    1.7   0.00    0.00    0.00    16.0    0.00     0.0     0.0
+Object_21|bra_metal                  538   1.05   8.43   43.3  13.72    4.47   13.62     6.9    0.19    75.9    77.4
+Object_22|material_6                1443   1.09   9.79   30.7  16.07    4.15   20.29     7.0    0.62    53.4    85.3
+Object_30|Gloves                     728   1.01   5.82   28.7   7.64    3.62   10.17     6.2    0.55     1.4    16.1
+Object_40|equipment                  218   0.97   1.58    2.0   0.00    5.39    4.28     6.6    0.00     3.9     8.2
+Object_42|panties                   1339   1.06  13.64  124.7  11.76    7.57   18.11     7.7    0.82    17.7    25.1
+Object_44|equipment                   32   0.94   1.22    1.2   0.00    0.00    4.17    11.3    0.00     3.7     5.9
+  trường kc tại áo Antonia, Object_4|material                  chênh p05  -101.2 p50    -0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_6|material                  chênh p05   -79.4 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_15|equipment_metal          chênh p05   -63.6 p50    -1.6 p95     0.0 mm
+  trường kc tại áo Antonia, Object_16|equipment                chênh p05   -61.2 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_17|material_4               chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_19|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_21|bra_metal                chênh p05   -34.7 p50   -17.7 p95     0.0 mm
+  trường kc tại áo Antonia, Object_22|material_6               chênh p05   -31.2 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_30|Gloves                   chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_40|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_42|panties                  chênh p05   -14.0 p50    -3.8 p95    -0.2 mm
+  trường kc tại áo Antonia, Object_44|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_55|stocking                 chênh p05    -8.0 p50     0.0 p95     0.0 mm
+CĂN CỨNG [do_chien]: co 0.9587, dời cả bộ (-6.2, 0.0, -8.6) cm, khoá y (chạm sàn)
+CĂN CỨNG [do_chien] mảnh 'Object_4|material': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_19|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_22|material_6': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_44|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (-9.2, 0.0, -1.1) cm về bàn chân
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (9.1, 0.0, -1.1) cm về bàn chân
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal", "Object_22|material_6"]: dời (41.4, 6.1, -7.0) cm, trung vị |kc| 12.1 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (39.6, 1.3, -7.0) cm, trung vị |kc| 22.8 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-42.0, 3.9, 0.8) cm, trung vị |kc| 25.5 → 1.5 cm (nhận khi < 2 cm): NHẬN
+CẢNH BÁO kiểm đầu vào [do_chien] Object_30|Gloves: trung vị 8.0 cm, p10 1.9 cm (còn sát thân một phần), dời cứng tham khảo 11.3 cm còn 1.5 cm → không lệch cứng, giữ lại cho vừa dáng
+
+#### do_chien trên GLB đã lọc: 50832 đỉnh thân, 3 khối kín, 4.7 s, loại []
+== do_chien / GLB đã lọc
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_4|material                     72   1.00   1.85    1.9   0.00    0.83    3.33    12.3    0.00     0.0     0.0
+Object_6|material                     72   1.00   1.69    2.5   0.83    3.33    2.50     6.9    0.00     0.0     0.0
+Object_15|equipment_metal             84   0.98   4.11    7.1   2.56    3.21    9.52    20.2    0.00     0.0     0.0
+Object_16|equipment                 1732   1.00   2.81    9.0   2.65    4.62    5.33    11.6    0.12     0.0     0.0
+Object_17|material_4                  84   1.00   1.00    1.0   0.00    0.00    0.00    28.0    0.00     0.0     0.0
+Object_19|equipment                  288   1.00   1.42    1.7   0.00    0.00    0.00    16.0    0.00     0.0     0.0
+Object_21|bra_metal                  538   1.00   2.51    6.0   2.03    1.93    0.91     5.7    0.00     0.0     0.0
+Object_22|material_6                1443   1.00   3.08   15.7   2.71    2.87    5.00     5.7    0.00     0.0     0.0
+Object_30|Gloves                     728   1.00   4.35   14.0   7.76    3.79   10.92     6.1    0.27     0.0     0.2
+Object_40|equipment                  218   0.98   1.73    2.2   0.70    4.57    4.28    10.7    0.00     0.0     0.0
+Object_42|panties                   1339   1.09   8.36   58.6   5.87    1.87    7.26     8.9    0.00     0.0     0.0
+Object_44|equipment                   32   0.93   1.19    1.2   0.00    0.00    4.17     7.0    0.00     0.0     0.0
+Object_55|stocking                  2543   1.01   1.51    2.7   0.08    0.21    0.16     5.0    0.00     0.0     0.0
+  trường kc tại áo Antonia, Object_4|material                  chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_6|material                  chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_15|equipment_metal          chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_16|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_17|material_4               chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_19|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_21|bra_metal                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_22|material_6               chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_30|Gloves                   chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_40|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_42|panties                  chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_44|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_55|stocking                 chênh p05     0.0 p50     0.0 p95     0.0 mm
+CĂN CỨNG [do_chien]: co 0.9587, dời cả bộ (-6.2, 0.0, -8.6) cm, khoá y (chạm sàn)
+CĂN CỨNG [do_chien] mảnh 'Object_4|material': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_19|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_22|material_6': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_44|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (-9.2, 0.0, -1.1) cm về bàn chân
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (9.1, 0.0, -1.1) cm về bàn chân
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal", "Object_22|material_6"]: dời (41.4, 6.1, -7.0) cm, trung vị |kc| 12.1 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (39.6, 1.3, -7.0) cm, trung vị |kc| 22.8 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-42.0, 3.9, 0.8) cm, trung vị |kc| 25.5 → 1.5 cm (nhận khi < 2 cm): NHẬN
+CẢNH BÁO kiểm đầu vào [do_chien] Object_30|Gloves: trung vị 8.0 cm, p10 1.9 cm (còn sát thân một phần), dời cứng tham khảo 11.3 cm còn 1.5 cm → không lệch cứng, giữ lại cho vừa dáng
+
+#### do_chien trên GLB bỏ nhóm cuối: 50832 đỉnh thân, 701 khối kín, 6.6 s, loại []
+== do_chien / GLB bỏ nhóm cuối
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_4|material                     72   1.00   1.85    1.9   0.00    0.83    3.33    12.3    0.00     0.0     0.0
+Object_6|material                     72   1.00   1.69    2.5   0.83    3.33    2.50     6.9    0.00     0.0     0.0
+Object_15|equipment_metal             84   0.98   4.11    7.1   2.56    3.21    9.52    20.2    0.00     0.0     0.0
+Object_16|equipment                 1732   1.00   2.81    9.0   2.65    4.62    5.33    11.6    0.12     0.0     0.0
+Object_17|material_4                  84   1.00   1.00    1.0   0.00    0.00    0.00    28.0    0.00     0.0     0.0
+Object_19|equipment                  288   1.00   1.42    1.7   0.00    0.00    0.00    16.0    0.00     0.0     0.0
+Object_21|bra_metal                  538   1.00   2.51    6.0   2.03    1.93    0.91     5.7    0.00     0.0     0.0
+Object_22|material_6                1443   1.00   3.08   15.7   2.71    2.87    5.00     5.7    0.00     0.0     0.0
+Object_30|Gloves                     728   1.00   4.35   14.0   7.76    3.79   10.92     6.1    0.27     0.0     0.2
+Object_40|equipment                  218   0.98   1.73    2.2   0.70    4.57    4.28    10.7    0.00     0.0     0.0
+Object_42|panties                   1339   1.09   8.36   58.6   5.87    1.87    7.26     8.9    0.00     0.0     0.0
+Object_44|equipment                   32   0.93   1.19    1.2   0.00    0.00    4.17     7.0    0.00     0.0     0.0
+Object_55|stocking                  2543   1.01   1.51    2.7   0.08    0.21    0.16     5.0    0.00     0.0     0.0
+  trường kc tại áo Antonia, Object_4|material                  chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_6|material                  chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_15|equipment_metal          chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_16|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_17|material_4               chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_19|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_21|bra_metal                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_22|material_6               chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_30|Gloves                   chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_40|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_42|panties                  chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_44|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_55|stocking                 chênh p05     0.0 p50     0.0 p95     0.0 mm
+CĂN CỨNG [do_chien]: co 0.9587, dời cả bộ (-6.2, 0.0, -8.6) cm, khoá y (chạm sàn)
+CĂN CỨNG [do_chien] mảnh 'Object_4|material': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_19|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_22|material_6': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_44|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (-9.2, 0.0, -1.1) cm về bàn chân
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (9.1, 0.0, -1.1) cm về bàn chân
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal", "Object_22|material_6"]: dời (41.4, 6.1, -7.0) cm, trung vị |kc| 12.1 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (39.6, 1.3, -7.0) cm, trung vị |kc| 22.8 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-42.0, 3.9, 0.8) cm, trung vị |kc| 25.5 → 1.5 cm (nhận khi < 2 cm): NHẬN
+CẢNH BÁO kiểm đầu vào [do_chien] Object_30|Gloves: trung vị 8.0 cm, p10 1.9 cm (còn sát thân một phần), dời cứng tham khảo 11.3 cm còn 1.5 cm → không lệch cứng, giữ lại cho vừa dáng
+
+#### do_chien trên GLB chỉ nhóm đầu: 50832 đỉnh thân, 1 khối kín, 4.2 s, loại []
+== do_chien / GLB chỉ nhóm đầu
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_4|material                     72   1.00   1.85    1.9   0.00    0.83    3.33    12.3    0.00     0.0     0.0
+Object_6|material                     72   1.00   1.69    2.5   0.83    3.33    2.50     6.9    0.00     0.0     0.0
+Object_15|equipment_metal             84   0.98   4.11    7.1   2.56    3.21    9.52    20.2    0.00     0.0     0.0
+Object_16|equipment                 1732   1.00   2.81    9.0   2.65    4.62    5.33    11.6    0.12     0.0     0.0
+Object_17|material_4                  84   1.00   1.00    1.0   0.00    0.00    0.00    28.0    0.00     0.0     0.0
+Object_19|equipment                  288   1.00   1.42    1.7   0.00    0.00    0.00    16.0    0.00     0.0     0.0
+Object_21|bra_metal                  538   1.00   2.51    6.0   2.03    1.93    0.91     5.7    0.00     0.0     0.0
+Object_22|material_6                1443   1.00   3.08   15.7   2.71    2.87    5.00     5.7    0.00     0.0     0.0
+Object_30|Gloves                     728   1.00   4.35   14.0   7.76    3.79   10.92     6.1    0.27     0.0     0.2
+Object_40|equipment                  218   0.98   1.73    2.2   0.70    4.57    4.28    10.7    0.00     0.0     0.0
+Object_42|panties                   1339   1.09   8.36   58.6   5.87    1.87    7.26     8.9    0.00     0.0     0.0
+Object_44|equipment                   32   0.93   1.19    1.2   0.00    0.00    4.17     7.0    0.00     0.0     0.0
+Object_55|stocking                  2543   1.01   1.51    2.7   0.08    0.21    0.16     5.0    0.00     0.0     0.0
+  trường kc tại áo Antonia, Object_4|material                  chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_6|material                  chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_15|equipment_metal          chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_16|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_17|material_4               chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_19|equipment                chênh p05     0.0 p50     0.0 p95     0.3 mm
+  trường kc tại áo Antonia, Object_21|bra_metal                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_22|material_6               chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_30|Gloves                   chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_40|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_42|panties                  chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_44|equipment                chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_55|stocking                 chênh p05     0.0 p50     0.0 p95     0.0 mm
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 93.80s
+

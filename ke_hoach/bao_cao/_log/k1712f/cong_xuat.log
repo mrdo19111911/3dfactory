@@ -1,0 +1,87 @@
+TẦNG: nhanh — 333 cổng nhanh, 48 cổng chậm (cổng chậm KHÔNG chạy; chạy bằng --tang day-du)
+
+== Dựng sẵn: 6 lệnh dựng, 1.9 s (tính vào trần), 0 lỗi, 1 cổng không dựng sẵn được, 3 lệnh bị loại ==
+  không dựng sẵn được: XUAT-2.11 (miền xuat): lệnh/script tự gọi cargo, không suy được lệnh dựng
+  BỊ LOẠI (không chạy): cargo test --offline -p xuong-vrm --no-run --lib --test humanoid --test meta --test bieu_cam --test lo_xo --test nhin --test tu_the_t --test bo_vrm --test tu_the_t_phu --test tu_the_t_nguoi: chờ phép người dùng
+  BỊ LOẠI (không chạy): cargo test --offline --release -p xuong-vrm --no-run --test bo_vrm --test tu_the_t_nguoi: chờ phép người dùng
+  BỊ LOẠI (không chạy): cargo test --offline -p xuong-vrm --test vrm_4_xuong_nguoi nguoi_that_vrm_chi_4_xuong --no-run: chờ phép người dùng
+xuong-kiem dùng: target\release\xuong-kiem.exe [release] sửa lúc 2026-12-14 19:13:43
+  miền xuat: xong sau 93 s
+thư mục ra: ke_hoach\bao_cao\_log\k1712f\ra_xuat
+== Cổng theo miền (kiem/cong/<miền>.toml) ==
+miền  | số cổng | đạt | trượt | bỏ qua | lỗi chạy | giây | tình trạng
+----- | ------- | --- | ----- | ------ | -------- | ---- | ----------
+da    | 38      | 0   | 0     | 0      | 0        | 0.0  | chưa chạy
+dong  | 33      | 0   | 0     | 0      | 0        | 0.0  | chưa chạy
+gd    | 22      | 0   | 0     | 0      | 0        | 0.0  | chưa chạy
+kiem  | 19      | 0   | 0     | 0      | 0        | 0.0  | chưa chạy
+loi   | 22      | 0   | 0     | 0      | 0        | 0.0  | chưa chạy
+mat   | 37      | 0   | 0     | 0      | 0        | 0.0  | chưa chạy
+nguon | 22      | 0   | 0     | 0      | 0        | 0.0  | chưa chạy
+toc   | 18      | 0   | 0     | 0      | 0        | 0.0  | chưa chạy
+vai   | 18      | 0   | 0     | 0      | 0        | 0.0  | chưa chạy
+xem   | 24      | 0   | 0     | 0      | 0        | 0.0  | chưa chạy
+xuat  | 80      | 80  | 0     | 0      | 0        | 92.5 | xong
+
+== 10 cổng chậm nhất ==
+cổng      | giây | trạng thái
+--------- | ---- | ----------
+XUAT-8.1  | 6.6  | dat
+XUAT-8.1  | 6.3  | dat
+XUAT-3.8  | 5.1  | dat
+XUAT-3.8  | 5.0  | dat
+XUAT-6.2  | 4.8  | dat
+XUAT-3.8  | 4.5  | dat
+XUAT-5.4  | 3.9  | dat
+XUAT-3.8  | 3.5  | dat
+XUAT-2.11 | 3.5  | dat
+XUAT-3.7  | 2.9  | dat
+
+== Biên bản kiểm độc lập theo nhóm ID ==
+nhóm  | dat | truot | khong_dat | khác
+----- | --- | ----- | --------- | ----
+DA    | 40  | 2     | 2         | 0
+DONG  | 41  | 0     | 0         | 0
+GD    | 26  | 0     | 0         | 0
+GHEP  | 3   | 0     | 0         | 0
+KIEM  | 13  | 1     | 0         | 0
+LOI   | 26  | 0     | 0         | 0
+MAT   | 44  | 0     | 0         | 0
+NGUON | 28  | 1     | 0         | 0
+PY    | 1   | 0     | 0         | 0
+TOC   | 24  | 0     | 0         | 0
+VAI   | 22  | 3     | 0         | 0
+XEM   | 25  | 0     | 0         | 0
+XUAT  | 45  | 0     | 0         | 0
+
+== Tầng chậm: 48 cổng chưa chạy ở lượt này (trạng thái gần nhất đã biết: 42 đạt, 6 trượt, 0 quá giờ, 0 chưa có số) ==
+  DA-2.9 (miền da): truot lần đo gần nhất (91.2764 s, SẠCH 2026-12-14b: do_lai_2026-12-14b.json, 1 lần, 0-0 tiến trình cargo/rustc, CPU nền 4-8%; trượt THẬT 57/67 ô (biên bản miền Da ghi truot))
+  VAI-1.8 (miền vai): truot lần đo gần nhất (38.8146 s, SẠCH 2026-12-14b: do_lai_2026-12-14b.json, 3 lần (trung vị), 0-0 tiến trình cargo/rustc, CPU nền 7-8%)
+  VAI-2.6 (miền vai): truot lần đo gần nhất (66.1988 s, SẠCH 2026-12-14b: do_lai_2026-12-14b.json, 1 lần, 0-0 tiến trình cargo/rustc, CPU nền 7-4%)
+  VAI-3.5 (miền vai): truot lần đo gần nhất (62.6046 s, SẠCH 2026-12-14b: do_lai_2026-12-14b.json, 1 lần, 0-0 tiến trình cargo/rustc, CPU nền 2-2%)
+  VAI-3.6 (miền vai): truot lần đo gần nhất (62.3186 s, SẠCH 2026-12-14b: do_lai_2026-12-14b.json, 1 lần, 0-0 tiến trình cargo/rustc, CPU nền 1-5%)
+  XEM-7.3 (miền xem): truot lần đo gần nhất (29.4099 s, SẠCH 2026-12-14b: do_lai_2026-12-14b.json, 3 lần (trung vị), 0-0 tiến trình cargo/rustc, CPU nền 1-12%)
+  mục 'xong' có cổng chậm trượt/quá giờ lần đo gần nhất: VAI-1.8, XEM-7.3
+  CHÚ Ý: mã thoát tầng nhanh KHÔNG phản ánh 6 cổng chậm trượt đã biết (chạy --tang day-du trước khi phát hành)
+
+== Cổng cuối miền *-99.1 ==
+đủ cả 6 miền
+
+Mục 'xong' trong CHECKLIST: 324; không có cổng và không có biên bản đạt: 0; cổng không đạt: 0
+DO tong_khung_loi=0
+DO tong_cong_nhanh=333
+DO tong_cong_cham=48
+DO tong_cham_chua_chay=48
+DO tong_cham_truot_biet=6
+DO tong_cham_qua_gio_biet=0
+DO tong_thieu_99_1=0
+DO tong_dung_san_giay=1.9
+DO tong_dung_san_loi=0
+DO tong_dung_san_khong_duoc=1
+DO tong_dung_san_bi_loai=3
+DO tong_cong_khong_dat=0
+DO tong_xong_khong_dat=0
+DO tong_giay=92
+DO tong_id_cong_loi=0
+DO tong_giay_tuong=95
+DO tong_tran_chua_do=0

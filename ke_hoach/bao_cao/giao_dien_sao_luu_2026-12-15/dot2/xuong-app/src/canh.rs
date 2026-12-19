@@ -1,0 +1,171 @@
+//! Kết quả các tầng → cảnh cho bộ vẽ (`xuong_ve::kieu::Canh`): tải/ghi lưới qua `BoVe`, chọn vật liệu, đèn, hộp bao.
+//! Mục GD-7.1 (phần dựng cảnh; ghép tầng thật ở `ghep/*`).
+//!
+//! Quy ước:
+//! - Chỉ tầng trong `TANG_HIEN` có lưới lên cảnh (đầu vào của tầng `Ve` theo `tang::truoc(Ve)`): GanDa → da,
+//!   Toc → tóc, Vai → vải. Đoạn xương lấy từ tầng Dong (tư thế), không có thì Xuong.
+//! - `cap_nhat` CHỈ đụng tới tầng có kết quả với thế hệ MỚI hơn thế hệ đã dựng; không có tầng nào đổi → không
+//!   gọi `BoVe` lần nào. Lưới cùng số đỉnh + cùng tam giác + cùng UV → `ghi_dinh` đúng đoạn đỉnh đổi
+//!   [đầu, cuối]; khác → `bo` lưới cũ, `tai_luoi` lưới mới.
+//! - Một `DuLieuCanh` gắn với MỘT `BoVe` (id lưới là của bộ vẽ đó).
+use crate::kieu::{Doan, GocNhin, KetQuaTang, TangId};
+use crate::canh_luoi::{dua_len, LuoiDaTai};
+use std::collections::BTreeMap;
+use xuong_ve::kieu::{BoVe, Canh, Den, LenhCam, Mat4, Nen, VatLieu, VatVe, Vec3, VlDa, VlToc, VlVai};
+use xuong_ve::nen::NEN_APP;
+
+/// Tầng có lưới lên cảnh (thứ tự vẽ).
+pub const TANG_HIEN: [TangId; 3] = [TangId::GanDa, TangId::Toc, TangId::Vai];
+
+/// Dữ liệu cảnh do app giữ (Canh chỉ mượn nó trong một khung).
+#[derive(Clone, Debug, PartialEq)]
+pub struct DuLieuCanh {
+    pub vat: Vec<VatVe>,
+    pub den: Vec<Den>,
+    pub nen: Nen,
+    pub san: bool,
+    pub doan: Vec<Doan>,
+    /// Tên xương của từng đoạn trong `doan` (cùng thứ tự; có thể ngắn hơn `doan`).
+    pub ten_doan: Vec<String>,
+    /// Đoạn gizmo xoay (GD-7.2) — app ghi mỗi khung rồi gọi `dung_doan_ve`; rỗng = không có gizmo.
+    pub doan_gizmo: Vec<Doan>,
+    /// Hiện đoạn xương (`LenhXem::HienXuong`).
+    pub hien_xuong: bool,
+    pub gizmo: Option<Mat4>,
+    pub khung_day: bool,
+    /// Lệnh máy quay của khung này (app đặt một lần rồi xoá).
+    pub lenh_cam: Option<LenhCam>,
+    pub hop: (Vec3, Vec3),
+    /// Lưới đã tải theo tầng + thế hệ đã dựng của tầng đó.
+    luoi: BTreeMap<TangId, (u64, Vec<LuoiDaTai>)>,
+    /// Đoạn xương + tên theo tầng (Dong, Xuong).
+    doan_tang: BTreeMap<TangId, (Vec<Doan>, Vec<String>)>,
+    /// Đoạn đưa bộ vẽ khi có gizmo: xương (nếu hiện) + gizmo. Dựng lại bằng `dung_doan_ve` (không cấp phát khi đủ chỗ).
+    doan_ve: Vec<Doan>,
+}
+
+impl Default for DuLieuCanh {
+    fn default() -> Self {
+        DuLieuCanh {
+            vat: Vec::new(),
+            den: vec![Den::default()],
+            nen: NEN_APP, // nền/sàn/bóng tiếp xúc mới, chọn đường vẽ mới TƯỜNG MINH (không dựa Nen::default() = TroiCu)
+            san: true,
+            doan: Vec::new(),
+            ten_doan: Vec::new(),
+            doan_gizmo: Vec::new(),
+            hien_xuong: true,
+            gizmo: None,
+            khung_day: false,
+            lenh_cam: None,
+            hop: (Vec3::ZERO, Vec3::ZERO),
+            luoi: BTreeMap::new(),
+            doan_tang: BTreeMap::new(),
+            doan_ve: Vec::new(),
+        }
+    }
+}
+
+/// Vật liệu mặc định cho lưới của tầng `t`.
+pub fn vat_lieu_cua(t: TangId) -> VatLieu {
+    match t {
+        TangId::Toc => VatLieu::Toc(VlToc::default()),
+        TangId::Vai => VatLieu::Vai(VlVai::default()),
+        _ => VatLieu::Da(VlDa::default()),
+    }
+}
+
+impl DuLieuCanh {
+    /// Cập nhật cảnh từ kết quả tầng (tải lưới mới / ghi đoạn đỉnh đổi qua `bv`). Trả true nếu cảnh đổi.
+    /// Kết quả không có `tang`, tầng không hiện, hoặc thế hệ không mới hơn bản đã dựng → bỏ qua.
+    pub fn cap_nhat(&mut self, kq: &[&KetQuaTang], bv: &mut dyn BoVe) -> bool {
+        let mut doi = false;
+        for k in kq {
+            let Some(t) = k.tang else { continue };
+            if matches!(t, TangId::Dong | TangId::Xuong) {
+                let cu = self.doan_tang.get(&t);
+                if cu.is_none_or(|(d, n)| *d != k.doan || *n != k.ten_doan) {
+                    self.doan_tang.insert(t, (k.doan.clone(), k.ten_doan.clone()));
+                    doi = true;
+                }
+            }
+            if !TANG_HIEN.contains(&t) {
+                continue;
+            }
+            if self.luoi.get(&t).is_some_and(|(g, _)| *g >= k.the_he) {
+                continue;
+            }
+            let cu = self.luoi.remove(&t).map(|(_, v)| v).unwrap_or_default();
+            self.luoi.insert(t, (k.the_he, dua_len(cu, &k.luoi, bv)));
+            doi = true;
+        }
+        if doi {
+            self.dung_lai();
+        }
+        doi
+    }
+
+    /// Dựng lại danh sách vật, hộp bao, đoạn từ lưới đã tải (chỉ chạy khi có tầng đổi).
+    fn dung_lai(&mut self) {
+        self.vat.clear();
+        let (mut nho, mut lon) = (Vec3::splat(f32::INFINITY), Vec3::splat(f32::NEG_INFINITY));
+        for t in TANG_HIEN {
+            let Some((_, ds)) = self.luoi.get(&t) else { continue };
+            for l in ds {
+                self.vat.push(VatVe { luoi: l.id, vat_lieu: vat_lieu_cua(t), hien: true, ma_chon: self.vat.len() as u32 + 1 });
+                for p in &l.luoi.vi_tri {
+                    nho = nho.min(*p);
+                    lon = lon.max(*p);
+                }
+            }
+        }
+        self.hop = if nho.x <= lon.x { (nho, lon) } else { (Vec3::ZERO, Vec3::ZERO) };
+        let doan = [TangId::Dong, TangId::Xuong].iter().filter_map(|t| self.doan_tang.get(t)).find(|d| !d.0.is_empty());
+        (self.doan, self.ten_doan) = doan.cloned().unwrap_or_default();
+    }
+
+    /// Dựng đoạn đưa bộ vẽ = xương (nếu `hien_xuong`) + `doan_gizmo`. Gọi sau khi ghi `doan_gizmo` (mỗi khung).
+    pub fn dung_doan_ve(&mut self) {
+        self.doan_ve.clear();
+        if self.hien_xuong {
+            self.doan_ve.extend_from_slice(&self.doan);
+        }
+        self.doan_ve.extend_from_slice(&self.doan_gizmo);
+    }
+
+    /// Thế hệ đã dựng của tầng `t` (None = chưa có lưới).
+    pub fn the_he_tang(&self, t: TangId) -> Option<u64> {
+        self.luoi.get(&t).map(|(g, _)| *g)
+    }
+
+    /// Cảnh mượn dữ liệu này cho một khung.
+    pub fn canh(&self) -> Canh<'_> {
+        Canh {
+            vat: &self.vat,
+            den: &self.den,
+            nen: self.nen.clone(),
+            san: self.san,
+            doan: match (self.doan_gizmo.is_empty(), self.hien_xuong) {
+                (false, _) => &self.doan_ve,
+                (true, true) => &self.doan,
+                (true, false) => &[],
+            },
+            gizmo: self.gizmo,
+            khung_day: self.khung_day,
+            lenh_cam: self.lenh_cam,
+            hop: self.hop,
+        }
+    }
+}
+
+/// Góc nhìn của bảng → lệnh máy quay của bộ vẽ.
+pub fn lenh_cam(g: GocNhin) -> LenhCam {
+    match g {
+        GocNhin::Truoc => LenhCam::Truoc,
+        GocNhin::Ben => LenhCam::Ben,
+        GocNhin::Sau => LenhCam::Sau,
+        GocNhin::VuaKhung => LenhCam::VuaKhung,
+        GocNhin::CanMat => LenhCam::CanMat,
+        GocNhin::CanDau => LenhCam::CanDau,
+    }
+}

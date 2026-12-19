@@ -1,0 +1,14 @@
+# o vuong thu: 1 tu giac co vt, 1 dinh khong dung (phai bi bo)
+o o_vuong
+v 0.0 0.0 0.0
+v 2.0 0.0 0.0
+v 2.0 3.0 0.0
+v 0.0 3.0 0.0
+v 9.0 9.0 9.0
+vt 0.0 0.25
+vt 1.0 0.25
+vt 1.0 0.75
+vt 0.0 0.75
+usemtl x
+s off
+f 1/1 2/2 3/3 4/4

@@ -1,0 +1,17 @@
+    Finished `test` profile [unoptimized] target(s) in 3.53s
+     Running tests\kich_ban.rs (target\debug\build\xuong-app/e4b63bfe99366bb6\out\kich_ban-e4b63bfe99366bb6.exe)
+
+running 1 test
+test gd_8_1_kich_ban_tong_tang_gia ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.01s
+
+     Running tests\kiem_gd_8_1.rs (target\debug\build\xuong-app/db351d7adbb5a12c\out\kiem_gd_8_1-db351d7adbb5a12c.exe)
+
+running 3 tests
+test tep_hong_va_thieu_giu_du_an_hien_tai_khong_panic_va_thoat_idempotent ... ok
+test kich_ban_lam_lai_luu_hai_lan_ten_co_dau_mo_lai ... ok
+test anh_chuan_da_duyet_cham_dung_du_an_va_phan_chung ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.60s
+

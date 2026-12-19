@@ -1,0 +1,538 @@
+# Sinh boi ngoai/_cong_cu_toc/sinh_danh_muc.py - dung sua tay
+an = ["sinh_ngang_cam", "sinh_mai_ngang", "sinh_dai_thang", "sinh_dai_song", "sinh_bui_cao"]
+
+[[toc]]
+id = "mh_long01"
+ten = "Dài thẳng"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_long01.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_long01.png"
+tac_gia = "Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier"
+giay_phep = "This asset was explicitly released as CC0 in september 2020. The license"
+
+[[toc]]
+id = "mh_culturalibre_hair_01"
+ten = "Dài thẳng đen mượt"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_01.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_01.png"
+tac_gia = "Unknown"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/node/320)"
+
+[[toc]]
+id = "mh_elvs_daisy_hair"
+ten = "Dài thẳng rẽ giữa"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_daisy_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_daisy_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC_by"
+
+[[toc]]
+id = "mh_elvs_lady_hippy_hair"
+ten = "Dài thẳng hippy"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_lady_hippy_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_lady_hippy_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC_by"
+
+[[toc]]
+id = "mh_cortu_straight_bangs"
+ten = "Dài thẳng có mái"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_cortu_straight_bangs.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_cortu_straight_bangs.png"
+tac_gia = "Cortu Johnstone - CC0"
+giay_phep = "Cortu Johnstone - CC0"
+
+[[toc]]
+id = "mh_elvs_katherine_hair"
+ten = "Dài mái bằng ngang vai"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_katherine_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_katherine_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC_by"
+
+[[toc]]
+id = "mh_punkduck_alpha7_long2"
+ten = "Dài thẳng sợi mảnh"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_punkduck_alpha7_long2.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_punkduck_alpha7_long2.png"
+tac_gia = "Unknown, adaptation by punkduck"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_punkduck_alpha7_long"
+ten = "Dài thẳng trùm đầu"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_punkduck_alpha7_long.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_punkduck_alpha7_long.png"
+tac_gia = "Unknown, adaptation by punkduck"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_elvs_hazel_hair"
+ten = "Dài thẳng đuôi mảnh"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_hazel_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_hazel_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC-BY"
+
+[[toc]]
+id = "mh_culturalibre_hair_18"
+ten = "Dài mái bằng nhiều lớp"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_18.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_18.png"
+tac_gia = "culturalibre"
+giay_phep = "CC-BY"
+
+[[toc]]
+id = "mh_o4saken_long01"
+ten = "Dài layer rối"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_o4saken_long01.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_o4saken_long01.png"
+tac_gia = "04saken"
+giay_phep = "CC BY 4.0"
+
+[[toc]]
+id = "mh_elvs_ashley_may_hair"
+ten = "Dài sóng lệch vai"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_ashley_may_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_ashley_may_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC_by"
+
+[[toc]]
+id = "mh_elvs_adrienne_hair"
+ten = "Dài sóng nhẹ"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_adrienne_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_adrienne_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC_by"
+
+[[toc]]
+id = "mh_culturalibre_hair_17"
+ten = "Dài sóng nhiều lớp"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_17.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_17.png"
+tac_gia = "culturalibre"
+giay_phep = "CC-BY"
+
+[[toc]]
+id = "mh_elvs_island_princess_hair"
+ten = "Dài đen buông thưa"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_island_princess_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_island_princess_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC_by"
+
+[[toc]]
+id = "mh_punkduck_alpha7_curly2"
+ten = "Xoăn dài"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_punkduck_alpha7_curly2.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_punkduck_alpha7_curly2.png"
+tac_gia = "Unknown, adaptation to MH1.1 by punkduck"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_punkduck_alpha7_curly"
+ten = "Xoăn dài sợi"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_punkduck_alpha7_curly.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_punkduck_alpha7_curly.png"
+tac_gia = "Unknown, adaptation by punkduck"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_elvs_inverted_curly_bob"
+ten = "Xoăn ngang vai gợn"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_inverted_curly_bob.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_inverted_curly_bob.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC-BY"
+
+[[toc]]
+id = "mh_cortu_strawberry_cloud_hair"
+ten = "Xoăn bồng"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_cortu_strawberry_cloud_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_cortu_strawberry_cloud_hair.png"
+tac_gia = "Cortu Johnstone - CC0"
+giay_phep = "Cortu Johnstone - CC0"
+
+[[toc]]
+id = "mh_o4saken_curly01"
+ten = "Xoăn dày"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_o4saken_curly01.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_o4saken_curly01.png"
+tac_gia = "04saken"
+giay_phep = "CC BY 4.0"
+
+[[toc]]
+id = "mh_ponytail01"
+ten = "Đuôi ngựa"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_ponytail01.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_ponytail01.png"
+tac_gia = "Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier"
+giay_phep = "This asset was explicitly released as CC0 in september 2020. The license"
+
+[[toc]]
+id = "mh_elvs_50s_updo"
+ten = "Búi cao cổ điển"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_50s_updo.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_50s_updo.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC_by"
+
+[[toc]]
+id = "mh_rehmanpolanski_hair_bun_brown"
+ten = "Búi thấp"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_rehmanpolanski_hair_bun_brown.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_rehmanpolanski_hair_bun_brown.png"
+tac_gia = "Rehman Polanski"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_braid01"
+ten = "Bím một bên"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_braid01.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_braid01.png"
+tac_gia = "Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier"
+giay_phep = "This asset was explicitly released as CC0 in september 2020. The license"
+
+[[toc]]
+id = "mh_elvs_french_braid_variation"
+ten = "Bím Pháp"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_french_braid_variation.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_french_braid_variation.png"
+tac_gia = "Unknown"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_elvs_double_mh_braid"
+ten = "Hai bím"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_double_mh_braid.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_double_mh_braid.png"
+tac_gia = "Unknown"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_elvs_lara_hair"
+ten = "Bím dài sau lưng"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_lara_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_lara_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC-BY"
+
+[[toc]]
+id = "mh_elvs_unkempt_french_braid"
+ten = "Bím Pháp rối"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_unkempt_french_braid.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_unkempt_french_braid.png"
+tac_gia = "Unknown"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_elvs_reverse_french_braid_bun"
+ten = "Búi bím to"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_reverse_french_braid_bun.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_reverse_french_braid_bun.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC_by"
+
+[[toc]]
+id = "mh_culturalibre_hair_13"
+ten = "Đuôi ngựa cao tém"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_13.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_13.png"
+tac_gia = "culturalibre"
+giay_phep = "CC-by"
+
+[[toc]]
+id = "mh_toigo_blunt_bob"
+ten = "Bob thẳng"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_toigo_blunt_bob.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_toigo_blunt_bob.png"
+tac_gia = "MRT"
+giay_phep = "CC0"
+
+[[toc]]
+id = "mh_toigo_curled_under_bob"
+ten = "Bob cụp"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_toigo_curled_under_bob.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_toigo_curled_under_bob.png"
+tac_gia = "MRT"
+giay_phep = "CC0"
+
+[[toc]]
+id = "mh_toigo_inverted_bob"
+ten = "Bob xéo"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_toigo_inverted_bob.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_toigo_inverted_bob.png"
+tac_gia = "MRT"
+giay_phep = "CC0"
+
+[[toc]]
+id = "mh_toigo_blunt_bob_with_bangs"
+ten = "Bob thẳng có mái"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_toigo_blunt_bob_with_bangs.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_toigo_blunt_bob_with_bangs.png"
+tac_gia = "MRT"
+giay_phep = "CC0"
+
+[[toc]]
+id = "mh_toigo_curled_under_bob_with_bangs"
+ten = "Bob cụp có mái"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_toigo_curled_under_bob_with_bangs.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_toigo_curled_under_bob_with_bangs.png"
+tac_gia = "MRT"
+giay_phep = "CC0"
+
+[[toc]]
+id = "mh_toigo_inverted_bob_with_bangs"
+ten = "Bob xéo có mái"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_toigo_inverted_bob_with_bangs.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_toigo_inverted_bob_with_bangs.png"
+tac_gia = "MRT"
+giay_phep = "CC0"
+
+[[toc]]
+id = "mh_elvs_short_daisy_hair"
+ten = "Bob dài rẽ giữa"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_short_daisy_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_short_daisy_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC_by"
+
+[[toc]]
+id = "mh_elvs_witchy_lil_bob"
+ten = "Bob mái bằng vàng"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_witchy_lil_bob.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_witchy_lil_bob.png"
+tac_gia = "Unknown"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_o4saken_chinesebob01"
+ten = "Bob dài tối"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_o4saken_chinesebob01.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_o4saken_chinesebob01.png"
+tac_gia = "O4saken"
+giay_phep = "CC BY 4.0"
+
+[[toc]]
+id = "mh_bob01"
+ten = "Bob tối xù"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_bob01.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_bob01.png"
+tac_gia = "Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier"
+giay_phep = "This asset was explicitly released as CC0 in september 2020. The license"
+
+[[toc]]
+id = "mh_bob02"
+ten = "Bob sọc"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_bob02.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_bob02.png"
+tac_gia = "Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier"
+giay_phep = "This asset was explicitly released as CC0 in september 2020. The license"
+
+[[toc]]
+id = "mh_littleright_bobcut_hair"
+ten = "Bob tròn đỏ"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_littleright_bobcut_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_littleright_bobcut_hair.png"
+tac_gia = "littleright"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_short03"
+ten = "Ngắn pixie nữ"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_short03.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_short03.png"
+tac_gia = "Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier"
+giay_phep = "This asset was explicitly released as CC0 in september 2020. The license"
+
+[[toc]]
+id = "mh_short04"
+ten = "Ngắn bông tối"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_short04.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_short04.png"
+tac_gia = "Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier"
+giay_phep = "This asset was explicitly released as CC0 in september 2020. The license"
+
+[[toc]]
+id = "mh_short01"
+ten = "Ngắn nam gọn"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_short01.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_short01.png"
+tac_gia = "Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier"
+giay_phep = "This asset was explicitly released as CC0 in september 2020. The license"
+
+[[toc]]
+id = "mh_short02"
+ten = "Ngắn nam xù"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_short02.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_short02.png"
+tac_gia = "Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier"
+giay_phep = "This asset was explicitly released as CC0 in september 2020. The license"
+
+[[toc]]
+id = "mh_culturalibre_hair_02"
+ten = "Nam ngắn xù"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_02.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_02.png"
+tac_gia = "MHteam"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/node/320)"
+
+[[toc]]
+id = "mh_culturalibre_hair_05"
+ten = "Nam ngắn khối"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_05.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_05.png"
+tac_gia = "culturalibre"
+giay_phep = "CC-0"
+
+[[toc]]
+id = "mh_elvs_grump_hair"
+ten = "Nam chải ngược"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_grump_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_grump_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC-BY"
+
+[[toc]]
+id = "mh_elvs_maxwell_hair"
+ten = "Nam gai đỏ"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_maxwell_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_maxwell_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC_by"
+
+[[toc]]
+id = "mh_elvs_keylth_hair"
+ten = "Nam nửa búi dài"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_keylth_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_keylth_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC-BY"
+
+[[toc]]
+id = "mh_elvs_that_80s_babe_hair"
+ten = "Dài rối thập niên 80"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_that_80s_babe_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_that_80s_babe_hair.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC-BY"
+
+[[toc]]
+id = "mh_sonntag78_blond_with_headband"
+ten = "Vàng rối có băng đô"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_sonntag78_blond_with_headband.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_sonntag78_blond_with_headband.png"
+tac_gia = "Unknown"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_faydaen_hair_1"
+ten = "Vàng ngang vai thô"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_faydaen_hair_1.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_faydaen_hair_1.png"
+tac_gia = "unknown"
+giay_phep = "CC0"
+
+[[toc]]
+id = "mh_elvs_braided_rows"
+ten = "Cornrow hạt cườm"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_braided_rows.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_braided_rows.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC_by"
+
+[[toc]]
+id = "mh_elvs_micky_afro"
+ten = "Hai búi tròn"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_micky_afro.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_micky_afro.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC-BY"
+
+[[toc]]
+id = "mh_afro01"
+ten = "Afro"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_afro01.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_afro01.png"
+tac_gia = "Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier"
+giay_phep = "This asset was explicitly released as CC0 in september 2020. The license"
+
+[[toc]]
+id = "mh_cortu_shaggy_green_hair"
+ten = "Ngang vai rối xanh"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_cortu_shaggy_green_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_cortu_shaggy_green_hair.png"
+tac_gia = "Cortu Johnstone - CC0"
+giay_phep = "Cortu Johnstone - CC0"
+
+[[toc]]
+id = "mh_cortu_short_messy_hair"
+ten = "Ngắn rối dải"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_cortu_short_messy_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_cortu_short_messy_hair.png"
+tac_gia = "Cortu Johnstone - CC0"
+giay_phep = "Cortu Johnstone - CC0"
+
+[[toc]]
+id = "mh_sonntag78_junglebook_hair"
+ten = "Dài rối toon"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_sonntag78_junglebook_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_sonntag78_junglebook_hair.png"
+tac_gia = "Unknown"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_culturalibre_hair_06"
+ten = "Ngắn lớp vảy hồng"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_06.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_06.png"
+tac_gia = "culturalibre"
+giay_phep = "CC-0"
+
+[[toc]]
+id = "mh_learning_anime_hair"
+ten = "Bob anime hồng"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_learning_anime_hair.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_learning_anime_hair.png"
+tac_gia = "Unknown"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_elvs_braid_bun"
+ten = "Búi bím nón len"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_braid_bun.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_braid_bun.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC-BY"
+
+[[toc]]
+id = "mh_elvs_short_side_do"
+ten = "Bob đen xéo nặng"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_elvs_short_side_do.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_elvs_short_side_do.png"
+tac_gia = "Elvaerwyn"
+giay_phep = "CC_by"
+
+[[toc]]
+id = "mh_culturalibre_hair_14"
+ten = "Kiểu Superman"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_14.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_culturalibre_hair_14.png"
+tac_gia = "culturalibre"
+giay_phep = "CC-by"
+
+[[toc]]
+id = "mh_grinsegold_wig_bun_blonde_braids"
+ten = "Búi tóc giả"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_grinsegold_wig_bun_blonde_braids.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_grinsegold_wig_bun_blonde_braids.png"
+tac_gia = "grinsegold"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"
+
+[[toc]]
+id = "mh_grinsegold_wig_bow_tie"
+ten = "Tóc giả nơ"
+tep = "xuong/ngoai/makehuman_toc/glb/mh_grinsegold_wig_bow_tie.glb"
+anh = "xuong/ngoai/makehuman_toc/glb/mh_grinsegold_wig_bow_tie.png"
+tac_gia = "grinsegold"
+giay_phep = "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)"

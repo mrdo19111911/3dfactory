@@ -1,0 +1,35 @@
+//! Các bảng egui của xưởng (miền GD): chỉ ĐỌC dữ liệu xem (`kieu::Xem*`), chỉ PHÁT `kieu::Lenh`.
+//! Không wgpu/winit, không phụ thuộc `xuong-ve` hay `xuong-app`. Interface: `kieu.rs`; dữ liệu giả: `gia.rs`;
+//! chạy bảng không cửa sổ: `chay_thu.rs`.
+
+pub mod kieu;
+pub mod kieu_xem;
+
+pub mod chay_thu;
+pub mod gia;
+pub mod phong;
+
+// Phần dùng chung giữa các bảng (GD-3.1..3.3).
+pub mod anh_nho;
+pub mod cay_xuong_hang;
+pub mod loc;
+pub mod nhom_thanh;
+pub mod thanh_keo;
+pub mod thoi_gian;
+pub mod vi_tri;
+pub mod xoay_tay;
+
+pub mod bao_loi;
+pub mod bo_cuc;
+pub mod cai_dat;
+pub mod cay_xuong;
+pub mod chon_do;
+pub mod chon_toc;
+pub mod chuyen_dong;
+pub mod dong_thoi_gian;
+pub mod goc_nhin;
+pub mod nut_gat;
+pub mod tao_mat;
+pub mod tao_than;
+pub mod thong_tin;
+pub mod thu_vien;

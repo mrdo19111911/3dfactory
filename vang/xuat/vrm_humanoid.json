@@ -1,0 +1,749 @@
+{
+ "_mo_ta": {
+  "lenh": "python xuong/vang_py/sinh_xuat_vrm.py",
+  "dap_an": "bo_xuong._glb_vrm.vrm_mo_rong(khung, 'nhan_vat')['humanoid']",
+  "tep_nguon": [
+   {
+    "duong_dan": "D:/single-person-v4/bo_xuong/_glb_vrm.py",
+    "bam": "sha256=4267a840233a7282d3e54bea6ca107d5176a5180e2d56e6dec41e98ed8967dd3 md5=0504cf018ab39f1ece12e3daeb01e233"
+   },
+   {
+    "duong_dan": "D:/single-person-v4/bo_xuong/kieu.py",
+    "bam": "sha256=f8a482c74cfffd4539ba17c39328f74c76fd938c819de16be529877701a310de md5=a03822b269879b51eeb53636ebf14deb"
+   },
+   {
+    "duong_dan": "D:/single-person-v4/bo_xuong/tu_ncm.py",
+    "bam": "sha256=0c866a84e9c929f20cd2a3dd7640856fade102808467acc6de538d3999d4c770 md5=d397f25f040156ae9858ab3c07cfbb76"
+   },
+   {
+    "duong_dan": "D:/single-person-v4/bo_xuong/_tu_ncm_khung.py",
+    "bam": "sha256=298a364bde2081d5e624cc4d91532f0961bdc4bf1692f3b6cb985a24037df687 md5=41b6214cdcf57852e5d761f529436b88"
+   },
+   {
+    "duong_dan": "D:/single-person-v4/bo_xuong/ten_vrm.py",
+    "bam": "sha256=0abf3a271514b6c89338f538257561bef99302f8e1473b34fe373c3a9960e67f md5=1aa29b8e60e887e82ecd953f827e3bc4"
+   },
+   {
+    "duong_dan": "D:/single-person-v4/xuong/vang_py/sinh_xuat_vrm.py",
+    "bam": "sha256=c6db4b01436da6038bbcf8ce7d49f9d312c23d109cad3604aa4c12ac2769ef3a md5=41a48800dadae0a741d676bcd8cfff34"
+   },
+   {
+    "duong_dan": "D:/single-person-v4/newcharmorph/du_lieu/antonia_e.npz",
+    "bam": "sha256=98244fd3e38f7fb357899410f77bce35896ae8a80966b051640c5e34bea0cf5c md5=b7c2cb927100069ae442abb9e592f746"
+   }
+  ],
+  "bat_buoc": [
+   "hips",
+   "spine",
+   "head",
+   "leftUpperLeg",
+   "leftLowerLeg",
+   "leftFoot",
+   "rightUpperLeg",
+   "rightLowerLeg",
+   "rightFoot",
+   "leftUpperArm",
+   "leftLowerArm",
+   "leftHand",
+   "rightUpperArm",
+   "rightLowerArm",
+   "rightHand"
+  ]
+ },
+ "ca": {
+  "nguoi_k8": {
+   "ten_xuong": [
+    "goc",
+    "spine.001",
+    "spine.002",
+    "spine.003",
+    "neck",
+    "head",
+    "shoulder.L",
+    "upper_arm.L",
+    "forearm.L",
+    "forearm_xoan.L",
+    "hand.L",
+    "f_index.01.L",
+    "f_index.02.L",
+    "f_index.03.L",
+    "f_middle.01.L",
+    "f_middle.02.L",
+    "f_middle.03.L",
+    "f_ring.01.L",
+    "f_ring.02.L",
+    "f_ring.03.L",
+    "f_pinky.01.L",
+    "f_pinky.02.L",
+    "f_pinky.03.L",
+    "thumb.01.L",
+    "thumb.02.L",
+    "thumb.03.L",
+    "thigh.L",
+    "shin.L",
+    "foot.L",
+    "toe.L",
+    "shoulder.R",
+    "upper_arm.R",
+    "forearm.R",
+    "forearm_xoan.R",
+    "hand.R",
+    "f_index.01.R",
+    "f_index.02.R",
+    "f_index.03.R",
+    "f_middle.01.R",
+    "f_middle.02.R",
+    "f_middle.03.R",
+    "f_ring.01.R",
+    "f_ring.02.R",
+    "f_ring.03.R",
+    "f_pinky.01.R",
+    "f_pinky.02.R",
+    "f_pinky.03.R",
+    "thumb.01.R",
+    "thumb.02.R",
+    "thumb.03.R",
+    "thigh.R",
+    "shin.R",
+    "foot.R",
+    "toe.R"
+   ],
+   "cha": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    10,
+    14,
+    15,
+    10,
+    17,
+    18,
+    10,
+    20,
+    21,
+    10,
+    23,
+    24,
+    0,
+    26,
+    27,
+    28,
+    3,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    34,
+    38,
+    39,
+    34,
+    41,
+    42,
+    34,
+    44,
+    45,
+    34,
+    47,
+    48,
+    0,
+    50,
+    51,
+    52
+   ],
+   "ten_vrm": {
+    "hips": "goc",
+    "spine": "spine.001",
+    "chest": "spine.002",
+    "upperChest": "spine.003",
+    "neck": "neck",
+    "head": "head",
+    "leftShoulder": "shoulder.L",
+    "leftUpperArm": "upper_arm.L",
+    "leftLowerArm": "forearm.L",
+    "leftHand": "hand.L",
+    "leftUpperLeg": "thigh.L",
+    "leftLowerLeg": "shin.L",
+    "leftFoot": "foot.L",
+    "leftToes": "toe.L",
+    "leftThumbMetacarpal": "thumb.01.L",
+    "leftThumbProximal": "thumb.02.L",
+    "leftThumbDistal": "thumb.03.L",
+    "leftIndexProximal": "f_index.01.L",
+    "leftIndexIntermediate": "f_index.02.L",
+    "leftIndexDistal": "f_index.03.L",
+    "leftMiddleProximal": "f_middle.01.L",
+    "leftMiddleIntermediate": "f_middle.02.L",
+    "leftMiddleDistal": "f_middle.03.L",
+    "leftRingProximal": "f_ring.01.L",
+    "leftRingIntermediate": "f_ring.02.L",
+    "leftRingDistal": "f_ring.03.L",
+    "leftLittleProximal": "f_pinky.01.L",
+    "leftLittleIntermediate": "f_pinky.02.L",
+    "leftLittleDistal": "f_pinky.03.L",
+    "rightShoulder": "shoulder.R",
+    "rightUpperArm": "upper_arm.R",
+    "rightLowerArm": "forearm.R",
+    "rightHand": "hand.R",
+    "rightUpperLeg": "thigh.R",
+    "rightLowerLeg": "shin.R",
+    "rightFoot": "foot.R",
+    "rightToes": "toe.R",
+    "rightThumbMetacarpal": "thumb.01.R",
+    "rightThumbProximal": "thumb.02.R",
+    "rightThumbDistal": "thumb.03.R",
+    "rightIndexProximal": "f_index.01.R",
+    "rightIndexIntermediate": "f_index.02.R",
+    "rightIndexDistal": "f_index.03.R",
+    "rightMiddleProximal": "f_middle.01.R",
+    "rightMiddleIntermediate": "f_middle.02.R",
+    "rightMiddleDistal": "f_middle.03.R",
+    "rightRingProximal": "f_ring.01.R",
+    "rightRingIntermediate": "f_ring.02.R",
+    "rightRingDistal": "f_ring.03.R",
+    "rightLittleProximal": "f_pinky.01.R",
+    "rightLittleIntermediate": "f_pinky.02.R",
+    "rightLittleDistal": "f_pinky.03.R"
+   },
+   "humanoid": {
+    "humanBones": {
+     "hips": {
+      "node": 0
+     },
+     "spine": {
+      "node": 1
+     },
+     "chest": {
+      "node": 2
+     },
+     "upperChest": {
+      "node": 3
+     },
+     "neck": {
+      "node": 4
+     },
+     "head": {
+      "node": 5
+     },
+     "leftShoulder": {
+      "node": 6
+     },
+     "leftUpperArm": {
+      "node": 7
+     },
+     "leftLowerArm": {
+      "node": 8
+     },
+     "leftHand": {
+      "node": 10
+     },
+     "leftUpperLeg": {
+      "node": 26
+     },
+     "leftLowerLeg": {
+      "node": 27
+     },
+     "leftFoot": {
+      "node": 28
+     },
+     "leftToes": {
+      "node": 29
+     },
+     "leftThumbMetacarpal": {
+      "node": 23
+     },
+     "leftThumbProximal": {
+      "node": 24
+     },
+     "leftThumbDistal": {
+      "node": 25
+     },
+     "leftIndexProximal": {
+      "node": 11
+     },
+     "leftIndexIntermediate": {
+      "node": 12
+     },
+     "leftIndexDistal": {
+      "node": 13
+     },
+     "leftMiddleProximal": {
+      "node": 14
+     },
+     "leftMiddleIntermediate": {
+      "node": 15
+     },
+     "leftMiddleDistal": {
+      "node": 16
+     },
+     "leftRingProximal": {
+      "node": 17
+     },
+     "leftRingIntermediate": {
+      "node": 18
+     },
+     "leftRingDistal": {
+      "node": 19
+     },
+     "leftLittleProximal": {
+      "node": 20
+     },
+     "leftLittleIntermediate": {
+      "node": 21
+     },
+     "leftLittleDistal": {
+      "node": 22
+     },
+     "rightShoulder": {
+      "node": 30
+     },
+     "rightUpperArm": {
+      "node": 31
+     },
+     "rightLowerArm": {
+      "node": 32
+     },
+     "rightHand": {
+      "node": 34
+     },
+     "rightUpperLeg": {
+      "node": 50
+     },
+     "rightLowerLeg": {
+      "node": 51
+     },
+     "rightFoot": {
+      "node": 52
+     },
+     "rightToes": {
+      "node": 53
+     },
+     "rightThumbMetacarpal": {
+      "node": 47
+     },
+     "rightThumbProximal": {
+      "node": 48
+     },
+     "rightThumbDistal": {
+      "node": 49
+     },
+     "rightIndexProximal": {
+      "node": 35
+     },
+     "rightIndexIntermediate": {
+      "node": 36
+     },
+     "rightIndexDistal": {
+      "node": 37
+     },
+     "rightMiddleProximal": {
+      "node": 38
+     },
+     "rightMiddleIntermediate": {
+      "node": 39
+     },
+     "rightMiddleDistal": {
+      "node": 40
+     },
+     "rightRingProximal": {
+      "node": 41
+     },
+     "rightRingIntermediate": {
+      "node": 42
+     },
+     "rightRingDistal": {
+      "node": 43
+     },
+     "rightLittleProximal": {
+      "node": 44
+     },
+     "rightLittleIntermediate": {
+      "node": 45
+     },
+     "rightLittleDistal": {
+      "node": 46
+     }
+    }
+   },
+   "bo_qua": [],
+   "so_xuong": 54
+  },
+  "khung_gia_55": {
+   "ten_xuong": [
+    "toc_0",
+    "x_rightIndexProximal",
+    "x_leftIndexProximal",
+    "x_leftShoulder",
+    "x_rightMiddleProximal",
+    "x_spine",
+    "x_leftToes",
+    "x_leftUpperArm",
+    "x_rightLittleDistal",
+    "x_leftLowerArm",
+    "x_upperChest",
+    "x_rightLittleIntermediate",
+    "x_leftFoot",
+    "x_head",
+    "x_rightThumbProximal",
+    "x_rightEye",
+    "x_rightToes",
+    "x_rightThumbMetacarpal",
+    "x_leftMiddleProximal",
+    "x_leftLittleIntermediate",
+    "x_jaw",
+    "x_rightLowerArm",
+    "x_rightRingDistal",
+    "x_rightLittleProximal",
+    "x_neck",
+    "x_rightUpperLeg",
+    "x_rightShoulder",
+    "x_chest",
+    "x_leftLittleDistal",
+    "x_leftMiddleIntermediate",
+    "phu_0",
+    "x_rightMiddleDistal",
+    "x_leftLowerLeg",
+    "x_leftHand",
+    "x_rightLowerLeg",
+    "x_rightThumbDistal",
+    "x_hips",
+    "x_rightIndexDistal",
+    "x_leftRingIntermediate",
+    "x_rightUpperArm",
+    "x_rightMiddleIntermediate",
+    "x_leftThumbMetacarpal",
+    "x_rightRingIntermediate",
+    "x_leftThumbDistal",
+    "x_rightIndexIntermediate",
+    "x_leftMiddleDistal",
+    "x_leftUpperLeg",
+    "x_rightFoot",
+    "x_leftRingProximal",
+    "x_leftThumbProximal",
+    "x_leftLittleProximal",
+    "x_rightRingProximal",
+    "x_leftIndexDistal",
+    "x_leftEye",
+    "x_leftIndexIntermediate",
+    "x_rightHand",
+    "x_leftRingDistal"
+   ],
+   "cha": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "ten_vrm": {
+    "hips": "x_hips",
+    "spine": "x_spine",
+    "head": "x_head",
+    "leftUpperLeg": "x_leftUpperLeg",
+    "leftLowerLeg": "x_leftLowerLeg",
+    "leftFoot": "x_leftFoot",
+    "rightUpperLeg": "x_rightUpperLeg",
+    "rightLowerLeg": "x_rightLowerLeg",
+    "rightFoot": "x_rightFoot",
+    "leftUpperArm": "x_leftUpperArm",
+    "leftLowerArm": "x_leftLowerArm",
+    "leftHand": "x_leftHand",
+    "rightUpperArm": "x_rightUpperArm",
+    "rightLowerArm": "x_rightLowerArm",
+    "rightHand": "x_rightHand",
+    "chest": "x_chest",
+    "upperChest": "x_upperChest",
+    "neck": "x_neck",
+    "leftEye": "x_leftEye",
+    "rightEye": "x_rightEye",
+    "jaw": "x_jaw",
+    "leftToes": "x_leftToes",
+    "rightToes": "x_rightToes",
+    "leftShoulder": "x_leftShoulder",
+    "rightShoulder": "x_rightShoulder",
+    "leftThumbMetacarpal": "x_leftThumbMetacarpal",
+    "leftThumbProximal": "x_leftThumbProximal",
+    "leftThumbDistal": "x_leftThumbDistal",
+    "leftIndexProximal": "x_leftIndexProximal",
+    "leftIndexIntermediate": "x_leftIndexIntermediate",
+    "leftIndexDistal": "x_leftIndexDistal",
+    "leftMiddleProximal": "x_leftMiddleProximal",
+    "leftMiddleIntermediate": "x_leftMiddleIntermediate",
+    "leftMiddleDistal": "x_leftMiddleDistal",
+    "leftRingProximal": "x_leftRingProximal",
+    "leftRingIntermediate": "x_leftRingIntermediate",
+    "leftRingDistal": "x_leftRingDistal",
+    "leftLittleProximal": "x_leftLittleProximal",
+    "leftLittleIntermediate": "x_leftLittleIntermediate",
+    "leftLittleDistal": "x_leftLittleDistal",
+    "rightThumbMetacarpal": "x_rightThumbMetacarpal",
+    "rightThumbProximal": "x_rightThumbProximal",
+    "rightThumbDistal": "x_rightThumbDistal",
+    "rightIndexProximal": "x_rightIndexProximal",
+    "rightIndexIntermediate": "x_rightIndexIntermediate",
+    "rightIndexDistal": "x_rightIndexDistal",
+    "rightMiddleProximal": "x_rightMiddleProximal",
+    "rightMiddleIntermediate": "x_rightMiddleIntermediate",
+    "rightMiddleDistal": "x_rightMiddleDistal",
+    "rightRingProximal": "x_rightRingProximal",
+    "rightRingIntermediate": "x_rightRingIntermediate",
+    "rightRingDistal": "x_rightRingDistal",
+    "rightLittleProximal": "x_rightLittleProximal",
+    "rightLittleIntermediate": "x_rightLittleIntermediate",
+    "rightLittleDistal": "x_rightLittleDistal"
+   },
+   "humanoid": {
+    "humanBones": {
+     "hips": {
+      "node": 36
+     },
+     "spine": {
+      "node": 5
+     },
+     "head": {
+      "node": 13
+     },
+     "leftUpperLeg": {
+      "node": 46
+     },
+     "leftLowerLeg": {
+      "node": 32
+     },
+     "leftFoot": {
+      "node": 12
+     },
+     "rightUpperLeg": {
+      "node": 25
+     },
+     "rightLowerLeg": {
+      "node": 34
+     },
+     "rightFoot": {
+      "node": 47
+     },
+     "leftUpperArm": {
+      "node": 7
+     },
+     "leftLowerArm": {
+      "node": 9
+     },
+     "leftHand": {
+      "node": 33
+     },
+     "rightUpperArm": {
+      "node": 39
+     },
+     "rightLowerArm": {
+      "node": 21
+     },
+     "rightHand": {
+      "node": 55
+     },
+     "chest": {
+      "node": 27
+     },
+     "upperChest": {
+      "node": 10
+     },
+     "neck": {
+      "node": 24
+     },
+     "leftEye": {
+      "node": 53
+     },
+     "rightEye": {
+      "node": 15
+     },
+     "jaw": {
+      "node": 20
+     },
+     "leftToes": {
+      "node": 6
+     },
+     "rightToes": {
+      "node": 16
+     },
+     "leftShoulder": {
+      "node": 3
+     },
+     "rightShoulder": {
+      "node": 26
+     },
+     "leftThumbMetacarpal": {
+      "node": 41
+     },
+     "leftThumbProximal": {
+      "node": 49
+     },
+     "leftThumbDistal": {
+      "node": 43
+     },
+     "leftIndexProximal": {
+      "node": 2
+     },
+     "leftIndexIntermediate": {
+      "node": 54
+     },
+     "leftIndexDistal": {
+      "node": 52
+     },
+     "leftMiddleProximal": {
+      "node": 18
+     },
+     "leftMiddleIntermediate": {
+      "node": 29
+     },
+     "leftMiddleDistal": {
+      "node": 45
+     },
+     "leftRingProximal": {
+      "node": 48
+     },
+     "leftRingIntermediate": {
+      "node": 38
+     },
+     "leftRingDistal": {
+      "node": 56
+     },
+     "leftLittleProximal": {
+      "node": 50
+     },
+     "leftLittleIntermediate": {
+      "node": 19
+     },
+     "leftLittleDistal": {
+      "node": 28
+     },
+     "rightThumbMetacarpal": {
+      "node": 17
+     },
+     "rightThumbProximal": {
+      "node": 14
+     },
+     "rightThumbDistal": {
+      "node": 35
+     },
+     "rightIndexProximal": {
+      "node": 1
+     },
+     "rightIndexIntermediate": {
+      "node": 44
+     },
+     "rightIndexDistal": {
+      "node": 37
+     },
+     "rightMiddleProximal": {
+      "node": 4
+     },
+     "rightMiddleIntermediate": {
+      "node": 40
+     },
+     "rightMiddleDistal": {
+      "node": 31
+     },
+     "rightRingProximal": {
+      "node": 51
+     },
+     "rightRingIntermediate": {
+      "node": 42
+     },
+     "rightRingDistal": {
+      "node": 22
+     },
+     "rightLittleProximal": {
+      "node": 23
+     },
+     "rightLittleIntermediate": {
+      "node": 11
+     },
+     "rightLittleDistal": {
+      "node": 8
+     }
+    }
+   },
+   "bo_qua": [],
+   "so_xuong": 57
+  }
+ },
+ "thieu": {
+  "khung": "khung_gia_55",
+  "bo_khoi_ten_vrm": [
+   "spine",
+   "leftFoot",
+   "rightHand",
+   "head"
+  ],
+  "loi": "VRM thiếu xương bắt buộc: spine, head, leftFoot, rightHand",
+  "thieu": [
+   "spine",
+   "head",
+   "leftFoot",
+   "rightHand"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+    Finished `release` profile [optimized] target(s) in 2.05s
+     Running tests\tre.rs (target\release\build\xuong-app/fd8a704de010caff\out\tre-fd8a704de010caff.exe)
+
+running 5 tests
+test bo_dem_vong_co_dinh_phan_vi_dung ... ok
+test kenh_chi_chot_khi_moi_kenh_da_hien ... ok
+test doi_toc_ao_giua_luc_keo_khong_hien_lai_cai_cu ... ok
+test keo_thanh_200_khung_tang_gia_3ms ... ok
+test than_bam_tay_toc_ao_theo_sau ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.10s
+

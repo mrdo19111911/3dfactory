@@ -1,0 +1,40 @@
+    Finished `release` profile [optimized] target(s) in 0.28s
+     Running tests\proxy.rs (target\release\build\xuong-vai/3bc94d5e49217537\out\proxy-3bc94d5e49217537.exe)
+
+running 5 tests
+test dau_vao_hong_tra_loi ... ok
+test nho_hon_toi_da_la_chinh_no ... ok
+test vay_20k_dinh_proxy_5k_lech_duoi_1mm ... ok
+test ngau_nhien_hat_giong_lap_lai_bit ... ok
+test bo_531k_tam_giac_duoi_5s ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.09s
+
+     Running tests\proxy_ca_kiem.rs (target\release\build\xuong-vai/b2e3ad0522894cff\out\proxy_ca_kiem-b2e3ad0522894cff.exe)
+
+running 6 tests
+test luoi_ban_bao_loi_hoac_canh_bao ... ok
+test bo_nhieu_hinh_nho ... ok
+test lap_lai_bit_ca_kiem ... ok
+test co_lo_va_tam_giac_roi ... ok
+test tam_ho_nhieu_co_goc ... ok
+test ca_nang_release ... FAILED
+
+failures:
+
+---- ca_nang_release stdout ----
+tấm 300×200: 119002 tg → proxy 5000 đỉnh, 0.73 s; lệch nghỉ 0.0002 mm; ChatLuongTam { ti_le_canh_max: 2.4719236, ti_le_canh_tb: 1.2154224, goc_min_do: 22.847677, goc_min_p1_do: 36.989365, canh_toan_cuc: 5.065823 }; cảnh báo []
+tấm 300×250: 148902 tg → proxy 5000 đỉnh, 0.93 s; lệch nghỉ 0.0002 mm; ChatLuongTam { ti_le_canh_max: 2.2980723, ti_le_canh_tb: 1.2189305, goc_min_do: 25.740728, goc_min_p1_do: 37.163048, canh_toan_cuc: 4.3576727 }; cảnh báo []
+bộ lớn nhiều hình: 821202 tg → proxy 5000 đỉnh, 5.22 s; lệch nghỉ 0.0003 mm; ChatLuongTam { ti_le_canh_max: 2.1877337, ti_le_canh_tb: 1.22946, goc_min_do: 18.27581, goc_min_p1_do: 35.014572, canh_toan_cuc: 13.92235 }; cảnh báo []
+
+thread 'ca_nang_release' (41040) panicked at crates\xuong-vai\tests\proxy_ca_kiem.rs:206:5:
+assertion failed: t0.elapsed().as_secs_f64() < 5.0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ca_nang_release
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.93s
+
+error: test failed, to rerun pass `-p xuong-vai --test proxy_ca_kiem`

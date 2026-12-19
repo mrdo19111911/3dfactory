@@ -1,0 +1,36 @@
+   Compiling xuong-va-cham v0.1.0 (D:\single-person-v4\xuong\crates\xuong-va-cham)
+   Compiling xuong-bang v0.1.0 (D:\single-person-v4\xuong\crates\xuong-bang)
+   Compiling xuong-lo-xo v0.1.0 (D:\single-person-v4\xuong\crates\xuong-lo-xo)
+   Compiling xuong-pbd v0.1.0 (D:\single-person-v4\xuong\crates\xuong-pbd)
+   Compiling xuong-toc v0.1.0 (D:\single-person-v4\xuong\crates\xuong-toc)
+   Compiling xuong-ve v0.1.0 (D:\single-person-v4\xuong\crates\xuong-ve)
+   Compiling xuong-vai v0.1.0 (D:\single-person-v4\xuong\crates\xuong-vai)
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+    Finished `release` profile [optimized] target(s) in 3m 58s
+     Running tests\chan_doan_tang_chay.rs (target\release\build\xuong-app/3a40c440202ddd91\out\chan_doan_tang_chay-3a40c440202ddd91.exe)
+
+running 1 test
+--- tầng giả ngủ 15 ms ---
+thân: trễ 117.4 ms | lúc hiện: ["Than=1", "Xuong=1", "Da=1", "Mat=1", "Toc=1", "Vai=1", "Dong=1", "GanDa=1", "Ve=1"] | sau khi yên: ["Than=1", "Xuong=1", "Da=1", "Mat=1", "Toc=1", "Vai=1", "Dong=1", "GanDa=1", "Ve=1"]
+mặt: trễ 34.2 ms | lúc hiện: ["Than=0", "Xuong=0", "Da=0", "Mat=1", "Toc=0", "Vai=0", "Dong=0", "GanDa=1", "Ve=1"] | sau khi yên: ["Than=0", "Xuong=0", "Da=0", "Mat=1", "Toc=0", "Vai=0", "Dong=0", "GanDa=1", "Ve=1"]
+tóc: trễ 51.2 ms | lúc hiện: ["Than=0", "Xuong=0", "Da=0", "Mat=0", "Toc=1", "Vai=0", "Dong=0", "GanDa=0", "Ve=1"] | sau khi yên: ["Than=0", "Xuong=0", "Da=0", "Mat=0", "Toc=1", "Vai=0", "Dong=0", "GanDa=0", "Ve=1"]
+thân: trễ 117.7 ms | lúc hiện: ["Than=1", "Xuong=1", "Da=1", "Mat=1", "Toc=1", "Vai=1", "Dong=1", "GanDa=1", "Ve=1"] | sau khi yên: ["Than=1", "Xuong=1", "Da=1", "Mat=1", "Toc=1", "Vai=1", "Dong=1", "GanDa=1", "Ve=1"]
+mặt: trễ 34.4 ms | lúc hiện: ["Than=0", "Xuong=0", "Da=0", "Mat=1", "Toc=0", "Vai=0", "Dong=0", "GanDa=1", "Ve=1"] | sau khi yên: ["Than=0", "Xuong=0", "Da=0", "Mat=1", "Toc=0", "Vai=0", "Dong=0", "GanDa=1", "Ve=1"]
+tóc: trễ 51.2 ms | lúc hiện: ["Than=0", "Xuong=0", "Da=0", "Mat=0", "Toc=1", "Vai=0", "Dong=0", "GanDa=0", "Ve=1"] | sau khi yên: ["Than=0", "Xuong=0", "Da=0", "Mat=0", "Toc=1", "Vai=0", "Dong=0", "GanDa=0", "Ve=1"]
+thân: trễ 118.1 ms | lúc hiện: ["Than=1", "Xuong=1", "Da=1", "Mat=1", "Toc=1", "Vai=1", "Dong=1", "GanDa=1", "Ve=1"] | sau khi yên: ["Than=1", "Xuong=1", "Da=1", "Mat=1", "Toc=1", "Vai=1", "Dong=1", "GanDa=1", "Ve=1"]
+mặt: trễ 33.9 ms | lúc hiện: ["Than=0", "Xuong=0", "Da=0", "Mat=1", "Toc=0", "Vai=0", "Dong=0", "GanDa=1", "Ve=1"] | sau khi yên: ["Than=0", "Xuong=0", "Da=0", "Mat=1", "Toc=0", "Vai=0", "Dong=0", "GanDa=1", "Ve=1"]
+tóc: trễ 51.2 ms | lúc hiện: ["Than=0", "Xuong=0", "Da=0", "Mat=0", "Toc=1", "Vai=0", "Dong=0", "GanDa=0", "Ve=1"] | sau khi yên: ["Than=0", "Xuong=0", "Da=0", "Mat=0", "Toc=1", "Vai=0", "Dong=0", "GanDa=0", "Ve=1"]
+--- tầng giả ngủ 40 ms ---
+thân: trễ 301.1 ms | lúc hiện: ["Than=1", "Xuong=1", "Da=1", "Mat=1", "Toc=1", "Vai=1", "Dong=1", "GanDa=1", "Ve=1"] | sau khi yên: ["Than=1", "Xuong=1", "Da=1", "Mat=1", "Toc=1", "Vai=1", "Dong=1", "GanDa=1", "Ve=1"]
+mặt: trễ 84.8 ms | lúc hiện: ["Than=0", "Xuong=0", "Da=0", "Mat=1", "Toc=0", "Vai=0", "Dong=0", "GanDa=1", "Ve=1"] | sau khi yên: ["Than=0", "Xuong=0", "Da=0", "Mat=1", "Toc=0", "Vai=0", "Dong=0", "GanDa=1", "Ve=1"]
+tóc: trễ 101.4 ms | lúc hiện: ["Than=0", "Xuong=0", "Da=0", "Mat=0", "Toc=1", "Vai=0", "Dong=0", "GanDa=0", "Ve=1"] | sau khi yên: ["Than=0", "Xuong=0", "Da=0", "Mat=0", "Toc=1", "Vai=0", "Dong=0", "GanDa=0", "Ve=1"]
+thân: trễ 250.9 ms | lúc hiện: ["Than=1", "Xuong=1", "Da=1", "Mat=1", "Toc=1", "Vai=1", "Dong=1", "GanDa=1", "Ve=1"] | sau khi yên: ["Than=1", "Xuong=1", "Da=1", "Mat=1", "Toc=1", "Vai=1", "Dong=1", "GanDa=1", "Ve=1"]
+mặt: trễ 84.2 ms | lúc hiện: ["Than=0", "Xuong=0", "Da=0", "Mat=1", "Toc=0", "Vai=0", "Dong=0", "GanDa=1", "Ve=1"] | sau khi yên: ["Than=0", "Xuong=0", "Da=0", "Mat=1", "Toc=0", "Vai=0", "Dong=0", "GanDa=1", "Ve=1"]
+tóc: trễ 101.3 ms | lúc hiện: ["Than=0", "Xuong=0", "Da=0", "Mat=0", "Toc=1", "Vai=0", "Dong=0", "GanDa=0", "Ve=1"] | sau khi yên: ["Than=0", "Xuong=0", "Da=0", "Mat=0", "Toc=1", "Vai=0", "Dong=0", "GanDa=0", "Ve=1"]
+thân: trễ 268.2 ms | lúc hiện: ["Than=1", "Xuong=1", "Da=1", "Mat=1", "Toc=1", "Vai=1", "Dong=1", "GanDa=1", "Ve=1"] | sau khi yên: ["Than=1", "Xuong=1", "Da=1", "Mat=1", "Toc=1", "Vai=1", "Dong=1", "GanDa=1", "Ve=1"]
+mặt: trễ 84.2 ms | lúc hiện: ["Than=0", "Xuong=0", "Da=0", "Mat=1", "Toc=0", "Vai=0", "Dong=0", "GanDa=1", "Ve=1"] | sau khi yên: ["Than=0", "Xuong=0", "Da=0", "Mat=1", "Toc=0", "Vai=0", "Dong=0", "GanDa=1", "Ve=1"]
+tóc: trễ 100.9 ms | lúc hiện: ["Than=0", "Xuong=0", "Da=0", "Mat=0", "Toc=1", "Vai=0", "Dong=0", "GanDa=0", "Ve=1"] | sau khi yên: ["Than=0", "Xuong=0", "Da=0", "Mat=0", "Toc=1", "Vai=0", "Dong=0", "GanDa=0", "Ve=1"]
+test chan_doan_tang_chay ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.74s
+

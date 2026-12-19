@@ -1,0 +1,43 @@
+warning: variable does not need to be mutable
+   --> crates\xuong-toc\src\day_nhanh\xu_ly.rs:117:9
+    |
+117 |     let mut d = d;
+    |         ----^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `xuong-toc` (lib) generated 1 warning (run `cargo fix --lib -p xuong-toc` to apply 1 suggestion)
+    Finished `thu` profile [optimized] target(s) in 0.22s
+     Running tests\day_toc_that.rs (target\thu\build\xuong-toc/196e3a957c2d1532\out\day_toc_that-196e3a957c2d1532.exe)
+
+running 3 tests
+test do_ms_khung_toc_song ... White hair arraged to one side (with bones): TocSong::moi 440 ms; 300 khung: trung vị 0.842 ms, p95 1.348 ms, max 1.664 ms
+Voluminous long ponytail (with bones): TocSong::moi 506 ms; 300 khung: trung vị 1.179 ms, p95 1.713 ms, max 2.186 ms
+ok
+test that_6_tu_the_tieu_chi_app ... thân 36030 đỉnh / 71980 tam giác; phần đẩy (đỉnh, tam giác): [(17034, 33945), (577, 1094), (595, 1130), (569, 1081), (571, 1083)]
+White hair arraged to one side (with bones): 7649 đỉnh tóc, dựng TocSong 443.1 ms (một lần), 23053 tam giác nghi ngờ
+  A                chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  T                chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  gio_tay_160      chỉ lò xo: đầu/cổ/vai    3 (max   9.4 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  squat            chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  ngoi             chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  cui_40_quay_70   chỉ lò xo: đầu/cổ/vai   48 (max  28.4 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  nhả A → cui_40_quay_70: max 3.00 mm/khung (không giới hạn: 78.98), đổi dấu 0, |Δδ| max 75.93 mm (chỉ đo, không chặn); ngay khung cuối chuyển (chưa lắng): đầu/cổ/vai 0 (max 0.0 mm)
+Voluminous long ponytail (with bones): 21273 đỉnh tóc, dựng TocSong 510.1 ms (một lần), 23053 tam giác nghi ngờ
+  A                chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  T                chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  gio_tay_160      chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  squat            chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  ngoi             chỉ lò xo: đầu/cổ/vai    0 (max   0.0 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  cui_40_quay_70   chỉ lò xo: đầu/cổ/vai   17 (max  16.4 mm) khác    0 | +ĐẨY NHANH: đầu/cổ/vai 0 (max 0.0 mm), khác 0 (max 0.0)
+  nhả A → cui_40_quay_70: max 3.00 mm/khung (không giới hạn: 77.96), đổi dấu 0, |Δδ| max 77.96 mm (chỉ đo, không chặn); ngay khung cuối chuyển (chưa lắng): đầu/cổ/vai 0 (max 0.0 mm)
+ms/khung (tb/p99/max): đẩy 0.614/1.116/1.889, lò xo 0.191/0.259/0.328, gắn da tóc 0.096/0.158/0.242; khung đầu sau đặt lại max 1.441; 1786 khung, xét tb 1362 đỉnh/khung, đẩy tb 81, bỏ sâu 1564, nhảy mặt 943
+ok
+test toc_co_xuong_trung_bit_cach_ghep_cu ... White hair arraged to one side (with bones): toc_co_xuong 1106.6 ms
+Voluminous long ponytail (with bones): toc_co_xuong 1304.5 ms
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.95s
+

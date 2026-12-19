@@ -1,0 +1,141 @@
+    Finished `thu` profile [optimized] target(s) in 0.32s
+     Running unittests src\lib.rs (target\thu\build\xuong-glb/8bfc16ccaa083ad4\out\xuong_glb-8bfc16ccaa083ad4.exe)
+
+running 15 tests
+test dem::thu::dau_vao_sai_bi_tu_choi ... ok
+test dem::thu::nan_inf_bi_tu_choi_va_khong_de_lai_gi ... ok
+test dem::thu::moi_byte_offset_chia_het_4 ... ok
+test dem::thu::du_5_kieu_thanh_phan ... ok
+test dem::thu::target_dung_ma ... ok
+test dem::thu::min_max_khop_chinh_xac ... ok
+test dong_goi::thu::dien_accessor_view_buffer_nhu_python ... ok
+test dong_goi::thu::header_va_chunk_dung ... ok
+test dong_goi::thu::json_utf8_giu_nguyen ... ok
+test tach::thu::chi_header_dung_nhung_khong_chunk ... ok
+test dong_goi::thu::json_khong_phai_object_va_rong ... ok
+test tach::thu::glb_hong_bao_dung_loai ... ok
+test tach::thu::json_hong ... ok
+test tach::thu::mau_tach_duoc ... ok
+test tach::thu::khu_hoi_dong_goi_tach ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\doc.rs (target\thu\build\xuong-glb/c168be54743cdfb6\out\doc-c168be54743cdfb6.exe)
+
+running 5 tests
+test tep_khong_ton_tai_tra_loi ... ok
+test glb_tu_dung ... ok
+test ong_nho_that ... ok
+test ba_glb_gia ... ok
+test nguoi_khung_that ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\doc_fuzz.rs (target\thu\build\xuong-glb/e07311df3063b4c7\out\doc_fuzz-e07311df3063b4c7.exe)
+
+running 1 test
+test fuzz_doc_va_doc_bo_khong_panic ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.39s
+
+     Running tests\doc_hong.rs (target\thu\build\xuong-glb/65cdd0e98229b093\out\doc_hong-65cdd0e98229b093.exe)
+
+running 6 tests
+test cat_cut_khong_panic ... ok
+test luoi_khong_skin_con_cua_xuong_di_theo ... ok
+test nut_gat_khong_ten_hai_mesh_khong_gop ... ok
+test thua_dung_va_hong ... ok
+test moc_thoi_gian_lac_tra_err ... ok
+test hong_byte_ngau_nhien_khong_panic ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\doc_hong_json.rs (target\thu\build\xuong-glb/88fafa595e1a98c1\out\doc_hong_json-88fafa595e1a98c1.exe)
+
+running 8 tests
+test loi3_khong_view_khong_thua_la_0 ... ok
+test glb_mau_doc_duoc ... ok
+test target_path_hong_tra_err ... ok
+test tep_tai_hien_cua_nguoi_kiem_tra_err ... ok
+test moi_chi_so_ngoai_mang_tra_err ... ok
+test target_node_ngoai_mang_tra_err ... ok
+test doc_co_ngan_sach_tong_dinh ... ok
+test tran_khung_kenh_tinh_ca_tep ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+     Running tests\doc_quan_ao.rs (target\thu\build\xuong-glb/a6007c55f741358a\out\doc_quan_ao-a6007c55f741358a.exe)
+
+running 1 test
+test so_bo_khop_ket_qua_json ... ignored, đọc file thật trong quan_ao/
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\doc_vang.rs (target\thu\build\xuong-glb/7dccf20dcaeb8ed8\out\doc_vang-7dccf20dcaeb8ed8.exe)
+
+running 2 tests
+test do_thoi_gian_doc_nguoi ... ignored, đo tốc độ: chạy tay bằng --release -- --ignored --nocapture
+test doc_moi_ca_vang ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests\doc_vat_lieu.rs (target\thu\build\xuong-glb/371b60feb296e604\out\doc_vat_lieu-371b60feb296e604.exe)
+
+running 5 tests
+test manh_thu_tu_ten_dinh_tam_uv ... ok
+test vat_lieu_va_anh ... ok
+test nhan_vat_gop_co_uv_vat_lieu_mac_dinh ... ok
+test doc_hai_lan_trung_bit ... ok
+test manh_co_da_theo_skin_dau ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\doc_vat_lieu_hong.rs (target\thu\build\xuong-glb/dd83d48ce564dd1d\out\doc_vat_lieu_hong-dd83d48ce564dd1d.exe)
+
+running 7 tests
+test texture_tro_anh_ngoai_mang ... ok
+test nut_tu_chua_chinh_minh_la_loi ... ok
+test anh_sai_chu_ky_chi_canh_bao ... ok
+test anh_tro_buffer_view_ngoai_mang_hoac_vuot_bin ... ok
+test vat_lieu_tro_texture_ngoai_mang ... ok
+test texcoord_sai_count_hoac_kieu ... ok
+test cat_cut_va_lat_byte_khong_panic ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests\gia_gltf.rs (target\thu\build\xuong-glb/dff2309dc181392e\out\gia_gltf-dff2309dc181392e.exe)
+
+running 5 tests
+test tam_giac_mot_accessor ... ok
+test da_hai_xuong_doc_lai_dung ... ok
+test hinh_bien_dang_doc_lai_dung ... ok
+test gltf_doc_ok_ca_ba ... ok
+test doc_ba_glb_gia ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\thua.rs (target\thu\build\xuong-glb/81189943f7fb7ff1\out\thua-81189943f7fb7ff1.exe)
+
+running 6 tests
+test ghi_sai_bao_err_va_khong_doi_bo_dem ... ok
+test doc_nen_co_buffer_view_va_accessor_dac ... ok
+test count_khong_lo_bao_err_nhanh_khong_cap_phat ... ok
+test glb_thua_hong_bao_err_khong_panic ... ok
+test gltf_doc_nut_gat_thua_giong_het ... ok
+test khu_hoi_1000_mang_khop_tung_bit ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests\vang_python.rs (target\thu\build\xuong-glb/f80a4f962f699f43\out\vang_python-f80a4f962f699f43.exe)
+
+running 1 test
+test tach_glb_python ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests xuong_glb
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

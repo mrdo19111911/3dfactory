@@ -1,0 +1,20 @@
+   Compiling xuong-pbd v0.1.0 (D:\single-person-v4\xuong\crates\xuong-pbd)
+   Compiling xuong-vai v0.1.0 (D:\single-person-v4\xuong\crates\xuong-vai)
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+    Finished `thu` profile [optimized] target(s) in 16.64s
+     Running tests\glb_do_lot.rs (target\thu\build\xuong-app/59e90a21216c4b5f\out\glb_do_lot-59e90a21216c4b5f.exe)
+
+running 1 test
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.8, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.8, 0.0, 10.2) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.8, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 29 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 28 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+công sở: 2 lưới vải, đồ lót 1243 tam giác (trước khi mặc 6824), khong_mac []
+test mo_lai_mac_cong_so ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 6.81s
+

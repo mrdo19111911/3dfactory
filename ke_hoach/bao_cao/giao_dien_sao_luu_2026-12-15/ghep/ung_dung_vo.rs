@@ -1,0 +1,56 @@
+//! `impl UngDung` (vòng khung của cửa sổ) cho `UngDungXuong`; mô tả từng khung ở đầu `ung_dung.rs`.
+use crate::kieu::{KetQuaTang, TangId};
+use crate::ung_dung::UngDungXuong;
+use std::time::Instant;
+use xuong_ve::kieu::{BoVe, Canh, SuKienChuot, Tia, UngDung};
+
+impl UngDung for UngDungXuong {
+    fn giao_dien(&mut self, ctx: &egui::Context) {
+        self.dat_co_chu(ctx);
+        self.nhan_tha_tep(ctx);
+        self.diem_anh = ctx.pixels_per_point();
+        self.dong_bo_xem();
+        self.phim_tat(ctx);
+        let mut ra = Vec::new();
+        let (bang, xem) = (&mut self.bang, &self.xem);
+        self.vung_3d = ctx.root_ui(|ui| bang.ve_bo_cuc(ui, xem, &mut ra));
+        let tro = ctx.input(|i| i.pointer.latest_pos());
+        self.chuot_tren_bang = self.vung_3d.is_positive() && tro.is_some_and(|p| !self.vung_3d.contains(p));
+        self.xu_ly(&ra);
+    }
+
+    fn khung(&mut self, dt: f32, bv: &mut dyn BoVe) -> Canh<'_> {
+        self.so_khung += 1;
+        self.buoc_phat(dt); // giờ mới → tầng Dong bẩn, gửi thợ ở `gui_tho` dưới
+        self.nhan_ket_qua();
+        self.nhan_xuat_nen();
+        self.nhan_mo_nen();
+        self.buoc_mat_song(Instant::now());
+        let mut moi = std::mem::take(&mut self.cho_ve);
+        self.tao_dang_toc_vai(&mut moi);
+        let kq: Vec<&KetQuaTang> = moi.values().collect();
+        self.canh.cap_nhat(&kq, bv);
+        self.bao_tre(&moi, Instant::now());
+        if !self.dang_tinh() {
+            self.do_thi.xong(TangId::Ve);
+        }
+        self.gui_tho(); // lượt trước về đủ → gửi thế hệ đang chờ
+        self.canh.lenh_cam = self.lenh_cam_cho.take();
+        if let Some(l) = self.canh.lenh_cam {
+            self.theo_lenh_cam(l); // máy quay của bộ vẽ đổi theo lệnh → gizmo dùng máy HIỆN TẠI
+        }
+        self.cap_nhat_gizmo();
+        let bay_gio = Instant::now();
+        self.buoc_tu_luu(bay_gio);
+        self.buoc_log_tre(bay_gio);
+        self.canh.canh()
+    }
+
+    fn tieu_de(&self) -> String {
+        "xưởng".into()
+    }
+
+    fn chuot(&mut self, t: Tia, su_kien: SuKienChuot) -> bool {
+        self.chuot_3d(t, su_kien)
+    }
+}

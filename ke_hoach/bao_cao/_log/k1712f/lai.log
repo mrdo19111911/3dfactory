@@ -1,0 +1,8 @@
+rc=1 xem
+rc=1 xuat
+== da19 cpu LoadPercentage33
+rc=101 da19
+== gd32 cpu LoadPercentage10
+rc=0 gd32
+== vai27 cpu LoadPercentage29
+rc=101 vai27

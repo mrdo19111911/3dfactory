@@ -1,0 +1,102 @@
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+    Finished `thu` profile [optimized] target(s) in 8.38s
+     Running tests\glb_mac_do.rs (target\thu\build\xuong-app/d5113c8e72baf143\out\glb_mac_do-d5113c8e72baf143.exe)
+
+running 1 test
+nhóm 0: 49856 tam giác, vật liệu Some("da")
+nhóm 1: 2048 tam giác, vật liệu Some("mat")
+nhóm 2: 6912 tam giác, vật liệu Some("rang")
+nhóm 3: 9500 tam giác, vật liệu Some("loi")
+nhóm 4: 1136 tam giác, vật liệu Some("luoi")
+nhóm 5: 1760 tam giác, vật liệu Some("mong")
+nhóm 6: 5592 tam giác, vật liệu Some("long_mi")
+nhóm 7: 4768 tam giác, vật liệu Some("long_may")
+nhóm 8: 6824 tam giác, vật liệu Some("vai")
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.8, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.8, 0.0, 10.2) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.8, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 26 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 25 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+
+#### bo_cong_so trên Antonia: 36030 đỉnh thân, 5 khối kín, 1.8 s, loại []
+== bo_cong_so / Antonia
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_329|MI_LowerBody_NPC002: không thấy mảnh gốc cùng số đỉnh
+Object_330|MI_Skirt_NPC002          1285   1.00   2.54    4.2   2.88    0.74    0.67     8.8    0.00     NaN     NaN
+Object_333|MI_Shoes_NPC002          5777   1.32   1.93    3.1   0.23    0.02    0.01    33.1    0.00     NaN     NaN
+Object_335|MI_UpperBody_NPC002      2055   0.99   2.79    5.5   2.92    5.69    4.69     5.7    0.00     NaN     NaN
+Object_336|MI_Gloves_NPC002         6099   1.02   2.11    8.5   1.29    1.48    2.01    27.4    0.00     NaN     NaN
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.5, 0.0, -8.9) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.5, 0.0, 10.1) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.6, 0.0, -1.5) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 221 tam giác xuyên ngang thân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_336|MI_Gloves_NPC002': 16 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 61 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 60 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+
+#### bo_cong_so trên GLB đủ: 457488 đỉnh thân, 703 khối kín, 5.9 s, loại []
+== bo_cong_so / GLB đủ
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_329|MI_LowerBody_NPC002: không thấy mảnh gốc cùng số đỉnh
+Object_330|MI_Skirt_NPC002          1285   1.07   7.50   56.1  14.70    4.18   12.47    11.5    0.08     4.4    88.5
+Object_333|MI_Shoes_NPC002          5777   1.32   1.93    3.1   0.23    0.02    0.01    33.1    0.00     0.0     0.0
+Object_335|MI_UpperBody_NPC002      2055   1.05   7.48   48.3  13.64    8.00   15.50     6.8    0.15     4.3    63.9
+Object_336|MI_Gloves_NPC002: không thấy mảnh gốc cùng số đỉnh
+  trường kc tại áo Antonia, Object_329|MI_LowerBody_NPC002     chênh p05  -125.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_330|MI_Skirt_NPC002         chênh p05   -74.1 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_333|MI_Shoes_NPC002         chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_335|MI_UpperBody_NPC002     chênh p05   -48.9 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_336|MI_Gloves_NPC002        chênh p05     0.0 p50     0.0 p95     0.0 mm
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.8, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.8, 0.0, 10.2) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.8, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 61 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 59 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+
+#### bo_cong_so trên GLB bỏ nhóm cuối: 457488 đỉnh thân, 701 khối kín, 4.6 s, loại []
+== bo_cong_so / GLB bỏ nhóm cuối
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_329|MI_LowerBody_NPC002: không thấy mảnh gốc cùng số đỉnh
+Object_330|MI_Skirt_NPC002          1285   1.00   2.54    4.2   2.88    0.74    0.67     8.8    0.00     0.0     0.0
+Object_333|MI_Shoes_NPC002          5777   1.32   1.93    3.1   0.23    0.02    0.01    33.1    0.00     0.0     0.0
+Object_335|MI_UpperBody_NPC002      2055   0.99   2.79    5.5   2.92    5.69    4.69     5.7    0.00     0.0     0.0
+Object_336|MI_Gloves_NPC002         6099   1.02   2.11    8.5   1.29    1.48    2.01    27.4    0.00     0.0     0.0
+  trường kc tại áo Antonia, Object_329|MI_LowerBody_NPC002     chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_330|MI_Skirt_NPC002         chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_333|MI_Shoes_NPC002         chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_335|MI_UpperBody_NPC002     chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_336|MI_Gloves_NPC002        chênh p05     0.0 p50     0.0 p95     0.0 mm
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.8, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.8, 0.0, 10.2) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.8, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 27 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 25 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+
+#### bo_cong_so trên GLB chỉ nhóm đầu: 457488 đỉnh thân, 1 khối kín, 3.7 s, loại []
+== bo_cong_so / GLB chỉ nhóm đầu
+mảnh                                đỉnh   gi50   gi99    max   >2 %  <0,5 %   gập %  kc50mm   lún %  lệch50  lệch95
+Object_329|MI_LowerBody_NPC002: không thấy mảnh gốc cùng số đỉnh
+Object_330|MI_Skirt_NPC002          1285   1.00   2.54    4.2   2.88    0.74    0.67     8.8    0.00     0.0     0.0
+Object_333|MI_Shoes_NPC002          5777   1.32   1.93    3.1   0.23    0.02    0.01    33.1    0.00     0.0     0.0
+Object_335|MI_UpperBody_NPC002      2055   0.99   2.79    5.5   2.92    5.69    4.69     5.7    0.00     0.0     0.0
+Object_336|MI_Gloves_NPC002         6099   1.02   2.11    8.5   1.29    1.48    2.01    27.4    0.00     0.0     0.0
+  trường kc tại áo Antonia, Object_329|MI_LowerBody_NPC002     chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_330|MI_Skirt_NPC002         chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_333|MI_Shoes_NPC002         chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_335|MI_UpperBody_NPC002     chênh p05     0.0 p50     0.0 p95     0.0 mm
+  trường kc tại áo Antonia, Object_336|MI_Gloves_NPC002        chênh p05     0.0 p50     0.0 p95     0.0 mm
+test do_rach_tung_manh ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.27s
+

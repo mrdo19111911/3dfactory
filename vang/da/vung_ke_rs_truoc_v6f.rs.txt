@@ -1,0 +1,104 @@
+//! Vùng đo lồi/lõm LOẠI đỉnh của CHUỖI ANH EM KỀ (đợt 14, miền DA; luật chung, không tên xương/tư thế trong thuật toán).
+//!
+//! Vấn đề: ô gốc ngón nhẫn (f_ring.01) ở tư thế nắm tay đo lồi ~3,2 mm > 2 mm, nhưng đỉnh lồi nhất là đỉnh của NGÓN ÚT
+//! (trọng số đốt 1 út 0,96) lọt vào vùng R_mỏm (20 mm) quanh gốc nhẫn: út quay cứng quanh tâm riêng của nó nên thước đo
+//! "khoảng tới tâm nhẫn" thấy út lồi — đó là cận dưới của thước (không phải da gốc nhẫn phồng). Chẩn đoán:
+//! `xuong-phu/SO_SANH_PHU.md` "Gốc 4 ngón khi nắm tay (đợt 14)", `tests/goc_ngon_cd*`.
+//!
+//! Luật (chỉ đổi TẬP ĐỈNH `VungDo::dinh_mom`, công thức lồi/lõm giữ nguyên): với xương `i` của ô có cha `p`, "chuỗi kề" =
+//! cây con của mỗi con `c` của `p` khác `i` mà `c` là xương chuẩn người (có tên VRM — loại xương phụ/sửa treo ở `p`).
+//! Đỉnh có ≥ `NGUONG_TROI` tổng trọng số trên các chuỗi kề (chuỗi kề là xương CHỦ của đỉnh) bị bỏ khỏi `dinh_mom`.
+//! Đỉnh trộn ít (trọng số kề < ngưỡng; da gốc nhẫn thật, kể cả kẽ nhẫn–út 0,3–0,66 bàn) giữ lại. Không có đỉnh nào còn
+//! lại thì giữ tập cũ (như `do_o::chuan_bi` đã làm với R).
+//! Ngưỡng RIÊNG theo ô (đợt 14b): gốc nhẫn 0,5 (xương chủ); gốc trỏ 0,1 vì da kẽ cái–trỏ trộn liên tục (bàn ~0,45–0,55 + cái
+//! 0,2–0,55; lồi còn lại theo ngưỡng kề 0,08/0,10/0,12/0,14/0,16/0,2/0,5 = 0,13/0,75/1,29/1,68/2,04/3,5/12,9 mm, `tests/vung_ke_tro.rs`).
+//! Vùng kẽ bị loại KHÔNG thành vùng mù: cổng N đo riêng lồi của chính tập đó (`KetQuaChung::loi_ke_mm`, nền `nen_o::NEN_LOI_KE_V6`).
+//! Ô áp dụng khai ở bảng cổng (`nen_o::O_VUNG_KE`), mọi ô khác từng bit như cũ. `voi_thuoc_ke_cu(f)` tắt riêng luật này;
+//! `tam_cha::voi_thuoc_cu` (thước cũ hoàn toàn) cũng tắt nó. Phân bố trọng số kề để chọn ngưỡng: `tests/vung_ke.rs`.
+
+use super::do_o::VungDo;
+use crate::kieu::VungKhop;
+use xuong_kieu::kieu::*;
+
+/// Trọng số kề tối thiểu (cộng f64) để coi đỉnh thuộc chuỗi kề. 0,5 = "xương chủ"; căn cứ số ở `tests/vung_ke.rs`
+/// (đỉnh đầu ngón út ≥ 0,95; đỉnh trộn gốc nhẫn/kẽ nhẫn–út ≤ 0,66 bàn; vùng 0,2–0,5 bỏ trống rộng hay không in ở test).
+pub const NGUONG_TROI: f64 = 0.5;
+
+thread_local! {
+    static TAT: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Chạy `f` với luật vùng kề TẮT (thước cũ) trong luồng hiện tại.
+pub fn voi_thuoc_ke_cu<R>(f: impl FnOnce() -> R) -> R {
+    let cu = TAT.with(|c| c.replace(true));
+    let ra = f();
+    TAT.with(|c| c.set(cu));
+    ra
+}
+
+/// Luật đang tắt (bọc `voi_thuoc_ke_cu` hoặc `tam_cha::voi_thuoc_cu`)?
+pub fn dang_tat() -> bool {
+    TAT.with(|c| c.get())
+}
+
+/// Mặt nạ xương thuộc các chuỗi kề của `i` (rỗng nếu `i` không có cha / không có anh em chuẩn người).
+pub fn mat_na_ke(k: &BoKhung, i: usize) -> Vec<bool> {
+    let mut m = vec![false; k.so_xuong()];
+    let Some(p) = k.xuong.get(i).and_then(|x| x.cha) else { return m };
+    let goc: Vec<bool> = (0..k.so_xuong()).map(|c| c != i && k.xuong[c].cha == Some(p) && k.vrm_cua(c).is_some()).collect();
+    for j in 0..k.so_xuong() {
+        m[j] = goc[j] || (j != i && k.xuong[j].cha.is_some_and(|c| m[c]));
+    }
+    m
+}
+
+/// Trọng số của đỉnh `v` trên mặt nạ `m` (cộng f64); đỉnh ngoài da → 0.
+pub fn trong_so_ke(da: &Da, v: usize, m: &[bool]) -> f64 {
+    if v >= da.so_dinh() {
+        return 0.0;
+    }
+    let (xs, ws) = da.hang(v);
+    xs.iter().zip(ws).filter(|(x, _)| m.get(**x as usize) == Some(&true)).map(|(_, w)| *w as f64).sum()
+}
+
+/// Bỏ khỏi `vd.dinh_mom` đỉnh có trọng số kề ≥ `nguong` (ngưỡng RIÊNG theo ô: `nen_o::nguong_ke`; xem đầu file); trả về
+/// tập đỉnh bị loại (= "vùng kẽ", đo riêng ở cổng N: `loi_ke_mm`). Luật tắt / không da / loại hết → không đổi, trả rỗng.
+pub fn loc_voi(nv: &NhanVat, vd: &mut VungDo, nguong: f64) -> Vec<u32> {
+    let Some(da) = nv.da.as_ref().filter(|_| !dang_tat()) else { return Vec::new() };
+    let m = mat_na_ke(&nv.khung, vd.vung.xuong);
+    if !m.iter().any(|&b| b) {
+        return Vec::new();
+    }
+    let (giu, bo): (Vec<u32>, Vec<u32>) = vd.dinh_mom.iter().copied().partition(|&v| trong_so_ke(da, v as usize, &m) < nguong);
+    if giu.is_empty() {
+        return Vec::new();
+    }
+    vd.dinh_mom = giu;
+    bo
+}
+
+/// `loc_voi` với ngưỡng trội chung `NGUONG_TROI` (0,5; hai ô gốc nhẫn).
+pub fn loc(nv: &NhanVat, vd: &mut VungDo) {
+    loc_voi(nv, vd, NGUONG_TROI);
+}
+
+/// `do_o::chuan_bi` cho ô (tư thế `tu_the`, vùng `v`) + tập đỉnh vung_ke bị loại (rỗng nếu ô không thuộc `nen_o::O_VUNG_KE`).
+pub fn chuan_bi_ke(nv: &NhanVat, v: &VungKhop, tu_the: &str) -> (VungDo, Vec<u32>) {
+    let mut vd = super::do_o::chuan_bi(nv, v);
+    let vrm = nv.khung.vrm_cua(v.xuong).map(|t| t.ten()).unwrap_or("");
+    let ke = crate::nen_o::nguong_ke(tu_the, vrm).map(|t| loc_voi(nv, &mut vd, t)).unwrap_or_default();
+    (vd, ke)
+}
+
+/// Lồi (mm) lớn nhất của chính tập đỉnh vùng kẽ `ke` (cùng công thức/tâm/R_mỏm với ô; NaN = không đỉnh trong R_mỏm).
+pub fn loi_ke_mm(nv: &NhanVat, dinh_moi: &[Vec3], vd: &VungDo, ke: &[u32], c1: Vec3) -> f32 {
+    crate::mom::loi_lom_mm(&nv.dinh, dinh_moi, ke, vd.tam_nghi, c1, vd.ban_kinh_mom).0
+}
+
+/// Chỉ số toàn cục `loi_ke_mm` của tư thế `tu_the` đạt? Cấp N, bộ nền có nền riêng: ≤ nền × `HE_SO_N` × cỡ người `s`; còn lại luôn đạt.
+pub fn dat_ke(bo: crate::nen_o::BoNen, cap: crate::kieu::CapCong, tu_the: &str, loi: f32, s: f32) -> bool {
+    match (cap, crate::nen_o::nen_loi_ke(bo, tu_the)) {
+        (crate::kieu::CapCong::N, Some(n)) => loi.is_nan() || loi <= n * crate::nguong::HE_SO_N * s,
+        _ => true,
+    }
+}

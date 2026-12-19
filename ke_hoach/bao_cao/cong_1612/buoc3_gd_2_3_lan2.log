@@ -1,0 +1,35 @@
+   Compiling xuong-bang v0.1.0 (D:\single-person-v4\xuong\crates\xuong-bang)
+   Compiling xuong-ve v0.1.0 (D:\single-person-v4\xuong\crates\xuong-ve)
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+    Finished `release` profile [optimized] target(s) in 3m 55s
+     Running tests\kiem_gd_2_3.rs (target\release\build\xuong-app/1f13be294e2fe719\out\kiem_gd_2_3-1f13be294e2fe719.exe)
+
+running 3 tests
+test phan_vi_nearest_rank_va_cac_ca_bien ... ok
+[GD-2.3] lần 0 thân: app đo 117.5 ms, đồng hồ ngoài 117.5 ms
+[GD-2.3] lần 0 mặt: app đo 34.7 ms, đồng hồ ngoài 34.7 ms
+[GD-2.3] lần 0 tóc: app đo 67.4 ms, đồng hồ ngoài 67.4 ms
+[GD-2.3] lần 1 thân: app đo 101.1 ms, đồng hồ ngoài 101.1 ms
+[GD-2.3] lần 1 mặt: app đo 51.1 ms, đồng hồ ngoài 51.1 ms
+[GD-2.3] lần 1 tóc: app đo 50.8 ms, đồng hồ ngoài 50.8 ms
+[GD-2.3] lần 2 thân: app đo 117.2 ms, đồng hồ ngoài 117.2 ms
+[GD-2.3] lần 2 mặt: app đo 34.0 ms, đồng hồ ngoài 34.0 ms
+[GD-2.3] lần 2 tóc: app đo 50.8 ms, đồng hồ ngoài 50.8 ms
+[GD-2.3] lần 3 thân: app đo 117.6 ms, đồng hồ ngoài 117.6 ms
+[GD-2.3] lần 3 mặt: app đo 34.8 ms, đồng hồ ngoài 34.8 ms
+[GD-2.3] lần 3 tóc: app đo 51.1 ms, đồng hồ ngoài 51.1 ms
+[GD-2.3] lần 4 thân: app đo 117.2 ms, đồng hồ ngoài 117.2 ms
+[GD-2.3] lần 4 mặt: app đo 34.5 ms, đồng hồ ngoài 34.5 ms
+[GD-2.3] lần 4 tóc: app đo 67.9 ms, đồng hồ ngoài 67.9 ms
+[GD-2.3] lần 5 thân: app đo 101.0 ms, đồng hồ ngoài 101.0 ms
+[GD-2.3] lần 5 mặt: app đo 51.1 ms, đồng hồ ngoài 51.2 ms
+[GD-2.3] 1500 lệnh trong 1.28s: tổng mẫu 256, còn chờ 0, sức chứa (1024, 256)→(1024, 256)
+test keo_lien_tuc_khong_don_mau_vo_han_va_khong_doi_cho ... ok
+[GD-2.3] lần 5 tóc: app đo 51.1 ms, đồng hồ ngoài 51.1 ms
+[GD-2.3] lệch lớn nhất giữa app đo và đồng hồ ngoài: 0.0 ms
+[GD-2.3] trung bình: thân 112.0 ms, mặt 40.0 ms, tóc 56.5 ms (tầng giả ngủ 15 ms mỗi tầng)
+test tre_do_trong_app_khop_dong_ho_ngoai_va_kenh_ngan_hon_chuoi_dai ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+
+rc=0

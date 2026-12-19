@@ -1,0 +1,20 @@
+   Compiling xuong-toc v0.1.0 (D:\single-person-v4\xuong\crates\xuong-toc)
+    Finished `thu` profile [optimized] target(s) in 1.12s
+     Running tests\day_ngoai_mep.rs (target\thu\build\xuong-toc/60fabd1a1c128a7c\out\day_ngoai_mep-60fabd1a1c128a7c.exe)
+
+running 1 test
+White hair arraged to one side (with bones): A → cui_40_quay_70, đỉnh ngoài thân có |δ| − kc lớn nhất: khung 45, đỉnh 2440, |δ| 13.81 mm, kc trước đẩy 3.84 mm
+
+thread 'diem_ngoai_vet_cat_khong_bi_nem' (17080) panicked at crates\xuong-toc\tests\day_ngoai_mep.rs:76:5:
+đỉnh 2440 (khung 45) ở NGOÀI thân 3.84 mm mà bị đẩy 13.81 mm
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test diem_ngoai_vet_cat_khong_bi_nem ... FAILED
+
+failures:
+
+failures:
+    diem_ngoai_vet_cat_khong_bi_nem
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.67s
+
+error: test failed, to rerun pass `-p xuong-toc --test day_ngoai_mep`

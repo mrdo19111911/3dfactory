@@ -1,0 +1,12 @@
+    Finished `thu` profile [optimized] target(s) in 0.39s
+     Running tests\glb_do_lot.rs (target\thu\build\xuong-app/0ca9c2e041b77ac8\out\glb_do_lot-0ca9c2e041b77ac8.exe)
+
+running 2 tests
+test antonia_that_mo_lai ... app: thân 71980 tam giác, đồ lót 6824, màu Some([0.8, 0.78, 0.75])
+mở lại: thân vẽ 49856 tam giác, 1 lưới vải, đồ lót 6824 tam giác, màu Some([0.8, 0.78, 0.75])
+ok
+test mo_lai_mac_cong_so ... công sở: 2 lưới vải, đồ lót 1006 tam giác (trước khi mặc 6824), khong_mac []
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.26s
+

@@ -1,0 +1,9 @@
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+    Finished `thu` profile [optimized] target(s) in 10.48s
+     Running tests\glb_do_lot.rs (target\thu\build\xuong-app/59e90a21216c4b5f\out\glb_do_lot-59e90a21216c4b5f.exe)
+
+running 1 test
+test mo_lai_giu_mau_do_lot ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

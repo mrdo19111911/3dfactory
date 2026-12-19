@@ -1,0 +1,22 @@
+    Finished `release` profile [optimized] target(s) in 0.22s
+     Running tests\buoc.rs (target\release\build\xuong-pbd/a8b4933b3e87d880\out\buoc-a8b4933b3e87d880.exe)
+
+running 1 test
+test toc_do_luoi_5k ... FAILED
+
+failures:
+
+---- toc_do_luoi_5k stdout ----
+luoi_5k (5041 dinh, 14840 keo, 14560 uon): 27.002 ms/khung (mac dinh, 4 luong)
+
+thread 'toc_do_luoi_5k' (48452) panicked at crates\xuong-pbd\tests\buoc.rs:207:5:
+27.00198333333333 ms/khung
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    toc_do_luoi_5k
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 2.19s
+
+error: test failed, to rerun pass `-p xuong-pbd --test buoc`

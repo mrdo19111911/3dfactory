@@ -1,0 +1,11 @@
+    Finished `thu` profile [optimized] target(s) in 0.38s
+     Running tests\kiem_dot6_ve_b.rs (target\thu\build\xuong-ve/f75543a97a3f557b\out\kiem_dot6_ve_b-f75543a97a3f557b.exe)
+
+running 4 tests
+test ung_dung_dung_nhieu_khong_bi_thu_hoi ... ok
+test anh_nap_muon_doi_bo_nap_lai ... ok
+test luoi_bi_tu_don_dung_lai_ra_err_khong_ra_anh_trong ... ok
+test muoi_hai_ung_dung_khong_err_vinh_vien ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
+

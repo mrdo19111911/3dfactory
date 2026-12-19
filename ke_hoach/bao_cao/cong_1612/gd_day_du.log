@@ -1,0 +1,88 @@
+TẦNG: day-du — 333 cổng nhanh, 48 cổng chậm (chạy cả hai tầng, không trần giờ)
+
+== Dựng sẵn: 5 lệnh dựng, 251.0 s (tính vào trần), 2 lỗi, 0 cổng không dựng sẵn được, 0 lệnh bị loại ==
+LỖI DỰNG SẴN: cargo check -p xuong-bang -p xuong-app --offline --all-targets: mã thoát 101; error: could not compile `xuong-bang` (test "bo_cuc_v2") due to 1 previous error | warning: build failed, waiting for other jobs to finish...
+LỖI DỰNG SẴN: cargo test -p xuong-cli --offline --no-run --test kiem_gd_9_1 --test kiem_gd_9_2: mã thoát 101; error: could not compile `xuong-app` (lib) due to 2 previous errors | warning: build failed, waiting for other jobs to finish...
+xuong-kiem dùng: target\release\xuong-kiem.exe [release] sửa lúc 2026-12-14 19:13:43
+  miền gd: xong sau 397 s
+thư mục ra: D:\single-person-v4\xuong\ke_hoach\bao_cao\cong_1612\ra_gd
+== Cổng theo miền (kiem/cong/<miền>.toml) ==
+miền  | số cổng | đạt | trượt | bỏ qua | lỗi chạy | giây  | tình trạng
+----- | ------- | --- | ----- | ------ | -------- | ----- | ----------
+da    | 44      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+dong  | 40      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+gd    | 27      | 26  | 1     | 0      | 0        | 396.3 | xong
+kiem  | 19      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+loi   | 22      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+mat   | 44      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+nguon | 22      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+toc   | 24      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+vai   | 25      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+xem   | 32      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+xuat  | 82      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+
+== 10 cổng chậm nhất ==
+cổng   | giây | trạng thái
+------ | ---- | ----------
+GD-3.6 | 37.8 | dat
+GD-4.1 | 36.0 | dat
+GD-7.6 | 35.8 | dat
+GD-3.5 | 31.2 | dat
+GD-3.2 | 27.4 | dat
+GD-1.1 | 20.3 | dat
+GD-2.3 | 19.6 | dat
+GD-9.1 | 19.1 | dat
+GD-2.2 | 19.1 | dat
+GD-8.1 | 16.3 | dat
+
+== 1 cổng không đạt ==
+  GD-1.0: truot, mã thoát 101; mã thoát 101; stderr: warning: build failed, waiting for other jobs to finish...
+
+== Biên bản kiểm độc lập theo nhóm ID ==
+nhóm  | dat | truot | khong_dat | khác
+----- | --- | ----- | --------- | ----
+DA    | 40  | 2     | 2         | 0
+DONG  | 41  | 0     | 0         | 0
+GD    | 26  | 0     | 0         | 0
+GHEP  | 3   | 0     | 0         | 0
+KIEM  | 13  | 1     | 0         | 0
+LOI   | 26  | 0     | 0         | 0
+MAT   | 44  | 0     | 0         | 0
+NGUON | 28  | 1     | 0         | 0
+PY    | 1   | 0     | 0         | 0
+TOC   | 24  | 0     | 0         | 0
+VAI   | 22  | 3     | 0         | 0
+XEM   | 25  | 0     | 0         | 0
+XUAT  | 45  | 0     | 0         | 0
+
+== Cổng cuối miền *-99.1 ==
+đủ cả 6 miền
+
+Mục 'xong' trong CHECKLIST: 324; không có cổng và không có biên bản đạt: 0; cổng không đạt: 1
+LỖI TẦNG: cổng tầng nhanh GD-1.1 (miền gd): lượt này chạy 20.2771 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-1.2 (miền gd): lượt này chạy 10.6708 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-2.2 (miền gd): lượt này chạy 19.0576 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-3.2 (miền gd): lượt này chạy 27.3708 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-3.3 (miền gd): lượt này chạy 10.1151 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-4.2 (miền gd): lượt này chạy 10.7615 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-5.1 (miền gd): lượt này chạy 15.0612 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-8.1 (miền gd): lượt này chạy 16.3197 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-9.1 (miền gd): lượt này chạy 19.0843 s >= ngưỡng 10 s → phải là tang = "cham"
+LỖI TẦNG: cổng tầng nhanh GD-9.2 (miền gd): lượt này chạy 12.8519 s >= ngưỡng 10 s → phải là tang = "cham"
+DO tong_khung_loi=10
+DO tong_cong_nhanh=333
+DO tong_cong_cham=48
+DO tong_cham_chua_chay=0
+DO tong_cham_truot_biet=0
+DO tong_cham_qua_gio_biet=0
+DO tong_thieu_99_1=0
+DO tong_dung_san_giay=251.0
+DO tong_dung_san_loi=2
+DO tong_dung_san_khong_duoc=0
+DO tong_dung_san_bi_loai=0
+DO tong_cong_khong_dat=1
+DO tong_xong_khong_dat=1
+DO tong_giay=396
+DO tong_id_cong_loi=0
+DO tong_giay_tuong=648
+DO tong_tran_chua_do=0

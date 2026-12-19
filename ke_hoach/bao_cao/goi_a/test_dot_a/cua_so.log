@@ -1,0 +1,8 @@
+    Finished `thu` profile [optimized] target(s) in 0.54s
+     Running tests\cua_so_ngoai_man_hinh.rs (target\thu\build\xuong-app/3b69945bec5489c8\out\cua_so_ngoai_man_hinh-3b69945bec5489c8.exe)
+
+running 1 test
+test cua_so_that_ngoai_man_hinh_song_20s ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.26s
+

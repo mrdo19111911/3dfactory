@@ -1,0 +1,8 @@
+    Finished `thu` profile [optimized] target(s) in 0.38s
+     Running tests\dung_lai_shader.rs (target\thu\build\xuong-ve/facbee44b564280d\out\dung_lai_shader-facbee44b564280d.exe)
+
+running 1 test
+test chua_dung_xong_tra_false ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 1.11s
+

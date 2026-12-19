@@ -1,0 +1,31 @@
+    Finished `release` profile [optimized] target(s) in 17.62s
+     Running tests\day_ao.rs (target\release\build\xuong-vai/36300c0dfc99e1ab\out\day_ao-36300c0dfc99e1ab.exe)
+
+running 6 tests
+test tong_quat_khop_giai_tich_va_giu_bit_dinh_xa ... ok
+test dinh_khong_huu_han_duoc_dem ... ok
+test sau_tu_the_khong_xuyen ... ok
+test ngau_nhien_nhieu_hat_giong_lap_lai_bit ... ok
+test cui_gap_sau_khong_xuyen ... ok
+test toc_do_20k_release ... FAILED
+
+failures:
+
+---- toc_do_20k_release stdout ----
+lần 0: 246 khung, trung vị 3.539 ms, p95 45.898 ms, max 92.196 ms, băm d521721c8bd05711
+lần 1: 246 khung, trung vị 1.759 ms, p95 26.976 ms, max 60.498 ms, băm d521721c8bd05711
+lần 2: 246 khung, trung vị 1.381 ms, p95 20.383 ms, max 30.782 ms, băm d521721c8bd05711
+lần 3: 246 khung, trung vị 1.428 ms, p95 27.307 ms, max 57.579 ms, băm d521721c8bd05711
+lần 4: 246 khung, trung vị 1.715 ms, p95 16.074 ms, max 47.390 ms, băm d521721c8bd05711
+
+thread 'toc_do_20k_release' (39688) panicked at crates\xuong-vai\tests\day_ao.rs:294:5:
+p95 (trung vị 5 lần) 26.976 ms ≥ 1 ms
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    toc_do_20k_release
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.35s
+
+error: test failed, to rerun pass `-p xuong-vai --test day_ao`

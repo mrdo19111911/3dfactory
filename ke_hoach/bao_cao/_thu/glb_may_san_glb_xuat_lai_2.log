@@ -1,0 +1,175 @@
+    Finished `thu` profile [optimized] target(s) in 0.38s
+     Running tests\glb_xuat_lai.rs (target\thu\build\xuong-app/467508f71513880e\out\glb_xuat_lai-467508f71513880e.exe)
+
+running 4 tests
+test antonia_xuat_byte ... antonia_tran: D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\cuoi\antonia_tran\Antonia_5.glb D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\cuoi\antonia_tran\Antonia_5.vrm
+antonia_cong_so: D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\cuoi\antonia_cong_so\Antonia_5.glb D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\cuoi\antonia_cong_so\Antonia_5.vrm
+ok
+test dong_tac_tren_than_glb ... di_bo: dài 1.0666667 s (Antonia) / 1.0666667 s (thân GLB)
+tran di_bo @0: lệch đỉnh p95 0.0003 mm, max 0.0006 mm (xương không khớp tên: 0)
+tran di_bo @0.37: lệch đỉnh p95 0.0003 mm, max 0.0007 mm (xương không khớp tên: 0)
+tran di_bo @0.81: lệch đỉnh p95 4.9648 mm, max 8.1904 mm (xương không khớp tên: 0)
+ngoi: dài 4.0333333 s (Antonia) / 4.0333333 s (thân GLB)
+tran ngoi @0: lệch đỉnh p95 0.0005 mm, max 0.0008 mm (xương không khớp tên: 0)
+tran ngoi @0.37: lệch đỉnh p95 0.0335 mm, max 0.0380 mm (xương không khớp tên: 0)
+tran ngoi @0.81: lệch đỉnh p95 0.0003 mm, max 0.0006 mm (xương không khớp tên: 0)
+chay: dài 0.6 s (Antonia) / 0.6 s (thân GLB)
+tran chay @0: lệch đỉnh p95 9.4355 mm, max 14.5243 mm (xương không khớp tên: 0)
+tran chay @0.37: lệch đỉnh p95 0.7207 mm, max 1.2447 mm (xương không khớp tên: 0)
+tran chay @0.81: lệch đỉnh p95 4.9454 mm, max 6.5105 mm (xương không khớp tên: 0)
+di_bo: dài 1.0666667 s (Antonia) / 1.0666667 s (thân GLB)
+cong_so_toc di_bo @0: lệch đỉnh p95 0.0003 mm, max 0.0006 mm (xương không khớp tên: 0)
+cong_so_toc di_bo @0.37: lệch đỉnh p95 0.0003 mm, max 0.0007 mm (xương không khớp tên: 0)
+cong_so_toc di_bo @0.81: lệch đỉnh p95 4.9648 mm, max 8.1904 mm (xương không khớp tên: 0)
+ngoi: dài 4.0333333 s (Antonia) / 4.0333333 s (thân GLB)
+cong_so_toc ngoi @0: lệch đỉnh p95 0.0005 mm, max 0.0008 mm (xương không khớp tên: 0)
+cong_so_toc ngoi @0.37: lệch đỉnh p95 0.0335 mm, max 0.0380 mm (xương không khớp tên: 0)
+cong_so_toc ngoi @0.81: lệch đỉnh p95 0.0003 mm, max 0.0006 mm (xương không khớp tên: 0)
+chay: dài 0.6 s (Antonia) / 0.6 s (thân GLB)
+cong_so_toc chay @0: lệch đỉnh p95 9.4355 mm, max 14.5243 mm (xương không khớp tên: 0)
+cong_so_toc chay @0.37: lệch đỉnh p95 0.7207 mm, max 1.2447 mm (xương không khớp tên: 0)
+cong_so_toc chay @0.81: lệch đỉnh p95 4.9454 mm, max 6.5105 mm (xương không khớp tên: 0)
+ok
+test mac_tren_than_glb_roi_xuat ... -- gốc (tóc, đồ lót): 10 vật liệu, 98292 tam giác
+   da                                         49856  màu [1.0, 1.0, 1.0, 1.0]  ảnh 85aeb98b862aee06 68a914128e01e473
+   loi                                         9500  màu [1.0, 1.0, 1.0, 1.0]  ảnh 1e78c2f8bfced97a 68a914128e01e473
+   long_may                                    4768  màu [1.0, 1.0, 1.0, 1.0]  ảnh d75e989a58e4c0c9 68a914128e01e473
+   long_mi                                     5592  màu [1.0, 1.0, 1.0, 1.0]  ảnh 9fb521610d927f24 68a914128e01e473
+   luoi                                        1136  màu [1.0, 1.0, 1.0, 1.0]  ảnh b963493467ac25c4 68a914128e01e473
+   mat                                         2048  màu [1.0, 1.0, 1.0, 1.0]  ảnh 5f5eaf26100f7017 68a914128e01e473
+   mong                                        1760  màu [0.702, 0.43, 0.338, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+   rang                                        6912  màu [1.0, 1.0, 1.0, 1.0]  ảnh 517f35b97c1aad85 68a914128e01e473
+   toc — Tóc "White hair arraged to one s      9896  màu [1.0, 1.0, 1.0, 1.0]  ảnh ff85c60c3760ac36 68a914128e01e473
+   vai                                         6824  màu [0.8, 0.78, 0.75, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+-- mặc công sở rồi xuất GLB: 15 vật liệu, 108078 tam giác
+   MI_Gloves_NPC002                            4280  màu [1.0, 1.0, 1.0, 1.0]  ảnh 03748e6c4bc04884 5a01e5d9afbfedde
+   MI_LowerBody_NPC002                         6375  màu [1.0, 1.0, 1.0, 1.0]  ảnh 3723065c409e1cd8 0dbbe4a1a6ed1209
+   MI_Shoes_NPC002                             8112  màu [1.0, 1.0, 1.0, 1.0]  ảnh 6c681284db1e03f9 3a3a7fd3c89eef98
+   MI_Skirt_NPC002                             2202  màu [1.0, 1.0, 1.0, 1.0]  ảnh 4701b4c9645549e3 68a914128e01e473
+   MI_UpperBody_NPC002                         3265  màu [1.0, 1.0, 1.0, 1.0]  ảnh c0024797eeb4cc6f 253baecfd5aa7020
+   da                                         41226  màu [1.0, 1.0, 1.0, 1.0]  ảnh 85aeb98b862aee06 68a914128e01e473
+   loi                                         9500  màu [1.0, 1.0, 1.0, 1.0]  ảnh 1e78c2f8bfced97a 68a914128e01e473
+   long_may                                    4768  màu [1.0, 1.0, 1.0, 1.0]  ảnh d75e989a58e4c0c9 68a914128e01e473
+   long_mi                                     5592  màu [1.0, 1.0, 1.0, 1.0]  ảnh 9fb521610d927f24 68a914128e01e473
+   luoi                                        1136  màu [1.0, 1.0, 1.0, 1.0]  ảnh b963493467ac25c4 68a914128e01e473
+   mat                                         2048  màu [1.0, 1.0, 1.0, 1.0]  ảnh 5f5eaf26100f7017 68a914128e01e473
+   mong                                        1760  màu [0.702, 0.43, 0.338, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+   rang                                        6912  màu [1.0, 1.0, 1.0, 1.0]  ảnh 517f35b97c1aad85 68a914128e01e473
+   toc — Tóc "White hair arraged to one s      9896  màu [1.0, 1.0, 1.0, 1.0]  ảnh ff85c60c3760ac36 68a914128e01e473
+   vai                                         1006  màu [0.8, 0.78, 0.75, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+-- mặc công sở rồi xuất VRM: 15 vật liệu, 108078 tam giác
+   MI_Gloves_NPC002                            4280  màu [1.0, 1.0, 1.0, 1.0]  ảnh 03748e6c4bc04884 5a01e5d9afbfedde
+   MI_LowerBody_NPC002                         6375  màu [1.0, 1.0, 1.0, 1.0]  ảnh 3723065c409e1cd8 0dbbe4a1a6ed1209
+   MI_Shoes_NPC002                             8112  màu [1.0, 1.0, 1.0, 1.0]  ảnh 6c681284db1e03f9 3a3a7fd3c89eef98
+   MI_Skirt_NPC002                             2202  màu [1.0, 1.0, 1.0, 1.0]  ảnh 4701b4c9645549e3 68a914128e01e473
+   MI_UpperBody_NPC002                         3265  màu [1.0, 1.0, 1.0, 1.0]  ảnh c0024797eeb4cc6f 253baecfd5aa7020
+   da                                         41226  màu [1.0, 1.0, 1.0, 1.0]  ảnh 85aeb98b862aee06 68a914128e01e473
+   loi                                         9500  màu [1.0, 1.0, 1.0, 1.0]  ảnh 1e78c2f8bfced97a 68a914128e01e473
+   long_may                                    4768  màu [1.0, 1.0, 1.0, 1.0]  ảnh d75e989a58e4c0c9 68a914128e01e473
+   long_mi                                     5592  màu [1.0, 1.0, 1.0, 1.0]  ảnh 9fb521610d927f24 68a914128e01e473
+   luoi                                        1136  màu [1.0, 1.0, 1.0, 1.0]  ảnh b963493467ac25c4 68a914128e01e473
+   mat                                         2048  màu [1.0, 1.0, 1.0, 1.0]  ảnh 5f5eaf26100f7017 68a914128e01e473
+   mong                                        1760  màu [0.702, 0.43, 0.338, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+   rang                                        6912  màu [1.0, 1.0, 1.0, 1.0]  ảnh 517f35b97c1aad85 68a914128e01e473
+   toc — Tóc "White hair arraged to one s      9896  màu [1.0, 1.0, 1.0, 1.0]  ảnh ff85c60c3760ac36 68a914128e01e473
+   vai                                         1006  màu [0.8, 0.78, 0.75, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+
+thread 'mac_tren_than_glb_roi_xuat' (21724) panicked at crates\xuong-app\tests\glb_xuat_lai.rs:223:9:
+GLB: mất vật liệu của tệp gốc [("da", 49856, [1.0, 1.0, 1.0, 1.0], 9632840661894622726, 7541581120933061747)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test mo_lai_xuat_lai ... tran: gốc D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\cuoi\goc_tran\Antonia_5.glb -> lại D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\cuoi\lai_tran\Antonia_5.glb ; vrm D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\cuoi\lai_tran\Antonia_5.vrm
+-- tran gốc: 10 vật liệu, 98292 tam giác
+   da                                         49856  màu [1.0, 1.0, 1.0, 1.0]  ảnh 85aeb98b862aee06 68a914128e01e473
+   loi                                         9500  màu [1.0, 1.0, 1.0, 1.0]  ảnh 1e78c2f8bfced97a 68a914128e01e473
+   long_may                                    4768  màu [1.0, 1.0, 1.0, 1.0]  ảnh d75e989a58e4c0c9 68a914128e01e473
+   long_mi                                     5592  màu [1.0, 1.0, 1.0, 1.0]  ảnh 9fb521610d927f24 68a914128e01e473
+   luoi                                        1136  màu [1.0, 1.0, 1.0, 1.0]  ảnh b963493467ac25c4 68a914128e01e473
+   mat                                         2048  màu [1.0, 1.0, 1.0, 1.0]  ảnh 5f5eaf26100f7017 68a914128e01e473
+   mong                                        1760  màu [0.702, 0.43, 0.338, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+   rang                                        6912  màu [1.0, 1.0, 1.0, 1.0]  ảnh 517f35b97c1aad85 68a914128e01e473
+   toc — Tóc "White hair arraged to one s      9896  màu [1.0, 1.0, 1.0, 1.0]  ảnh ff85c60c3760ac36 68a914128e01e473
+   vai                                         6824  màu [0.8, 0.78, 0.75, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+-- tran xuất lại: 10 vật liệu, 98292 tam giác
+   da                                         49856  màu [1.0, 1.0, 1.0, 1.0]  ảnh 85aeb98b862aee06 68a914128e01e473
+   loi                                         9500  màu [1.0, 1.0, 1.0, 1.0]  ảnh 1e78c2f8bfced97a 68a914128e01e473
+   long_may                                    4768  màu [1.0, 1.0, 1.0, 1.0]  ảnh d75e989a58e4c0c9 68a914128e01e473
+   long_mi                                     5592  màu [1.0, 1.0, 1.0, 1.0]  ảnh 9fb521610d927f24 68a914128e01e473
+   luoi                                        1136  màu [1.0, 1.0, 1.0, 1.0]  ảnh b963493467ac25c4 68a914128e01e473
+   mat                                         2048  màu [1.0, 1.0, 1.0, 1.0]  ảnh 5f5eaf26100f7017 68a914128e01e473
+   mong                                        1760  màu [0.702, 0.43, 0.338, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+   rang                                        6912  màu [1.0, 1.0, 1.0, 1.0]  ảnh 517f35b97c1aad85 68a914128e01e473
+   toc — Tóc "White hair arraged to one s      9896  màu [1.0, 1.0, 1.0, 1.0]  ảnh ff85c60c3760ac36 68a914128e01e473
+   vai                                         6824  màu [0.8, 0.78, 0.75, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+-- tran VRM xuất lại: 10 vật liệu, 98292 tam giác
+   da                                         49856  màu [1.0, 1.0, 1.0, 1.0]  ảnh 85aeb98b862aee06 68a914128e01e473
+   loi                                         9500  màu [1.0, 1.0, 1.0, 1.0]  ảnh 1e78c2f8bfced97a 68a914128e01e473
+   long_may                                    4768  màu [1.0, 1.0, 1.0, 1.0]  ảnh d75e989a58e4c0c9 68a914128e01e473
+   long_mi                                     5592  màu [1.0, 1.0, 1.0, 1.0]  ảnh 9fb521610d927f24 68a914128e01e473
+   luoi                                        1136  màu [1.0, 1.0, 1.0, 1.0]  ảnh b963493467ac25c4 68a914128e01e473
+   mat                                         2048  màu [1.0, 1.0, 1.0, 1.0]  ảnh 5f5eaf26100f7017 68a914128e01e473
+   mong                                        1760  màu [0.702, 0.43, 0.338, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+   rang                                        6912  màu [1.0, 1.0, 1.0, 1.0]  ảnh 517f35b97c1aad85 68a914128e01e473
+   toc — Tóc "White hair arraged to one s      9896  màu [1.0, 1.0, 1.0, 1.0]  ảnh ff85c60c3760ac36 68a914128e01e473
+   vai                                         6824  màu [0.8, 0.78, 0.75, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+tran: đồ lót gốc [(6824, [0.8, 0.78, 0.75, 1.0])] / lại [(6824, [0.8, 0.78, 0.75, 1.0])] / vrm [(6824, [0.8, 0.78, 0.75, 1.0])]
+cong_so: gốc D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\cuoi\goc_cong_so\Antonia_5.glb -> lại D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\cuoi\lai_cong_so\Antonia_5.glb ; vrm D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\cuoi\lai_cong_so\Antonia_5.vrm
+-- cong_so gốc: 15 vật liệu, 108384 tam giác
+   MI_Gloves_NPC002                            4280  màu [1.0, 1.0, 1.0, 1.0]  ảnh 03748e6c4bc04884 5a01e5d9afbfedde
+   MI_LowerBody_NPC002                         6375  màu [1.0, 1.0, 1.0, 1.0]  ảnh 3723065c409e1cd8 0dbbe4a1a6ed1209
+   MI_Shoes_NPC002                             8112  màu [1.0, 1.0, 1.0, 1.0]  ảnh 6c681284db1e03f9 3a3a7fd3c89eef98
+   MI_Skirt_NPC002                             2202  màu [1.0, 1.0, 1.0, 1.0]  ảnh 4701b4c9645549e3 68a914128e01e473
+   MI_UpperBody_NPC002                         3265  màu [1.0, 1.0, 1.0, 1.0]  ảnh c0024797eeb4cc6f 253baecfd5aa7020
+   da                                         41226  màu [1.0, 1.0, 1.0, 1.0]  ảnh 85aeb98b862aee06 68a914128e01e473
+   loi                                         9500  màu [1.0, 1.0, 1.0, 1.0]  ảnh 1e78c2f8bfced97a 68a914128e01e473
+   long_may                                    4768  màu [1.0, 1.0, 1.0, 1.0]  ảnh d75e989a58e4c0c9 68a914128e01e473
+   long_mi                                     5592  màu [1.0, 1.0, 1.0, 1.0]  ảnh 9fb521610d927f24 68a914128e01e473
+   luoi                                        1136  màu [1.0, 1.0, 1.0, 1.0]  ảnh b963493467ac25c4 68a914128e01e473
+   mat                                         2048  màu [1.0, 1.0, 1.0, 1.0]  ảnh 5f5eaf26100f7017 68a914128e01e473
+   mong                                        1760  màu [0.702, 0.43, 0.338, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+   rang                                        6912  màu [1.0, 1.0, 1.0, 1.0]  ảnh 517f35b97c1aad85 68a914128e01e473
+   toc — Tóc "White hair arraged to one s      9896  màu [1.0, 1.0, 1.0, 1.0]  ảnh ff85c60c3760ac36 68a914128e01e473
+   vai                                         1312  màu [0.8, 0.78, 0.75, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+-- cong_so xuất lại: 15 vật liệu, 108384 tam giác
+   MI_Gloves_NPC002                            4280  màu [1.0, 1.0, 1.0, 1.0]  ảnh 03748e6c4bc04884 5a01e5d9afbfedde
+   MI_LowerBody_NPC002                         6375  màu [1.0, 1.0, 1.0, 1.0]  ảnh 3723065c409e1cd8 0dbbe4a1a6ed1209
+   MI_Shoes_NPC002                             8112  màu [1.0, 1.0, 1.0, 1.0]  ảnh 6c681284db1e03f9 3a3a7fd3c89eef98
+   MI_Skirt_NPC002                             2202  màu [1.0, 1.0, 1.0, 1.0]  ảnh 4701b4c9645549e3 68a914128e01e473
+   MI_UpperBody_NPC002                         3265  màu [1.0, 1.0, 1.0, 1.0]  ảnh c0024797eeb4cc6f 253baecfd5aa7020
+   da                                         41226  màu [1.0, 1.0, 1.0, 1.0]  ảnh 85aeb98b862aee06 68a914128e01e473
+   loi                                         9500  màu [1.0, 1.0, 1.0, 1.0]  ảnh 1e78c2f8bfced97a 68a914128e01e473
+   long_may                                    4768  màu [1.0, 1.0, 1.0, 1.0]  ảnh d75e989a58e4c0c9 68a914128e01e473
+   long_mi                                     5592  màu [1.0, 1.0, 1.0, 1.0]  ảnh 9fb521610d927f24 68a914128e01e473
+   luoi                                        1136  màu [1.0, 1.0, 1.0, 1.0]  ảnh b963493467ac25c4 68a914128e01e473
+   mat                                         2048  màu [1.0, 1.0, 1.0, 1.0]  ảnh 5f5eaf26100f7017 68a914128e01e473
+   mong                                        1760  màu [0.702, 0.43, 0.338, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+   rang                                        6912  màu [1.0, 1.0, 1.0, 1.0]  ảnh 517f35b97c1aad85 68a914128e01e473
+   toc — Tóc "White hair arraged to one s      9896  màu [1.0, 1.0, 1.0, 1.0]  ảnh ff85c60c3760ac36 68a914128e01e473
+   vai                                         1312  màu [0.8, 0.78, 0.75, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+-- cong_so VRM xuất lại: 15 vật liệu, 108384 tam giác
+   MI_Gloves_NPC002                            4280  màu [1.0, 1.0, 1.0, 1.0]  ảnh 03748e6c4bc04884 5a01e5d9afbfedde
+   MI_LowerBody_NPC002                         6375  màu [1.0, 1.0, 1.0, 1.0]  ảnh 3723065c409e1cd8 0dbbe4a1a6ed1209
+   MI_Shoes_NPC002                             8112  màu [1.0, 1.0, 1.0, 1.0]  ảnh 6c681284db1e03f9 3a3a7fd3c89eef98
+   MI_Skirt_NPC002                             2202  màu [1.0, 1.0, 1.0, 1.0]  ảnh 4701b4c9645549e3 68a914128e01e473
+   MI_UpperBody_NPC002                         3265  màu [1.0, 1.0, 1.0, 1.0]  ảnh c0024797eeb4cc6f 253baecfd5aa7020
+   da                                         41226  màu [1.0, 1.0, 1.0, 1.0]  ảnh 85aeb98b862aee06 68a914128e01e473
+   loi                                         9500  màu [1.0, 1.0, 1.0, 1.0]  ảnh 1e78c2f8bfced97a 68a914128e01e473
+   long_may                                    4768  màu [1.0, 1.0, 1.0, 1.0]  ảnh d75e989a58e4c0c9 68a914128e01e473
+   long_mi                                     5592  màu [1.0, 1.0, 1.0, 1.0]  ảnh 9fb521610d927f24 68a914128e01e473
+   luoi                                        1136  màu [1.0, 1.0, 1.0, 1.0]  ảnh b963493467ac25c4 68a914128e01e473
+   mat                                         2048  màu [1.0, 1.0, 1.0, 1.0]  ảnh 5f5eaf26100f7017 68a914128e01e473
+   mong                                        1760  màu [0.702, 0.43, 0.338, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+   rang                                        6912  màu [1.0, 1.0, 1.0, 1.0]  ảnh 517f35b97c1aad85 68a914128e01e473
+   toc — Tóc "White hair arraged to one s      9896  màu [1.0, 1.0, 1.0, 1.0]  ảnh ff85c60c3760ac36 68a914128e01e473
+   vai                                         1312  màu [0.8, 0.78, 0.75, 1.0]  ảnh 68a914128e01e473 68a914128e01e473
+cong_so: đồ lót gốc [(1312, [0.8, 0.78, 0.75, 1.0])] / lại [(1312, [0.8, 0.78, 0.75, 1.0])] / vrm [(1312, [0.8, 0.78, 0.75, 1.0])]
+ok
+
+failures:
+
+failures:
+    mac_tren_than_glb_roi_xuat
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 16.72s
+
+error: test failed, to rerun pass `-p xuong-app --test glb_xuat_lai`

@@ -1,0 +1,12 @@
+    Finished `release` profile [optimized] target(s) in 0.97s
+     Running tests\kho_anh.rs (target\release\build\xuong-ve/776c312d30060f5f\out\kho_anh-776c312d30060f5f.exe)
+
+running 5 tests
+test mip_anh_deu_giu_nguyen_va_2x2_dung ... ok
+test mip_cuoi_bang_trung_binh_anh ... ok
+test mip_4096_do_thoi_gian ... ok
+test kho_tu_choi_id_anh_soi ... ok
+test tai_4096_duoi_150ms ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.62s
+

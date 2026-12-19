@@ -1,0 +1,29 @@
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+    Finished `release` profile [optimized] target(s) in 2m 42s
+     Running tests\kiem_gd_2_3.rs (target\release\build\xuong-app/9702b2e8450e8cc7\out\kiem_gd_2_3-9702b2e8450e8cc7.exe)
+
+running 1 test
+[GD-2.3] lần 0 thân: app đo 134.2 ms, đồng hồ ngoài 134.3 ms
+[GD-2.3] lần 0 mặt: app đo 34.7 ms, đồng hồ ngoài 34.7 ms
+[GD-2.3] lần 0 tóc: app đo 51.3 ms, đồng hồ ngoài 51.3 ms
+[GD-2.3] lần 1 thân: app đo 101.0 ms, đồng hồ ngoài 101.0 ms
+[GD-2.3] lần 1 mặt: app đo 50.9 ms, đồng hồ ngoài 50.9 ms
+[GD-2.3] lần 1 tóc: app đo 50.8 ms, đồng hồ ngoài 50.8 ms
+[GD-2.3] lần 2 thân: app đo 100.9 ms, đồng hồ ngoài 100.9 ms
+[GD-2.3] lần 2 mặt: app đo 51.0 ms, đồng hồ ngoài 51.0 ms
+[GD-2.3] lần 2 tóc: app đo 51.0 ms, đồng hồ ngoài 51.0 ms
+[GD-2.3] lần 3 thân: app đo 101.6 ms, đồng hồ ngoài 101.6 ms
+[GD-2.3] lần 3 mặt: app đo 51.6 ms, đồng hồ ngoài 51.6 ms
+[GD-2.3] lần 3 tóc: app đo 50.9 ms, đồng hồ ngoài 50.9 ms
+[GD-2.3] lần 4 thân: app đo 101.4 ms, đồng hồ ngoài 101.4 ms
+[GD-2.3] lần 4 mặt: app đo 50.9 ms, đồng hồ ngoài 50.9 ms
+[GD-2.3] lần 4 tóc: app đo 50.8 ms, đồng hồ ngoài 50.8 ms
+[GD-2.3] lần 5 thân: app đo 100.9 ms, đồng hồ ngoài 100.9 ms
+[GD-2.3] lần 5 mặt: app đo 51.4 ms, đồng hồ ngoài 51.4 ms
+[GD-2.3] lần 5 tóc: app đo 51.1 ms, đồng hồ ngoài 51.1 ms
+[GD-2.3] lệch lớn nhất giữa app đo và đồng hồ ngoài: 0.1 ms
+[GD-2.3] trung bình: thân 106.7 ms, mặt 48.4 ms, tóc 51.0 ms (tầng giả ngủ 15 ms mỗi tầng)
+test tre_do_trong_app_khop_dong_ho_ngoai_va_kenh_ngan_hon_chuoi_dai ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 1.34s
+

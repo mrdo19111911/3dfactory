@@ -1,0 +1,165 @@
+//! Kho tóc thật: tóc đọc từ tệp + tóc sinh bằng code (tham số từ gói `toc/`, danh sách dùng chung với kho gói của app:
+//! `KhoToc::goi`, ghi ở `goi/toc.rs`).
+//! 2 nguồn đã chốt `NGUON_TOC_DA_CHOT` (zHairezt, CC-BY-4.0; chỉ đọc dưới `goc/models`). Đọc LƯỜI: lần `dung` đầu
+//! của mỗi id mới đọc GLB (nhớ lưới thô + ảnh), mỗi lần `dung` căn lại vào đầu nhân vật (`can_vao_than`, như test
+//! TOC-3.6). Kiểu sinh mọc thẳng trên đầu nhân vật nên không cần căn.
+//! Giới hạn: tóc KHÔNG theo tư thế (chỉ tư thế nghỉ). Màu không nằm ở đây (chỉ là vật liệu, xem `anh`).
+use crate::kieu::LuoiVe;
+use crate::kieu_ghep::{doc_ds, DsGoi, KhoToc};
+use std::collections::HashMap;
+use std::path::PathBuf;
+use std::sync::Arc;
+use xuong_bang::kieu::KieuTocXem;
+use xuong_kieu::kieu::{phap_tuyen, Mat4, NhanVat, TenVrm, Vec3};
+use xuong_toc::can_dau::ThamSoCan;
+use xuong_toc::do_can::day_va_do;
+use xuong_toc::kieu::{LuoiToc, NguonToc, NGUON_TOC_DA_CHOT};
+use xuong_toc::nguon_toc::{can_vao_than, the_tu_nhom};
+use xuong_toc::sinh_anh::anh_soi;
+use xuong_toc::goi::GoiToc;
+use xuong_toc::sinh_kieu::sinh;
+use xuong_toc::toc_the_kieu::{anh_tu_tep, phap_khoi, AnhToc, TocThe};
+use xuong_va_cham::kc_hop::KcHop;
+
+macro_rules! anh_nho {
+    ($($id:literal,)*) => { &[$(($id, include_bytes!(concat!("../../anh_toc/", $id, ".png")))),*] };
+}
+/// Ảnh nhỏ của từng kiểu (cắt từ ảnh chụp ẩn của `tests/chup_toc.rs`); kiểu sinh tra theo mã gói.
+const ANH_NHO: &[(&str, &[u8])] = anh_nho![
+    "sinh_bui_cao",
+    "sinh_dai_song",
+    "sinh_dai_thang",
+    "sinh_mai_ngang",
+    "sinh_ngang_cam",
+    "voluminous_long_ponytail_with_bones",
+    "white_hair_arraged_to_one_side_with_bones",
+];
+
+/// Id = tên tệp bỏ đuôi.
+fn id_cua(n: &NguonToc) -> &str {
+    let t = n.tep.rsplit('/').next().unwrap_or(n.tep);
+    t.strip_suffix(".glb").unwrap_or(t)
+}
+
+fn anh_nho(id: &str) -> Option<xuong_kieu::kieu::AnhRgba8> {
+    xuong_anh::png::doc_png(ANH_NHO.iter().find(|a| a.0 == id)?.1).ok()
+}
+
+/// Dòng ghi công tác giả của kiểu tóc từ tệp (CC-BY); None = kiểu sinh bằng code.
+pub fn ghi_cong(id: &str) -> Option<String> {
+    NGUON_TOC_DA_CHOT.iter().find(|n| id_cua(n) == id).map(NguonToc::ghi_cong)
+}
+
+/// Hộp đầu (Head ≥ 0,5) qua `xuong_toc::hop_dau_than::hop_dau`; hàm đó panic khi thiếu da/Head nên kiểm trước.
+pub fn hop_dau(nv: &NhanVat) -> Result<(Vec3, Vec3), String> {
+    nv.da.as_ref().ok_or("nhân vật không có da")?;
+    nv.khung.vrm_xuong(TenVrm::Head).ok_or("nhân vật không có xương Head")?;
+    let (lo, hi) = xuong_toc::hop_dau_than::hop_dau(nv);
+    if lo == hi {
+        return Err("không có đỉnh đầu (Head ≥ 0,5)".into());
+    }
+    Ok((lo, hi))
+}
+
+/// Danh mục kiểu tóc: kiểu từ tệp, rồi kiểu sinh theo thứ tự của `goi`. Ảnh nhỏ tra theo mã (kiểu chỉ có trên đĩa: không ảnh).
+pub fn danh_muc_tu(goi: &[(String, GoiToc)]) -> Vec<KieuTocXem> {
+    let tep = NGUON_TOC_DA_CHOT.iter().map(|n| (id_cua(n).to_string(), format!("{} — {}", n.ten, n.ghi_cong())));
+    let code = goi.iter().map(|(m, g)| (m.clone(), g.ten.clone()));
+    tep.chain(code).map(|(id, ten)| KieuTocXem { anh_nho: anh_nho(&id), id, ten }).collect()
+}
+
+/// Tóc thô (chưa căn) + ảnh sợi của nó (None = tệp không kèm ảnh → thẻ đặc).
+type Tho = (TocThe, Option<Arc<AnhToc>>);
+
+pub struct KhoTocThat {
+    goc: PathBuf,
+    /// Theo id. Kiểu từ tệp: nhớ mãi; kiểu sinh: của lần `dung` gần nhất (phụ thuộc đầu nhân vật).
+    tho: HashMap<String, Tho>,
+    /// (id, lưới) của lần `dung` gần nhất.
+    da_dat: Option<(String, Arc<LuoiToc>)>,
+    /// Kiểu sinh theo gói (mã, gói), đã xếp; mặc định 5 gói nhúng.
+    goi: DsGoi<GoiToc>,
+}
+
+impl KhoTocThat {
+    /// `goc` = gốc dự án. Không đọc tệp ở đây.
+    pub fn moi(goc: PathBuf) -> Self {
+        Self { goc, tho: HashMap::new(), da_dat: None, goi: crate::goi::toc::ds_nhung() }
+    }
+
+    /// Đọc một tệp tóc: lưới, uv, pháp tuyến và ảnh màu (ảnh hỏng → báo lỗi, không vẽ mảng đặc im lặng).
+    fn doc(&self, n: &NguonToc) -> Result<Tho, String> {
+        let p = self.goc.join(n.tep);
+        let kq = xuong_glb::kieu::doc_tep(&p).map_err(|e| format!("đọc {}: {e:?}", p.display()))?;
+        let anh = match kq.vat_lieu.iter().find_map(|v| v.anh_mau).and_then(|i| kq.anh.get(i as usize)) {
+            Some(a) => Some(Arc::new(anh_tu_tep(xuong_anh::png::ra_rgba8(a).map_err(|e| format!("ảnh tóc {}: {e:?}", p.display()))?))),
+            None => None,
+        };
+        Ok((the_tu_nhom(&kq.nhan_vat, |_| true), anh))
+    }
+}
+
+impl KhoToc for KhoTocThat {
+    fn danh_muc(&self) -> Vec<KieuTocXem> {
+        danh_muc_tu(&doc_ds(&self.goi))
+    }
+
+    fn dung(&mut self, id: &str, nv: &NhanVat) -> Result<Vec<LuoiVe>, String> {
+        let k = doc_ds(&self.goi).iter().find(|(m, _)| m == id).map(|(_, g)| g.kieu);
+        let (n, k) = (NGUON_TOC_DA_CHOT.iter().find(|n| id_cua(n) == id), k.as_ref());
+        if n.is_none() && k.is_none() {
+            return Err(format!("không có kiểu tóc \"{id}\""));
+        }
+        let hop = hop_dau(nv)?;
+        let kc = KcHop::moi(&nv.dinh, &nv.tam, 1e-6);
+        match (n, k) {
+            (_, Some(k)) => {
+                // ảnh giữ nguyên Arc giữa các lần dựng để cảnh không tải lại lên GPU (trừ khi gói đổi màu gốc)
+                let cu = self.tho.remove(id).and_then(|t| t.1).filter(|a| a.mau_goc == k.mau);
+                let anh = cu.unwrap_or_else(|| Arc::new(AnhToc { mau_goc: k.mau, ..anh_soi().clone() }));
+                self.tho.insert(id.into(), (sinh(k, hop, &kc), Some(anh)));
+            }
+            (Some(n), _) if !self.tho.contains_key(id) => {
+                let t = self.doc(n)?;
+                self.tho.insert(id.into(), t);
+            }
+            _ => {}
+        }
+        let tho = &self.tho.get(id).ok_or("lỗi nội bộ: thiếu lưới tóc đã nhớ")?.0;
+        let (toc, m) = if k.is_some() {
+            // kiểu sinh mọc ngay trên đầu này: không căn lại, chỉ đẩy phần chạm da ra như tóc từ tệp
+            let mut t = LuoiToc::clone(&tho.luoi);
+            day_va_do(&mut t.dinh, &kc, 1e-3);
+            (t, Mat4::IDENTITY)
+        } else {
+            let (t, m, ..) = can_vao_than(&tho.luoi, hop, &kc, 1e-3, &ThamSoCan::default());
+            (t, m)
+        };
+        if toc.dinh.is_empty() || toc.tam.is_empty() || toc.dinh.iter().any(|p| !p.is_finite()) {
+            return Err(format!("tóc \"{id}\" rỗng hoặc có đỉnh không hữu hạn sau khi căn"));
+        }
+        let mut phap = tho.phap_sau(&m);
+        if phap.len() != toc.dinh.len() {
+            phap_tuyen(&toc.dinh, &toc.tam, &mut phap);
+        }
+        if k.is_none() {
+            phap_khoi(&toc.dinh, &mut phap);
+        }
+        let uv = (tho.uv.len() == toc.dinh.len()).then(|| tho.uv.clone());
+        let l = LuoiVe { vi_tri: toc.dinh.clone(), phap, uv, tam: toc.tam.clone(), dong: false };
+        self.da_dat = Some((id.into(), Arc::new(toc)));
+        Ok(vec![l])
+    }
+
+    fn da_dat(&self, id: &str) -> Option<Arc<LuoiToc>> {
+        self.da_dat.as_ref().filter(|(i, _)| i == id).map(|(_, l)| l.clone())
+    }
+
+    fn anh(&self, id: &str) -> Option<Arc<AnhToc>> {
+        self.tho.get(id)?.1.clone()
+    }
+
+    fn goi(&self) -> Option<DsGoi<GoiToc>> {
+        Some(self.goi.clone())
+    }
+}

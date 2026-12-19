@@ -1,0 +1,48 @@
+[package]
+name = "xuong-app"
+version.workspace = true
+edition.workspace = true
+description = "Ứng dụng xưởng: nơi DUY NHẤT ghép các miền (dự án, lệnh, hoàn tác, tầng tính, lưu/mở)"
+
+# Bin TẠM tên `xuong-app`: crate cũ `xuong-xem` còn bin `xuong-xem` (hai bin trùng tên ghi đè nhau).
+# Đổi thành `xuong-xem` khi gỡ crate cũ — việc gỡ phải hỏi người dùng.
+[[bin]]
+name = "xuong-app"
+path = "src/main.rs"
+
+[dependencies]
+# feature serde: DuAn lưu thẳng `Quat` (glam/serde, dạng [x, y, z, w]) — khỏi đổi qua lại [f32; 4] trong lenh.rs.
+xuong-kieu = { workspace = true, features = ["serde"] }
+xuong-bang = { path = "../xuong-bang" }
+xuong-ve = { path = "../xuong-ve" }
+xuong-anh = { path = "../xuong-anh" }
+egui = "0.38.0"
+serde.workspace = true
+serde_json.workspace = true
+# Miền khác (GD-7.1, 7.3–7.6; KIEN_TRUC §1: xuong-app tầng 6 được phụ thuộc mọi crate). Chỉ crate nội bộ.
+xuong-nguon = { path = "../xuong-nguon" }   # GD-7.1: MayHinh (cài MayHinhNguoi) khi chạy `--nguon <tệp.npz>`
+xuong-da = { path = "../xuong-da" }         # GD-7.3: GanLbs / GanDqs / GanCor (cài GanDa)
+xuong-mat = { path = "../xuong-mat" }       # GD-7.4: bảng 52 núm ARKit
+xuong-dong = { path = "../xuong-dong" }     # GD-7.6: trait BoSinhDongTac, ThamSo
+xuong-dong-tac = { path = "../xuong-dong-tac" } # GD-7.6: 7 động tác đăng ký
+xuong-xuat = { path = "../xuong-xuat" }     # GD-7.6: BoXuat + bộ "glb"
+xuong-vrm = { path = "../xuong-vrm" }       # GD-7.6: bộ "vrm"
+xuong-xuat-web = { path = "../xuong-xuat-web" } # GD-9.1: bộ "web" cho `xuong xuat --dang web`
+xuong-phu = { path = "../xuong-phu" }       # GD-9.2: khung_rs.nguoi thêm xương phụ (`cau_hinh::them_mac_dinh`)
+xuong-glb = { path = "../xuong-glb" }
+xuong-vai = { path = "../xuong-vai" }
+xuong-va-cham = { path = "../xuong-va-cham" }
+xuong-toc = { path = "../xuong-toc" }
+xuong-mat-song = { path = "../xuong-mat-song" }
+xuong-npz.workspace = true                         # lông mi của nguồn (ghep/mat_mi_soi.rs)
+xuong-mat-hinh = { path = "../xuong-mat-hinh" }     # điểm gần nhất trên tam giác (ghep/mat_mi_soi.rs)
+# Mặt game 52 hình (`xuong_mat_khop::dung_mat_game`, ~10 s → luồng nền; chờ thì dùng 37 núm của ghep/mat_nguon.rs).
+xuong-mat-khop = { path = "../xuong-mat-khop" }
+
+[dev-dependencies]
+# Chỉ cho test tác giả GD-7.x: đọc lại GLB vừa xuất, kiểm VRM, đo xuyên áo (VAI-2.8).
+xuong-glb = { path = "../xuong-glb" }
+xuong-kiem-vrm = { path = "../xuong-kiem-vrm" }
+xuong-vai = { path = "../xuong-vai" }
+xuong-va-cham = { path = "../xuong-va-cham" }
+xuong-phu = { path = "../xuong-phu" }      # test tác giả xuất VRM người có xương phụ (dữ liệu giả có ghi luật)

@@ -1,0 +1,15 @@
+== da19 LoadPercentage100
+rc=101 da19
+== gd32 LoadPercentage84
+rc=0 gd32
+== vai19 LoadPercentage100
+rc=101 vai19
+== vai32 LoadPercentage100
+rc=101 vai32
+== vai27 LoadPercentage97
+rc=101 vai27
+== tre LoadPercentage93
+rc=0 tre
+== khoanh LoadPercentage99
+rc=0 khoanh
+XONG

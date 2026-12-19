@@ -1,44 +1,39 @@
+# Kho nay chi chua app 3Dfactory: ma, test, tai lieu, du lieu app doc luc chay.
 # thu muc dung, nhat ky, nhap
 /target/
 /target-*/
 /_log/
 /_thu/
 /xuong_ra/
+/.gstack/
 /scratch_run.log
-*.bak
-# tai ve cua ben thu ba va ban phat hanh (xet rieng)
-/ngoai/
-/phat_hanh/
-/Microsoft/
-# nhi phan
-*.exe
-*.pdb
-*.dll
-*.blend
-*.blend1
+/kiem/anh_moi/
 __pycache__/
 *.pyc
 .pytest_cache/
-# anh thu, du lieu nang, tai san (cho kiem ke giay phep roi moi quyet)
-/kiem/anh_moi/
-/vang/
-/0/
-/.gstack/
-/ke_hoach/bao_cao/giao_dien_sao_luu_*/
-*.png
-*.bmp
-*.jpg
-*.jpeg
-*.webp
-*.glb
-*.vrm
-*.npz
-*.npy
-*.bin
-*.pt
-*.out
-*.log
-*.gan
-*.f32
+*.exe
+*.pdb
+*.dll
 *.zip
 *.7z
+*.blend
+*.blend1
+# ban phat hanh: giu script dong goi, bo goi da dung
+/phat_hanh/ra/
+/phat_hanh/exe_truoc_dung_lai_*/
+/phat_hanh/*.lan1_loi_home
+/Microsoft/
+# do tai ve: chi giu toc da chuyen doi + dau mau + script toc
+/ngoai/*
+!/ngoai/_cong_cu_toc/
+!/ngoai/makehuman_toc/
+/ngoai/makehuman_toc/*
+!/ngoai/makehuman_toc/glb/
+!/ngoai/makehuman_toc/glb_khop_v2/
+!/ngoai/makehuman_toc/*.md
+!/ngoai/makehuman_toc/*.txt
+!/ngoai/makehuman_toc/*.toml
+!/ngoai/makehuman_toc/*.tsv
+!/ngoai/*.glb
+!/ngoai/*.GLB
+!/ngoai/*.md

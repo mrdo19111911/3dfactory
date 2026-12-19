@@ -1,0 +1,71 @@
+id	ten	nhom	thu_tu	dung	ghi_chu
+mh_long01	Dài thẳng	dai_thang	101	1	
+mh_culturalibre_hair_01	Dài thẳng đen mượt	dai_thang	102	1	
+mh_elvs_daisy_hair	Dài thẳng rẽ giữa	dai_thang	103	1	
+mh_elvs_lady_hippy_hair	Dài thẳng hippy	dai_thang	104	1	
+mh_cortu_straight_bangs	Dài thẳng có mái	dai_thang	105	1	
+mh_elvs_katherine_hair	Dài mái bằng ngang vai	dai_thang	106	1	
+mh_punkduck_alpha7_long2	Dài thẳng sợi mảnh	dai_thang	107	1	
+mh_punkduck_alpha7_long	Dài thẳng trùm đầu	dai_thang	108	1	
+mh_elvs_hazel_hair	Dài thẳng đuôi mảnh	dai_thang	109	1	
+mh_culturalibre_hair_18	Dài mái bằng nhiều lớp	dai_thang	110	1	
+mh_o4saken_long01	Dài layer rối	dai_thang	111	1	
+mh_elvs_ashley_may_hair	Dài sóng lệch vai	dai_song_xoan	201	1	
+mh_elvs_adrienne_hair	Dài sóng nhẹ	dai_song_xoan	202	1	
+mh_culturalibre_hair_17	Dài sóng nhiều lớp	dai_song_xoan	203	1	
+mh_elvs_island_princess_hair	Dài đen buông thưa	dai_song_xoan	204	1	
+mh_punkduck_alpha7_curly2	Xoăn dài	dai_song_xoan	205	1	
+mh_punkduck_alpha7_curly	Xoăn dài sợi	dai_song_xoan	206	1	
+mh_elvs_inverted_curly_bob	Xoăn ngang vai gợn	dai_song_xoan	207	1	
+mh_cortu_strawberry_cloud_hair	Xoăn bồng	dai_song_xoan	208	1	
+mh_o4saken_curly01	Xoăn dày	dai_song_xoan	209	1	
+mh_ponytail01	Đuôi ngựa	buoc_bim_bui	301	1	
+mh_elvs_50s_updo	Búi cao cổ điển	buoc_bim_bui	302	1	
+mh_rehmanpolanski_hair_bun_brown	Búi thấp	buoc_bim_bui	303	1	
+mh_braid01	Bím một bên	buoc_bim_bui	304	1	
+mh_elvs_french_braid_variation	Bím Pháp	buoc_bim_bui	305	1	
+mh_elvs_double_mh_braid	Hai bím	buoc_bim_bui	306	1	
+mh_elvs_lara_hair	Bím dài sau lưng	buoc_bim_bui	307	1	
+mh_elvs_unkempt_french_braid	Bím Pháp rối	buoc_bim_bui	308	1	
+mh_elvs_reverse_french_braid_bun	Búi bím to	buoc_bim_bui	309	1	
+mh_culturalibre_hair_13	Đuôi ngựa cao tém	buoc_bim_bui	310	1	
+mh_toigo_blunt_bob	Bob thẳng	ngang_vai_bob	401	1	
+mh_toigo_curled_under_bob	Bob cụp	ngang_vai_bob	402	1	
+mh_toigo_inverted_bob	Bob xéo	ngang_vai_bob	403	1	
+mh_toigo_blunt_bob_with_bangs	Bob thẳng có mái	ngang_vai_bob	404	1	
+mh_toigo_curled_under_bob_with_bangs	Bob cụp có mái	ngang_vai_bob	405	1	
+mh_toigo_inverted_bob_with_bangs	Bob xéo có mái	ngang_vai_bob	406	1	
+mh_elvs_short_daisy_hair	Bob dài rẽ giữa	ngang_vai_bob	407	1	
+mh_elvs_witchy_lil_bob	Bob mái bằng vàng	ngang_vai_bob	408	1	
+mh_o4saken_chinesebob01	Bob dài tối	ngang_vai_bob	409	1	
+mh_bob01	Bob tối xù	ngang_vai_bob	410	1	
+mh_bob02	Bob sọc	ngang_vai_bob	411	1	
+mh_littleright_bobcut_hair	Bob tròn đỏ	ngang_vai_bob	412	1	
+mh_short03	Ngắn pixie nữ	ngan	501	1	
+mh_short04	Ngắn bông tối	ngan	502	1	
+mh_short01	Ngắn nam gọn	toc_nam	601	1	
+mh_short02	Ngắn nam xù	toc_nam	602	1	
+mh_culturalibre_hair_02	Nam ngắn xù	toc_nam	603	1	
+mh_culturalibre_hair_05	Nam ngắn khối	toc_nam	604	1	
+mh_elvs_grump_hair	Nam chải ngược	toc_nam	605	1	
+mh_elvs_maxwell_hair	Nam gai đỏ	toc_nam	606	1	
+mh_elvs_keylth_hair	Nam nửa búi dài	toc_nam	607	1	
+mh_elvs_that_80s_babe_hair	Dài rối thập niên 80	toc_nam	608	1	
+mh_sonntag78_blond_with_headband	Vàng rối có băng đô	la_cach_dieu	701	1	
+mh_faydaen_hair_1	Vàng ngang vai thô	la_cach_dieu	702	1	
+mh_elvs_braided_rows	Cornrow hạt cườm	la_cach_dieu	703	1	
+mh_elvs_micky_afro	Hai búi tròn	la_cach_dieu	704	1	
+mh_afro01	Afro	la_cach_dieu	705	1	
+mh_cortu_shaggy_green_hair	Ngang vai rối xanh	la_cach_dieu	706	1	
+mh_cortu_short_messy_hair	Ngắn rối dải	la_cach_dieu	707	1	
+mh_sonntag78_junglebook_hair	Dài rối toon	la_cach_dieu	708	1	
+mh_culturalibre_hair_06	Ngắn lớp vảy hồng	la_cach_dieu	709	1	
+mh_learning_anime_hair	Bob anime hồng	la_cach_dieu	710	1	
+mh_elvs_braid_bun	Búi bím nón len	la_cach_dieu	711	1	
+mh_elvs_short_side_do	Bob đen xéo nặng	la_cach_dieu	712	1	
+mh_culturalibre_hair_14	Kiểu Superman	la_cach_dieu	713	1	
+mh_grinsegold_wig_bun_blonde_braids	Búi tóc giả	la_cach_dieu	714	1	
+mh_grinsegold_wig_bow_tie	Tóc giả nơ	la_cach_dieu	715	1	
+mh_culturalibre_hair_12	Hoạt hình xanh	la_cach_dieu	716	0	khoi hoat hinh xanh khong ra toc
+mh_culturalibre_hair_11	Kiểu Iroh	la_cach_dieu	717	0	khong phai toc dau: khoi trang rach nhu so
+mh_elvs_wavy_bob	Bob xù đen	la_cach_dieu	718	0	khoi den xu khong ra dang toc

@@ -1,0 +1,19 @@
+TẦNG: nhanh — 333 cổng nhanh, 48 cổng chậm (cổng chậm KHÔNG chạy; chạy bằng --tang day-du)
+
+== Dựng sẵn: 68 lệnh dựng, 26.8 s (tính vào trần), 1 lỗi, 2 cổng không dựng sẵn được, 3 lệnh bị loại ==
+LỖI DỰNG SẴN: cargo test -p xuong-hinh-sua --release --no-run --test sinh: mã thoát 101;     va_cham_chan |     va_cham_cong
+  không dựng sẵn được: LOI-3.5 (miền loi): cargo test --doc: doctest biên dịch lúc chạy, không dựng sẵn được; cargo doc: không có --no-run, biên dịch lúc chạy, không dựng sẵn được
+  không dựng sẵn được: XUAT-2.11 (miền xuat): lệnh/script tự gọi cargo, không suy được lệnh dựng
+  BỊ LOẠI (không chạy): cargo test --offline -p xuong-vrm --no-run --lib --test humanoid --test meta --test bieu_cam --test lo_xo --test nhin --test tu_the_t --test bo_vrm --test tu_the_t_phu --test tu_the_t_nguoi: chờ phép người dùng
+  BỊ LOẠI (không chạy): cargo test --offline --release -p xuong-vrm --no-run --test bo_vrm --test tu_the_t_nguoi: chờ phép người dùng
+  BỊ LOẠI (không chạy): cargo test --offline -p xuong-vrm --test vrm_4_xuong_nguoi nguoi_that_vrm_chi_4_xuong --no-run: chờ phép người dùng
+xuong-kiem dùng: target\release\xuong-kiem.exe [release] sửa lúc 2026-12-14 19:13:43
+  miền da: xong sau 74 s
+  miền dong: xong sau 64 s
+  miền gd: xong sau 84 s
+  miền kiem: xong sau 55 s
+  miền loi: xong sau 18 s
+  miền mat: xong sau 88 s
+  miền nguon: xong sau 44 s
+  miền toc: xong sau 25 s
+  miền vai: xong sau 26 s

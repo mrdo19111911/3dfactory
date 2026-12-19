@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+# Mọi thư mục trong crates/ là một crate (phải có Cargo.toml hợp lệ); crate mới tự vào workspace.
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+xuong-loi = { path = "crates/xuong-loi" }
+xuong-tien-trinh = { path = "crates/xuong-tien-trinh" }
+xuong-luong = { path = "crates/xuong-luong" }
+xuong-kieu = { path = "crates/xuong-kieu" }
+xuong-vang = { path = "crates/xuong-vang" }
+xuong-npz = { path = "crates/xuong-npz" }
+xuong-nguon = { path = "crates/xuong-nguon" }
+# Cùng bản với xuong-xem (0.34.3) để Cargo.lock chỉ giữ một glam.
+glam = "0.34.3"
+# Đọc/ghi .npz: chỉ deflate qua flate2; không zopfli/zlib-rs/aes… (default-features = false).
+zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2"] }
+# zip 9.9 không tự chọn backend cho flate2 → crate dùng zip phải khai thêm `flate2.workspace = true`
+# để bật backend thuần Rust miniz_oxide (không thì flate2 báo "No compression backend selected").
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

@@ -1,0 +1,24 @@
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+warning: function `tu_glb` is never used
+  --> crates\xuong-app\tests\glb_xuat_lai.rs:25:4
+   |
+25 | fn tu_glb(tep: &Path, ra: &str) -> UngDungXuong {
+   |    ^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `xuong-app` (test "glb_xuat_lai") generated 1 warning
+    Finished `thu` profile [optimized] target(s) in 2.20s
+     Running tests\glb_xuat_lai.rs (D:\single-person-v4\xuong\target\thu\build\xuong-app/c800f3879abfa297\out\glb_xuat_lai-c800f3879abfa297.exe)
+
+running 1 test
+test antonia_xuat_byte ... antonia_tran: D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\truoc\antonia_tran\Antonia.glb D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\truoc\antonia_tran\Antonia.vrm
+antonia_cong_so: D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\truoc\antonia_cong_so\Antonia.glb D:\single-person-v4\xuong\target\tmp\glb_xuat_lai\truoc\antonia_cong_so\Antonia.vrm
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.97s
+
+
+real	0m5.453s
+user	0m0.000s
+sys	0m0.030s

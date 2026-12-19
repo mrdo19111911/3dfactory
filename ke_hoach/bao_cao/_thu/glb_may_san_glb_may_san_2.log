@@ -1,0 +1,64 @@
+    Finished `thu` profile [optimized] target(s) in 0.41s
+     Running tests\glb_may_san.rs (target\thu\build\xuong-app/ec4dda2dfccabed8\out\glb_may_san-ec4dda2dfccabed8.exe)
+
+running 5 tests
+test dong_tac_voi_do_may ... KQ bo_cong_so di_bo @0: lệch đỉnh áo p50 0.000 p95 0.000 max 0.001 mm
+KQ bo_cong_so di_bo @0.37: lệch đỉnh áo p50 0.000 p95 0.000 max 0.001 mm
+KQ bo_cong_so di_bo @0.81: lệch đỉnh áo p50 0.000 p95 5.748 max 8.290 mm
+KQ bo_cong_so ngoi @0: lệch đỉnh áo p50 0.000 p95 0.001 max 0.001 mm
+KQ bo_cong_so ngoi @0.37: lệch đỉnh áo p50 0.033 p95 0.036 max 0.039 mm
+KQ bo_cong_so ngoi @0.81: lệch đỉnh áo p50 0.000 p95 0.000 max 0.001 mm
+KQ do_chien di_bo @0: lệch đỉnh áo p50 0.000 p95 0.000 max 0.001 mm
+KQ do_chien di_bo @0.37: lệch đỉnh áo p50 0.000 p95 0.000 max 0.000 mm
+KQ do_chien di_bo @0.81: lệch đỉnh áo p50 0.000 p95 5.912 max 8.217 mm
+KQ do_chien ngoi @0: lệch đỉnh áo p50 0.000 p95 0.000 max 0.001 mm
+KQ do_chien ngoi @0.37: lệch đỉnh áo p50 0.033 p95 0.035 max 0.038 mm
+KQ do_chien ngoi @0.81: lệch đỉnh áo p50 0.000 p95 0.000 max 0.001 mm
+ok
+test khong_nhan_than_la_hoac_cat ... KQ giả: nhận = false
+CĂN CỨNG [bo_cong_so]: co 0.0448, dời cả bộ (0.8, 0.0, -3.5) cm, khoá y (chạm sàn)
+CĂN CỨNG [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [bo_cong_so] mảnh 'Object_330|MI_Skirt_NPC002': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [bo_cong_so] mảnh 'Object_333|MI_Shoes_NPC002': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [bo_cong_so] mảnh 'Object_335|MI_UpperBody_NPC002': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [bo_cong_so] mảnh 'Object_336|MI_Gloves_NPC002': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [bo_cong_so] Object_329|MI_LowerBody_NPC002 (12852 đỉnh): dời (32.2, 0.0, -0.5) cm về bàn chân
+ĐẶT LẠI [bo_cong_so] ["Object_336|MI_Gloves_NPC002"]: dời (17.9, 110.9, 0.2) cm, trung vị |kc| 110.9 → 0.1 cm (nhận khi < 2 cm): NHẬN
+KHÔNG MẶC [bo_cong_so]: mảnh hỏng [("Object_336|MI_Gloves_NPC002", 6.902771)]
+KQ cắt đỉnh: nhận = false
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.8, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.8, 0.0, 10.2) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.8, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 28 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 27 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+MẶC NGHỈ CÓ DA [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': chuyển trọng số lỗi (da thân có 36030 đỉnh, lưới thân 35930) → da = None
+MẶC NGHỈ CÓ DA [bo_cong_so] mảnh 'Object_330|MI_Skirt_NPC002': chuyển trọng số lỗi (da thân có 36030 đỉnh, lưới thân 35930) → da = None
+MẶC NGHỈ CÓ DA [bo_cong_so] mảnh 'Object_333|MI_Shoes_NPC002': chuyển trọng số lỗi (da thân có 36030 đỉnh, lưới thân 35930) → da = None
+MẶC NGHỈ CÓ DA [bo_cong_so] mảnh 'Object_335|MI_UpperBody_NPC002': chuyển trọng số lỗi (da thân có 36030 đỉnh, lưới thân 35930) → da = None
+MẶC NGHỈ CÓ DA [bo_cong_so] mảnh 'Object_336|MI_Gloves_NPC002': chuyển trọng số lỗi (da thân có 36030 đỉnh, lưới thân 35930) → da = None
+KQ còn 40% tam giác: nhận = false
+KQ một tam giác ngược: nhận = false
+ok
+test mac_giong_trong_app ... KQ goc       bo_cong_so k 1.0000: 5 mảnh, lệch tối đa 0.0000 mm; mặc lần đầu app 297.4152ms / tệp 228.9731ms; nhật ký tệp XemBaoLoi { loi: [] }
+KQ goc       do_chien   k 1.0000: 12 mảnh, lệch tối đa 0.0000 mm; mặc lần đầu app 178.4549ms / tệp 88.2215ms; nhật ký tệp XemBaoLoi { loi: [] }
+KQ goc_toc   bo_cong_so k 1.0000: 5 mảnh, lệch tối đa 0.0000 mm; mặc lần đầu app 332.6478ms / tệp 260.2028ms; nhật ký tệp XemBaoLoi { loi: [] }
+KQ goc_toc   do_chien   k 1.0000: 12 mảnh, lệch tối đa 0.0000 mm; mặc lần đầu app 175.6683ms / tệp 78.2455ms; nhật ký tệp XemBaoLoi { loi: [] }
+KQ keo       bo_cong_so k 1.0304: 5 mảnh, lệch tối đa 0.0001 mm; mặc lần đầu app 321.6811ms / tệp 225.6113ms; nhật ký tệp XemBaoLoi { loi: [] }
+KQ keo       do_chien   k 1.0304: 12 mảnh, lệch tối đa 0.0001 mm; mặc lần đầu app 184.8095ms / tệp 98.8052ms; nhật ký tệp XemBaoLoi { loi: [] }
+KQ keo_toc   bo_cong_so k 1.0304: 5 mảnh, lệch tối đa 0.0001 mm; mặc lần đầu app 306.2137ms / tệp 239.8534ms; nhật ký tệp XemBaoLoi { loi: [] }
+KQ keo_toc   do_chien   k 1.0304: 12 mảnh, lệch tối đa 0.0001 mm; mặc lần đầu app 186.8396ms / tệp 102.3964ms; nhật ký tệp XemBaoLoi { loi: [] }
+ok
+test mac_roi_xuat_lai ... KQ bo_cong_so: Antonia 15 vật liệu 108384 tam giác; mở lại 15 vật liệu 108078 tam giác
+   khác: ("vai", 1312) / ("vai", 1006)
+KQ do_chien: Antonia 22 vật liệu 92301 tam giác; mở lại 22 vật liệu 92213 tam giác
+   khác: ("vai", 1787) / ("vai", 1699)
+ok
+test thoi_gian_nhan ... KQ nhận Antonia trong tệp 50832 đỉnh / 88396 tam giác: 22.093ms; k 1 t Vec3(0.0, 0.0, 0.0)
+KQ than_antonia lần đầu (gồm dựng thân Antonia gốc) 151.8706ms -> true; lần sau 200ns -> true
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.04s
+

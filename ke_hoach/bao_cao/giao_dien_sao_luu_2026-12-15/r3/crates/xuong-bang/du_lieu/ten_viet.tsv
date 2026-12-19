@@ -1,0 +1,847 @@
+# Tên tiếng Việt + nhóm (xuong_bang::ten_viet). Cột cách TAB. Dòng # = chú thích.
+# chinh <nhóm>            : nhóm CHÍNH theo thứ tự hiện (nhóm không có dòng chinh → "Nâng cao")
+# nhom <tiền tố> <nhóm>   : tên thanh bắt đầu bằng tiền tố → nhóm (tiền tố DÀI NHẤT thắng)
+# ten <khoá> <tên hiện>   : tên hiện của thanh/núm/clip/bộ đồ/kiểu tóc
+# tu <từ> <thay>          : thay nguyên từ cho tên "MR …" chưa có dòng ten
+chinh	Toàn thân
+chinh	Chiều dài & tỉ lệ
+chinh	Đầu & mặt
+chinh	Ngực
+chinh	Bụng, eo & lưng
+chinh	Hông & mông
+chinh	Tay & chân
+nhom	Athletic	Toàn thân
+nhom	Chubby	Toàn thân
+nhom	Thin	Toàn thân
+nhom	Petite	Toàn thân
+nhom	Old	Toàn thân
+nhom	Young	Toàn thân
+nhom	Neanderthal	Toàn thân
+nhom	Hourglass	Toàn thân
+nhom	Pear	Toàn thân
+nhom	MR 	Chiều dài & tỉ lệ
+nhom	MR mat 	Đầu & mặt
+nhom	MR chu vi	Vòng từng đoạn
+nhom	MR ngang	Bề ngang & độ dày thân
+nhom	MR day	Bề ngang & độ dày thân
+nhom	NM 	Nét mặt chi tiết
+nhom	Neck	Đầu & mặt
+nhom	Face	Đầu & mặt
+nhom	Eye	Đầu & mặt
+nhom	Nose	Đầu & mặt
+nhom	Lips	Đầu & mặt
+nhom	Mouth	Đầu & mặt
+nhom	Chin	Đầu & mặt
+nhom	Cheek	Đầu & mặt
+nhom	Ear	Đầu & mặt
+nhom	Head	Đầu & mặt
+nhom	Jaw	Đầu & mặt
+nhom	Forehead	Đầu & mặt
+nhom	Philtrum	Đầu & mặt
+nhom	Nostrils	Đầu & mặt
+nhom	Orbita	Đầu & mặt
+nhom	Supraorbital	Đầu & mặt
+nhom	Breast	Ngực
+nhom	Chest	Ngực
+nhom	Nipples	Ngực
+nhom	Aureola	Ngực
+nhom	PBM	Ngực
+nhom	Belly	Bụng, eo & lưng
+nhom	Waist	Bụng, eo & lưng
+nhom	Navel	Bụng, eo & lưng
+nhom	Rib	Bụng, eo & lưng
+nhom	Backbone	Bụng, eo & lưng
+nhom	Bladebone	Bụng, eo & lưng
+nhom	Hollow	Bụng, eo & lưng
+nhom	Front	Bụng, eo & lưng
+nhom	Hip	Hông & mông
+nhom	Glute	Hông & mông
+nhom	Pelvis	Hông & mông
+nhom	Intergluteal	Hông & mông
+nhom	Arms	Tay & chân
+nhom	Hands	Tay & chân
+nhom	Nails	Tay & chân
+nhom	Thigh	Tay & chân
+nhom	Calf	Tay & chân
+nhom	Foot	Tay & chân
+nhom	Shoulder	Tay & chân
+nhom	Genital	Vùng kín
+nhom	Labia	Vùng kín
+nhom	Mons	Vùng kín
+nhom	Hair	Khác
+nhom	Distort	Khác
+nhom	Skin	Khác
+# Tên hiện — thanh Antonia (709) sinh từ danh sách thật; núm ARKit; clip
+ten	Arms petite	Tay nhỏ nhắn
+ten	Athletic body only	Săn chắc (chỉ thân)
+ten	Athletic head only	Săn chắc (chỉ đầu)
+ten	Athletic	Săn chắc
+ten	Aureola big	Quầng vú to
+ten	Aureola	Quầng vú
+ten	Backbone define	Xương sống rõ nét
+ten	Belly flat	Bụng phẳng
+ten	Belly move down	Bụng dời xuống
+ten	Belly relax	Bụng thả lỏng
+ten	Belly thick lower	Bụng dày phần dưới
+ten	Belly thick	Bụng dày
+ten	Belly wide	Bụng rộng
+ten	Belly	Bụng
+ten	Bladebone define	Xương bả vai rõ nét
+ten	Breast big left	Ngực to trái
+ten	Breast big right	Ngực to phải
+ten	Breast big	Ngực to
+ten	Breast diameter left	Ngực đường kính trái
+ten	Breast diameter right	Ngực đường kính phải
+ten	Breast diameter	Ngực đường kính
+ten	Breast droop left	Ngực xệ trái
+ten	Breast droop right	Ngực xệ phải
+ten	Breast droop	Ngực xệ
+ten	Breast flat	Ngực phẳng
+ten	Breast hang adjust left	Ngực chỉnh độ xệ trái
+ten	Breast hang adjust right	Ngực chỉnh độ xệ phải
+ten	Breast hang adjust to bottom	Chỉnh ngực xệ xuống dưới
+ten	Breast hang adjust to top	Chỉnh ngực xệ lên trên
+ten	Breast hang forward	Ngực xệ ra trước
+ten	Breast implant	Ngực độn
+ten	Breast lower move up	Ngực dưới dời lên
+ten	Breast move down left	Ngực dời xuống trái
+ten	Breast move down right	Ngực dời xuống phải
+ten	Breast move down	Ngực dời xuống
+ten	Breast move to inside	Ngực dời vào trong
+ten	Breast move to outside	Ngực dời ra ngoài
+ten	Breast move up	Ngực dời lên
+ten	Breast small	Ngực nhỏ
+ten	Breast turn up	Ngực hếch lên
+ten	Breast upper move down	Ngực trên dời xuống
+ten	Calf full	Bắp chân đầy
+ten	Cheek bones 1	Xương gò má 1
+ten	Cheek bones 2	Xương gò má 2
+ten	Cheek bones gone	Hết gò má
+ten	Cheeks crease define	Nếp má rõ nét
+ten	Cheeks dimple	Má lúm
+ten	Cheeks upper define	Phần trên má rõ nét
+ten	Cheeks	Má
+ten	Chest small X 1	Lồng ngực nhỏ ngang 1
+ten	Chest small X 2	Lồng ngực nhỏ ngang 2
+ten	Chest small Y	Lồng ngực nhỏ dọc
+ten	Chest small Z	Lồng ngực nhỏ sâu
+ten	Chest trapeze	Lồng ngực hình thang
+ten	Chin back	Cằm lùi ra sau
+ten	Chin double	Cằm đôi
+ten	Chin short	Cằm ngắn
+ten	Chin wide	Cằm rộng
+ten	Chubby body only	Mũm mĩm (chỉ thân)
+ten	Chubby head only	Mũm mĩm (chỉ đầu)
+ten	Chubby	Mũm mĩm
+ten	Distort 1	Biến dạng 1
+ten	Distort 2	Biến dạng 2
+ten	Ear flappy	Tai cụp
+ten	Ear small	Tai nhỏ
+ten	Earlobe long	Dái tai dài
+ten	Eye axis tilt left	Trục mắt nghiêng trái
+ten	Eye axis tilt right	Trục mắt nghiêng phải
+ten	Eye height left	Mắt cao trái
+ten	Eye height right	Mắt cao phải
+ten	Eye height with eyebrow	Mắt cao kèm lông mày
+ten	Eye height	Mắt cao
+ten	Eye shape 1	Mắt dáng 1
+ten	Eye shape 2	Mắt dáng 2
+ten	Eye shape 3	Mắt dáng 3
+ten	Eye shape 4	Mắt dáng 4
+ten	Eyebrow curved	Lông mày cong
+ten	Eyebrows arc left	Lông mày cung trái
+ten	Eyebrows arc right	Lông mày cung phải
+ten	Eyebrows arc	Lông mày cung
+ten	Eyebrows big	Lông mày to
+ten	Eyebrows inner minor up left	Lông mày trong nhích lên trái
+ten	Eyebrows inner minor up right	Lông mày trong nhích lên phải
+ten	Eyebrows inner minor up	Lông mày trong nhích lên
+ten	Eyebrows inner up left	Lông mày trong nhướn lên trái
+ten	Eyebrows inner up right	Lông mày trong nhướn lên phải
+ten	Eyebrows inner up	Lông mày trong nhướn lên
+ten	Eyebrows outer minor up left	Lông mày ngoài nhích lên trái
+ten	Eyebrows outer minor up right	Lông mày ngoài nhích lên phải
+ten	Eyebrows outer minor up	Lông mày ngoài nhích lên
+ten	Eyebrows outer up left	Lông mày ngoài nhướn lên trái
+ten	Eyebrows outer up right	Lông mày ngoài nhướn lên phải
+ten	Eyebrows outer up	Lông mày ngoài nhướn lên
+ten	Eyebrows strong	Lông mày đậm
+ten	Eyebrows up left	Lông mày lên trái
+ten	Eyebrows up right	Lông mày lên phải
+ten	Eyebrows up	Lông mày lên
+ten	Eyelids asian	Mí mắt kiểu Á
+ten	Eyelids lower define	Mí mắt dưới rõ nét
+ten	Eyelids lower size	Cỡ mí dưới
+ten	Eyelids upper size	Cỡ mí trên
+ten	Eyes almond	Mắt hạnh nhân
+ten	Eyes baggy	Mắt bọng
+ten	Eyes big	Mắt to
+ten	Eyes depth	Độ sâu mắt
+ten	Eyes hooded	Mắt mí trùm
+ten	Eyes inner up	Đầu mắt nhướn lên
+ten	Eyes lower down	Mắt hạ thấp
+ten	Eyes move outside	Mắt dời ra ngoài
+ten	Eyes outer back	Đuôi mắt lùi ra sau
+ten	Eyes outer up	Đuôi mắt nhướn lên
+ten	Eyes round	Mắt tròn
+ten	Eyes slanted to inner	Mắt xếch vào trong
+ten	Eyes slanted to outer	Mắt xếch ra ngoài
+ten	Face cruel	Mặt dữ
+ten	Face flat	Mặt phẳng
+ten	Face long	Mặt dài
+ten	Face mouse	Mặt nhọn như chuột
+ten	Face old	Mặt già
+ten	Face oval	Mặt trái xoan
+ten	Face relax	Mặt thả lỏng
+ten	Face short	Mặt ngắn
+ten	Face thin	Mặt thon
+ten	Face wide	Mặt rộng
+ten	Face young	Mặt trẻ
+ten	Foot petite	Bàn chân nhỏ nhắn
+ten	Forehead back	Trán lùi ra sau
+ten	Forehead round	Trán tròn
+ten	Front convex	Bụng phẳng lồi
+ten	Genital crease higher	Nếp vùng kín cao hơn
+ten	Genital crease narrow	Nếp vùng kín hẹp
+ten	Genital gone	Bỏ vùng kín
+ten	Glute crease	Nếp mông
+ten	Glute dimple	Lúm mông
+ten	Glute hanging	Mông xệ
+ten	Glute move down	Mông dời xuống
+ten	Glute move to inner	Mông dời vào trong
+ten	Glute scale X	Mông bề ngang
+ten	Glute scale Y	Mông chiều cao
+ten	Glute scale Z	Mông độ dày
+ten	Glute shape 1	Mông dáng 1
+ten	Glute shape 2	Mông dáng 2
+ten	Glute tighter	Mông săn hơn
+ten	Glute trapeze	Mông hình thang
+ten	Hair for Fenrissas Anna	Tóc mẫu Anna (Fenrissa)
+ten	Hands petite	Bàn tay nhỏ nhắn
+ten	Head big	Đầu to
+ten	Head cone	Đầu nón
+ten	Head pear	Đầu quả lê
+ten	Head round	Đầu tròn
+ten	Hip line down	Đường hông hạ xuống
+ten	Hip line up	Đường hông nâng lên
+ten	Hip move up	Hông dời lên
+ten	Hip narrow	Hông hẹp
+ten	Hip wide	Hông rộng
+ten	Hollow back	Lưng võng
+ten	Hourglass	Dáng đồng hồ cát
+ten	Intergluteal cleft gone	Bỏ rãnh mông
+ten	Intergluteal cleft higher	Rãnh mông cao hơn
+ten	Jaw wide lower	Hàm dưới rộng
+ten	Jaws to front	Hàm đưa ra trước
+ten	Labia-detailled	Môi lớn chi tiết
+ten	Lips border relax	Viền môi thả lỏng
+ten	Lips bubble bottom	Môi phồng dưới
+ten	Lips bubble top	Môi phồng trên
+ten	Lips close	Môi khép
+ten	Lips curves bottom	Môi độ cong dưới
+ten	Lips curves top	Môi độ cong trên
+ten	Lips full bottom	Môi dưới dày
+ten	Lips full top	Môi trên dày
+ten	Lips relax bottom	Môi thả lỏng dưới
+ten	Lips relax top	Môi thả lỏng trên
+ten	Lips shape 1	Môi dáng 1
+ten	Lips shape 2	Môi dáng 2
+ten	Lips shape 3	Môi dáng 3
+ten	Lips shape 4	Môi dáng 4
+ten	Lips shape 5	Môi dáng 5
+ten	Lips shape 6	Môi dáng 6
+ten	Lips shape 7	Môi dáng 7
+ten	Lips small Y bottom	Môi nhỏ dọc dưới
+ten	Lips small Y top	Môi nhỏ dọc trên
+ten	Lips small Y	Môi nhỏ dọc
+ten	Lips split bottom	Môi chia dưới
+ten	Lips to front bottom	Môi dưới chìa ra trước
+ten	Lips to front top	Môi trên chìa ra trước
+ten	Mons pubis	Gò mu
+ten	Mouth arc	Miệng cong
+ten	Mouth big X	Miệng to ngang
+ten	Mouth big Y	Miệng to dọc
+ten	Mouth big	Miệng to
+ten	Mouth corner back	Khoé miệng lùi ra sau
+ten	Mouth corner define	Khoé miệng rõ nét
+ten	Mouth corner up	Khoé miệng nhếch lên
+ten	Mouth corner wide	Khoé miệng rộng
+ten	Mouth move down	Miệng dời xuống
+ten	Mouth move up	Miệng dời lên
+ten	Nails long	Móng tay dài
+ten	Navel big	Rốn to
+ten	Navel gone	Bỏ rốn
+ten	Navel hor	Rốn ngang
+ten	Navel move down	Rốn dời xuống
+ten	Navel protrusion	Rốn lồi
+ten	Navel vert	Rốn dọc
+ten	Neanderthal body only	Người cổ đại (chỉ thân)
+ten	Neanderthal head only	Người cổ đại (chỉ đầu)
+ten	Neanderthal	Người cổ đại
+ten	Neck relax	Cổ thả lỏng
+ten	Neck scale X	Cổ bề ngang
+ten	Neck scale Y	Cổ dài
+ten	Neck scale Z	Cổ dày
+ten	Nipples big	Đầu ngực to
+ten	Nipples gone	Bỏ đầu ngực
+ten	Nipples	Đầu ngực
+ten	Nose ala relax	Cánh mũi thả lỏng
+ten	Nose even bigger	Mũi to hơn nữa
+ten	Nose flat	Mũi phẳng
+ten	Nose move up	Mũi dời lên
+ten	Nose relax	Mũi thả lỏng
+ten	Nose ridge deep	Sống mũi sâu
+ten	Nose ridge narrow	Sống mũi hẹp
+ten	Nose ridge round	Sống mũi tròn
+ten	Nose round	Mũi tròn
+ten	Nose small	Mũi nhỏ
+ten	Nose tip up	Chóp mũi hếch
+ten	Nose wide center	Mũi rộng ở giữa
+ten	Nose wide	Mũi rộng
+ten	Nostrils flat	Lỗ mũi phẳng
+ten	Nostrils low	Lỗ mũi thấp
+ten	Nostrils turn up	Lỗ mũi hếch lên
+ten	Nostrils wide	Lỗ mũi rộng
+ten	Old body only	Già hơn (chỉ thân)
+ten	Old head only	Già hơn (chỉ đầu)
+ten	Old	Già hơn
+ten	Orbita deep	Hốc mắt sâu
+ten	PBM-breasts-classic	Ngực kiểu cổ điển (PBM)
+ten	PBM-nipples-classic	Đầu ngực kiểu cổ điển (PBM)
+ten	Pear	Dáng quả lê
+ten	Pelvis define	Khung chậu rõ nét
+ten	Petite body only	Nhỏ nhắn (chỉ thân)
+ten	Petite head only	Nhỏ nhắn (chỉ đầu)
+ten	Petite	Nhỏ nhắn
+ten	Philtrum gone	Bỏ rãnh nhân trung
+ten	Philtrum narrow	Rãnh nhân trung hẹp
+ten	Philtrum	Rãnh nhân trung
+ten	Ribcage define	Khung xương sườn rõ nét
+ten	Ribs define	Xương sườn rõ nét
+ten	Shoulder small	Vai nhỏ
+ten	Skin relax	Da chùng
+ten	Supraorbital define	Gờ trên hốc mắt rõ nét
+ten	Thigh full	Đùi đầy
+ten	Thigh inner contour	Đường viền đùi trong
+ten	Thigh wide	Đùi rộng
+ten	Thin body only	Gầy (chỉ thân)
+ten	Thin head only	Gầy (chỉ đầu)
+ten	Thin	Gầy
+ten	Waist move down	Eo dời xuống
+ten	Waist narrow	Eo hẹp
+ten	Waist wasp	Eo ong
+ten	Young body only	Trẻ hơn (chỉ thân)
+ten	Young head only	Trẻ hơn (chỉ đầu)
+ten	Young	Trẻ hơn
+ten	MR dai canh tay L	Dài cánh tay trái
+ten	MR dai canh tay R	Dài cánh tay phải
+ten	MR dai cang tay L	Dài cẳng tay trái
+ten	MR dai cang tay R	Dài cẳng tay phải
+ten	MR dai ban tay L	Dài bàn tay trái
+ten	MR dai ban tay R	Dài bàn tay phải
+ten	MR dai dui L	Dài đùi trái
+ten	MR dai dui R	Dài đùi phải
+ten	MR dai cang chan L	Dài cẳng chân trái
+ten	MR dai cang chan R	Dài cẳng chân phải
+ten	MR dai ban chan L	Dài bàn chân trái
+ten	MR dai ban chan R	Dài bàn chân phải
+ten	MR cao mat ca L	Cao mắt cá trái
+ten	MR cao mat ca R	Cao mắt cá phải
+ten	MR dai than duoi	Dài thân dưới
+ten	MR dai than tren	Dài thân trên
+ten	MR dai co	Dài cổ
+ten	MR cao dau	Cao dau
+ten	MR rong vai	Rộng vai
+ten	MR rong hong	Rộng hong
+ten	MR chu vi canh tay tren 1/5 L	Vòng cánh tay trên 1/5 trái
+ten	MR chu vi canh tay tren 2/5 L	Vòng cánh tay trên 2/5 trái
+ten	MR chu vi canh tay tren 3/5 L	Vòng cánh tay trên 3/5 trái
+ten	MR chu vi canh tay tren 4/5 L	Vòng cánh tay trên 4/5 trái
+ten	MR chu vi canh tay tren 5/5 L	Vòng cánh tay trên 5/5 trái
+ten	MR chu vi cang tay 1/5 L	Vòng cẳng tay 1/5 trái
+ten	MR chu vi cang tay 2/5 L	Vòng cẳng tay 2/5 trái
+ten	MR chu vi cang tay 3/5 L	Vòng cẳng tay 3/5 trái
+ten	MR chu vi cang tay 4/5 L	Vòng cẳng tay 4/5 trái
+ten	MR chu vi cang tay 5/5 L	Vòng cẳng tay 5/5 trái
+ten	MR chu vi dui 1/5 L	Vòng đùi 1/5 trái
+ten	MR chu vi dui 2/5 L	Vòng đùi 2/5 trái
+ten	MR chu vi dui 3/5 L	Vòng đùi 3/5 trái
+ten	MR chu vi dui 4/5 L	Vòng đùi 4/5 trái
+ten	MR chu vi dui 5/5 L	Vòng đùi 5/5 trái
+ten	MR chu vi cang chan 1/5 L	Vòng cẳng chân 1/5 trái
+ten	MR chu vi cang chan 2/5 L	Vòng cẳng chân 2/5 trái
+ten	MR chu vi cang chan 3/5 L	Vòng cẳng chân 3/5 trái
+ten	MR chu vi cang chan 4/5 L	Vòng cẳng chân 4/5 trái
+ten	MR chu vi cang chan 5/5 L	Vòng cẳng chân 5/5 trái
+ten	MR chu vi canh tay tren 1/5 R	Vòng cánh tay trên 1/5 phải
+ten	MR chu vi canh tay tren 2/5 R	Vòng cánh tay trên 2/5 phải
+ten	MR chu vi canh tay tren 3/5 R	Vòng cánh tay trên 3/5 phải
+ten	MR chu vi canh tay tren 4/5 R	Vòng cánh tay trên 4/5 phải
+ten	MR chu vi canh tay tren 5/5 R	Vòng cánh tay trên 5/5 phải
+ten	MR chu vi cang tay 1/5 R	Vòng cẳng tay 1/5 phải
+ten	MR chu vi cang tay 2/5 R	Vòng cẳng tay 2/5 phải
+ten	MR chu vi cang tay 3/5 R	Vòng cẳng tay 3/5 phải
+ten	MR chu vi cang tay 4/5 R	Vòng cẳng tay 4/5 phải
+ten	MR chu vi cang tay 5/5 R	Vòng cẳng tay 5/5 phải
+ten	MR chu vi dui 1/5 R	Vòng đùi 1/5 phải
+ten	MR chu vi dui 2/5 R	Vòng đùi 2/5 phải
+ten	MR chu vi dui 3/5 R	Vòng đùi 3/5 phải
+ten	MR chu vi dui 4/5 R	Vòng đùi 4/5 phải
+ten	MR chu vi dui 5/5 R	Vòng đùi 5/5 phải
+ten	MR chu vi cang chan 1/5 R	Vòng cẳng chân 1/5 phải
+ten	MR chu vi cang chan 2/5 R	Vòng cẳng chân 2/5 phải
+ten	MR chu vi cang chan 3/5 R	Vòng cẳng chân 3/5 phải
+ten	MR chu vi cang chan 4/5 R	Vòng cẳng chân 4/5 phải
+ten	MR chu vi cang chan 5/5 R	Vòng cẳng chân 5/5 phải
+ten	MR ngang than duoi 1/5	Ngang thân dưới 1/5
+ten	MR ngang than duoi 2/5	Ngang thân dưới 2/5
+ten	MR ngang than duoi 3/5	Ngang thân dưới 3/5
+ten	MR ngang than duoi 4/5	Ngang thân dưới 4/5
+ten	MR ngang than duoi 5/5	Ngang thân dưới 5/5
+ten	MR day truoc than duoi 1/5	Dày trước thân dưới 1/5
+ten	MR day truoc than duoi 2/5	Dày trước thân dưới 2/5
+ten	MR day truoc than duoi 3/5	Dày trước thân dưới 3/5
+ten	MR day truoc than duoi 4/5	Dày trước thân dưới 4/5
+ten	MR day truoc than duoi 5/5	Dày trước thân dưới 5/5
+ten	MR day sau than duoi 1/5	Dày sâu thân dưới 1/5
+ten	MR day sau than duoi 2/5	Dày sâu thân dưới 2/5
+ten	MR day sau than duoi 3/5	Dày sâu thân dưới 3/5
+ten	MR day sau than duoi 4/5	Dày sâu thân dưới 4/5
+ten	MR day sau than duoi 5/5	Dày sâu thân dưới 5/5
+ten	MR ngang than tren 1/5	Ngang thân trên 1/5
+ten	MR ngang than tren 2/5	Ngang thân trên 2/5
+ten	MR ngang than tren 3/5	Ngang thân trên 3/5
+ten	MR ngang than tren 4/5	Ngang thân trên 4/5
+ten	MR ngang than tren 5/5	Ngang thân trên 5/5
+ten	MR day truoc than tren 1/5	Dày trước thân trên 1/5
+ten	MR day truoc than tren 2/5	Dày trước thân trên 2/5
+ten	MR day truoc than tren 3/5	Dày trước thân trên 3/5
+ten	MR day truoc than tren 4/5	Dày trước thân trên 4/5
+ten	MR day truoc than tren 5/5	Dày trước thân trên 5/5
+ten	MR day sau than tren 1/5	Dày sâu thân trên 1/5
+ten	MR day sau than tren 2/5	Dày sâu thân trên 2/5
+ten	MR day sau than tren 3/5	Dày sâu thân trên 3/5
+ten	MR day sau than tren 4/5	Dày sâu thân trên 4/5
+ten	MR day sau than tren 5/5	Dày sâu thân trên 5/5
+ten	MR chu vi co 1/3	Vòng cổ 1/3
+ten	MR chu vi co 2/3	Vòng cổ 2/3
+ten	MR chu vi co 3/3	Vòng cổ 3/3
+ten	MR mat mui dai	Mũi dài
+ten	MR mat mui rong	Mũi rộng (tinh chỉnh)
+ten	MR mat mui nho	Mũi nhỏ (tinh chỉnh)
+ten	MR mat song mui	Sống mũi cao
+ten	MR mat mui cao	Mũi cao
+ten	MR mat ham rong	Hàm rộng
+ten	MR mat goc ham	Góc hàm
+ten	MR mat cam dai	Cằm dài
+ten	MR mat duoi ham	Dưới hàm
+ten	MR mat cam nho	Cằm nhỏ
+ten	MR mat cam rong	Cằm rộng (tinh chỉnh)
+ten	MR mat go ma nho	Gò má nhỏ
+ten	MR mat go ma rong	Gò má rộng
+ten	MR mat ma phung	Má phúng phính
+ten	MR mat tran nho	Trán nhỏ
+ten	MR mat tran cao	Trán cao
+ten	MR mat mat co	Cỡ mắt
+ten	MR mat mat ngang	Mắt rộng ngang
+ten	MR mat mat doc	Mắt cao dọc
+ten	MR mat mat cach	Khoảng cách hai mắt
+ten	MR mat mat cao	Vị trí mắt cao
+ten	MR mat mat xech	Mắt xếch
+ten	MR mat moi rong	Môi rộng
+ten	MR mat moi tren day	Môi trên dày (tinh chỉnh)
+ten	MR mat moi duoi day	Môi dưới dày (tinh chỉnh)
+ten	MR mat moi nho	Môi nhỏ
+ten	MR mat tai to	Tai to
+ten	MR mat tai venh	Tai vểnh
+ten	MR mat so rong	Sọ rộng
+ten	MR mat so dai	Sọ dài
+ten	MR mat so cao	Sọ cao
+ten	NM khoi cam giua duoi truoc ngang	Khối cằm giữa dưới trước · ngang
+ten	NM khoi cam giua duoi truoc doc	Khối cằm giữa dưới trước · dọc
+ten	NM khoi cam giua duoi truoc sau	Khối cằm giữa dưới trước · sâu
+ten	NM khoi gay giua ngang	Khối gáy giữa · ngang
+ten	NM khoi gay giua doc	Khối gáy giữa · dọc
+ten	NM khoi gay giua sau	Khối gáy giữa · sâu
+ten	NM khoi mui giua tren truoc ngang	Khối mũi giữa trên trước · ngang
+ten	NM khoi mui giua tren truoc doc	Khối mũi giữa trên trước · dọc
+ten	NM khoi mui giua tren truoc sau	Khối mũi giữa trên trước · sâu
+ten	NM khoi so giua tren 1 ngang	Khối sọ giữa trên 1 · ngang
+ten	NM khoi so giua tren 1 doc	Khối sọ giữa trên 1 · dọc
+ten	NM khoi so giua tren 1 sau	Khối sọ giữa trên 1 · sâu
+ten	NM khoi so giua tren 2 ngang	Khối sọ giữa trên 2 · ngang
+ten	NM khoi so giua tren 2 doc	Khối sọ giữa trên 2 · dọc
+ten	NM khoi so giua tren 2 sau	Khối sọ giữa trên 2 · sâu
+ten	NM khoi so hau 1 ngang	Khối sọ sau gáy 1 · ngang
+ten	NM khoi so hau 1 doc	Khối sọ sau gáy 1 · dọc
+ten	NM khoi so hau 1 sau	Khối sọ sau gáy 1 · sâu
+ten	NM khoi so hau 1 lech ngang	Khối sọ sau gáy 1 lệch · ngang
+ten	NM khoi so hau 1 lech doc	Khối sọ sau gáy 1 lệch · dọc
+ten	NM khoi so hau 1 lech sau	Khối sọ sau gáy 1 lệch · sâu
+ten	NM khoi so hau 2 ngang	Khối sọ sau gáy 2 · ngang
+ten	NM khoi so hau 2 doc	Khối sọ sau gáy 2 · dọc
+ten	NM khoi so hau 2 sau	Khối sọ sau gáy 2 · sâu
+ten	NM khoi so hau 2 lech ngang	Khối sọ sau gáy 2 lệch · ngang
+ten	NM khoi so hau 2 lech doc	Khối sọ sau gáy 2 lệch · dọc
+ten	NM khoi so hau 2 lech sau	Khối sọ sau gáy 2 lệch · sâu
+ten	NM khoi tai trong truoc ngang	Khối tai trong trước · ngang
+ten	NM khoi tai trong truoc doc	Khối tai trong trước · dọc
+ten	NM khoi tai trong truoc sau	Khối tai trong trước · sâu
+ten	NM khoi tai trong truoc lech ngang	Khối tai trong trước lệch · ngang
+ten	NM khoi tai trong truoc lech doc	Khối tai trong trước lệch · dọc
+ten	NM khoi tai trong truoc lech sau	Khối tai trong trước lệch · sâu
+ten	NM khoi tran giua tren ngang	Khối trán giữa trên · ngang
+ten	NM khoi tran giua tren doc	Khối trán giữa trên · dọc
+ten	NM khoi tran giua tren sau	Khối trán giữa trên · sâu
+ten	NM cam duoi ngoai ngang	Cằm dưới ngoài · ngang
+ten	NM cam duoi ngoai doc	Cằm dưới ngoài · dọc
+ten	NM cam duoi ngoai sau	Cằm dưới ngoài · sâu
+ten	NM cam duoi ngoai lech ngang	Cằm dưới ngoài lệch · ngang
+ten	NM cam duoi ngoai lech doc	Cằm dưới ngoài lệch · dọc
+ten	NM cam duoi ngoai lech sau	Cằm dưới ngoài lệch · sâu
+ten	NM cam duoi trong ngang	Cằm dưới trong · ngang
+ten	NM cam duoi trong doc	Cằm dưới trong · dọc
+ten	NM cam duoi trong sau	Cằm dưới trong · sâu
+ten	NM cam duoi trong lech ngang	Cằm dưới trong lệch · ngang
+ten	NM cam duoi trong lech doc	Cằm dưới trong lệch · dọc
+ten	NM cam duoi trong lech sau	Cằm dưới trong lệch · sâu
+ten	NM cam giua duoi truoc ngang	Cằm giữa dưới trước · ngang
+ten	NM cam giua duoi truoc doc	Cằm giữa dưới trước · dọc
+ten	NM cam giua duoi truoc sau	Cằm giữa dưới trước · sâu
+ten	NM cam giua truoc ngang	Cằm giữa trước · ngang
+ten	NM cam giua truoc doc	Cằm giữa trước · dọc
+ten	NM cam giua truoc sau	Cằm giữa trước · sâu
+ten	NM cam truoc ngang	Cằm trước · ngang
+ten	NM cam truoc doc	Cằm trước · dọc
+ten	NM cam truoc sau	Cằm trước · sâu
+ten	NM cam truoc lech ngang	Cằm trước lệch · ngang
+ten	NM cam truoc lech doc	Cằm trước lệch · dọc
+ten	NM cam truoc lech sau	Cằm trước lệch · sâu
+ten	NM co giua truoc ngang	Cổ giữa trước · ngang
+ten	NM co giua truoc doc	Cổ giữa trước · dọc
+ten	NM co giua truoc sau	Cổ giữa trước · sâu
+ten	NM co tren ngoai ngang	Cổ trên ngoài · ngang
+ten	NM co tren ngoai doc	Cổ trên ngoài · dọc
+ten	NM co tren ngoai sau	Cổ trên ngoài · sâu
+ten	NM co tren ngoai lech ngang	Cổ trên ngoài lệch · ngang
+ten	NM co tren ngoai lech doc	Cổ trên ngoài lệch · dọc
+ten	NM co tren ngoai lech sau	Cổ trên ngoài lệch · sâu
+ten	NM co tren truoc ngang	Cổ trên trước · ngang
+ten	NM co tren truoc doc	Cổ trên trước · dọc
+ten	NM co tren truoc sau	Cổ trên trước · sâu
+ten	NM co tren truoc lech ngang	Cổ trên trước lệch · ngang
+ten	NM co tren truoc lech doc	Cổ trên trước lệch · dọc
+ten	NM co tren truoc lech sau	Cổ trên trước lệch · sâu
+ten	NM gay ngang	Gáy · ngang
+ten	NM gay doc	Gáy · dọc
+ten	NM gay sau	Gáy · sâu
+ten	NM gay lech ngang	Gáy lệch · ngang
+ten	NM gay lech doc	Gáy lệch · dọc
+ten	NM gay lech sau	Gáy lệch · sâu
+ten	NM gay giua ngang	Gáy giữa · ngang
+ten	NM gay giua doc	Gáy giữa · dọc
+ten	NM gay giua sau	Gáy giữa · sâu
+ten	NM ham duoi ngoai ngang	Hàm dưới ngoài · ngang
+ten	NM ham duoi ngoai doc	Hàm dưới ngoài · dọc
+ten	NM ham duoi ngoai sau	Hàm dưới ngoài · sâu
+ten	NM ham duoi ngoai lech ngang	Hàm dưới ngoài lệch · ngang
+ten	NM ham duoi ngoai lech doc	Hàm dưới ngoài lệch · dọc
+ten	NM ham duoi ngoai lech sau	Hàm dưới ngoài lệch · sâu
+ten	NM ham tren ngoai ngang	Hàm trên ngoài · ngang
+ten	NM ham tren ngoai doc	Hàm trên ngoài · dọc
+ten	NM ham tren ngoai sau	Hàm trên ngoài · sâu
+ten	NM ham tren ngoai lech ngang	Hàm trên ngoài lệch · ngang
+ten	NM ham tren ngoai lech doc	Hàm trên ngoài lệch · dọc
+ten	NM ham tren ngoai lech sau	Hàm trên ngoài lệch · sâu
+ten	NM ma ngang	Má · ngang
+ten	NM ma doc	Má · dọc
+ten	NM ma sau	Má · sâu
+ten	NM ma lech ngang	Má lệch · ngang
+ten	NM ma lech doc	Má lệch · dọc
+ten	NM ma lech sau	Má lệch · sâu
+ten	NM ma duoi ngang	Má dưới · ngang
+ten	NM ma duoi doc	Má dưới · dọc
+ten	NM ma duoi sau	Má dưới · sâu
+ten	NM ma duoi lech ngang	Má dưới lệch · ngang
+ten	NM ma duoi lech doc	Má dưới lệch · dọc
+ten	NM ma duoi lech sau	Má dưới lệch · sâu
+ten	NM ma ngoai ngang	Má ngoài · ngang
+ten	NM ma ngoai doc	Má ngoài · dọc
+ten	NM ma ngoai sau	Má ngoài · sâu
+ten	NM ma ngoai lech ngang	Má ngoài lệch · ngang
+ten	NM ma ngoai lech doc	Má ngoài lệch · dọc
+ten	NM ma ngoai lech sau	Má ngoài lệch · sâu
+ten	NM ma truoc ngang	Má trước · ngang
+ten	NM ma truoc doc	Má trước · dọc
+ten	NM ma truoc sau	Má trước · sâu
+ten	NM ma truoc lech ngang	Má trước lệch · ngang
+ten	NM ma truoc lech doc	Má trước lệch · dọc
+ten	NM ma truoc lech sau	Má trước lệch · sâu
+ten	NM mat duoi ngang	Mắt dưới · ngang
+ten	NM mat duoi doc	Mắt dưới · dọc
+ten	NM mat duoi sau	Mắt dưới · sâu
+ten	NM mat duoi lech ngang	Mắt dưới lệch · ngang
+ten	NM mat duoi lech doc	Mắt dưới lệch · dọc
+ten	NM mat duoi lech sau	Mắt dưới lệch · sâu
+ten	NM mat duoi ngoai ngang	Mắt dưới ngoài · ngang
+ten	NM mat duoi ngoai doc	Mắt dưới ngoài · dọc
+ten	NM mat duoi ngoai sau	Mắt dưới ngoài · sâu
+ten	NM mat duoi ngoai lech ngang	Mắt dưới ngoài lệch · ngang
+ten	NM mat duoi ngoai lech doc	Mắt dưới ngoài lệch · dọc
+ten	NM mat duoi ngoai lech sau	Mắt dưới ngoài lệch · sâu
+ten	NM mat duoi trong ngang	Mắt dưới trong · ngang
+ten	NM mat duoi trong doc	Mắt dưới trong · dọc
+ten	NM mat duoi trong sau	Mắt dưới trong · sâu
+ten	NM mat duoi trong lech ngang	Mắt dưới trong lệch · ngang
+ten	NM mat duoi trong lech doc	Mắt dưới trong lệch · dọc
+ten	NM mat duoi trong lech sau	Mắt dưới trong lệch · sâu
+ten	NM mat tren trong ngang	Mắt trên trong · ngang
+ten	NM mat tren trong doc	Mắt trên trong · dọc
+ten	NM mat tren trong sau	Mắt trên trong · sâu
+ten	NM mat tren trong lech ngang	Mắt trên trong lệch · ngang
+ten	NM mat tren trong lech doc	Mắt trên trong lệch · dọc
+ten	NM mat tren trong lech sau	Mắt trên trong lệch · sâu
+ten	NM may ngoai ngang	Lông mày ngoài · ngang
+ten	NM may ngoai doc	Lông mày ngoài · dọc
+ten	NM may ngoai sau	Lông mày ngoài · sâu
+ten	NM may ngoai lech ngang	Lông mày ngoài lệch · ngang
+ten	NM may ngoai lech doc	Lông mày ngoài lệch · dọc
+ten	NM may ngoai lech sau	Lông mày ngoài lệch · sâu
+ten	NM may ngoai hau ngang	Lông mày ngoài sau gáy · ngang
+ten	NM may ngoai hau doc	Lông mày ngoài sau gáy · dọc
+ten	NM may ngoai hau sau	Lông mày ngoài sau gáy · sâu
+ten	NM may ngoai hau lech ngang	Lông mày ngoài sau gáy lệch · ngang
+ten	NM may ngoai hau lech doc	Lông mày ngoài sau gáy lệch · dọc
+ten	NM may ngoai hau lech sau	Lông mày ngoài sau gáy lệch · sâu
+ten	NM may trong truoc ngang	Lông mày trong trước · ngang
+ten	NM may trong truoc doc	Lông mày trong trước · dọc
+ten	NM may trong truoc sau	Lông mày trong trước · sâu
+ten	NM may trong truoc lech ngang	Lông mày trong trước lệch · ngang
+ten	NM may trong truoc lech doc	Lông mày trong trước lệch · dọc
+ten	NM may trong truoc lech sau	Lông mày trong trước lệch · sâu
+ten	NM mi duoi trong ngang	Mí mắt dưới trong · ngang
+ten	NM mi duoi trong doc	Mí mắt dưới trong · dọc
+ten	NM mi duoi trong sau	Mí mắt dưới trong · sâu
+ten	NM mi duoi trong lech ngang	Mí mắt dưới trong lệch · ngang
+ten	NM mi duoi trong lech doc	Mí mắt dưới trong lệch · dọc
+ten	NM mi duoi trong lech sau	Mí mắt dưới trong lệch · sâu
+ten	NM mi duoi truoc ngang	Mí mắt dưới trước · ngang
+ten	NM mi duoi truoc doc	Mí mắt dưới trước · dọc
+ten	NM mi duoi truoc sau	Mí mắt dưới trước · sâu
+ten	NM mi duoi truoc lech ngang	Mí mắt dưới trước lệch · ngang
+ten	NM mi duoi truoc lech doc	Mí mắt dưới trước lệch · dọc
+ten	NM mi duoi truoc lech sau	Mí mắt dưới trước lệch · sâu
+ten	NM mi ngoai hau ngang	Mí mắt ngoài sau gáy · ngang
+ten	NM mi ngoai hau doc	Mí mắt ngoài sau gáy · dọc
+ten	NM mi ngoai hau sau	Mí mắt ngoài sau gáy · sâu
+ten	NM mi ngoai hau lech ngang	Mí mắt ngoài sau gáy lệch · ngang
+ten	NM mi ngoai hau lech doc	Mí mắt ngoài sau gáy lệch · dọc
+ten	NM mi ngoai hau lech sau	Mí mắt ngoài sau gáy lệch · sâu
+ten	NM mi tren ngoai ngang	Mí mắt trên ngoài · ngang
+ten	NM mi tren ngoai doc	Mí mắt trên ngoài · dọc
+ten	NM mi tren ngoai sau	Mí mắt trên ngoài · sâu
+ten	NM mi tren ngoai lech ngang	Mí mắt trên ngoài lệch · ngang
+ten	NM mi tren ngoai lech doc	Mí mắt trên ngoài lệch · dọc
+ten	NM mi tren ngoai lech sau	Mí mắt trên ngoài lệch · sâu
+ten	NM moi duoi ngoai ngang	Môi dưới ngoài · ngang
+ten	NM moi duoi ngoai doc	Môi dưới ngoài · dọc
+ten	NM moi duoi ngoai sau	Môi dưới ngoài · sâu
+ten	NM moi duoi ngoai lech ngang	Môi dưới ngoài lệch · ngang
+ten	NM moi duoi ngoai lech doc	Môi dưới ngoài lệch · dọc
+ten	NM moi duoi ngoai lech sau	Môi dưới ngoài lệch · sâu
+ten	NM moi duoi truoc ngang	Môi dưới trước · ngang
+ten	NM moi duoi truoc doc	Môi dưới trước · dọc
+ten	NM moi duoi truoc sau	Môi dưới trước · sâu
+ten	NM moi duoi truoc lech ngang	Môi dưới trước lệch · ngang
+ten	NM moi duoi truoc lech doc	Môi dưới trước lệch · dọc
+ten	NM moi duoi truoc lech sau	Môi dưới trước lệch · sâu
+ten	NM moi giua tren truoc ngang	Môi giữa trên trước · ngang
+ten	NM moi giua tren truoc doc	Môi giữa trên trước · dọc
+ten	NM moi giua tren truoc sau	Môi giữa trên trước · sâu
+ten	NM moi giua truoc ngang	Môi giữa trước · ngang
+ten	NM moi giua truoc doc	Môi giữa trước · dọc
+ten	NM moi giua truoc sau	Môi giữa trước · sâu
+ten	NM moi tren ngoai ngang	Môi trên ngoài · ngang
+ten	NM moi tren ngoai doc	Môi trên ngoài · dọc
+ten	NM moi tren ngoai sau	Môi trên ngoài · sâu
+ten	NM moi tren ngoai lech ngang	Môi trên ngoài lệch · ngang
+ten	NM moi tren ngoai lech doc	Môi trên ngoài lệch · dọc
+ten	NM moi tren ngoai lech sau	Môi trên ngoài lệch · sâu
+ten	NM moi tren truoc ngang	Môi trên trước · ngang
+ten	NM moi tren truoc doc	Môi trên trước · dọc
+ten	NM moi tren truoc sau	Môi trên trước · sâu
+ten	NM moi tren truoc lech ngang	Môi trên trước lệch · ngang
+ten	NM moi tren truoc lech doc	Môi trên trước lệch · dọc
+ten	NM moi tren truoc lech sau	Môi trên trước lệch · sâu
+ten	NM moi truoc ngang	Môi trước · ngang
+ten	NM moi truoc doc	Môi trước · dọc
+ten	NM moi truoc sau	Môi trước · sâu
+ten	NM moi truoc lech ngang	Môi trước lệch · ngang
+ten	NM moi truoc lech doc	Môi trước lệch · dọc
+ten	NM moi truoc lech sau	Môi trước lệch · sâu
+ten	NM mui duoi ngoai ngang	Mũi dưới ngoài · ngang
+ten	NM mui duoi ngoai doc	Mũi dưới ngoài · dọc
+ten	NM mui duoi ngoai sau	Mũi dưới ngoài · sâu
+ten	NM mui duoi ngoai lech ngang	Mũi dưới ngoài lệch · ngang
+ten	NM mui duoi ngoai lech doc	Mũi dưới ngoài lệch · dọc
+ten	NM mui duoi ngoai lech sau	Mũi dưới ngoài lệch · sâu
+ten	NM mui duoi truoc ngang	Mũi dưới trước · ngang
+ten	NM mui duoi truoc doc	Mũi dưới trước · dọc
+ten	NM mui duoi truoc sau	Mũi dưới trước · sâu
+ten	NM mui duoi truoc lech ngang	Mũi dưới trước lệch · ngang
+ten	NM mui duoi truoc lech doc	Mũi dưới trước lệch · dọc
+ten	NM mui duoi truoc lech sau	Mũi dưới trước lệch · sâu
+ten	NM mui giua duoi ngang	Mũi giữa dưới · ngang
+ten	NM mui giua duoi doc	Mũi giữa dưới · dọc
+ten	NM mui giua duoi sau	Mũi giữa dưới · sâu
+ten	NM mui giua tren ngang	Mũi giữa trên · ngang
+ten	NM mui giua tren doc	Mũi giữa trên · dọc
+ten	NM mui giua tren sau	Mũi giữa trên · sâu
+ten	NM mui giua tren hau ngang	Mũi giữa trên sau gáy · ngang
+ten	NM mui giua tren hau doc	Mũi giữa trên sau gáy · dọc
+ten	NM mui giua tren hau sau	Mũi giữa trên sau gáy · sâu
+ten	NM mui giua tren truoc ngang	Mũi giữa trên trước · ngang
+ten	NM mui giua tren truoc doc	Mũi giữa trên trước · dọc
+ten	NM mui giua tren truoc sau	Mũi giữa trên trước · sâu
+ten	NM mui tren ngoai ngang	Mũi trên ngoài · ngang
+ten	NM mui tren ngoai doc	Mũi trên ngoài · dọc
+ten	NM mui tren ngoai sau	Mũi trên ngoài · sâu
+ten	NM mui tren ngoai lech ngang	Mũi trên ngoài lệch · ngang
+ten	NM mui tren ngoai lech doc	Mũi trên ngoài lệch · dọc
+ten	NM mui tren ngoai lech sau	Mũi trên ngoài lệch · sâu
+ten	NM so giua hau ngang	Sọ giữa sau gáy · ngang
+ten	NM so giua hau doc	Sọ giữa sau gáy · dọc
+ten	NM so giua hau sau	Sọ giữa sau gáy · sâu
+ten	NM so giua tren ngang	Sọ giữa trên · ngang
+ten	NM so giua tren doc	Sọ giữa trên · dọc
+ten	NM so giua tren sau	Sọ giữa trên · sâu
+ten	NM tai duoi trong ngang	Tai dưới trong · ngang
+ten	NM tai duoi trong doc	Tai dưới trong · dọc
+ten	NM tai duoi trong sau	Tai dưới trong · sâu
+ten	NM tai duoi trong lech ngang	Tai dưới trong lệch · ngang
+ten	NM tai duoi trong lech doc	Tai dưới trong lệch · dọc
+ten	NM tai duoi trong lech sau	Tai dưới trong lệch · sâu
+ten	NM tai ngoai hau ngang	Tai ngoài sau gáy · ngang
+ten	NM tai ngoai hau doc	Tai ngoài sau gáy · dọc
+ten	NM tai ngoai hau sau	Tai ngoài sau gáy · sâu
+ten	NM tai ngoai hau lech ngang	Tai ngoài sau gáy lệch · ngang
+ten	NM tai ngoai hau lech doc	Tai ngoài sau gáy lệch · dọc
+ten	NM tai ngoai hau lech sau	Tai ngoài sau gáy lệch · sâu
+ten	NM tai tren ngang	Tai trên · ngang
+ten	NM tai tren doc	Tai trên · dọc
+ten	NM tai tren sau	Tai trên · sâu
+ten	NM tai tren lech ngang	Tai trên lệch · ngang
+ten	NM tai tren lech doc	Tai trên lệch · dọc
+ten	NM tai tren lech sau	Tai trên lệch · sâu
+ten	NM tai tren hau ngang	Tai trên sau gáy · ngang
+ten	NM tai tren hau doc	Tai trên sau gáy · dọc
+ten	NM tai tren hau sau	Tai trên sau gáy · sâu
+ten	NM tai tren hau lech ngang	Tai trên sau gáy lệch · ngang
+ten	NM tai tren hau lech doc	Tai trên sau gáy lệch · dọc
+ten	NM tai tren hau lech sau	Tai trên sau gáy lệch · sâu
+ten	NM tai tren ngoai ngang	Tai trên ngoài · ngang
+ten	NM tai tren ngoai doc	Tai trên ngoài · dọc
+ten	NM tai tren ngoai sau	Tai trên ngoài · sâu
+ten	NM tai tren ngoai lech ngang	Tai trên ngoài lệch · ngang
+ten	NM tai tren ngoai lech doc	Tai trên ngoài lệch · dọc
+ten	NM tai tren ngoai lech sau	Tai trên ngoài lệch · sâu
+ten	NM tai trong truoc ngang	Tai trong trước · ngang
+ten	NM tai trong truoc doc	Tai trong trước · dọc
+ten	NM tai trong truoc sau	Tai trong trước · sâu
+ten	NM tai trong truoc lech ngang	Tai trong trước lệch · ngang
+ten	NM tai trong truoc lech doc	Tai trong trước lệch · dọc
+ten	NM tai trong truoc lech sau	Tai trong trước lệch · sâu
+ten	NM thai duong 1 ngang	Thái dương 1 · ngang
+ten	NM thai duong 1 doc	Thái dương 1 · dọc
+ten	NM thai duong 1 sau	Thái dương 1 · sâu
+ten	NM thai duong 1 lech ngang	Thái dương 1 lệch · ngang
+ten	NM thai duong 1 lech doc	Thái dương 1 lệch · dọc
+ten	NM thai duong 1 lech sau	Thái dương 1 lệch · sâu
+ten	NM thai duong 2 ngang	Thái dương 2 · ngang
+ten	NM thai duong 2 doc	Thái dương 2 · dọc
+ten	NM thai duong 2 sau	Thái dương 2 · sâu
+ten	NM thai duong 2 lech ngang	Thái dương 2 lệch · ngang
+ten	NM thai duong 2 lech doc	Thái dương 2 lệch · dọc
+ten	NM thai duong 2 lech sau	Thái dương 2 lệch · sâu
+ten	NM tran duoi truoc ngang	Trán dưới trước · ngang
+ten	NM tran duoi truoc doc	Trán dưới trước · dọc
+ten	NM tran duoi truoc sau	Trán dưới trước · sâu
+ten	NM tran duoi truoc lech ngang	Trán dưới trước lệch · ngang
+ten	NM tran duoi truoc lech doc	Trán dưới trước lệch · dọc
+ten	NM tran duoi truoc lech sau	Trán dưới trước lệch · sâu
+ten	NM tran giua ngang	Trán giữa · ngang
+ten	NM tran giua doc	Trán giữa · dọc
+ten	NM tran giua sau	Trán giữa · sâu
+ten	NM tran giua duoi truoc ngang	Trán giữa dưới trước · ngang
+ten	NM tran giua duoi truoc doc	Trán giữa dưới trước · dọc
+ten	NM tran giua duoi truoc sau	Trán giữa dưới trước · sâu
+ten	NM tran tren ngoai ngang	Trán trên ngoài · ngang
+ten	NM tran tren ngoai doc	Trán trên ngoài · dọc
+ten	NM tran tren ngoai sau	Trán trên ngoài · sâu
+ten	NM tran tren ngoai lech ngang	Trán trên ngoài lệch · ngang
+ten	NM tran tren ngoai lech doc	Trán trên ngoài lệch · dọc
+ten	NM tran tren ngoai lech sau	Trán trên ngoài lệch · sâu
+# Núm ARKit
+ten	eyeBlinkLeft	Nhắm mắt trái
+ten	eyeLookDownLeft	Mắt trái nhìn xuống
+ten	eyeLookInLeft	Mắt trái nhìn vào trong
+ten	eyeLookOutLeft	Mắt trái nhìn ra ngoài
+ten	eyeLookUpLeft	Mắt trái nhìn lên
+ten	eyeSquintLeft	Híp mắt trái
+ten	eyeWideLeft	Mở to mắt trái
+ten	eyeBlinkRight	Nhắm mắt phải
+ten	eyeLookDownRight	Mắt phải nhìn xuống
+ten	eyeLookInRight	Mắt phải nhìn vào trong
+ten	eyeLookOutRight	Mắt phải nhìn ra ngoài
+ten	eyeLookUpRight	Mắt phải nhìn lên
+ten	eyeSquintRight	Híp mắt phải
+ten	eyeWideRight	Mở to mắt phải
+ten	jawForward	Đưa hàm ra trước
+ten	jawLeft	Hàm lệch trái
+ten	jawRight	Hàm lệch phải
+ten	jawOpen	Há miệng
+ten	mouthClose	Ngậm miệng
+ten	mouthFunnel	Chúm miệng hình phễu
+ten	mouthPucker	Chu môi
+ten	mouthLeft	Miệng lệch trái
+ten	mouthRight	Miệng lệch phải
+ten	mouthRollUpper	Cuộn môi trên
+ten	mouthRollLower	Cuộn môi dưới
+ten	mouthShrugUpper	Nhếch môi trên
+ten	mouthShrugLower	Nhếch môi dưới
+ten	mouthSmileLeft	Cười bên trái
+ten	mouthSmileRight	Cười bên phải
+ten	mouthFrownLeft	Mếu bên trái
+ten	mouthFrownRight	Mếu bên phải
+ten	mouthDimpleLeft	Lúm đồng tiền trái
+ten	mouthDimpleRight	Lúm đồng tiền phải
+ten	mouthUpperUpLeft	Nâng môi trên trái
+ten	mouthUpperUpRight	Nâng môi trên phải
+ten	mouthLowerDownLeft	Hạ môi dưới trái
+ten	mouthLowerDownRight	Hạ môi dưới phải
+ten	mouthPressLeft	Mím môi trái
+ten	mouthPressRight	Mím môi phải
+ten	mouthStretchLeft	Kéo khoé miệng trái
+ten	mouthStretchRight	Kéo khoé miệng phải
+ten	browDownLeft	Nhíu lông mày trái
+ten	browDownRight	Nhíu lông mày phải
+ten	browInnerUp	Nhướn đầu lông mày
+ten	browOuterUpLeft	Nhướn đuôi lông mày trái
+ten	browOuterUpRight	Nhướn đuôi lông mày phải
+ten	cheekPuff	Phồng má
+ten	cheekSquintLeft	Nhấc má trái
+ten	cheekSquintRight	Nhấc má phải
+ten	noseSneerLeft	Nhăn mũi trái
+ten	noseSneerRight	Nhăn mũi phải
+ten	tongueOut	Thè lưỡi
+# Bộ đồ, kiểu tóc
+ten	vay_xanh_mu	Váy xanh có mũ
+ten	do_chien	Đồ chiến
+ten	bo_cong_so	Bộ công sở
+ten	white_hair_arraged_to_one_side_with_bones	Tóc trắng xoã lệch
+ten	voluminous_long_ponytail_with_bones	Tóc đuôi ngựa dài
+ten	di_bo	Đi bộ
+ten	dung_nghi	Đứng
+tu	chu vi	vòng
+tu	L	trái
+tu	R	phải

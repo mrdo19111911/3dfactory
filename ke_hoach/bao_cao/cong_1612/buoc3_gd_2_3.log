@@ -1,0 +1,75 @@
+    Blocking waiting for file lock on build directory
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+error[E0277]: the trait bound `MucMauTep: std::default::Default` is not satisfied
+  --> crates\xuong-app\src\ngoai_hinh.rs:11:21
+   |
+11 | #[derive(Serialize, Deserialize)]
+   |                     ^^^^^^^^^^^ the trait `std::default::Default` is not implemented for `MucMauTep`
+   |
+   = note: this error originates in the derive macro `Deserialize` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider annotating `MucMauTep` with `#[derive(Default)]`
+   |
+13 + #[derive(Default)]
+14 | struct MucMauTep {
+   |
+
+error[E0277]: the trait bound `NgoaiHinhTep: std::default::Default` is not satisfied
+  --> crates\xuong-app\src\ngoai_hinh.rs:24:21
+   |
+24 | #[derive(Serialize, Deserialize)]
+   |                     ^^^^^^^^^^^ the trait `std::default::Default` is not implemented for `NgoaiHinhTep`
+   |
+   = note: this error originates in the derive macro `Deserialize` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider annotating `NgoaiHinhTep` with `#[derive(Default)]`
+   |
+26 + #[derive(Default)]
+27 | pub struct NgoaiHinhTep {
+   |
+
+error[E0599]: the associated function or constant `deserialize` exists for struct `NgoaiHinhTep`, but its trait bounds were not satisfied
+  --> crates\xuong-app\src\kieu.rs:45:29
+   |
+45 |     #[serde(default, with = "crate::ngoai_hinh::NgoaiHinhTep")]
+   |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ associated function or constant cannot be called on `NgoaiHinhTep` due to unsatisfied trait bounds
+   |
+  ::: crates\xuong-app\src\ngoai_hinh.rs:26:1
+   |
+26 | pub struct NgoaiHinhTep {
+   | ----------------------- associated function or constant `deserialize` not found for this struct because it doesn't satisfy `NgoaiHinhTep: std::default::Default`
+   |
+note: trait bound `NgoaiHinhTep: std::default::Default` was not satisfied
+  --> crates\xuong-app\src\ngoai_hinh.rs:26:12
+   |
+26 | pub struct NgoaiHinhTep {
+   |            ^^^^^^^^^^^^
+help: consider annotating `NgoaiHinhTep` with `#[derive(Default)]`
+  --> crates\xuong-app\src\ngoai_hinh.rs:26:1
+   |
+26 + #[derive(Default)]
+27 | pub struct NgoaiHinhTep {
+   |
+
+error[E0599]: the associated function or constant `deserialize` exists for struct `MucMauTep`, but its trait bounds were not satisfied
+  --> crates\xuong-app\src\ngoai_hinh.rs:34:20
+   |
+13 | struct MucMauTep {
+   | ---------------- associated function or constant `deserialize` not found for this struct because it doesn't satisfy `MucMauTep: std::default::Default`
+...
+34 |     #[serde(with = "MucMauTep")]
+   |                    ^^^^^^^^^^^ associated function or constant cannot be called on `MucMauTep` due to unsatisfied trait bounds
+   |
+note: trait bound `MucMauTep: std::default::Default` was not satisfied
+  --> crates\xuong-app\src\ngoai_hinh.rs:13:8
+   |
+13 | struct MucMauTep {
+   |        ^^^^^^^^^
+help: consider annotating `MucMauTep` with `#[derive(Default)]`
+   |
+13 + #[derive(Default)]
+14 | struct MucMauTep {
+   |
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `xuong-app` (lib) due to 4 previous errors
+rc=101

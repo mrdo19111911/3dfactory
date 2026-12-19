@@ -1,0 +1,46 @@
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+    Finished `thu` profile [optimized] target(s) in 3.14s
+     Running tests\glb_mac_do.rs (target\thu\build\xuong-app/d5113c8e72baf143\out\glb_mac_do-d5113c8e72baf143.exe)
+
+running 2 tests
+test bam_do_may_antonia ... BĂM do_chien x1: 9135 đỉnh 10238d42d6b10099
+BĂM bo_cong_so x1: 20145 đỉnh 848ed53124f4f2b6
+BĂM do_chien x1.02: 9135 đỉnh 445770f0e0e9c390
+BĂM bo_cong_so x1.02: 20145 đỉnh b2bf63123f415298
+ok
+test do_lot_glb_loi_ra ... CĂN CỨNG [do_chien]: co 0.9587, dời cả bộ (-6.2, 0.0, -8.6) cm, khoá y (chạm sàn)
+CĂN CỨNG [do_chien] mảnh 'Object_4|material': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_17|material_4': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_19|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_21|bra_metal': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_22|material_6': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_42|panties': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN CỨNG [do_chien] mảnh 'Object_44|equipment': giữ nguyên chỗ (gần thân hơn khi không dời)
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (-9.2, 0.0, -1.1) cm về bàn chân
+CĂN GIÀY [do_chien] Object_19|equipment (144 đỉnh): dời (9.1, 0.0, -1.1) cm về bàn chân
+ĐẶT LẠI [do_chien] ["Object_21|bra_metal", "Object_22|material_6"]: dời (41.4, 6.1, -7.0) cm, trung vị |kc| 12.1 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_42|panties"]: dời (39.6, 1.3, -7.0) cm, trung vị |kc| 22.8 → 0.4 cm (nhận khi < 2 cm): NHẬN
+ĐẶT LẠI [do_chien] ["Object_55|stocking"]: dời (-42.0, 3.9, 0.8) cm, trung vị |kc| 25.5 → 1.5 cm (nhận khi < 2 cm): NHẬN
+CẢNH BÁO kiểm đầu vào [do_chien] Object_30|Gloves: trung vị 8.0 cm, p10 1.9 cm (còn sát thân một phần), dời cứng tham khảo 11.3 cm còn 1.5 cm → không lệch cứng, giữ lại cho vừa dáng
+KHÔNG MẶC [do_chien]: mảnh hỏng [("Object_42|panties", 7.955464)]
+do_chien: Bộ Đồ chiến không vừa thân này nên không mặc. sau 8.1 s
+CĂN CỨNG [bo_cong_so]: co 0.9792, dời cả bộ (2.8, 0.0, -9.0) cm, khoá y (chạm sàn)
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (2506 đỉnh): dời (-11.8, 0.0, 10.2) cm về bàn chân
+CĂN GIÀY [bo_cong_so] Object_333|MI_Shoes_NPC002 (3271 đỉnh): dời (-10.8, 0.0, -1.4) cm về bàn chân
+BỎ NẮP BỊT [bo_cong_so] mảnh 'Object_329|MI_LowerBody_NPC002': 181 tam giác xuyên ngang thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0 (2585 đỉnh): tỉ dài 3.11, xoay 12.8°, 27 lát (kín 18), dời tâm max 7.0 cm, nở 1.000–1.801, 1 đỉnh nở tới trần vẫn sát, 28 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 0: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1 (2184 đỉnh): tỉ dài 3.27, xoay 46.9°, 27 lát (kín 16), dời tâm max 9.8 cm, nở 1.100–1.939, 1 đỉnh nở tới trần vẫn sát, 27 ms
+NỞ ỐNG 'Object_333|MI_Shoes_NPC002' rời 1: 1 đỉnh vẫn trong thân → gộp vào đỉnh kề ngoài thân
+bo_cong_so: mặc được sau 5.6 s
+  đồ lót trong GLB: 5874 đỉnh, áo che 3624
+    lòi ra ngoài áo ≤ 0.5 mm: 19
+    lòi ra ngoài áo ≤ 1 mm: 38
+    lòi ra ngoài áo ≤ 2 mm: 120
+    lòi ra ngoài áo ≤ 3 mm: 387
+    lòi ra ngoài áo ≤ 5 mm: 732
+    lòi ra ngoài áo ≤ 10 mm: 992
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 15.05s
+

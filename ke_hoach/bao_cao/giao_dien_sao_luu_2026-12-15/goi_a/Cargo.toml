@@ -1,0 +1,43 @@
+[workspace]
+resolver = "2"
+# Mọi thư mục trong crates/ là một crate (phải có Cargo.toml hợp lệ); crate mới tự vào workspace.
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+xuong-loi = { path = "crates/xuong-loi" }
+xuong-tien-trinh = { path = "crates/xuong-tien-trinh" }
+xuong-luong = { path = "crates/xuong-luong" }
+xuong-kieu = { path = "crates/xuong-kieu" }
+xuong-vang = { path = "crates/xuong-vang" }
+xuong-npz = { path = "crates/xuong-npz" }
+xuong-nguon = { path = "crates/xuong-nguon" }
+# Cùng bản với xuong-xem (0.34.3) để Cargo.lock chỉ giữ một glam.
+glam = "0.34.3"
+# Đọc/ghi .npz: chỉ deflate qua flate2; không zopfli/zlib-rs/aes… (default-features = false).
+zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2"] }
+# zip 9.9 không tự chọn backend cho flate2 → crate dùng zip phải khai thêm `flate2.workspace = true`
+# để bật backend thuần Rust miniz_oxide (không thì flate2 báo "No compression backend selected").
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+
+# Không sinh tệp .pdb cho bản debug: mỗi bài test một tệp ~125 MB, tới 2026-12-16 đã tích 236 GB làm đầy ổ D.
+# Lỗi panic vẫn báo đúng tệp và dòng. Cần gỡ lỗi từng bước thì chạy với CARGO_PROFILE_DEV_DEBUG=2.
+[profile.dev]
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+
+# Dựng nhanh để thử và chụp ảnh kiểm: như release nhưng bỏ LTO toàn phần (bước liên kết mất nhiều phút
+# cho MỖI tệp test). Bản giao người dùng và cổng kiểm vẫn dùng `--release`. Ra ở target/thu/.
+[profile.thu]
+inherits = "release"
+lto = false

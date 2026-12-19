@@ -1,0 +1,194 @@
+//! Luồng nền tính tầng (GD-2.2): UI gửi (dự án, thế hệ, tầng bẩn) rồi đi tiếp NGAY; luồng nền tính lần lượt từng
+//! tầng bằng các `MayTang`, gửi `KetQuaTang` về; UI lấy kết quả bằng `nhan` (không chặn). Chỉ `std::thread` + `mpsc`.
+//!
+//! Huỷ theo thế hệ (người dùng kéo tiếp):
+//! - Trước và sau MỖI tầng, luồng nền rút hết việc đang chờ: lấy dự án + thế hệ MỚI NHẤT, HỢP tập tầng bẩn
+//!   (việc cũ chưa tính xong không bị mất tầng nào). Tầng vừa tính mà lại bị bẩn trong lúc tính → bỏ kết quả.
+//!   Một tầng đang tính dở không bị ngắt giữa chừng (huỷ ở mức tầng).
+//! - Kết quả mang `the_he` = thế hệ của dự án đã dùng để tính, `tang = Some(t)`.
+//! - `nhan` chỉ trả kết quả còn hiệu lực: `kq.the_he >=` thế hệ gần nhất đã gửi có tầng đó (kết quả cũ hơn lần
+//!   đánh dấu bẩn cuối của tầng bị bỏ). UI gỡ cờ bằng `DoThiTang::xong_the_he(t, kq.the_he)`.
+//! - `tang` gửi đi phải là tập bẩn ĐÃ LAN (vd `DoThiTang::ban()`); thợ không tự lan.
+//! - Tầng lỗi (Err hoặc panic qua `loi::chay_an_toan`): bỏ tầng đó + mọi tầng sau nó trong lượt; lỗi lấy bằng
+//!   `lay_loi`. Tầng không có máy (vd `Ve`): bỏ qua, không gửi gì.
+//! - Lưới trong kết quả được kiểm bất biến ở ĐÚNG chỗ này (`canh_luoi::loc_luoi_hong`): lưới hỏng bị bỏ khỏi kết
+//!   quả, mỗi lưới hỏng một `LoiApp::DinhDang` qua `lay_loi` (tầng vẫn tính là xong với các lưới tốt còn lại).
+//! - Bỏ `Tho` không chờ luồng nền: kênh đóng, luồng tự thoát sau tầng đang tính.
+use crate::kieu::{DuAn, KetQuaTang, LoiApp, MayTang, TangId};
+use crate::loi::chay_an_toan;
+use crate::tang::{bao_dong_xuoi, tinh_mot};
+use std::collections::{BTreeMap, BTreeSet};
+use std::sync::mpsc::{channel, Receiver, Sender, TryRecvError};
+
+/// Một việc UI gửi xuống.
+struct Viec {
+    du_an: DuAn,
+    the_he: u64,
+    tang: Vec<TangId>,
+}
+
+/// Tin luồng nền gửi lên.
+enum Tin {
+    Xong(KetQuaTang),
+    Loi { tang: TangId, the_he: u64, loi: LoiApp },
+}
+
+pub struct Tho {
+    /// `None` nếu không tạo được luồng (khi đó mọi việc bị bỏ, UI vẫn chạy).
+    gui_viec: Option<Sender<Viec>>,
+    nhan_tin: Receiver<Tin>,
+    the_he: u64,
+    /// `ban_tu[t as usize]` = thế hệ gần nhất đã gửi có tầng `t`.
+    ban_tu: [u64; 9],
+    so_may: usize,
+    loi: Vec<LoiApp>,
+}
+
+impl Tho {
+    /// Thợ với bộ tầng `may` (mỗi `TangId` nhiều nhất một máy); mở MỘT luồng nền giữ các máy.
+    pub fn moi(may: Vec<Box<dyn MayTang>>) -> Self {
+        let so_may = may.len();
+        let (gui_viec, vao) = channel();
+        let (ra, nhan_tin) = channel();
+        let nen = LuongNen { may, kho: BTreeMap::new(), ban: BTreeSet::new(), du_an: DuAn::default(), the_he: 0 };
+        let mo = std::thread::Builder::new().name("xuong-tho-tang".into()).spawn(move || nen.chay(vao, ra));
+        Tho { gui_viec: mo.ok().map(|_| gui_viec), nhan_tin, the_he: 0, ban_tu: [0; 9], so_may, loi: Vec::new() }
+    }
+
+    /// Gửi việc với thế hệ mới (= thế hệ cũ + 1). Trả thế hệ mới. Không chặn.
+    pub fn gui(&mut self, du_an: DuAn, tang: Vec<TangId>) -> u64 {
+        let g = self.the_he + 1;
+        self.gui_the_he(du_an, tang, g)
+    }
+
+    /// Gửi việc với thế hệ do nơi gọi đặt (vd `DoThiTang::the_he()` để `xong_the_he` khớp). Thế hệ nhỏ hơn
+    /// thế hệ đã gửi được nâng lên bằng nó. `tang` rỗng: không gửi. Trả thế hệ đã dùng. Không chặn.
+    pub fn gui_the_he(&mut self, du_an: DuAn, tang: Vec<TangId>, the_he: u64) -> u64 {
+        let g = the_he.max(self.the_he);
+        self.the_he = g;
+        if tang.is_empty() {
+            return g;
+        }
+        for &t in &tang {
+            self.ban_tu[t as usize] = g;
+        }
+        if let Some(s) = &self.gui_viec {
+            let _ = s.send(Viec { du_an, the_he: g, tang }); // luồng nền đã chết: bỏ việc, UI không sập
+        }
+        g
+    }
+
+    /// Lấy các kết quả đã xong và còn hiệu lực (không chặn), theo thứ tự tính. Lỗi còn hiệu lực gom vào `lay_loi`.
+    pub fn nhan(&mut self) -> Vec<KetQuaTang> {
+        let mut ra = Vec::new();
+        while let Ok(tin) = self.nhan_tin.try_recv() {
+            match tin {
+                Tin::Xong(kq) => {
+                    if kq.tang.is_some_and(|t| kq.the_he >= self.ban_tu[t as usize]) {
+                        ra.push(kq);
+                    }
+                }
+                Tin::Loi { tang, the_he, loi } => {
+                    if the_he >= self.ban_tu[tang as usize] {
+                        self.loi.push(loi);
+                    }
+                }
+            }
+        }
+        ra
+    }
+
+    /// Lấy (và xoá) các lỗi còn hiệu lực đã nhận qua `nhan`.
+    pub fn lay_loi(&mut self) -> Vec<LoiApp> {
+        std::mem::take(&mut self.loi)
+    }
+
+    /// Thế hệ mới nhất đã gửi.
+    pub fn the_he(&self) -> u64 {
+        self.the_he
+    }
+
+    /// Số máy tầng đang giữ.
+    pub fn so_may(&self) -> usize {
+        self.so_may
+    }
+}
+
+/// Trạng thái của luồng nền.
+struct LuongNen {
+    may: Vec<Box<dyn MayTang>>,
+    /// Kết quả mới nhất của từng tầng (đầu vào cho tầng sau).
+    kho: BTreeMap<TangId, KetQuaTang>,
+    /// Tầng còn phải tính (hợp các việc chưa xong).
+    ban: BTreeSet<TangId>,
+    du_an: DuAn,
+    the_he: u64,
+}
+
+impl LuongNen {
+    fn chay(mut self, vao: Receiver<Viec>, ra: Sender<Tin>) {
+        loop {
+            if self.ban.is_empty() {
+                match vao.recv() {
+                    Ok(v) => self.gop(v),
+                    Err(_) => return,
+                }
+            }
+            if !self.rut(&vao) {
+                return;
+            }
+            // Tầng đầu của tập (thứ tự tính) không có tầng trước nào còn bẩn.
+            let Some(t) = self.ban.pop_first() else { continue };
+            let g = self.the_he;
+            let (may, du_an, kho) = (&mut self.may, &self.du_an, &self.kho);
+            let kq = chay_an_toan(t, || tinh_mot(may, t, du_an, kho).transpose());
+            if !self.rut(&vao) {
+                return;
+            }
+            if self.ban.contains(&t) {
+                continue; // tầng bẩn lại trong lúc tính: kết quả đã cũ
+            }
+            let tin = match kq {
+                Ok(None) => continue,
+                Ok(Some(mut kq)) => {
+                    (kq.tang, kq.the_he) = (Some(t), g);
+                    // MỘT chỗ kiểm bất biến lưới của tầng (ngoài luồng UI): lưới hỏng bị bỏ, báo lỗi vào nhật ký;
+                    // tầng sau và cảnh chỉ thấy lưới tốt nên không bao giờ đọc tràn / panic ở `khung()`.
+                    for e in crate::canh_luoi::loc_luoi_hong(t, &mut kq.luoi) {
+                        if ra.send(Tin::Loi { tang: t, the_he: g, loi: LoiApp::DinhDang(e) }).is_err() {
+                            return;
+                        }
+                    }
+                    self.kho.insert(t, kq.clone());
+                    Tin::Xong(kq)
+                }
+                Err(loi) => {
+                    let sau = bao_dong_xuoi(&[t], None);
+                    self.ban.retain(|x| !sau.contains(x));
+                    Tin::Loi { tang: t, the_he: g, loi }
+                }
+            };
+            if ra.send(tin).is_err() {
+                return;
+            }
+        }
+    }
+
+    /// Rút hết việc đang chờ (không chặn). false = UI đã bỏ thợ.
+    fn rut(&mut self, vao: &Receiver<Viec>) -> bool {
+        loop {
+            match vao.try_recv() {
+                Ok(v) => self.gop(v),
+                Err(TryRecvError::Empty) => return true,
+                Err(TryRecvError::Disconnected) => return false,
+            }
+        }
+    }
+
+    /// Gộp việc mới: dự án + thế hệ mới nhất, hợp tập tầng bẩn.
+    fn gop(&mut self, v: Viec) {
+        self.du_an = v.du_an;
+        self.the_he = v.the_he;
+        self.ban.extend(v.tang);
+    }
+}

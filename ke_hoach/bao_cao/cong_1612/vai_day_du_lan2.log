@@ -1,0 +1,79 @@
+TẦNG: day-du — 333 cổng nhanh, 48 cổng chậm (chạy cả hai tầng, không trần giờ)
+
+== Dựng sẵn: 4 lệnh dựng, 0.9 s (tính vào trần), 0 lỗi, 0 cổng không dựng sẵn được, 0 lệnh bị loại ==
+xuong-kiem dùng: target\release\xuong-kiem.exe [release] sửa lúc 2026-12-14 19:13:43
+  miền vai: xong sau 526 s
+thư mục ra: D:\single-person-v4\xuong\ke_hoach\bao_cao\cong_1612\ra_vai
+== Cổng theo miền (kiem/cong/<miền>.toml) ==
+miền  | số cổng | đạt | trượt | bỏ qua | lỗi chạy | giây  | tình trạng
+----- | ------- | --- | ----- | ------ | -------- | ----- | ----------
+da    | 44      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+dong  | 40      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+gd    | 27      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+kiem  | 19      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+loi   | 22      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+mat   | 44      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+nguon | 22      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+toc   | 24      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+vai   | 25      | 21  | 4     | 0      | 0        | 526.2 | xong
+xem   | 32      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+xuat  | 82      | 0   | 0     | 0      | 0        | 0.0   | chưa chạy
+
+== 10 cổng chậm nhất ==
+cổng    | giây  | trạng thái
+------- | ----- | ----------
+VAI-3.3 | 260.1 | dat
+VAI-2.6 | 66.2  | truot
+VAI-3.6 | 46.3  | truot
+VAI-3.5 | 46.0  | truot
+VAI-1.8 | 35.9  | dat
+VAI-2.3 | 30.7  | dat
+VAI-3.4 | 14.5  | dat
+VAI-3.2 | 8.8   | dat
+VAI-2.2 | 4.8   | dat
+VAI-2.7 | 3.8   | truot
+
+== 4 cổng không đạt ==
+  VAI-2.6: truot, mã thoát 101; mã thoát 101; stderr: error: test failed, to rerun pass `-p xuong-vai --test mat_na_that`
+  VAI-2.7: truot, mã thoát 101; mã thoát 101; stderr: error: test failed, to rerun pass `-p xuong-vai --test day_ao`
+  VAI-3.5: truot, mã thoát 101; mã thoát 101; stderr: error: test failed, to rerun pass `-p xuong-vai --test ba_bo`
+  VAI-3.6: truot, mã thoát 101; mã thoát 101; stderr: error: test failed, to rerun pass `-p xuong-vai --test ba_bo`
+
+== Biên bản kiểm độc lập theo nhóm ID ==
+nhóm  | dat | truot | khong_dat | khác
+----- | --- | ----- | --------- | ----
+DA    | 40  | 2     | 2         | 0
+DONG  | 41  | 0     | 0         | 0
+GD    | 26  | 0     | 0         | 0
+GHEP  | 3   | 0     | 0         | 0
+KIEM  | 13  | 1     | 0         | 0
+LOI   | 26  | 0     | 0         | 0
+MAT   | 44  | 0     | 0         | 0
+NGUON | 28  | 1     | 0         | 0
+PY    | 1   | 0     | 0         | 0
+TOC   | 24  | 0     | 0         | 0
+VAI   | 22  | 3     | 0         | 0
+XEM   | 25  | 0     | 0         | 0
+XUAT  | 45  | 0     | 0         | 0
+
+== Cổng cuối miền *-99.1 ==
+đủ cả 6 miền
+
+Mục 'xong' trong CHECKLIST: 324; không có cổng và không có biên bản đạt: 0; cổng không đạt: 1
+DO tong_khung_loi=0
+DO tong_cong_nhanh=333
+DO tong_cong_cham=48
+DO tong_cham_chua_chay=0
+DO tong_cham_truot_biet=0
+DO tong_cham_qua_gio_biet=0
+DO tong_thieu_99_1=0
+DO tong_dung_san_giay=0.9
+DO tong_dung_san_loi=0
+DO tong_dung_san_khong_duoc=0
+DO tong_dung_san_bi_loai=0
+DO tong_cong_khong_dat=4
+DO tong_xong_khong_dat=1
+DO tong_giay=526
+DO tong_id_cong_loi=0
+DO tong_giay_tuong=527
+DO tong_tran_chua_do=0

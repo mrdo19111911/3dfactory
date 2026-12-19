@@ -1,0 +1,11 @@
+ten = "Dài gợn sóng"
+thu_tu = 4
+so_lon = 320
+so_doan = 28
+y_ngon = -1.1
+lech_ngon = 0.14
+rong = 0.025
+phong = 0.018
+song = [0.013, 0.15, 0.15]
+ngoi = -0.018
+mau = [0.11, 0.05, 0.022]

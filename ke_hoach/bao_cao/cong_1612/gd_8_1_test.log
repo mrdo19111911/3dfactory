@@ -1,0 +1,37 @@
+   Compiling xuong-toc v0.1.0 (D:\single-person-v4\xuong\crates\xuong-toc)
+   Compiling xuong-vai v0.1.0 (D:\single-person-v4\xuong\crates\xuong-vai)
+   Compiling xuong-app v0.1.0 (D:\single-person-v4\xuong\crates\xuong-app)
+warning: variable does not need to be mutable
+   --> crates\xuong-app\src\ghep\do_lot.rs:143:22
+    |
+143 |         let (mut vt, mut ph): (Vec<Vec3>, Vec<Vec3>) = g.bam.iter().map(|b| dat_bam(b, than, &nv.tam, &phap)).unzip();
+    |                      ----^^
+    |                      |
+    |                      help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `xuong-app` (lib) generated 1 warning (run `cargo fix --lib -p xuong-app` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.94s
+     Running tests\kich_ban.rs (target\debug\build\xuong-app/47f054407b5cb858\out\kich_ban-47f054407b5cb858.exe)
+
+running 1 test
+test gd_8_1_kich_ban_tong_tang_gia ... FAILED
+
+failures:
+
+---- gd_8_1_kich_ban_tong_tang_gia stdout ----
+gd_8_1: ảnh mở lại vs dựng trực tiếp lệch 0.0000 %
+gd_8_1: lệch ảnh chuẩn 9.2414 %
+
+thread 'gd_8_1_kich_ban_tong_tang_gia' (34988) panicked at crates\xuong-app\tests\kich_ban.rs:178:5:
+lệch ảnh chuẩn 9.24140625 % > 0,5 %
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    gd_8_1_kich_ban_tong_tang_gia
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.75s
+
+error: test failed, to rerun pass `-p xuong-app --test kich_ban`

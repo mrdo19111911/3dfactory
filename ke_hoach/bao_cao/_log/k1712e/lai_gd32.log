@@ -1,0 +1,24 @@
+    Finished `release` profile [optimized] target(s) in 0.96s
+     Running tests\kiem_gd_3_2.rs (target\release\build\xuong-bang/d7fae668cd1c29da\out\kiem_gd_3_2-d7fae668cd1c29da.exe)
+
+running 6 tests
+test ve_mac_dinh_nhom_va_loc ... ok
+test hai_lan_keo_lien_tiep_va_keo_hai_thanh ... ok
+test thanh_trung_ten_ten_rong_nhom_nhieu ... ok
+test keo_chieu_cao_dang_chuan_khi_du_lieu_xem_cap_nhat_theo ... ok
+test khoang_gia_tri_ky_la_khong_panic_khong_phat_nan ... ok
+test toc_do_60_thanh_va_nhieu_hon ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.63s
+
+     Running tests\tao_than.rs (target\release\build\xuong-bang/53be6f9540183a2e\out\tao_than-53be6f9540183a2e.exe)
+
+running 5 tests
+test ve_60_thanh_duoi_2ms ... ignored
+test ve_mac_dinh_chi_thanh_dang_hien ... ok
+test loc_va_ve_mac_dinh_nhom ... ok
+test keo_chieu_cao_phat_mot_lan_keo ... ok
+test ve_60_thanh_do_thoi_gian ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

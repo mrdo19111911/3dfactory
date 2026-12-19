@@ -1,0 +1,71 @@
+id	tep_glb	ten_goc	goi	tac_gia	giay_phep	tam_giac	alpha	anh_nho
+mh_cortu_shaggy_green_hair	mh_cortu_shaggy_green_hair.glb	cortu_shaggy_green_hair	hair01	Cortu Johnstone - CC0	Cortu Johnstone - CC0	1284	1	1
+mh_cortu_short_messy_hair	mh_cortu_short_messy_hair.glb	cortu_short_messy_hair	hair01	Cortu Johnstone - CC0	Cortu Johnstone - CC0	1092	1	1
+mh_cortu_straight_bangs	mh_cortu_straight_bangs.glb	cortu_straight_bangs	hair01	Cortu Johnstone - CC0	Cortu Johnstone - CC0	1128	1	1
+mh_cortu_strawberry_cloud_hair	mh_cortu_strawberry_cloud_hair.glb	cortu_strawberry_cloud_hair	hair01	Cortu Johnstone - CC0	Cortu Johnstone - CC0	576	1	1
+mh_culturalibre_hair_01	mh_culturalibre_hair_01.glb	culturalibre_hair_01	hair01	Unknown	AGPL3 (see also http://www.makehuman.org/node/320)	4228	1	1
+mh_culturalibre_hair_02	mh_culturalibre_hair_02.glb	culturalibre_hair_02	hair01	MHteam	AGPL3 (see also http://www.makehuman.org/node/320)	3460	1	1
+mh_culturalibre_hair_05	mh_culturalibre_hair_05.glb	culturalibre_hair_05	hair01	culturalibre	CC-0	4948	0	1
+mh_culturalibre_hair_06	mh_culturalibre_hair_06.glb	culturalibre_hair_06	hair01	culturalibre	CC-0	14688	0	1
+mh_elvs_double_mh_braid	mh_elvs_double_mh_braid.glb	elvs_double_mh_braid	hair01	Unknown	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	9866	1	1
+mh_elvs_french_braid_variation	mh_elvs_french_braid_variation.glb	elvs_french_braid_variation	hair01	Unknown	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	8152	1	1
+mh_elvs_reverse_french_braid_bun	mh_elvs_reverse_french_braid_bun.glb	elvs_reverse_french_braid_bun	hair01	Elvaerwyn	CC_by	7622	1	1
+mh_elvs_unkempt_french_braid	mh_elvs_unkempt_french_braid.glb	elvs_unkempt_french_braid	hair01	Unknown	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	8200	1	1
+mh_faydaen_hair_1	mh_faydaen_hair_1.glb	faydaen_hair_1	hair01	unknown	CC0	836	0	1
+mh_learning_anime_hair	mh_learning_anime_hair.glb	learning_anime_hair	hair01	Unknown	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	91392	0	1
+mh_littleright_bobcut_hair	mh_littleright_bobcut_hair.glb	littleright_bobcut_hair	hair01	littleright	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	2692	1	1
+mh_o4saken_long01	mh_o4saken_long01.glb	o4saken_long01	hair01	04saken	CC BY 4.0	13268	1	1
+mh_rehmanpolanski_hair_bun_brown	mh_rehmanpolanski_hair_bun_brown.glb	rehmanpolanski_hair_bun_brown	hair01	Rehman Polanski	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	4432	1	1
+mh_sonntag78_blond_with_headband	mh_sonntag78_blond_with_headband.glb	sonntag78_blond_with_headband	hair01	Unknown	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	2054	1	1
+mh_sonntag78_junglebook_hair	mh_sonntag78_junglebook_hair.glb	sonntag78_junglebook_hair	hair01	Unknown	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	8576	1	1
+mh_toigo_blunt_bob	mh_toigo_blunt_bob.glb	toigo_blunt_bob	hair01	MRT	CC0	2858	1	1
+mh_toigo_blunt_bob_with_bangs	mh_toigo_blunt_bob_with_bangs.glb	toigo_blunt_bob_with_bangs	hair01	MRT	CC0	4976	1	1
+mh_toigo_curled_under_bob	mh_toigo_curled_under_bob.glb	toigo_curled_under_bob	hair01	MRT	CC0	2852	1	1
+mh_toigo_curled_under_bob_with_bangs	mh_toigo_curled_under_bob_with_bangs.glb	toigo_curled_under_bob_with_bangs	hair01	MRT	CC0	4976	1	1
+mh_toigo_inverted_bob	mh_toigo_inverted_bob.glb	toigo_inverted_bob	hair01	MRT	CC0	2856	1	1
+mh_toigo_inverted_bob_with_bangs	mh_toigo_inverted_bob_with_bangs.glb	toigo_inverted_bob_with_bangs	hair01	MRT	CC0	4996	1	1
+mh_elvs_50s_updo	mh_elvs_50s_updo.glb	elvs_50s_updo	hair02	Elvaerwyn	CC_by	2677	1	1
+mh_elvs_adrienne_hair	mh_elvs_adrienne_hair.glb	elvs_adrienne_hair	hair02	Elvaerwyn	CC_by	9381	1	1
+mh_elvs_ashley_may_hair	mh_elvs_ashley_may_hair.glb	elvs_ashley_may_hair	hair02	Elvaerwyn	CC_by	8467	1	1
+mh_elvs_braid_bun	mh_elvs_braid_bun.glb	elvs_braid_bun	hair02	Elvaerwyn	CC-BY	21016	1	1
+mh_elvs_braided_rows	mh_elvs_braided_rows.glb	elvs_braided_rows	hair02	Elvaerwyn	CC_by	40928	1	1
+mh_elvs_daisy_hair	mh_elvs_daisy_hair.glb	elvs_daisy_hair	hair02	Elvaerwyn	CC_by	6639	1	1
+mh_elvs_grump_hair	mh_elvs_grump_hair.glb	elvs_grump_hair	hair02	Elvaerwyn	CC-BY	12332	1	1
+mh_elvs_hazel_hair	mh_elvs_hazel_hair.glb	elvs_hazel_hair	hair02	Elvaerwyn	CC-BY	4181	1	1
+mh_elvs_inverted_curly_bob	mh_elvs_inverted_curly_bob.glb	elvs_inverted_curly_bob	hair02	Elvaerwyn	CC-BY	2980	1	1
+mh_elvs_island_princess_hair	mh_elvs_island_princess_hair.glb	elvs_island_princess_hair	hair02	Elvaerwyn	CC_by	8954	1	1
+mh_elvs_katherine_hair	mh_elvs_katherine_hair.glb	elvs_katherine_hair	hair02	Elvaerwyn	CC_by	5041	1	1
+mh_elvs_keylth_hair	mh_elvs_keylth_hair.glb	elvs_keylth_hair	hair02	Elvaerwyn	CC-BY	4334	1	1
+mh_elvs_lady_hippy_hair	mh_elvs_lady_hippy_hair.glb	elvs_lady_hippy_hair	hair02	Elvaerwyn	CC_by	5020	1	1
+mh_elvs_lara_hair	mh_elvs_lara_hair.glb	elvs_lara_hair	hair02	Elvaerwyn	CC-BY	27816	1	1
+mh_elvs_maxwell_hair	mh_elvs_maxwell_hair.glb	elvs_maxwell_hair	hair02	Elvaerwyn	CC_by	1468	1	1
+mh_elvs_micky_afro	mh_elvs_micky_afro.glb	elvs_micky_afro	hair02	Elvaerwyn	CC-BY	1675	1	1
+mh_elvs_short_daisy_hair	mh_elvs_short_daisy_hair.glb	elvs_short_daisy_hair	hair02	Elvaerwyn	CC_by	3571	1	1
+mh_elvs_short_side_do	mh_elvs_short_side_do.glb	elvs_short_side_do	hair02	Elvaerwyn	CC_by	98660	0	1
+mh_elvs_that_80s_babe_hair	mh_elvs_that_80s_babe_hair.glb	elvs_that_80s_babe_hair	hair02	Elvaerwyn	CC-BY	6004	1	1
+mh_elvs_wavy_bob	mh_elvs_wavy_bob.glb	elvs_wavy_bob	hair02	Elvaerwyn	CC_by	4288	0	1
+mh_elvs_witchy_lil_bob	mh_elvs_witchy_lil_bob.glb	elvs_witchy_lil_bob	hair02	Unknown	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	1513	1	1
+mh_culturalibre_hair_11	mh_culturalibre_hair_11.glb	culturalibre_hair_11	hair03	culturalibre	cc-by	44046	1	1
+mh_culturalibre_hair_12	mh_culturalibre_hair_12.glb	culturalibre_hair_12	hair03	culturalibre License CC-BY	Original model by RodAlln License CC-BY	45584	0	1
+mh_culturalibre_hair_13	mh_culturalibre_hair_13.glb	culturalibre_hair_13	hair03	culturalibre	CC-by	34425	1	1
+mh_culturalibre_hair_14	mh_culturalibre_hair_14.glb	culturalibre_hair_14	hair03	culturalibre	CC-by	23491	0	1
+mh_culturalibre_hair_17	mh_culturalibre_hair_17.glb	culturalibre_hair_17	hair03	culturalibre	CC-BY	13392	0	1
+mh_culturalibre_hair_18	mh_culturalibre_hair_18.glb	culturalibre_hair_18	hair03	culturalibre	CC-BY	7992	0	1
+mh_grinsegold_wig_bow_tie	mh_grinsegold_wig_bow_tie.glb	grinsegold_wig_bow_tie	hair03	grinsegold	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	992	1	1
+mh_grinsegold_wig_bun_blonde_braids	mh_grinsegold_wig_bun_blonde_braids.glb	grinsegold_wig_bun_blonde_braids	hair03	grinsegold	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	5372	1	1
+mh_o4saken_chinesebob01	mh_o4saken_chinesebob01.glb	o4saken_chinesebob01	hair03	O4saken	CC BY 4.0	10108	1	1
+mh_o4saken_curly01	mh_o4saken_curly01.glb	o4saken_curly01	hair03	04saken	CC BY 4.0	120022	1	1
+mh_punkduck_alpha7_curly	mh_punkduck_alpha7_curly.glb	punkduck_alpha7_curly	hair03	Unknown, adaptation by punkduck	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	11304	1	1
+mh_punkduck_alpha7_curly2	mh_punkduck_alpha7_curly2.glb	punkduck_alpha7_curly2	hair03	Unknown, adaptation to MH1.1 by punkduck	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	6026	1	1
+mh_punkduck_alpha7_long	mh_punkduck_alpha7_long.glb	punkduck_alpha7_long	hair03	Unknown, adaptation by punkduck	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	3888	1	1
+mh_punkduck_alpha7_long2	mh_punkduck_alpha7_long2.glb	punkduck_alpha7_long2	hair03	Unknown, adaptation by punkduck	AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)	3596	1	1
+mh_afro01	mh_afro01.glb	afro01	system_toc	Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier	This asset was explicitly released as CC0 in september 2020. The license	2192	1	1
+mh_bob01	mh_bob01.glb	bob01	system_toc	Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier	This asset was explicitly released as CC0 in september 2020. The license	8474	1	1
+mh_bob02	mh_bob02.glb	bob02	system_toc	Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier	This asset was explicitly released as CC0 in september 2020. The license	2248	1	1
+mh_braid01	mh_braid01.glb	braid01	system_toc	Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier	This asset was explicitly released as CC0 in september 2020. The license	5518	1	1
+mh_long01	mh_long01.glb	long01	system_toc	Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier	This asset was explicitly released as CC0 in september 2020. The license	4108	1	1
+mh_ponytail01	mh_ponytail01.glb	ponytail01	system_toc	Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier	This asset was explicitly released as CC0 in september 2020. The license	5352	1	1
+mh_short01	mh_short01.glb	short01	system_toc	Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier	This asset was explicitly released as CC0 in september 2020. The license	3678	1	1
+mh_short02	mh_short02.glb	short02	system_toc	Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier	This asset was explicitly released as CC0 in september 2020. The license	3344	1	1
+mh_short03	mh_short03.glb	short03	system_toc	Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier	This asset was explicitly released as CC0 in september 2020. The license	1922	1	1
+mh_short04	mh_short04.glb	short04	system_toc	Copyright (C) 2020 Data Collection AB, https://www.datacollection.se; Copyright (C) 2020 Joel Palmius; Copyright (C) 2020 Jonas Hauquier	This asset was explicitly released as CC0 in september 2020. The license	1050	1	1

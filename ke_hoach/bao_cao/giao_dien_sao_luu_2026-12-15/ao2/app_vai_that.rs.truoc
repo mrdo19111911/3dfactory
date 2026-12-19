@@ -1,0 +1,227 @@
+//! Kho quần áo THẬT (cài `KhoVai`): 2 bộ (`do_chien`, `bo_cong_so`) đọc từ
+//! `<gốc>/quan_ao` (`_ket_qua.json` + GLB) rồi mặc lên thân theo ĐÚNG đường đã kiểm của VAI
+//! (`xuong_vai::mac_nghi::mac_nghi_co_da` = `mac_nghi` + da từng mảnh; da gộp trả qua `KhoVai::da`).
+//! Mặc MỘT lần ở dáng gốc (mọi thanh mặc định); thân đổi dáng thì dời bộ ấy theo thân (`xuong_vai::theo_dang`), không
+//! mặc lại từ tệp. Thân khác lưới Antonia (nguồn GLB) → mặc thẳng từ tệp.
+//! Lười: `moi()` không đọc tệp; bộ mặc ở dáng gốc nhớ theo id; lưới đã mặc nhớ theo (id, thân).
+//! Bộ đã mặc cấp qua `KhoVai::bo_da_mac` cho áo đung đưa của app (`ung_dung_ao_song.rs`).
+//! CHƯA: `mo_phong` bỏ qua, không theo tư thế, không màu/vật liệu (chỉ UV), có thể còn xuyên.
+use super::vai_glb::DocGlbApp;
+use crate::kieu::LuoiVe;
+use crate::kieu_ghep::KhoVai;
+use serde_json::Value;
+use std::cell::{OnceCell, RefCell};
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use xuong_bang::kieu::MonDoXem;
+use xuong_kieu::kieu::{phap_tuyen, BoKhung, Da, MayHinhNguoi, NhanVat, TuyChonDung, Vec3};
+use xuong_nguon::{doc_ncm, kieu::MayHinh};
+use xuong_va_cham::kc_hop::KcHop;
+use xuong_va_cham::kieu::TruongKc;
+use xuong_vai::kieu::{BoDo, KhoDo, ThanMac};
+use xuong_vai::mac_nghi::mac_nghi_co_da;
+use xuong_vai::nap_kho::{doc_ket_qua, KhoThuMuc};
+use xuong_vai::theo_dang::theo_dang;
+
+/// (id, tên hiện) của các bộ trong app.
+const BO: [(&str, &str); 2] = [("do_chien", "Đồ chiến"), ("bo_cong_so", "Bộ công sở")];
+
+/// Kho vải thật trên thư mục gốc dự án.
+pub struct KhoVaiThat {
+    goc: PathBuf,
+    /// Thân Antonia ở dáng gốc (`None` = không nạp được).
+    than_goc: OnceCell<Option<NhanVat>>,
+    /// Bộ đã mặc ở dáng gốc, theo id.
+    mac_goc: HashMap<String, Arc<DaMac>>,
+    /// Bộ đã mặc trên thân gần nhất, theo id.
+    da_mac: HashMap<String, Arc<DaMac>>,
+}
+
+/// Một bộ đã mặc: thân đã dùng (đỉnh, khung, da), lưới gộp, da gộp từ các mảnh (miền cấp), bộ theo mảnh.
+struct DaMac {
+    than: Vec<Vec3>,
+    khung: BoKhung,
+    da_than: Da,
+    luoi: LuoiVe,
+    da: Option<Da>,
+    bo: Arc<BoDo>,
+}
+
+impl DaMac {
+    fn moi(bo: BoDo, nv: &NhanVat, dinh: &[Vec3]) -> Result<Self, String> {
+        let da_than = nv.da.clone().ok_or("nhân vật chưa có da")?;
+        Ok(DaMac { than: dinh.to_vec(), khung: nv.khung.clone(), da_than, luoi: gop(&bo)?, da: gop_da(&bo), bo: Arc::new(bo) })
+    }
+
+    /// Mặc lại lên thân `dinh` chắc chắn ra đúng bộ này: cùng khung, da, chiều cao; đỉnh nào khác thì nhích < 1 mm và cách
+    /// mọi đỉnh áo > 3 cm. Gặp mỗi lần luồng mặt 52 hình xong (gỡ cặp môi: 328 đỉnh, ≤ 0,5 mm, cách áo ≥ 37 mm).
+    fn con_dung(&self, dinh: &[Vec3], nv: &NhanVat) -> bool {
+        let cao = |d: &[Vec3]| d.iter().fold((f32::MAX, f32::MIN), |(a, b), p| (a.min(p.y), b.max(p.y)));
+        let doi: Vec<(Vec3, Vec3)> = self.than.iter().copied().zip(dinh.iter().copied()).filter(|(a, b)| a != b).collect();
+        doi.iter().all(|(a, b)| a.distance(*b) < 1e-3)
+            && cao(&self.than) == cao(dinh)
+            && self.khung == nv.khung
+            && nv.da.as_ref() == Some(&self.da_than)
+            && self.luoi.vi_tri.iter().all(|p| doi.iter().all(|(a, _)| p.distance(*a) > 0.03))
+    }
+}
+
+/// Trường khoảng cách nhớ điểm đã hỏi: mặc áo hỏi lại cùng một điểm ~2 lần, hỏi chiếm > 90% thời gian mặc.
+struct KcNho(KcHop, RefCell<HashMap<[u32; 3], (f32, Vec3)>>);
+
+impl KcNho {
+    fn moi(dinh: &[Vec3], nv: &NhanVat) -> Self {
+        KcNho(KcHop::moi(dinh, &nv.tam, 1e-6), RefCell::default())
+    }
+}
+
+impl TruongKc for KcNho {
+    fn kc(&self, p: Vec3) -> (f32, Vec3) {
+        *self.1.borrow_mut().entry(p.to_array().map(f32::to_bits)).or_insert_with(|| self.0.kc(p))
+    }
+}
+
+/// Thân Antonia với mọi thanh ở mặc định.
+fn dung_than_goc(goc: &Path) -> Option<NhanVat> {
+    let nv = doc_ncm::nap(&doc_ncm::tep_mac_dinh(goc)).ok()?;
+    MayHinh::moi(Arc::new(nv)).dung_nhan_vat(&TuyChonDung::default()).ok()
+}
+
+impl KhoVaiThat {
+    /// `goc` = thư mục gốc dự án (chứa `quan_ao/`). Không đọc tệp.
+    pub fn moi(goc: PathBuf) -> Self {
+        KhoVaiThat { goc, than_goc: OnceCell::new(), mac_goc: HashMap::new(), da_mac: HashMap::new() }
+    }
+
+    /// Đọc bộ `id` (chỉ mục của nó trong json) qua `KhoThuMuc::nap` (có `kiem_khop`).
+    fn nap(&self, id: &str) -> Result<(BoDo, Option<f32>), String> {
+        let thu_muc = self.goc.join("quan_ao");
+        let duong = thu_muc.join("_ket_qua.json");
+        let s = std::fs::read_to_string(&duong).map_err(|e| format!("{}: {e}", duong.display()))?;
+        let muc = doc_ket_qua(&s)?.into_iter().filter(|m| m.ten == id).collect();
+        let kho = KhoThuMuc { goc: thu_muc, muc, doc: Box::new(DocGlbApp), so_bo_loai: 0 };
+        let bo = kho.nap(id)?;
+        let g: Value = serde_json::from_str(&s).map_err(|e| format!("_ket_qua.json: {e}"))?;
+        let cao = g["bo"]
+            .as_array()
+            .and_then(|a| a.iter().find(|o| o["bo"].as_str() == Some(id)))
+            .and_then(|o| o["cao_nguoi_m"].as_f64())
+            .map(|x| x as f32);
+        Ok((bo, cao))
+    }
+
+    /// Mặc bộ `id` từ tệp thẳng lên thân `dinh`.
+    fn mac_tu_tep(&self, id: &str, nv: &NhanVat, dinh: &[Vec3]) -> Result<DaMac, String> {
+        let da = nv.da.as_ref().ok_or("nhân vật chưa có da")?;
+        let (bo, cao) = self.nap(id)?;
+        let than = ThanMac { dinh, tam: &nv.tam, khung: &nv.khung, da, moc: &[] };
+        DaMac::moi(mac_nghi_co_da(bo, &than, &KcNho::moi(dinh, nv), cao).0, nv, dinh)
+    }
+}
+
+/// Gộp da (CSR) các mảnh theo đúng thứ tự `gop`. Mảnh nào thiếu da / sai số đỉnh → `None` (app tự chuyển cả lưới).
+fn gop_da(bo: &BoDo) -> Option<Da> {
+    let mut d = Da { con_tro: vec![0], ..Default::default() };
+    for m in &bo.manh {
+        let md = m.da.as_ref().filter(|x| x.con_tro.len() == m.dinh.len() + 1)?;
+        let (a, b) = (md.con_tro[0], md.con_tro[m.dinh.len()]);
+        let dau = d.xuong.len() as u32;
+        d.con_tro.extend(md.con_tro[1..].iter().map(|c| c - a + dau));
+        d.xuong.extend_from_slice(&md.xuong[a as usize..b as usize]);
+        d.trong_so.extend_from_slice(&md.trong_so[a as usize..b as usize]);
+    }
+    Some(d)
+}
+
+/// Gộp các mảnh thành một lưới; pháp tuyến dựng lại; UV chỉ giữ khi mọi mảnh đủ UV.
+fn gop(bo: &BoDo) -> Result<LuoiVe, String> {
+    let du_uv = bo.manh.iter().all(|m| m.uv.len() == m.dinh.len());
+    let mut l = LuoiVe { uv: du_uv.then(Vec::new), ..Default::default() };
+    for m in &bo.manh {
+        let n = m.dinh.len() as u32;
+        if m.tam.iter().flatten().any(|&i| i >= n) {
+            return Err(format!("mảnh {}: chỉ số tam giác vượt số đỉnh", m.ten));
+        }
+        let dau = l.vi_tri.len() as u32;
+        l.vi_tri.extend_from_slice(&m.dinh);
+        l.tam.extend(m.tam.iter().map(|t| t.map(|i| i + dau)));
+        if let Some(uv) = l.uv.as_mut() {
+            uv.extend_from_slice(&m.uv);
+        }
+    }
+    phap_tuyen(&l.vi_tri, &l.tam, &mut l.phap);
+    Ok(l)
+}
+
+impl KhoVai for KhoVaiThat {
+    fn danh_muc(&self) -> Vec<MonDoXem> {
+        BO.iter().map(|(id, ten)| MonDoXem { id: (*id).into(), ten: (*ten).into(), lop: "ngoai".into(), dang_mac: false }).collect()
+    }
+
+    fn mac(&mut self, id: &str, nv: &NhanVat, dinh_than: &[Vec3], _mo_phong: bool) -> Result<LuoiVe, String> {
+        if !BO.iter().any(|b| b.0 == id) {
+            return Err(format!("không có món đồ \"{id}\": món này không còn trong app, đã bỏ qua"));
+        }
+        if dinh_than.len() != nv.dinh.len() {
+            return Err(format!("thân {} đỉnh ≠ nhân vật {} đỉnh", dinh_than.len(), nv.dinh.len()));
+        }
+        if let Some(m) = self.da_mac.get(id).filter(|m| m.than == dinh_than || m.con_dung(dinh_than, nv)) {
+            return Ok(m.luoi.clone());
+        }
+        let than_goc = self.than_goc.get_or_init(|| dung_than_goc(&self.goc)).as_ref().filter(|g| g.tam == nv.tam);
+        let m = match than_goc {
+            Some(g) => {
+                if !self.mac_goc.contains_key(id) {
+                    let m = self.mac_tu_tep(id, g, &g.dinh)?;
+                    self.mac_goc.insert(id.into(), Arc::new(m));
+                }
+                let m = &self.mac_goc[id];
+                if m.than == dinh_than || m.con_dung(dinh_than, nv) {
+                    m.clone()
+                } else {
+                    let mut bo = (*m.bo).clone();
+                    theo_dang(&mut bo, &m.than, dinh_than, &KcNho::moi(dinh_than, nv));
+                    Arc::new(DaMac::moi(bo, nv, dinh_than)?)
+                }
+            }
+            None => Arc::new(self.mac_tu_tep(id, nv, dinh_than)?),
+        };
+        self.da_mac.insert(id.into(), m.clone());
+        Ok(m.luoi.clone())
+    }
+
+    fn da(&self, id: &str) -> Option<Da> {
+        self.da_mac.get(id)?.da.clone()
+    }
+
+    fn bo_da_mac(&self, id: &str) -> Option<Arc<BoDo>> {
+        Some(self.da_mac.get(id)?.bo.clone())
+    }
+}
+
+#[cfg(test)]
+mod thu {
+    use super::*;
+
+    #[test]
+    fn bo_da_mac_con_dung_khi_chi_moi_nhich() {
+        let than = vec![Vec3::ZERO, Vec3::new(0.0, 1.5, 0.1), Vec3::new(0.0, 1.7, 0.0)];
+        let nv = NhanVat { da: Some(Da::default()), ..Default::default() };
+        let luoi = LuoiVe { vi_tri: vec![Vec3::new(0.0, 1.4, 0.1)], ..Default::default() };
+        let m = DaMac { than: than.clone(), khung: nv.khung.clone(), da_than: Da::default(), luoi, da: None, bo: Arc::default() };
+        let doi = |i: usize, d: Vec3| {
+            let mut t = than.clone();
+            t[i] += d;
+            m.con_dung(&t, &nv)
+        };
+        assert!(doi(1, Vec3::X * 5e-4), "môi nhích 0,5 mm, cách áo 10 cm: giữ");
+        assert!(!doi(1, Vec3::X * 2e-3), "nhích 2 mm: mặc lại");
+        assert!(!doi(2, Vec3::Y * 5e-4), "chiều cao đổi: mặc lại");
+        assert!(!m.con_dung(&than, &NhanVat::default()), "da đổi: mặc lại");
+        let gan = DaMac { luoi: LuoiVe { vi_tri: vec![Vec3::new(0.0, 1.48, 0.1)], ..Default::default() }, than: m.than.clone(), khung: m.khung.clone(), da_than: Da::default(), da: None, bo: Arc::default() };
+        let mut t = than.clone();
+        t[1].x += 5e-4;
+        assert!(!gan.con_dung(&t, &nv), "áo cách 2 cm: mặc lại");
+    }
+}
